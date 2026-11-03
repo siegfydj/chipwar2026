@@ -62,6 +62,7 @@ class Contract:
     wafers_per_quarter: float   # K wafers the client takes each quarter
     price_per_wafer: float      # 萬, fixed at signing
     quarters_left: int
+    shortfalls: int = 0         # quarters this contract was short-delivered
 
 
 @dataclass
@@ -85,6 +86,8 @@ class Company:
     loans: List[Loan] = field(default_factory=list)
     unlocked_nodes: List[str] = field(default_factory=list)
     rd_progress: Dict[str, float] = field(default_factory=dict)
+    relations: Dict[str, float] = field(default_factory=dict)   # client name -> 0..100
+    banned_until: Dict[str, int] = field(default_factory=dict)  # client name -> quarter index t
     listed: bool = False
     share_price: float = 0.0
     last_offering_t: Optional[int] = None

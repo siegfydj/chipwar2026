@@ -1,6 +1,6 @@
 {
-  "_comment": "Rival foundries. timeline: {node: year the rival reached volume production} (Gemini research round 3, Claude-adjusted: Intel external-foundry 3nm/2nm +1y). A rival covers every node up to the newest one whose year + lag_offset <= now. strength: weight when competing for an offer (player = player_base_strength * trust/50). price_aggr: price pressure. spot_share_exponent: 0 = rivals don't touch spot sales. Main difficulty knob.",
-  "settings": {"enabled": true, "player_base_strength": 5.0, "price_pressure": 0.023, "price_pressure_floor": 0.75, "behind_penalty": 0.6, "spot_share_exponent": 0.0},
+  "_comment": "Rival foundries. timeline: {node: year the rival reached volume production} (Gemini research round 3, Claude-adjusted: Intel external-foundry 3nm/2nm +1y). A rival covers every node up to the newest one whose year + lag_offset <= now. strength: weight when competing for an offer (player = player_base_strength * trust/50). price_aggr: price pressure. Main difficulty knob.",
+  "settings": {"enabled": true, "player_base_strength": 5.0, "price_pressure": 0.023, "price_pressure_floor": 0.75, "behind_penalty": 0.6},
   "rivals": [
     {"id": "umc", "name": "聯電", "enter_year": 1990, "strength": 0.8, "price_aggr": 1.2, "timeline": {"2um": 1985, "1.5um": 1988, "1um": 1990, "0.8um": 1992, "0.5um": 1995, "0.35um": 1997, "0.25um": 1999, "0.18um": 2001, "0.13um": 2003, "90nm": 2005, "65nm": 2007, "40nm": 2009, "28nm": 2012, "16nm": 2016}},
     {"id": "chartered", "name": "特許半導體", "enter_year": 1989, "exit_year": 2009, "strength": 0.4, "price_aggr": 1.0, "timeline": {"2um": 1990, "1.5um": 1992, "1um": 1994, "0.8um": 1996, "0.5um": 1998, "0.35um": 2000, "0.25um": 2001, "0.18um": 2003, "0.13um": 2005, "90nm": 2007, "65nm": 2009}},

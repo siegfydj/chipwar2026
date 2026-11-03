@@ -32,6 +32,8 @@ def to_dict(eng: SemiconductorEngine) -> dict:
     return {
         "version": VERSION,
         "lang": eng.lang,
+        "difficulty": eng.difficulty,
+        "battle": eng.battle,
         "year": eng.year,
         "quarter": eng.quarter,
         "player": asdict(co),
@@ -53,7 +55,8 @@ def to_dict(eng: SemiconductorEngine) -> dict:
 def from_dict(d: dict) -> SemiconductorEngine:
     if d.get("version") != VERSION:
         raise ValueError(f"unsupported save version {d.get('version')}")
-    eng = SemiconductorEngine(seed=0, lang=d.get("lang", "zh"))
+    eng = SemiconductorEngine(seed=0, lang=d.get("lang", "zh"), difficulty=d.get("difficulty", "normal"))
+    eng.battle = d.get("battle", {"won": 0, "lost": {}})
     eng.year, eng.quarter = d["year"], d["quarter"]
 
     p = dict(d["player"])

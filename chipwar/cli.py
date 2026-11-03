@@ -83,9 +83,10 @@ def main():
     ap.add_argument("seed", nargs="?", type=int)
     ap.add_argument("--lang", default="zh", help="event text language: zh (default) or en")
     ap.add_argument("--load", metavar="FILE", help="continue a saved game")
+    ap.add_argument("--difficulty", default="normal", choices=["easy", "normal", "hard"])
     a = ap.parse_args()
     from . import save
-    g = save.load_game(a.load) if a.load else SemiconductorEngine(seed=a.seed, lang=a.lang)
+    g = save.load_game(a.load) if a.load else SemiconductorEngine(seed=a.seed, lang=a.lang, difficulty=a.difficulty)
     while not g.game_over:
         if g.pending_event:
             handle_event(g)
@@ -99,12 +100,19 @@ def main():
                       f"稼動率 {r['utilization']:.0%}")
             elif c == "2":
                 for i, o in enumerate(g.offers):
+                    risk = g.offer_risk(i)
+                    warn = (f"  ⚠ 產能不足：{risk['quarters_short']} 季短交，預估違約金 {risk['expected_penalty']:.1f} 億"
+                            + ("，客戶可能取消合約" if risk["cancel_risk"] else "")) if risk["risky"] else ""
                     print(f"  {i + 1}. {o.client_name:18} {o.tech_node:7} 每季 {o.wafers_per_quarter:5.1f}K 片 × "
-                          f"{o.price_per_wafer:5.1f} 萬 × {o.quarters_left} 季")
+                          f"{o.price_per_wafer:5.1f} 萬 × {o.quarters_left} 季{warn}")
                 if g.offers:
                     pick = ask("接受哪一張（Enter 跳過）：")
                     if pick:
-                        g.accept_offer(int(pick) - 1)
+                        idx = int(pick) - 1
+                        if (0 <= idx < len(g.offers) and g.offer_risk(idx)["risky"]
+                                and ask("此單會短交，確定接受？(y/n) ").lower() != "y"):
+                            continue
+                        g.accept_offer(idx)
             elif c == "3":
                 g.research(num("投入研發金額（億）："))
             elif c == "4":

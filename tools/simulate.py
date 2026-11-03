@@ -1,7 +1,12 @@
 """Auto-play a full game with a simple heuristic bot and print yearly KPIs.
 
 Used for balance tuning: edit chipwar/data/*.json, re-run, compare.
-    python tools/simulate.py [--seed N] [--runs N]
+    python tools/simulate.py [--seed N] [--runs N] [--policy competent|spam] [--difficulty normal]
+
+Policies:
+  competent  accepts only deliverable offers, builds when its leading node is busy and finances are healthy
+  spam       the "just keep building" strategy: accepts every offer, builds a fab on its best node whenever
+             cash + borrowing allow. Must do clearly worse than competent (see tests/test_balance.py).
 """
 from __future__ import annotations
 
@@ -17,7 +22,7 @@ from chipwar import events as ev  # noqa: E402
 from chipwar import finance  # noqa: E402
 
 
-def bot_turn(g: SemiconductorEngine):
+def _resolve_event(g: SemiconductorEngine):
     co = g.player
     if g.pending_event:
         ok = ev.available_choices(g, g.pending_event)
@@ -32,6 +37,39 @@ def bot_turn(g: SemiconductorEngine):
             pick = affordable[0] if affordable else min(
                 (i for i in range(len(choices)) if ok[i]), key=lambda i: _choice_cost(choices[i]))
             g.resolve_event(pick)
+
+
+def spam_turn(g: SemiconductorEngine):
+    co = g.player
+    _resolve_event(g)
+    for i in reversed(range(len(g.offers))):
+        g.accept_offer(i)
+    try:
+        if not co.listed:
+            g.ipo(0.25)
+    except ActionError:
+        pass
+    best = co.best_node
+    cost = g.tech_tree[best].fab_cost
+    if co.cash < cost:
+        try:
+            g.take_loan(min(cost - co.cash, finance.bank_credit_available(g)))
+        except ActionError:
+            pass
+    if co.listed and co.cash < cost:
+        try:
+            g.issue_bond(max(g.cfg["finance"]["bond_min"], min(cost - co.cash, finance.bond_capacity(g))))
+        except ActionError:
+            pass
+    while co.cash >= cost:
+        g.build_fab(best)
+    if g.next_research_node() and co.cash > 30:
+        g.research(co.cash * 0.25)
+
+
+def bot_turn(g: SemiconductorEngine):
+    co = g.player
+    _resolve_event(g)
     # take offers that fit operational capacity (fabs under construction count only
     # if they finish within 1 quarter)
     cap = g.capacity_by_node()
@@ -78,12 +116,16 @@ def bot_turn(g: SemiconductorEngine):
 MILESTONES = ("0.18um", "28nm", "7nm")
 
 
-def run(seed: int, verbose: bool) -> dict:
-    g = SemiconductorEngine(seed=seed)
+POLICIES = {"competent": bot_turn, "spam": spam_turn}
+
+
+def run(seed: int, verbose: bool, policy: str = "competent", difficulty: str = "normal") -> dict:
+    g = SemiconductorEngine(seed=seed, difficulty=difficulty)
+    turn = POLICIES[policy]
     reached = {}
     first_profit = None
     while not g.game_over:
-        bot_turn(g)
+        turn(g)
         if g.pending_event:
             continue
         r = g.step_quarter()
@@ -123,8 +165,10 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--runs", type=int, default=1)
+    ap.add_argument("--policy", choices=sorted(POLICIES), default="competent")
+    ap.add_argument("--difficulty", default="normal")
     a = ap.parse_args()
     if a.runs == 1:
-        run(a.seed, True)
+        run(a.seed, True, a.policy, a.difficulty)
     else:
-        print(summarize([run(a.seed + i, False) for i in range(a.runs)]))
+        print(summarize([run(a.seed + i, False, a.policy, a.difficulty) for i in range(a.runs)]))

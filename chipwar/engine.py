@@ -13,6 +13,7 @@ from typing import Dict, List, Optional
 from . import competitors as comp
 from . import events as ev
 from . import i18n
+from . import market as mkt
 from . import finance
 from .finance import ActionError
 from .models import Company, Contract, Fab, KeyFigure, Market, Modifier, TechNode
@@ -25,9 +26,16 @@ def load_json(name: str):
 
 
 class SemiconductorEngine:
-    def __init__(self, player_name: str = "台積電", seed: Optional[int] = None, lang: str = "zh"):
+    def __init__(self, player_name: str = "台積電", seed: Optional[int] = None, lang: str = "zh",
+                 difficulty: str = "normal"):
         self.rng = random.Random(seed)
         self.cfg: dict = load_json("config.json")
+        self.market_cfg: dict = load_json("market.json")
+        presets = load_json("difficulty.json")
+        if difficulty not in presets or difficulty.startswith("_"):
+            raise ValueError(f"unknown difficulty '{difficulty}'")
+        self.difficulty = difficulty
+        self.diff: dict = presets[difficulty]
         nodes = sorted(load_json("tech_nodes.json"), key=lambda d: d["year"])
         self.tech_tree: Dict[str, TechNode] = {d["name"]: TechNode(**d) for d in nodes}
         self.node_order: List[str] = list(self.tech_tree)
@@ -49,11 +57,12 @@ class SemiconductorEngine:
         self.game_over: Optional[str] = None
         self._q_rd = 0.0
         self._distress = 0
+        self.battle: dict = {"won": 0, "lost": {}}     # this quarter's offer contest
 
         s = self.cfg["start"]
         first = self.tech_tree[self.node_order[0]]
         self.player = Company(
-            name=player_name, cash=s["cash"], trust=s["trust"],
+            name=player_name, cash=s["cash"] * self.diff["start_cash_mult"], trust=s["trust"],
             shares_total=s["shares"], player_shares=s["shares"] * s["player_stake"],
             unlocked_nodes=[first.name],
             staff=[KeyFigure(**k) for k in s["staff"]],
@@ -170,6 +179,15 @@ class SemiconductorEngine:
                  f"{c.price_per_wafer:.1f} 萬，{c.quarters_left} 季")
         return c
 
+    def offer_risk(self, index: int) -> dict:
+        """Expected shortfall/penalty if offer `index` is accepted (see market.offer_risk)."""
+        if not 0 <= index < len(self.offers):
+            raise ActionError("無此訂單")
+        return mkt.offer_risk(self, index)
+
+    def relation(self, client: str) -> float:
+        return self.player.relations.get(client, self.market_cfg["relation"]["start"])
+
     def take_loan(self, amount: float):
         self._require_no_event()
         return finance.take_bank_loan(self, amount)
@@ -218,25 +236,42 @@ class SemiconductorEngine:
         # 2. production -> contracts first, then spot market
         avail = self.capacity_by_node()
         total_cap = sum(avail.values())
+        rel = self.market_cfg["relation"]
         revenue = penalty = 0.0
+        delivered_by: Dict[str, float] = {}
         for c in co.contracts[:]:
             have = avail.get(c.tech_node, 0.0)
             delivered = min(have, c.wafers_per_quarter)
             avail[c.tech_node] = have - delivered
+            delivered_by[c.tech_node] = delivered_by.get(c.tech_node, 0.0) + delivered
             revenue += delivered * c.price_per_wafer * k
             short = c.wafers_per_quarter - delivered
+            r = self.relation(c.client_name)
             if short > 1e-6:
                 penalty += short * c.price_per_wafer * k * cfg["penalty_rate"]
                 co.trust -= cfg["trust_loss_shortfall"] * short / c.wafers_per_quarter
+                co.relations[c.client_name] = max(0.0, r - rel["loss"] * short / c.wafers_per_quarter)
+                c.shortfalls += 1
+                self.log(f"⚠ 對 {c.client_name} 短交 {short:.1f}K 片（{c.tech_node}），違約金 "
+                         f"{short * c.price_per_wafer * k * cfg['penalty_rate']:.1f} 億")
             else:
                 co.trust += cfg["trust_gain_delivery"] * co.bonus("customer_trust")
+                co.relations[c.client_name] = min(100.0, r + rel["gain"])
             c.quarters_left -= 1
-            if c.quarters_left <= 0:
+            if c.shortfalls >= rel["cancel_after_shortfalls"] and c.quarters_left > 0:
+                co.banned_until[c.client_name] = self.t + rel["ban_quarters"]
                 co.contracts.remove(c)
+                self.log(f"✖ {c.client_name} 因多次短交取消剩餘 {c.quarters_left} 季合約，"
+                         f"{rel['ban_quarters']} 季內不再下單")
+            elif c.quarters_left <= 0:
+                co.contracts.remove(c)
+        # spot market: only what is left of your addressable demand, at oversupply-adjusted prices
         spot = 0.0
         for node, idle in avail.items():
-            sold = idle * min(1.0, cfg["spot_fill"] * self.market.demand_mult) * comp.share(self, node) ** self.comp_cfg["spot_share_exponent"]
-            spot += sold * self.wafer_price(node) * cfg["spot_discount"] * k
+            room = max(0.0, mkt.addressable(self, node) - delivered_by.get(node, 0.0))
+            sold = min(idle, room * cfg["spot_fill"])
+            price = self.wafer_price(node) * cfg["spot_discount"] * mkt.oversupply_factor(self, node)
+            spot += sold * price * k
             avail[node] = idle - sold
         revenue += spot
         co.trust = min(100.0, max(0.0, co.trust))
@@ -276,6 +311,7 @@ class SemiconductorEngine:
             payroll=payroll, interest=interest, rd=rd, depreciation=depreciation,
             net_income=net_income, principal=principal, dividend=dividend, cash=co.cash, debt=co.debt,
             trust=co.trust, utilization=utilization, node=co.best_node,
+            orders_won=self.battle["won"], orders_lost=sum(self.battle["lost"].values()),
         )
         self.history.append(report)
         report["market_cap"] = finance.update_valuation(self)
@@ -333,33 +369,53 @@ class SemiconductorEngine:
             else:
                 self.log(f"事件「{e['title']}」：{e.get('text', '')}")
 
+    def _client_pool(self, node: str) -> List[dict]:
+        co = self.player
+        active = [c for c in self.clients if c["from"] <= self.year <= c.get("to", 9999)
+                  and co.banned_until.get(c["name"], -1) <= self.t]
+        tier = "leading" if node == co.best_node else "mature"
+        pool = [c for c in active if c["tier"] == tier]
+        return pool or active
+
     def _generate_offers(self):
-        co, cfg = self.player, self.cfg
+        """Offers come out of the bounded market: on each node, the contract part of your addressable
+        demand that is not yet under contract. Rivals win some of the offers (shown in the log)."""
+        m = self.market_cfg
+        co = self.player
         self.offers = []
-        pool = [c for c in self.clients if c["from"] <= self.year <= c.get("to", 9999)]
-        if not pool:
-            return
-        # bigger foundries attract more and larger orders (sub-linear in fab count)
-        size = max(1, sum(1 for f in co.fabs if f.operational))
-        count_k = size ** cfg["offer_count_exponent"]
-        vol_k = size ** cfg["offer_volume_exponent"]
-        base = (1 + co.trust / cfg["trust_per_offer"]) * count_k
-        n = max(0, round(base * self.market.demand_mult + self.rng.uniform(-1, 1)))
+        committed = self.committed_by_node()
         lost: Dict[str, int] = {}
-        for _ in range(n):
-            cl = self.rng.choice(pool)
-            nodes = co.unlocked_nodes
-            node = nodes[-1] if cl["tier"] == "leading" else self.rng.choice(nodes[-4:])
+        won = 0
+        for node in co.unlocked_nodes:
+            s = comp.share(self, node)
+            open_ = mkt.node_demand(self, node) * m["contract_fraction"] * s - committed.get(node, 0.0)
             tn = self.tech_tree[node]
             ref = tn.fab_capacity * 3 * tn.base_yield
-            vol = ref * self.rng.uniform(cl["vol_min"], cl["vol_max"]) * self.market.demand_mult * vol_k
-            price = self.wafer_price(node) * self.rng.uniform(0.9, 1.1) * cl.get("price_mult", 1.0)
-            if self.rng.random() > comp.share(self, node, leading=cl["tier"] == "leading"):
-                winner = comp.pick_winner(self, node)
-                key = winner.name if winner else "其他業者"
-                lost[key] = lost.get(key, 0) + 1
+            if open_ <= ref * m["min_offer_fraction"]:
                 continue
-            self.offers.append(Contract(cl["name"], node, round(vol, 1), round(price, 2),
-                                        self.rng.randint(4, 8)))
+            pool = self._client_pool(node)
+            if not pool:
+                continue
+            budget = open_ * m["offer_rate"] / max(s, 0.05)      # incl. offers rivals will win
+            for _ in range(m["max_offers_per_node"]):
+                if budget <= ref * m["min_offer_fraction"]:
+                    break
+                weights = [0.5 + self.relation(c["name"]) / 100 for c in pool]
+                cl = self.rng.choices(pool, weights)[0]
+                vol = min(budget, ref * self.rng.uniform(cl["vol_min"], cl["vol_max"]))
+                budget -= vol
+                price = (self.wafer_price(node) * self.rng.uniform(0.9, 1.1) * cl.get("price_mult", 1.0)
+                         * mkt.oversupply_factor(self, node))
+                leading = cl["tier"] == "leading" and node == co.best_node
+                if self.rng.random() > comp.share(self, node, leading=leading):
+                    winner = comp.pick_winner(self, node)
+                    key = winner.name if winner else "其他業者"
+                    lost[key] = lost.get(key, 0) + 1
+                    continue
+                won += 1
+                self.offers.append(Contract(cl["name"], node, round(vol, 1), round(price, 2),
+                                            self.rng.randint(4, 8)))
+        self.battle = {"won": won, "lost": lost}
         if lost:
-            self.log("訂單遭搶：" + "、".join(f"{k} {v} 張" for k, v in lost.items()))
+            self.log(f"訂單爭奪：拿下 {won} 張，被搶 {sum(lost.values())} 張（"
+                     + "、".join(f"{k} {v}" for k, v in lost.items()) + "）")

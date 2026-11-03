@@ -41,7 +41,7 @@ def apply(d, keys, val):
     node[keys[-1]] = val
 
 
-def run_combo(overrides, runs, seed):
+def run_combo(overrides, runs, seed, policy="competent", difficulty="normal"):
     orig = engine.load_json
 
     def patched(name):
@@ -53,7 +53,7 @@ def run_combo(overrides, runs, seed):
 
     engine.load_json = patched
     try:
-        return [simulate.run(seed + i, False) for i in range(runs)]
+        return [simulate.run(seed + i, False, policy, difficulty) for i in range(runs)]
     finally:
         engine.load_json = orig
 
@@ -63,11 +63,13 @@ def main():
     ap.add_argument("--set", action="append", default=[], required=True)
     ap.add_argument("--runs", type=int, default=30)
     ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--policy", default="competent")
+    ap.add_argument("--difficulty", default="normal")
     a = ap.parse_args()
     specs = [parse(s) for s in a.set]
     for combo in itertools.product(*[vals for _, _, vals in specs]):
         overrides = [(f, k, v) for (f, k, _), v in zip(specs, combo)]
-        res = run_combo(overrides, a.runs, a.seed)
+        res = run_combo(overrides, a.runs, a.seed, a.policy, a.difficulty)
         label = " ".join(f"{'.'.join(k)}={v:g}" for _, k, v in overrides)
 
         def med(key):

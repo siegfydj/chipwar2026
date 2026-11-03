@@ -29,12 +29,11 @@
   "wafers_to_yi": 0.1,
   "price_erosion_per_quarter": 0.012,
   "price_floor": 0.45,
-  "spot_fill": 0.55,
+  "spot_fill": 1.0,
   "spot_discount": 0.68,
   "penalty_rate": 0.3,
   "trust_gain_delivery": 1.0,
   "trust_loss_shortfall": 6.0,
-  "trust_per_offer": 30,
   "opex_rate": 0.032,
   "overhead": 1.0,
   "depreciation_quarters": 20,
@@ -67,7 +66,5 @@
     "pb": 1.0,
     "min_pb": 0.5
   },
-  "offer_count_exponent": 0.35,
-  "offer_volume_exponent": 0.35,
   "dividend_payout": 0.4
 }

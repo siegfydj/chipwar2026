@@ -181,22 +181,72 @@ def test_dividend_paid_only_when_listed_and_profitable():
         assert r["dividend"] == pytest.approx(r["net_income"] * g.cfg["dividend_payout"])
 
 
-def test_more_fabs_attract_more_offer_volume():
-    import statistics
+def test_offers_bounded_by_market_demand():
+    """Building more fabs must not create more orders than the market has."""
+    from chipwar import market as mkt
     from chipwar.models import Fab
 
     def total_volume(n_fabs, seed):
         g = new(seed)
-        g.player.trust = 50
         f0 = g.player.fabs[0]
         g.player.fabs = [Fab(f"F{i}", f0.node, f0.capacity, f0.yield_rate, f0.cost, f0.cost) for i in range(n_fabs)]
-        g.comp_cfg["enabled"] = False
+        g.player.contracts = []
         g._generate_offers()
-        return sum(o.wafers_per_quarter for o in g.offers)
-    small = statistics.mean(total_volume(1, s) for s in range(40))
-    big = statistics.mean(total_volume(16, s) for s in range(40))
-    assert 2 < big / small < 16                    # grows, but sub-linearly
+        return g, sum(o.wafers_per_quarter for o in g.offers)
+    g, small = total_volume(1, 1)
+    _, big = total_volume(16, 1)
+    assert big == small                            # demand, not fab count, drives offers
+    cap = mkt.node_demand(g, "2um") * g.market_cfg["contract_fraction"]
+    assert small <= cap + 1e-6
 
+
+def test_spot_sales_capped_and_oversupply_cuts_price():
+    from chipwar import market as mkt
+    from chipwar.models import Fab
+    g = new()
+    g.player.contracts = []
+    f0 = g.player.fabs[0]
+    one = g.step_quarter()["spot"]
+    g2 = new()
+    g2.player.contracts = []
+    g2.player.fabs = [Fab(f"F{i}", f0.node, f0.capacity, f0.yield_rate, f0.cost, f0.cost) for i in range(10)]
+    assert mkt.oversupply_factor(g2, "2um") < 1.0
+    ten = g2.step_quarter()["spot"]
+    assert ten < one * 3                           # 10x the fabs, nowhere near 10x the sales
+
+
+def test_offer_risk_flags_overbooking():
+    g = new()
+    from chipwar.models import Contract
+    out = g.player.fabs[0].quarterly_output
+    g.offers = [Contract("A", "2um", round(out * 2, 1), 5.0, 4), Contract("B", "2um", 0.1, 5.0, 4)]
+    g.player.contracts = []
+    big, small = g.offer_risk(0), g.offer_risk(1)
+    assert big["risky"] and big["expected_penalty"] > 0 and big["cancel_risk"]
+    assert not small["risky"]
+
+
+def test_repeated_shortfall_cancels_contract_and_bans_client():
+    from chipwar.models import Contract
+    g = new()
+    out = g.player.fabs[0].quarterly_output
+    g.player.contracts = [Contract("Texas Instruments", "2um", out * 3, 5.0, 6)]
+    g.step_quarter()
+    assert g.player.contracts and g.player.relations["Texas Instruments"] < 50
+    g.step_quarter()
+    assert not any(c.client_name == "Texas Instruments" for c in g.player.contracts)
+    assert g.player.banned_until["Texas Instruments"] > g.t
+    g._generate_offers()
+    assert all(o.client_name != "Texas Instruments" for o in g.offers)
+
+
+def test_difficulty_presets_change_start():
+    from chipwar import SemiconductorEngine
+    e, n, h = (SemiconductorEngine(seed=1, difficulty=d) for d in ("easy", "normal", "hard"))
+    assert e.player.cash > n.player.cash > h.player.cash
+    import pytest as _p
+    with _p.raises(ValueError):
+        SemiconductorEngine(seed=1, difficulty="nightmare")
 
 def test_lint_checks_chinese_cost_labels():
     from chipwar.lint import lint

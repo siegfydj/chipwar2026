@@ -86,7 +86,30 @@ def rivals_ahead(eng: "SemiconductorEngine") -> List[Rival]:
 
 
 def player_strength(eng: "SemiconductorEngine") -> float:
-    return eng.comp_cfg["player_base_strength"] * max(1.0, eng.player.trust) / 50
+    return (eng.comp_cfg["player_base_strength"] * eng.diff["player_strength_mult"]
+            * max(1.0, eng.player.trust) / 50)
+
+
+def rival_weight(eng: "SemiconductorEngine", r: Rival, node: str) -> float:
+    """A rival's pull on a node ramps up over market.rival_ramp_years after it reaches it."""
+    y = r.timeline.get(node)
+    if y is None:                       # older node than its timeline lists: long established
+        return r.strength
+    now = eng.year + (eng.quarter - 1) / 4
+    ramp = eng.market_cfg.get("rival_ramp_years", 0) or 0
+    age = now - (y + r.lag_offset)
+    return r.strength * (1.0 if ramp <= 0 else max(0.0, min(1.0, age / ramp)))
+
+
+def shares(eng: "SemiconductorEngine", node: str) -> dict:
+    """{"player": s, <rival name>: s, ...} market shares on a node (sum = 1)."""
+    rivals = covering(eng, node)
+    p = player_strength(eng)
+    w = {r.name: rival_weight(eng, r, node) for r in rivals}
+    tot = p + sum(w.values())
+    out = {"player": p / tot}
+    out.update({k: v / tot for k, v in w.items()})
+    return out
 
 
 def share(eng: "SemiconductorEngine", node: str, leading: bool = False) -> float:
@@ -95,7 +118,7 @@ def share(eng: "SemiconductorEngine", node: str, leading: bool = False) -> float
         s = 1.0
     else:
         p = player_strength(eng)
-        s = p / (p + sum(r.strength for r in rivals))
+        s = p / (p + sum(rival_weight(eng, r, node) for r in rivals))
     if leading and node == eng.player.best_node and rivals_ahead(eng):
         s *= eng.comp_cfg["behind_penalty"]
     return s
@@ -104,16 +127,18 @@ def share(eng: "SemiconductorEngine", node: str, leading: bool = False) -> float
 def price_factor(eng: "SemiconductorEngine", node: str) -> float:
     c = eng.comp_cfg
     aggr = sum(r.price_aggr for r in covering(eng, node))
-    return max(c["price_pressure_floor"], 1 - c["price_pressure"] * aggr)
+    pp = c["price_pressure"] * eng.diff["price_pressure_mult"]
+    return max(c["price_pressure_floor"], 1 - pp * aggr)
 
 
 def pick_winner(eng: "SemiconductorEngine", node: str) -> Optional[Rival]:
     rivals = covering(eng, node)
     if not rivals:
         return None
-    x = eng.rng.uniform(0, sum(r.strength for r in rivals))
-    for r in rivals:
-        x -= r.strength
+    ws = [rival_weight(eng, r, node) for r in rivals]
+    x = eng.rng.uniform(0, sum(ws))
+    for r, w in zip(rivals, ws):
+        x -= w
         if x <= 0:
             return r
     return rivals[-1]
