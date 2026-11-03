@@ -22,6 +22,7 @@
   --chip: #dde4eb;
   --bar-strong: #ffffff;
   --overlay: rgba(16, 24, 33, .55);
+  --hud-good: #5cc28a; --hud-warn: #f0a040; --hud-bad: #ff7a6e; --hud-track: rgba(0, 0, 0, .32);
   --f-display: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
   --f-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
   --f-data: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
@@ -130,6 +131,76 @@ svg.chart text { fill: var(--muted); font: 10px var(--f-data) }
 .legend i { display: inline-block; width: 12px; height: 3px; vertical-align: middle; margin-right: 4px }
 .toast { min-height: 1.4em; font-size: 13px }
 
+/* HUD gauges in the title bar: segmented retro meters, exact value on hover */
+.gauges { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 6px 16px; flex: 1 1 560px; min-width: 0 }
+.g { display: flex; flex-direction: column; gap: 3px; min-width: 0 }
+.g .lab { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; font-size: 11px; letter-spacing: .06em }
+.g .lab span { opacity: .8 }
+.g .lab b { font: 600 13px var(--f-data); color: var(--bar-strong); white-space: nowrap }
+.gbar { position: relative; height: 11px; background: var(--hud-track); border: 1px solid color-mix(in srgb, var(--title-ink) 50%, transparent) }
+.gbar > i { display: block; height: 100%; background: var(--title-ink); transition: width .35s ease }
+.gbar::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), var(--title) calc(10% - 1px) 10%) }
+.gbar.good > i { background: var(--hud-good) } .gbar.warn > i { background: var(--hud-warn) } .gbar.bad > i { background: var(--hud-bad) }
+.gbig { font: 700 20px var(--f-data); color: var(--bar-strong); line-height: 1.1; white-space: nowrap }
+.up { color: var(--hud-good) } .down { color: var(--hud-bad) }
+.pie { width: 30px; height: 30px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--title-ink) 50%, transparent);
+  background: conic-gradient(var(--title-ink) calc(var(--p) * 1%), var(--hud-track) 0) }
+.g.inline { flex-direction: row; align-items: center; gap: 8px }
+.g.inline .lab { flex-direction: column; align-items: flex-start; gap: 0 }
+@media (prefers-reduced-motion: reduce) { .gbar > i, .mbar > i { transition: none } }
+
+/* panel meters (inside windows) */
+.mbar { position: relative; height: 10px; background: var(--chip); border: 1px solid var(--line); overflow: hidden }
+.mbar > i { display: block; height: 100%; background: var(--accent); transition: width .35s ease }
+.mbar.good > i { background: var(--good) } .mbar.warn > i { background: var(--warn) } .mbar.bad > i { background: var(--bad) }
+.mbar.tall { height: 16px }
+.mbar .cap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 600 10px var(--f-data); color: var(--ink); mix-blend-mode: normal }
+
+/* fab tiles */
+.fabgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; max-height: 340px; overflow-y: auto }
+.fab { border: 2px solid var(--line); border-radius: 3px; padding: 6px 8px; display: flex; flex-direction: column; gap: 4px; background: var(--bg) }
+.fab .top { display: flex; justify-content: space-between; align-items: baseline; gap: 4px }
+.fab .node { font: 900 18px var(--f-display); letter-spacing: .02em }
+.fab .nm { font-size: 10px; color: var(--muted) }
+.fab .sub { font: 500 10px var(--f-data); color: var(--muted); display: flex; justify-content: space-between }
+.fab.building { border-style: dashed; border-color: var(--warn) }
+.segs { display: flex; gap: 2px } .segs i { flex: 1; height: 9px; background: var(--chip); border: 1px solid var(--line) }
+.segs i.on { background: var(--warn); border-color: var(--warn) }
+
+/* capacity rows */
+.caprow { display: grid; grid-template-columns: 4.6em minmax(0, 1fr) auto; align-items: center; gap: 4px 8px; font-size: 12px }
+.caprow .nd { font-weight: 700 }
+.caprow .px { font: 500 11px var(--f-data); color: var(--muted); white-space: nowrap }
+.stack { display: flex; height: 14px; background: var(--chip); border: 1px solid var(--line) }
+.stack > i { display: block; height: 100% }
+.stack .used { background: var(--accent) } .stack .over { background: var(--bad) }
+.dots { letter-spacing: 1px; color: var(--bad) }
+.capkey { display: flex; gap: 12px; font-size: 11px; color: var(--muted) }
+.capkey i { display: inline-block; width: 10px; height: 10px; vertical-align: -1px; margin-right: 4px; border: 1px solid var(--line) }
+
+/* tech race lanes */
+.race { display: flex; flex-direction: column; gap: 5px }
+.lane { display: grid; grid-template-columns: 6.6em minmax(0, 1fr); align-items: center; gap: 8px; font-size: 12px }
+.lane .who { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.lane.me .who { font-weight: 700 }
+.track { position: relative; height: 18px; border-bottom: 2px solid var(--line);
+  background: repeating-linear-gradient(90deg, transparent 0 calc(var(--step) - 1px), color-mix(in srgb, var(--line) 70%, transparent) calc(var(--step) - 1px) var(--step)) }
+.track .car { position: absolute; bottom: 1px; transform: translateX(-50%); font: 700 10px var(--f-data); padding: 0 4px; border-radius: 2px;
+  background: var(--chip); border: 1px solid var(--line); white-space: nowrap }
+.lane.me .car { background: var(--accent); color: var(--accent-ink); border-color: var(--accent) }
+.lane.ahead .car { background: color-mix(in srgb, var(--bad) 20%, var(--panel)); color: var(--bad); border-color: var(--bad) }
+.raceaxis { display: flex; justify-content: space-between; font: 10px var(--f-data); color: var(--muted); padding-left: calc(6.6em + 8px) }
+
+/* quarterly result */
+.pnl { display: flex; align-items: center; justify-content: space-between; gap: 10px }
+.pnl .big { font: 700 28px var(--f-data); line-height: 1.1 }
+.pnl .big small { font-size: 13px; font-weight: 500; margin-left: 4px }
+.pnl .lbl { font-size: 11px; color: var(--muted); letter-spacing: .06em }
+svg.spark { width: 120px; height: 36px; flex: 0 0 auto }
+details.pl summary { cursor: pointer; font-size: 12px; color: var(--muted) }
+details.pl[open] summary { margin-bottom: 6px }
+.rdpct { font: 700 22px var(--f-data) }
+
 /* dialogs */
 .overlay {
   position: fixed; inset: 0; z-index: 20; background: var(--overlay);
@@ -164,9 +235,10 @@ textarea { width: 100%; min-height: 120px; font: 11px var(--f-data); background:
   <header class="bar">
     <h1>晶圓戰爭<small>CHIPWAR 2026</small></h1>
     <div class="date num" id="date"></div>
-    <div class="kpis" id="kpis"></div>
+    <div class="gauges" id="kpis"></div>
     <div class="acts">
       <button class="primary" id="btn-next">下一季 ▶</button>
+      <button id="btn-mute" aria-label="音效開關">🔊</button>
       <button id="btn-lang" aria-label="切換事件語言">EN</button>
       <button id="btn-save">存檔</button>
       <button id="btn-load">讀檔</button>
@@ -177,8 +249,8 @@ textarea { width: 100%; min-height: 120px; font: 11px var(--f-data); background:
   <main class="grid">
     <div class="col">
       <section class="win"><h2>晶圓廠 <em id="fabsum"></em></h2><div class="body scroll" id="fabs"></div></section>
-      <section class="win"><h2>各製程產能 <em>K片/季 · 萬/片</em></h2><div class="body scroll" id="nodes"></div></section>
-      <section class="win"><h2>競爭對手</h2><div class="body" id="rivals"></div></section>
+      <section class="win"><h2>各製程產能 <em>已承諾 / 可接單</em></h2><div class="body scroll" id="nodes"></div></section>
+      <section class="win"><h2>製程競賽 <em>越右越先進</em></h2><div class="body" id="rivals"></div></section>
     </div>
     <div class="col">
       <section class="win"><h2>本季訂單 <button id="btn-acceptall">接受所有可交付訂單</button></h2><div class="body" id="offers"></div></section>
@@ -187,7 +259,7 @@ textarea { width: 100%; min-height: 120px; font: 11px var(--f-data); background:
       <section class="win"><h2>財務</h2><div class="body" id="finance"></div></section>
     </div>
     <div class="col col3">
-      <section class="win"><h2>上季報表 <em>億元</em></h2><div class="body" id="report"></div></section>
+      <section class="win"><h2>上季成績 <em>億元</em></h2><div class="body" id="report"></div></section>
       <section class="win"><h2>經營走勢 <em>億元</em></h2><div class="body" id="charts"></div></section>
       <section class="win"><h2>訊息</h2><div class="body"><div class="log" id="log"></div></div></section>
     </div>
@@ -211,6 +283,69 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = (n, d = 1) => (n ?? 0).toLocaleString("zh-TW", { minimumFractionDigits: d, maximumFractionDigits: d });
 const pct = (n, d = 0) => (n * 100).toFixed(d) + "%";
+
+/* 8-bit sound effects, synthesized with Web Audio (no files). The AudioContext is created on the
+   first user gesture; every call is guarded so a browser without audio just stays silent. */
+const SFX = (() => {
+  let ctx = null, muted = false;
+  try { muted = localStorage.getItem("chipwar.muted") === "1"; } catch (e) { muted = false; }
+  function ac() {
+    try {
+      if (!ctx) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; ctx = new C(); }
+      if (ctx.state === "suspended") ctx.resume();
+      return ctx;
+    } catch (e) { return null; }
+  }
+  function tone(freq, dur, { type = "square", vol = 0.05, at = 0, slide = null } = {}) {
+    const c = ac(); if (!c) return;
+    const t = c.currentTime + at, o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, t);
+    if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + dur);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + 0.02);
+  }
+  const seq = (notes, step, opt = {}) => notes.forEach((f, i) => f && tone(f, step * 0.9, { ...opt, at: (opt.at || 0) + i * step }));
+  const sounds = {
+    click: () => tone(1046, 0.035, { vol: 0.025 }),
+    accept: () => seq([784, 1175], 0.06),
+    research: () => seq([440, 587], 0.07, { type: "triangle", vol: 0.07 }),
+    unlock: () => { seq([523, 659, 784], 0.09); tone(1047, 0.35, { at: 0.27 }); },
+    build: () => { tone(98, 0.12, { type: "sawtooth", vol: 0.045 }); tone(82, 0.14, { type: "sawtooth", vol: 0.045, at: 0.14 }); },
+    fabdone: () => seq([392, 523, 659, 784], 0.08, { type: "triangle", vol: 0.08 }),
+    coin: () => { tone(988, 0.06); tone(1319, 0.22, { at: 0.06 }); },
+    tick: () => seq([330, 494], 0.05, { type: "triangle", vol: 0.06 }),
+    alert: () => seq([880, 0, 880, 0, 1175], 0.07, { vol: 0.045 }),
+    bad: () => tone(150, 0.32, { type: "sawtooth", vol: 0.05, slide: 70 }),
+    gameover: () => seq([523, 440, 349, 262, 196], 0.2, { type: "triangle", vol: 0.08 }),
+  };
+  return {
+    play(name, delay = 0) {
+      if (muted || !sounds[name]) return;
+      const go = () => { try { sounds[name](); } catch (e) { /* no audio */ } };
+      delay ? setTimeout(go, delay) : go();
+    },
+    get muted() { return muted; },
+    toggle() { muted = !muted; try { localStorage.setItem("chipwar.muted", muted ? "1" : "0"); } catch (e) { /* ignore */ } if (!muted) ac(); return muted; },
+  };
+})();
+
+/* Sound for what an action changed: the action itself, then news that arrived with it. */
+function feedback(kind, res, prev) {
+  if (!res) return;
+  if (!res.ok) { SFX.play("bad"); return; }
+  const sound = { accept: "accept", acceptall: "accept", research: res.result ? "unlock" : "research", build: "build",
+    loan: "coin", bond: "coin", offering: "coin", next: "tick" }[kind] || "click";
+  SFX.play(sound);
+  if (!prev) return;
+  const old = new Set(prev.messages), fresh = S.messages.filter(m => !old.has(m)).join("\n");
+  let at = 220;
+  const later = n => { SFX.play(n, at); at += 260; };
+  if (/研發突破/.test(fresh) && kind !== "research") later("unlock");
+  if (/完工/.test(fresh)) later("fabdone");
+  if (/訂單遭搶|資金缺口|緊急融資|退出|事故/.test(fresh) || (kind === "next" && S.last_report && S.last_report.net_income < 0)) later("bad");
+  if (S.game_over && !prev.game_over) later("gameover");
+  else if (S.pending_event && !prev.pending_event) later("alert");
+}
 
 function toast(msg, bad) { const t = $("toast"); t.textContent = msg || ""; t.className = "toast " + (bad ? "bad" : "good"); }
 
@@ -271,31 +406,19 @@ function autosave() {
 function render() {
   const c = S.company;
   $("date").textContent = S.date;
-  const kpi = (k, v, cls = "") => `<div class="kpi"><span>${k}</span><b class="${cls}">${v}</b></div>`;
-  $("kpis").innerHTML =
-    kpi("現金 億", fmt(c.cash), c.cash < 0 ? "bad" : "") + kpi("負債 億", fmt(c.debt)) +
-    kpi("客戶信任", fmt(c.trust, 0)) + kpi("股價 元", fmt(c.share_price, 2)) +
-    kpi("市值 億", fmt(c.market_cap, 0)) + kpi("我方持股", pct(c.stake, 1)) +
-    kpi("上市", c.listed ? "已上市" : "未上市") + kpi("最先進製程", esc(c.best_node));
+  $("kpis").innerHTML = hud(c);
   $("btn-lang").textContent = S.lang === "zh" ? "EN" : "中文";
+  $("btn-mute").textContent = SFX.muted ? "🔇" : "🔊";
   $("btn-next").disabled = !!S.pending_event || !!S.game_over;
 
   const opFabs = S.fabs.filter(f => f.operational).length;
   $("fabsum").textContent = `${opFabs} 座量產 · ${S.fabs.length - opFabs} 座建廠中`;
-  $("fabs").innerHTML = `<table><thead><tr><th>廠</th><th>製程</th><th class="n">K片/月</th><th class="n">良率</th><th>狀態</th></tr></thead><tbody>` +
-    S.fabs.map(f => `<tr><td>${esc(f.name)}</td><td>${esc(f.node)}</td><td class="n">${f.capacity}</td>
-      <td class="n">${pct(f.yield)}</td><td>${f.operational ? '<span class="pill">量產</span>' :
-      `<span class="pill build">建廠 ${f.quarters_left} 季</span>`}</td></tr>`).join("") + "</tbody></table>";
+  $("fabs").innerHTML = `<div class="fabgrid">${S.fabs.map(fabTile).join("")}</div>`;
 
-  $("nodes").innerHTML = `<table><thead><tr><th>製程</th><th class="n">產能</th><th class="n">已承諾</th><th class="n">市價</th><th class="n">對手</th></tr></thead><tbody>` +
-    S.nodes.map(n => `<tr><td>${esc(n.node)}</td><td class="n">${fmt(n.capacity)}</td>
-      <td class="n ${n.committed > n.capacity + 1e-6 ? "bad" : ""}">${fmt(n.committed)}</td>
-      <td class="n">${fmt(n.price, 1)}</td><td class="n" title="${esc(n.rivals.join("、"))}">${n.rivals.length || "獨佔"}</td></tr>`).join("") +
-    "</tbody></table>";
+  $("nodes").innerHTML = S.nodes.map(capRow).join("") +
+    '<div class="capkey"><span><i style="background:var(--accent)"></i>已承諾</span><span><i style="background:var(--chip)"></i>可接單</span><span><i style="background:var(--bad)"></i>超接</span><span class="dots">●</span>對手</div>';
 
-  $("rivals").innerHTML = S.rivals.length
-    ? `<div class="chips">${S.rivals.map(r => `<span class="pill ${r.ahead ? "ahead" : ""}">${esc(r.name)} ${esc(r.node)}${r.ahead ? " ▲領先" : ""}</span>`).join("")}</div>`
-    : '<p class="muted">目前尚無對手投入晶圓代工。</p>';
+  $("rivals").innerHTML = race();
 
   $("btn-acceptall").disabled = !S.offers.some(o => o.fits);
   $("offers").innerHTML = S.offers.length ? S.offers.map(o => `
@@ -307,9 +430,10 @@ function render() {
 
   const rd = S.research;
   $("rd").innerHTML = rd ? `
-    <div class="row"><b>${esc(rd.node)}</b><span class="muted">歷史量產 ${rd.year} 年${rd.year > S.year ? "（提早研發，成本加成）" : ""}</span></div>
-    <div class="meter" aria-label="研發進度"><i style="width:${Math.min(100, rd.progress / rd.cost * 100)}%"></i></div>
-    <div class="row num"><span>${fmt(rd.progress)} / ${fmt(rd.cost)} 億</span></div>
+    <div class="row"><span class="rdpct">${Math.floor(Math.min(100, rd.progress / rd.cost * 100))}%</span><b>→ ${esc(rd.node)}</b>
+      <span class="muted">歷史量產 ${rd.year} 年${rd.year > S.year ? "（提早研發，成本加成）" : ""}</span></div>
+    <div class="mbar tall" title="${fmt(rd.progress)} / ${fmt(rd.cost)} 億" aria-label="研發進度"><i style="width:${Math.min(100, rd.progress / rd.cost * 100)}%"></i></div>
+    <div class="row muted num"><span>${fmt(rd.progress, 0)} / ${fmt(rd.cost, 0)} 億</span></div>
     <div class="row"><label for="rd-amt">投入</label><input type="number" id="rd-amt" min="1" step="10" value="${Math.max(1, Math.round(Math.min(c.cash, rd.cost - rd.progress)))}"> 億
       <button id="btn-rd">投入研發</button></div>` : '<p>已掌握最先進製程。</p>';
 
@@ -337,11 +461,11 @@ function render() {
     }</tbody></table></div>` : ""}`;
 
   const r = S.last_report;
-  $("report").innerHTML = r ? `<div class="report">${[
+  $("report").innerHTML = r ? pnl(r) + `<details class="pl"><summary>明細</summary><div class="report">${[
       ["營收", r.revenue], ["其中現貨", r.spot], ["違約金", -r.penalty], ["營運費", -r.opex], ["人事費", -r.payroll],
       ["利息", -r.interest], ["研發", -r.rd], ["折舊", -r.depreciation], ["股利", -r.dividend], ["稼動率", null]]
       .map(([k, v]) => `<div><span class="muted">${k}</span><b>${v === null ? pct(r.utilization) : fmt(v)}</b></div>`).join("")}
-      </div><div class="row"><span class="muted">本季淨利</span><b class="num ${r.net_income >= 0 ? "good" : "bad"}">${fmt(r.net_income)} 億</b></div>`
+      </div></details>`
     : '<p class="muted">按「下一季」結算後，這裡會顯示損益。</p>';
 
   $("charts").innerHTML = charts(S.history);
@@ -350,6 +474,92 @@ function render() {
   if (S.game_over) showGameOver();
   else if (S.pending_event) showEvent(S.pending_event);
   else if ($("dialog").dataset.kind === "event") closeModal();
+}
+
+function gauge(label, value, frac, cls = "", title = "") {
+  const w = Math.max(0, Math.min(100, frac * 100));
+  return `<div class="g" title="${esc(title)}"><div class="lab"><span>${label}</span><b>${value}</b></div>
+    <div class="gbar ${cls}"><i style="width:${w}%"></i></div></div>`;
+}
+
+function hud(c) {
+  const f = S.finance, fabCost = S.build.cost;
+  const fabs = c.cash / fabCost;
+  const cashTxt = c.cash < 0 ? `<span class="down">${fmt(c.cash, 0)}</span>` : fmt(c.cash, 0);
+  const debtCap = Math.max(1, c.debt + f.bank_available + (c.listed ? f.bond_capacity : 0));   // debt vs total borrowing room
+  const debtFrac = c.debt / debtCap;
+  const trustCls = c.trust >= 60 ? "good" : c.trust >= 30 ? "warn" : "bad";
+  const h = S.history, prev = h.length >= 2 ? h[h.length - 2].share_price : null;
+  const arrow = prev == null ? "" : c.share_price > prev * 1.001 ? '<span class="up">▲</span>' : c.share_price < prev * 0.999 ? '<span class="down">▼</span>' : "－";
+  return [
+    gauge("現金 億", cashTxt, fabs, c.cash < fabCost * 0.25 ? "bad" : fabs >= 1 ? "good" : "warn",
+      `現金 ${fmt(c.cash)} 億；新廠造價 ${fmt(fabCost, 0)} 億（滿格 = 夠蓋一座新廠）`),
+    gauge("負債 億", fmt(c.debt, 0), debtFrac, debtFrac > 0.75 ? "bad" : debtFrac > 0.45 ? "warn" : "good",
+      `負債 ${fmt(c.debt)} 億；銀行剩餘額度 ${fmt(f.bank_available)} 億`),
+    gauge("客戶信任", fmt(c.trust, 0), c.trust / 100, trustCls, "0–100；越高訂單越多、搶單勝率越高"),
+    `<div class="g" title="股價 ${fmt(c.share_price, 2)} 元；市值 ${fmt(c.market_cap, 0)} 億"><div class="lab"><span>股價 / 市值</span></div>
+      <div class="gbig">${arrow} ${fmt(c.share_price, 1)}<small style="font-size:11px;opacity:.75"> 元 · ${fmt(c.market_cap, 0)} 億</small></div></div>`,
+    `<div class="g inline" title="我方持股 ${pct(c.stake, 1)}"><div class="pie" style="--p:${(c.stake * 100).toFixed(1)}"></div>
+      <div class="lab"><span>持股 · ${c.listed ? "已上市" : "未上市"}</span><b>${pct(c.stake, 0)}</b></div></div>`,
+    `<div class="g" title="目前最先進製程"><div class="lab"><span>最先進製程</span></div><div class="gbig">${esc(c.best_node)}</div></div>`,
+  ].join("");
+}
+
+function fabTile(f) {
+  if (!f.operational) {
+    const done = f.build_total - f.quarters_left;
+    const segs = Array.from({ length: f.build_total }, (_, i) => `<i class="${i < done ? "on" : ""}"></i>`).join("");
+    return `<div class="fab building" title="${esc(f.name)}：建廠中，還要 ${f.quarters_left} 季">
+      <div class="top"><span class="node">${esc(f.node)}</span><span class="nm">${esc(f.name)}</span></div>
+      <div class="segs">${segs}</div><div class="sub"><span>建廠中</span><span>剩 ${f.quarters_left} 季</span></div></div>`;
+  }
+  const cls = f.yield >= 0.8 ? "good" : f.yield >= 0.55 ? "warn" : "bad";
+  return `<div class="fab" title="${esc(f.name)}：${f.capacity}K 片/月，良率 ${pct(f.yield, 1)}">
+    <div class="top"><span class="node">${esc(f.node)}</span><span class="nm">${esc(f.name)}</span></div>
+    <div class="mbar ${cls}"><i style="width:${f.yield * 100}%"></i></div>
+    <div class="sub"><span>良率 ${pct(f.yield)}</span><span>${f.capacity}K/月</span></div></div>`;
+}
+
+function capRow(n) {
+  const cap = Math.max(n.capacity, n.committed, 1e-9);
+  const used = Math.min(n.committed, n.capacity), over = Math.max(0, n.committed - n.capacity);
+  const dots = n.rivals.length ? `<span class="dots" title="${esc(n.rivals.join("、"))}">${"●".repeat(Math.min(6, n.rivals.length))}</span>` : '<span class="good" title="無對手">獨佔</span>';
+  return `<div class="caprow" title="${esc(n.node)}：產能 ${fmt(n.capacity)}K 片/季，已承諾 ${fmt(n.committed)}K 片，市價 ${fmt(n.price, 1)} 萬/片">
+    <span class="nd">${esc(n.node)}</span>
+    <div class="stack"><i class="used" style="width:${used / cap * 100}%"></i>${over ? `<i class="over" style="width:${over / cap * 100}%"></i>` : ""}</div>
+    <span class="px">${fmt(n.price, 1)}萬 ${dots}</span></div>`;
+}
+
+function race() {
+  const order = S.node_order, N = order.length - 1;
+  const lanes = [{ name: S.company.name, idx: S.best_index, me: true }]
+    .concat(S.rivals.map(r => ({ name: r.name, idx: r.index, ahead: r.ahead })));
+  const pos = i => (i / N) * 100;
+  const rows = lanes.map(l => `<div class="lane ${l.me ? "me" : ""} ${l.ahead ? "ahead" : ""}">
+      <span class="who" title="${esc(l.name)}">${esc(l.name)}</span>
+      <div class="track" style="--step:${100 / N}%"><span class="car" style="left:clamp(14px, ${pos(l.idx)}%, calc(100% - 14px))">${esc(order[l.idx])}${l.ahead ? " ▲" : ""}</span></div></div>`).join("");
+  const note = S.rivals.length ? "" : '<p class="muted">目前尚無對手投入晶圓代工。</p>';
+  return `<div class="race">${rows}</div><div class="raceaxis"><span>${esc(order[0])}</span><span>${esc(order[N])}</span></div>${note}`;
+}
+
+function spark(values) {
+  const v = values.slice(-12); if (v.length < 2) return "";
+  const W = 120, H = 36, lo = Math.min(0, ...v), hi = Math.max(0.001, ...v);
+  const x = i => 2 + (W - 4) * i / (v.length - 1), y = val => 3 + (H - 6) * (1 - (val - lo) / (hi - lo || 1));
+  const pts = v.map((val, i) => `${x(i).toFixed(1)},${y(val).toFixed(1)}`).join(" ");
+  const last = v[v.length - 1];
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" role="img" aria-label="近 ${v.length} 季淨利走勢">
+    <line x1="2" x2="${W - 2}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)" stroke-dasharray="2 2"/>
+    <polyline points="${pts}" fill="none" stroke="${last >= 0 ? "var(--good)" : "var(--bad)"}" stroke-width="1.8"/>
+    <circle cx="${x(v.length - 1)}" cy="${y(last)}" r="2.6" fill="${last >= 0 ? "var(--good)" : "var(--bad)"}"/></svg>`;
+}
+
+function pnl(r) {
+  const up = r.net_income >= 0;
+  return `<div class="pnl"><div><div class="lbl">本季淨利</div>
+    <div class="big ${up ? "good" : "bad"}">${up ? "▲" : "▼"} ${fmt(Math.abs(r.net_income), 0)}<small>億</small></div>
+    <div class="lbl">營收 ${fmt(r.revenue, 0)} 億 · 稼動率 ${pct(r.utilization)}</div></div>
+    ${spark(S.history.map(h => h.net_income))}</div>`;
 }
 
 function lineChart(series, h = 120) {
@@ -427,15 +637,21 @@ function showNew() {
 document.addEventListener("click", async ev => {
   const t = ev.target.closest("button"); if (!t || t.disabled) return;
   const num = id => Number($(id).value);
-  if (t.id === "btn-next") { const r = act("next_quarter"); if (r && r.ok) toast(`${S.date} 開始。`); }
-  else if (t.id === "btn-acceptall") { const r = act("accept_all"); if (r && r.ok) toast(`接下 ${r.result} 張訂單。`); }
-  else if (t.dataset.accept !== undefined) { const r = act("accept", Number(t.dataset.accept)); if (r && r.ok) toast("已接單。"); }
-  else if (t.id === "btn-rd") { const r = act("research", num("rd-amt")); if (r && r.ok) toast(r.result ? "研發完成，可建新廠！" : "已投入研發。"); }
-  else if (t.id === "btn-build") { const r = act("build_fab"); if (r && r.ok) toast("新廠動工。"); }
-  else if (t.id === "btn-loan") { const r = act("loan", num("fin-amt")); if (r && r.ok) toast("已借款。"); }
-  else if (t.id === "btn-bond") { const r = act("bond", num("fin-amt")); if (r && r.ok) toast("公司債發行完成。"); }
-  else if (t.id === "btn-offer") { const r = act("offering", num("fin-pct")); if (r && r.ok) toast(`募得 ${fmt(r.result)} 億。`); }
-  else if (t.dataset.choice !== undefined) { closeModal(); act("resolve", Number(t.dataset.choice)); }
+  const prev = S;
+  const run = (kind, fn, ...args) => { const r = act(fn, ...args); feedback(kind, r, prev); return r; };
+  if (t.id === "btn-mute") { SFX.toggle(); $("btn-mute").textContent = SFX.muted ? "🔇" : "🔊"; SFX.play("click"); return; }
+  const isAction = ["btn-next", "btn-acceptall", "btn-rd", "btn-build", "btn-loan", "btn-bond", "btn-offer"].includes(t.id)
+    || t.dataset.accept !== undefined || t.dataset.choice !== undefined;
+  if (!isAction) SFX.play("click");
+  if (t.id === "btn-next") { const r = run("next", "next_quarter"); if (r && r.ok) toast(`${S.date} 開始。`); }
+  else if (t.id === "btn-acceptall") { const r = run("acceptall", "accept_all"); if (r && r.ok) toast(`接下 ${r.result} 張訂單。`); }
+  else if (t.dataset.accept !== undefined) { const r = run("accept", "accept", Number(t.dataset.accept)); if (r && r.ok) toast("已接單。"); }
+  else if (t.id === "btn-rd") { const r = run("research", "research", num("rd-amt")); if (r && r.ok) toast(r.result ? "研發完成，可建新廠！" : "已投入研發。"); }
+  else if (t.id === "btn-build") { const r = run("build", "build_fab"); if (r && r.ok) toast("新廠動工。"); }
+  else if (t.id === "btn-loan") { const r = run("loan", "loan", num("fin-amt")); if (r && r.ok) toast("已借款。"); }
+  else if (t.id === "btn-bond") { const r = run("bond", "bond", num("fin-amt")); if (r && r.ok) toast("公司債發行完成。"); }
+  else if (t.id === "btn-offer") { const r = run("offering", "offering", num("fin-pct")); if (r && r.ok) toast(`募得 ${fmt(r.result)} 億。`); }
+  else if (t.dataset.choice !== undefined) { closeModal(); run("resolve", "resolve", Number(t.dataset.choice)); }
   else if (t.id === "btn-lang") { act("set_lang", S.lang === "zh" ? "en" : "zh"); }
   else if (t.id === "btn-save") showSave();
   else if (t.id === "btn-load") showLoad();

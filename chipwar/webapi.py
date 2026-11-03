@@ -51,13 +51,16 @@ def state() -> dict:
                     "share_price": _r(co.share_price, 2), "stake": _r(co.stake, 4), "listed": co.listed,
                     "market_cap": _r(co.share_price * co.shares_total, 0), "best_node": best},
         "fabs": [{"name": x.name, "node": x.node, "capacity": x.capacity, "yield": _r(x.yield_rate, 3),
-                  "operational": x.operational, "quarters_left": x.quarters_to_complete} for x in co.fabs],
+                  "operational": x.operational, "quarters_left": x.quarters_to_complete,
+                  "build_total": g.tech_tree[x.node].build_quarters} for x in co.fabs],
+        "node_order": g.node_order,
         "contracts": [{"client": c.client_name, "node": c.tech_node, "wafers": c.wafers_per_quarter,
                        "price": c.price_per_wafer, "quarters_left": c.quarters_left} for c in co.contracts],
         "nodes": nodes,
-        "rivals": [{"name": r.name, "node": r.node, "ahead": bool(r.node and g.node_order.index(r.node) >
-                                                                 g.node_order.index(best))}
+        "rivals": [{"name": r.name, "node": r.node, "index": g.node_order.index(r.node),
+                    "ahead": bool(r.node and g.node_order.index(r.node) > g.node_order.index(best))}
                    for r in g.rivals if r.node],
+        "best_index": g.node_order.index(best),
         "offers": [{"index": i, "client": o.client_name, "node": o.tech_node, "wafers": o.wafers_per_quarter,
                     "price": o.price_per_wafer, "quarters": o.quarters_left,
                     "fits": o.wafers_per_quarter <= free.get(o.tech_node, 0) + 1e-9}
@@ -70,6 +73,8 @@ def state() -> dict:
                   "capacity": g.tech_tree[best].fab_capacity},
         "finance": {
             "bank_available": _r(finance.bank_credit_available(g), 1),
+            "credit_limit": _r(finance.bank_credit_available(g) + sum(
+                l.principal for l in co.loans if l.kind in ("bank", "emergency")), 1),
             "bank_rate": _r(finance.loan_rate(g, "bank"), 4),
             "bond_capacity": _r(finance.bond_capacity(g), 1) if co.listed else 0,
             "bond_rate": _r(finance.loan_rate(g, "bond"), 4), "bond_min": f["bond_min"],
@@ -81,7 +86,8 @@ def state() -> dict:
         },
         "pending_event": pe,
         "history": [{"date": h["date"], "revenue": _r(h["revenue"], 1), "net_income": _r(h["net_income"], 1),
-                     "market_cap": _r(h.get("market_cap", 0.0), 0), "cash": _r(h["cash"], 1)}
+                     "market_cap": _r(h.get("market_cap", 0.0), 0), "cash": _r(h["cash"], 1),
+                     "share_price": _r(h.get("share_price", 0.0), 2)}
                     for h in g.history],
         "last_report": LAST_REPORT or ({k: _r(v, 2) for k, v in g.history[-1].items()} if g.history else None),
         "messages": g.messages[-40:],
