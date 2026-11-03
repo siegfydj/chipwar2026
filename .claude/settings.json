@@ -1,0 +1,6 @@
+{
+  "extraKnownMarketplaces": {
+    "claude-usage-meter": { "source": { "source": "github", "repo": "siegfydj/claude-usage-meter" } }
+  },
+  "enabledPlugins": { "usage-meter@claude-usage-meter": true }
+}
