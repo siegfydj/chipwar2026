@@ -61,7 +61,7 @@ and if a rival is ahead of your best node, leading-edge clients discount you (×
 ### Balance status (market model v2, competent bot, 50 seeds)
 | Target | Now |
 |---|---|
-| Bankruptcy 5–15% | **12%** ✅ |
+| Bankruptcy 5–15% | **12%** ✅ (with 15 random events, wafer prices re-centred ×1.035) |
 | 7nm reached 2017–2020 | **2019** ✅ (28nm: 2011, matches history) |
 | No late-game cash snowball | survivors' median cash 29.5k 億 (was 125k) ✅ |
 | First profitable year 1989–91 | 1987 ❌ (low priority) |

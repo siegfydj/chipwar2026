@@ -21,7 +21,7 @@
         "client_name": "Texas Instruments",
         "tech_node": "2um",
         "wafers_per_quarter": 5,
-        "price_per_wafer": 7.7,
+        "price_per_wafer": 8.0,
         "quarters_left": 4
       }
     ]

@@ -1,0 +1,225 @@
+{
+ "_why": "Claude review of Gemini random events: logic fixes + chance x0.6 (sum was ~0.57/quarter).",
+ "rand_customer_bankruptcy": {
+  "trigger": {
+   "chance": 0.018
+  }
+ },
+ "rand_equipment_delay": {
+  "trigger": {
+   "chance": 0.024
+  }
+ },
+ "rand_engineer_poaching": {
+  "trigger": {
+   "chance": 0.03
+  }
+ },
+ "rand_power_outage": {
+  "trigger": {
+   "chance": 0.018
+  }
+ },
+ "rand_chemical_shortage": {
+  "trigger": {
+   "chance": 0.024
+  }
+ },
+ "rand_patent_lawsuit": {
+  "trigger": {
+   "chance": 0.018
+  }
+ },
+ "rand_union_dispute": {
+  "trigger": {
+   "chance": 0.018
+  }
+ },
+ "rand_subsidy_offer": {
+  "trigger": {
+   "chance": 0.024
+  }
+ },
+ "rand_raise_request": {
+  "trigger": {
+   "chance": 0.024
+  }
+ },
+ "rand_wafer_spike": {
+  "trigger": {
+   "chance": 0.024
+  },
+  "effects": [
+   {
+    "path": "market.price_mult",
+    "op": "mul",
+    "value": 0.93,
+    "duration": 4
+   }
+  ],
+  "choices": [
+   {
+    "label": "被動吸收成本減少利潤",
+    "effects": [],
+    "result": "毛利率受到原物料漲價短暫壓縮。"
+   },
+   {
+    "label": "提前簽訂長期合約鎖定料源（-30億）",
+    "effects": [
+     {
+      "path": "company.cash",
+      "op": "add",
+      "value": -30
+     },
+     {
+      "path": "market.price_mult",
+      "op": "mul",
+      "value": 1.07,
+      "duration": 4
+     },
+     {
+      "path": "company.trust",
+      "op": "add",
+      "value": 3
+     }
+    ],
+    "result": "成功確保低價料源不斷鏈，毛利表現優於同業。",
+    "requires": [
+     {
+      "path": "company.cash",
+      "op": ">=",
+      "value": 30
+     }
+    ]
+   }
+  ]
+ },
+ "rand_double_booking": {
+  "trigger": {
+   "chance": 0.024
+  },
+  "choices": [
+   {
+    "label": "照單全收全力擴大生產",
+    "effects": [
+     {
+      "path": "market.demand_mult",
+      "op": "mul",
+      "value": 0.8,
+      "duration": 8
+     }
+    ],
+    "result": "短期營收大增，但隨後泡沫破裂面臨客戶大規模砍單。"
+   },
+   {
+    "label": "嚴格審核實際終端需求",
+    "effects": [
+     {
+      "path": "company.trust",
+      "op": "add",
+      "value": 6
+     }
+    ],
+    "result": "看清市場虛假繁榮，避開了後續嚴重的庫存崩盤危機。"
+   }
+  ]
+ },
+ "rand_quality_escape": {
+  "trigger": {
+   "chance": 0.018
+  }
+ },
+ "rand_rival_price_cut": {
+  "trigger": {
+   "chance": 0.024
+  },
+  "choices": [
+   {
+    "label": "跟進降價防守市佔率",
+    "effects": [
+     {
+      "path": "market.price_mult",
+      "op": "mul",
+      "value": 0.95,
+      "duration": 4
+     },
+     {
+      "path": "market.demand_mult",
+      "op": "mul",
+      "value": 1.1,
+      "duration": 4
+     }
+    ],
+    "result": "保住訂單但毛利率遭到侵蝕。"
+   },
+   {
+    "label": "堅持品質與服務拒絕降價",
+    "effects": [
+     {
+      "path": "company.trust",
+      "op": "add",
+      "value": 5
+     },
+     {
+      "path": "market.demand_mult",
+      "op": "mul",
+      "value": 0.92,
+      "duration": 4
+     }
+    ],
+    "result": "短暫流失部分低端訂單，但維持了高毛利與品牌尊嚴。"
+   }
+  ]
+ },
+ "rand_tax_incentive": {
+  "trigger": {
+   "chance": 0.024
+  },
+  "choices": [
+   {
+    "label": "照常申報享有基本減免（+15億）",
+    "effects": [
+     {
+      "path": "company.cash",
+      "op": "add",
+      "value": 15
+     }
+    ],
+    "result": "順利節省部分稅負，提升稅後淨利。"
+   },
+   {
+    "label": "加碼研發極大化抵減（-20億，抵減+25億）",
+    "effects": [
+     {
+      "path": "company.cash",
+      "op": "add",
+      "value": -20
+     },
+     {
+      "path": "company.cash",
+      "op": "add",
+      "value": 25
+     },
+     {
+      "path": "company.yield_all",
+      "op": "add",
+      "value": 0.04
+     }
+    ],
+    "result": "藉由政策紅利大幅提升研發動能，技術與稅務雙贏。",
+    "requires": [
+     {
+      "path": "company.cash",
+      "op": ">=",
+      "value": 20
+     }
+    ]
+   }
+  ]
+ },
+ "rand_green_mandate": {
+  "trigger": {
+   "chance": 0.024
+  }
+ }
+}
