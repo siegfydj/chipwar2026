@@ -75,8 +75,12 @@ def finance_menu(g: SemiconductorEngine):
 
 
 def main():
-    seed = int(sys.argv[1]) if len(sys.argv) > 1 else None
-    g = SemiconductorEngine(seed=seed)
+    import argparse
+    ap = argparse.ArgumentParser(prog="python -m chipwar")
+    ap.add_argument("seed", nargs="?", type=int)
+    ap.add_argument("--lang", default="zh", help="event text language: zh (default) or en")
+    a = ap.parse_args()
+    g = SemiconductorEngine(seed=a.seed, lang=a.lang)
     while not g.game_over:
         if g.pending_event:
             handle_event(g)

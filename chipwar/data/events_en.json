@@ -1,0 +1,646 @@
+{
+ "tsmc_founded": {
+  "title": "Foundry Pioneered",
+  "text": "ITRI spin-off established in 1987, creating the pure-play foundry model.",
+  "choices": [
+   {
+    "label": "Commit to pure-play (-NT$1.0B)",
+    "result": "Refused to compete with clients, winning early trust from major IC designers."
+   },
+   {
+    "label": "Design own IC products",
+    "result": "Triggered client anxiety over IP theft, hindering early order acquisition."
+   }
+  ]
+ },
+ "intel_audit": {
+  "title": "Intel Quality Audit",
+  "text": "Intel dispatches inspectors to audit fab quality and yield control systems in 1988.",
+  "choices": [
+   {
+    "label": "Heavy QA upgrade (-NT$1.5B)",
+    "result": "Passed rigorous audit, establishing tier-1 foundry credibility."
+   },
+   {
+    "label": "Maintain current standards",
+    "result": "Failed to meet tier-1 demands, missing early high-end orders."
+   }
+  ]
+ },
+ "first_fab_prod": {
+  "title": "Fab 2 Mass Production",
+  "text": "First dedicated commercial wafer fab installed and initiated in Hsinchu.",
+  "choices": [
+   {
+    "label": "Aggressive expansion (-NT$2.5B)",
+    "result": "Capacity filled rapidly, establishing initial revenue scale."
+   },
+   {
+    "label": "Conservative operations",
+    "result": "Stable utilization, but slower growth momentum."
+   }
+  ]
+ },
+ "dram_slump": {
+  "title": "DRAM Market Slump",
+  "text": "Early 1990s global memory price crash drags competitors into price wars.",
+  "choices": [
+   {
+    "label": "Focus logic, avoid DRAM war",
+    "result": "Successfully dodged the DRAM bloodbath, focusing purely on logic."
+   },
+   {
+    "label": "Join low-price fight (-NT$3.0B)",
+    "result": "Sank into price war quagmire, straining company finances."
+   }
+  ]
+ },
+ "tech_transfer": {
+  "title": "Submicron Licensing",
+  "text": "Evaluate licensing submicron process technology from foreign firms.",
+  "choices": [
+   {
+    "label": "Heavy import investment (-NT$2.5B)",
+    "result": "Mastered submicron tech quickly, slashing R&D cycle time."
+   },
+   {
+    "label": "Rely on independent R&D",
+    "result": "R&D lagged behind, struggling with initial yield ramp."
+   }
+  ]
+ },
+ "umc_foundry_pivot": {
+  "title": "Rival Pivots to Foundry",
+  "text": "Main domestic competitor announces complete transition to pure-play foundry.",
+  "choices": [
+   {
+    "label": "Accelerate capacity (-NT$5.0B)",
+    "result": "Consolidated capacity scale and maintained market leadership."
+   },
+   {
+    "label": "Deepen client lock-in",
+    "result": "Secured customer base through superior service and yield."
+   }
+  ]
+ },
+ "capacity_expansion": {
+  "title": "Fab 3 Expansion",
+  "text": "Surging market demand in 1996 leads to severe capacity shortages.",
+  "choices": [
+   {
+    "label": "Debt-financed expansion (-NT$8.0B)",
+    "result": "Captured massive orders, driving revenue surge."
+   },
+   {
+    "label": "Conservative expansion (-NT$3.0B)",
+    "result": "Lower financial risk, but turned away excess orders."
+   }
+  ]
+ },
+ "asian_financial_crisis": {
+  "title": "Asian Financial Crisis",
+  "text": "1997 regional financial crisis causes severe capital and FX volatility.",
+  "choices": [
+   {
+    "label": "Maintain CapEx spending (-NT$6.0B)",
+    "result": "Counter-cyclical investment reaped post-crisis recovery dividends."
+   },
+   {
+    "label": "Freeze CapEx to hoard cash",
+    "result": "Safely weathered the storm, but tech progress stagnated."
+   }
+  ]
+ },
+ "0.25um_node": {
+  "title": "0.25µm Mass Production",
+  "text": "Scaling logic processes to 0.25µm node presents severe scaling hurdles.",
+  "choices": [
+   {
+    "label": "Import advanced tools (-NT$7.0B)",
+    "result": "Yield ramped smoothly, winning top comms IC customer trust."
+   },
+   {
+    "label": "Retrofit legacy equipment",
+    "result": "Lower cost but terrible yields, frustrating clients."
+   }
+  ]
+ },
+ "921_earthquake": {
+  "title": "921 Earthquake Impact",
+  "text": "1999 M7.3 earthquake strikes Taiwan, causing Hsinchu blackouts.",
+  "choices": [
+   {
+    "label": "Emergency repair & backup (-NT$4.0B)",
+    "result": "Rapid recovery demonstrated incredible resilience and reliability."
+   },
+   {
+    "label": "Wait for utility restoration",
+    "result": "Slow recovery led to client order penalties and switches."
+   }
+  ]
+ },
+ "umc_five_in_one": {
+  "title": "Rival 5-in-1 Merger",
+  "text": "Main competitor consolidates into a massive merged enterprise.",
+  "choices": [
+   {
+    "label": "Push global reach & R&D (-NT$9.0B)",
+    "result": "Fended off merger pressure, widening lead in tech and yield."
+   },
+   {
+    "label": "Maintain pure-play focus",
+    "result": "Kept steady pace, cementing core foundry value proposition."
+   }
+  ]
+ },
+ "dotcom_bust": {
+  "title": "Dot-Com Bubble Bust",
+  "text": "2001 tech bubble bursts, causing semiconductor demand collapse.",
+  "choices": [
+   {
+    "label": "Cut utilization & freeze hiring",
+    "result": "Effectively trimmed expenses and survived the winter."
+   },
+   {
+    "label": "Maintain R&D without layoffs (-NT$5.0B)",
+    "result": "Retained core talent, ready to surge upon recovery."
+   }
+  ]
+ },
+ "copper_lowk": {
+  "title": "Copper & Low-K Shift",
+  "text": "Industry paradigm shifts from aluminum to copper interconnects and low-k.",
+  "choices": [
+   {
+    "label": "In-house copper dev (-NT$10.0B)",
+    "result": "Conquered copper hurdles, boosting performance over rivals."
+   },
+   {
+    "label": "Stick to legacy aluminum",
+    "result": "Performance lagged behind; high-end clients bolted."
+   }
+  ]
+ },
+ "sars_outbreak": {
+  "title": "SARS Epidemic Crisis",
+  "text": "2003 spring SARS outbreak tests supply chain and fab biosecurity.",
+  "choices": [
+   {
+    "label": "Strict split-site quarantine (-NT$1.0B)",
+    "result": "Blocked virus spread, maintaining zero production interruption."
+   },
+   {
+    "label": "Standard hygiene measures",
+    "result": "Minor infections on-site temporarily dented efficiency."
+   }
+  ]
+ },
+ "immersion_litho": {
+  "title": "Immersion Litho Gamble",
+  "text": "Dry litho hits physics limits; immersion lithography becomes a high-stakes bet.",
+  "choices": [
+   {
+    "label": "Pioneering immersion bet (-NT$12.0B)",
+    "result": "Smashed dry limits, successfully pushing nodes to 65/40nm."
+   },
+   {
+    "label": "Wait for dry 157nm limits",
+    "result": "Misjudged tech roadmap, causing severe R&D delays."
+   }
+  ]
+ },
+ "65nm_competition": {
+  "title": "65nm Production Battle",
+  "text": "65nm enters fierce mass production with extreme client yield demands.",
+  "choices": [
+   {
+    "label": "Heavy yield optimization (-NT$15.0B)",
+    "result": "Outperformed rival yields, attracting early mobile chip orders."
+   },
+   {
+    "label": "Standard R&D budget",
+    "result": "Slower yield ramp; lost some high-end orders."
+   }
+  ]
+ },
+ "founder_retirement": {
+  "title": "Founder Steps Down",
+  "text": "Founder steps down as CEO, handing over to co-CEOs.",
+  "choices": [
+   {
+    "label": "Establish dual-CEO system",
+    "result": "Smooth transition, keeping expansion and R&D on track."
+   },
+   {
+    "label": "Major organizational shakeup",
+    "result": "Internal strategy confusion caused customer jitters."
+   }
+  ]
+ },
+ "40nm_ramp": {
+  "title": "40nm Yield Pain",
+  "text": "Initial yield ramp for 40nm process faces severe roadblocks.",
+  "choices": [
+   {
+    "label": "Taskforce debug blitz (-NT$18.0B)",
+    "result": "Overcame 40nm yield hurdles, earning deep client trust."
+   },
+   {
+    "label": "Let yields ramp naturally",
+    "result": "Yields lagged; clients switched to alternative suppliers."
+   }
+  ]
+ },
+ "global_financial_crisis": {
+  "title": "Global Financial Crisis",
+  "text": "2008 Lehman collapse freezes semiconductor orders worldwide.",
+  "choices": [
+   {
+    "label": "Protect R&D and CapEx (-NT$20.0B)",
+    "result": "Showed financial muscle, reaping smartphone boom post-crisis."
+   },
+   {
+    "label": "Furloughs & deep CapEx cuts",
+    "result": "Protected short-term cash, but crippled talent and capacity."
+   }
+  ]
+ },
+ "founder_returns": {
+  "title": "Founder Returns as CEO",
+  "text": "Facing industry shifts, founder returns to frontlines as CEO.",
+  "choices": [
+   {
+    "label": "Double down on mobile & R&D (-NT$25.0B)",
+    "result": "Precise mobile bet kicked off golden decade of growth."
+   },
+   {
+    "label": "Maintain conservative status quo",
+    "result": "Missed early explosive smartphone opportunities."
+   }
+  ]
+ },
+ "28nm_battle": {
+  "title": "28nm Gate Battle",
+  "text": "28nm generation arrives; choice between Gate-Last and Gate-First.",
+  "choices": [
+   {
+    "label": "Firmly bet on Gate-Last (-NT$30.0B)",
+    "result": "Nailed mainstream tech; 28nm became a legendary cash cow."
+   },
+   {
+    "label": "Choose mainstream Gate-First",
+    "result": "Yields struggled; all orders lost to rival."
+   }
+  ]
+ },
+ "tohoku_quake": {
+  "title": "Tōhoku Quake Supply Shock",
+  "text": "2011 Japan earthquake threatens key chemical and silicon wafer supply.",
+  "choices": [
+   {
+    "label": "Dual-source backup procurement (-NT$5.0B)",
+    "result": "Successfully diversified material risks with zero downtime."
+   },
+   {
+    "label": "Rely on single Japanese supplier",
+    "result": "Material shortages dragged down fab utilization rates."
+   }
+  ]
+ },
+ "euv_consortium": {
+  "title": "EUV Consortium Investment",
+  "text": "Massive EUV R&D costs prompt decision to join equipment vendor consortium.",
+  "choices": [
+   {
+    "label": "Heavy capital contribution (-NT$25.0B)",
+    "result": "Secured early EUV R&D leadership for advanced nodes."
+   },
+   {
+    "label": "Adopt wait-and-see stance",
+    "result": "Fell behind in equipment queue, delaying advanced roadmap."
+   }
+  ]
+ },
+ "finfet_transition": {
+  "title": "FinFET Transition",
+  "text": "Planar transistors hit limits; 16/14nm shifts entirely to FinFET.",
+  "choices": [
+   {
+    "label": "Dual-track aggressive FinFET (-NT$40.0B)",
+    "result": "Successfully mass-produced FinFET, shaking off competitors."
+   },
+   {
+    "label": "Extend planar node lifespan",
+    "result": "PPA badly lagged; high-end customers fled entirely."
+   }
+  ]
+ },
+ "apple_a8_order": {
+  "title": "Flagship Monopoly Order",
+  "text": "Critical battle to secure exclusive foundry supply for flagship APs.",
+  "choices": [
+   {
+    "label": "Massive capacity & yield pledge (-NT$50.0B)",
+    "result": "Captured exclusive flagship orders, exploding revenue and cash."
+   },
+   {
+    "label": "Conservative bidding for split share",
+    "result": "Secured only a fraction; watched rival grow."
+   }
+  ]
+ },
+ "info_packaging": {
+  "title": "InFO Packaging Breakthrough",
+  "text": "Launching InFO wafer-level packaging to meet mobile thinning demands.",
+  "choices": [
+   {
+    "label": "Large-scale packaging lines (-NT$35.0B)",
+    "result": "Pioneered turnkey foundry-packaging, binding top clients."
+   },
+   {
+    "label": "Outsource to traditional OSATs",
+    "result": "Lost packaging control; profits eroded by OSAT rivals."
+   }
+  ]
+ },
+ "7nm_race": {
+  "title": "7nm Deathmatch",
+  "text": "7nm enters decisive battle; early EUV adoption is the pivot.",
+  "choices": [
+   {
+    "label": "Dual track (DUV first, EUV next) (-NT$60.0B)",
+    "result": "7nm triumphed, leaving rivals far behind and locking leadership."
+   },
+   {
+    "label": "Gamble on pure EUV direct ramp",
+    "result": "Immature tools delayed production; orders slipped away."
+   }
+  ]
+ },
+ "euv_mass_production": {
+  "title": "EUV Mass Production Year",
+  "text": "EUV lithography officially enters large-scale commercial volume production.",
+  "choices": [
+   {
+    "label": "Massive EUV tool procurement (-NT$80.0B)",
+    "result": "Unrivaled EUV volume production cemented status as tech titan."
+   },
+   {
+    "label": "Stick to immersion DUV multi-patterning",
+    "result": "Excessive masks spiked costs; yields hit bottlenecks."
+   }
+  ]
+ },
+ "cryptomining_bust": {
+  "title": "Crypto Mining Crash",
+  "text": "2018 crypto bubble bursts; high-end GPU and mining IC orders freeze.",
+  "choices": [
+   {
+    "label": "Pivot capacity to 5G & HPC (-NT$20.0B)",
+    "result": "Absorbed idle capacity, minimized shock, and pivoted to 5G."
+   },
+   {
+    "label": "Passive cuts, absorb idle losses (-NT$8.0B)",
+    "result": "Utilization plunged; financial profits took a major hit."
+   }
+  ]
+ },
+ "huawei_export_ban": {
+  "title": "Geopolitical Export Ban",
+  "text": "US imposes strict export controls on key clients amid trade tensions.",
+  "choices": [
+   {
+    "label": "Strict compliance, backfill capacity",
+    "result": "Demonstrated compliance; other giants quickly filled advanced slots."
+   },
+   {
+    "label": "Seek gray-market loopholes",
+    "result": "Triggered severe trade sanctions, destroying reputation and stock."
+   }
+  ]
+ },
+ "arizona_fab_plan": {
+  "title": "Arizona Fab Investment",
+  "text": "Geopolitical pressures prompt decision to build advanced fab in Arizona.",
+  "choices": [
+   {
+    "label": "High cost overseas push (-NT$100.0B)",
+    "result": "Met geopolitical strategy demands, winning US trust and support."
+   },
+   {
+    "label": "Decline overseas, stay in Taiwan",
+    "result": "Faced immense geopolitical pressure; international orders soured."
+   }
+  ]
+ },
+ "drought_crisis": {
+  "title": "Historic Drought & Water Crisis",
+  "text": "Taiwan faces severe drought; science parks face strict industrial water rationing.",
+  "choices": [
+   {
+    "label": "Water trucks & recycling push (-NT$15.0B)",
+    "result": "Flawless water trucking and recycling insulated output entirely."
+   },
+   {
+    "label": "Passive compliance with cuts",
+    "result": "Forced output curtailment sparked supply anxiety among clients."
+   }
+  ]
+ },
+ "chips_act_subsidies": {
+  "title": "CHIPS Act & Global Fabs",
+  "text": "US, EU, and Japan launch massive subsidy acts inviting local foundry builds.",
+  "choices": [
+   {
+    "label": "US/JP/EU expansion & subsidies (-NT$120.0B)",
+    "result": "Secured local subsidies and government backing, sealing supremacy."
+   },
+   {
+    "label": "Keep expansion strictly in Taiwan",
+    "result": "Saved overseas losses, but faced severe trade protection walls."
+   }
+  ]
+ },
+ "inventory_correction": {
+  "title": "Inventory Correction",
+  "text": "Consumer electronics demand collapses; clients launch massive inventory correction.",
+  "choices": [
+   {
+    "label": "Absorb utilization drop, hold price (-NT$10.0B)",
+    "result": "Showed pricing power and financial strength, avoiding price wars."
+   },
+   {
+    "label": "Slash prices to clear inventory",
+    "result": "Triggered price war domino effect, crashing gross margins."
+   }
+  ]
+ },
+ "ai_cowos_boom": {
+  "title": "AI & CoWoS Boom",
+  "text": "Generative AI explosion drives extreme shortages in advanced CoWoS packaging.",
+  "choices": [
+   {
+    "label": "Urgent CoWoS capacity blitz (-NT$60.0B)",
+    "result": "Monopolized AI hardware orders, surging revenue and profit."
+   },
+   {
+    "label": "Maintain original expansion pace",
+    "result": "Severe capacity bottlenecks caused client delivery delays."
+   }
+  ]
+ },
+ "japan_germany_fabs": {
+  "title": "Japan & Germany JV Fabs",
+  "text": "Building overseas joint-venture fabs in Kumamoto and Dresden (2023-2024).",
+  "choices": [
+   {
+    "label": "Heavy overseas JV push (-NT$80.0B)",
+    "result": "Secured massive local subsidies and long-term automotive trust."
+   },
+   {
+    "label": "Prudently delay overseas push",
+    "result": "Saved huge CapEx, but faced local supply pressures."
+   }
+  ]
+ },
+ "taiwan_quake_2024": {
+  "title": "Hualien Quake Resilience",
+  "text": "M7.2 earthquake hits Taiwan in Q2 2024, forcing fab evacuations.",
+  "choices": [
+   {
+    "label": "Emergency recovery dispatch (-NT$20.0B)",
+    "result": "Rapid restoration demonstrated world-class disaster resilience."
+   },
+   {
+    "label": "Standard procedural recovery",
+    "result": "Slower resumption led to delayed customer shipments."
+   }
+  ]
+ },
+ "us_tariffs_2025": {
+  "title": "US Tariffs & Section 232",
+  "text": "In April 2025 the US opens a Section 232 probe into chip imports.",
+  "choices": [
+   {
+    "label": "Speed up US fab production (-NT$90.0B)",
+    "result": "Avoided tariff impact; ensured seamless local supply."
+   },
+   {
+    "label": "Export from Taiwan, absorb tariffs",
+    "result": "Margins eroded by tariffs; customer complaints mounted."
+   }
+  ]
+ },
+ "2nm_mass_production": {
+  "title": "2nm GAA Ramp",
+  "text": "2nm GAA nanosheet process approaches volume production yield battle.",
+  "choices": [
+   {
+    "label": "Heavy GAA yield optimization (-NT$100.0B)",
+    "result": "2nm yields hit targets, locking advanced process leadership."
+   },
+   {
+    "label": "Maintain standard R&D pace",
+    "result": "Yield ramp lagged expectations; high-end clients hesitated."
+   }
+  ]
+ },
+ "gf_drop_7nm": {
+  "title": "Rival Drops 7nm",
+  "text": "GlobalFoundries indefinitely pauses 7nm FinFET process development.",
+  "choices": [
+   {
+    "label": "Aggressive capacity prep (-NT$30.0B)",
+    "result": "Rapidly absorbed rival's abandoned market, surging market share."
+   },
+   {
+    "label": "Capitalize on high-end orders",
+    "result": "Rival exit flooded us with premium customer orders."
+   }
+  ]
+ },
+ "spec_high_na_euv": {
+  "title": "High-NA EUV Adoption",
+  "text": "Next-gen High-NA EUV tools mature; decide whether to acquire them.",
+  "choices": [
+   {
+    "label": "Acquire first High-NA tools (-NT$120.0B)",
+    "result": "Pioneered High-NA litho, unlocking sub-1nm processes."
+   },
+   {
+    "label": "Stick to multi-patterning EUV",
+    "result": "Lower cost but complex exposures; lost scaling edge."
+   }
+  ]
+ },
+ "spec_backside_power": {
+  "title": "Backside Power Breakthrough",
+  "text": "BSPDN backside power network combines with nanosheets for new gains.",
+  "choices": [
+   {
+    "label": "Full BSPDN adoption (-NT$100.0B)",
+    "result": "Significantly optimized PPA, winning mobile chip praises."
+   },
+   {
+    "label": "Delay adoption, keep front power",
+    "result": "Energy efficiency lagged; premium clients weighed switching."
+   }
+  ]
+ },
+ "spec_taiwan_strait": {
+  "title": "Taiwan Strait Tension",
+  "text": "Regional geopolitical tensions spike client anxiety over supply security.",
+  "choices": [
+   {
+    "label": "Accelerate global multi-hub backup (-NT$150.0B)",
+    "result": "Established global distributed network, easing client anxiety."
+   },
+   {
+    "label": "Rooted in Taiwan, skip exodus",
+    "result": "Saved huge CapEx, but clients diverted orders abroad for safety."
+   }
+  ]
+ },
+ "spec_ai_capex_bust": {
+  "title": "AI Infrastructure Correction",
+  "text": "Cloud giants slow AI CapEx; advanced compute and packaging face correction.",
+  "choices": [
+   {
+    "label": "Tune capacity, pivot to edge AI",
+    "result": "Successfully diversified market risk, weathering the AI cycle trough."
+   },
+   {
+    "label": "Ride out utilization drop rigidly (-NT$20.0B)",
+    "result": "Severe idle capacity placed short-term pressure on finances."
+   }
+  ]
+ },
+ "spec_cpo_photonics": {
+  "title": "Silicon Photonics & CPO",
+  "text": "Electrical interconnect bottlenecks drive commercial CPO and photonics.",
+  "choices": [
+   {
+    "label": "Heavy CPO & photonics R&D (-NT$110.0B)",
+    "result": "Captured optical comms peak, leading next-gen AI data centers."
+   },
+   {
+    "label": "Focus on legacy electronic ICs",
+    "result": "Missed optical pivot; high-end comms clients drifted away."
+   }
+  ]
+ },
+ "spec_china_mature_war": {
+  "title": "Mature Node Price War",
+  "text": "Rivals launch massive expansion and brutal price cuts in mature nodes.",
+  "choices": [
+   {
+    "label": "Upgrade mature to specialty IP (-NT$40.0B)",
+    "result": "Escaped red-ocean commoditization with automotive/industrial niches."
+   },
+   {
+    "label": "Follow price cuts to defend share",
+    "result": "Kept orders but gross margins cratered; revenue pressured."
+   }
+  ]
+ }
+}

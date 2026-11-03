@@ -12,6 +12,7 @@ from typing import Dict, List, Optional
 
 from . import competitors as comp
 from . import events as ev
+from . import i18n
 from . import finance
 from .finance import ActionError
 from .models import Company, Contract, Fab, KeyFigure, Market, Modifier, TechNode
@@ -24,14 +25,15 @@ def load_json(name: str):
 
 
 class SemiconductorEngine:
-    def __init__(self, player_name: str = "台積電", seed: Optional[int] = None):
+    def __init__(self, player_name: str = "台積電", seed: Optional[int] = None, lang: str = "zh"):
         self.rng = random.Random(seed)
         self.cfg: dict = load_json("config.json")
         nodes = sorted(load_json("tech_nodes.json"), key=lambda d: d["year"])
         self.tech_tree: Dict[str, TechNode] = {d["name"]: TechNode(**d) for d in nodes}
         self.node_order: List[str] = list(self.tech_tree)
         self.clients: List[dict] = load_json("clients.json")
-        self.event_defs: List[dict] = load_json("events.json")
+        self.lang = lang
+        self.event_defs: List[dict] = i18n.localize(load_json("events.json"), i18n.load(lang))
         comp_data = load_json("competitors.json")
         self.comp_cfg: dict = comp_data["settings"]
         self.rivals: List[comp.Rival] = comp.load_rivals(comp_data)

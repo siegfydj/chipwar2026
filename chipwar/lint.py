@@ -106,6 +106,36 @@ def lint(events: List[dict]) -> Tuple[List[str], List[str]]:
     return errors, warnings
 
 
+def _cost_yi(ch: dict) -> float:
+    return _choice_cost(ch)
+
+
+def lint_translation(events: List[dict], tr: dict) -> Tuple[List[str], List[str]]:
+    """Errors: unknown ids, choice-count mismatch, NT$ cost in an English label that
+    disagrees with the real cost (1 億 = NT$0.1B). Warnings: untranslated events."""
+    import re
+    errors, warnings = [], []
+    by_id = {e["id"]: e for e in events}
+    for tid, t in tr.items():
+        e = by_id.get(tid)
+        if e is None:
+            errors.append(f"translation for unknown event id '{tid}'")
+            continue
+        chs, tchs = e.get("choices", []), t.get("choices", [])
+        if len(chs) != len(tchs):
+            errors.append(f"{tid}: {len(tchs)} translated choices, event has {len(chs)}")
+            continue
+        for k, (ch, tc) in enumerate(zip(chs, tchs)):
+            m = re.search(r"-NT\$([\d.]+)B", tc.get("label", ""))
+            real = _cost_yi(ch) / 10
+            if m and abs(float(m.group(1)) - real) > 0.05:
+                errors.append(f"{tid} choice {k + 1}: label says -NT${m.group(1)}B, real cost NT${real:g}B")
+    for eid in by_id:
+        if eid not in tr:
+            warnings.append(f"{eid}: not translated")
+    return errors, warnings
+
+
 def main(argv=None):
     argv = argv if argv is not None else sys.argv[1:]
     path = Path(argv[0]) if argv else Path(__file__).parent / "data" / "events.json"
@@ -115,6 +145,13 @@ def main(argv=None):
     for e in errors:
         print("ERROR", e)
     print(f"{path.name}: {len(errors)} errors, {len(warnings)} warnings")
+    events = json.loads(path.read_text(encoding="utf-8"))
+    for tr_path in sorted(path.parent.glob("events_*.json")):
+        te, tw = lint_translation(events, json.loads(tr_path.read_text(encoding="utf-8")))
+        for e in te:
+            print("ERROR", f"[{tr_path.name}]", e)
+        print(f"{tr_path.name}: {len(te)} errors, {len(tw)} untranslated")
+        errors += te
     return 1 if errors else 0
 
 
