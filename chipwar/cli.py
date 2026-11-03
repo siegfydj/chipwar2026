@@ -74,18 +74,23 @@ def finance_menu(g: SemiconductorEngine):
         (g.secondary_offering if co.listed else g.ipo)(pct)
 
 
+SAVE_PATH = "chipwar_save.json"
+
+
 def main():
     import argparse
     ap = argparse.ArgumentParser(prog="python -m chipwar")
     ap.add_argument("seed", nargs="?", type=int)
     ap.add_argument("--lang", default="zh", help="event text language: zh (default) or en")
+    ap.add_argument("--load", metavar="FILE", help="continue a saved game")
     a = ap.parse_args()
-    g = SemiconductorEngine(seed=a.seed, lang=a.lang)
+    from . import save
+    g = save.load_game(a.load) if a.load else SemiconductorEngine(seed=a.seed, lang=a.lang)
     while not g.game_over:
         if g.pending_event:
             handle_event(g)
         status(g)
-        print("1.下一季  2.訂單  3.研發  4.建廠  5.財務  0.離開")
+        print("1.下一季  2.訂單  3.研發  4.建廠  5.財務  6.存檔  7.讀檔  0.離開")
         c = ask("> ")
         try:
             if c == "1":
@@ -109,6 +114,17 @@ def main():
                     g.build_fab(node)
             elif c == "5":
                 finance_menu(g)
+            elif c == "6":
+                path = ask(f"存檔路徑（Enter = {SAVE_PATH}）：") or SAVE_PATH
+                save.save_game(g, path)
+                print(f"  已存檔：{path}")
+            elif c == "7":
+                path = ask(f"讀檔路徑（Enter = {SAVE_PATH}）：") or SAVE_PATH
+                try:
+                    g = save.load_game(path)
+                    print(f"  已讀取：{path}（{g.date}）")
+                except (OSError, ValueError, KeyError) as err:
+                    print("  ✗ 讀檔失敗：", err)
             elif c == "0":
                 return
         except (ActionError, ValueError) as err:

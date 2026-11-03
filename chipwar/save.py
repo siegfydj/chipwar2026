@@ -1,0 +1,91 @@
+"""Save / load game state as JSON.
+
+Only mutable state is saved; static data (tech tree, clients, events, config,
+competitor definitions) is reloaded from chipwar/data on load.
+"""
+from __future__ import annotations
+
+import json
+from dataclasses import asdict
+from pathlib import Path
+from typing import Union
+
+from .engine import SemiconductorEngine
+from .models import Company, Contract, Fab, KeyFigure, Loan, Market, Modifier
+
+VERSION = 1
+RIVAL_STATE = ("node", "lag_offset", "strength", "price_aggr", "history")
+
+
+def _rng_to_json(state):
+    version, internal, gauss = state
+    return [version, list(internal), gauss]
+
+
+def _rng_from_json(data):
+    version, internal, gauss = data
+    return (version, tuple(internal), gauss)
+
+
+def to_dict(eng: SemiconductorEngine) -> dict:
+    co = eng.player
+    return {
+        "version": VERSION,
+        "lang": eng.lang,
+        "year": eng.year,
+        "quarter": eng.quarter,
+        "player": asdict(co),
+        "market": asdict(eng.market),
+        "modifiers": [asdict(m) for m in eng.modifiers],
+        "fired_events": sorted(eng.fired_events),
+        "pending_event": eng.pending_event["id"] if eng.pending_event else None,
+        "offers": [asdict(o) for o in eng.offers],
+        "history": eng.history,
+        "messages": eng.messages,
+        "game_over": eng.game_over,
+        "q_rd": eng._q_rd,
+        "distress": eng._distress,
+        "rivals": {r.id: {k: getattr(r, k) for k in RIVAL_STATE} for r in eng.rivals},
+        "rng": _rng_to_json(eng.rng.getstate()),
+    }
+
+
+def from_dict(d: dict) -> SemiconductorEngine:
+    if d.get("version") != VERSION:
+        raise ValueError(f"unsupported save version {d.get('version')}")
+    eng = SemiconductorEngine(seed=0, lang=d.get("lang", "zh"))
+    eng.year, eng.quarter = d["year"], d["quarter"]
+
+    p = dict(d["player"])
+    p["fabs"] = [Fab(**f) for f in p["fabs"]]
+    p["staff"] = [KeyFigure(**k) for k in p["staff"]]
+    p["contracts"] = [Contract(**c) for c in p["contracts"]]
+    p["loans"] = [Loan(**l) for l in p["loans"]]
+    eng.player = Company(**p)
+
+    eng.market = Market(**d["market"])
+    eng.modifiers = [Modifier(**m) for m in d["modifiers"]]
+    eng.fired_events = set(d["fired_events"])
+    pid = d["pending_event"]
+    eng.pending_event = next((e for e in eng.event_defs if e["id"] == pid), None) if pid else None
+    if pid and eng.pending_event is None:
+        raise ValueError(f"saved pending event '{pid}' no longer exists")
+    eng.offers = [Contract(**o) for o in d["offers"]]
+    eng.history = d["history"]
+    eng.messages = d["messages"]
+    eng.game_over = d["game_over"]
+    eng._q_rd = d["q_rd"]
+    eng._distress = d["distress"]
+    for r in eng.rivals:
+        for k, v in d["rivals"].get(r.id, {}).items():
+            setattr(r, k, v)
+    eng.rng.setstate(_rng_from_json(d["rng"]))
+    return eng
+
+
+def save_game(eng: SemiconductorEngine, path: Union[str, Path]):
+    Path(path).write_text(json.dumps(to_dict(eng), ensure_ascii=False), encoding="utf-8")
+
+
+def load_game(path: Union[str, Path]) -> SemiconductorEngine:
+    return from_dict(json.loads(Path(path).read_text(encoding="utf-8")))
