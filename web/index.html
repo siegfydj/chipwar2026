@@ -1,0 +1,461 @@
+<meta charset="utf-8">
+<title>晶圓戰爭 chipwar2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: KOEI-style framed windows on a silicon-grey desk; status bar on top, three working columns that stack on phones.
+   Palette: lithography "yellow room" amber as the single accent, wafer blue-grey for frames. */
+:root {
+  --bg: #e6ebf0;
+  --panel: #f7f9fb;
+  --ink: #17212c;
+  --muted: #586676;
+  --line: #a9b5c2;
+  --title: #22374d;
+  --title-ink: #f4e3a1;
+  --accent: #e2ac0b;
+  --accent-ink: #1b1500;
+  --good: #23784a;
+  --bad: #b3261e;
+  --warn: #a35f00;
+  --chip: #dde4eb;
+  --bar-strong: #ffffff;
+  --overlay: rgba(16, 24, 33, .55);
+  --f-display: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+  --f-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --f-data: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f151c; --panel: #17202a; --ink: #e2e8ee; --muted: #93a1b0; --line: #34445a;
+  --title: #0b2237; --title-ink: #f2c230; --accent: #f2c230; --accent-ink: #1b1500;
+  --good: #5cc28a; --bad: #ff7a6e; --warn: #f0a040; --chip: #223040; --overlay: rgba(0,0,0,.6);
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f151c; --panel: #17202a; --ink: #e2e8ee; --muted: #93a1b0; --line: #34445a;
+  --title: #0b2237; --title-ink: #f2c230; --accent: #f2c230; --accent-ink: #1b1500;
+  --good: #5cc28a; --bad: #ff7a6e; --warn: #f0a040; --chip: #223040; --overlay: rgba(0,0,0,.6);
+  color-scheme: dark }
+
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body {
+  background: var(--bg); color: var(--ink); font: 14px/1.55 var(--f-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 12px 32px;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--title) }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0 }
+.num, td.n, .kpi b { font-family: var(--f-data); font-variant-numeric: tabular-nums }
+button, input, select { font: inherit; color: inherit }
+button {
+  border: 2px solid var(--line); background: var(--panel); border-radius: 3px;
+  padding: 5px 12px; cursor: pointer; font-weight: 500;
+}
+button:hover:not(:disabled) { border-color: var(--accent) }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px }
+button:disabled { opacity: .45; cursor: not-allowed }
+button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700 }
+input[type=number] {
+  width: 7.5em; padding: 4px 6px; border: 2px solid var(--line); border-radius: 3px;
+  background: var(--bg); font-family: var(--f-data)
+}
+
+/* status bar */
+.bar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: var(--title); color: var(--title-ink);
+  border: 3px double var(--title-ink); border-radius: 4px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; padding: 10px 14px; margin-bottom: 14px;
+}
+@media (max-width: 720px) { .bar { position: static } .date { font-size: 20px } }
+.bar h1 { font-size: 22px; font-weight: 900; letter-spacing: .08em; white-space: nowrap }
+.bar h1 small { font: 600 11px var(--f-data); letter-spacing: .12em; opacity: .75; margin-left: 6px }
+.date { font: 600 24px var(--f-data); letter-spacing: .04em }
+.kpis { display: flex; flex-wrap: wrap; gap: 4px 18px; flex: 1 1 420px; min-width: 0 }
+.kpi { display: flex; flex-direction: column; line-height: 1.2 }
+.kpi span { font-size: 11px; letter-spacing: .08em; opacity: .75 }
+.kpi b { font-size: 16px; color: var(--bar-strong) }
+.bar .acts { display: flex; flex-wrap: wrap; gap: 8px }
+.bar button:not(.primary) { background: transparent; color: var(--title-ink); border-color: color-mix(in srgb, var(--title-ink) 45%, transparent) }
+
+/* columns */
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; align-items: start }
+@media (max-width: 1100px) { .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) } .col3 { grid-column: 1 / -1 } }
+@media (max-width: 720px) { .grid { grid-template-columns: minmax(0, 1fr) } .grid > .col:nth-child(2) { order: -1 } }
+.col { display: flex; flex-direction: column; gap: 14px; min-width: 0 }
+
+/* framed window */
+.win { background: var(--panel); border: 3px double var(--line); border-radius: 4px; min-width: 0 }
+.win > h2 {
+  font-size: 15px; font-weight: 700; letter-spacing: .1em; padding: 5px 12px;
+  background: var(--title); color: var(--title-ink); display: flex; justify-content: space-between; align-items: center; gap: 8px
+}
+.win > h2 button { background: transparent; color: var(--title-ink); border-color: color-mix(in srgb, var(--title-ink) 50%, transparent); font: 500 12px var(--f-body); letter-spacing: 0; padding: 2px 8px }
+.win > h2 button:disabled { opacity: .4 }
+.win > h2 em { font: 500 11px var(--f-body); font-style: normal; letter-spacing: 0; opacity: .8 }
+.body { padding: 10px 12px; display: flex; flex-direction: column; gap: 8px }
+.scroll { overflow-x: auto }
+table { width: 100%; border-collapse: collapse; font-size: 13px }
+th { text-align: left; font-weight: 500; color: var(--muted); font-size: 11px; letter-spacing: .06em; border-bottom: 1px solid var(--line); padding: 3px 6px }
+td { padding: 4px 6px; border-bottom: 1px dashed color-mix(in srgb, var(--line) 60%, transparent); white-space: nowrap }
+td.n, th.n { text-align: right }
+.muted { color: var(--muted) }
+.good { color: var(--good) } .bad { color: var(--bad) } .warn { color: var(--warn) }
+.pill { display: inline-block; font-size: 11px; padding: 0 7px; border-radius: 9px; background: var(--chip); white-space: nowrap }
+.pill.ahead { background: color-mix(in srgb, var(--bad) 18%, var(--panel)); color: var(--bad); font-weight: 700 }
+.pill.build { background: color-mix(in srgb, var(--warn) 18%, var(--panel)); color: var(--warn) }
+.chips { display: flex; flex-wrap: wrap; gap: 6px }
+.meter { height: 8px; background: var(--chip); border-radius: 4px; overflow: hidden }
+.meter > i { display: block; height: 100%; background: var(--accent) }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px }
+.row .grow { flex: 1 1 auto }
+.offer { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding: 6px 0; border-bottom: 1px dashed var(--line) }
+.offer:last-child { border-bottom: 0 }
+.offer .who { font-weight: 700; grid-column: 1 }
+.offer .terms { font-family: var(--f-data); font-size: 12px; color: var(--muted); grid-column: 1; overflow-wrap: anywhere }
+.offer button { grid-column: 2; grid-row: 1 / span 2; align-self: center; white-space: nowrap }
+.offer.nofit .who::after { content: "產能不足"; margin-left: 6px; font: 500 10px var(--f-body); color: var(--warn); border: 1px solid var(--warn); border-radius: 3px; padding: 0 4px }
+.fin { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 13px }
+.fin dt { color: var(--muted) } .fin dd { margin: 0; font-family: var(--f-data) }
+.log { font-size: 12px; max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 2px }
+.log div { padding: 1px 0; border-bottom: 1px dotted color-mix(in srgb, var(--line) 50%, transparent) }
+.report { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 14px; font-size: 13px }
+.report div { display: flex; justify-content: space-between; gap: 8px }
+.report b { font-family: var(--f-data); font-weight: 600 }
+svg.chart { width: 100%; height: auto; display: block }
+svg.chart text { fill: var(--muted); font: 10px var(--f-data) }
+.legend { display: flex; gap: 14px; font-size: 11px; color: var(--muted) }
+.legend i { display: inline-block; width: 12px; height: 3px; vertical-align: middle; margin-right: 4px }
+.toast { min-height: 1.4em; font-size: 13px }
+
+/* dialogs */
+.overlay {
+  position: fixed; inset: 0; z-index: 20; background: var(--overlay);
+  display: flex; align-items: center; justify-content: center;
+  padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+}
+.dialog { width: min(560px, 100%); max-height: 100%; overflow-y: auto; background: var(--panel); border: 4px double var(--accent); border-radius: 4px }
+.dialog h2 { background: var(--title); color: var(--title-ink); padding: 8px 14px; font-size: 18px; letter-spacing: .08em }
+.dialog .eyebrow { font: 600 11px var(--f-data); letter-spacing: .14em; color: var(--title-ink); opacity: .8; display: block; margin-bottom: 2px }
+.dialog .body { padding: 14px; gap: 10px }
+.dialog p { margin: 0; font-size: 15px }
+.choices { display: flex; flex-direction: column; gap: 8px }
+.choices button { text-align: left; padding: 9px 12px }
+.choices button:disabled::after { content: "　（資金不足）"; color: var(--bad) }
+textarea { width: 100%; min-height: 120px; font: 11px var(--f-data); background: var(--bg); color: var(--ink); border: 2px solid var(--line); border-radius: 3px }
+.boot { max-width: 560px; margin: 12vh auto 0; text-align: center; display: flex; flex-direction: column; gap: 14px }
+.boot h1 { font-size: 40px; letter-spacing: .12em }
+.boot .meter { height: 6px }
+.boot .meter i { width: 30%; animation: slide 1.4s ease-in-out infinite alternate }
+@keyframes slide { from { margin-left: 0 } to { margin-left: 70% } }
+@media (prefers-reduced-motion: reduce) { .boot .meter i { animation: none; width: 100% } }
+</style>
+
+<div id="boot" class="boot">
+  <h1>晶圓戰爭</h1>
+  <p class="muted">1987–2030 晶圓代工經營模擬</p>
+  <div class="meter"><i></i></div>
+  <p id="bootmsg" class="muted">載入 Python 引擎…（首次約需 10 秒）</p>
+</div>
+
+<div id="app" hidden>
+  <header class="bar">
+    <h1>晶圓戰爭<small>CHIPWAR 2026</small></h1>
+    <div class="date num" id="date"></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="acts">
+      <button class="primary" id="btn-next">下一季 ▶</button>
+      <button id="btn-lang" aria-label="切換事件語言">EN</button>
+      <button id="btn-save">存檔</button>
+      <button id="btn-load">讀檔</button>
+      <button id="btn-new">新遊戲</button>
+    </div>
+  </header>
+  <p class="toast" id="toast" role="status"></p>
+  <main class="grid">
+    <div class="col">
+      <section class="win"><h2>晶圓廠 <em id="fabsum"></em></h2><div class="body scroll" id="fabs"></div></section>
+      <section class="win"><h2>各製程產能 <em>K片/季 · 萬/片</em></h2><div class="body scroll" id="nodes"></div></section>
+      <section class="win"><h2>競爭對手</h2><div class="body" id="rivals"></div></section>
+    </div>
+    <div class="col">
+      <section class="win"><h2>本季訂單 <button id="btn-acceptall">接受所有可交付訂單</button></h2><div class="body" id="offers"></div></section>
+      <section class="win"><h2>研發</h2><div class="body" id="rd"></div></section>
+      <section class="win"><h2>建廠</h2><div class="body" id="build"></div></section>
+      <section class="win"><h2>財務</h2><div class="body" id="finance"></div></section>
+    </div>
+    <div class="col col3">
+      <section class="win"><h2>上季報表 <em>億元</em></h2><div class="body" id="report"></div></section>
+      <section class="win"><h2>經營走勢 <em>億元</em></h2><div class="body" id="charts"></div></section>
+      <section class="win"><h2>訊息</h2><div class="body"><div class="log" id="log"></div></div></section>
+    </div>
+  </main>
+</div>
+
+<div class="overlay" id="modal" hidden><div class="dialog" role="dialog" aria-modal="true" id="dialog"></div></div>
+
+<!-- filled by tools/build_web.py for the single-file build; empty = fetch files next to the page -->
+<script type="application/json" id="chipwar-bundle"></script>
+<script>window.PYODIDE_BASE = "https://cdn.jsdelivr.net/npm/pyodide@0.26.4/";</script>
+<script src="https://cdn.jsdelivr.net/npm/pyodide@0.26.4/pyodide.js"></script>
+<script>
+"use strict";
+const FILES = ["__init__.py", "competitors.py", "engine.py", "events.py", "finance.py", "i18n.py", "models.py",
+  "save.py", "webapi.py", "data/clients.json", "data/competitors.json", "data/config.json",
+  "data/events.json", "data/events_en.json", "data/tech_nodes.json"];
+const AUTOSAVE = "chipwar.autosave.v1";
+let api = null, S = null, busy = false;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = (n, d = 1) => (n ?? 0).toLocaleString("zh-TW", { minimumFractionDigits: d, maximumFractionDigits: d });
+const pct = (n, d = 0) => (n * 100).toFixed(d) + "%";
+
+function toast(msg, bad) { const t = $("toast"); t.textContent = msg || ""; t.className = "toast " + (bad ? "bad" : "good"); }
+
+async function boot() {
+  try {
+    const py = await loadPyodide({ indexURL: window.PYODIDE_BASE });
+    $("bootmsg").textContent = "載入遊戲資料…";
+    const bundled = $("chipwar-bundle").textContent.trim();
+    let files;
+    if (bundled) files = JSON.parse(bundled);
+    else {
+      files = {};
+      for (const f of FILES) {
+        const r = await fetch("../chipwar/" + f);
+        if (!r.ok) throw new Error("無法讀取 " + f);
+        files[f] = await r.text();
+      }
+    }
+    py.FS.mkdirTree("/home/pyodide/chipwar/data");
+    for (const [p, text] of Object.entries(files)) py.FS.writeFile("/home/pyodide/chipwar/" + p, text);
+    py.runPython("import sys\nsys.path.insert(0, '/home/pyodide')");
+    api = py.pyimport("chipwar.webapi");
+    let saved = null;
+    try { saved = localStorage.getItem(AUTOSAVE); } catch (e) { saved = null; }
+    let res = saved ? call("load_json", saved) : null;
+    if (!res || !res.ok) res = call("new_game", null, "zh");
+    $("boot").hidden = true; $("app").hidden = false;
+    apply(res);
+    if (saved && res.ok) toast("已載入自動存檔：" + res.state.date);
+  } catch (err) {
+    $("bootmsg").innerHTML = '<span class="bad">引擎載入失敗：' + esc(err.message || err) + "</span><br>請重新整理頁面再試一次。";
+    console.error(err);
+  }
+}
+
+function call(fn, ...args) { return JSON.parse(api[fn](...args)); }
+
+function act(fn, ...args) {
+  if (busy || !api) return;
+  busy = true;
+  try {
+    const res = call(fn, ...args);
+    apply(res);
+    return res;
+  } finally { busy = false; }
+}
+
+function apply(res) {
+  if (!res) return;
+  if (!res.ok) toast(res.error, true);
+  if (res.state) { S = res.state; render(); autosave(); }
+}
+
+function autosave() {
+  try { localStorage.setItem(AUTOSAVE, api.save_json()); } catch (e) { /* storage unavailable */ }
+}
+
+function render() {
+  const c = S.company;
+  $("date").textContent = S.date;
+  const kpi = (k, v, cls = "") => `<div class="kpi"><span>${k}</span><b class="${cls}">${v}</b></div>`;
+  $("kpis").innerHTML =
+    kpi("現金 億", fmt(c.cash), c.cash < 0 ? "bad" : "") + kpi("負債 億", fmt(c.debt)) +
+    kpi("客戶信任", fmt(c.trust, 0)) + kpi("股價 元", fmt(c.share_price, 2)) +
+    kpi("市值 億", fmt(c.market_cap, 0)) + kpi("我方持股", pct(c.stake, 1)) +
+    kpi("上市", c.listed ? "已上市" : "未上市") + kpi("最先進製程", esc(c.best_node));
+  $("btn-lang").textContent = S.lang === "zh" ? "EN" : "中文";
+  $("btn-next").disabled = !!S.pending_event || !!S.game_over;
+
+  const opFabs = S.fabs.filter(f => f.operational).length;
+  $("fabsum").textContent = `${opFabs} 座量產 · ${S.fabs.length - opFabs} 座建廠中`;
+  $("fabs").innerHTML = `<table><thead><tr><th>廠</th><th>製程</th><th class="n">K片/月</th><th class="n">良率</th><th>狀態</th></tr></thead><tbody>` +
+    S.fabs.map(f => `<tr><td>${esc(f.name)}</td><td>${esc(f.node)}</td><td class="n">${f.capacity}</td>
+      <td class="n">${pct(f.yield)}</td><td>${f.operational ? '<span class="pill">量產</span>' :
+      `<span class="pill build">建廠 ${f.quarters_left} 季</span>`}</td></tr>`).join("") + "</tbody></table>";
+
+  $("nodes").innerHTML = `<table><thead><tr><th>製程</th><th class="n">產能</th><th class="n">已承諾</th><th class="n">市價</th><th class="n">對手</th></tr></thead><tbody>` +
+    S.nodes.map(n => `<tr><td>${esc(n.node)}</td><td class="n">${fmt(n.capacity)}</td>
+      <td class="n ${n.committed > n.capacity + 1e-6 ? "bad" : ""}">${fmt(n.committed)}</td>
+      <td class="n">${fmt(n.price, 1)}</td><td class="n" title="${esc(n.rivals.join("、"))}">${n.rivals.length || "獨佔"}</td></tr>`).join("") +
+    "</tbody></table>";
+
+  $("rivals").innerHTML = S.rivals.length
+    ? `<div class="chips">${S.rivals.map(r => `<span class="pill ${r.ahead ? "ahead" : ""}">${esc(r.name)} ${esc(r.node)}${r.ahead ? " ▲領先" : ""}</span>`).join("")}</div>`
+    : '<p class="muted">目前尚無對手投入晶圓代工。</p>';
+
+  $("btn-acceptall").disabled = !S.offers.some(o => o.fits);
+  $("offers").innerHTML = S.offers.length ? S.offers.map(o => `
+    <div class="offer ${o.fits ? "" : "nofit"}">
+      <div class="who">${esc(o.client)} <span class="pill">${esc(o.node)}</span></div>
+      <button data-accept="${o.index}">接單</button>
+      <div class="terms">每季 ${fmt(o.wafers)}K 片 × ${fmt(o.price, 2)} 萬 × ${o.quarters} 季 ≈ ${fmt(o.wafers * o.price * 0.1)} 億/季</div>
+    </div>`).join("") : '<p class="muted">本季沒有新訂單。提高客戶信任或擴充產能可吸引更多訂單。</p>';
+
+  const rd = S.research;
+  $("rd").innerHTML = rd ? `
+    <div class="row"><b>${esc(rd.node)}</b><span class="muted">歷史量產 ${rd.year} 年${rd.year > S.year ? "（提早研發，成本加成）" : ""}</span></div>
+    <div class="meter" aria-label="研發進度"><i style="width:${Math.min(100, rd.progress / rd.cost * 100)}%"></i></div>
+    <div class="row num"><span>${fmt(rd.progress)} / ${fmt(rd.cost)} 億</span></div>
+    <div class="row"><label for="rd-amt">投入</label><input type="number" id="rd-amt" min="1" step="10" value="${Math.max(1, Math.round(Math.min(c.cash, rd.cost - rd.progress)))}"> 億
+      <button id="btn-rd">投入研發</button></div>` : '<p>已掌握最先進製程。</p>';
+
+  const b = S.build;
+  $("build").innerHTML = `<div class="row"><span class="grow">新建 <b>${esc(b.node)}</b> 晶圓廠：${b.capacity}K 片/月，${b.quarters} 季完工</span></div>
+    <div class="row"><span class="num">造價 ${fmt(b.cost, 0)} 億</span><button id="btn-build" ${b.cost > c.cash ? "disabled" : ""}>動工</button>
+    ${b.cost > c.cash ? '<span class="muted">現金不足</span>' : ""}</div>`;
+
+  const f = S.finance;
+  const offerLabel = c.listed ? `現金增資（≤${pct(f.secondary_max)}）` : `IPO 上市（≤${pct(f.ipo_max)}）`;
+  const offerNote = c.listed ? (f.secondary_cooldown ? `冷卻中，尚需 ${f.secondary_cooldown} 季` : "可增資")
+    : `近 4 季獲利 ${f.profitable_quarters}/${f.ipo_need} 季`;
+  $("finance").innerHTML = `
+    <dl class="fin">
+      <dt>銀行額度</dt><dd>${fmt(f.bank_available)} 億 @ ${pct(f.bank_rate, 2)}</dd>
+      <dt>公司債</dt><dd>${c.listed ? `${fmt(f.bond_capacity)} 億 @ ${pct(f.bond_rate, 2)}（最低 ${f.bond_min}）` : "上市後開放"}</dd>
+      <dt>股權募資</dt><dd>${offerNote}</dd>
+    </dl>
+    <div class="row"><label for="fin-amt">金額</label><input type="number" id="fin-amt" min="1" step="10" value="50"> 億
+      <button id="btn-loan">銀行借款</button><button id="btn-bond" ${c.listed ? "" : "disabled"}>發行公司債</button></div>
+    <div class="row"><label for="fin-pct">釋股</label><input type="number" id="fin-pct" min="1" max="30" step="1" value="${c.listed ? 10 : 20}"> %
+      <button id="btn-offer">${offerLabel}</button></div>
+    ${f.loans.length ? `<div class="scroll"><table><thead><tr><th>種類</th><th class="n">餘額</th><th class="n">利率</th><th class="n">剩餘季</th></tr></thead><tbody>${
+      f.loans.map(l => `<tr><td>${{ bank: "銀行", bond: "公司債", emergency: "緊急融資" }[l.kind] || l.kind}</td><td class="n">${fmt(l.principal)}</td><td class="n">${pct(l.rate, 2)}</td><td class="n">${l.quarters_left}</td></tr>`).join("")
+    }</tbody></table></div>` : ""}`;
+
+  const r = S.last_report;
+  $("report").innerHTML = r ? `<div class="report">${[
+      ["營收", r.revenue], ["其中現貨", r.spot], ["違約金", -r.penalty], ["營運費", -r.opex], ["人事費", -r.payroll],
+      ["利息", -r.interest], ["研發", -r.rd], ["折舊", -r.depreciation], ["股利", -r.dividend], ["稼動率", null]]
+      .map(([k, v]) => `<div><span class="muted">${k}</span><b>${v === null ? pct(r.utilization) : fmt(v)}</b></div>`).join("")}
+      </div><div class="row"><span class="muted">本季淨利</span><b class="num ${r.net_income >= 0 ? "good" : "bad"}">${fmt(r.net_income)} 億</b></div>`
+    : '<p class="muted">按「下一季」結算後，這裡會顯示損益。</p>';
+
+  $("charts").innerHTML = charts(S.history);
+  $("log").innerHTML = S.messages.slice().reverse().map(m => `<div>${esc(m)}</div>`).join("");
+
+  if (S.game_over) showGameOver();
+  else if (S.pending_event) showEvent(S.pending_event);
+  else if ($("dialog").dataset.kind === "event") closeModal();
+}
+
+function lineChart(series, h = 120) {
+  const W = 320, H = h, L = 44, R = 6, T = 8, B = 18;
+  const n = series[0].values.length;
+  if (n < 2) return '<p class="muted">進行兩季以上即可看到走勢。</p>';
+  const all = series.flatMap(s => s.values);
+  let lo = Math.min(0, ...all), hi = Math.max(1, ...all);
+  const x = i => L + (W - L - R) * i / (n - 1);
+  const y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
+  const ticks = [lo, (lo + hi) / 2, hi];
+  let svg = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img">`;
+  for (const t of ticks) svg += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)" stroke-width=".5"/><text x="${L - 4}" y="${y(t) + 3}" text-anchor="end">${Math.abs(t) >= 1000 ? fmt(t / 1000, 0) + "k" : fmt(t, 0)}</text>`;
+  if (lo < 0) svg += `<line x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}" stroke="var(--muted)" stroke-width=".8"/>`;
+  const first = S.history[0].date.slice(0, 4), last = S.history[n - 1].date.slice(0, 4);
+  svg += `<text x="${L}" y="${H - 4}">${first}</text><text x="${W - R}" y="${H - 4}" text-anchor="end">${last}</text>`;
+  for (const s of series) {
+    const pts = s.values.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+    if (s.area) svg += `<polygon points="${x(0)},${y(Math.max(lo, 0))} ${pts} ${x(n - 1)},${y(Math.max(lo, 0))}" fill="${s.color}" fill-opacity=".15"/>`;
+    svg += `<polyline points="${pts}" fill="none" stroke="${s.color}" stroke-width="1.6"/>`;
+    svg += `<circle cx="${x(n - 1)}" cy="${y(s.values[n - 1])}" r="2.5" fill="${s.color}"/>`;
+  }
+  return svg + "</svg>";
+}
+
+function charts(h) {
+  const legend = items => `<div class="legend">${items.map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join("")}</div>`;
+  return legend([["var(--accent)", "營收"], ["var(--good)", "淨利"]]) +
+    lineChart([{ values: h.map(x => x.revenue), color: "var(--accent)" }, { values: h.map(x => x.net_income), color: "var(--good)" }]) +
+    legend([["var(--title-ink)", "市值"]]) +
+    lineChart([{ values: h.map(x => x.market_cap), color: "var(--accent)", area: true }], 90);
+}
+
+function openModal(kind, html) {
+  const d = $("dialog"); d.dataset.kind = kind; d.innerHTML = html; $("modal").hidden = false;
+  const first = d.querySelector("button:not(:disabled)"); if (first) first.focus();
+}
+function closeModal() { $("modal").hidden = true; $("dialog").dataset.kind = ""; }
+
+function showEvent(e) {
+  openModal("event", `<h2><span class="eyebrow">${esc(S.date)} · 事件</span>${esc(e.title)}</h2>
+    <div class="body"><p>${esc(e.text)}</p><div class="choices">${e.choices.map((c, i) =>
+      `<button data-choice="${i}" ${c.enabled ? "" : "disabled"}>${esc(c.label)}</button>`).join("")}</div></div>`);
+}
+
+function showGameOver() {
+  const c = S.company;
+  openModal("over", `<h2><span class="eyebrow">${esc(S.date)}</span>遊戲結束</h2>
+    <div class="body"><p>${esc(S.game_over)}</p>
+    <p class="num">最終市值 ${fmt(c.market_cap, 0)} 億 · 最先進製程 ${esc(c.best_node)} · 晶圓廠 ${S.fabs.length} 座</p>
+    <div class="row"><button class="primary" data-new>重新開始</button></div></div>`);
+}
+
+function showSave() {
+  const text = api.save_json();
+  openModal("save", `<h2>存檔</h2><div class="body">
+    <p>複製下方存檔碼並保存在任何地方；讀檔時貼回即可。遊戲也會自動存在這個瀏覽器中。</p>
+    <textarea id="save-text" readonly>${esc(text)}</textarea>
+    <div class="row"><button class="primary" id="btn-copy">複製存檔碼</button><button data-close>關閉</button><span id="copy-msg" class="muted"></span></div></div>`);
+}
+
+function showLoad() {
+  openModal("load", `<h2>讀檔</h2><div class="body">
+    <p>貼上存檔碼，或選擇 chipwar 存檔檔案（.json）。</p>
+    <textarea id="load-text" placeholder='{"version": 1, ...}'></textarea>
+    <div class="row"><input type="file" id="load-file" accept=".json,application/json"></div>
+    <div class="row"><button class="primary" id="btn-doload">讀取</button><button data-close>取消</button></div></div>`);
+}
+
+function showNew() {
+  openModal("new", `<h2>新遊戲</h2><div class="body"><p>目前進度會被覆蓋（可先存檔）。確定從 1987 年重新開始？</p>
+    <div class="row"><button class="primary" data-new>開始新遊戲</button><button data-close>取消</button></div></div>`);
+}
+
+document.addEventListener("click", async ev => {
+  const t = ev.target.closest("button"); if (!t || t.disabled) return;
+  const num = id => Number($(id).value);
+  if (t.id === "btn-next") { const r = act("next_quarter"); if (r && r.ok) toast(`${S.date} 開始。`); }
+  else if (t.id === "btn-acceptall") { const r = act("accept_all"); if (r && r.ok) toast(`接下 ${r.result} 張訂單。`); }
+  else if (t.dataset.accept !== undefined) { const r = act("accept", Number(t.dataset.accept)); if (r && r.ok) toast("已接單。"); }
+  else if (t.id === "btn-rd") { const r = act("research", num("rd-amt")); if (r && r.ok) toast(r.result ? "研發完成，可建新廠！" : "已投入研發。"); }
+  else if (t.id === "btn-build") { const r = act("build_fab"); if (r && r.ok) toast("新廠動工。"); }
+  else if (t.id === "btn-loan") { const r = act("loan", num("fin-amt")); if (r && r.ok) toast("已借款。"); }
+  else if (t.id === "btn-bond") { const r = act("bond", num("fin-amt")); if (r && r.ok) toast("公司債發行完成。"); }
+  else if (t.id === "btn-offer") { const r = act("offering", num("fin-pct")); if (r && r.ok) toast(`募得 ${fmt(r.result)} 億。`); }
+  else if (t.dataset.choice !== undefined) { closeModal(); act("resolve", Number(t.dataset.choice)); }
+  else if (t.id === "btn-lang") { act("set_lang", S.lang === "zh" ? "en" : "zh"); }
+  else if (t.id === "btn-save") showSave();
+  else if (t.id === "btn-load") showLoad();
+  else if (t.id === "btn-new") showNew();
+  else if (t.dataset.new !== undefined) { closeModal(); act("new_game", null, S.lang); toast("新遊戲開始。"); }
+  else if (t.dataset.close !== undefined) { closeModal(); render(); }
+  else if (t.id === "btn-copy") {
+    const ta = $("save-text");
+    try { await navigator.clipboard.writeText(ta.value); $("copy-msg").textContent = "已複製"; }
+    catch (e) { ta.focus(); ta.select(); $("copy-msg").textContent = "請按 Ctrl/⌘+C 複製已選取的文字"; }
+  }
+  else if (t.id === "btn-doload") {
+    let text = $("load-text").value.trim();
+    const file = $("load-file").files[0];
+    if (!text && file) text = await file.text();
+    if (!text) { toast("請先貼上存檔碼或選擇檔案。", true); return; }
+    const r = call("load_json", text);
+    if (r.ok) { closeModal(); apply(r); toast("讀檔完成：" + S.date); } else toast(r.error, true);
+  }
+});
+
+boot();
+</script>

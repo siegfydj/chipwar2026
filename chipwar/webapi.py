@@ -1,0 +1,188 @@
+"""JSON bridge for the browser UI (Pyodide). Every function returns a JSON string:
+{"ok": bool, "error": str|None, "state": {...}}  (save_json returns the save file text).
+"""
+from __future__ import annotations
+
+import json
+from typing import Optional
+
+from . import events as ev
+from . import finance
+from . import save
+from .engine import SemiconductorEngine
+from .finance import ActionError
+
+G: Optional[SemiconductorEngine] = None
+LAST_REPORT: Optional[dict] = None
+
+
+def _r(v, n=2):
+    return round(v, n) if isinstance(v, float) else v
+
+
+def state() -> dict:
+    g = G
+    co = g.player
+    cap, com = g.capacity_by_node(), g.committed_by_node()
+    nodes = []
+    for node in sorted(set(cap) | set(com) | {f.node for f in co.fabs}, key=g.node_order.index):
+        nodes.append({"node": node, "capacity": _r(cap.get(node, 0.0), 1),
+                      "committed": _r(com.get(node, 0.0), 1), "price": _r(g.wafer_price(node), 2),
+                      "rivals": [r.name for r in g.rivals if r.node and
+                                 g.node_order.index(r.node) >= g.node_order.index(node)]})
+    free = {n["node"]: n["capacity"] - n["committed"] for n in nodes}
+    nxt = g.next_research_node()
+    best = co.best_node
+    f = g.cfg["finance"]
+    recent = [h["net_income"] for h in g.history[-4:]]
+    cooldown = 0
+    if co.last_offering_t is not None:
+        cooldown = max(0, f["secondary_cooldown"] - (g.t - co.last_offering_t))
+    pe = None
+    if g.pending_event:
+        e = g.pending_event
+        ok = ev.available_choices(g, e)
+        pe = {"id": e["id"], "title": e["title"], "text": e.get("text", ""),
+              "choices": [{"label": c["label"], "enabled": ok[i]} for i, c in enumerate(e["choices"])]}
+    return {
+        "date": g.date, "year": g.year, "quarter": g.quarter, "lang": g.lang,
+        "end_year": g.cfg["end_year"], "start_year": g.cfg["start_year"],
+        "company": {"name": co.name, "cash": _r(co.cash, 1), "debt": _r(co.debt, 1), "trust": _r(co.trust, 1),
+                    "share_price": _r(co.share_price, 2), "stake": _r(co.stake, 4), "listed": co.listed,
+                    "market_cap": _r(co.share_price * co.shares_total, 0), "best_node": best},
+        "fabs": [{"name": x.name, "node": x.node, "capacity": x.capacity, "yield": _r(x.yield_rate, 3),
+                  "operational": x.operational, "quarters_left": x.quarters_to_complete} for x in co.fabs],
+        "contracts": [{"client": c.client_name, "node": c.tech_node, "wafers": c.wafers_per_quarter,
+                       "price": c.price_per_wafer, "quarters_left": c.quarters_left} for c in co.contracts],
+        "nodes": nodes,
+        "rivals": [{"name": r.name, "node": r.node, "ahead": bool(r.node and g.node_order.index(r.node) >
+                                                                 g.node_order.index(best))}
+                   for r in g.rivals if r.node],
+        "offers": [{"index": i, "client": o.client_name, "node": o.tech_node, "wafers": o.wafers_per_quarter,
+                    "price": o.price_per_wafer, "quarters": o.quarters_left,
+                    "fits": o.wafers_per_quarter <= free.get(o.tech_node, 0) + 1e-9}
+                   for i, o in enumerate(g.offers)],
+        "research": None if nxt is None else {
+            "node": nxt, "progress": _r(co.rd_progress.get(nxt, 0.0), 1),
+            "cost": _r(g.effective_rd_cost(nxt), 1), "year": g.tech_tree[nxt].year},
+        "build": {"node": best, "cost": g.tech_tree[best].fab_cost,
+                  "quarters": g.tech_tree[best].build_quarters,
+                  "capacity": g.tech_tree[best].fab_capacity},
+        "finance": {
+            "bank_available": _r(finance.bank_credit_available(g), 1),
+            "bank_rate": _r(finance.loan_rate(g, "bank"), 4),
+            "bond_capacity": _r(finance.bond_capacity(g), 1) if co.listed else 0,
+            "bond_rate": _r(finance.loan_rate(g, "bond"), 4), "bond_min": f["bond_min"],
+            "ipo_max": f["ipo_max_fraction"], "ipo_need": f["ipo_profitable_quarters"],
+            "profitable_quarters": sum(1 for x in recent if x > 0),
+            "secondary_max": f["secondary_max_fraction"], "secondary_cooldown": cooldown,
+            "loans": [{"kind": l.kind, "principal": _r(l.principal, 1), "rate": _r(l.rate, 4),
+                       "quarters_left": l.quarters_left} for l in co.loans],
+        },
+        "pending_event": pe,
+        "history": [{"date": h["date"], "revenue": _r(h["revenue"], 1), "net_income": _r(h["net_income"], 1),
+                     "market_cap": _r(h.get("market_cap", 0.0), 0), "cash": _r(h["cash"], 1)}
+                    for h in g.history],
+        "last_report": LAST_REPORT or ({k: _r(v, 2) for k, v in g.history[-1].items()} if g.history else None),
+        "messages": g.messages[-40:],
+        "game_over": g.game_over,
+    }
+
+
+def _wrap(fn, *args) -> str:
+    try:
+        res = fn(*args)
+        out = {"ok": True, "error": None, "result": res if isinstance(res, (str, int, float, bool)) else None}
+    except (ActionError, ValueError) as e:
+        out = {"ok": False, "error": str(e)}
+    out["state"] = state()
+    return json.dumps(out, ensure_ascii=False)
+
+
+def new_game(seed=None, lang="zh") -> str:
+    global G, LAST_REPORT
+    G = SemiconductorEngine(seed=None if seed in (None, "") else int(seed), lang=lang)
+    LAST_REPORT = None
+    return _wrap(lambda: None)
+
+
+def get_state() -> str:
+    return _wrap(lambda: None)
+
+
+def accept(index) -> str:
+    return _wrap(G.accept_offer, int(index))
+
+
+def accept_all() -> str:
+    def run():
+        cap, com = G.capacity_by_node(), G.committed_by_node()
+        free = {n: cap.get(n, 0.0) - com.get(n, 0.0) for n in set(cap) | set(com)}
+        order = sorted(range(len(G.offers)), key=lambda i: -G.offers[i].price_per_wafer)
+        take = []
+        for i in order:
+            o = G.offers[i]
+            if o.wafers_per_quarter <= free.get(o.tech_node, 0.0) + 1e-9:
+                free[o.tech_node] -= o.wafers_per_quarter
+                take.append(i)
+        for i in sorted(take, reverse=True):
+            G.accept_offer(i)
+        return len(take)
+    return _wrap(run)
+
+
+def research(amount) -> str:
+    return _wrap(G.research, float(amount))
+
+
+def build_fab() -> str:
+    return _wrap(lambda: G.build_fab() and None)
+
+
+def loan(amount) -> str:
+    return _wrap(lambda: G.take_loan(float(amount)) and None)
+
+
+def bond(amount) -> str:
+    return _wrap(lambda: G.issue_bond(float(amount)) and None)
+
+
+def offering(pct) -> str:
+    frac = float(pct) / 100
+    return _wrap(lambda: (G.secondary_offering(frac) if G.player.listed else G.ipo(frac)))
+
+
+def resolve(choice) -> str:
+    return _wrap(G.resolve_event, int(choice))
+
+
+def next_quarter() -> str:
+    global LAST_REPORT
+
+    def run():
+        global LAST_REPORT
+        r = G.step_quarter()
+        LAST_REPORT = {k: _r(v, 2) for k, v in r.items()}
+    return _wrap(run)
+
+
+def save_json() -> str:
+    return json.dumps(save.to_dict(G), ensure_ascii=False)
+
+
+def load_json(text, lang=None) -> str:
+    global G, LAST_REPORT
+    try:
+        d = json.loads(text)
+        if lang:
+            d["lang"] = lang
+        G = save.from_dict(d)
+        LAST_REPORT = None
+        return _wrap(lambda: None)
+    except (ValueError, KeyError, TypeError) as e:
+        return json.dumps({"ok": False, "error": f"讀檔失敗：{e}", "state": state() if G else None},
+                          ensure_ascii=False)
+
+
+def set_lang(lang) -> str:
+    return load_json(save_json(), lang)
