@@ -254,6 +254,10 @@ class SemiconductorEngine:
         rd = self._q_rd
         net_income = revenue - penalty - opex - payroll - interest - rd - depreciation
         co.cash += revenue - penalty - opex - payroll - interest - principal
+        dividend = 0.0
+        if co.listed and net_income > 0:
+            dividend = min(max(0.0, co.cash), net_income * cfg["dividend_payout"])
+            co.cash -= dividend
 
         # 4. yield learning
         learn = cfg["yield_learning"] * co.bonus("yield_boost")
@@ -268,7 +272,7 @@ class SemiconductorEngine:
         report = dict(
             date=self.date, revenue=revenue, spot=spot, penalty=penalty, opex=opex,
             payroll=payroll, interest=interest, rd=rd, depreciation=depreciation,
-            net_income=net_income, principal=principal, cash=co.cash, debt=co.debt,
+            net_income=net_income, principal=principal, dividend=dividend, cash=co.cash, debt=co.debt,
             trust=co.trust, utilization=utilization, node=co.best_node,
         )
         self.history.append(report)
@@ -333,7 +337,11 @@ class SemiconductorEngine:
         pool = [c for c in self.clients if c["from"] <= self.year <= c.get("to", 9999)]
         if not pool:
             return
-        base = 1 + co.trust / cfg["trust_per_offer"]
+        # bigger foundries attract more and larger orders (sub-linear in fab count)
+        size = max(1, sum(1 for f in co.fabs if f.operational))
+        count_k = size ** cfg["offer_count_exponent"]
+        vol_k = size ** cfg["offer_volume_exponent"]
+        base = (1 + co.trust / cfg["trust_per_offer"]) * count_k
         n = max(0, round(base * self.market.demand_mult + self.rng.uniform(-1, 1)))
         lost: Dict[str, int] = {}
         for _ in range(n):
@@ -342,7 +350,7 @@ class SemiconductorEngine:
             node = nodes[-1] if cl["tier"] == "leading" else self.rng.choice(nodes[-4:])
             tn = self.tech_tree[node]
             ref = tn.fab_capacity * 3 * tn.base_yield
-            vol = ref * self.rng.uniform(cl["vol_min"], cl["vol_max"]) * self.market.demand_mult
+            vol = ref * self.rng.uniform(cl["vol_min"], cl["vol_max"]) * self.market.demand_mult * vol_k
             price = self.wafer_price(node) * self.rng.uniform(0.9, 1.1) * cl.get("price_mult", 1.0)
             if self.rng.random() > comp.share(self, node, leading=cl["tier"] == "leading"):
                 winner = comp.pick_winner(self, node)

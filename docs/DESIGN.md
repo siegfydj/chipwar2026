@@ -46,7 +46,7 @@
 |---|---|---|
 | 1 | ~~Events batch 1~~ merged (40 events). Part 2: 2023–2030 + speculative → `docs/handoff/GEMINI_events_part2.md` | **Gemini** → Claude review |
 | 2 | ~~Balance pass v1~~ merged (ChatGPT config + Claude-smoothed tech tree + competitor tuning) | ChatGPT → Claude |
-| 2b | **Market model v2**: offer volume scales with market size/year; fixes economy cliff (below) | Claude |
+| 2b | ~~Market model v2~~ done: size-scaled offers + dividends | Claude |
 | 3 | ~~Competitor AI~~ done: 6 rivals follow history with a lag, steal offers, press prices (`competitors.py`) | Claude |
 | 4 | More key figures (hire/fire, bonuses), dividends, share buybacks | Claude |
 | 5 | Save/load (JSON), then a web UI (engine is UI-agnostic) | Claude |
@@ -58,18 +58,18 @@ Offer win chance = P / (P + Σ rival strength on that node), P = 2.0 × trust/50
 and if a rival is ahead of your best node, leading-edge clients discount you (×0.6). Each rival on a node cuts its wafer price ~4%.
 `competitors.json` is the final difficulty knob: after ChatGPT's config pass, re-tune it to land in the bankruptcy band.
 
-### Balance status (after pass v1, competent bot, 50 seeds)
+### Balance status (market model v2, competent bot, 50 seeds)
 | Target | Now |
 |---|---|
-| Bankruptcy 5–15% | **14%** ✅ |
-| 7nm reached 2017–2020 | **2017** ✅ |
-| First profitable year 1989–91 | 1987 ❌ |
-| No late-game cash snowball | survivors' median cash 125k 億 ❌ |
+| Bankruptcy 5–15% | **12%** ✅ |
+| 7nm reached 2017–2020 | **2019** ✅ (28nm: 2011, matches history) |
+| No late-game cash snowball | survivors' median cash 29.5k 億 (was 125k) ✅ |
+| First profitable year 1989–91 | 1987 ❌ (low priority) |
 
-**Known structural issue: economy cliff.** Wafer price ×1.20 → 85% bankrupt, ×1.30 → 10% with 600× market cap.
-Cause: offer count (~1 + trust/30 per quarter) does not grow with the market or company size, so a large company lives
-on spot sales and the race is all-or-nothing (alone on the newest node = everything; behind = death spiral).
-Fix in task 2b, then re-balance with `tools/sweep.py`.
+**Market model v2:** offer count and offer size each scale with (operational fabs)^0.35, so a growing foundry
+gets more and bigger orders sub-linearly, and listed companies pay 40% of quarterly profit as dividends.
+This replaced the old fixed ~4 offers/quarter that made the economy all-or-nothing. Price sensitivity is now
+gradual (wafer price ×0.82 → 67% bankrupt, ×0.86 → 33%, ×0.88 → 14%, ×0.90 → 0%), though still steep near the edge.
 
 ### Balance targets
 - A competent bot reaches 7nm around 2017–2020, **not before 2016** (currently 3nm by 2018: too fast)

@@ -21,7 +21,7 @@
         "client_name": "Texas Instruments",
         "tech_node": "2um",
         "wafers_per_quarter": 5,
-        "price_per_wafer": 8.8,
+        "price_per_wafer": 7.7,
         "quarters_left": 4
       }
     ]
@@ -66,5 +66,8 @@
     "pe": 15,
     "pb": 1.0,
     "min_pb": 0.5
-  }
+  },
+  "offer_count_exponent": 0.35,
+  "offer_volume_exponent": 0.35,
+  "dividend_payout": 0.4
 }

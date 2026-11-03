@@ -168,3 +168,31 @@ def test_lint_catches_common_ai_mistakes():
     text = " ".join(errors)
     for needle in ("read-only", "use op 'mul'", "needs a 'duration'", "costs 80", "gets stuck"):
         assert needle in text, needle
+
+
+def test_dividend_paid_only_when_listed_and_profitable():
+    g = new()
+    g.cfg["spot_fill"] = 1.0
+    r = g.step_quarter()
+    assert r["dividend"] == 0                      # not listed
+    g.player.listed = True
+    r = g.step_quarter()
+    if r["net_income"] > 0:
+        assert r["dividend"] == pytest.approx(r["net_income"] * g.cfg["dividend_payout"])
+
+
+def test_more_fabs_attract_more_offer_volume():
+    import statistics
+    from chipwar.models import Fab
+
+    def total_volume(n_fabs, seed):
+        g = new(seed)
+        g.player.trust = 50
+        f0 = g.player.fabs[0]
+        g.player.fabs = [Fab(f"F{i}", f0.node, f0.capacity, f0.yield_rate, f0.cost, f0.cost) for i in range(n_fabs)]
+        g.comp_cfg["enabled"] = False
+        g._generate_offers()
+        return sum(o.wafers_per_quarter for o in g.offers)
+    small = statistics.mean(total_volume(1, s) for s in range(40))
+    big = statistics.mean(total_volume(16, s) for s in range(40))
+    assert 2 < big / small < 16                    # grows, but sub-linearly
