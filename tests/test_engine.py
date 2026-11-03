@@ -196,3 +196,13 @@ def test_more_fabs_attract_more_offer_volume():
     small = statistics.mean(total_volume(1, s) for s in range(40))
     big = statistics.mean(total_volume(16, s) for s in range(40))
     assert 2 < big / small < 16                    # grows, but sub-linearly
+
+
+def test_lint_checks_chinese_cost_labels():
+    from chipwar.lint import lint
+    ev = [{"id": "x", "title": "t", "text": "t", "trigger": {"year_min": 2000, "chance": 0.1},
+           "choices": [{"label": "擴產（-40億）", "requires": [{"path": "company.cash", "op": ">=", "value": 400}],
+                        "effects": [{"path": "company.cash", "op": "add", "value": -400}]},
+                       {"label": "不做", "effects": []}]}]
+    errors, _ = lint(ev)
+    assert any("label says -40億" in e for e in errors)

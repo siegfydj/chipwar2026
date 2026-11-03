@@ -99,6 +99,14 @@ def lint(events: List[dict]) -> Tuple[List[str], List[str]]:
             # a choice with no requirements is a forced fallback (may push cash negative)
             if ch.get("requires") and cost > _required_cash(ch) + 1e-9:
                 errors.append(f"{eid} choice {k + 1}: costs {cost:g} but requires cash >= {_required_cash(ch):g}")
+        import re
+        for k, ch in enumerate(choices):
+            m = re.search(r"-(\d+(?:\.\d+)?)\s*億", ch.get("label", ""))
+            cost = _choice_cost(ch)
+            if m and abs(float(m.group(1)) - cost) > 1e-6:
+                errors.append(f"{eid} choice {k + 1}: label says -{m.group(1)}億, real cost {cost:g}億")
+            elif not m and cost > 0:
+                warnings.append(f"{eid} choice {k + 1}: costs {cost:g}億 but label doesn't say so")
         if choices and all(ch.get("requires") for ch in choices):
             errors.append(f"{eid}: every choice has requirements, a poor player gets stuck")
         if len(choices) == 1:

@@ -1590,7 +1590,7 @@
  {
   "id": "immersion_litho",
   "title": "浸潤式微影技術",
-  "text": "2004年微影技術面臨物理極限，浸潤式微影（Immersion）方案成為產業豪賭。",
+  "text": "2004年微影技術面臨物理極限，浸潤式微影方案成為產業豪賭。",
   "once": true,
   "speculative": false,
   "trigger": {
@@ -1648,8 +1648,8 @@
  },
  {
   "id": "founder_retirement",
-  "title": "創辦人交棒退休",
-  "text": "2005年創辦人卸下執行長職務，交棒專業經理人，續任董事長。",
+  "title": "創辦人卸任執行長",
+  "text": "2005年中創辦人卸任執行長職務，交由專業經理人共同接班。",
   "once": true,
   "speculative": false,
   "trigger": {
@@ -1871,7 +1871,7 @@
       "value": 0.08
      }
     ],
-    "result": "精准押注行動裝置晶片，帶領公司進入黃金十年成長期。"
+    "result": "精準押注行動裝置晶片，帶領公司進入黃金十年成長期。"
    },
    {
     "label": "維持現狀保守經營",
@@ -1888,7 +1888,7 @@
  },
  {
   "id": "40nm_ramp",
-  "title": "40奈米量產陣痛",
+  "title": "40奈米良率陣痛",
   "text": "40奈米量產初期良率不佳，繪圖晶片客戶出貨受阻。",
   "once": true,
   "speculative": false,
@@ -1972,7 +1972,7 @@
   ],
   "choices": [
    {
-    "label": "繳納基本碳費維持現狀",
+    "label": "繳納基本碳費維持現狀（-10億）",
     "effects": [
      {
       "path": "company.cash",
@@ -2010,7 +2010,7 @@
  {
   "id": "28nm_battle",
   "title": "28奈米閘極之爭",
-  "text": "2010年28奈米世代來臨，面臨『後閘極（Gate-Last）』與『前閘極（Gate-First）』技術路线抉擇。",
+  "text": "2010年28奈米世代來臨，面臨後閘極與前閘極技術路線抉擇。",
   "once": true,
   "speculative": false,
   "trigger": {
@@ -2026,7 +2026,7 @@
   ],
   "choices": [
    {
-    "label": "堅定押注Gate-Last（後閘極）（-300億）",
+    "label": "堅定押注後閘極（-300億）",
     "requires": [
      {
       "path": "company.cash",
@@ -2054,7 +2054,7 @@
     "result": "押對技術主流，28nm成為無敵代工神話，營收與市佔暴衝。"
    },
    {
-    "label": "選擇主流Gate-First路線",
+    "label": "選擇主流前閘極路線",
     "effects": [
      {
       "path": "company.yield_all",
@@ -2181,7 +2181,7 @@
  {
   "id": "finfet_transition",
   "title": "FinFET電晶體過渡",
-  "text": "2013年平面電晶體面臨物理極限，16/14奈米全面轉向FinFET（鰭式場效電晶體）架構。",
+  "text": "2013年平面電晶體面臨物理極限，16/14奈米全面轉向FinFET架構。",
   "once": true,
   "speculative": false,
   "trigger": {
@@ -2307,7 +2307,7 @@
  {
   "id": "info_packaging",
   "title": "InFO先進封裝突破",
-  "text": "2015年為了滿足行動裝置輕薄短小需求，推出扇出型晶圓級封裝（InFO）。",
+  "text": "2015年為了滿足行動裝置輕薄短小需求，推出扇出型晶圓級封裝。",
   "once": true,
   "speculative": false,
   "trigger": {
@@ -2383,7 +2383,7 @@
   ],
   "choices": [
    {
-    "label": "雙軌並進（DUV先行、EUV接力）（-600億）",
+    "label": "雙軌並進：DUV先行、EUV接力（-600億）",
     "requires": [
      {
       "path": "company.cash",
@@ -2408,7 +2408,7 @@
       "value": 20
      }
     ],
-    "result": "7奈米大获成功，全面海放競爭對手，奠定絕對領先地位。"
+    "result": "7奈米大獲成功，全面海放競爭對手，奠定絕對領先地位。"
    },
    {
     "label": "押注單一EUV直接量產",
@@ -2594,7 +2594,7 @@
     "result": "成功消化閒置產能，將衝擊降至最低並轉向5G新藍海。"
    },
    {
-    "label": "被動減產承擔閒置損失",
+    "label": "被動減產承擔閒置損失（-80億）",
     "effects": [
      {
       "path": "company.cash",
@@ -2811,7 +2811,7 @@
  {
   "id": "chips_act_subsidies",
   "title": "晶片法案與全球擴廠",
-  "text": "2022年美歐日紛紛推出鉅額晶片補助法案，邀請前往當地設立多元化晶圓廠。",
+  "text": "2022年第三季美歐日紛紛推出鉅額晶片補助法案，邀請前往當地設廠。",
   "once": true,
   "speculative": false,
   "trigger": {
@@ -2894,7 +2894,7 @@
   ],
   "choices": [
    {
-    "label": "吸收部分產能利用率下滑並固守價格",
+    "label": "吸收產能利用率下滑並固守價格（-100億）",
     "effects": [
      {
       "path": "company.trust",
@@ -2993,8 +2993,8 @@
  },
  {
   "id": "ai_cowos_boom",
-  "title": "AI與CoWoS狂潮",
-  "text": "2023年第二季生成式AI爆發，先進封裝產能陷入極度短缺。",
+  "title": "AI與CoWoS狂潮爆發",
+  "text": "2023年第二季生成式AI橫空出世，高階AI晶片與CoWoS先進封裝需求暴增。",
   "once": true,
   "speculative": false,
   "trigger": {
@@ -3302,7 +3302,7 @@
     "result": "率先掌握High-NA微影技術，成功解鎖1nm以下製程。"
    },
    {
-    "label": "持續使用現有EUV多重曝光",
+    "label": "持續使用現有機台多重曝光",
     "effects": [
      {
       "path": "company.yield_all",
@@ -3377,7 +3377,7 @@
  {
   "id": "spec_china_mature_war",
   "title": "成熟製程價格戰衝擊",
-  "text": "競爭對手（如SMIC等）在成熟製程展開大規模擴產與流血殺價競爭。",
+  "text": "競爭對手在成熟製程展開大規模擴產與流血殺價競爭。",
   "once": true,
   "speculative": true,
   "trigger": {
@@ -3401,7 +3401,7 @@
   ],
   "choices": [
    {
-    "label": "升級成熟製程為特規專利製程",
+    "label": "升級成熟製程為特規專利製程（-400億）",
     "requires": [
      {
       "path": "company.cash",
@@ -3554,7 +3554,7 @@
     "result": "成功分散市場風險，安然度過AI資本支出循環谷底。"
    },
    {
-    "label": "硬扛產能利用率下滑不調整",
+    "label": "硬扛產能利用率下滑不調整（-200億）",
     "effects": [
      {
       "path": "company.cash",
