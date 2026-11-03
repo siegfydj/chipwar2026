@@ -113,12 +113,12 @@ def test_dated_event_fires_with_choices():
         if g.pending_event:
             g.resolve_event(0)
         g.step_quarter()
-    assert g.pending_event and g.pending_event["id"] == "intel_audit_1988"
+    assert g.pending_event and g.pending_event["id"] == "intel_audit"
     with pytest.raises(ActionError):
         g.step_quarter()
     trust = g.player.trust
-    g.resolve_event(0)
-    assert g.player.trust == pytest.approx(min(100, trust + 15))
+    g.resolve_event(0)                      # choice 1: +10 trust, -15 cash
+    assert g.player.trust == pytest.approx(min(100, trust + 10))
 
 
 def test_event_data_is_valid():
@@ -145,3 +145,26 @@ def test_full_game_with_bot_finishes():
     spec.loader.exec_module(sim)
     res = sim.run(1, False)
     assert res["end"]
+
+
+def test_events_pass_lint():
+    import json
+    from chipwar.engine import DATA_DIR
+    from chipwar.lint import lint
+    errors, _ = lint(json.loads((DATA_DIR / "events.json").read_text(encoding="utf-8")))
+    assert errors == []
+
+
+def test_lint_catches_common_ai_mistakes():
+    from chipwar.lint import lint
+    bad = [{"id": "x", "title": "t", "text": "t", "trigger": {"year": 2000, "quarter": 1},
+            "effects": [{"path": "market.sentiment", "op": "add", "value": -15},
+                        {"path": "company.debt", "op": "add", "value": 20}],
+            "choices": [{"label": "a", "requires": [{"path": "company.cash", "op": ">=", "value": 40}],
+                         "effects": [{"path": "company.cash", "op": "add", "value": -80}]},
+                        {"label": "b", "requires": [{"path": "company.cash", "op": ">=", "value": 1}],
+                         "effects": []}]}]
+    errors, _ = lint(bad)
+    text = " ".join(errors)
+    for needle in ("read-only", "use op 'mul'", "needs a 'duration'", "costs 80", "gets stuck"):
+        assert needle in text, needle

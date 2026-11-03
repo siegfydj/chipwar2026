@@ -44,7 +44,7 @@
 
 | # | Item | Owner |
 |---|---|---|
-| 1 | Expand & fact-check events to ~40 (1987–2030), stay within schema | **Gemini** (research) → Claude review |
+| 1 | ~~Events batch 1~~ merged (40 events). Part 2: 2023–2030 + speculative → `docs/handoff/GEMINI_events_part2.md` | **Gemini** → Claude review |
 | 2 | Balance pass using `tools/simulate.py` (targets below) | **ChatGPT** (Code Interpreter) → Claude review |
 | 3 | Competitor AI (UMC, Samsung, Intel Foundry, SMIC, GlobalFoundries) competing for offers & price | Claude |
 | 4 | More key figures (hire/fire, bonuses), dividends, share buybacks | Claude |
@@ -56,3 +56,11 @@
 - Bankruptcy rate over 50 seeds: 5–15% for the naive bot (currently 0%: too forgiving)
 - 1987–1994 should feel cash-tight: first profitable year ~1989–1991
 - Final market cap spread should depend on decisions, not just seed
+
+## AI content intake workflow
+
+1. Save the raw AI output verbatim to `docs/handoff/incoming/<source>_<what>_v<N>.json`.
+2. Put Claude's fact-check corrections in `..._patches.json` next to it (auditable).
+3. `python tools/merge_events.py <raw> --drop-existing … --drop-incoming … --patches <patches> --dry-run`.
+   The normalizer auto-fixes the common mistakes; the linter (`python -m chipwar.lint`) blocks the rest.
+4. Re-run without `--dry-run`, then `pytest` + `tools/simulate.py --runs 30`.
