@@ -46,10 +46,16 @@
 |---|---|---|
 | 1 | ~~Events batch 1~~ merged (40 events). Part 2: 2023–2030 + speculative → `docs/handoff/GEMINI_events_part2.md` | **Gemini** → Claude review |
 | 2 | Balance pass using `tools/simulate.py` (targets below) | **ChatGPT** (Code Interpreter) → Claude review |
-| 3 | Competitor AI (UMC, Samsung, Intel Foundry, SMIC, GlobalFoundries) competing for offers & price | Claude |
+| 3 | ~~Competitor AI~~ done: 6 rivals follow history with a lag, steal offers, press prices (`competitors.py`) | Claude |
 | 4 | More key figures (hire/fire, bonuses), dividends, share buybacks | Claude |
 | 5 | Save/load (JSON), then a web UI (engine is UI-agnostic) | Claude |
 | 6 | Chinese copywriting polish, EN localisation | ChatGPT |
+
+### Competitors
+Rivals master node N at `N.year + lag` (lag schedule per rival, capped by `max_node`).
+Offer win chance = P / (P + Σ rival strength on that node), P = 2.0 × trust/50; being the only foundry on a node wins everything,
+and if a rival is ahead of your best node, leading-edge clients discount you (×0.6). Each rival on a node cuts its wafer price ~4%.
+`competitors.json` is the final difficulty knob: after ChatGPT's config pass, re-tune it to land in the bankruptcy band.
 
 ### Balance targets (for task 2)
 - A competent bot reaches 7nm around 2017–2020, **not before 2016** (currently 3nm by 2018: too fast)

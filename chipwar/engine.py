@@ -10,6 +10,7 @@ import random
 from pathlib import Path
 from typing import Dict, List, Optional
 
+from . import competitors as comp
 from . import events as ev
 from . import finance
 from .finance import ActionError
@@ -31,6 +32,9 @@ class SemiconductorEngine:
         self.node_order: List[str] = list(self.tech_tree)
         self.clients: List[dict] = load_json("clients.json")
         self.event_defs: List[dict] = load_json("events.json")
+        comp_data = load_json("competitors.json")
+        self.comp_cfg: dict = comp_data["settings"]
+        self.rivals: List[comp.Rival] = comp.load_rivals(comp_data)
 
         self.year, self.quarter = self.cfg["start_year"], 1
         self.market = Market(base_rate=self.cfg["base_rate"])
@@ -80,7 +84,7 @@ class SemiconductorEngine:
         n = self.tech_tree[node]
         age_q = max(0, (self.year - n.year) * 4 + self.quarter - 1)
         erosion = max(self.cfg["price_floor"], (1 - self.cfg["price_erosion_per_quarter"]) ** age_q)
-        return n.wafer_price * erosion * self.market.price_mult
+        return n.wafer_price * erosion * self.market.price_mult * comp.price_factor(self, node)
 
     def next_research_node(self) -> Optional[str]:
         i = self.node_order.index(self.player.best_node) + 1
@@ -229,7 +233,7 @@ class SemiconductorEngine:
                 co.contracts.remove(c)
         spot = 0.0
         for node, idle in avail.items():
-            sold = idle * min(1.0, cfg["spot_fill"] * self.market.demand_mult)
+            sold = idle * min(1.0, cfg["spot_fill"] * self.market.demand_mult) * comp.share(self, node) ** self.comp_cfg["spot_share_exponent"]
             spot += sold * self.wafer_price(node) * cfg["spot_discount"] * k
             avail[node] = idle - sold
         revenue += spot
@@ -311,6 +315,7 @@ class SemiconductorEngine:
 
     def _begin_quarter(self):
         self._check_unlock()
+        comp.update(self)
         self._generate_offers()
         e = ev.roll_event(self)
         if e:
@@ -330,6 +335,7 @@ class SemiconductorEngine:
             return
         base = 1 + co.trust / cfg["trust_per_offer"]
         n = max(0, round(base * self.market.demand_mult + self.rng.uniform(-1, 1)))
+        lost: Dict[str, int] = {}
         for _ in range(n):
             cl = self.rng.choice(pool)
             nodes = co.unlocked_nodes
@@ -338,5 +344,12 @@ class SemiconductorEngine:
             ref = tn.fab_capacity * 3 * tn.base_yield
             vol = ref * self.rng.uniform(cl["vol_min"], cl["vol_max"]) * self.market.demand_mult
             price = self.wafer_price(node) * self.rng.uniform(0.9, 1.1) * cl.get("price_mult", 1.0)
+            if self.rng.random() > comp.share(self, node, leading=cl["tier"] == "leading"):
+                winner = comp.pick_winner(self, node)
+                key = winner.name if winner else "其他業者"
+                lost[key] = lost.get(key, 0) + 1
+                continue
             self.offers.append(Contract(cl["name"], node, round(vol, 1), round(price, 2),
                                         self.rng.randint(4, 8)))
+        if lost:
+            self.log("訂單遭搶：" + "、".join(f"{k} {v} 張" for k, v in lost.items()))

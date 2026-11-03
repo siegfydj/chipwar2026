@@ -17,6 +17,13 @@ so please continue. To keep it short enough to finish this time, output **only t
 
 Then a **fact-check table for these 11 new events** (`id | real date | basis | confidence`).
 
+### New: rival foundries
+The game now has competitors (`chipwar/data/competitors.json`). Events may target them with
+`rival.<id>.strength` (mul), `rival.<id>.price_aggr` (mul) or `rival.<id>.lag_offset` (add, in years; +0.5 = falls half a year behind).
+ids: `umc`, `chartered`, `samsung`, `globalfoundries`, `smic`, `intel_foundry`. Always give a `duration`.
+Good uses: Samsung 3nm GAA yield trouble (2022–23), SMIC 7nm under export controls, Intel 18A, UMC/GF abandon 7nm (2018).
+Rival events may also be added for earlier years (e.g. GF stops 7nm in 2018Q3, an untaken date).
+
 ### Hard rules (batch 1 broke these; Claude's linter rejects them)
 - **Never write** `company.debt`, `company.listed`, `company.stake`: they are condition-only. Debt and IPO happen through game mechanics.
 - `market.sentiment`, `market.demand_mult`, `market.price_mult` are **multipliers around 1.0**: always `"op": "mul"`, value 0.4–1.6 (e.g. −15% → `0.85`). Never `add`.

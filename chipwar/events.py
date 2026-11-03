@@ -22,7 +22,8 @@ Event schema
 Effect: {"path": "market.demand_mult", "op": "add|mul|set", "value": 0.8, "duration": 4}
   `duration` (quarters) makes it temporary; it is reverted on expiry (add/mul only).
 
-Paths: company.<cash|trust|yield_all|...>, market.<base_rate|demand_mult|price_mult|sentiment>
+Paths: company.<cash|trust|yield_all|...>, market.<base_rate|demand_mult|price_mult|sentiment>,
+       rival.<id>.<strength|lag_offset|price_aggr>   (ids in data/competitors.json)
 """
 from __future__ import annotations
 
@@ -41,6 +42,12 @@ READ_ONLY = {"company.debt", "company.stake", "company.best_node_year", "company
 
 def _root(eng: "SemiconductorEngine", path: str):
     root, attr = path.split(".", 1)
+    if root == "rival":
+        from .competitors import RIVAL_WRITABLE, get_rival
+        rid, attr = attr.split(".", 1)
+        if attr not in RIVAL_WRITABLE:
+            raise ValueError(f"rival attribute not writable: {attr}")
+        return get_rival(eng, rid), attr
     obj = {"company": eng.player, "market": eng.market}.get(root)
     if obj is None:
         raise ValueError(f"unknown path root: {path}")

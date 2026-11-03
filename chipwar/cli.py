@@ -24,6 +24,9 @@ def status(g: SemiconductorEngine):
     nxt = g.next_research_node()
     if nxt:
         print(f"  研發中：{nxt}  {co.rd_progress.get(nxt, 0):.0f} / {g.effective_rd_cost(nxt):.0f} 億")
+    rivals = [f"{r.name} {r.node}" for r in g.rivals if r.node]
+    if rivals:
+        print("  對手：" + " | ".join(rivals))
     for m in g.messages[-6:]:
         print("  •", m)
     g.messages.clear()

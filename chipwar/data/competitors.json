@@ -1,0 +1,25 @@
+{
+  "_comment": "Rival foundries. A rival masters a node when (node.year + lag) <= now. lag_schedule: [[from_year, lag_years], ...] piecewise constant. strength: weight when competing for an offer (player = player_base_strength * trust/50). price_aggr: how hard it pushes prices down on nodes it covers. spot_share_exponent: 0 = rivals don't touch spot sales, 1 = full share applied. This file is the main difficulty knob.",
+  "settings": {
+    "enabled": true,
+    "player_base_strength": 2.0,
+    "price_pressure": 0.04,
+    "price_pressure_floor": 0.75,
+    "behind_penalty": 0.6,
+    "spot_share_exponent": 0.0
+  },
+  "rivals": [
+    {"id": "umc", "name": "聯電", "enter_year": 1990, "strength": 0.8, "price_aggr": 1.2,
+     "lag_schedule": [[1990, 1.0], [2003, 1.5], [2010, 3.0]], "max_node": "16nm"},
+    {"id": "chartered", "name": "特許半導體", "enter_year": 1989, "exit_year": 2009, "strength": 0.4, "price_aggr": 1.0,
+     "lag_schedule": [[1989, 2.0]]},
+    {"id": "samsung", "name": "三星", "enter_year": 2005, "strength": 1.2, "price_aggr": 1.0,
+     "lag_schedule": [[2005, 2.0], [2012, 0.5], [2015, 0.0], [2019, 0.5]]},
+    {"id": "globalfoundries", "name": "格芯", "enter_year": 2009, "strength": 0.7, "price_aggr": 1.0,
+     "lag_schedule": [[2009, 1.5], [2014, 2.0]], "max_node": "16nm"},
+    {"id": "smic", "name": "中芯", "enter_year": 2001, "strength": 0.6, "price_aggr": 1.5,
+     "lag_schedule": [[2001, 3.0], [2012, 4.0]], "max_node": "7nm"},
+    {"id": "intel_foundry", "name": "英特爾晶圓代工", "enter_year": 2021, "strength": 0.6, "price_aggr": 0.9,
+     "lag_schedule": [[2021, 2.0], [2026, 1.0]]}
+  ]
+}

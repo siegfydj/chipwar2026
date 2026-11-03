@@ -10,10 +10,14 @@ from collections import Counter
 from pathlib import Path
 from typing import List, Tuple
 
+from .competitors import RIVAL_WRITABLE
 from .events import OPS, READ_ONLY
 
+_COMP = json.loads((Path(__file__).parent / "data" / "competitors.json").read_text(encoding="utf-8"))
+RIVAL_PATHS = {f"rival.{r['id']}.{a}" for r in _COMP["rivals"] for a in RIVAL_WRITABLE}
+
 WRITABLE = {"company.cash", "company.trust", "company.yield_all",
-            "market.base_rate", "market.demand_mult", "market.price_mult", "market.sentiment"}
+            "market.base_rate", "market.demand_mult", "market.price_mult", "market.sentiment"} | RIVAL_PATHS
 CONDITION_ONLY = READ_ONLY
 MULTIPLIERS = {"market.demand_mult", "market.price_mult", "market.sentiment"}
 MARKET = MULTIPLIERS | {"market.base_rate"}
