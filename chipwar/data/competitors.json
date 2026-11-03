@@ -2,7 +2,7 @@
   "_comment": "Rival foundries. A rival masters a node when (node.year + lag) <= now. lag_schedule: [[from_year, lag_years], ...] piecewise constant. strength: weight when competing for an offer (player = player_base_strength * trust/50). price_aggr: how hard it pushes prices down on nodes it covers. spot_share_exponent: 0 = rivals don't touch spot sales, 1 = full share applied. This file is the main difficulty knob.",
   "settings": {
     "enabled": true,
-    "player_base_strength": 2.0,
+    "player_base_strength": 3.5,
     "price_pressure": 0.04,
     "price_pressure_floor": 0.75,
     "behind_penalty": 0.6,

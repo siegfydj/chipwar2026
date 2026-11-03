@@ -21,11 +21,22 @@ def bot_turn(g: SemiconductorEngine):
     co = g.player
     if g.pending_event:
         ok = ev.available_choices(g, g.pending_event)
-        g.resolve_event(ok.index(True) if True in ok else 0)
-    # take offers that fit capacity (plus fabs under construction)
+        if True not in ok:          # cannot happen with linted data; be robust anyway
+            g.pending_event = None
+        else:
+            # pay for an option only if it costs < 30% of cash; otherwise take the cheapest
+            from chipwar.lint import _choice_cost
+            choices = g.pending_event["choices"]
+            affordable = [i for i in range(len(choices))
+                          if ok[i] and _choice_cost(choices[i]) <= 0.3 * max(0.0, co.cash)]
+            pick = affordable[0] if affordable else min(
+                (i for i in range(len(choices)) if ok[i]), key=lambda i: _choice_cost(choices[i]))
+            g.resolve_event(pick)
+    # take offers that fit operational capacity (fabs under construction count only
+    # if they finish within 1 quarter)
     cap = g.capacity_by_node()
     for f in co.fabs:
-        if not f.operational:
+        if not f.operational and f.quarters_to_complete <= 1:
             cap[f.node] = cap.get(f.node, 0) + f.capacity * 3 * f.yield_rate
     com = g.committed_by_node()
     for i in reversed(range(len(g.offers))):
@@ -43,7 +54,8 @@ def bot_turn(g: SemiconductorEngine):
     best = co.best_node
     cost = g.tech_tree[best].fab_cost
     building = any(not f.operational for f in co.fabs)
-    if not building and com.get(best, 0) >= cap.get(best, 0) * 0.6:
+    healthy = co.trust >= 40 and finance.leverage(g) < 1.5
+    if not building and healthy and com.get(best, 0) >= cap.get(best, 0) * 0.6:
         short = cost - co.cash * 0.8
         if short > 0:
             try:
@@ -63,13 +75,22 @@ def bot_turn(g: SemiconductorEngine):
         g.research(co.cash * 0.25)
 
 
+MILESTONES = ("0.18um", "28nm", "7nm")
+
+
 def run(seed: int, verbose: bool) -> dict:
     g = SemiconductorEngine(seed=seed)
+    reached = {}
+    first_profit = None
     while not g.game_over:
         bot_turn(g)
         if g.pending_event:
             continue
         r = g.step_quarter()
+        reached.setdefault(r["node"], int(r["date"][:4]))
+        if first_profit is None and len(g.history) >= 4 and r["date"].endswith("Q4") \
+                and sum(h["net_income"] for h in g.history[-4:]) > 0:
+            first_profit = int(r["date"][:4])
         if verbose and r["date"].endswith("Q4"):
             print(f"{r['date'][:4]} node={r['node']:6} fabs={len(g.player.fabs):2} rev={r['revenue']:8.1f} "
                   f"NI={r['net_income']:8.1f} cash={r['cash']:8.1f} debt={r['debt']:8.1f} "
@@ -79,7 +100,23 @@ def run(seed: int, verbose: bool) -> dict:
         print("RESULT:", g.game_over)
     last = g.history[-1]
     return {"end": g.game_over, "year": last["date"], "node": g.player.best_node,
-            "mcap": last["market_cap"], "bankrupt": g.game_over == "公司破產"}
+            "mcap": last["market_cap"], "cash": last["cash"], "bankrupt": g.game_over == "公司破產",
+            "first_profit": first_profit, **{m: reached.get(m) for m in MILESTONES}}
+
+
+def summarize(res: list) -> str:
+    def med(key):
+        xs = [r[key] for r in res if r.get(key) is not None]
+        return f"{statistics.median(xs):.0f} (n={len(xs)})" if xs else "-"
+    alive = [r for r in res if not r["bankrupt"]]
+    lines = [f"runs={len(res)} bankrupt={sum(r['bankrupt'] for r in res)} "
+             f"({sum(r['bankrupt'] for r in res) / len(res):.0%})",
+             f"median mcap={statistics.median(r['mcap'] for r in res):.0f}  "
+             f"median final cash (survivors)={statistics.median(r['cash'] for r in alive) if alive else 0:.0f}",
+             "milestones (median year): " + "  ".join(f"{m}={med(m)}" for m in MILESTONES),
+             f"first profitable year (median)={med('first_profit')}",
+             f"final nodes={sorted({r['node'] for r in res}, key=lambda n: -len(n))}"]
+    return "\n".join(lines)
 
 
 if __name__ == "__main__":
@@ -90,7 +127,4 @@ if __name__ == "__main__":
     if a.runs == 1:
         run(a.seed, True)
     else:
-        res = [run(a.seed + i, False) for i in range(a.runs)]
-        print(f"runs={a.runs} bankrupt={sum(r['bankrupt'] for r in res)} "
-              f"median_mcap={statistics.median(r['mcap'] for r in res):.0f} "
-              f"nodes={sorted({r['node'] for r in res})}")
+        print(summarize([run(a.seed + i, False) for i in range(a.runs)]))

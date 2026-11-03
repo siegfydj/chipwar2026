@@ -10,6 +10,11 @@ Claude is the lead engineer. **Edit only `chipwar/data/config.json` and `chipwar
 Do not change any `.py` file.** If you think a code change is needed, describe it in the report instead.
 
 ### How to test
+Grid-search without editing files (preferred):
+```bash
+python tools/sweep.py --runs 30 --set config.opex_rate=0.02,0.03 --set "tech_nodes.*.wafer_price*=1.0,1.1"
+```
+
 ```bash
 cd chipwar2026
 python tools/simulate.py --seed 3        # one game, yearly KPI rows

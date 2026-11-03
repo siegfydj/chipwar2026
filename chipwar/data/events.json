@@ -122,13 +122,6 @@
    "year": 1989,
    "quarter": 4
   },
-  "effects": [
-   {
-    "path": "company.cash",
-    "op": "add",
-    "value": -20
-   }
-  ],
   "choices": [
    {
     "label": "積極擴充產能（-25億）",
@@ -228,13 +221,6 @@
    "year": 1991,
    "quarter": 2
   },
-  "effects": [
-   {
-    "path": "company.cash",
-    "op": "add",
-    "value": -18
-   }
-  ],
   "choices": [
    {
     "label": "重金全面引進（-25億）",
@@ -1403,13 +1389,6 @@
    "year": 2012,
    "quarter": 3
   },
-  "effects": [
-   {
-    "path": "company.cash",
-    "op": "add",
-    "value": -150
-   }
-  ],
   "choices": [
    {
     "label": "大舉注資並參與研發（-250億）",
@@ -1762,6 +1741,63 @@
   ]
  },
  {
+  "id": "gf_drop_7nm",
+  "title": "競爭對手退出7奈米",
+  "text": "2018年第三季，格羅方德宣佈無限期暫停7奈米製程研發。",
+  "once": true,
+  "speculative": false,
+  "trigger": {
+   "year": 2018,
+   "quarter": 3
+  },
+  "effects": [
+   {
+    "path": "rival.globalfoundries.lag_offset",
+    "op": "add",
+    "value": 1.0,
+    "duration": 8
+   }
+  ],
+  "choices": [
+   {
+    "label": "加碼擴充產能備戰（-300億）",
+    "requires": [
+     {
+      "path": "company.cash",
+      "op": ">=",
+      "value": 300
+     }
+    ],
+    "effects": [
+     {
+      "path": "company.cash",
+      "op": "add",
+      "value": -300
+     },
+     {
+      "path": "market.demand_mult",
+      "op": "mul",
+      "value": 1.25,
+      "duration": 6
+     }
+    ],
+    "result": "迅速擴產通吃對手遺留市場，市佔率大幅飆升。"
+   },
+   {
+    "label": "趁勢接收高階客戶訂單",
+    "effects": [
+     {
+      "path": "market.demand_mult",
+      "op": "mul",
+      "value": 1.15,
+      "duration": 4
+     }
+    ],
+    "result": "競爭對手退場，大量頂級客戶轉單湧入。"
+   }
+  ]
+ },
+ {
   "id": "cryptomining_bust",
   "title": "虛擬貨幣礦難衝擊",
   "text": "2018年底加密貨幣泡沫破裂，高階繪圖與挖礦晶片訂單瞬間急凍。",
@@ -1888,13 +1924,6 @@
    "year": 2020,
    "quarter": 2
   },
-  "effects": [
-   {
-    "path": "company.cash",
-    "op": "add",
-    "value": -300
-   }
-  ],
   "choices": [
    {
     "label": "承擔高昂成本全力推動海外佈局（-1000億）",
@@ -2160,6 +2189,703 @@
   ]
  },
  {
+  "id": "japan_germany_fabs",
+  "title": "日歐海外合資建廠",
+  "text": "2023至2024年間，配合客戶需求前往日本熊本與德國德勒斯登建廠。",
+  "once": true,
+  "speculative": false,
+  "trigger": {
+   "year_min": 2023,
+   "year_max": 2024,
+   "chance": 0.6
+  },
+  "effects": [
+   {
+    "path": "market.sentiment",
+    "op": "mul",
+    "value": 1.05,
+    "duration": 4
+   }
+  ],
+  "choices": [
+   {
+    "label": "砸重金推進海外合資（-800億）",
+    "requires": [
+     {
+      "path": "company.cash",
+      "op": ">=",
+      "value": 800
+     }
+    ],
+    "effects": [
+     {
+      "path": "company.cash",
+      "op": "add",
+      "value": -800
+     },
+     {
+      "path": "company.trust",
+      "op": "add",
+      "value": 12
+     }
+    ],
+    "result": "獲得當地政府鉅額補貼與車用大廠長期信任。"
+   },
+   {
+    "label": "審慎評估暫緩海外佈局",
+    "effects": [
+     {
+      "path": "company.trust",
+      "op": "add",
+      "value": -3
+     }
+    ],
+    "result": "省下巨額海外資本支出，但面臨在地供應壓力。"
+   }
+  ]
+ },
+ {
+  "id": "ai_cowos_boom",
+  "title": "AI與CoWoS狂潮",
+  "text": "2023年第二季生成式AI爆發，先進封裝產能陷入極度短缺。",
+  "once": true,
+  "speculative": false,
+  "trigger": {
+   "year": 2023,
+   "quarter": 2
+  },
+  "effects": [
+   {
+    "path": "market.demand_mult",
+    "op": "mul",
+    "value": 1.3,
+    "duration": 6
+   }
+  ],
+  "choices": [
+   {
+    "label": "全力擴建CoWoS產線（-600億）",
+    "requires": [
+     {
+      "path": "company.cash",
+      "op": ">=",
+      "value": 600
+     }
+    ],
+    "effects": [
+     {
+      "path": "company.cash",
+      "op": "add",
+      "value": -600
+     },
+     {
+      "path": "market.demand_mult",
+      "op": "mul",
+      "value": 1.45,
+      "duration": 8
+     },
+     {
+      "path": "company.trust",
+      "op": "add",
+      "value": 15
+     }
+    ],
+    "result": "獨攬全球AI軍火商訂單，營收與聲譽創歷史新高。"
+   },
+   {
+    "label": "維持現有產能穩健因應",
+    "effects": [
+     {
+      "path": "company.trust",
+      "op": "add",
+      "value": -5
+     }
+    ],
+    "result": "產能供不應求，客戶排隊抱怨但風險較低。"
+   }
+  ]
+ },
+ {
+  "id": "taiwan_quake_2024",
+  "title": "花蓮強震產線考驗",
+  "text": "2024年第二季台灣發生規模7.2強震，竹中南科廠房緊急疏散。",
+  "once": true,
+  "speculative": false,
+  "trigger": {
+   "year": 2024,
+   "quarter": 2
+  },
+  "effects": [
+   {
+    "path": "company.yield_all",
+    "op": "add",
+    "value": -0.1
+   },
+   {
+    "path": "market.demand_mult",
+    "op": "mul",
+    "value": 0.9,
+    "duration": 3
+   }
+  ],
+  "choices": [
+   {
+    "label": "啟動緊急復原與調度（-200億）",
+    "requires": [
+     {
+      "path": "company.cash",
+      "op": ">=",
+      "value": 200
+     }
+    ],
+    "effects": [
+     {
+      "path": "company.cash",
+      "op": "add",
+      "value": -200
+     },
+     {
+      "path": "company.yield_all",
+      "op": "add",
+      "value": 0.08
+     },
+     {
+      "path": "company.trust",
+      "op": "add",
+      "value": 8
+     }
+    ],
+    "result": "極短時間內復工，展現世界級抗災韌性。"
+   },
+   {
+    "label": "依循標準程序自然復原",
+    "effects": [
+     {
+      "path": "company.yield_all",
+      "op": "add",
+      "value": -0.05
+     },
+     {
+      "path": "company.trust",
+      "op": "add",
+      "value": -5
+     }
+    ],
+    "result": "產線復工稍慢，部分訂單交貨延遲。"
+   }
+  ]
+ },
+ {
+  "id": "us_tariffs_2025",
+  "title": "美方關稅與232條款",
+  "text": "2025年4月美國啟動半導體232條款調查，進口晶片面臨關稅壓力。",
+  "once": true,
+  "speculative": false,
+  "trigger": {
+   "year": 2025,
+   "quarter": 2
+  },
+  "effects": [
+   {
+    "path": "market.price_mult",
+    "op": "mul",
+    "value": 0.95,
+    "duration": 4
+   },
+   {
+    "path": "market.sentiment",
+    "op": "mul",
+    "value": 0.92,
+    "duration": 4
+   }
+  ],
+  "choices": [
+   {
+    "label": "加速美國在地廠房投產（-900億）",
+    "requires": [
+     {
+      "path": "company.cash",
+      "op": ">=",
+      "value": 900
+     }
+    ],
+    "effects": [
+     {
+      "path": "company.cash",
+      "op": "add",
+      "value": -900
+     },
+     {
+      "path": "market.price_mult",
+      "op": "mul",
+      "value": 1.05,
+      "duration": 4
+     },
+     {
+      "path": "company.trust",
+      "op": "add",
+      "value": 10
+     }
+    ],
+    "result": "順利規避關稅衝擊，在地客戶供貨無虞。"
+   },
+   {
+    "label": "維持台灣出口並吸收部分關稅",
+    "effects": [
+     {
+      "path": "market.demand_mult",
+      "op": "mul",
+      "value": 0.9,
+      "duration": 4
+     }
+    ],
+    "result": "利潤受到關稅侵蝕，客戶抱怨成本增加。"
+   }
+  ]
+ },
+ {
+  "id": "2nm_mass_production",
+  "title": "2奈米GAA量產衝刺",
+  "text": "2025年第四季2奈米GAA製程進入量產前夕，良率爬坡面臨關鍵決戰。",
+  "once": true,
+  "speculative": false,
+  "trigger": {
+   "year": 2025,
+   "quarter": 4
+  },
+  "effects": [
+   {
+    "path": "company.yield_all",
+    "op": "add",
+    "value": -0.08
+   }
+  ],
+  "choices": [
+   {
+    "label": "砸重金全力優化GAA良率（-1000億）",
+    "requires": [
+     {
+      "path": "company.cash",
+      "op": ">=",
+      "value": 1000
+     }
+    ],
+    "effects": [
+     {
+      "path": "company.cash",
+      "op": "add",
+      "value": -1000
+     },
+     {
+      "path": "company.yield_all",
+      "op": "add",
+      "value": 0.15
+     },
+     {
+      "path": "company.trust",
+      "op": "add",
+      "value": 18
+     }
+    ],
+    "result": "2nm良率完美達標，穩坐全球先進製程絕對龍頭。"
+   },
+   {
+    "label": "維持現有研發步調",
+    "effects": [
+     {
+      "path": "company.yield_all",
+      "op": "add",
+      "value": -0.05
+     },
+     {
+      "path": "company.trust",
+      "op": "add",
+      "value": -6
+     }
+    ],
+    "result": "良率爬坡不如預期，高階客戶觀望。"
+   }
+  ]
+ },
+ {
+  "id": "spec_high_na_euv",
+  "title": "高數值孔徑EUV導入",
+  "text": "次世代High-NA EUV微影設備成熟，是否斥巨資引進以維持微縮優勢。",
+  "once": true,
+  "speculative": true,
+  "trigger": {
+   "year_min": 2026,
+   "year_max": 2027,
+   "chance": 0.5
+  },
+  "effects": [
+   {
+    "path": "company.yield_all",
+    "op": "add",
+    "value": -0.06
+   }
+  ],
+  "choices": [
+   {
+    "label": "採購首批High-NA機台（-1200億）",
+    "requires": [
+     {
+      "path": "company.cash",
+      "op": ">=",
+      "value": 1200
+     }
+    ],
+    "effects": [
+     {
+      "path": "company.cash",
+      "op": "add",
+      "value": -1200
+     },
+     {
+      "path": "company.yield_all",
+      "op": "add",
+      "value": 0.12
+     },
+     {
+      "path": "company.trust",
+      "op": "add",
+      "value": 15
+     }
+    ],
+    "result": "率先掌握High-NA微影技術，成功解鎖1nm以下製程。"
+   },
+   {
+    "label": "持續使用現有EUV多重曝光",
+    "effects": [
+     {
+      "path": "company.yield_all",
+      "op": "add",
+      "value": -0.05
+     }
+    ],
+    "result": "成本較低但微影次數繁複，製程優勢漸失。"
+   }
+  ]
+ },
+ {
+  "id": "spec_backside_power",
+  "title": "背面供電技術突破",
+  "text": "BSPDN背面電網與奈米片架構結合，成為功耗與效能的新戰場。",
+  "once": true,
+  "speculative": true,
+  "trigger": {
+   "year_min": 2026,
+   "year_max": 2028,
+   "chance": 0.5
+  },
+  "effects": [
+   {
+    "path": "company.yield_all",
+    "op": "add",
+    "value": -0.05
+   }
+  ],
+  "choices": [
+   {
+    "label": "全面導入背面供電技術（-1000億）",
+    "requires": [
+     {
+      "path": "company.cash",
+      "op": ">=",
+      "value": 1000
+     }
+    ],
+    "effects": [
+     {
+      "path": "company.cash",
+      "op": "add",
+      "value": -1000
+     },
+     {
+      "path": "company.yield_all",
+      "op": "add",
+      "value": 0.1
+     },
+     {
+      "path": "company.trust",
+      "op": "add",
+      "value": 12
+     }
+    ],
+    "result": "晶片效能與功耗顯著優化，贏得行動處理器客戶盛讚。"
+   },
+   {
+    "label": "暫緩導入維持傳統正面供電",
+    "effects": [
+     {
+      "path": "company.trust",
+      "op": "add",
+      "value": -6
+     }
+    ],
+    "result": "晶片能效表現落後，頂級客戶考慮轉單。"
+   }
+  ]
+ },
+ {
+  "id": "spec_china_mature_war",
+  "title": "成熟製程價格戰衝擊",
+  "text": "競爭對手（如SMIC等）在成熟製程展開大規模擴產與流血殺價競爭。",
+  "once": true,
+  "speculative": true,
+  "trigger": {
+   "year_min": 2026,
+   "year_max": 2029,
+   "chance": 0.6
+  },
+  "effects": [
+   {
+    "path": "rival.smic.price_aggr",
+    "op": "mul",
+    "value": 1.3,
+    "duration": 6
+   },
+   {
+    "path": "market.price_mult",
+    "op": "mul",
+    "value": 0.9,
+    "duration": 6
+   }
+  ],
+  "choices": [
+   {
+    "label": "升級成熟製程為特規專利製程",
+    "requires": [
+     {
+      "path": "company.cash",
+      "op": ">=",
+      "value": 400
+     }
+    ],
+    "effects": [
+     {
+      "path": "company.cash",
+      "op": "add",
+      "value": -400
+     },
+     {
+      "path": "company.trust",
+      "op": "add",
+      "value": 10
+     },
+     {
+      "path": "market.price_mult",
+      "op": "mul",
+      "value": 1.05,
+      "duration": 4
+     }
+    ],
+    "result": "避開紅海標品殺價，以車用與工業特規晶片維持高毛利。"
+   },
+   {
+    "label": "跟進降價防守成熟製程市佔",
+    "effects": [
+     {
+      "path": "market.price_mult",
+      "op": "mul",
+      "value": 0.85,
+      "duration": 4
+     },
+     {
+      "path": "company.trust",
+      "op": "add",
+      "value": -3
+     }
+    ],
+    "result": "保住部分訂單但毛利率大幅下滑，營收承壓。"
+   }
+  ]
+ },
+ {
+  "id": "spec_taiwan_strait",
+  "title": "台海地緣政治緊張",
+  "text": "區域地緣政治局勢緊繃，供應鏈安全與客戶避險情緒升溫。",
+  "once": true,
+  "speculative": true,
+  "trigger": {
+   "year_min": 2027,
+   "year_max": 2029,
+   "chance": 0.4
+  },
+  "effects": [
+   {
+    "path": "market.sentiment",
+    "op": "mul",
+    "value": 0.85,
+    "duration": 6
+   }
+  ],
+  "choices": [
+   {
+    "label": "加速全球多國分散備援（-1500億）",
+    "requires": [
+     {
+      "path": "company.cash",
+      "op": ">=",
+      "value": 1500
+     }
+    ],
+    "effects": [
+     {
+      "path": "company.cash",
+      "op": "add",
+      "value": -1500
+     },
+     {
+      "path": "market.sentiment",
+      "op": "mul",
+      "value": 1.1,
+      "duration": 4
+     },
+     {
+      "path": "company.trust",
+      "op": "add",
+      "value": 15
+     }
+    ],
+    "result": "建立全球分散網，大幅緩解客戶的地緣政治焦慮。"
+   },
+   {
+    "label": "根基台灣不進行大規模外移",
+    "effects": [
+     {
+      "path": "market.demand_mult",
+      "op": "mul",
+      "value": 0.85,
+      "duration": 6
+     },
+     {
+      "path": "company.trust",
+      "op": "add",
+      "value": -8
+     }
+    ],
+    "result": "雖節省龐大資本支出，但客戶因安全考量轉向海外備援。"
+   }
+  ]
+ },
+ {
+  "id": "spec_ai_capex_bust",
+  "title": "AI基礎建設修正期",
+  "text": "雲端巨頭AI資本支出放緩，高階運算晶片與封裝需求面臨短期修正。",
+  "once": true,
+  "speculative": true,
+  "trigger": {
+   "year_min": 2027,
+   "year_max": 2029,
+   "chance": 0.5
+  },
+  "effects": [
+   {
+    "path": "market.demand_mult",
+    "op": "mul",
+    "value": 0.8,
+    "duration": 6
+   }
+  ],
+  "choices": [
+   {
+    "label": "調節產能並靈活轉向車用與邊緣AI",
+    "effects": [
+     {
+      "path": "market.demand_mult",
+      "op": "mul",
+      "value": 1.05,
+      "duration": 4
+     },
+     {
+      "path": "company.trust",
+      "op": "add",
+      "value": 5
+     }
+    ],
+    "result": "成功分散市場風險，安然度過AI資本支出循環谷底。"
+   },
+   {
+    "label": "硬扛產能利用率下滑不調整",
+    "effects": [
+     {
+      "path": "company.cash",
+      "op": "add",
+      "value": -200
+     },
+     {
+      "path": "market.sentiment",
+      "op": "mul",
+      "value": 0.9,
+      "duration": 4
+     }
+    ],
+    "result": "產能閒置嚴重，財務短期面臨較大壓力。"
+   }
+  ]
+ },
+ {
+  "id": "spec_cpo_photonics",
+  "title": "矽光子與CPO封裝崛起",
+  "text": "傳統電氣互連面臨頻寬瓶頸，共同封裝光學（CPO）與矽光子技術商業化。",
+  "once": true,
+  "speculative": true,
+  "trigger": {
+   "year_min": 2028,
+   "year_max": 2030,
+   "chance": 0.5
+  },
+  "effects": [
+   {
+    "path": "company.yield_all",
+    "op": "add",
+    "value": -0.06
+   }
+  ],
+  "choices": [
+   {
+    "label": "大舉投入矽光子與CPO研發（-1100億）",
+    "requires": [
+     {
+      "path": "company.cash",
+      "op": ">=",
+      "value": 1100
+     }
+    ],
+    "effects": [
+     {
+      "path": "company.cash",
+      "op": "add",
+      "value": -1100
+     },
+     {
+      "path": "company.yield_all",
+      "op": "add",
+      "value": 0.12
+     },
+     {
+      "path": "company.trust",
+      "op": "add",
+      "value": 15
+     }
+    ],
+    "result": "成功搶佔矽光子光通訊制高點，引領次世代AI資料中心傳輸。"
+   },
+   {
+    "label": "聚焦傳統電子電路代工",
+    "effects": [
+     {
+      "path": "company.trust",
+      "op": "add",
+      "value": -7
+     }
+    ],
+    "result": "錯失光通訊轉型先機，高階通訊客戶逐漸流失。"
+   }
+  ]
+ },
+ {
   "id": "fab_contamination",
   "title": "產線污染事故",
   "text": "化學品污染導致一批晶圓報廢。",
@@ -2179,11 +2905,6 @@
     "path": "company.yield_all",
     "op": "add",
     "value": -0.05
-   },
-   {
-    "path": "company.cash",
-    "op": "add",
-    "value": -5
    }
   ]
  },

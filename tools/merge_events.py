@@ -98,8 +98,9 @@ def main():
     for e in merged:
         e = normalize(e, print)
         if e["id"] in patches:
-            deep_update(e, patches[e["id"]])
-            print(f"{e['id']}: patched {list(patches[e['id']])}")
+            orig_id, patch = e["id"], patches[e["id"]]
+            deep_update(e, patch)
+            print(f"{orig_id}: patched {list(patch)}")
         out.append(e)
     out.sort(key=lambda e: (e["trigger"].get("year", e["trigger"].get("year_min", 9999)),
                             e["trigger"].get("quarter", 0)))

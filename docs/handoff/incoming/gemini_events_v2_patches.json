@@ -1,0 +1,12 @@
+{
+ "_why": "Claude review of Gemini batch v2.",
+ "spec_taiwand_strait": {
+  "id": "spec_taiwan_strait"
+ },
+ "us_tariffs_2025": {
+  "trigger": {
+   "quarter": 2
+  },
+  "text": "2025年4月美國啟動半導體232條款調查，進口晶片面臨關稅壓力。"
+ }
+}

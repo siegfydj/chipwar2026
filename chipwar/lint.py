@@ -88,6 +88,11 @@ def lint(events: List[dict]) -> Tuple[List[str], List[str]]:
                     warnings.append(f"{eid} {where}: cash {f['value']} large for {year} "
                                     f"(scale ≈ {cash_scale(year):.0f})")
 
+        for f in e.get("effects", []):
+            if f.get("path") == "company.cash" and f.get("op") == "add" and f.get("value", 0) < 0:
+                errors.append(f"{eid} effects: unconditional cash cost {f['value']} "
+                              f"(put costs into choices so the player decides)")
+
         choices = e.get("choices", [])
         for k, ch in enumerate(choices):
             cost = _choice_cost(ch)

@@ -45,7 +45,8 @@
 | # | Item | Owner |
 |---|---|---|
 | 1 | ~~Events batch 1~~ merged (40 events). Part 2: 2023–2030 + speculative → `docs/handoff/GEMINI_events_part2.md` | **Gemini** → Claude review |
-| 2 | Balance pass using `tools/simulate.py` (targets below) | **ChatGPT** (Code Interpreter) → Claude review |
+| 2 | ~~Balance pass v1~~ merged (ChatGPT config + Claude-smoothed tech tree + competitor tuning) | ChatGPT → Claude |
+| 2b | **Market model v2**: offer volume scales with market size/year; fixes economy cliff (below) | Claude |
 | 3 | ~~Competitor AI~~ done: 6 rivals follow history with a lag, steal offers, press prices (`competitors.py`) | Claude |
 | 4 | More key figures (hire/fire, bonuses), dividends, share buybacks | Claude |
 | 5 | Save/load (JSON), then a web UI (engine is UI-agnostic) | Claude |
@@ -57,7 +58,20 @@ Offer win chance = P / (P + Σ rival strength on that node), P = 2.0 × trust/50
 and if a rival is ahead of your best node, leading-edge clients discount you (×0.6). Each rival on a node cuts its wafer price ~4%.
 `competitors.json` is the final difficulty knob: after ChatGPT's config pass, re-tune it to land in the bankruptcy band.
 
-### Balance targets (for task 2)
+### Balance status (after pass v1, competent bot, 50 seeds)
+| Target | Now |
+|---|---|
+| Bankruptcy 5–15% | **14%** ✅ |
+| 7nm reached 2017–2020 | **2017** ✅ |
+| First profitable year 1989–91 | 1987 ❌ |
+| No late-game cash snowball | survivors' median cash 125k 億 ❌ |
+
+**Known structural issue: economy cliff.** Wafer price ×1.20 → 85% bankrupt, ×1.30 → 10% with 600× market cap.
+Cause: offer count (~1 + trust/30 per quarter) does not grow with the market or company size, so a large company lives
+on spot sales and the race is all-or-nothing (alone on the newest node = everything; behind = death spiral).
+Fix in task 2b, then re-balance with `tools/sweep.py`.
+
+### Balance targets
 - A competent bot reaches 7nm around 2017–2020, **not before 2016** (currently 3nm by 2018: too fast)
 - Bankruptcy rate over 50 seeds: 5–15% for the naive bot (currently 0%: too forgiving)
 - 1987–1994 should feel cash-tight: first profitable year ~1989–1991
