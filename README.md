@@ -24,6 +24,7 @@ save code to copy, 讀檔 accepts a pasted code or a `.json` save file. `python3
 ```bash
 python3 -m chipwar                   # random seed
 python3 -m chipwar 42 --lang en      # fixed seed, English event text
+python3 -m chipwar --difficulty hard # easy | normal | hard
 python3 -m chipwar --load chipwar_save.json
 ```
 
@@ -35,6 +36,7 @@ In the menu, 6 saves and 7 loads (default file `chipwar_save.json`). Saves are J
 pip install pytest && python3 -m pytest -q     # tests
 python3 tools/simulate.py --seed 3             # bot plays one full game, yearly KPIs
 python3 tools/simulate.py --runs 50            # balance summary over 50 seeds
+python3 tools/simulate.py --runs 50 --policy spam --difficulty hard   # "just build fabs" bot, other presets
 ```
 
 ## Layout
@@ -42,6 +44,7 @@ python3 tools/simulate.py --runs 50            # balance summary over 50 seeds
 | Path | What |
 |---|---|
 | `chipwar/engine.py` | turn loop, actions, production, P&L |
+| `chipwar/market.py` | bounded market: demand per node, oversupply pricing, overbooking risk |
 | `chipwar/finance.py` | loans, bonds, IPO, secondary offerings, valuation |
 | `chipwar/events.py` | data-driven event system (schema documented in the file) |
 | `chipwar/models.py` | dataclasses + **unit conventions** |

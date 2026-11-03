@@ -58,22 +58,38 @@ Offer win chance = P / (P + Σ rival strength on that node), P = 5.0 × trust/50
 and if a rival is ahead of your best node, leading-edge clients discount you (×0.6). Each rival on a node cuts its wafer price ~2.3%.
 `competitors.json` is the final difficulty knob: after ChatGPT's config pass, re-tune it to land in the bankruptcy band.
 
-### Balance status (real rival timelines + 24 historical clients, competent bot, 50 seeds)
-| Target | Now |
-|---|---|
-| Bankruptcy 5–15% | **10%** ✅ |
-| 7nm reached 2017–2020 | **2018** ✅ (28nm: 2011; both match history) |
-| No late-game cash snowball | survivors' median cash ~37k 億 ✅ |
-| First profitable year 1989–91 | 1987 ❌ (low priority) |
+### Market model v3: bounded market (Phase 1, alpha feedback "just keep building fabs and you win")
+`chipwar/market.py`, numbers in `data/market.json`.
+- **Demand per node** (K wafers/quarter, all foundries) = `peak_fab_equiv × growth^(node year − 1987) × one fab's
+  output × lifecycle(age)` × event `demand_mult` × difficulty. Lifecycle: 0.3 before the historical year,
+  ramps to 1.0 over 3 years, holds to year 6, then −8%/year down to a 0.35 tail.
+- **Rivals take their share** of each node (`competitors.share`; a rival's weight ramps up over 1.5 years after it
+  reaches the node). Your addressable demand = demand × your share.
+- **Offers** cover the contract part (70%) of your addressable demand not yet under contract; rivals win some of them
+  (shown each quarter as 訂單爭奪). Fab count no longer creates orders.
+- **Spot market** only buys what is left of your addressable demand. **Oversupply** (capacity > addressable demand)
+  cuts spot and new-offer prices by (capacity/demand)^−0.6, floor 0.5. Overbuilding = idle fabs + low prices.
+- **Overbooking** is allowed but flagged: `engine.offer_risk(i)` forecasts shortfall quarters and penalty
+  (fabs under construction count from completion); the web UI asks for confirmation.
+- **Client relationships** (0–100, start 50): +2 per delivered quarter, −12 × shortfall ratio. Two short quarters on
+  one contract → the client cancels the rest and does not order for 8 quarters. Offers favour clients you treat well.
+  Global trust is kept as before (reputation: drives your competitive strength).
+- **Difficulty** (`data/difficulty.json`): multipliers on the base data, chosen at new game and stored in saves.
 
-**Market model v2:** offer count and offer size each scale with (operational fabs)^0.35, so a growing foundry
-gets more and bigger orders sub-linearly, and listed companies pay 40% of quarterly profit as dividends.
-This replaced the old fixed ~4 offers/quarter that made the economy all-or-nothing. Price sensitivity is now
-gradual (wafer price ×0.82 → 67% bankrupt, ×0.86 → 33%, ×0.88 → 14%, ×0.90 → 0%), though still steep near the edge.
+### Balance status (competent bot, 50 seeds per row)
+| Difficulty | Competent: bankrupt | 28nm / 7nm (median) | Spam bot ("just build"): bankrupt |
+|---|---|---|---|
+| easy | 0% | 2008 / 2015 | 100% |
+| **normal** | **12%** ✅ | **2010 / 2018** ✅ | **100%** ✅ |
+| hard | 36% | 2012 / 2019 | 100% |
+
+`python tools/simulate.py --runs 50 --policy spam|competent --difficulty easy|normal|hard`;
+`tests/test_balance.py` guards that spam play stays far worse than competent play.
 
 ### Balance targets
-- A competent bot reaches 7nm around 2017–2020, **not before 2016** (currently 3nm by 2018: too fast)
-- Bankruptcy rate over 50 seeds: 5–15% for the naive bot (currently 0%: too forgiving)
+- A competent bot reaches 7nm around 2017–2020, **not before 2016**
+- Bankruptcy rate over 50 seeds: 5–15% for the competent bot on normal
+- The "build a fab whenever affordable" bot must do clearly worse than the competent bot
 - 1987–1994 should feel cash-tight: first profitable year ~1989–1991
 - Final market cap spread should depend on decisions, not just seed
 
