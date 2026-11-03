@@ -1,0 +1,58 @@
+# Design & Roadmap
+
+## Core loop (one quarter)
+
+1. **Begin quarter**: generate contract offers (count scales with customer trust and market demand),
+   possibly fire one historical/random event (may require a choice).
+2. **Player actions** (any order, any number):
+   accept offers · invest R&D in the next node · build a fab · bank loan · bond · IPO / secondary offering.
+3. **Step**:
+   - fabs under construction progress
+   - production per node = Σ capacity × 3 × yield; contracts are served first (shortfall → penalty + trust loss),
+     idle capacity sells on the spot market at a discount
+   - costs: fab opex, payroll, interest, R&D (expensed), depreciation (non-cash, 20 quarters)
+   - debt service (bank loans amortize, bonds are bullet)
+   - yield learning curve toward a cap (95%)
+   - cash < 0 → emergency loan if credit allows, otherwise distress; 2 distress quarters = bankruptcy
+   - valuation update, temporary modifiers tick down
+
+## Key mechanics
+
+| System | Rule |
+|---|---|
+| Wafer price | launch price × (1 − erosion)^age_quarters, floored. Old nodes get cheap, so you have to keep advancing |
+| R&D | sequential nodes. Researching **before** the historical year costs +30%/year; **after**, −5%/year (floor 50%) |
+| Trust | +1/quarter per fully delivered contract (founder bonus ×1.2), −6 × shortfall ratio |
+| Bank credit | limit = max(50, 0.8 × book equity); rate = base + 1% + 3% × leverage |
+| Bonds | listed companies only; ≤ 1.0 × equity; 0.5% cheaper than bank |
+| IPO | ≥3 of last 4 quarters profitable; up to 30% new shares; 10% discount; +15% sentiment for 4Q |
+| Secondary | ≤15%, 4-quarter cooldown, −5% sentiment for 2Q |
+| Valuation | (equity × P/B 1.0 + TTM profit × P/E 15) × sentiment |
+| Events | `data/events.json`; dated or conditional/random; effects can be temporary (auto-revert) |
+
+## Status: v0.2 (this commit)
+
+- [x] Refactor Gemini's single-file prototype into a package with data-driven content
+- [x] Fixed: revenue counted full fab output once **per contract** (contract volume ignored)
+- [x] Event & decision system + 16 seed events
+- [x] Capital markets: bank loans, bonds, IPO, secondary offerings, valuation, bankruptcy
+- [x] R&D and fab construction (fabs could not be built or upgraded before)
+- [x] 19-node tech tree (2µm → 2nm), 12 historical clients
+- [x] Text CLI, balance bot, 14 tests
+
+## Roadmap
+
+| # | Item | Owner |
+|---|---|---|
+| 1 | Expand & fact-check events to ~40 (1987–2030), stay within schema | **Gemini** (research) → Claude review |
+| 2 | Balance pass using `tools/simulate.py` (targets below) | **ChatGPT** (Code Interpreter) → Claude review |
+| 3 | Competitor AI (UMC, Samsung, Intel Foundry, SMIC, GlobalFoundries) competing for offers & price | Claude |
+| 4 | More key figures (hire/fire, bonuses), dividends, share buybacks | Claude |
+| 5 | Save/load (JSON), then a web UI (engine is UI-agnostic) | Claude |
+| 6 | Chinese copywriting polish, EN localisation | ChatGPT |
+
+### Balance targets (for task 2)
+- A competent bot reaches 7nm around 2017–2020, **not before 2016** (currently 3nm by 2018: too fast)
+- Bankruptcy rate over 50 seeds: 5–15% for the naive bot (currently 0%: too forgiving)
+- 1987–1994 should feel cash-tight: first profitable year ~1989–1991
+- Final market cap spread should depend on decisions, not just seed

@@ -1,0 +1,14 @@
+[
+  {"name": "Texas Instruments", "from": 1987, "to": 2030, "tier": "mature",  "vol_min": 0.2, "vol_max": 0.5},
+  {"name": "Intel",             "from": 1988, "to": 2030, "tier": "mature",  "vol_min": 0.2, "vol_max": 0.6},
+  {"name": "Philips",           "from": 1987, "to": 2006, "tier": "mature",  "vol_min": 0.2, "vol_max": 0.4},
+  {"name": "Altera",            "from": 1988, "to": 2015, "tier": "leading", "vol_min": 0.1, "vol_max": 0.3, "price_mult": 1.1},
+  {"name": "VIA",               "from": 1992, "to": 2010, "tier": "mature",  "vol_min": 0.2, "vol_max": 0.4},
+  {"name": "NVIDIA",            "from": 1998, "to": 2030, "tier": "leading", "vol_min": 0.2, "vol_max": 0.6, "price_mult": 1.1},
+  {"name": "ATI",               "from": 1997, "to": 2006, "tier": "leading", "vol_min": 0.2, "vol_max": 0.4},
+  {"name": "Broadcom",          "from": 1998, "to": 2030, "tier": "mature",  "vol_min": 0.2, "vol_max": 0.5},
+  {"name": "Qualcomm",          "from": 2000, "to": 2030, "tier": "leading", "vol_min": 0.2, "vol_max": 0.5},
+  {"name": "MediaTek",          "from": 1998, "to": 2030, "tier": "mature",  "vol_min": 0.2, "vol_max": 0.5},
+  {"name": "AMD",               "from": 2009, "to": 2030, "tier": "leading", "vol_min": 0.2, "vol_max": 0.5, "price_mult": 1.05},
+  {"name": "Apple",             "from": 2014, "to": 2030, "tier": "leading", "vol_min": 0.4, "vol_max": 0.9, "price_mult": 1.15}
+]

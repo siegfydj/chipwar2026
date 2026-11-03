@@ -1,0 +1,195 @@
+[
+  {
+    "id": "intel_audit_1988",
+    "title": "Intel 品質稽核",
+    "text": "Intel 派出稽核團隊進駐，列出數百項缺失。若能通過認證，將成為業界信任的背書。",
+    "trigger": {"year": 1988, "quarter": 2},
+    "choices": [
+      {"label": "全面改善製程與品管（-10 億）", "requires": [{"path": "company.cash", "op": ">=", "value": 10}],
+       "effects": [{"path": "company.cash", "op": "add", "value": -10}, {"path": "company.trust", "op": "add", "value": 15}],
+       "result": "通過 Intel 認證，國際客戶開始上門。"},
+      {"label": "只做最低限度修正", "effects": [{"path": "company.trust", "op": "add", "value": -5}],
+       "result": "稽核報告不佳，客戶持保留態度。"}
+    ]
+  },
+  {
+    "id": "taiex_boom_1994",
+    "title": "台股資金狂潮",
+    "text": "台灣股市資金充沛，科技股本益比高漲——這是公開上市（IPO）的好時機。",
+    "trigger": {"year": 1994, "quarter": 1},
+    "effects": [{"path": "market.sentiment", "op": "mul", "value": 1.2, "duration": 8}]
+  },
+  {
+    "id": "asian_crisis_1997",
+    "title": "亞洲金融風暴",
+    "text": "泰銖崩跌引發區域金融危機，亞洲電子需求急凍，資金成本上升。",
+    "trigger": {"year": 1997, "quarter": 3},
+    "effects": [
+      {"path": "market.demand_mult", "op": "mul", "value": 0.8, "duration": 6},
+      {"path": "market.base_rate", "op": "add", "value": 0.02, "duration": 4},
+      {"path": "market.sentiment", "op": "mul", "value": 0.8, "duration": 6}
+    ],
+    "choices": [
+      {"label": "降價保產能利用率", "effects": [{"path": "market.price_mult", "op": "mul", "value": 0.9, "duration": 4}, {"path": "company.trust", "op": "add", "value": 5}],
+       "result": "客戶感念共體時艱。"},
+      {"label": "堅守價格", "effects": [{"path": "company.trust", "op": "add", "value": -3}],
+       "result": "部分客戶轉向競爭對手。"}
+    ]
+  },
+  {
+    "id": "foundry_price_war_1998",
+    "title": "晶圓代工價格戰",
+    "text": "競爭對手大舉轉型純代工並擴產，以低價搶單。",
+    "trigger": {"year": 1998, "quarter": 2},
+    "choices": [
+      {"label": "跟進降價", "effects": [{"path": "market.price_mult", "op": "mul", "value": 0.85, "duration": 6}, {"path": "company.trust", "op": "add", "value": 5}],
+       "result": "守住市佔，但毛利受壓。"},
+      {"label": "以技術與服務區隔，不降價", "effects": [{"path": "market.demand_mult", "op": "mul", "value": 0.9, "duration": 6}],
+       "result": "訂單略減，價格紀律維持。"}
+    ]
+  },
+  {
+    "id": "jiji_quake_1999",
+    "title": "九二一大地震",
+    "text": "台灣中部強震，科學園區停電，生產線上的晶圓大量報廢。",
+    "trigger": {"year": 1999, "quarter": 3},
+    "effects": [{"path": "company.yield_all", "op": "add", "value": -0.1}, {"path": "company.cash", "op": "add", "value": -15}],
+    "choices": [
+      {"label": "全員加班搶修、優先交貨（-10 億）", "requires": [{"path": "company.cash", "op": ">=", "value": 10}],
+       "effects": [{"path": "company.cash", "op": "add", "value": -10}, {"path": "company.trust", "op": "add", "value": 8}],
+       "result": "比客戶預期更早恢復供貨。"},
+      {"label": "按標準程序復原", "effects": [{"path": "company.trust", "op": "add", "value": -5}],
+       "result": "交期延誤，客戶開始評估第二供應商。"}
+    ]
+  },
+  {
+    "id": "dotcom_boom_2000",
+    "title": "網路泡沫高峰",
+    "text": "網路與通訊晶片需求爆發，產能供不應求。",
+    "trigger": {"year": 2000, "quarter": 1},
+    "effects": [
+      {"path": "market.demand_mult", "op": "mul", "value": 1.3, "duration": 4},
+      {"path": "market.sentiment", "op": "mul", "value": 1.3, "duration": 4}
+    ]
+  },
+  {
+    "id": "dotcom_bust_2001",
+    "title": "網路泡沫破裂",
+    "text": "庫存調整來襲，產能利用率雪崩，晶圓價格下滑。",
+    "trigger": {"year": 2001, "quarter": 2},
+    "effects": [
+      {"path": "market.demand_mult", "op": "mul", "value": 0.65, "duration": 6},
+      {"path": "market.price_mult", "op": "mul", "value": 0.85, "duration": 6},
+      {"path": "market.sentiment", "op": "mul", "value": 0.6, "duration": 6}
+    ]
+  },
+  {
+    "id": "copper_lowk_choice",
+    "title": "銅製程與低介電材料的抉擇",
+    "text": "IBM 提議授權其銅製程與低介電（low-k）技術。自主研發風險高，但成功將掌握技術主導權。",
+    "trigger": {"year_min": 2000, "year_max": 2003, "chance": 0.5,
+                "conditions": [{"path": "company.best_node_year", "op": ">=", "value": 2000}]},
+    "choices": [
+      {"label": "接受 IBM 授權（-30 億）", "requires": [{"path": "company.cash", "op": ">=", "value": 30}],
+       "effects": [{"path": "company.cash", "op": "add", "value": -30}, {"path": "company.yield_all", "op": "add", "value": -0.05, "duration": 8}],
+       "result": "授權技術導入不順，良率長期低迷。"},
+      {"label": "自主研發（-60 億）", "requires": [{"path": "company.cash", "op": ">=", "value": 60}],
+       "effects": [{"path": "company.cash", "op": "add", "value": -60}, {"path": "company.trust", "op": "add", "value": 12}],
+       "result": "自研技術率先量產，奠定領先地位。"}
+    ]
+  },
+  {
+    "id": "gfc_2008",
+    "title": "全球金融海嘯",
+    "text": "雷曼兄弟倒閉，全球需求斷崖式下跌，各國央行大幅降息。",
+    "trigger": {"year": 2008, "quarter": 4},
+    "effects": [
+      {"path": "market.demand_mult", "op": "mul", "value": 0.6, "duration": 4},
+      {"path": "market.sentiment", "op": "mul", "value": 0.55, "duration": 6},
+      {"path": "market.base_rate", "op": "add", "value": -0.03, "duration": 8}
+    ]
+  },
+  {
+    "id": "founder_return_2009",
+    "title": "創辦人回任執行長",
+    "text": "創辦人重掌經營權，主張在景氣谷底逆勢擴大資本支出。",
+    "trigger": {"year": 2009, "quarter": 2},
+    "choices": [
+      {"label": "召回裁減員工並逆勢擴產（-20 億）", "requires": [{"path": "company.cash", "op": ">=", "value": 20}],
+       "effects": [{"path": "company.cash", "op": "add", "value": -20}, {"path": "company.trust", "op": "add", "value": 10}, {"path": "market.sentiment", "op": "mul", "value": 1.1, "duration": 4}],
+       "result": "景氣回升時產能到位，搶下大量訂單。"},
+      {"label": "維持撙節", "effects": [{"path": "company.cash", "op": "add", "value": 10}, {"path": "company.trust", "op": "add", "value": -5}],
+       "result": "短期省下成本，但錯失復甦先機。"}
+    ]
+  },
+  {
+    "id": "tohoku_quake_2011",
+    "title": "東日本大地震",
+    "text": "日本矽晶圓與化學品供應中斷，客戶急尋替代產能。",
+    "trigger": {"year": 2011, "quarter": 1},
+    "effects": [
+      {"path": "company.yield_all", "op": "add", "value": -0.03, "duration": 2},
+      {"path": "market.demand_mult", "op": "mul", "value": 1.1, "duration": 3}
+    ]
+  },
+  {
+    "id": "smartphone_flagship_order",
+    "title": "智慧型手機旗艦晶片大單",
+    "text": "全球最大手機品牌考慮將應用處理器轉單給你，但需要專屬產能與龐大前期投資。",
+    "trigger": {"year_min": 2013, "year_max": 2016, "chance": 0.5,
+                "conditions": [{"path": "company.best_node_year", "op": ">=", "value": 2011}]},
+    "choices": [
+      {"label": "承接並預留專屬產能（-50 億）", "requires": [{"path": "company.cash", "op": ">=", "value": 50}],
+       "effects": [{"path": "company.cash", "op": "add", "value": -50}, {"path": "company.trust", "op": "add", "value": 15}, {"path": "market.demand_mult", "op": "mul", "value": 1.2, "duration": 8}],
+       "result": "旗艦晶片如期量產，營收創新高。"},
+      {"label": "婉拒，風險太高", "effects": [], "result": "訂單流向競爭對手。"}
+    ]
+  },
+  {
+    "id": "us_fab_request_2020",
+    "title": "美國設廠邀請",
+    "text": "美國政府以國安為由，要求在美國本土設立先進製程晶圓廠。",
+    "trigger": {"year": 2020, "quarter": 2},
+    "choices": [
+      {"label": "同意赴美設廠（-120 億）", "requires": [{"path": "company.cash", "op": ">=", "value": 120}],
+       "effects": [{"path": "company.cash", "op": "add", "value": -120}, {"path": "company.trust", "op": "add", "value": 10}, {"path": "market.sentiment", "op": "mul", "value": 1.05, "duration": 4}],
+       "result": "美國客戶與政府關係大幅改善，但海外成本偏高。"},
+      {"label": "婉拒", "effects": [{"path": "company.trust", "op": "add", "value": -10}],
+       "result": "地緣政治壓力升高。"}
+    ]
+  },
+  {
+    "id": "pandemic_shortage_2020",
+    "title": "疫情晶片荒",
+    "text": "遠距工作與車用需求同時爆發，全球晶片嚴重短缺。",
+    "trigger": {"year": 2020, "quarter": 4},
+    "effects": [
+      {"path": "market.demand_mult", "op": "mul", "value": 1.4, "duration": 8},
+      {"path": "market.price_mult", "op": "mul", "value": 1.15, "duration": 8},
+      {"path": "market.sentiment", "op": "mul", "value": 1.3, "duration": 6}
+    ]
+  },
+  {
+    "id": "fab_contamination",
+    "title": "產線污染事故",
+    "text": "化學品污染導致一批晶圓報廢。",
+    "once": false,
+    "trigger": {"chance": 0.03,
+                "conditions": [{"path": "company.fab_count", "op": ">=", "value": 1}]},
+    "effects": [{"path": "company.yield_all", "op": "add", "value": -0.05}, {"path": "company.cash", "op": "add", "value": -5}]
+  },
+  {
+    "id": "trust_crisis",
+    "title": "客戶信任危機",
+    "text": "多家客戶抱怨交期與品質，考慮轉單。",
+    "once": false,
+    "trigger": {"chance": 0.3, "conditions": [{"path": "company.trust", "op": "<", "value": 30}]},
+    "choices": [
+      {"label": "提供折讓補償（-10 億）", "requires": [{"path": "company.cash", "op": ">=", "value": 10}],
+       "effects": [{"path": "company.cash", "op": "add", "value": -10}, {"path": "company.trust", "op": "add", "value": 10}],
+       "result": "客戶暫時留下。"},
+      {"label": "不予理會", "effects": [{"path": "market.demand_mult", "op": "mul", "value": 0.85, "duration": 4}],
+       "result": "訂單流失。"}
+    ]
+  }
+]

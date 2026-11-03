@@ -1,0 +1,113 @@
+"""Minimal text UI for playtesting. Run: python -m chipwar"""
+from __future__ import annotations
+
+import sys
+
+from . import events as ev
+from . import finance
+from .engine import SemiconductorEngine
+from .finance import ActionError
+
+
+def status(g: SemiconductorEngine):
+    co = g.player
+    print(f"\n══════ {g.date} ── {co.name} ══════")
+    print(f"現金 {co.cash:8.1f} 億 | 負債 {co.debt:7.1f} 億 | 信任 {co.trust:5.1f} | "
+          f"股價 {co.share_price:6.1f} 元 | 持股 {co.stake:.1%} | {'上市' if co.listed else '未上市'}")
+    cap, com = g.capacity_by_node(), g.committed_by_node()
+    for f in co.fabs:
+        st = "量產中" if f.operational else f"建廠中（剩 {f.quarters_to_complete} 季）"
+        print(f"  {f.name:7} {f.node:7} {f.capacity:4d}K/月  良率 {f.yield_rate:.0%}  {st}")
+    for node in sorted(set(cap) | set(com), key=g.node_order.index):
+        print(f"  [{node}] 季產能 {cap.get(node, 0):6.1f}K 片 / 已承諾 {com.get(node, 0):6.1f}K 片 "
+              f"/ 市價 {g.wafer_price(node):.1f} 萬")
+    nxt = g.next_research_node()
+    if nxt:
+        print(f"  研發中：{nxt}  {co.rd_progress.get(nxt, 0):.0f} / {g.effective_rd_cost(nxt):.0f} 億")
+    for m in g.messages[-6:]:
+        print("  •", m)
+    g.messages.clear()
+
+
+def ask(prompt: str) -> str:
+    try:
+        return input(prompt).strip()
+    except EOFError:
+        sys.exit(0)
+
+
+def num(prompt: str) -> float:
+    try:
+        return float(ask(prompt))
+    except ValueError:
+        raise ActionError("請輸入數字")
+
+
+def handle_event(g: SemiconductorEngine):
+    e = g.pending_event
+    print(f"\n★ 事件：{e['title']}\n  {e.get('text', '')}")
+    ok = ev.available_choices(g, e)
+    for i, ch in enumerate(e["choices"]):
+        print(f"  {i + 1}. {ch['label']}" + ("" if ok[i] else "（條件不足）"))
+    while g.pending_event:
+        try:
+            print("  →", g.resolve_event(int(ask("選擇：")) - 1))
+        except (ValueError, ActionError) as err:
+            print("  ✗", err)
+
+
+def finance_menu(g: SemiconductorEngine):
+    co = g.player
+    print(f"  銀行額度 {finance.bank_credit_available(g):.1f} 億 @ {finance.loan_rate(g, 'bank'):.2%} | "
+          f"發債額度 {finance.bond_capacity(g):.1f} 億 @ {finance.loan_rate(g, 'bond'):.2%}")
+    print("  1.銀行借款  2.發行公司債  3." + ("現金增資" if co.listed else "IPO 上市") + "  0.返回")
+    c = ask("> ")
+    if c == "1":
+        g.take_loan(num("金額（億）："))
+    elif c == "2":
+        g.issue_bond(num("金額（億）："))
+    elif c == "3":
+        pct = num("釋股比例 %：") / 100
+        (g.secondary_offering if co.listed else g.ipo)(pct)
+
+
+def main():
+    seed = int(sys.argv[1]) if len(sys.argv) > 1 else None
+    g = SemiconductorEngine(seed=seed)
+    while not g.game_over:
+        if g.pending_event:
+            handle_event(g)
+        status(g)
+        print("1.下一季  2.訂單  3.研發  4.建廠  5.財務  0.離開")
+        c = ask("> ")
+        try:
+            if c == "1":
+                r = g.step_quarter()
+                print(f"  營收 {r['revenue']:.1f}（現貨 {r['spot']:.1f}）  淨利 {r['net_income']:.1f}  "
+                      f"稼動率 {r['utilization']:.0%}")
+            elif c == "2":
+                for i, o in enumerate(g.offers):
+                    print(f"  {i + 1}. {o.client_name:18} {o.tech_node:7} 每季 {o.wafers_per_quarter:5.1f}K 片 × "
+                          f"{o.price_per_wafer:5.1f} 萬 × {o.quarters_left} 季")
+                if g.offers:
+                    pick = ask("接受哪一張（Enter 跳過）：")
+                    if pick:
+                        g.accept_offer(int(pick) - 1)
+            elif c == "3":
+                g.research(num("投入研發金額（億）："))
+            elif c == "4":
+                node = g.player.best_node
+                print(f"  {node} 新廠造價 {g.tech_tree[node].fab_cost:.0f} 億")
+                if ask("確認建廠？(y/n) ").lower() == "y":
+                    g.build_fab(node)
+            elif c == "5":
+                finance_menu(g)
+            elif c == "0":
+                return
+        except (ActionError, ValueError) as err:
+            print("  ✗", err)
+    print(f"\n=== GAME OVER：{g.game_over} ===")
+
+
+if __name__ == "__main__":
+    main()
