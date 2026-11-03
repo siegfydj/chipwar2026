@@ -2,8 +2,9 @@
 
 Rules
 -----
-* A rival covers every node up to its best node; its best node is the newest one with
-  node.year + lag <= now (capped by max_node). lag comes from lag_schedule + lag_offset.
+* A rival covers every node up to its best node; its best node is the newest node in its
+  `timeline` ({node: year reached}) with year + lag_offset <= now. Nodes missing from the
+  timeline beyond its last entry are never reached (e.g. GF stops at 16nm).
 * Each generated offer for node N is won by the player with probability
       share = P / (P + sum of strength of rivals covering N)
   where P = player_base_strength * trust / 50. Being alone on a node means share = 1.
@@ -16,7 +17,7 @@ Events can modify rivals via paths rival.<id>.<strength|lag_offset|price_aggr>.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING, List, Optional
+from typing import TYPE_CHECKING, Dict, List, Optional
 
 if TYPE_CHECKING:
     from .engine import SemiconductorEngine
@@ -30,23 +31,19 @@ class Rival:
     name: str
     enter_year: int
     strength: float
-    lag_schedule: List[List[float]]
+    timeline: Dict[str, int]
     price_aggr: float = 1.0
     exit_year: int = 9999
-    max_node: Optional[str] = None
-    lag_offset: float = 0.0
+    lag_offset: float = 0.0             # years; events push a rival behind (+) or ahead (-)
     node: Optional[str] = None            # best node currently in production
     history: List[str] = field(default_factory=list)
 
     def active(self, year: int) -> bool:
         return self.enter_year <= year <= self.exit_year
 
-    def lag(self, year: int) -> float:
-        lag = self.lag_schedule[0][1]
-        for y, l in self.lag_schedule:
-            if year >= y:
-                lag = l
-        return lag + self.lag_offset
+    def reached(self, node: str, now: float) -> bool:
+        y = self.timeline.get(node)
+        return y is not None and y + self.lag_offset <= now
 
 
 def load_rivals(data: dict) -> List[Rival]:
@@ -66,10 +63,8 @@ def update(eng: "SemiconductorEngine"):
             continue
         best = None
         for name in eng.node_order:
-            if eng.tech_tree[name].year + r.lag(eng.year) <= now:
+            if r.reached(name, now):
                 best = name
-            if name == r.max_node:
-                break
         if best and best != r.node and (r.node is None or eng.node_order.index(best) > eng.node_order.index(r.node)):
             ahead = eng.node_order.index(best) > eng.node_order.index(eng.player.best_node)
             if r.node is not None or ahead:

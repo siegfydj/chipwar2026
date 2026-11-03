@@ -53,17 +53,17 @@
 | 6 | Chinese copywriting polish, EN localisation | ChatGPT |
 
 ### Competitors
-Rivals master node N at `N.year + lag` (lag schedule per rival, capped by `max_node`).
-Offer win chance = P / (P + Σ rival strength on that node), P = 2.0 × trust/50; being the only foundry on a node wins everything,
-and if a rival is ahead of your best node, leading-edge clients discount you (×0.6). Each rival on a node cuts its wafer price ~4%.
+Rivals master node N in the year given by their researched `timeline` (Gemini round 3; e.g. Samsung 16nm 2015, GF stops at 16nm), shifted by `lag_offset` from events.
+Offer win chance = P / (P + Σ rival strength on that node), P = 5.0 × trust/50; being the only foundry on a node wins everything,
+and if a rival is ahead of your best node, leading-edge clients discount you (×0.6). Each rival on a node cuts its wafer price ~2.3%.
 `competitors.json` is the final difficulty knob: after ChatGPT's config pass, re-tune it to land in the bankruptcy band.
 
-### Balance status (market model v2, competent bot, 50 seeds)
+### Balance status (real rival timelines + 24 historical clients, competent bot, 50 seeds)
 | Target | Now |
 |---|---|
-| Bankruptcy 5–15% | **12%** ✅ (with 15 random events, wafer prices re-centred ×1.035) |
-| 7nm reached 2017–2020 | **2019** ✅ (28nm: 2011, matches history) |
-| No late-game cash snowball | survivors' median cash 29.5k 億 (was 125k) ✅ |
+| Bankruptcy 5–15% | **10%** ✅ |
+| 7nm reached 2017–2020 | **2018** ✅ (28nm: 2011; both match history) |
+| No late-game cash snowball | survivors' median cash ~37k 億 ✅ |
 | First profitable year 1989–91 | 1987 ❌ (low priority) |
 
 **Market model v2:** offer count and offer size each scale with (operational fabs)^0.35, so a growing foundry

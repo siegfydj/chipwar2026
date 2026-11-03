@@ -2307,12 +2307,12 @@
  {
   "id": "info_packaging",
   "title": "InFO先進封裝突破",
-  "text": "2015年為了滿足行動裝置輕薄短小需求，推出扇出型晶圓級封裝。",
+  "text": "2016年為了滿足行動裝置輕薄短小需求，推出扇出型晶圓級封裝。",
   "once": true,
   "speculative": false,
   "trigger": {
-   "year": 2015,
-   "quarter": 3
+   "year": 2016,
+   "quarter": 2
   },
   "effects": [
    {
@@ -2367,12 +2367,12 @@
  {
   "id": "7nm_race",
   "title": "7奈米製程殊死戰",
-  "text": "2016年7奈米製程進入關鍵決戰期，是否提早導入EUV成為勝負關鍵。",
+  "text": "2017年7奈米製程進入關鍵決戰期，是否提早導入EUV成為勝負關鍵。",
   "once": true,
   "speculative": false,
   "trigger": {
-   "year": 2016,
-   "quarter": 4
+   "year": 2017,
+   "quarter": 1
   },
   "effects": [
    {
@@ -2431,11 +2431,11 @@
  {
   "id": "euv_mass_production",
   "title": "EUV量產元年突破",
-  "text": "2017年極紫外光（EUV）微影技術正式進入大規模商業化量產。",
+  "text": "2019年極紫外光微影技術正式進入大規模商業化量產。",
   "once": true,
   "speculative": false,
   "trigger": {
-   "year": 2017,
+   "year": 2019,
    "quarter": 3
   },
   "effects": [

@@ -18,19 +18,21 @@ def advance_to(g, year):
         g.step_quarter()
 
 
-def test_rivals_follow_history_with_lag():
+def test_rivals_follow_their_timeline():
     g = new()
     advance_to(g, 1995)
     umc = comp.get_rival(g, "umc")
-    assert umc.node == "0.8um"                     # 0.8um (1993) + 1y lag, not 0.5um (1995)+1
+    assert umc.node == "0.5um"                     # UMC timeline: 0.5um in 1995
+    advance_to(g, 1998)
+    assert umc.node == "0.35um"                    # 0.25um only in 1999
 
 
-def test_max_node_caps_rival():
+def test_timeline_end_caps_rival():
     g = new()
     gf = comp.get_rival(g, "globalfoundries")
-    g.year = 2030
+    g.year = 2029
     comp.update(g)
-    assert gf.node is None or g.node_order.index(gf.node) <= g.node_order.index("16nm")
+    assert gf.node == "16nm"                       # GF never reaches 10nm or below
 
 
 def test_exited_rival_drops_out():
@@ -81,6 +83,7 @@ def test_disabled_competitors_are_inert():
 def test_event_can_modify_rival_temporarily():
     g = new()
     ev.apply_effects(g, [{"path": "rival.samsung.lag_offset", "op": "add", "value": 0.5, "duration": 2}])
+    assert not comp.get_rival(g, "samsung").reached("7nm", 2018.25)
     assert comp.get_rival(g, "samsung").lag_offset == pytest.approx(0.5)
     g.step_quarter(); g.step_quarter()
     assert comp.get_rival(g, "samsung").lag_offset == pytest.approx(0.0)
