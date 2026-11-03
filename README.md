@@ -35,4 +35,4 @@ python3 tools/simulate.py --runs 50            # balance summary over 50 seeds
 | `tools/simulate.py` | heuristic bot for balance testing |
 | `docs/` | design doc, roadmap, AI-collaboration handoffs |
 
-See [docs/DESIGN.md](docs/DESIGN.md).
+See [docs/DESIGN.md](docs/DESIGN.md) · 玩家手冊：[docs/MANUAL.md](docs/MANUAL.md).
