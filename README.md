@@ -9,10 +9,25 @@ historical shocks hit you (Asian crisis, 921 earthquake, dot-com bust, 2008, the
 
 ## Play
 
+**Browser:** [play online](https://claude.ai/artifact/F6JqmSp6FFnM8tznDJL9tv) (private artifact; the owner shares it), or locally:
+
 ```bash
-python3 -m chipwar          # random seed
-python3 -m chipwar 42       # fixed seed
+python3 -m http.server 8000          # from the repo root, then open http://localhost:8000/web/
 ```
+
+The web version runs the same Python engine in the browser via Pyodide. It autosaves in the browser; 存檔 shows a
+save code to copy, 讀檔 accepts a pasted code or a `.json` save file. `python3 tools/build_web.py` writes a single-file
+`dist/chipwar.html` (Python sources and data inlined) that any static host can serve.
+
+**Terminal:**
+
+```bash
+python3 -m chipwar                   # random seed
+python3 -m chipwar 42 --lang en      # fixed seed, English event text
+python3 -m chipwar --load chipwar_save.json
+```
+
+In the menu, 6 saves and 7 loads (default file `chipwar_save.json`). Saves are JSON and work in both versions.
 
 ## Develop
 
@@ -32,6 +47,9 @@ python3 tools/simulate.py --runs 50            # balance summary over 50 seeds
 | `chipwar/models.py` | dataclasses + **unit conventions** |
 | `chipwar/data/*.json` | **all content & balance numbers**: edit these, not code |
 | `chipwar/cli.py` | text UI for playtesting |
+| `chipwar/save.py` | save / load (JSON, includes RNG state) |
+| `chipwar/webapi.py`, `web/index.html` | browser UI (Pyodide bridge + page) |
+| `tools/build_web.py` | single-file web build |
 | `tools/simulate.py` | heuristic bot for balance testing |
 | `docs/` | design doc, roadmap, AI-collaboration handoffs |
 

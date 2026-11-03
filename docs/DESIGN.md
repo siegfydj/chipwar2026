@@ -49,7 +49,7 @@
 | 2b | ~~Market model v2~~ done: size-scaled offers + dividends | Claude |
 | 3 | ~~Competitor AI~~ done: 6 rivals follow history with a lag, steal offers, press prices (`competitors.py`) | Claude |
 | 4 | More key figures (hire/fire, bonuses), dividends, share buybacks | Claude |
-| 5 | Save/load (JSON), then a web UI (engine is UI-agnostic) | Claude |
+| 5 | ~~Save/load + web UI~~ done: `chipwar/save.py`, `web/index.html` (Pyodide), `tools/build_web.py` | Claude |
 | 6 | Chinese copywriting polish, EN localisation | ChatGPT |
 
 ### Competitors

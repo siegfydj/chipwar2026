@@ -3,6 +3,9 @@
 Inlines the chipwar Python sources and data JSON into web/index.html.
     python tools/build_web.py                       # Pyodide from jsDelivr (works on any normal web host)
     python tools/build_web.py --pyodide-base pyodide/   # Pyodide from files published next to the page
+    python tools/build_web.py --pyodide-base pyodide/ --inline-stdlib path/python_stdlib.zip
+        # also embed the Python stdlib in the page (for hosts that cannot serve .zip files);
+        # Pyodide's request for python_stdlib.zip is answered from memory, without network.
 """
 from __future__ import annotations
 
@@ -27,7 +30,24 @@ def collect() -> dict:
     return files
 
 
-def build(pyodide_base: str = CDN) -> str:
+STDLIB_SHIM = """<script type="text/plain" id="pystdlib">%s</script>
+<script>
+(() => {
+  const b64 = document.getElementById("pystdlib").textContent.trim();
+  const bin = atob(b64), bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const realFetch = window.fetch.bind(window);
+  window.fetch = (input, init) => {
+    const url = input instanceof Request ? input.url : String(input);
+    if (url.endsWith("python_stdlib.zip")) return Promise.resolve(new Response(bytes, {status: 200}));
+    return realFetch(input, init);
+  };
+})();
+</script>
+"""
+
+
+def build(pyodide_base: str = CDN, inline_stdlib: str = None) -> str:
     html = (ROOT / "web" / "index.html").read_text(encoding="utf-8")
     files = collect()
     listed = set(re.search(r"const FILES = \[(.*?)\];", html, re.S).group(1).replace('"', "").replace("\n", "")
@@ -41,6 +61,12 @@ def build(pyodide_base: str = CDN) -> str:
     html = html.replace(marker, f'<script type="application/json" id="chipwar-bundle">{blob}</script>')
     if pyodide_base != CDN:
         html = html.replace(CDN, pyodide_base)
+    if inline_stdlib:
+        import base64
+        b64 = base64.b64encode(Path(inline_stdlib).read_bytes()).decode("ascii")
+        anchor = "<script>window.PYODIDE_BASE"
+        assert html.count(anchor) == 1
+        html = html.replace(anchor, STDLIB_SHIM % b64 + anchor)
     return html
 
 
@@ -48,8 +74,9 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--pyodide-base", default=CDN)
     ap.add_argument("--out", default=str(ROOT / "dist" / "chipwar.html"))
+    ap.add_argument("--inline-stdlib", metavar="ZIP")
     a = ap.parse_args()
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(build(a.pyodide_base), encoding="utf-8")
+    out.write_text(build(a.pyodide_base, a.inline_stdlib), encoding="utf-8")
     print(f"wrote {out} ({out.stat().st_size / 1024:.0f} KB)")
