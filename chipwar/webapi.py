@@ -6,7 +6,9 @@ from __future__ import annotations
 import json
 from typing import Optional
 
+from . import competitors as comp
 from . import events as ev
+from . import market as mkt
 from . import finance
 from . import save
 from .engine import SemiconductorEngine
@@ -28,9 +30,13 @@ def state() -> dict:
     for node in sorted(set(cap) | set(com) | {f.node for f in co.fabs}, key=g.node_order.index):
         nodes.append({"node": node, "capacity": _r(cap.get(node, 0.0), 1),
                       "committed": _r(com.get(node, 0.0), 1), "price": _r(g.wafer_price(node), 2),
+                      "demand": _r(mkt.addressable(g, node), 1),
+                      "oversupply": _r(mkt.oversupply_factor(g, node), 3),
                       "rivals": [r.name for r in g.rivals if r.node and
                                  g.node_order.index(r.node) >= g.node_order.index(node)]})
     free = {n["node"]: n["capacity"] - n["committed"] for n in nodes}
+    best_shares = comp.shares(g, co.best_node)
+    risks = [g.offer_risk(i) for i in range(len(g.offers))]
     nxt = g.next_research_node()
     best = co.best_node
     f = g.cfg["finance"]
@@ -55,15 +61,23 @@ def state() -> dict:
                   "build_total": g.tech_tree[x.node].build_quarters} for x in co.fabs],
         "node_order": g.node_order,
         "contracts": [{"client": c.client_name, "node": c.tech_node, "wafers": c.wafers_per_quarter,
-                       "price": c.price_per_wafer, "quarters_left": c.quarters_left} for c in co.contracts],
+                       "price": c.price_per_wafer, "quarters_left": c.quarters_left,
+                       "shortfalls": c.shortfalls, "relation": _r(g.relation(c.client_name), 0)}
+                      for c in co.contracts],
         "nodes": nodes,
         "rivals": [{"name": r.name, "node": r.node, "index": g.node_order.index(r.node),
-                    "ahead": bool(r.node and g.node_order.index(r.node) > g.node_order.index(best))}
+                    "ahead": bool(r.node and g.node_order.index(r.node) > g.node_order.index(best)),
+                    "share_on_best": _r(best_shares.get(r.name, 0.0), 3)}
                    for r in g.rivals if r.node],
+        "player_share_on_best": _r(best_shares.get("player", 1.0), 3),
+        "battle": {"won": g.battle["won"], "lost": g.battle["lost"],
+                   "lost_total": sum(g.battle["lost"].values())},
+        "difficulty": g.difficulty,
         "best_index": g.node_order.index(best),
         "offers": [{"index": i, "client": o.client_name, "node": o.tech_node, "wafers": o.wafers_per_quarter,
                     "price": o.price_per_wafer, "quarters": o.quarters_left,
-                    "fits": o.wafers_per_quarter <= free.get(o.tech_node, 0) + 1e-9}
+                    "fits": not risks[i]["risky"], "risk": risks[i],
+                    "relation": _r(g.relation(o.client_name), 0)}
                    for i, o in enumerate(g.offers)],
         "research": None if nxt is None else {
             "node": nxt, "progress": _r(co.rd_progress.get(nxt, 0.0), 1),
@@ -105,9 +119,10 @@ def _wrap(fn, *args) -> str:
     return json.dumps(out, ensure_ascii=False)
 
 
-def new_game(seed=None, lang="zh") -> str:
+def new_game(seed=None, lang="zh", difficulty="normal") -> str:
     global G, LAST_REPORT
-    G = SemiconductorEngine(seed=None if seed in (None, "") else int(seed), lang=lang)
+    G = SemiconductorEngine(seed=None if seed in (None, "") else int(seed), lang=lang,
+                            difficulty=difficulty or "normal")
     LAST_REPORT = None
     return _wrap(lambda: None)
 
@@ -122,18 +137,14 @@ def accept(index) -> str:
 
 def accept_all() -> str:
     def run():
-        cap, com = G.capacity_by_node(), G.committed_by_node()
-        free = {n: cap.get(n, 0.0) - com.get(n, 0.0) for n in set(cap) | set(com)}
-        order = sorted(range(len(G.offers)), key=lambda i: -G.offers[i].price_per_wafer)
-        take = []
-        for i in order:
-            o = G.offers[i]
-            if o.wafers_per_quarter <= free.get(o.tech_node, 0.0) + 1e-9:
-                free[o.tech_node] -= o.wafers_per_quarter
-                take.append(i)
-        for i in sorted(take, reverse=True):
-            G.accept_offer(i)
-        return len(take)
+        # best-paying first; re-check delivery risk after each acceptance (indexes shift)
+        taken = 0
+        while True:
+            safe = [i for i in range(len(G.offers)) if not G.offer_risk(i)["risky"]]
+            if not safe:
+                return taken
+            G.accept_offer(max(safe, key=lambda i: G.offers[i].price_per_wafer))
+            taken += 1
     return _wrap(run)
 
 
