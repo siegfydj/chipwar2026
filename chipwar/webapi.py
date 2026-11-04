@@ -11,6 +11,7 @@ from . import events as ev
 from . import market as mkt
 from . import finance
 from . import save
+from . import traits as tr
 from .engine import SemiconductorEngine
 from .finance import ActionError
 
@@ -67,6 +68,8 @@ def state() -> dict:
         "company": {"id": g.company, "name": co.name, "cash": _r(co.cash, 1), "debt": _r(co.debt, 1), "trust": _r(co.trust, 1),
                     "share_price": _r(co.share_price, 2), "stake": _r(co.stake, 4), "listed": co.listed,
                     "market_cap": _r(co.share_price * co.shares_total, 0), "best_node": best},
+        "traits": [{"label": t.get("label_zh", t["type"]), "desc": t.get("desc_zh", ""),
+                    "active": tr.is_active(g, t)} for t in co.traits],
         "fabs": [{"name": x.name, "node": x.node, "capacity": x.capacity, "yield": _r(x.yield_rate, 3),
                   "operational": x.operational, "quarters_left": x.quarters_to_complete,
                   "build_total": g.tech_tree[x.node].build_quarters} for x in co.fabs],

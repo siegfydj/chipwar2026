@@ -129,6 +129,7 @@ td.n, th.n { text-align: right }
 .rdopt, .co { display: grid; gap: 3px; text-align: left; padding: 6px 8px; width: 100% }
 .rdopt.sel, .co.sel { border-color: var(--accent); box-shadow: inset 4px 0 0 var(--accent) }
 .rdopt small, .co small { display: block; font-weight: 400 }
+.co small.handicap { color: var(--warn) }
 .rdopt .hd, .co .hd { display: flex; flex-wrap: wrap; align-items: center; gap: 4px }
 .pill.sug { background: var(--accent); color: var(--accent-ink) }
 .small { font-size: 12px }
@@ -433,7 +434,10 @@ function autosave() {
 
 function render() {
   const c = S.company;
-  $("date").textContent = S.date + " · " + ({ easy: "簡單", normal: "普通", hard: "困難" }[S.difficulty] || "");
+  const act = (S.traits || []).filter(t => t.active);
+  $("date").textContent = S.date + " · " + ({ easy: "簡單", normal: "普通", hard: "困難" }[S.difficulty] || "")
+    + (act.length ? ` · ⚠ ${act.length} 項公司特性` : "");
+  $("date").title = act.map(t => `${t.label}：${t.desc}`).join("\n");
   $("kpis").innerHTML = hud(c);
   $("btn-lang").textContent = S.lang === "zh" ? "EN" : "中文";
   $("btn-mute").textContent = SFX.muted ? "🔇" : "🔊";
@@ -713,6 +717,7 @@ function showNew() {
         <span class="hd"><b>${esc(x.name_zh)}</b> <span class="pill">${x.start_year}</span> <span class="pill d-${x.difficulty}">${DIFFK[x.difficulty] || x.difficulty}</span></span>
         <small>${esc(x.desc_zh)}</small>
         <small>＋${esc(x.strength)}　－${esc(x.weakness)}${x.bonus && x.bonus.type !== "none" ? "　加成：" + effText(x.bonus) : ""}</small>
+        ${(x.traits || []).length ? `<small class="handicap">⚠ ${x.traits.map(t => esc(t.label_zh || t.type)).join("、")}</small>` : ""}
       </button>`).join("")}</div>
     <div class="diffs">
       <button data-new="easy">簡單<small>市場較大、對手較弱、起始資金多</small></button>
