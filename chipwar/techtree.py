@@ -73,9 +73,12 @@ class TechTree:
 
 
 def available(eng: "SemiconductorEngine") -> List[str]:
+    from .traits import banned_techs
     done = set(eng.player.researched)
+    banned = banned_techs(eng)
     tt = eng.techs
-    return [tid for tid in tt.order if tid not in done and all(r in done for r in tt.techs[tid]["requires"])]
+    return [tid for tid in tt.order if tid not in done and tid not in banned
+            and all(r in done for r in tt.techs[tid]["requires"])]
 
 
 def suggested_target(eng: "SemiconductorEngine") -> Optional[str]:

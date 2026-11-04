@@ -134,6 +134,8 @@ def test_event_data_is_valid():
     assert len(ids) == len(set(ids))
     for e in defs:
         for eff in e.get("effects", []) + [x for ch in e.get("choices", []) for x in ch.get("effects", [])]:
+            if "add_trait" in eff:                 # trait effects are validated by chipwar.lint
+                continue
             ev.get_value(g, eff["path"])           # path resolves
             assert eff["op"] in ("add", "mul", "set")
         for c in e.get("trigger", {}).get("conditions", []):

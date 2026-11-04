@@ -105,6 +105,10 @@ def _combine(cur: float, op: str, value: float) -> float:
 
 def apply_effects(eng: "SemiconductorEngine", effects: List[dict], source: str = ""):
     for e in effects:
+        if "add_trait" in e:
+            from .traits import add
+            add(eng, e["add_trait"])
+            continue
         dur = e.get("duration")
         if dur:
             eng.add_modifier(e["path"], e["op"], e["value"], dur, source)
@@ -130,6 +134,8 @@ def is_eligible(eng: "SemiconductorEngine", ev: dict) -> bool:
     if ev.get("once", True) and ev["id"] in eng.fired_events:
         return False
     if ev.get("only_company") and ev["only_company"] != getattr(eng, "company", "tsmc"):
+        return False
+    if getattr(eng, "company", "tsmc") in ev.get("exclude_company", []):
         return False
     t = ev.get("trigger", {})
     if "year" in t and t["year"] != eng.year:

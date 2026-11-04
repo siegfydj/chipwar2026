@@ -12,6 +12,7 @@ from typing import Dict, List, Optional
 
 from . import competitors as comp
 from . import events as ev
+from . import traits as tr
 from . import i18n
 from . import market as mkt
 from . import finance
@@ -54,9 +55,9 @@ class SemiconductorEngine:
         self.comp_cfg: dict = comp_data["settings"]
         self.rivals: List[comp.Rival] = [r for r in comp.load_rivals(comp_data) if r.id != company]
         if company != "tsmc":
-            tr = self.comp_cfg["tsmc_rival"]
-            self.rivals.insert(0, comp.Rival(id="tsmc", name=tr["name"], enter_year=self.cfg["start_year"],
-                                             strength=tr["strength"], price_aggr=tr["price_aggr"],
+            tsr = self.comp_cfg["tsmc_rival"]
+            self.rivals.insert(0, comp.Rival(id="tsmc", name=tsr["name"], enter_year=self.cfg["start_year"],
+                                             strength=tsr["strength"], price_aggr=tsr["price_aggr"],
                                              timeline={n: d.year for n, d in self.tech_tree.items()}))
 
         self.year, self.quarter = cdef["start_year"], 1
@@ -83,6 +84,8 @@ class SemiconductorEngine:
             staff=[KeyFigure(**k) for k in staff], company_id=company, listed=cdef.get("listed", False),
             researched=[t for t in self.techs.order if t in researched],
         )
+        self.player.traits = [dict(t) for t in cdef.get("traits", [])]
+        tr.apply_start(self)
         for tid in self.player.researched:
             tt.apply_effect(self, tid, initial=True)
         b = cdef.get("bonus") or {}
@@ -137,7 +140,8 @@ class SemiconductorEngine:
         age_q = max(0, (self.year - n.year) * 4 + self.quarter - 1)
         erosion = max(self.cfg["price_floor"], (1 - self.cfg["price_erosion_per_quarter"]) ** age_q)
         prem = min(self.cfg["tech_price_cap"], self.player.tech_price) if node == self.player.best_node else 1.0
-        return n.wafer_price * erosion * self.market.price_mult * comp.price_factor(self, node) * prem
+        return (n.wafer_price * erosion * self.market.price_mult * comp.price_factor(self, node) * prem
+                * tr.mult(self, "price_mult"))
 
     def _base_yield(self, n: TechNode) -> float:
         return min(self.cfg["yield_cap"], n.base_yield + self.player.tech_yield)
@@ -150,7 +154,9 @@ class SemiconductorEngine:
         """R&D cost of a tech now. Researching ahead of history costs more; following later is cheaper."""
         c = self.cfg
         base = self.techs.base_cost(tid, c)
-        years = self.techs.techs[tid]["year"] - self.year
+        tyear = self.techs.techs[tid]["year"]
+        base *= tr.rd_cost_mult(self, tyear)
+        years = tyear - self.year
         if years > 0:
             return base * (1 + c["rd_early_penalty_per_year"] * years)
         return base * max(c["rd_late_floor"], 1 - c["rd_late_discount_per_year"] * -years)
@@ -330,7 +336,7 @@ class SemiconductorEngine:
                 self.log(f"⚠ 對 {c.client_name} 短交 {short:.1f}K 片（{c.tech_node}），違約金 "
                          f"{short * c.price_per_wafer * k * cfg['penalty_rate']:.1f} 億")
             else:
-                co.trust += cfg["trust_gain_delivery"] * co.bonus("customer_trust")
+                co.trust += cfg["trust_gain_delivery"] * co.bonus("customer_trust") * tr.mult(self, "trust_gain_mult")
                 co.relations[c.client_name] = min(100.0, r + rel["gain"])
             c.quarters_left -= 1
             if c.shortfalls >= rel["cancel_after_shortfalls"] and c.quarters_left > 0:
@@ -354,7 +360,7 @@ class SemiconductorEngine:
 
         # 3. costs
         opex = sum(self.tech_tree[f.node].fab_cost * cfg["opex_rate"]
-                   for f in co.fabs if f.operational)
+                   for f in co.fabs if f.operational) * tr.mult(self, "opex_mult")
         payroll = sum(s.salary for s in co.staff) + cfg["overhead"]
         depreciation = 0.0
         for f in co.fabs:
@@ -433,6 +439,7 @@ class SemiconductorEngine:
     def _begin_quarter(self):
         self._check_unlock()
         comp.update(self)
+        tr.quarter_start(self)
         self._generate_offers()
         e = ev.roll_event(self)
         if e:
@@ -447,7 +454,7 @@ class SemiconductorEngine:
     def _client_pool(self, node: str) -> List[dict]:
         co = self.player
         active = [c for c in self.clients if c["from"] <= self.year <= c.get("to", 9999)
-                  and co.banned_until.get(c["name"], -1) <= self.t]
+                  and co.banned_until.get(c["name"], -1) <= self.t and not tr.client_banned(self, c["name"])]
         tier = "leading" if node == co.best_node else "mature"
         pool = [c for c in active if c["tier"] == tier]
         return pool or active
@@ -486,6 +493,10 @@ class SemiconductorEngine:
                     winner = comp.pick_winner(self, node)
                     key = winner.name if winner else "其他業者"
                     lost[key] = lost.get(key, 0) + 1
+                    continue
+                keep = tr.client_keep_prob(self, cl["name"])
+                if keep < 1.0 and self.rng.random() > keep:      # no RNG draw unless a trait applies
+                    lost["客戶疑慮"] = lost.get("客戶疑慮", 0) + 1
                     continue
                 won += 1
                 self.offers.append(Contract(cl["name"], node, round(vol, 1), round(price, 2),

@@ -876,6 +876,9 @@
     ],
     "result": "以優質服務與良率穩固客戶群，抗衡同業進逼。"
    }
+  ],
+  "exclude_company": [
+   "umc"
   ]
  },
  {
@@ -1375,6 +1378,9 @@
     ],
     "result": "維持既有營運步調，鞏固專業代工核心價值。"
    }
+  ],
+  "exclude_company": [
+   "umc"
   ]
  },
  {
@@ -2435,25 +2441,19 @@
   ]
  },
  {
-  "id": "euv_mass_production",
-  "title": "EUV量產元年突破",
-  "text": "2019年極紫外光微影技術正式進入大規模商業化量產。",
+  "id": "umc_sub12_decision",
+  "title": "先進製程投資檢討",
+  "text": "新任經營團隊檢討投資報酬，考慮停止12奈米以下先進製程研發。",
   "once": true,
   "speculative": false,
+  "only_company": "umc",
   "trigger": {
-   "year": 2019,
-   "quarter": 3
+   "year": 2018,
+   "quarter": 2
   },
-  "effects": [
-   {
-    "path": "company.yield_all",
-    "op": "add",
-    "value": 0.1
-   }
-  ],
   "choices": [
    {
-    "label": "全面採購EUV機台大擴產（-800億）",
+    "label": "繼續投資12奈米以下（-800億）",
     "requires": [
      {
       "path": "company.cash",
@@ -2466,30 +2466,29 @@
       "path": "company.cash",
       "op": "add",
       "value": -800
-     },
+     }
+    ],
+    "result": "持續追趕先進製程，研發支出大增。"
+   },
+   {
+    "label": "停止12奈米以下投資，聚焦成熟製程",
+    "effects": [
      {
-      "path": "company.yield_all",
-      "op": "add",
-      "value": 0.12
+      "add_trait": {
+       "type": "tech_ban",
+       "techs": [
+        "10nm"
+       ],
+       "label_zh": "停止 12nm 以下投資"
+      }
      },
      {
       "path": "company.trust",
       "op": "add",
-      "value": 15
+      "value": 3
      }
     ],
-    "result": "獨步全球量產EUV，成為全球高科技巨頭唯一的先進製程倚靠。"
-   },
-   {
-    "label": "維持現有浸潤式DUV多重曝光",
-    "effects": [
-     {
-      "path": "company.yield_all",
-      "op": "add",
-      "value": -0.08
-     }
-    ],
-    "result": "光罩層數過多導致成本高昂，良率陷入瓶頸。"
+    "result": "獲利穩定，但退出先進製程競賽。"
    }
   ]
  },
@@ -2547,6 +2546,66 @@
      }
     ],
     "result": "競爭對手退場，大量頂級客戶轉單湧入。"
+   }
+  ],
+  "exclude_company": [
+   "globalfoundries"
+  ]
+ },
+ {
+  "id": "gf_7nm_decision",
+  "title": "7奈米去留抉擇",
+  "text": "7奈米研發與建廠資金需求龐大，董事會要求決定是否繼續追趕先進製程。",
+  "once": true,
+  "speculative": false,
+  "only_company": "globalfoundries",
+  "trigger": {
+   "year": 2018,
+   "quarter": 3
+  },
+  "choices": [
+   {
+    "label": "全力投入7奈米（-1500億）",
+    "requires": [
+     {
+      "path": "company.cash",
+      "op": ">=",
+      "value": 1500
+     }
+    ],
+    "effects": [
+     {
+      "path": "company.cash",
+      "op": "add",
+      "value": -1500
+     },
+     {
+      "path": "company.trust",
+      "op": "add",
+      "value": 5
+     }
+    ],
+    "result": "保住先進製程門票，但資金壓力沉重。"
+   },
+   {
+    "label": "無限期暫停7奈米，轉攻特殊製程",
+    "effects": [
+     {
+      "add_trait": {
+       "type": "tech_ban",
+       "techs": [
+        "7nm"
+       ],
+       "label_zh": "放棄 7nm 以下先進製程"
+      }
+     },
+     {
+      "path": "company.trust",
+      "op": "add",
+      "value": 3
+     }
+    ],
+    "result": "專注成熟與特殊製程，先進客戶轉向對手。"
    }
   ]
  },
@@ -2664,6 +2723,65 @@
      }
     ],
     "result": "遭到嚴厲貿易制裁與調查，信譽與股價遭受重創。"
+   }
+  ]
+ },
+ {
+  "id": "euv_mass_production",
+  "title": "EUV量產元年突破",
+  "text": "2019年極紫外光微影技術正式進入大規模商業化量產。",
+  "once": true,
+  "speculative": false,
+  "trigger": {
+   "year": 2019,
+   "quarter": 3
+  },
+  "effects": [
+   {
+    "path": "company.yield_all",
+    "op": "add",
+    "value": 0.1
+   }
+  ],
+  "choices": [
+   {
+    "label": "全面採購EUV機台大擴產（-800億）",
+    "requires": [
+     {
+      "path": "company.cash",
+      "op": ">=",
+      "value": 800
+     }
+    ],
+    "effects": [
+     {
+      "path": "company.cash",
+      "op": "add",
+      "value": -800
+     },
+     {
+      "path": "company.yield_all",
+      "op": "add",
+      "value": 0.12
+     },
+     {
+      "path": "company.trust",
+      "op": "add",
+      "value": 15
+     }
+    ],
+    "result": "獨步全球量產EUV，成為全球高科技巨頭唯一的先進製程倚靠。"
+   },
+   {
+    "label": "維持現有浸潤式DUV多重曝光",
+    "effects": [
+     {
+      "path": "company.yield_all",
+      "op": "add",
+      "value": -0.08
+     }
+    ],
+    "result": "光罩層數過多導致成本高昂，良率陷入瓶頸。"
    }
   ]
  },
@@ -3452,6 +3570,9 @@
     ],
     "result": "保住部分訂單但毛利率大幅下滑，營收承壓。"
    }
+  ],
+  "exclude_company": [
+   "smic"
   ]
  },
  {

@@ -93,6 +93,7 @@ class Company:
     tech_yield: float = 0.0       # base-yield bonus for new fabs (tech effects + company bonus)
     tech_price: float = 1.0       # price multiplier on the leading node
     fab_cost_mult: float = 1.0
+    traits: List[dict] = field(default_factory=list)   # company handicaps/perks (traits.py)
     capacity_mult: float = 1.0
     listed: bool = False
     share_price: float = 0.0

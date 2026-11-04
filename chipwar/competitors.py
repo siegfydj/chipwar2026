@@ -86,8 +86,9 @@ def rivals_ahead(eng: "SemiconductorEngine") -> List[Rival]:
 
 
 def player_strength(eng: "SemiconductorEngine") -> float:
+    from .traits import mult
     return (eng.comp_cfg["player_base_strength"] * eng.diff["player_strength_mult"]
-            * max(1.0, eng.player.trust) / 50)
+            * max(1.0, eng.player.trust) / 50 * mult(eng, "share_mult"))
 
 
 def rival_weight(eng: "SemiconductorEngine", r: Rival, node: str) -> float:

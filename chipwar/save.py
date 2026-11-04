@@ -69,6 +69,7 @@ def from_dict(d: dict) -> SemiconductorEngine:
     if d["version"] == 1:        # v1: linear node ladder; rebuild researched techs from unlocked nodes
         p["company_id"] = "tsmc"
         p["researched"] = [t for t in eng.techs.order if t in eng.techs.with_closure(p["unlocked_nodes"])]
+    p.setdefault("traits", eng.player.traits)       # saves before traits existed: company defaults
     eng.player = Company(**p)
     if d["version"] == 1:
         from . import techtree as tt

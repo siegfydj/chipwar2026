@@ -14,6 +14,10 @@ from .competitors import RIVAL_WRITABLE
 from .events import OPS, READ_ONLY
 
 _COMP = json.loads((Path(__file__).parent / "data" / "competitors.json").read_text(encoding="utf-8"))
+_DATA = Path(__file__).parent / "data"
+_TECH_IDS = {t["id"] for t in json.loads((_DATA / "tech_tree.json").read_text(encoding="utf-8"))}
+_COMPANY_IDS = {c["id"] for c in json.loads((_DATA / "companies.json").read_text(encoding="utf-8"))}
+_CLIENT_NAMES = {c["name"] for c in json.loads((_DATA / "clients.json").read_text(encoding="utf-8"))}
 RIVAL_PATHS = {f"rival.{r['id']}.{a}" for r in _COMP["rivals"] for a in RIVAL_WRITABLE}
 
 WRITABLE = {"company.cash", "company.trust", "company.yield_all",
@@ -44,11 +48,21 @@ def lint(events: List[dict]) -> Tuple[List[str], List[str]]:
     for i, n in ids.items():
         if n > 1:
             errors.append(f"{i}: duplicate id")
-    dated = Counter((e["trigger"]["year"], e["trigger"].get("quarter"))
-                    for e in events if "year" in e.get("trigger", {}))
-    for (y, q), n in dated.items():
-        if n > 1:
-            errors.append(f"{y} Q{q}: {n} dated events collide (only one fires per quarter)")
+    # dated events collide when some playable company can see more than one in the same quarter
+    all_cos = _COMPANY_IDS
+
+    def scope(e):
+        if e.get("only_company"):
+            return {e["only_company"]}
+        return all_cos - set(e.get("exclude_company", []))
+    slots = {}
+    for e in events:
+        if "year" in e.get("trigger", {}):
+            slots.setdefault((e["trigger"]["year"], e["trigger"].get("quarter")), []).append(scope(e))
+    for (y, q), scopes in slots.items():
+        worst = max(sum(1 for sc in scopes if c in sc) for c in all_cos)
+        if worst > 1:
+            errors.append(f"{y} Q{q}: {worst} dated events collide (only one fires per quarter)")
 
     for e in events:
         eid = e.get("id", "?")
@@ -71,6 +85,10 @@ def lint(events: List[dict]) -> Tuple[List[str], List[str]]:
                  [(f"choice {k + 1}", ch.get("effects", [])) for k, ch in enumerate(e.get("choices", []))]
         for where, effs in groups:
             for f in effs:
+                if "add_trait" in f:
+                    from .traits import lint as lint_traits
+                    errors += lint_traits([f["add_trait"]], _TECH_IDS, _CLIENT_NAMES, f"{eid} {where}")
+                    continue
                 p, op = f.get("path"), f.get("op")
                 if p in CONDITION_ONLY:
                     errors.append(f"{eid} {where}: {p} is read-only (use the game mechanic instead)")
@@ -229,6 +247,8 @@ def lint_companies(companies: List[dict], techs: List[dict], node_ids: List[str]
             errors.append(f"company {cid}: bad bonus type {b.get('type')}")
         if c.get("difficulty") not in ("easy", "normal", "hard", "very_hard"):
             errors.append(f"company {cid}: bad difficulty {c.get('difficulty')}")
+        from .traits import lint as lint_traits
+        errors += lint_traits(c.get("traits", []), tids, _CLIENT_NAMES, f"company {cid}")
     return errors, warnings
 
 
