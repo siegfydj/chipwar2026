@@ -50,7 +50,7 @@ def spam_turn(g: SemiconductorEngine):
     except ActionError:
         pass
     best = co.best_node
-    cost = g.tech_tree[best].fab_cost
+    cost = g.fab_cost(best)
     if co.cash < cost:
         try:
             g.take_loan(min(cost - co.cash, finance.bank_credit_available(g)))
@@ -63,8 +63,22 @@ def spam_turn(g: SemiconductorEngine):
             pass
     while co.cash >= cost:
         g.build_fab(best)
-    if g.next_research_node() and co.cash > 30:
-        g.research(co.cash * 0.25)
+    _research(g, co.cash * 0.25)
+
+
+def _research(g: SemiconductorEngine, budget: float):
+    """Spend up to `budget` on the suggested targets (cheapest step toward the next node)."""
+    if g.player.cash <= 30:
+        return
+    for _ in range(6):
+        target = g.suggested_target()
+        if target is None or budget <= 1e-6:
+            return
+        before = g.player.cash
+        g.research(min(budget, g.player.cash), target)
+        budget -= before - g.player.cash
+        if target not in g.player.researched:
+            return
 
 
 def bot_turn(g: SemiconductorEngine):
@@ -90,7 +104,7 @@ def bot_turn(g: SemiconductorEngine):
         pass
     # build a fab on the best node when leading-node demand outstrips capacity
     best = co.best_node
-    cost = g.tech_tree[best].fab_cost
+    cost = g.fab_cost(best)
     building = any(not f.operational for f in co.fabs)
     healthy = co.trust >= 40 and finance.leverage(g) < 1.5
     if not building and healthy and com.get(best, 0) >= cap.get(best, 0) * 0.6:
@@ -109,8 +123,7 @@ def bot_turn(g: SemiconductorEngine):
         if co.cash >= cost:
             g.build_fab(best)
     # research with a share of spare cash
-    if g.next_research_node() and co.cash > 30:
-        g.research(co.cash * 0.25)
+    _research(g, co.cash * 0.25)
 
 
 MILESTONES = ("0.18um", "28nm", "7nm")
@@ -119,8 +132,9 @@ MILESTONES = ("0.18um", "28nm", "7nm")
 POLICIES = {"competent": bot_turn, "spam": spam_turn}
 
 
-def run(seed: int, verbose: bool, policy: str = "competent", difficulty: str = "normal") -> dict:
-    g = SemiconductorEngine(seed=seed, difficulty=difficulty)
+def run(seed: int, verbose: bool, policy: str = "competent", difficulty: str = "normal",
+        company: str = "tsmc") -> dict:
+    g = SemiconductorEngine(seed=seed, difficulty=difficulty, company=company)
     turn = POLICIES[policy]
     reached = {}
     first_profit = None
@@ -167,8 +181,9 @@ if __name__ == "__main__":
     ap.add_argument("--runs", type=int, default=1)
     ap.add_argument("--policy", choices=sorted(POLICIES), default="competent")
     ap.add_argument("--difficulty", default="normal")
+    ap.add_argument("--company", default="tsmc")
     a = ap.parse_args()
     if a.runs == 1:
-        run(a.seed, True, a.policy, a.difficulty)
+        run(a.seed, True, a.policy, a.difficulty, a.company)
     else:
-        print(summarize([run(a.seed + i, False, a.policy, a.difficulty) for i in range(a.runs)]))
+        print(summarize([run(a.seed + i, False, a.policy, a.difficulty, a.company) for i in range(a.runs)]))

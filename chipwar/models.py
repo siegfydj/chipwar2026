@@ -88,6 +88,12 @@ class Company:
     rd_progress: Dict[str, float] = field(default_factory=dict)
     relations: Dict[str, float] = field(default_factory=dict)   # client name -> 0..100
     banned_until: Dict[str, int] = field(default_factory=dict)  # client name -> quarter index t
+    company_id: str = "tsmc"
+    researched: List[str] = field(default_factory=list)         # tech ids (data/tech_tree.json)
+    tech_yield: float = 0.0       # base-yield bonus for new fabs (tech effects + company bonus)
+    tech_price: float = 1.0       # price multiplier on the leading node
+    fab_cost_mult: float = 1.0
+    capacity_mult: float = 1.0
     listed: bool = False
     share_price: float = 0.0
     last_offering_t: Optional[int] = None

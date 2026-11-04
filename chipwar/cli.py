@@ -21,9 +21,9 @@ def status(g: SemiconductorEngine):
     for node in sorted(set(cap) | set(com), key=g.node_order.index):
         print(f"  [{node}] 季產能 {cap.get(node, 0):6.1f}K 片 / 已承諾 {com.get(node, 0):6.1f}K 片 "
               f"/ 市價 {g.wafer_price(node):.1f} 萬")
-    nxt = g.next_research_node()
-    if nxt:
-        print(f"  研發中：{nxt}  {co.rd_progress.get(nxt, 0):.0f} / {g.effective_rd_cost(nxt):.0f} 億")
+    for tid in g.research_targets():
+        if co.rd_progress.get(tid):
+            print(f"  研發中：{g.techs.techs[tid]['name_zh']}  {co.rd_progress[tid]:.0f} / {g.tech_cost(tid):.0f} 億")
     rivals = [f"{r.name} {r.node}" for r in g.rivals if r.node]
     if rivals:
         print("  對手：" + " | ".join(rivals))
@@ -84,9 +84,21 @@ def main():
     ap.add_argument("--lang", default="zh", help="event text language: zh (default) or en")
     ap.add_argument("--load", metavar="FILE", help="continue a saved game")
     ap.add_argument("--difficulty", default="normal", choices=["easy", "normal", "hard"])
+    ap.add_argument("--company", default=None,
+                    help="tsmc, umc, chartered, samsung, globalfoundries, smic, intel_foundry, startup")
     a = ap.parse_args()
     from . import save
-    g = save.load_game(a.load) if a.load else SemiconductorEngine(seed=a.seed, lang=a.lang, difficulty=a.difficulty)
+    company = a.company
+    if not a.load and company is None:
+        from .engine import load_json
+        cs = load_json("companies.json")
+        print("選擇公司：")
+        for i, c in enumerate(cs):
+            print(f"  {i + 1}. {c['name_zh']}（{c['start_year']} 年起，難度 {c['difficulty']}）{c['desc_zh']}")
+        pick = ask("編號（Enter = 台積電）：")
+        company = cs[int(pick) - 1]["id"] if pick.isdigit() and 0 < int(pick) <= len(cs) else "tsmc"
+    g = save.load_game(a.load) if a.load else SemiconductorEngine(seed=a.seed, lang=a.lang, difficulty=a.difficulty,
+                                                                  company=company)
     while not g.game_over:
         if g.pending_event:
             handle_event(g)
@@ -114,10 +126,19 @@ def main():
                             continue
                         g.accept_offer(idx)
             elif c == "3":
-                g.research(num("投入研發金額（億）："))
+                targets = g.research_targets()
+                sug = g.suggested_target()
+                for i, tid in enumerate(targets):
+                    t = g.techs.techs[tid]
+                    print(f"  {i + 1}. {t['name_zh']:12} "
+                          f"{g.player.rd_progress.get(tid, 0):.0f}/{g.tech_cost(tid):.0f} 億"
+                          + ("  ← 建議" if tid == sug else ""))
+                pick = ask("研發哪一項（Enter = 建議）：")
+                target = targets[int(pick) - 1] if pick.isdigit() and 0 < int(pick) <= len(targets) else sug
+                g.research(num("投入研發金額（億）："), target)
             elif c == "4":
                 node = g.player.best_node
-                print(f"  {node} 新廠造價 {g.tech_tree[node].fab_cost:.0f} 億")
+                print(f"  {node} 新廠造價 {g.fab_cost(node):.0f} 億")
                 if ask("確認建廠？(y/n) ").lower() == "y":
                     g.build_fab(node)
             elif c == "5":

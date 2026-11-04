@@ -51,7 +51,8 @@
     ],
     "result": "引發IC設計客戶疑慮，訂單開拓受阻。"
    }
-  ]
+  ],
+  "only_company": "tsmc"
  },
  {
   "id": "intel_audit",
@@ -110,7 +111,8 @@
     ],
     "result": "未能達到國際大廠要求，錯失早期大單。"
    }
-  ]
+  ],
+  "only_company": "tsmc"
  },
  {
   "id": "first_fab_prod",
@@ -159,7 +161,8 @@
     ],
     "result": "產能利用率平穩，但成長動能較慢。"
    }
-  ]
+  ],
+  "only_company": "tsmc"
  },
  {
   "id": "rand_customer_bankruptcy",
@@ -979,7 +982,8 @@
     ],
     "result": "財務風險較低，但部分訂單被迫婉拒。"
    }
-  ]
+  ],
+  "only_company": "tsmc"
  },
  {
   "id": "asian_financial_crisis",
@@ -1693,7 +1697,8 @@
     ],
     "result": "內部策略混亂，客戶信心出現波動。"
    }
-  ]
+  ],
+  "only_company": "tsmc"
  },
  {
   "id": "65nm_competition",
@@ -1884,7 +1889,8 @@
     ],
     "result": "錯失智慧型手機爆發初期的大好商機。"
    }
-  ]
+  ],
+  "only_company": "tsmc"
  },
  {
   "id": "40nm_ramp",

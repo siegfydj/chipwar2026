@@ -144,6 +144,94 @@ def lint_translation(events: List[dict], tr: dict) -> Tuple[List[str], List[str]
     return errors, warnings
 
 
+def lint_tech_tree(techs: List[dict], node_ids: List[str]) -> Tuple[List[str], List[str]]:
+    """Tech tree: unique ids, every requires exists, no cycles (DAG), all process nodes present as
+    kind 'node', valid kinds/effects, enabler years not after the nodes that need them."""
+    from .techtree import EFFECT_TYPES, KINDS
+    errors, warnings = [], []
+    ids = Counter(t.get("id") for t in techs)
+    for i, n in ids.items():
+        if n > 1:
+            errors.append(f"tech {i}: duplicate id")
+    by = {t["id"]: t for t in techs}
+    for t in techs:
+        tid = t["id"]
+        if t.get("kind") not in KINDS:
+            errors.append(f"tech {tid}: bad kind {t.get('kind')}")
+        eff = t.get("effect", {})
+        if eff.get("type") not in EFFECT_TYPES:
+            errors.append(f"tech {tid}: bad effect type {eff.get('type')}")
+        for r in t.get("requires", []):
+            if r not in by:
+                errors.append(f"tech {tid}: requires unknown '{r}'")
+        if t.get("kind") != "node" and not 0 < t.get("rd_cost_rel", 0) <= 1.5:
+            errors.append(f"tech {tid}: rd_cost_rel must be in (0, 1.5]")
+        if len(t.get("name_zh", "")) > 10:
+            warnings.append(f"tech {tid}: name_zh > 10 chars")
+    for n in node_ids:
+        if n not in by:
+            errors.append(f"node {n} missing from tech tree")
+        elif by[n].get("kind") != "node":
+            errors.append(f"tech {n}: must be kind 'node'")
+    # cycle detection (3-colour DFS)
+    colour = {}
+
+    def visit(tid, stack):
+        colour[tid] = 1
+        for r in by[tid].get("requires", []):
+            if r not in by:
+                continue
+            if colour.get(r) == 1:
+                errors.append(f"cycle: {' -> '.join(stack + [tid, r])}")
+            elif r not in colour:
+                visit(r, stack + [tid])
+        colour[tid] = 2
+    for tid in by:
+        if tid not in colour:
+            visit(tid, [])
+    if any(e.startswith("cycle") for e in errors):
+        return errors, warnings
+    # enabler year must not be later than the nodes that need it
+    def clos(tid, seen=None):
+        seen = set() if seen is None else seen
+        for r in by[tid].get("requires", []):
+            if r in by and r not in seen:
+                seen.add(r)
+                clos(r, seen)
+        return seen
+    for n in node_ids:
+        if n in by:
+            for r in clos(n):
+                if by[r].get("year", 0) > by[n].get("year", 0):
+                    errors.append(f"tech {r} ({by[r]['year']}) is later than node {n} ({by[n]['year']}) that needs it")
+    return errors, warnings
+
+
+def lint_companies(companies: List[dict], techs: List[dict], node_ids: List[str]) -> Tuple[List[str], List[str]]:
+    from .techtree import EFFECT_TYPES
+    errors, warnings = [], []
+    tids = {t["id"] for t in techs}
+    for c in companies:
+        cid = c.get("id", "?")
+        for k in ("id", "name_zh", "start_year", "cash", "trust", "starting_techs", "first_fab_node", "difficulty"):
+            if k not in c:
+                errors.append(f"company {cid}: missing '{k}'")
+        if not 1987 <= c.get("start_year", 0) <= 2021:
+            errors.append(f"company {cid}: start_year must be 1987..2021")
+        for t in c.get("starting_techs", []):
+            if t not in tids:
+                errors.append(f"company {cid}: unknown starting tech '{t}'")
+        for n in [c.get("first_fab_node")] + c.get("starting_fabs", []):
+            if n not in node_ids:
+                errors.append(f"company {cid}: unknown fab node '{n}'")
+        b = c.get("bonus") or {}
+        if b and b.get("type") not in EFFECT_TYPES:
+            errors.append(f"company {cid}: bad bonus type {b.get('type')}")
+        if c.get("difficulty") not in ("easy", "normal", "hard", "very_hard"):
+            errors.append(f"company {cid}: bad difficulty {c.get('difficulty')}")
+    return errors, warnings
+
+
 def main(argv=None):
     argv = argv if argv is not None else sys.argv[1:]
     path = Path(argv[0]) if argv else Path(__file__).parent / "data" / "events.json"
@@ -160,6 +248,19 @@ def main(argv=None):
             print("ERROR", f"[{tr_path.name}]", e)
         print(f"{tr_path.name}: {len(te)} errors, {len(tw)} untranslated")
         errors += te
+    data = path.parent
+    if (data / "tech_tree.json").exists():
+        techs = json.loads((data / "tech_tree.json").read_text(encoding="utf-8"))
+        nodes = [d["name"] for d in json.loads((data / "tech_nodes.json").read_text(encoding="utf-8"))]
+        for name, (e2, w2) in (("tech_tree.json", lint_tech_tree(techs, nodes)),
+                               ("companies.json", lint_companies(
+                                   json.loads((data / "companies.json").read_text(encoding="utf-8")), techs, nodes))):
+            for w in w2:
+                print("WARN ", f"[{name}]", w)
+            for e in e2:
+                print("ERROR", f"[{name}]", e)
+            print(f"{name}: {len(e2)} errors, {len(w2)} warnings")
+            errors += e2
     return 1 if errors else 0
 
 

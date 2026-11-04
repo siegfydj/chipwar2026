@@ -40,6 +40,14 @@ READ_ONLY = {"company.debt", "company.stake", "company.best_node_year", "company
              "company.fab_count"}
 
 
+def _absent_rival(eng: "SemiconductorEngine", path: str) -> bool:
+    """rival.<id>.x where <id> is the company the player runs (so it is not a rival): ignored."""
+    if not path.startswith("rival."):
+        return False
+    rid = path.split(".")[1]
+    return all(r.id != rid for r in eng.rivals) and rid == getattr(eng, "company", None)
+
+
 def _root(eng: "SemiconductorEngine", path: str):
     root, attr = path.split(".", 1)
     if root == "rival":
@@ -63,6 +71,8 @@ def get_value(eng: "SemiconductorEngine", path: str):
         return eng.tech_tree[co.best_node].year
     if path == "company.fab_count":
         return len(co.fabs)
+    if _absent_rival(eng, path):
+        return 0.0
     obj, attr = _root(eng, path)
     return getattr(obj, attr)
 
@@ -74,6 +84,8 @@ def _apply(eng: "SemiconductorEngine", path: str, op: str, value: float):
         for f in eng.player.fabs:
             f.yield_rate = _combine(f.yield_rate, op, value)
             f.yield_rate = min(eng.cfg["yield_cap"], max(0.05, f.yield_rate))
+        return
+    if _absent_rival(eng, path):
         return
     obj, attr = _root(eng, path)
     setattr(obj, attr, _combine(getattr(obj, attr), op, value))
@@ -116,6 +128,8 @@ def conditions_met(eng: "SemiconductorEngine", conds: Optional[List[dict]]) -> b
 
 def is_eligible(eng: "SemiconductorEngine", ev: dict) -> bool:
     if ev.get("once", True) and ev["id"] in eng.fired_events:
+        return False
+    if ev.get("only_company") and ev["only_company"] != getattr(eng, "company", "tsmc"):
         return False
     t = ev.get("trigger", {})
     if "year" in t and t["year"] != eng.year:

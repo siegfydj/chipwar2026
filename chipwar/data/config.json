@@ -9,7 +9,7 @@
     "player_stake": 0.7,
     "staff": [
       {
-        "name": "張忠謀",
+        "name": "創辦人",
         "role": "Founder",
         "bonus_type": "customer_trust",
         "value": 1.2,
@@ -24,7 +24,8 @@
         "price_per_wafer": 8.0,
         "quarters_left": 4
       }
-    ]
+    ],
+    "opening_order_share": 0.4
   },
   "wafers_to_yi": 0.1,
   "price_erosion_per_quarter": 0.012,
@@ -66,5 +67,15 @@
     "pb": 1.0,
     "min_pb": 0.5
   },
-  "dividend_payout": 0.4
+  "dividend_payout": 0.4,
+  "node_cost_scale": 0.95,
+  "enabler_cost_scale": 0.8,
+  "tech_price_cap": 1.1,
+  "generic_staff": {
+    "name": "經營團隊",
+    "role": "CEO",
+    "bonus_type": "none",
+    "value": 1.0,
+    "salary": 2.5
+  }
 }

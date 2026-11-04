@@ -15,6 +15,7 @@ from . import events as ev
 from . import i18n
 from . import market as mkt
 from . import finance
+from . import techtree as tt
 from .finance import ActionError
 from .models import Company, Contract, Fab, KeyFigure, Market, Modifier, TechNode
 
@@ -26,8 +27,8 @@ def load_json(name: str):
 
 
 class SemiconductorEngine:
-    def __init__(self, player_name: str = "台積電", seed: Optional[int] = None, lang: str = "zh",
-                 difficulty: str = "normal"):
+    def __init__(self, player_name: Optional[str] = None, seed: Optional[int] = None, lang: str = "zh",
+                 difficulty: str = "normal", company: str = "tsmc"):
         self.rng = random.Random(seed)
         self.cfg: dict = load_json("config.json")
         self.market_cfg: dict = load_json("market.json")
@@ -39,14 +40,26 @@ class SemiconductorEngine:
         nodes = sorted(load_json("tech_nodes.json"), key=lambda d: d["year"])
         self.tech_tree: Dict[str, TechNode] = {d["name"]: TechNode(**d) for d in nodes}
         self.node_order: List[str] = list(self.tech_tree)
+        self.techs = tt.TechTree(load_json("tech_tree.json"), self.node_order,
+                                 {n: d.rd_cost for n, d in self.tech_tree.items()})
+        self.companies: Dict[str, dict] = {c["id"]: c for c in load_json("companies.json")}
+        if company not in self.companies:
+            raise ValueError(f"unknown company '{company}'")
+        self.company = company
+        cdef = self.companies[company]
         self.clients: List[dict] = load_json("clients.json")
         self.lang = lang
         self.event_defs: List[dict] = i18n.localize(load_json("events.json"), i18n.load(lang))
         comp_data = load_json("competitors.json")
         self.comp_cfg: dict = comp_data["settings"]
-        self.rivals: List[comp.Rival] = comp.load_rivals(comp_data)
+        self.rivals: List[comp.Rival] = [r for r in comp.load_rivals(comp_data) if r.id != company]
+        if company != "tsmc":
+            tr = self.comp_cfg["tsmc_rival"]
+            self.rivals.insert(0, comp.Rival(id="tsmc", name=tr["name"], enter_year=self.cfg["start_year"],
+                                             strength=tr["strength"], price_aggr=tr["price_aggr"],
+                                             timeline={n: d.year for n, d in self.tech_tree.items()}))
 
-        self.year, self.quarter = self.cfg["start_year"], 1
+        self.year, self.quarter = cdef["start_year"], 1
         self.market = Market(base_rate=self.cfg["base_rate"])
         self.modifiers: List[Modifier] = []
         self.fired_events: set = set()
@@ -60,17 +73,44 @@ class SemiconductorEngine:
         self.battle: dict = {"won": 0, "lost": {}}     # this quarter's offer contest
 
         s = self.cfg["start"]
-        first = self.tech_tree[self.node_order[0]]
+        researched = self.techs.with_closure(cdef["starting_techs"] + [cdef["first_fab_node"]]
+                                             + cdef.get("starting_fabs", []))
+        staff = s["staff"] if company == "tsmc" else [self.cfg["generic_staff"]]
         self.player = Company(
-            name=player_name, cash=s["cash"] * self.diff["start_cash_mult"], trust=s["trust"],
-            shares_total=s["shares"], player_shares=s["shares"] * s["player_stake"],
-            unlocked_nodes=[first.name],
-            staff=[KeyFigure(**k) for k in s["staff"]],
+            name=player_name or cdef["name_zh"], cash=cdef["cash"] * self.diff["start_cash_mult"],
+            trust=cdef["trust"], shares_total=s["shares"], player_shares=s["shares"] * s["player_stake"],
+            unlocked_nodes=[n for n in self.node_order if n in researched],
+            staff=[KeyFigure(**k) for k in staff], company_id=company, listed=cdef.get("listed", False),
+            researched=[t for t in self.techs.order if t in researched],
         )
-        self.player.fabs.append(Fab("Fab 1", first.name, first.fab_capacity,
-                                    first.base_yield, first.fab_cost, first.fab_cost))
-        for c in s["contracts"]:
-            self.player.contracts.append(Contract(**c))
+        for tid in self.player.researched:
+            tt.apply_effect(self, tid, initial=True)
+        b = cdef.get("bonus") or {}
+        if b.get("type") == "trust_bonus":
+            self.player.trust = min(100.0, self.player.trust + b["value"])
+        elif b.get("type") == "yield_bonus":
+            self.player.tech_yield += b["value"]
+        elif b.get("type") == "price_mult":
+            self.player.tech_price *= b["value"]
+        elif b.get("type") == "fab_cost_mult":
+            self.player.fab_cost_mult *= b["value"]
+        elif b.get("type") == "capacity_mult":
+            self.player.capacity_mult *= b["value"]
+        for i, node in enumerate(cdef.get("starting_fabs") or [cdef["first_fab_node"]]):
+            n = self.tech_tree[node]
+            self.player.fabs.append(Fab(f"Fab {i + 1}", node, round(n.fab_capacity * self.player.capacity_mult),
+                                        self._base_yield(n), n.fab_cost, n.fab_cost))
+        if company == "tsmc":
+            for c in s["contracts"]:
+                self.player.contracts.append(Contract(**c))
+        else:                       # a generic opening order from a mature customer active that year
+            node = cdef["first_fab_node"]
+            pool = [c for c in self.clients if c["from"] <= self.year <= c.get("to", 9999)
+                    and c["tier"] == "mature"] or self.clients
+            n = self.tech_tree[node]
+            self.player.contracts.append(Contract(
+                pool[0]["name"], node, round(n.fab_capacity * 3 * n.base_yield * s["opening_order_share"], 1),
+                round(self.wafer_price(node), 2), 4))
         finance.update_valuation(self)
         self._begin_quarter()
 
@@ -91,23 +131,38 @@ class SemiconductorEngine:
         self.modifiers.append(Modifier(path, op, value, quarters, source))
 
     def wafer_price(self, node: str) -> float:
-        """Current market price (萬/wafer): launch price eroding with node age."""
+        """Current market price (萬/wafer): launch price eroding with node age; the player's leading
+        node earns the tech-tree price premium (FinFET, EUV, packaging ...)."""
         n = self.tech_tree[node]
         age_q = max(0, (self.year - n.year) * 4 + self.quarter - 1)
         erosion = max(self.cfg["price_floor"], (1 - self.cfg["price_erosion_per_quarter"]) ** age_q)
-        return n.wafer_price * erosion * self.market.price_mult * comp.price_factor(self, node)
+        prem = min(self.cfg["tech_price_cap"], self.player.tech_price) if node == self.player.best_node else 1.0
+        return n.wafer_price * erosion * self.market.price_mult * comp.price_factor(self, node) * prem
+
+    def _base_yield(self, n: TechNode) -> float:
+        return min(self.cfg["yield_cap"], n.base_yield + self.player.tech_yield)
 
     def next_research_node(self) -> Optional[str]:
         i = self.node_order.index(self.player.best_node) + 1
         return self.node_order[i] if i < len(self.node_order) else None
 
-    def effective_rd_cost(self, node: str) -> float:
-        """Researching ahead of history costs more; following later is cheaper."""
-        n, c = self.tech_tree[node], self.cfg
-        years = n.year - self.year
+    def tech_cost(self, tid: str) -> float:
+        """R&D cost of a tech now. Researching ahead of history costs more; following later is cheaper."""
+        c = self.cfg
+        base = self.techs.base_cost(tid, c)
+        years = self.techs.techs[tid]["year"] - self.year
         if years > 0:
-            return n.rd_cost * (1 + c["rd_early_penalty_per_year"] * years)
-        return n.rd_cost * max(c["rd_late_floor"], 1 - c["rd_late_discount_per_year"] * -years)
+            return base * (1 + c["rd_early_penalty_per_year"] * years)
+        return base * max(c["rd_late_floor"], 1 - c["rd_late_discount_per_year"] * -years)
+
+    effective_rd_cost = tech_cost          # backwards-compatible name (node ids are tech ids)
+
+    def research_targets(self) -> List[str]:
+        """Techs whose prerequisites are all researched."""
+        return tt.available(self)
+
+    def suggested_target(self) -> Optional[str]:
+        return tt.suggested_target(self)
 
     def capacity_by_node(self) -> Dict[str, float]:
         out: Dict[str, float] = {}
@@ -129,28 +184,45 @@ class SemiconductorEngine:
         if self.pending_event:
             raise ActionError("請先處理當前事件")
 
-    def research(self, amount: float) -> bool:
-        """Invest in the next node. Returns True if it got unlocked."""
+    def research(self, amount: float, target: Optional[str] = None) -> bool:
+        """Invest in a research target (default: suggested_target). Returns True if something unlocked.
+        Money beyond what the target still needs is not spent."""
         self._require_no_event()
-        node = self.next_research_node()
-        if node is None:
-            raise ActionError("已達最先進製程")
+        target = target or self.suggested_target()
+        if target is None:
+            raise ActionError("沒有可研發的技術")
+        if target not in self.research_targets():
+            missing = [r for r in self.techs.techs.get(target, {}).get("requires", [])
+                       if r not in self.player.researched]
+            raise ActionError(f"尚未滿足前置技術：{'、'.join(missing)}" if missing else "無法研發此技術")
         if amount <= 0 or amount > self.player.cash + 1e-9:
             raise ActionError("研發金額無效或現金不足")
+        prog = self.player.rd_progress
+        need = max(0.0, self.tech_cost(target) - prog.get(target, 0.0)) / self.player.bonus("rd_speed")
+        amount = min(amount, need + 1e-9)
         self.player.cash -= amount
         self._q_rd += amount
-        prog = self.player.rd_progress
-        prog[node] = prog.get(node, 0.0) + amount * self.player.bonus("rd_speed")
+        prog[target] = prog.get(target, 0.0) + amount * self.player.bonus("rd_speed")
         return self._check_unlock()
 
     def _check_unlock(self) -> bool:
-        node = self.next_research_node()
-        if node and self.player.rd_progress.get(node, 0.0) >= self.effective_rd_cost(node):
-            self.player.unlocked_nodes.append(node)
-            self.player.rd_progress.pop(node)
-            self.log(f"研發突破！{node} 製程開發完成，可以建廠量產")
-            return True
-        return False
+        co, done = self.player, False
+        for tid in list(co.rd_progress):
+            if tid in co.researched or tid not in self.techs.techs:
+                continue
+            if co.rd_progress[tid] >= self.tech_cost(tid) - 1e-6 and tid in self.research_targets():
+                co.researched.append(tid)
+                co.rd_progress.pop(tid)
+                tt.apply_effect(self, tid)
+                t = self.techs.techs[tid]
+                if t["kind"] == "node":
+                    co.unlocked_nodes.append(tid)
+                    co.unlocked_nodes.sort(key=self.node_order.index)
+                    self.log(f"研發突破！{tid} 製程開發完成，可以建廠量產")
+                else:
+                    self.log(f"研發完成：{t['name_zh']}")
+                done = True
+        return done
 
     def build_fab(self, node: Optional[str] = None) -> Fab:
         self._require_no_event()
@@ -159,15 +231,18 @@ class SemiconductorEngine:
         if node not in co.unlocked_nodes:
             raise ActionError(f"尚未掌握 {node} 製程")
         n = self.tech_tree[node]
-        cost = n.fab_cost
+        cost = self.fab_cost(node)
         if cost > co.cash + 1e-9:
             raise ActionError(f"建廠需 {cost:.0f} 億，現金不足（{co.cash:.1f} 億）")
         co.cash -= cost
-        fab = Fab(f"Fab {len(co.fabs) + 1}", node, n.fab_capacity, n.base_yield,
-                  cost, cost, n.build_quarters)
+        fab = Fab(f"Fab {len(co.fabs) + 1}", node, round(n.fab_capacity * co.capacity_mult),
+                  self._base_yield(n), cost, cost, n.build_quarters)
         co.fabs.append(fab)
         self.log(f"{fab.name}（{node}）動工，投資 {cost:.0f} 億，{n.build_quarters} 季後量產")
         return fab
+
+    def fab_cost(self, node: str) -> float:
+        return self.tech_tree[node].fab_cost * self.player.fab_cost_mult
 
     def accept_offer(self, index: int) -> Contract:
         self._require_no_event()

@@ -50,7 +50,12 @@ def test_time_advances_and_contract_expires():
 def test_research_unlocks_next_node_and_build_fab():
     g = new()
     g.player.cash = 1000
-    assert g.research(g.effective_rd_cost("1.5um"))
+    import pytest as _pt
+    from chipwar import ActionError as _AE
+    with _pt.raises(_AE):                                  # prerequisite twin-well CMOS missing
+        g.research(10, "1.5um")
+    assert g.research(g.tech_cost("twin_well_cmos"), "twin_well_cmos")
+    assert g.research(g.tech_cost("1.5um"), "1.5um")
     assert g.player.best_node == "1.5um"
     fab = g.build_fab()
     assert not fab.operational and fab.node == "1.5um"
@@ -61,8 +66,7 @@ def test_research_unlocks_next_node_and_build_fab():
 
 def test_early_research_costs_more():
     g = new()
-    late = g.tech_tree["0.18um"].rd_cost
-    assert g.effective_rd_cost("0.18um") > late
+    assert g.tech_cost("0.18um") > g.techs.base_cost("0.18um", g.cfg)
 
 
 def test_bank_loan_amortizes():
