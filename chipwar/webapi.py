@@ -37,8 +37,19 @@ def state() -> dict:
     free = {n["node"]: n["capacity"] - n["committed"] for n in nodes}
     best_shares = comp.shares(g, co.best_node)
     risks = [g.offer_risk(i) for i in range(len(g.offers))]
-    nxt = g.next_research_node()
     best = co.best_node
+    done = set(co.researched)
+    avail = set(g.research_targets())
+    sug = g.suggested_target()
+    techs = []
+    for tid in g.techs.order:
+        t = g.techs.techs[tid]
+        status = "done" if tid in done else "available" if tid in avail else "locked"
+        techs.append({"id": tid, "name": t["name_zh"], "name_en": t.get("name_en", tid), "kind": t["kind"],
+                      "year": t["year"], "requires": t["requires"], "status": status,
+                      "effect": t.get("effect", {}), "desc": t.get("desc_zh", ""),
+                      "cost": _r(g.tech_cost(tid), 1) if status == "available" else None,
+                      "progress": _r(co.rd_progress.get(tid, 0.0), 1)})
     f = g.cfg["finance"]
     recent = [h["net_income"] for h in g.history[-4:]]
     cooldown = 0
@@ -53,7 +64,7 @@ def state() -> dict:
     return {
         "date": g.date, "year": g.year, "quarter": g.quarter, "lang": g.lang,
         "end_year": g.cfg["end_year"], "start_year": g.cfg["start_year"],
-        "company": {"name": co.name, "cash": _r(co.cash, 1), "debt": _r(co.debt, 1), "trust": _r(co.trust, 1),
+        "company": {"id": g.company, "name": co.name, "cash": _r(co.cash, 1), "debt": _r(co.debt, 1), "trust": _r(co.trust, 1),
                     "share_price": _r(co.share_price, 2), "stake": _r(co.stake, 4), "listed": co.listed,
                     "market_cap": _r(co.share_price * co.shares_total, 0), "best_node": best},
         "fabs": [{"name": x.name, "node": x.node, "capacity": x.capacity, "yield": _r(x.yield_rate, 3),
@@ -79,10 +90,10 @@ def state() -> dict:
                     "fits": not risks[i]["risky"], "risk": risks[i],
                     "relation": _r(g.relation(o.client_name), 0)}
                    for i, o in enumerate(g.offers)],
-        "research": None if nxt is None else {
-            "node": nxt, "progress": _r(co.rd_progress.get(nxt, 0.0), 1),
-            "cost": _r(g.effective_rd_cost(nxt), 1), "year": g.tech_tree[nxt].year},
-        "build": {"node": best, "cost": g.tech_tree[best].fab_cost,
+        "techs": techs,
+        "research": {"suggested": sug, "next_node": g.next_research_node(),
+                     "targets": [t for t in techs if t["status"] == "available"]},
+        "build": {"node": best, "cost": _r(g.fab_cost(best), 1),
                   "quarters": g.tech_tree[best].build_quarters,
                   "capacity": g.tech_tree[best].fab_capacity},
         "finance": {
@@ -119,10 +130,15 @@ def _wrap(fn, *args) -> str:
     return json.dumps(out, ensure_ascii=False)
 
 
-def new_game(seed=None, lang="zh", difficulty="normal") -> str:
+def companies() -> str:
+    from .engine import load_json as _lj
+    return json.dumps(_lj("companies.json"), ensure_ascii=False)
+
+
+def new_game(seed=None, lang="zh", difficulty="normal", company="tsmc") -> str:
     global G, LAST_REPORT
     G = SemiconductorEngine(seed=None if seed in (None, "") else int(seed), lang=lang,
-                            difficulty=difficulty or "normal")
+                            difficulty=difficulty or "normal", company=company or "tsmc")
     LAST_REPORT = None
     return _wrap(lambda: None)
 
@@ -148,8 +164,9 @@ def accept_all() -> str:
     return _wrap(run)
 
 
-def research(amount) -> str:
-    return _wrap(G.research, float(amount))
+def research(amount, target=None) -> str:
+    # the UI may ask for more than is on hand: invest what there is
+    return _wrap(lambda: G.research(min(float(amount), max(0.0, G.player.cash)), target or None))
 
 
 def build_fab() -> str:
