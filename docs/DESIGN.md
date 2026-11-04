@@ -71,19 +71,34 @@ The chosen company leaves the rival list; for any company but TSMC, TSMC joins a
 Events marked `only_company: tsmc` (founding, founder handover/return, early fabs, Intel audit) are skipped for others;
 events on a rival that is the player's own company are ignored. Non-TSMC companies get a generic opening order.
 
-| Company (normal, 30 seeds) | Start | Bankrupt | 28nm / 7nm |
-|---|---|---|---|
-| TSMC | 1987 | 3% (8% over 50) | 2011 / 2018 |
-| UMC | 1990 | 0% | 2010 / 2015 |
-| Chartered | 1987 | 47% | 2012 / 2018 |
-| Samsung | 2005 | 0% | 2008 / 2014 |
-| GlobalFoundries | 2009 | 0% | 2010 / 2015 |
-| SMIC | 2000 | 0% | 2009 / 2015 |
-| Intel Foundry | 2021 | 0% | — |
-| Startup | 1987 | 70% | 2014 / 2020 |
+### Company traits (historical handicaps)
+`chipwar/traits.py`, data in `companies.json` → `"traits": [...]`; events can add more with `{"add_trait": {...}}`.
+Types: `tech_ban`, `client_ban`, `client_wary`, `price_mult`, `share_mult`, `trust_gain_mult`, `opex_mult`,
+`rd_cost_mult` (techs from `min_tech_year`), `cash_shock`, `start_debt`; each can be limited with `from_year` / `until_year`.
+Events can be scoped with `only_company` or `exclude_company` (rival-specific events never fire for that company);
+the date-collision lint is company-aware.
 
-Known issue: companies that start mid-history with working fabs are too easy for the bot; they need company-specific
-handicaps (e.g. SMIC export controls, Samsung's IDM trust penalty) — next balance pass.
+| Company | Traits |
+|---|---|
+| UMC | share ×0.75; R&D ×2.1 for techs from 2005; 2018 Q2 decision: keep investing below 12nm (−800) or stop (ban 10nm+) |
+| Samsung | share ×0.5; Apple/Qualcomm/NVIDIA/AMD/Google offers survive 55%; trust gain ×0.6; memory-cycle cash shock (18%/quarter, −45%…+5%); R&D ×2.3 from 2008; start cash 500 |
+| GlobalFoundries | share ×0.6; 1500 bond debt at start; opex ×1.35 until 2014; R&D ×2 from 2008; 2018 Q3 decision: continue 7nm (−1500) or abandon (ban 7nm+) |
+| SMIC | share ×0.6; R&D ×1.75; no EUV from 2019; US leading clients gone from 2021; price ×0.9 from 2021 |
+| Intel Foundry | share ×0.45; opex ×2; 3000 bond debt; all offers survive 60% until 2026; trust gain ×0.6; R&D ×1.6 from 2015; start cash 1500 |
+
+| Company (normal, 50 seeds) | Start | Bankrupt | Median mcap | 28nm / 7nm |
+|---|---|---|---|---|
+| TSMC | 1987 | 8% | 579k | 2011 / 2017 |
+| UMC | 1990 | 28% | 4.5k | 2012 / 2019 |
+| Chartered | 1987 | 52% | 2k | 2012 / 2018 |
+| Samsung | 2005 | 4% | 146k | 2012 / 2021 |
+| GlobalFoundries | 2009 | 24% | 18k | 2011 / — |
+| SMIC | 2000 | 24% | 45k | 2013 / 2021 |
+| Intel Foundry | 2021 | 0% | 380k | — (starts at 5nm) |
+| Startup | 1987 | 68% | 0.6k | 2014 / 2020 |
+
+Samsung and Intel rarely go bankrupt but end far below TSMC's market cap; the bot never takes the expensive branch of
+the UMC/GF 2018 decisions when it would cost more than 30% of its cash.
 
 ### Competitors
 Rivals master node N in the year given by their researched `timeline` (Gemini round 3; e.g. Samsung 16nm 2015, GF stops at 16nm), shifted by `lag_offset` from events.
