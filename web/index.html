@@ -74,6 +74,7 @@ input[type=number] {
 .bar h1 { font-size: 22px; font-weight: 900; letter-spacing: .08em; white-space: nowrap }
 .bar h1 small { font: 600 11px var(--f-data); letter-spacing: .12em; opacity: .75; margin-left: 6px }
 .date { font: 600 24px var(--f-data); letter-spacing: .04em }
+.date .traitflag { display: block; font-size: 12px; font-weight: 400; letter-spacing: 0; color: var(--warn); white-space: normal }
 .kpis { display: flex; flex-wrap: wrap; gap: 4px 18px; flex: 1 1 420px; min-width: 0 }
 .kpi { display: flex; flex-direction: column; line-height: 1.2 }
 .kpi span { font-size: 11px; letter-spacing: .08em; opacity: .75 }
@@ -169,6 +170,7 @@ svg.chart text { fill: var(--muted); font: 10px var(--f-data) }
 .gbar::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), var(--title) calc(10% - 1px) 10%) }
 .gbar.good > i { background: var(--hud-good) } .gbar.warn > i { background: var(--hud-warn) } .gbar.bad > i { background: var(--hud-bad) }
 .gbig { font: 700 20px var(--f-data); color: var(--bar-strong); line-height: 1.1; white-space: nowrap }
+.gbig small { white-space: normal }
 .up { color: var(--hud-good) } .down { color: var(--hud-bad) }
 .pie { width: 30px; height: 30px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--title-ink) 50%, transparent);
   background: conic-gradient(var(--title-ink) calc(var(--p) * 1%), var(--hud-track) 0) }
@@ -303,7 +305,7 @@ textarea { width: 100%; min-height: 120px; font: 11px var(--f-data); background:
 <script>
 "use strict";
 const FILES = ["__init__.py", "competitors.py", "engine.py", "events.py", "finance.py", "i18n.py", "market.py",
-  "models.py", "save.py", "techtree.py", "webapi.py", "data/clients.json", "data/companies.json",
+  "models.py", "save.py", "techtree.py", "traits.py", "webapi.py", "data/clients.json", "data/companies.json",
   "data/competitors.json", "data/config.json", "data/difficulty.json", "data/events.json", "data/events_en.json",
   "data/market.json", "data/tech_nodes.json", "data/tech_tree.json"];
 const AUTOSAVE = "chipwar.autosave.v1";
@@ -435,8 +437,8 @@ function autosave() {
 function render() {
   const c = S.company;
   const act = (S.traits || []).filter(t => t.active);
-  $("date").textContent = S.date + " · " + ({ easy: "簡單", normal: "普通", hard: "困難" }[S.difficulty] || "")
-    + (act.length ? ` · ⚠ ${act.length} 項公司特性` : "");
+  $("date").innerHTML = esc(S.date + " · " + ({ easy: "簡單", normal: "普通", hard: "困難" }[S.difficulty] || ""))
+    + (act.length ? `<small class="traitflag">⚠ ${act.length} 項公司特性（滑過查看）</small>` : "");
   $("date").title = act.map(t => `${t.label}：${t.desc}`).join("\n");
   $("kpis").innerHTML = hud(c);
   $("btn-lang").textContent = S.lang === "zh" ? "EN" : "中文";
