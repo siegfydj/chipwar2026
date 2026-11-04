@@ -24,7 +24,7 @@ save code to copy, 讀檔 accepts a pasted code or a `.json` save file. `python3
 ```bash
 python3 -m chipwar                   # random seed
 python3 -m chipwar 42 --lang en      # fixed seed, English event text
-python3 -m chipwar --difficulty hard # easy | normal | hard
+python3 -m chipwar --difficulty hard --company umc # easy | normal | hard
 python3 -m chipwar --load chipwar_save.json
 ```
 

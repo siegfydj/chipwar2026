@@ -51,6 +51,39 @@
 | 4 | More key figures (hire/fire, bonuses), dividends, share buybacks | Claude |
 | 5 | ~~Save/load + web UI~~ done: `chipwar/save.py`, `web/index.html` (Pyodide), `tools/build_web.py` | Claude |
 | 6 | Chinese copywriting polish, EN localisation | ChatGPT |
+| 7 | ~~Tech tree + playable companies~~ done (Gemini round 5 data, Claude-curated): `chipwar/techtree.py`, `data/tech_tree.json`, `data/companies.json` | Gemini → Claude |
+
+### Tech tree (Gemini round 5)
+48 techs in a DAG: the 19 process nodes (`kind: node`, same ids as `tech_nodes.json`, whose years and costs they use)
+plus 29 enablers (milestones, process modules, lithography, wafer sizes, packaging). A tech can be researched once all its
+`requires` are done; several are usually open at once and the player picks one. Cost = node `rd_cost × 0.95`, or
+enabler `rd_cost_rel × rd_cost(anchor node) × 0.8` (anchor = earliest node that needs it), times the usual
+ahead/behind-history multiplier. Effects: `yield_bonus` (new fabs), `price_mult` (leading node, capped ×1.1),
+`fab_cost_mult`, `capacity_mult`, `trust_bonus`. `python -m chipwar.lint` checks the DAG (no cycles, ids exist, all nodes
+present, enabler years ≤ the nodes needing them). Claude fixes to Gemini's data: node years from `tech_nodes.json`;
+7nm requires 10nm + double patterning (N7 was DUV), EUV 2019 after 7nm and required by 5nm/3nm; CoWoS 2012 after 28nm;
+InFO 2016; 90nm also requires 12-inch wafers; wafer `capacity_mult` → gate only (fab capacities already grow per node).
+
+### Playable companies
+`data/companies.json`: TSMC, UMC, Chartered, Samsung, GlobalFoundries, SMIC, Intel Foundry and a fictional startup.
+Each sets start year, cash (億), trust, starting techs (closure stored), starting fabs, listing status and one bonus.
+The chosen company leaves the rival list; for any company but TSMC, TSMC joins as a rival on the historical node years.
+Events marked `only_company: tsmc` (founding, founder handover/return, early fabs, Intel audit) are skipped for others;
+events on a rival that is the player's own company are ignored. Non-TSMC companies get a generic opening order.
+
+| Company (normal, 30 seeds) | Start | Bankrupt | 28nm / 7nm |
+|---|---|---|---|
+| TSMC | 1987 | 3% (8% over 50) | 2011 / 2018 |
+| UMC | 1990 | 0% | 2010 / 2015 |
+| Chartered | 1987 | 47% | 2012 / 2018 |
+| Samsung | 2005 | 0% | 2008 / 2014 |
+| GlobalFoundries | 2009 | 0% | 2010 / 2015 |
+| SMIC | 2000 | 0% | 2009 / 2015 |
+| Intel Foundry | 2021 | 0% | — |
+| Startup | 1987 | 70% | 2014 / 2020 |
+
+Known issue: companies that start mid-history with working fabs are too easy for the bot; they need company-specific
+handicaps (e.g. SMIC export controls, Samsung's IDM trust penalty) — next balance pass.
 
 ### Competitors
 Rivals master node N in the year given by their researched `timeline` (Gemini round 3; e.g. Samsung 16nm 2015, GF stops at 16nm), shifted by `lag_offset` from events.
