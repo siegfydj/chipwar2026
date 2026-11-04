@@ -148,3 +148,8 @@ and if a rival is ahead of your best node, leading-edge clients discount you (×
 3. `python tools/merge_events.py <raw> --drop-existing … --drop-incoming … --patches <patches> --dry-run`.
    The normalizer auto-fixes the common mistakes; the linter (`python -m chipwar.lint`) blocks the rest.
 4. Re-run without `--dry-run`, then `pytest` + `tools/simulate.py --runs 30`.
+
+### Balance decisions (user, 2026-11-05)
+- Samsung (4% bankrupt) and Intel Foundry (0%) stay as designed: "safe but can't grow like TSMC" (much lower market cap).
+- Chartered stays at ~52% bankrupt (hard).
+- UMC 2018 / GlobalFoundries 2018 "keep investing in leading edge" branches: **pending manual playtest** by the user.
