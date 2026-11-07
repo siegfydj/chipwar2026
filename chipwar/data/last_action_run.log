@@ -1,0 +1,203 @@
+針對 **`chipwar2026`** 這類具有大量設定檔、劇本（Scenarios）、陣營參數（Factions）或科技樹（Tech Trees）的專案，建議採用 **Python + `jsonschema`** 撰寫驗證腳本，並搭配 **GitHub Actions** 在每次 PR 或 Push 時自動檢查。
+
+以下提供一套完整的自動化驗證方案，包含**專案目錄架構假設**、**驗證腳本**與 **GitHub Actions 工作流程**。
+
+---
+
+### 1. 建議的專案目錄結構
+
+假設 `chipwar2026` 專案架構如下（若你的路徑不同，可直接在腳本中修改 mapping）：
+
+```text
+chipwar2026/
+├── .github/
+│   └── workflows/
+│       └── validate-json.yml    # GitHub Actions 設定檔
+├── schemas/                     # JSON Schema 定義檔
+│   ├── scenario.schema.json
+│   ├── faction.schema.json
+│   └── event.schema.json
+├── data/                        # 遊戲/模擬資料 JSON 檔
+│   ├── scenarios/
+│   │   └── prologue_2026.json
+│   ├── factions/
+│   │   ├── tsmc.json
+│   │   └── intel.json
+│   └── events/
+│       └── blockade_crisis.json
+├── scripts/
+│   └── validate_json.py         # 驗證執行腳本
+└── requirements-dev.txt
+```
+
+---
+
+### 2. 驗證腳本 (`scripts/validate_json.py`)
+
+此腳本會映射 Schema 與對應的資料檔案路徑，並進行精確的語法與 Schema 規範檢查。若有錯誤，會輸出清楚的錯誤路徑（JSON Path）並回傳非零退出碼（Exit Code 1）。
+
+```python
+#!/usr/bin/env python3
+"""
+chipwar2026 JSON Schema Validator
+用途：驗證專案內所有 JSON 資料檔是否符合對應的 JSON Schema 規範。
+"""
+
+import sys
+import json
+import glob
+from pathlib import Path
+from jsonschema import Draft202012Validator, exceptions
+
+# 1. 定義 Schema 與資料目錄的映射關係
+SCHEMA_MAPPINGS = {
+    "schemas/scenario.schema.json": "data/scenarios/**/*.json",
+    "schemas/faction.schema.json": "data/factions/**/*.json",
+    "schemas/event.schema.json": "data/events/**/*.json",
+    # 若有其他全域共用檔案可在此新增
+}
+
+def load_json(filepath: Path):
+    """讀取並解析 JSON 檔案"""
+    try:
+        with open(filepath, "r", encoding="utf-8") as f:
+            return json.load(f), None
+    except json.JSONDecodeError as e:
+        return None, f"JSON 語法錯誤 (Syntax Error): {e}"
+    except Exception as e:
+        return None, f"讀取失敗: {e}"
+
+def main():
+    root_dir = Path(__file__).resolve().parent.parent
+    total_files = 0
+    failed_files = 0
+
+    print("🚀 開始執行 chipwar2026 JSON Schema 驗證...")
+
+    for schema_rel_path, data_pattern in SCHEMA_MAPPINGS.items():
+        schema_path = root_dir / schema_rel_path
+        
+        if not schema_path.exists():
+            print(f"⚠️  警告: 找不到 Schema 檔案: {schema_rel_path}")
+            continue
+
+        # 載入 Schema
+        schema_data, error = load_json(schema_path)
+        if error:
+            print(f"❌ Schema 載入失敗 [{schema_rel_path}]: {error}")
+            sys.exit(1)
+
+        try:
+            validator = Draft202012Validator(schema_data)
+        except exceptions.SchemaError as e:
+            print(f"❌ Schema 本身不合法 [{schema_rel_path}]: {e.message}")
+            sys.exit(1)
+
+        # 搜尋符合的資料 JSON 檔
+        target_files = list(root_dir.glob(data_pattern))
+        if not target_files:
+            print(f"ℹ️  提示: 未找到符合 {data_pattern} 的檔案。")
+            continue
+
+        print(f"\n📁 正在使用 [{schema_rel_path}] 驗證: {data_pattern}")
+
+        for json_file in target_files:
+            total_files += 1
+            rel_file_path = json_file.relative_to(root_dir)
+            instance, error = load_json(json_file)
+
+            if error:
+                print(f"  ❌ [語法錯誤] {rel_file_path}")
+                print(f"     原因: {error}")
+                failed_files += 1
+                continue
+
+            # 進行 Schema 驗證
+            errors = list(validator.iter_errors(instance))
+            if errors:
+                failed_files += 1
+                print(f"  ❌ [格式不符] {rel_file_path}")
+                for err in errors:
+                    json_path = "/".join(str(p) for p in err.absolute_path) or "(根節點)"
+                    print(f"     👉 欄位: `{json_path}` -> 錯誤: {err.message}")
+            else:
+                print(f"  ✅ [通過] {rel_file_path}")
+
+    print("\n" + "=" * 50)
+    print(f"總共檢查檔案數: {total_files}")
+    if failed_files > 0:
+        print(f"❌ 驗證失敗檔案數: {failed_files}")
+        sys.exit(1)  # GitHub Actions 會依此回傳碼判斷工作失敗
+    else:
+        print("🎉 所有 JSON 檔案皆符合 Schema 規範！")
+        sys.exit(0)
+
+if __name__ == "__main__":
+    main()
+```
+
+---
+
+### 3. GitHub Actions 工作流程 (`.github/workflows/validate-json.yml`)
+
+在每次向 `main` 分支提交程式碼或發 PR 時觸發自動驗證。
+
+```yaml
+name: Validate JSON Schemas
+
+on:
+  push:
+    branches: [ "main", "develop" ]
+    paths:
+      - 'data/**.json'
+      - 'schemas/**.json'
+      - 'scripts/**'
+      - '.github/workflows/validate-json.yml'
+  pull_request:
+    branches: [ "main", "develop" ]
+    paths:
+      - 'data/**.json'
+      - 'schemas/**.json'
+
+jobs:
+  validate:
+    name: Lint & Validate JSON Files
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 檢出專案代碼 (Checkout)
+        uses: actions/checkout@v4
+
+      - name: 設定 Python 環境
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: 'pip'
+
+      - name: 安裝相依套件
+        run: |
+          python -m pip install --upgrade pip
+          pip install jsonschema
+
+      - name: 執行 Schema 檢查
+        run: |
+          python scripts/validate_json.py
+```
+
+---
+
+### 4. 本機開發測試方式
+
+若開發者在提交前想先在本地測試，只需執行：
+
+```bash
+# 1. 安裝套件
+pip install jsonschema
+
+# 2. 執行驗證
+python scripts/validate_json.py
+```
+
+### 優化提示（適用於 `chipwar2026` 專案演進）：
+1. **動態引用 (`$schema`)**：如果未來 JSON 檔案分佈散亂，可以直接在各個資料 JSON 內指定 `"$schema": "../../schemas/scenario.schema.json"`，並修改腳本利用檔案內宣告的 `$schema` 欄位動態加載對應 Schema。
+2. **格式排版檢查 (Prettier)**：可於 GitHub Actions 中額外加上 Prettier 步驟，確保 JSON 的縮排與逗號風格統一。
