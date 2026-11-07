@@ -1,18 +1,17 @@
 name: Gemini Data Processing Workflow
 
 on:
-  workflow_dispatch: # 允許在 GitHub 網頁上的 Actions 頁籤手動一鍵點擊執行
+  workflow_dispatch: # 保留手動按鈕（備用）
   push:
-    branches: [ main ] # 當 Push 到 main 時自動觸發 (可依需求開啟或關閉)
+    branches: [ main ] # 只要儲存庫有任何 commit 就自動跑
+  schedule:
+    - cron: '0 0 * * *' # 每天 UTC 00:00 (台灣時間上午 08:00) 自動在背景執行
 
 jobs:
   run-gemini-automation:
     runs-on: ubuntu-latest
-
-    # 賦予 Actions 自動 commit 與 push 回儲存庫的權限
     permissions:
       contents: write
-
     steps:
       - name: 1. Checkout Repository
         uses: actions/checkout@v4
