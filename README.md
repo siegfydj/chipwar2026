@@ -56,4 +56,4 @@ python3 tools/simulate.py --runs 50 --policy spam --difficulty hard   # "just bu
 | `tools/simulate.py` | heuristic bot for balance testing |
 | `docs/` | design doc, roadmap, AI-collaboration handoffs |
 
-See [docs/DESIGN.md](docs/DESIGN.md) · 玩家手冊：[docs/MANUAL.md](docs/MANUAL.md).
+See [Design & Roadmap](docs/DESIGN.md) · Player manuals: [繁體中文](docs/MANUAL.md) / [English](docs/MANUAL.en.md).
