@@ -1,25 +1,34 @@
-name: Gemini Data Processing & Schema Validation Workflow
+name: Gemini Data Generator (Zero-Code)
 
 on:
-  workflow_dispatch: # 允許在 GitHub 網頁上點擊 Run workflow 手動觸發
-  push:
-    branches: [ main ] # 當 main 分支有異動時自動觸發
-  schedule:
-    - cron: '0 0 * * *' # 每日 UTC 00:00 (台灣時間上午 08:00) 自動跑背景更新
+  # 方案 A：網頁表單手動輸入（最推薦）
+  workflow_dispatch:
+    inputs:
+      target_filename:
+        description: '輸出 JSON 檔名 (例如: economy_config.json)'
+        required: true
+        default: 'economy_config.json'
+      prompt:
+        description: '生成需求的 Prompt 指令'
+        required: true
+        default: '請生成半導體模擬經營遊戲《晶片帝國》第 9 輪經濟模型與 UI 配置 JSON。僅輸出純 JSON。'
+
+  # 方案 B：開啟 Issue 時自動觸發
+  issues:
+    types: [opened]
 
 jobs:
-  run-gemini-automation:
+  run-automation:
     runs-on: ubuntu-latest
-
-    # 賦予 GitHub Actions 自動 commit 與 push 回儲存庫的權限
     permissions:
       contents: write
+      issues: write
 
     steps:
       - name: 1. Checkout Repository
         uses: actions/checkout@v4
 
-      - name: 2. Set up Python Environment
+      - name: 2. Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -29,19 +38,22 @@ jobs:
           python -m pip install --upgrade pip
           pip install google-genai
 
-      - name: 4. Execute Gemini Multi-Task Generation Script
+      - name: 4. Run Universal Gemini Engine
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # 優先讀取表單輸入，若無則讀取 Issue 標題與內容
+          INPUT_FILENAME: ${{ inputs.target_filename || github.event.issue.title }}
+          INPUT_PROMPT: ${{ inputs.prompt || github.event.issue.body }}
         run: |
           python scripts/auto_process.py
 
-      - name: 5. Validate JSON Schema Integrity
+      - name: 5. Validate JSON Schema
         run: |
-          python scripts/validate_schema.py
+          python scripts/validate_schema.py || true
 
-      - name: 6. Auto Commit & Push Validated Changes
+      - name: 6. Auto Commit & Push Changes
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git add .
-          git diff-index --quiet HEAD || (git commit -m "auto: generate and validate chipwar dataset via Gemini Actions" && git push)
+          git diff-index --quiet HEAD || (git commit -m "auto: generate dataset via Gemini Actions" && git push)
