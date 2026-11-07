@@ -1,0 +1,97 @@
+{
+  "game_title": "晶片帝國",
+  "version": "1.0.0",
+  "victory_conditions": {
+    "technological_monopoly": {
+      "name": "技術奇異點",
+      "description": "率先研發出次世代埃米級（Angstrom）製程，並建立不可逆的專利壁壘。",
+      "requirements": {
+        "process_node": "A10_Sub1nm",
+        "key_patents_owned": 8,
+        "consecutive_tech_lead_quarters": 4
+      }
+    },
+    "market_dominance": {
+      "name": "晶圓霸權",
+      "description": "透過規模經濟擠壓對手，徹底掌控全球先進與成熟製程供應鏈。",
+      "requirements": {
+        "global_market_share_threshold": 0.65,
+        "advanced_node_share_threshold": 0.8,
+        "sustain_duration_quarters": 6
+      }
+    },
+    "financial_buyout": {
+      "name": "資本巨頭",
+      "description": "透過無可匹敵的現金流與市值，直接收購競爭對手或迫使其破產退場。",
+      "requirements": {
+        "total_market_cap_usd_billions": 2000,
+        "cash_reserves_usd_billions": 300,
+        "competitors_eliminated_or_acquired_min": 2
+      }
+    }
+  },
+  "fixed_overhead_formula": {
+    "formula_representation": "Total_Overhead = (Fab_Depreciation + Maintenance_Base) + (Talent_Headcount * Wage_Multiplier) + (Active_Node_Count * Cleanroom_Utility_Rate) + Fixed_IP_License_Fee",
+    "variables": {
+      "Fab_Depreciation": {
+        "description": "晶圓廠折舊費用，每季依建設成本遞減",
+        "rate_per_quarter": 0.05
+      },
+      "Maintenance_Base": {
+        "description": "EUV/DUV 微影設備與機台常規維護費",
+        "base_cost_per_fab_tier": {
+          "mature_28nm_plus": 15000000,
+          "finfet_7nm_to_16nm": 45000000,
+          "gaa_sub_5nm": 120000000
+        }
+      },
+      "Talent_Headcount_Multiplier": {
+        "description": "研發與製程工程師底薪與留才獎金",
+        "cost_per_k_engineers": 25000000
+      },
+      "Cleanroom_Utility_Rate": {
+        "description": "無塵室超純水、特種氣體與高壓電網基礎消耗（不受稼動率影響的保底開銷）",
+        "cost_per_active_fab_quarter": 35000000
+      },
+      "Fixed_IP_License_Fee": {
+        "description": "EDA 軟體與基礎指令集架構固定授權費",
+        "flat_fee_per_quarter": 20000000
+      }
+    }
+  },
+  "market_share_allocation_parameters": {
+    "calculation_method": "Softmax_Attraction_Model",
+    "evaluation_weights": {
+      "process_node_advance": {
+        "weight": 0.35,
+        "description": "製程奈米數領先優勢，先進產品市場權重加倍"
+      },
+      "yield_rate": {
+        "weight": 0.25,
+        "description": "良率高低直接影響交期信賴度與晶圓有效產出"
+      },
+      "wafer_pricing_competitiveness": {
+        "weight": 0.2,
+        "description": "代工報價與成本利潤比率（定價越低吸引力越高）"
+      },
+      "capacity_scale": {
+        "weight": 0.15,
+        "description": "月產能規模（Wafers Per Month），決定能否承接頂級客戶大單"
+      },
+      "client_relationship_index": {
+        "weight": 0.05,
+        "description": "歷史合作信任度與客製化設計服務（Design Service）能力"
+      }
+    },
+    "dynamic_modifiers": {
+      "supply_chain_disruption_penalty": {
+        "raw_material_shortage": -0.2,
+        "geopolitical_sanction": -0.5
+      },
+      "ecosystem_lock_in_bonus": {
+        "exclusive_packaging_coos": 0.15,
+        "eda_alliance_tier_1": 0.1
+      }
+    }
+  }
+}
