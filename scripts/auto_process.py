@@ -16,10 +16,9 @@ prompt = """
 """
 
 print("正在發送請求至 Gemini API...")
-
-# 修正：更新為正確的模型名稱 (例如 gemini-2.5-flash 或 gemini-2.5-pro)
+ 
 response = client.models.generate_content(
-    model="gemini-2.5-flash",
+    model="gemini-3.8-flash",
     contents=prompt,
 )
 
