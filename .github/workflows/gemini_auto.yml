@@ -1,19 +1,7 @@
 name: Gemini Data Generator (Zero-Code)
 
 on:
-  # 方案 A：網頁表單手動輸入（最推薦）
-  workflow_dispatch:
-    inputs:
-      target_filename:
-        description: '輸出 JSON 檔名 (例如: economy_config.json)'
-        required: true
-        default: 'economy_config.json'
-      prompt:
-        description: '生成需求的 Prompt 指令'
-        required: true
-        default: '請生成半導體模擬經營遊戲《晶片帝國》第 9 輪經濟模型與 UI 配置 JSON。僅輸出純 JSON。'
-
-  # 方案 B：開啟 Issue 時自動觸發
+  workflow_dispatch: # 完全移除 inputs 參數，實現真正一鍵執行
   issues:
     types: [opened]
 
@@ -41,9 +29,9 @@ jobs:
       - name: 4. Run Universal Gemini Engine
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          # 優先讀取表單輸入，若無則讀取 Issue 標題與內容
-          INPUT_FILENAME: ${{ inputs.target_filename || github.event.issue.title }}
-          INPUT_PROMPT: ${{ inputs.prompt || github.event.issue.body }}
+          # 直接讀取 Issue 內容，若為手動觸發則留空，交由 Python 腳本的預設批次佇列接手
+          INPUT_FILENAME: ${{ github.event.issue.title || '' }}
+          INPUT_PROMPT: ${{ github.event.issue.body || '' }}
         run: |
           python scripts/auto_process.py
 
