@@ -1,0 +1,482 @@
+[
+  {
+    "id": "card_immersion_litho",
+    "name_zh": "浸潤式微影突破",
+    "type": "player_tech",
+    "cost": {
+      "capital": 25,
+      "engineering_power": 18
+    },
+    "target": "self",
+    "effect_zh": "當前節點研發進度直接提升 35%，並降低下世代微影設備建置成本 15%。",
+    "flavor_text_zh": "在透鏡與晶圓間注入水介質，以折射率打破乾式微影的光學極限。"
+  },
+  {
+    "id": "card_finfet_revolution",
+    "name_zh": "FinFET 結構導入",
+    "type": "player_tech",
+    "cost": {
+      "capital": 35,
+      "engineering_power": 25
+    },
+    "target": "self",
+    "effect_zh": "突破平面電晶體漏電瓶頸，晶片運算能效提升 30%，大幅增加旗艦客戶滿意度。",
+    "flavor_text_zh": "立體鰭式結構徹底扼殺了短通道效應，摩爾定律因此得以延續十年。"
+  },
+  {
+    "id": "card_euv_mastery",
+    "name_zh": "EUV 極紫外光攻堅",
+    "type": "player_tech",
+    "cost": {
+      "capital": 60,
+      "engineering_power": 35
+    },
+    "target": "self",
+    "effect_zh": "解鎖 7nm 及以下先進製程光罩層簡化，良率提升 20%，每片晶圓利潤增加 25%。",
+    "flavor_text_zh": "13.5nm 的極紫外光犹如在狂風中用手電筒對準硬幣，技術極度嚴苛。"
+  },
+  {
+    "id": "card_gaa_transistor",
+    "name_zh": "GAA 全環繞閘極躍進",
+    "type": "player_tech",
+    "cost": {
+      "capital": 50,
+      "engineering_power": 30
+    },
+    "target": "self",
+    "effect_zh": "在 3nm 以下製程獲得領先優勢，研發點數累積速度永久提升 15%。",
+    "flavor_text_zh": "奈米片結構讓閘極四面包裹通道，實現對電流的最極致控制。"
+  },
+  {
+    "id": "card_hkmg_integration",
+    "name_zh": "高介電常數金屬閘極",
+    "type": "player_tech",
+    "cost": {
+      "capital": 20,
+      "engineering_power": 15
+    },
+    "target": "self",
+    "effect_zh": "成熟製程漏電流降低 40%，轉換部分舊產線為高利潤特殊製程。",
+    "flavor_text_zh": "材料科學的勝利，以鉿合金取代傳統二氧化矽閘極介電層。"
+  },
+  {
+    "id": "card_cowos_packaging",
+    "name_zh": "小晶片先進封裝",
+    "type": "player_tech",
+    "cost": {
+      "capital": 40,
+      "engineering_power": 22
+    },
+    "target": "self",
+    "effect_zh": "解鎖 2.5D/3D 異質整合封裝能力，AI 與 HPC 晶片客戶訂單上限翻倍。",
+    "flavor_text_zh": "超越單晶片尺寸上限，透過矽中介層將多顆算力核心緊密相連。"
+  },
+  {
+    "id": "card_bspdn_power",
+    "name_zh": "背面供電網路架構",
+    "type": "player_tech",
+    "cost": {
+      "capital": 45,
+      "engineering_power": 28
+    },
+    "target": "self",
+    "effect_zh": "邏輯電路訊號干擾減少 20%，晶圓利用面積增加 10%，先進客戶續約率提升至最高級別。",
+    "flavor_text_zh": "將電源線移至晶圓背面，為正面的訊號傳輸線路徹底釋放空間。"
+  },
+  {
+    "id": "card_silicon_photonics",
+    "name_zh": "矽光子整合研發",
+    "type": "player_tech",
+    "cost": {
+      "capital": 30,
+      "engineering_power": 20
+    },
+    "target": "self",
+    "effect_zh": "傳輸延遲下降 80%，獲得下世代資料中心互連技術專利壁壘。",
+    "flavor_text_zh": "以光子代替電子進行高速數據交換，打破晶片間傳輸的銅線瓶頸。"
+  },
+  {
+    "id": "card_high_na_euv",
+    "name_zh": "高數值孔徑 EUV 試產",
+    "type": "player_tech",
+    "cost": {
+      "capital": 80,
+      "engineering_power": 40
+    },
+    "target": "self",
+    "effect_zh": "搶先跨入 2nm 以下極限節點，鞏固業界技術霸主地位，研發威望上升至頂點。",
+    "flavor_text_zh": "0.55 NA 的光學系統巨大無比，代表當代人類精密製造的頂峰。"
+  },
+  {
+    "id": "card_defect_metrology",
+    "name_zh": "次奈米缺陷量測術",
+    "type": "player_tech",
+    "cost": {
+      "capital": 18,
+      "engineering_power": 14
+    },
+    "target": "self",
+    "effect_zh": "新節點良率爬坡期縮短 2 輪，減少試產過程中的晶圓報廢損失。",
+    "flavor_text_zh": "如果看不到缺陷，就無法消滅缺陷；電子束量測是良率攻堅的眼睛。"
+  },
+  {
+    "id": "card_gigafab_expansion",
+    "name_zh": "超大型晶圓廠擴建",
+    "type": "player_ops",
+    "cost": {
+      "capital": 70,
+      "engineering_power": 15
+    },
+    "target": "self",
+    "effect_zh": "總產能提升 40%，規模經濟使全廠區晶圓平均生產成本永久下降 8%。",
+    "flavor_text_zh": "以群聚效應建立超大單一製造聚落，實現驚人的物料與人員調度效率。"
+  },
+  {
+    "id": "card_amhs_automation",
+    "name_zh": "全自動天車搬運系統",
+    "type": "player_ops",
+    "cost": {
+      "capital": 25,
+      "engineering_power": 10
+    },
+    "target": "self",
+    "effect_zh": "晶圓傳送延遲降低 50%，晶圓碰撞報廢率歸零，產能周轉天數縮短 3 天。",
+    "flavor_text_zh": "天花板上呼嘯穿梭的軌道車，將晶圓盒精準投遞至數千台機台。"
+  },
+  {
+    "id": "card_24_7_nightingale",
+    "name_zh": "日不落研發接力制",
+    "type": "player_ops",
+    "cost": {
+      "capital": 15,
+      "engineering_power": 25
+    },
+    "target": "self",
+    "effect_zh": "持續 3 輪：研發進度累積速度提高 25%，但每輪需額外支付工程師留任獎金。",
+    "flavor_text_zh": "三班倒的研發戰術，讓實驗數據在白晝與黑夜間永不停歇地流轉。"
+  },
+  {
+    "id": "card_green_fab_cert",
+    "name_zh": "綠色潔淨室與水循環",
+    "type": "player_ops",
+    "cost": {
+      "capital": 20,
+      "engineering_power": 8
+    },
+    "target": "self",
+    "effect_zh": "製程水回收率達 90% 以上，免疫乾旱環境衝擊，並取得國際永續供應鏈優先准入。",
+    "flavor_text_zh": "一滴水在晶圓廠內循環使用多次，高科技製造亦需與在地環境和諧共生。"
+  },
+  {
+    "id": "card_dual_power_grid",
+    "name_zh": "雙迴路獨立電網建置",
+    "type": "player_ops",
+    "cost": {
+      "capital": 22,
+      "engineering_power": 6
+    },
+    "target": "self",
+    "effect_zh": "免疫因外部電網壓降或停電造成的晶圓報廢事件，生產穩定度提升。",
+    "flavor_text_zh": "晶圓代工禁不起哪怕 0.1 秒的電壓驟降，雙迴路備援是生產的生命線。"
+  },
+  {
+    "id": "card_fast_ramp",
+    "name_zh": "機台模組化快速裝機",
+    "type": "player_ops",
+    "cost": {
+      "capital": 18,
+      "engineering_power": 12
+    },
+    "target": "self",
+    "effect_zh": "新購入機台的投產準備時間縮短 50%，使產能擴充能迅速回應市場爆發需求。",
+    "flavor_text_zh": "標準化無塵室預埋管線與快速校正程序，以軍事化效率搶佔市場先機。"
+  },
+  {
+    "id": "card_ai_yield_tuning",
+    "name_zh": "機器學習即時調機",
+    "type": "player_ops",
+    "cost": {
+      "capital": 16,
+      "engineering_power": 16
+    },
+    "target": "self",
+    "effect_zh": "蝕刻與薄膜沉積良率波動降低 80%，整體晶圓有效良品率穩定提升 5%。",
+    "flavor_text_zh": "巨量感測器數據結合演算法，在微秒級別修正製程腔體內的微小漂移。"
+  },
+  {
+    "id": "card_spare_parts_buffer",
+    "name_zh": "關鍵耗材戰略儲備庫",
+    "type": "player_ops",
+    "cost": {
+      "capital": 12,
+      "engineering_power": 4
+    },
+    "target": "self",
+    "effect_zh": "在面臨國際原料供應鏈中斷事件時，免受停工影響，持續全速運作 2 輪。",
+    "flavor_text_zh": "倉庫裡充裕的高純度化學品與備用真空泵，是風暴中最堅實的盾牌。"
+  },
+  {
+    "id": "card_golden_toolset",
+    "name_zh": "黃金機台參數複製",
+    "type": "player_ops",
+    "cost": {
+      "capital": 10,
+      "engineering_power": 14
+    },
+    "target": "self",
+    "effect_zh": "將主廠區的最佳良率參數無損複製到新廠區，消除新廠產能攀坡的陣痛期。",
+    "flavor_text_zh": "把最頂尖工程師調試出的完美腔體狀態，精準克隆至全球各座晶圓廠。"
+  },
+  {
+    "id": "card_zero_defect_culture",
+    "name_zh": "全面品質管理再造",
+    "type": "player_ops",
+    "cost": {
+      "capital": 8,
+      "engineering_power": 12
+    },
+    "target": "self",
+    "effect_zh": "晶片瑕疵率降低，車規級認證通過率提升 100%，並獲得車用大廠信任加分。",
+    "flavor_text_zh": "百萬分之一的缺陷對消費品是良品率，對車用晶片則是生死攸關的事故。"
+  },
+  {
+    "id": "card_lta_contracts",
+    "name_zh": "產能預訂長約 (LTA)",
+    "type": "player_biz",
+    "cost": {
+      "capital": 5,
+      "engineering_power": 5
+    },
+    "target": "self",
+    "effect_zh": "鎖定 3 輪內 60% 產能的預付定金，保障現金流且不受市場需求暴跌衝擊。",
+    "flavor_text_zh": "客戶以真金白銀預約未來產能，雙方共擔半導體週期的巨額風險。"
+  },
+  {
+    "id": "card_pure_play_pledge",
+    "name_zh": "純晶圓代工不競爭承諾",
+    "type": "player_biz",
+    "cost": {
+      "capital": 0,
+      "engineering_power": 8
+    },
+    "target": "self",
+    "effect_zh": "承諾永不跨足晶片設計，大幅增加所有 IC 設計客戶的信任度，客戶留存率大幅提升。",
+    "flavor_text_zh": "我們不做自己的晶片，客戶永遠不用擔心設計圖被代工廠挪用。"
+  },
+  {
+    "id": "card_open_innovation_platform",
+    "name_zh": "開放創新平台 (OIP)",
+    "type": "player_biz",
+    "cost": {
+      "capital": 20,
+      "engineering_power": 15
+    },
+    "target": "self",
+    "effect_zh": "吸引 EDA 工具商與第三方 IP 供應商加入生態圈，客戶晶片投片設計門檻大幅降低。",
+    "flavor_text_zh": "構建完整矽智財聯盟，讓客戶在投片前就能利用成熟模型完成驗證。"
+  },
+  {
+    "id": "card_anchor_customer",
+    "name_zh": "綁定旗艦核心客戶",
+    "type": "player_biz",
+    "cost": {
+      "capital": 30,
+      "engineering_power": 10
+    },
+    "target": "self",
+    "effect_zh": "獲得科技巨頭獨家大單，下一代先進節點首年全部產能即刻被高價預購。",
+    "flavor_text_zh": "與頂級智慧型手機巨頭深度合作，以海量出貨量共同分攤研發天價成本。"
+  },
+  {
+    "id": "card_cross_licensing",
+    "name_zh": "專利互不侵犯協議",
+    "type": "player_biz",
+    "cost": {
+      "capital": 15,
+      "engineering_power": 6
+    },
+    "target": "self",
+    "effect_zh": "與主要對手達成專利和解，永久免受常規專利訴訟侵擾，法務支出歸零。",
+    "flavor_text_zh": "手握龐大的專利彈藥庫，最終目的通常是逼迫對手坐在談判桌前簽字。"
+  },
+  {
+    "id": "card_gov_subsidy_chips",
+    "name_zh": "國家晶片法案補貼申請",
+    "type": "player_biz",
+    "cost": {
+      "capital": 10,
+      "engineering_power": 10
+    },
+    "target": "self",
+    "effect_zh": "獲得鉅額建廠補助金（資本 +50），但承諾必須在指定地區建立在地生產基地。",
+    "flavor_text_zh": "當半導體被視為戰略物資，地緣政治的慷慨補助隨之湧現。"
+  },
+  {
+    "id": "card_university_alliance",
+    "name_zh": "頂尖半導體學院產學合作",
+    "type": "player_biz",
+    "cost": {
+      "capital": 12,
+      "engineering_power": 4
+    },
+    "target": "self",
+    "effect_zh": "每輪穩定獲得額外工程人力點數，並顯著減低對手人才挖角的成功率。",
+    "flavor_text_zh": "直接資助知名學府實驗室，把最優秀的碩博士生在畢業前鎖定在自身陣營。"
+  },
+  {
+    "id": "card_turnkey_solution",
+    "name_zh": "晶片製造 Turnkey 一條龍",
+    "type": "player_biz",
+    "cost": {
+      "capital": 18,
+      "engineering_power": 10
+    },
+    "target": "self",
+    "effect_zh": "整合光罩、晶圓製造、測試至成品封裝，小型新創客戶毛利率貢獻增加 20%。",
+    "flavor_text_zh": "為無晶圓廠客戶提供拎包入住式服務，專注創意，其餘瑣事由代工廠搞定。"
+  },
+  {
+    "id": "card_automotive_consortium",
+    "name_zh": "車廠策略夥伴聯盟",
+    "type": "player_biz",
+    "cost": {
+      "capital": 25,
+      "engineering_power": 8
+    },
+    "target": "self",
+    "effect_zh": "傳統車廠直接入股注資特殊製程專線，保證未來七年成熟製程滿載運轉。",
+    "flavor_text_zh": "經歷車用晶片荒後，底特律與斯圖加特的巨頭們學會了用資本綁定晶圓爐。"
+  },
+  {
+    "id": "card_second_source_supplier",
+    "name_zh": "第二供應商防衛條款",
+    "type": "player_biz",
+    "cost": {
+      "capital": 14,
+      "engineering_power": 6
+    },
+    "target": "self",
+    "effect_zh": "即便對手採取低價競爭，指定關鍵客戶仍必須維持 40% 的基本訂單份額。",
+    "flavor_text_zh": "大型系統廠絕不會把雞蛋放在同一個籃子，這是分散風險的鐵律。"
+  },
+  {
+    "id": "card_price_war_undercut",
+    "name_zh": "成熟製程削價流血戰",
+    "type": "competitor_attack",
+    "cost": {
+      "capital": 25,
+      "engineering_power": 0
+    },
+    "target": "competitor",
+    "effect_zh": "目標對手的成熟製程晶圓報價被迫調降 20%，持續 2 輪，重創其營業利潤。",
+    "flavor_text_zh": "以折舊完畢的老舊晶圓廠發動價格突襲，逼迫對手在虧損與棄單間做抉擇。"
+  },
+  {
+    "id": "card_patent_litigation_barrage",
+    "name_zh": "跨國專利侵權禁令訴訟",
+    "type": "competitor_attack",
+    "cost": {
+      "capital": 20,
+      "engineering_power": 10
+    },
+    "target": "competitor",
+    "effect_zh": "凍結目標對手在關鍵市場的晶片出貨 1 輪，且對手必須支付 15 點資本作為應訴開銷。",
+    "flavor_text_zh": "出動數百名專利律師，在國際貿易委員會 (ITC) 發動雷霆般的禁售令請求。"
+  },
+  {
+    "id": "card_talent_poaching_raid",
+    "name_zh": "研發核心團隊高薪挖角",
+    "type": "competitor_attack",
+    "cost": {
+      "capital": 22,
+      "engineering_power": 0
+    },
+    "target": "competitor",
+    "effect_zh": "奪取目標對手 12 點工程人力，並使其當前進行中的研發進度延宕 1 輪。",
+    "flavor_text_zh": "開出原薪三倍的優渥條件與海外別墅，挖走對手關鍵模組的核心研發班底。"
+  },
+  {
+    "id": "card_exclusive_equipment_lock",
+    "name_zh": "獨家微影設備排他協議",
+    "type": "competitor_attack",
+    "cost": {
+      "capital": 40,
+      "engineering_power": 5
+    },
+    "target": "competitor",
+    "effect_zh": "壟斷下一年所有新出廠的關鍵微影設備配額，對手擴產計畫被強制凍結 2 輪。",
+    "flavor_text_zh": "以整年份全額預付款直接買斷設備商的所有產能，把對手拒於門外。"
+  },
+  {
+    "id": "card_smear_yield_whisper",
+    "name_zh": "散播良率危機轉單恐慌",
+    "type": "competitor_attack",
+    "cost": {
+      "capital": 10,
+      "engineering_power": 4
+    },
+    "target": "competitor",
+    "effect_zh": "對手的旗艦客戶信心動搖，將 25% 的訂單份額緊急轉移給其他供應商。",
+    "flavor_text_zh": "在業界私下散播對手先進製程發熱過高與良率跌破三成的未經證實傳聞。"
+  },
+  {
+    "id": "card_earthquake_fab_shake",
+    "name_zh": "強震導致光學機台失準",
+    "type": "market_shock",
+    "cost": {
+      "capital": 0,
+      "engineering_power": 0
+    },
+    "target": "market",
+    "effect_zh": "所有未建置抗震阻尼設施的晶圓廠，進行中的在製品晶圓全數報廢，全產線停機校準 1 輪。",
+    "flavor_text_zh": "劇烈地動使數千片石英爐管與微影曝光台產生奈米級偏差，代價慘重。"
+  },
+  {
+    "id": "card_rare_gas_shortage",
+    "name_zh": "全球氖氣與特殊氣體斷供",
+    "type": "market_shock",
+    "cost": {
+      "capital": 0,
+      "engineering_power": 0
+    },
+    "target": "market",
+    "effect_zh": "雷射專用氣體價格飆漲 300%，未具備儲備庫存的廠商晶圓生產成本上升 25%。",
+    "flavor_text_zh": "東歐衝突引發全球惰性氣體供應鏈癱瘓，準分子雷射光源瞬間面臨斷料危機。"
+  },
+  {
+    "id": "card_export_control_shock",
+    "name_zh": "地緣政治出口管制實體清單",
+    "type": "market_shock",
+    "cost": {
+      "capital": 0,
+      "engineering_power": 0
+    },
+    "target": "market",
+    "effect_zh": "限制向特定受制裁區域銷售先進算力晶片，全球先進節點訂單需求立即下修 15%。",
+    "flavor_text_zh": "一份商務部公布的出口管制名單，瞬間重塑了全球半導體的銷售版圖。"
+  },
+  {
+    "id": "card_power_brownout_crisis",
+    "name_zh": "區域大電網無預警降壓",
+    "type": "market_shock",
+    "cost": {
+      "capital": 0,
+      "engineering_power": 0
+    },
+    "target": "market",
+    "effect_zh": "未配備不斷電備援系統的廠區損失 20% 當前批次晶圓，造成交期全面順延。",
+    "flavor_text_zh": "酷暑導致發電機組跳脫，無預警壓降對嬌貴的半導體製造設備造成毀滅打擊。"
+  },
+  {
+    "id": "card_consumer_demand_crash",
+    "name_zh": "下游消費性電子需求雪崩",
+    "type": "market_shock",
+    "cost": {
+      "capital": 0,
+      "engineering_power": 0
+    },
+    "target": "market",
+    "effect_zh": "個人電腦與手機晶片訂單驟減 30%，成熟製程晶圓代工利用率跌破安全線。",
+    "flavor_text_zh": "宏觀經濟衰退引發終端市場寒冬，各大倉儲堆滿了賣不出去的庫存晶片。"
+  }
+]
