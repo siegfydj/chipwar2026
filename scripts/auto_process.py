@@ -8,18 +8,6 @@ api_key = os.environ.get("GEMINI_API_KEY")
 if not api_key:
     raise ValueError("未設定 GEMINI_API_KEY 環境變數")
 
-target_filename = os.environ.get("INPUT_FILENAME", "output.json").strip()
-prompt_text = os.environ.get("INPUT_PROMPT", "").strip()
-
-# 若檔名含有空格，自動提取最後的 json 檔名
-if " " in target_filename and target_filename.endswith(".json"):
-    target_filename = target_filename.split()[-1]
-if not target_filename.endswith(".json"):
-    target_filename += ".json"
-
-if not prompt_text:
-    raise ValueError("未傳入有效的 Prompt 需求指令！")
-
 client = genai.Client(api_key=api_key)
 output_dir = "chipwar/data"
 os.makedirs(output_dir, exist_ok=True)
@@ -31,29 +19,46 @@ def clean_json_response(raw_text: str) -> str:
         text = re.sub(r"\n?```$", "", text)
     return text.strip()
 
-print(f"🚀 開始執行零程式碼自動生成 (JSON Mode Enabled)：")
-print(f"📄 目標檔案：{target_filename}")
-print(f"📝 需求 Prompt：{prompt_text[:60]}...")
+def generate_json_file(filename: str, prompt: str):
+    file_path = os.path.join(output_dir, filename)
+    if os.path.exists(file_path):
+        print(f"⏭️ 檔案已存在，跳過生成：{filename}")
+        return
 
-# 啟用 response_mime_type="application/json" 強制模型進行語法約束
-response = client.models.generate_content(
-    model="gemini-3.8-flash",
-    contents=prompt_text,
-    config=types.GenerateContentConfig(
-        response_mime_type="application/json"
+    print(f"🚀 開始自動生成：{filename}...")
+    response = client.models.generate_content(
+        model="gemini-3.8-flash",
+        contents=prompt,
+        config=types.GenerateContentConfig(
+            response_mime_type="application/json"
+        )
     )
-)
-
-cleaned_text = clean_json_response(response.text)
-
-try:
+    cleaned_text = clean_json_response(response.text)
     parsed_json = json.loads(cleaned_text)
-except json.JSONDecodeError as e:
-    print(f"❌ 原始回傳內容解析失敗:\n{cleaned_text}")
-    raise e
 
-file_path = os.path.join(output_dir, target_filename)
-with open(file_path, "w", encoding="utf-8") as f:
-    json.dump(parsed_json, f, ensure_ascii=False, indent=2)
+    with open(file_path, "w", encoding="utf-8") as f:
+        json.dump(parsed_json, f, ensure_ascii=False, indent=2)
+    print(f"✅ 成功寫入：{file_path}")
 
-print(f"✅ 成功寫入標準 JSON 檔案：{file_path}")
+# 預設全自動批次佇列 (自動補齊缺少的資料庫)
+DEFAULT_TASKS = {
+    "events.json": """請為《晶片帝國 1987–2030》生成 21 個半導體隨機與歷史事件 JSON 陣列。欄位包含：id, year_triggered, name_zh, category ("geopolitics"|"disaster"|"tech_breakthrough"|"market_crash"), effect_target ("capital"|"yield"|"capacity"|"lead_time"), effect_value_percentage (float), description_zh (100字內)。僅輸出純 JSON 陣列。""",
+    "rules_config.json": """請為《晶片帝國 1987–2030》生成第 10 輪遊戲核心規則與勝利條件 JSON 配置。包含：全遊戲總回合數 (176 季度)、三大勝利模式 (市值霸主、技術獨占、客戶滿意度)、季度固定開銷公式、市場市佔率分配演算法參數。僅輸出純 JSON 物件。"""
+}
+
+if __name__ == "__main__":
+    input_filename = os.environ.get("INPUT_FILENAME", "").strip()
+    input_prompt = os.environ.get("INPUT_PROMPT", "").strip()
+
+    # 若沒有帶入自訂 Prompt，自動執行預設批次佇列
+    if input_filename and input_prompt and input_filename not in ["economy_config.json", "output.json"]:
+        generate_json_file(input_filename, input_prompt)
+    else:
+        print("📦 執行全自動批次佇列...")
+        for filename, prompt in DEFAULT_TASKS.items():
+            try:
+                generate_json_file(filename, prompt)
+            except Exception as e:
+                print(f"❌ 生成 {filename} 失敗: {e}")
+
+    print("🎉 批次作業處理完成！")
