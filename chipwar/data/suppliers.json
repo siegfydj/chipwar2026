@@ -13,37 +13,28 @@
       2030
     ],
     "as_supplier": {
-      "category": "Lithography Equipment",
+      "category": "lithography_equipment",
       "since": 1984,
       "tier": 1,
       "key_products_zh": [
-        "EUV極紫外光微影機",
-        "DUV深紫外光微影機",
-        "浸潤式微影機 (Twinscan)"
+        "TWINSCAN 浸潤式 DUV 微影機",
+        "NXE 系列極紫外光 (EUV) 微影機",
+        "EXE 系列高數值孔徑 (High-NA) EUV 微影機"
       ],
       "milestones": [
-        {
-          "year": 2003,
-          "event_zh": "與台積電合作推出全球首台浸潤式微影驗證機 TWINSCAN AT:1150i"
-        },
-        {
-          "year": 2012,
-          "event_zh": "英特爾、台積電、三星共同注資參股加速 EUV 開發"
-        },
-        {
-          "year": 2017,
-          "event_zh": "TWINSCAN NXE:3400B 達成量產標準，正式確立 EUV 獨占霸權"
-        }
+        "2003年與台積電合作開發浸潤式微影技術突破摩爾定律極限",
+        "2010年交付首台極紫外光 (EUV) 研發機台",
+        "2019年台積電量產採 EUV 技術之 7nm EUV 製程，確立 ASML 絕對壟斷地位"
       ]
     },
-    "relationship_notes_zh": "全球唯一 EUV 微影設備供應商，台積電、英特爾、三星等先進製程晶圓廠的核心戰略夥伴與技術瓶頸牽引者。",
+    "relationship_notes_zh": "全球唯一定型生產高階 EUV 機台之供應商，與台積電、三星、英特爾具備深度股權與技術研發同盟關係。",
     "confidence": "high"
   },
   {
     "id": "amat",
     "name_zh": "應用材料",
     "name_en": "Applied Materials, Inc.",
-    "country": "United States",
+    "country": "USA",
     "roles": [
       "supplier"
     ],
@@ -53,38 +44,29 @@
       2030
     ],
     "as_supplier": {
-      "category": "Deposition & Etch & CMP Equipment",
+      "category": "wafer_fab_equipment",
       "since": 1967,
       "tier": 1,
       "key_products_zh": [
         "化學氣相沉積 (CVD) 設備",
         "物理氣相沉積 (PVD) 設備",
-        "化學機械平坦化 (CMP) 設備",
-        "原子層沉積 (ALD) 設備"
+        "化學機械研磨 (CMP) 設備",
+        "離子注入機與磊晶系統"
       ],
       "milestones": [
-        {
-          "year": 1990,
-          "event_zh": "推出 Precision 5000 多室單晶圓處理平台，重塑半導體設備標準"
-        },
-        {
-          "year": 2000,
-          "event_zh": "推出 300mm (12吋) 晶圓製程設備全系列，確立全球設備巨頭地位"
-        },
-        {
-          "year": 2021,
-          "event_zh": "發布 PPACt (效能、功耗、面積、成本、上市時間) 共同最佳化策略"
-        }
+        "1990年代推出 Endura 與 Centura 多反應室整合系統引領晶圓廠標準化",
+        "長期位居全球半導體設備營收龍頭地位",
+        "推動材料工程與異質整合關鍵製程突破"
       ]
     },
-    "relationship_notes_zh": "半導體前段設備覆蓋度最高的龍頭廠商，幾乎所有邏輯與記憶體製造廠皆高度依賴其薄膜沉積與平坦化機台。",
+    "relationship_notes_zh": "產品線最廣泛之晶圓製造設備龍頭，幾乎支援全球所有主要先進邏輯晶圓廠與記憶體大廠。",
     "confidence": "high"
   },
   {
     "id": "lam_research",
     "name_zh": "科林研發",
     "name_en": "Lam Research Corporation",
-    "country": "United States",
+    "country": "USA",
     "roles": [
       "supplier"
     ],
@@ -94,31 +76,21 @@
       2030
     ],
     "as_supplier": {
-      "category": "Etch & Deposition Equipment",
+      "category": "etch_and_deposition",
       "since": 1980,
       "tier": 1,
       "key_products_zh": [
-        "導體/介電層電漿蝕刻機",
-        "原子層蝕刻 (ALE) 機台",
-        "3D NAND 高深寬比蝕刻系統",
-        "晶圓清洗機台"
+        "介電質與導體電漿蝕刻機",
+        "原子層沉積 (ALD) 設備",
+        "晶圓背面膜去除與精密清洗系統"
       ],
       "milestones": [
-        {
-          "year": 1981,
-          "event_zh": "推出 AutoEtch 480 電漿蝕刻機，開啟多晶矽蝕刻新紀元"
-        },
-        {
-          "year": 2012,
-          "event_zh": "合併諾發系統 (Novellus Systems)，大幅強化薄膜沉積技術版圖"
-        },
-        {
-          "year": 2019,
-          "event_zh": "推出 Sense.i 蝕刻平台，全面支援 3D NAND 高深寬比與先進邏輯節點"
-        }
+        "深耕 3D NAND 高深寬比接觸孔垂直電漿蝕刻技術，市佔率過半",
+        "2012年收購諾發系統 (Novellus Systems) 完備薄膜沉積產品線",
+        "在先進 FinFET 與 GAA 蝕刻步驟中成為核心供應商"
       ]
     },
-    "relationship_notes_zh": "電漿蝕刻領域全球霸主，尤其在 3D NAND 深穿孔蝕刻與先進 FINFET/GAA 側壁蝕刻中居不可或缺之地位。",
+    "relationship_notes_zh": "蝕刻與表面沉積領域的霸主，特別在 3D NAND 垂直堆疊與尖端邏輯深溝槽刻蝕製程中不可或缺。",
     "confidence": "high"
   },
   {
@@ -135,72 +107,53 @@
       2030
     ],
     "as_supplier": {
-      "category": "Track, Etch & Deposition Equipment",
-      "since": 1968,
+      "category": "coater_developer_and_etch",
+      "since": 1963,
       "tier": 1,
       "key_products_zh": [
-        "塗布顯影機 (Coater/Developer)",
-        "乾式蝕刻系統",
-        "低壓/常壓化學氣相沉積系統",
+        "晶圓塗布顯影機 (Coater/Developer)",
+        "乾式蝕刻設備",
+        "熱處理成膜擴散爐",
         "晶圓探針台"
       ],
       "milestones": [
-        {
-          "year": 1976,
-          "event_zh": "開始自主製造半導體前段製程設備，脫離單純代理商模式"
-        },
-        {
-          "year": 2000,
-          "event_zh": "CLEAN TRACK ACT 系列塗布顯影機橫掃全球，市佔率突破八成"
-        },
-        {
-          "year": 2023,
-          "event_zh": "發表低溫深蝕刻技術，可用於 400 層以上 3D NAND 記憶體結構"
-        }
+        "在 EUV 與 DUV 光阻塗布顯影系統佔據全球 90% 以上市佔",
+        "在垂直擴散爐與批次熱處理設備領域保持領先地位",
+        "台日半導體供應鏈合作之核心日本設備商"
       ]
     },
-    "relationship_notes_zh": "塗布顯影機（Coater/Developer）全球獨占龍頭，與 ASML 微影機緊密綁定組成微影曝光微型工作站。",
+    "relationship_notes_zh": "與微影曝光設備高度綁定，為 ASML 機台在晶圓產線中塗布光阻與顯影步驟的必備搭檔。",
     "confidence": "high"
   },
   {
     "id": "kla",
     "name_zh": "科磊",
     "name_en": "KLA Corporation",
-    "country": "United States",
+    "country": "USA",
     "roles": [
       "supplier"
     ],
     "segment": "equipment",
     "active": [
-      1975,
+      1976,
       2030
     ],
     "as_supplier": {
-      "category": "Process Control & Metrology Equipment",
-      "since": 1975,
+      "category": "metrology_and_inspection",
+      "since": 1976,
       "tier": 1,
       "key_products_zh": [
-        "光罩檢測系統",
-        "光學/電子束晶圓缺陷檢測儀",
-        "薄膜厚度與光學關鍵尺寸 (CD) 量測系統",
-        "良率管理軟體平台"
+        "寬頻電漿光學缺陷檢測機",
+        "光罩缺陷檢驗系統",
+        "薄膜量測與疊對誤差 (Overlay) 測量儀"
       ],
       "milestones": [
-        {
-          "year": 1997,
-          "event_zh": "KLA 與 Tencor 合併成立 KLA-Tencor，整合缺陷檢測與尺寸量測"
-        },
-        {
-          "year": 2019,
-          "event_zh": "收購 Orbotech，將製程控制能力擴展至先進封裝與 PCB 領域"
-        },
-        {
-          "year": 2022,
-          "event_zh": "推出 Gen5 光學檢測與 Archer 系列疊對量測系統，支援 2nm/3nm 量產"
-        }
+        "1997年由 KLA Instruments 與 Tencor Instruments 合併成立",
+        "壟斷半導體製程控制與良率管理市場逾半份額",
+        "成為先進節點晶圓廠提升良率、控制昂貴報廢率的守門人"
       ]
     },
-    "relationship_notes_zh": "良率控制與製程量測絕對霸主，晶圓代工廠突破新節點良率瓶頸所必需的關鍵量測工具提供者。",
+    "relationship_notes_zh": "全球製程檢測與良率控制龍頭，客戶涵蓋台積電、英特爾等所有先進節點晶圓代工與 IDM 廠。",
     "confidence": "high"
   },
   {
@@ -217,30 +170,21 @@
       2030
     ],
     "as_supplier": {
-      "category": "Lithography Equipment",
+      "category": "lithography_equipment",
       "since": 1980,
       "tier": 2,
       "key_products_zh": [
-        "ArF 乾式/浸潤式掃描微影機",
-        "KrF 步進微影機",
-        "FPD 平板顯示器曝光機"
+        "NSR 系列 i-line 微影機",
+        "KrF/ArF 乾式微影機",
+        "ArF 浸潤式微影曝光機"
       ],
       "milestones": [
-        {
-          "year": 1980,
-          "event_zh": "推出首款商用步進微影機 NSR-1010G，打破美商 Perkin-Elmer 壟斷"
-        },
-        {
-          "year": 1989,
-          "event_zh": "微影機市佔率突破 50%，成為 1980-1990 年代微影霸主"
-        },
-        {
-          "year": 2004,
-          "event_zh": "在 157nm 與 193nm 浸潤式路線選擇上受挫，逐步被 ASML 超越"
-        }
+        "1980至1990年代曾為全球微影機無可爭議的絕對霸主",
+        "在 193nm 浸潤式技術路線選擇乾式轉型遲緩，被 ASML 超越",
+        "轉向成熟製程曝光機與高精密度封裝、平板顯示微影市場"
       ]
     },
-    "relationship_notes_zh": "曾於 1980 至 1990 年代統治微影設備市場，後在浸潤式及 EUV 世代失利，目前轉為成熟製程微影及面板曝光設備主力供應商。",
+    "relationship_notes_zh": "曾是英特爾的主要微影設備合作夥伴，現主要供應成熟節點及特定後段製程產線。",
     "confidence": "high"
   },
   {
@@ -257,30 +201,21 @@
       2030
     ],
     "as_supplier": {
-      "category": "Lithography Equipment",
+      "category": "lithography_equipment",
       "since": 1970,
       "tier": 2,
       "key_products_zh": [
-        "i-line / KrF 步進曝光機",
-        "奈米壓印 (NIL) 半導體製造設備",
-        "先進封裝用微影設備"
+        "i-line / KrF 步進式曝光機 (Steppers)",
+        "後段封裝專用曝光機",
+        "奈米壓印 (NIL) 半導體微影機"
       ],
       "milestones": [
-        {
-          "year": 1975,
-          "event_zh": "推出接觸/接近式光罩對準曝光機，切入半導體製造設備"
-        },
-        {
-          "year": 2014,
-          "event_zh": "收購 Molecular Imprints，全速發展奈米壓印 (NIL) 微影技術"
-        },
-        {
-          "year": 2023,
-          "event_zh": "商用化推出 FPA-1200NZ2C 奈米壓印系統，挑戰亞 5nm 邏輯晶片市場"
-        }
+        "1980至1990年代與尼康並列日本微影雙雄",
+        "在成熟節點與晶圓級先進封裝微影保持穩定出貨",
+        "2023年推出 FPA-1200NZ2C 奈米壓印設備，嘗試繞過光學曝光實現 5nm 製程"
       ]
     },
-    "relationship_notes_zh": "成熟製程（i-line、KrF）及封裝曝光設備主要提供者，並試圖藉由奈米壓印 (NIL) 繞過光學曝光限制挑戰先進製程。",
+    "relationship_notes_zh": "深耕成熟製程、功率半導體與封裝曝光機，並積極向記憶體廠推廣奈米壓印替代方案。",
     "confidence": "high"
   },
   {
@@ -297,31 +232,21 @@
       2030
     ],
     "as_supplier": {
-      "category": "Silicon Wafers & Electronic Materials",
+      "category": "silicon_wafers_and_chemicals",
       "since": 1960,
       "tier": 1,
       "key_products_zh": [
-        "高純度單晶矽晶圓 (300mm/200mm)",
-        "EUV/ArF/KrF 光阻劑",
-        "合成石英光罩基板",
-        "封裝用環氧樹脂封裝材料 (EMC)"
+        "12吋 (300mm) 高純度單晶矽晶圓",
+        "DUV / EUV 光阻劑",
+        "合成石英光罩基板與封裝封裝膠"
       ],
       "milestones": [
-        {
-          "year": 1968,
-          "event_zh": "成立信越半導體，確立高純度單晶矽生長與晶圓拋光量產技術"
-        },
-        {
-          "year": 2001,
-          "event_zh": "率先量產超平坦度 300mm 矽晶圓，支援深次微米製程"
-        },
-        {
-          "year": 2020,
-          "event_zh": "量產 EUV 製程用光阻劑與顯影配套化學品，強化高階材料霸權"
-        }
+        "長期穩坐全球半導體矽晶圓出貨量第一把交椅",
+        "建立從高純度多晶矽提純到單晶拉晶切片的完整垂直整合體系",
+        "在尖端 EUV 材料與高折射率光阻技術具極高市場份額"
       ]
     },
-    "relationship_notes_zh": "全球矽晶圓與高階半導體材料龍頭，在先進製程超平坦 12 吋矽基板與 EUV 光阻具極高市佔率與定價權。",
+    "relationship_notes_zh": "全球半導體基底原材料核心支柱，幾乎對全球所有前段晶圓製造廠具有戰略級定價影響力。",
     "confidence": "high"
   },
   {
@@ -338,31 +263,21 @@
       2030
     ],
     "as_supplier": {
-      "category": "Silicon Wafers",
+      "category": "silicon_wafers",
       "since": 1999,
       "tier": 1,
       "key_products_zh": [
-        "300mm 拋光晶圓 (Polished Wafers)",
-        "300mm 磊晶晶圓 (Epitaxial Wafers)",
-        "退火晶圓 (Annealed Wafers)",
-        "SOI 絕緣層覆矽晶圓"
+        "12吋 (300mm) 超平整拋光矽晶圓",
+        "8吋/12吋磊晶晶圓 (Epitaxial Wafers)",
+        "絕緣層覆矽 (SOI) 晶圓"
       ],
       "milestones": [
-        {
-          "year": 1999,
-          "event_zh": "住友金屬工業與三菱材料半導體部門合併成立矽晶圓製造商 (後更名 SUMCO)"
-        },
-        {
-          "year": 2006,
-          "event_zh": "收購小松電子金屬 (Komatsu Electronic Metals)，擴大晶圓規模"
-        },
-        {
-          "year": 2021,
-          "event_zh": "大規模擴充先進製程專用超低缺陷 300mm 磊晶片產能以支援 GAA 製程"
-        }
+        "1999年由住友金屬工業與三菱材料之矽晶圓部門合併成立",
+        "與信越化學共同主導全球尖端矽晶圓定價與供需平衡",
+        "提供先進節點極致平坦度之高難度結晶矽基板"
       ]
     },
-    "relationship_notes_zh": "與信越化學並列全球兩大高純度矽晶圓巨頭，主要供應台積電、三星、美光等大廠高階磊晶片。",
+    "relationship_notes_zh": "全球第二大矽晶圓製造商，為台積電、美光、三星等晶圓巨頭的長約核心供應夥伴。",
     "confidence": "high"
   },
   {
@@ -379,31 +294,21 @@
       2030
     ],
     "as_supplier": {
-      "category": "Silicon Wafers & Compound Semiconductors",
+      "category": "silicon_wafers_and_compound",
       "since": 2011,
       "tier": 1,
       "key_products_zh": [
-        "300mm / 200mm 單晶矽晶圓",
-        "車用 SOI 晶圓",
-        "碳化矽 (SiC) 晶圓基板",
-        "氮化鎵 (GaN on Si) 磊晶片"
+        "8吋與12吋矽晶圓",
+        "退火晶圓 (Annealed Wafers)",
+        "碳化矽 (SiC) 與氮化鎵 (GaN) 第三代化合物半導體晶圓"
       ],
       "milestones": [
-        {
-          "year": 2012,
-          "event_zh": "收購日商 Covalent Materials 半導體矽晶圓事業部，躍升全球第六大"
-        },
-        {
-          "year": 2016,
-          "event_zh": "收購美商 SunEdison Semiconductor，一舉躋身全球前三大矽晶圓廠"
-        },
-        {
-          "year": 2022,
-          "event_zh": "於美國德州投資興建全新 300mm 先進矽晶圓廠，配合美歐在地供應鏈佈局"
-        }
+        "2011年自中美矽晶 (SAS) 分割獨立",
+        "連續收購日本 Covalent、丹麥 Topsil 與美國 SunEdison 躋身全球前三大",
+        "跨足歐美亞三大洲在地化產能布局與寬能隙半導體材料"
       ]
     },
-    "relationship_notes_zh": "全球第三大矽晶圓製造商，藉由跨國併購與全球分散式工廠佈局，成為歐美台晶圓製造廠的重要第二供貨源。",
+    "relationship_notes_zh": "全球第三大矽晶圓廠，以高併購整合效率著稱，是台灣代工生態系本土最具規模的基底材料商。",
     "confidence": "high"
   },
   {
@@ -420,38 +325,28 @@
       2030
     ],
     "as_supplier": {
-      "category": "Photoresists & Electronic Materials",
-      "since": 1979,
+      "category": "photoresists_and_electronic_materials",
+      "since": 1970,
       "tier": 1,
       "key_products_zh": [
-        "EUV 光阻劑",
-        "ArF / KrF 光阻劑",
-        "金屬氧化物光阻劑 (MOR)",
-        "半導體化學清洗液及研磨液"
+        "極紫外光 (EUV) 金屬氧化物/化學增幅光阻劑",
+        "ArF / KrF 浸潤式先進光阻劑",
+        "化學機械研磨 (CMP) 研磨液與清潔劑"
       ],
       "milestones": [
-        {
-          "year": 1988,
-          "event_zh": "成立電子材料業務部，確立微影光阻劑研發重心"
-        },
-        {
-          "year": 2021,
-          "event_zh": "收購美商 Inpria，全面掌控新一代金屬氧化物 (Inpria MOR) EUV 光阻專利技術"
-        },
-        {
-          "year": 2024,
-          "event_zh": "接受日本政府投資基金 (JIC) 溢價收購私有化，納入日本國家半導體戰略安全防線"
-        }
+        "長期在高端光刻膠市佔率維持世界第一",
+        "收購美商 Inpria 全面掌握 EUV 金屬氧化物光阻核心專利",
+        "2023年獲日本官方基金 JIC 進行國有化私有化收購，確保半導體戰略物資自主"
       ]
     },
-    "relationship_notes_zh": "高階 EUV/ArF 浸潤式光阻劑絕對核心廠商，掌握金屬氧化物光阻關鍵專利，對先進邏輯與 DRAM 製程有關鍵控制力。",
+    "relationship_notes_zh": "半導體微影化學品關鍵寡頭，日本政府視為半導體主權的核心資產，直供先進製程廠。",
     "confidence": "high"
   },
   {
     "id": "synopsys",
     "name_zh": "新思科技",
     "name_en": "Synopsys, Inc.",
-    "country": "United States",
+    "country": "USA",
     "roles": [
       "supplier"
     ],
@@ -461,38 +356,29 @@
       2030
     ],
     "as_supplier": {
-      "category": "EDA Tools & Semiconductor IP",
+      "category": "eda_tools_and_ip",
       "since": 1986,
       "tier": 1,
       "key_products_zh": [
-        "邏輯合成工具 (Design Compiler)",
-        "實體佈線與實作系統 (IC Compiler II / Fusion Compiler)",
-        "靜態時序分析工具 (PrimeTime)",
-        "有線介面 IP (PCIe, USB, DDR, UCIe)"
+        "Design Compiler 邏輯合成工具",
+        "IC Compiler II 實體設計與繞線軟體",
+        "TCAD 半導體製程物理模擬",
+        "DesignWare 介面與記憶體 IP 核"
       ],
       "milestones": [
-        {
-          "year": 1987,
-          "event_zh": "推出 Design Compiler，將晶片設計從手繪電路帶入邏輯合成與 HDL 時代"
-        },
-        {
-          "year": 2002,
-          "event_zh": "併購 Avant!，補齊後端實體設計工具，奠定 EDA 巨頭地位"
-        },
-        {
-          "year": 2024,
-          "event_zh": "宣布以 350 億美元收購工程模擬軟體巨頭 Ansys，拓展系統級多物理場模擬能力"
-        }
+        "1986年推出 Design Compiler 徹底革新數位晶片硬體描述語言合成流程",
+        "成長為全球最大的 EDA 軟體與第二大介面 IP 供應商",
+        "2024年宣布收購 Ansys 拓展多物理場工程模擬能力"
       ]
     },
-    "relationship_notes_zh": "全球最大電子設計自動化 (EDA) 與介面 IP 供應商，數位邏輯晶片前端綜合與後端實作標準工具鏈制定者。",
+    "relationship_notes_zh": "數位設計與邏輯合成領域絕對霸主，與各晶圓廠共同制定製程設計套件 (PDK) 規則標準。",
     "confidence": "high"
   },
   {
     "id": "cadence",
     "name_zh": "益華電腦",
     "name_en": "Cadence Design Systems, Inc.",
-    "country": "United States",
+    "country": "USA",
     "roles": [
       "supplier"
     ],
@@ -502,38 +388,29 @@
       2030
     ],
     "as_supplier": {
-      "category": "EDA Tools & Semiconductor IP",
+      "category": "eda_tools_and_verification",
       "since": 1988,
       "tier": 1,
       "key_products_zh": [
-        "客製化與類比電路設計平台 (Virtuoso)",
-        "數位佈線與佈局系統 (Innovus)",
-        "硬體加速與模擬驗證系統 (Palladium / Protium)",
-        "Tensilica 處理器與音訊 DSP IP"
+        "Virtuoso 類比/混合訊號 IC 設計平台",
+        "Innovus 先進節點實體實現系統",
+        "Palladium / Protium 硬體模擬與原型驗證系統",
+        "Tensilica 處理器與 DSP IP"
       ],
       "milestones": [
-        {
-          "year": 1988,
-          "event_zh": "SDA Systems 與 ECAD 合併成立 Cadence"
-        },
-        {
-          "year": 1991,
-          "event_zh": "發表 Virtuoso 類比設計環境，成為數十年來全行業類比/RF 設計標準"
-        },
-        {
-          "year": 2013,
-          "event_zh": "收購 Tensilica，大幅強化嵌入式客製化處理器與 DSP IP 佈局"
-        }
+        "1988年由 SDA Systems 與 ECAD 合併成立",
+        "Virtuoso 成為全球類比/射頻/混合訊號 IC 設計產業事實上的通用標準",
+        "在硬體模擬加速器與先進封裝 3D-IC 設計工具領域維持領先"
       ]
     },
-    "relationship_notes_zh": "類比、混合訊號及射頻設計領域的絕對霸王，近年憑藉 Innovus 與硬體驗證平台在先進數位設計與 3D-IC 封裝領域迅猛增長。",
+    "relationship_notes_zh": "類比設計與系統級驗證工具龍頭，與新思科技共同瓜分全球尖端晶片設計工具鏈。",
     "confidence": "high"
   },
   {
     "id": "arm",
     "name_zh": "安謀",
-    "name_en": "Arm Holdings plc",
-    "country": "United Kingdom",
+    "name_en": "Arm Limited",
+    "country": "UK",
     "roles": [
       "supplier"
     ],
@@ -543,31 +420,22 @@
       2030
     ],
     "as_supplier": {
-      "category": "Semiconductor Processor IP",
+      "category": "processor_ip",
       "since": 1990,
       "tier": 1,
       "key_products_zh": [
-        "Cortex-A / Cortex-R / Cortex-M 系列 CPU 核心架構",
-        "Mali / Immortalis 系列 GPU IP",
-        "Neoverse 資料中心伺服器架構",
-        "AMBA 晶片內部互連總線協議"
+        "Cortex-A / Cortex-X 系列高效能應用處理器 IP",
+        "Cortex-M / Cortex-R 微控制器與即時處理器架構",
+        "Neoverse 雲端伺服器架構",
+        "Armv8 / Armv9 指令集架構授權 (ISA)"
       ],
       "milestones": [
-        {
-          "year": 1990,
-          "event_zh": "由 Acorn Computers、Apple 與 VLSI Technology 合資創立 Advanced RISC Machines"
-        },
-        {
-          "year": 2011,
-          "event_zh": "推出 64 位元 ARMv8-A 架構，為進軍資料中心與現代行動作業系統鋪平道路"
-        },
-        {
-          "year": 2020,
-          "event_zh": "蘋果推出基於 Arm 架構的 M1 自研處理器，宣告 Arm 成功逆襲傳統 PC 運算市場"
-        }
+        "1990年自 Acorn Computers 分拆獨立，開創純 IP 授權商業模式",
+        "憑藉卓越能效比統治全球 99% 的智慧型手機與行動運算市場",
+        "拓展至汽車電子、物聯網與超大規模雲端伺服器晶片市場"
       ]
     },
-    "relationship_notes_zh": "全球行動裝置與邊緣物聯網運算指令集架構 (ISA) 與 CPU IP 實質壟斷者，並正加速滲透雲端資料中心與車用晶片市場。",
+    "relationship_notes_zh": "全球邊緣運算與行動裝置的計算架構基石，授權給高通、聯發科、蘋果等無晶圓廠晶片商。",
     "confidence": "high"
   }
 ]

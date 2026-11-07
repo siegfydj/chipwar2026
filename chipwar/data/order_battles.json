@@ -9,244 +9,262 @@
     ],
     "winner": "Intel",
     "deciding_factors": [
+      "ecosystem",
       "price",
-      "ecosystem"
+      "trust"
     ],
-    "what_happened_zh": "IBM 開發首款個人電腦時，Motorola 68000 效能較佳但成本高昂且週邊配套不全。Intel 8088 具備現成的週邊晶片支援與親民價格，並接受 IBM 要求授權 AMD 作為第二供應商，最終奪下合約，開啟 x86 霸業。",
-    "lessons_zh": "生態系完整度與備援供應保證，往往比單純的技術領先更具商業決定力。"
+    "what_happened_zh": "IBM 開發首款個人電腦時，雖 Motorola 68000 效能更優，但 Intel 8088 成本低、配套支援晶片完善，且同意授權 AMD 等第二供應商保證供貨，最終拿下世紀訂單，奠定 x86 帝國基石。",
+    "lessons_zh": "生態系相容性與第二供應商保證，往往比單純的極致效能更能打動大客戶。",
+    "strategic_significance_zh": "奠定 Wintel 聯盟與 PC 產業長達 40 年的 x86 架構標準。"
   },
   {
-    "id": "battle_nvidia_fermi_tsmc_2009",
-    "year": 2009,
+    "id": "battle_nvidia_riva_tsmc_1995",
+    "year": 1995,
     "customer": "NVIDIA",
     "contenders": [
-      "台積電",
-      "格羅方德",
-      "聯電"
+      "TSMC",
+      "SGS-Thomson",
+      "UMC"
     ],
-    "winner": "台積電",
+    "winner": "TSMC",
     "deciding_factors": [
-      "yield",
       "trust",
-      "tech"
+      "tech",
+      "yield"
     ],
-    "what_happened_zh": "台積電 40nm 初期良率崩跌導致 NVIDIA Fermi 晶片嚴重延遲與發熱，黃仁勳一度震怒考慮轉單。張忠謀親自赴美登門溝通、合吃披薩，並全力調集工程團隊封閉搶救良率，化解危機並奠定日後極度深厚的互信關係。",
-    "lessons_zh": "良率危機考驗信任，最高層級的擔當與強大工程救火能力是穩固客戶的關鍵。"
+    "what_happened_zh": "NVIDIA 創立初期 NV1 遭遇挫敗面臨生死存亡，黃仁勳寫信尋求代工。張忠謀親自致電並保證全力支持 RIVA 128 製程良率，台積電純晶圓代工且不與客戶競爭的模式贏得終身夥伴。",
+    "lessons_zh": "高層親自建立的商業信任與不與客戶競爭原則，是代工廠最深護城河。",
+    "strategic_significance_zh": "催生全球最大獨立 GPU 公司，確立純晶圓代工與 Fabless 共生模式。"
   },
   {
-    "id": "battle_apple_a4_samsung_2010",
-    "year": 2010,
-    "customer": "Apple",
+    "id": "battle_qualcomm_28nm_crunch_2012",
+    "year": 2012,
+    "customer": "Qualcomm",
     "contenders": [
-      "三星",
-      "台積電"
+      "TSMC",
+      "GlobalFoundries",
+      "Samsung"
     ],
-    "winner": "三星",
+    "winner": "TSMC",
     "deciding_factors": [
-      "capacity",
-      "ecosystem",
-      "price"
+      "tech",
+      "yield",
+      "capacity"
     ],
-    "what_happened_zh": "蘋果推出首款自研 A4 處理器用於初代 iPad 與 iPhone 4。當時台積電尚未建立專屬的蘋果產能通道，三星具備從晶圓代工、DRAM 整合封裝到面板的一站式供貨優勢，成功拿下初代 A 系列處理器全數代工訂單。",
-    "lessons_zh": "垂直整合與一站式零組件配套，能在新興市場初期提供對手難以匹敵的綜效。"
+    "what_happened_zh": "高通 Snapdragon S4 採用台積電領先業界的 28nm HKMG 製程，因智慧型手機需求爆發導致產能嚴重吃緊。儘管三星與格羅方德極力爭搶轉單，台積電憑良率優勢與火速擴產保住核心份額。",
+    "lessons_zh": "製程節點首發良率是王道，產能危機時擴產速度決定客戶忠誠度。",
+    "strategic_significance_zh": "台積電 28nm 成為史上最長壽賺錢節點，徹底拉開與二線代工廠差距。"
   },
   {
-    "id": "battle_apple_a8_tsmc_2014",
+    "id": "battle_apple_a8_exclusive_2014",
     "year": 2014,
     "customer": "Apple",
     "contenders": [
-      "台積電",
-      "三星"
+      "TSMC",
+      "Samsung"
     ],
-    "winner": "台積電",
+    "winner": "TSMC",
     "deciding_factors": [
+      "trust",
       "yield",
-      "capacity",
-      "trust"
+      "capacity"
     ],
-    "what_happened_zh": "隨蘋果與三星專利訴訟白熱化，蘋果推動去三星化。台積電斥資數十億美元打造 Fab 14 超級晶圓廠，並以近乎零瑕疵的良率爬坡執行力，獨家吃下 iPhone 6 搭載的 20nm A8 晶片，打破三星壟斷地位。",
-    "lessons_zh": "巨額資本支出綁定大客戶專屬產能，搭配完美的良率爬坡，是搶單最佳利器。"
+    "what_happened_zh": "蘋果因智慧手機專利訴訟決心去三星化。台積電歷經數年技術保密協同開發，在 20nm 節點展現極致良率與龐大產能調度能力，成功獨家拿下 iPhone 6 的 A8 處理器全部訂單。",
+    "lessons_zh": "掌握對手與客戶的競合矛盾，藉由巨額資本支出築起產能規模壁壘。",
+    "strategic_significance_zh": "台積電首次獨吞蘋果旗艦大單，營收與市值自此進入高速騰飛期。"
   },
   {
-    "id": "battle_apple_a9_dual_source_2015",
+    "id": "battle_apple_a9_split_2015",
     "year": 2015,
     "customer": "Apple",
     "contenders": [
-      "台積電",
-      "三星"
+      "TSMC",
+      "Samsung"
     ],
-    "winner": "台積電",
-    "deciding_factors": [
-      "yield",
-      "tech",
-      "trust"
-    ],
-    "what_happened_zh": "蘋果 iPhone 6s A9 採雙代工策略，三星 14nm 面積雖小，但市售後被消費者發現台積電 16nm 在功耗與續航表現顯著勝出（晶片門事件）。台積電以出色的物理實踐扳倒名義進程領先的三星，此役後獨攬蘋果旗艦晶片至今。",
-    "lessons_zh": "名義節點數字不如真實能耗表現，消費者口碑會反向迫使客戶終結雙代工策略。"
-  },
-  {
-    "id": "battle_qualcomm_sd820_samsung_2015",
-    "year": 2015,
-    "customer": "Qualcomm",
-    "contenders": [
-      "三星",
-      "台積電"
-    ],
-    "winner": "三星",
+    "winner": "TSMC (實質勝出)",
     "deciding_factors": [
       "tech",
-      "price",
-      "capacity"
+      "yield"
     ],
-    "what_happened_zh": "高通 Snapdragon 810 在台積電 20nm 上遭遇嚴重過熱惡名，而三星 14nm FinFET 領先量產。高通為重塑旗艦聲譽並確保三星 Galaxy S7 旗艦機採購高通晶片，決定將 Snapdragon 820 全部轉單三星代工。",
-    "lessons_zh": "製程迭代節點上的技術領先與終端採購籌碼，能瞬間撬動競爭對手的既有鐵約。"
+    "what_happened_zh": "蘋果 A9 採雙代工策略，三星 14nm 搶先量產，台積電以成熟度更高的 16nm 迎戰。新機發售後爆發晶片門事件，實測台積電版續航與發熱明顯優於三星，迫使蘋果後續世代全面回歸台積電。",
+    "lessons_zh": "帳面奈米數字不如實際能效與良率穩定度，終端口碑決定下一代訂單歸屬。",
+    "strategic_significance_zh": "終結雙代工策略，奠定蘋果此後十餘年先進製程完全獨家下單台積電。"
   },
   {
-    "id": "battle_apple_a10_info_tsmc_2016",
+    "id": "battle_apple_a10_info_2016",
     "year": 2016,
     "customer": "Apple",
     "contenders": [
-      "台積電",
-      "三星"
+      "TSMC",
+      "Samsung"
     ],
-    "winner": "台積電",
+    "winner": "TSMC",
     "deciding_factors": [
       "tech",
       "ecosystem"
     ],
-    "what_happened_zh": "台積電研發出 InFO（整合扇出型）晶圓級封裝技術，能大幅縮減晶片厚度並提升散熱與頻寬，三星無法提供同等方案。蘋果為追求極致輕薄的 iPhone 7，將 A10 Fusion 處理器全數交由台積電獨家生產，奠定先進封裝護城河。",
-    "lessons_zh": "先進封裝技術可作為決定性差異化武器，將單純的前段代工升級為一體化護城河。"
+    "what_happened_zh": "台積電率先研發出整合扇出型晶圓級封裝（InFO），能讓晶片更輕薄且散熱更佳，三星無法提供同等解決方案。蘋果將 iPhone 7 的 A10 Fusion 處理器再次獨家授予台積電。",
+    "lessons_zh": "先進封裝與前段製程整合已成為代工綁定大客戶的關鍵殺手鐧。",
+    "strategic_significance_zh": "開啟台積電先進封裝時代，拉開與競爭對手在前段整合後段的技術斷層。"
   },
   {
-    "id": "battle_nvidia_pascal_tsmc_2016",
+    "id": "battle_nvidia_pascal_volta_2016",
     "year": 2016,
     "customer": "NVIDIA",
     "contenders": [
-      "台積電",
-      "三星"
+      "TSMC",
+      "Samsung"
     ],
-    "winner": "台積電",
+    "winner": "TSMC",
     "deciding_factors": [
       "yield",
       "tech",
       "trust"
     ],
-    "what_happened_zh": "在迎來深度學習與 GPU 運算大爆發前夕，NVIDIA 規劃 Pascal 旗艦大晶片 GP100。面對巨大裸晶面積與良率極限，台積電 16nm 展現極高電氣穩定度與產能可靠性，擊退三星報價攻勢，拿下全部中高階架構訂單。",
-    "lessons_zh": "超大裸晶面積晶片對缺陷極度敏感，高階算力客戶更看重良率韌性而非廉價報價。"
+    "what_happened_zh": "NVIDIA 評估 Pascal 與頂級資料中心 Volta 架構，三星 14nm 雖報價誘人但大晶片良率存疑。台積電客製化 16nm 及 CoWoS 封裝展現超高可靠度，贏得頂規 GPU 獨家合約。",
+    "lessons_zh": "大尺寸高效能運算（HPC）晶片對良率缺陷容忍度極低，可靠度重於價格。",
+    "strategic_significance_zh": "奠定輝達在深度學習與資料中心 GPU 霸業的硬體代工根基。"
   },
   {
-    "id": "battle_amd_zen2_tsmc_2018",
+    "id": "battle_amd_zen2_7nm_2018",
     "year": 2018,
     "customer": "AMD",
     "contenders": [
-      "台積電",
-      "格羅方德"
+      "TSMC",
+      "GlobalFoundries"
     ],
-    "winner": "台積電",
+    "winner": "TSMC",
     "deciding_factors": [
       "tech",
       "yield",
       "capacity"
     ],
-    "what_happened_zh": "長期代工夥伴格羅方德因研發成本失控，突然宣布無限期擱置 7nm 製程。面臨生死存亡的 AMD 迅速啟動 B 計畫，將革命性的 Zen 2 CPU 與 Rome 伺服器運算核心全數轉移至台積電 7nm，一舉在效能上反超 Intel。",
-    "lessons_zh": "代工廠一旦在先進節點跟丟，客戶將不得不流失，代工市場強者恆強趨勢加劇。"
+    "what_happened_zh": "格羅方德不堪巨額資本支出宣布無限期停止 7nm 研發。面臨生死存亡的 AMD 果斷修訂供貨協議，將次世代 Zen 2 伺服器與桌上型晶片全數押注台積電 7nm，一舉在製程上超越 Intel。",
+    "lessons_zh": "代工廠資本開支落後會引發連鎖崩盤，客戶會毫不留情轉向技術領先者。",
+    "strategic_significance_zh": "AMD 靠台積電製程優勢上演半導體史上最大逆襲，重創 Intel 資料中心壟斷。"
   },
   {
-    "id": "battle_nvidia_ampere_samsung_2020",
+    "id": "battle_nvidia_rtx30_ampere_2020",
     "year": 2020,
     "customer": "NVIDIA",
     "contenders": [
-      "三星",
-      "台積電"
+      "Samsung",
+      "TSMC"
     ],
-    "winner": "三星",
+    "winner": "Samsung",
     "deciding_factors": [
       "price",
       "capacity"
     ],
-    "what_happened_zh": "台積電 7nm 當時被蘋果與 AMD 產能塞滿，且報價強硬不願大幅讓利。黃仁勳展現精準商務手腕，將消費級 RTX 30 系列轉向三星特製 8nm 製程，換取極具優勢的晶圓價格與充足投片量，創造極高的產品利潤空間。",
-    "lessons_zh": "大客戶善於利用次級代工廠的產能空缺壓低成本，成熟優化製程在性價比戰場仍具威力。"
+    "what_happened_zh": "台積電 7nm 產能被蘋果與 AMD 搶佔且報價強硬，黃仁勳選擇利用三星 8nm 深度客製低成本代工 RTX 30 系列遊戲卡，台積電僅保留少數頂級 A100 訂單，藉以維持高額毛利率。",
+    "lessons_zh": "利用第二代工廠做籌碼壓低成本並確保消費端龐大產能，是晶片巨頭的議價策略。",
+    "strategic_significance_zh": "三星拿下史上最大單一 GPU 訂單，但功耗表現亦為後續回流台積電埋下伏筆。"
+  },
+  {
+    "id": "battle_ps5_xbox_7nm_2020",
+    "year": 2020,
+    "customer": "Sony / Microsoft",
+    "contenders": [
+      "TSMC",
+      "Samsung"
+    ],
+    "winner": "TSMC",
+    "deciding_factors": [
+      "capacity",
+      "yield",
+      "ecosystem"
+    ],
+    "what_happened_zh": "Sony PS5 與微軟 Xbox Series X 均採用 AMD 客製架構。台積電 7nm 展現驚人產能彈性，在疫情居家娛樂需求暴增下，同時滿足兩大家用主機數千萬顆龐大晶片穩定交付。",
+    "lessons_zh": "長週期大批量遊戲主機訂單能填補晶圓廠產能利用率，提供穩定現金流。",
+    "strategic_significance_zh": "台積電獨占次世代遊戲機市場，展示極限產能調配與成熟製程維護能力。"
   },
   {
     "id": "battle_mediatek_dimensity9000_2021",
     "year": 2021,
     "customer": "MediaTek",
     "contenders": [
-      "台積電",
-      "三星"
+      "TSMC",
+      "Samsung"
     ],
-    "winner": "台積電",
+    "winner": "TSMC",
     "deciding_factors": [
       "tech",
       "yield"
     ],
-    "what_happened_zh": "長期主打中低階性價比的聯發科，決心在 5G 旗艦市場翻身。公司甘冒高昂研發與投片風險，大膽重金包下台積電領先業界的 4nm 製程推出天璣 9000，以優異能耗一舉打破高通獨霸高階安卓市場的格局。",
-    "lessons_zh": "二線晶片設計商若想跨越品牌階級，重金下注領先製程是顛覆市場的豪賭利器。"
+    "what_happened_zh": "聯發科為了撕掉中低階標籤並搶攻旗艦市場，不惜重金領先業界搶下台積電 4nm 產能推出天璣 9000。此舉正面截殺採用三星 4nm 的高通，讓聯發科在旗艦能效評價上打出漂亮勝仗。",
+    "lessons_zh": "後進者若想在品牌形象超車，率先採用最先進製程是高風險但高報酬的豪賭。",
+    "strategic_significance_zh": "聯發科首度在頂級旗艦能效戰勝高通，成功叩關高階旗艦智慧手機市場。"
   },
   {
-    "id": "battle_qualcomm_sd8gen1_switch_2022",
+    "id": "battle_qualcomm_snapdragon_tsmc_return_2022",
     "year": 2022,
     "customer": "Qualcomm",
     "contenders": [
-      "台積電",
-      "三星"
+      "TSMC",
+      "Samsung"
     ],
-    "winner": "台積電",
+    "winner": "TSMC",
     "deciding_factors": [
       "yield",
-      "tech"
+      "tech",
+      "trust"
     ],
-    "what_happened_zh": "高通 Snapdragon 8 Gen 1 由三星 4nm 代工，卻再度因良率偏低與嚴重發熱降頻重挫口碑。高通破天荒在世代中途啟動轉單，緊急將半代升級款 8+ Gen 1 轉回台積電 4nm，功耗立即降低 30%，迫使旗艦高通晶片全面重返台積電。",
-    "lessons_zh": "產品發熱與良率痛點會摧毀終端品牌信任，迫使客戶不計轉換成本迅速轉單。"
+    "what_happened_zh": "三星代工的 Snapdragon 8 Gen 1 良率低迷且出現嚴重發熱與降頻問題，重創客戶信心。高通緊急在半年內將更新版 8+ Gen 1 全數轉單台積電 4nm，功耗大幅改善，旗艦訂單全面回歸。",
+    "lessons_zh": "產品翻車代價極高，良率與能效劣勢會讓晶片大廠即使付出轉單成本也要換代工。",
+    "strategic_significance_zh": "重創三星高階晶圓代工聲譽，確立台積電在 4nm/3nm 旗艦行動晶片的實質獨佔。"
+  },
+  {
+    "id": "battle_tesla_hw4_fsd_2022",
+    "year": 2022,
+    "customer": "Tesla",
+    "contenders": [
+      "Samsung",
+      "TSMC"
+    ],
+    "winner": "Samsung (HW4.0 初期)",
+    "deciding_factors": [
+      "price",
+      "capacity",
+      "trust"
+    ],
+    "what_happened_zh": "特斯拉自動駕駛晶片需要車規等級高可靠度但同時追求極端量產成本。三星憑藉奧斯汀晶圓廠的地緣優勢與具競爭力的 7nm 製程報價，擊敗台積電拿下 HW 4.0 初期主要代工份額。",
+    "lessons_zh": "車規晶片客戶除了技術，更在意外包彈性、在地生產支援與長週期製造成本。",
+    "strategic_significance_zh": "三星在自駕車車規晶片取得重要灘頭堡，平衡了台積電在車用領域的獨大。"
   },
   {
     "id": "battle_intel_meteor_lake_tsmc_2023",
     "year": 2023,
     "customer": "Intel",
     "contenders": [
-      "台積電",
-      "Intel 內部晶圓廠 (IFS)"
+      "TSMC",
+      "Intel Foundry"
     ],
-    "winner": "台積電",
+    "winner": "TSMC",
     "deciding_factors": [
       "tech",
       "yield"
     ],
-    "what_happened_zh": "Intel 執行 IDM 2.0 戰略並推出首款小晶片（Tile）架構 Core Ultra 處理器。因內部 Intel 4 產能受限且追求能耗競爭力，Intel 破天荒將最核心的運算塊（Compute Tile）委由競爭對手台積電 3nm 家族生產，務實確保產品如期上市。",
-    "lessons_zh": "內部製造落後時，連 IDM 巨頭也不得不向外部代工低頭，產能務實主義超越門戶之見。"
+    "what_happened_zh": "Intel 自身 Intel 4 製程面臨產能重整且先進封裝需要模組化拆分。為保證筆電旗艦 Core Ultra 準時上市，Intel 破天荒將 GPU 與 I/O Tile 外包給台積電 5nm 與 6nm 打造。",
+    "lessons_zh": "當 IDM 自家節點進度延誤，為確保市場生存，競爭對手也會變成代工救星。",
+    "strategic_significance_zh": "打破 Intel 晶片自製傳統，台積電實質成為最大競爭對手核心產品的代工者。"
   },
   {
-    "id": "battle_tesla_hw4_tsmc_2023",
-    "year": 2023,
-    "customer": "Tesla",
-    "contenders": [
-      "台積電",
-      "三星"
-    ],
-    "winner": "台積電",
-    "deciding_factors": [
-      "tech",
-      "trust",
-      "yield"
-    ],
-    "what_happened_zh": "特斯拉 HW 3.0 自動駕駛晶片由三星 14nm 打造，但在開發次世代 HW 4.0 及 Dojo 晶片時，自動駕駛對車規級安全性、極端溫度耐受度與 AI 計算能效提出嚴格標準，特斯拉最終選擇台積電先進製程，確保全自動駕駛算力無虞。",
-    "lessons_zh": "車規與邊緣 AI 對極端可靠度的嚴苛要求，會促使車廠從低價策略轉向技術領先者。"
-  },
-  {
-    "id": "battle_google_tensor_g5_2024",
+    "id": "battle_nvidia_blackwell_cowos_2024",
     "year": 2024,
-    "customer": "Google",
+    "customer": "NVIDIA",
     "contenders": [
-      "台積電",
-      "三星"
+      "TSMC",
+      "Samsung",
+      "Intel Foundry"
     ],
-    "winner": "台積電",
+    "winner": "TSMC",
     "deciding_factors": [
+      "ecosystem",
       "tech",
-      "yield",
-      "ecosystem"
+      "capacity"
     ],
-    "what_happened_zh": "Google Pixel 系列搭載的自研 Tensor 晶片自初代起便與三星合作。然而受限於能效發熱與架構彈性不足，Google 決定不再採用三星公版方案，轉向完全自研架構，並將次世代 Tensor G5 晶片改投台積電 3nm 製程。",
-    "lessons_zh": "CSP 巨頭自研晶片走向純自主時，擁有完善設計服務生態與頂尖製程的代工廠是終點。"
+    "what_happened_zh": "全球生成式 AI 爆發，NVIDIA 推出由雙晶粒封裝組成的 Blackwell B200。三星與 Intel 試圖瓜分，但台積電客製化 4NP 與具備量產實績的 CoWoS-L 先進封裝生態完全無可取代，囊括全部訂單。",
+    "lessons_zh": "先進製程加封裝垂直整合的一體化方案，能鎖死 AI 時代最頂級的利潤與訂單。",
+    "strategic_significance_zh": "確立台積電在兆級參數 AI 運算晶片的獨尊地位，成為全球 AI 算力唯一命脈。"
   }
 ]
