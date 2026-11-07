@@ -9,13 +9,15 @@ if not api_key:
 
 client = genai.Client(api_key=api_key)
 
-# 2. 定義任務 Prompt (範例：檢核並擴充專案資料)
+# 2. 定義任務 Prompt
 prompt = """
 請針對 chipwar2026 專案目前的架構，確認所有 JSON 檔案符合 Schema 規範。
 此腳本為 GitHub Actions 自動化測試範例。
 """
 
 print("正在發送請求至 Gemini API...")
+
+# 修正：更新為正確的模型名稱 (例如 gemini-2.5-flash 或 gemini-2.5-pro)
 response = client.models.generate_content(
     model="gemini-2.5-flash",
     contents=prompt,
