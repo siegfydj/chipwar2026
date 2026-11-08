@@ -728,9 +728,9 @@ function showNew() {
     <div class="cos" role="radiogroup" aria-label="${T("選擇公司", "Choose a company")}">${cos.map(x => `
       <button class="co ${x.id === NEW_CO ? "sel" : ""}" data-co="${x.id}" role="radio" aria-checked="${x.id === NEW_CO}">
         <span class="hd"><b>${esc(S.lang === "en" ? x.name_en : x.name_zh)}</b> <span class="pill">${x.start_year}</span> <span class="pill d-${x.difficulty}">${DIFFK[x.difficulty] || x.difficulty}</span></span>
-        <small>${esc(x.desc_zh)}</small>
-        <small>＋${esc(x.strength)}　－${esc(x.weakness)}${x.bonus && x.bonus.type !== "none" ? "　加成：" + effText(x.bonus) : ""}</small>
-        ${(x.traits || []).length ? `<small class="handicap">⚠ ${x.traits.map(t => esc(t.label_zh || t.type)).join("、")}</small>` : ""}
+        <small>${esc(S.lang === "en" ? (x.desc_en || x.desc_zh) : x.desc_zh)}</small>
+        <small>＋${esc(S.lang === "en" ? (x.strength_en || x.strength) : x.strength)}　－${esc(S.lang === "en" ? (x.weakness_en || x.weakness) : x.weakness)}${x.bonus && x.bonus.type !== "none" ? "　" + T("加成：", "Bonus: ") + effText(x.bonus) : ""}</small>
+        ${(x.traits || []).length ? `<small class="handicap">⚠ ${x.traits.map(t => esc(S.lang === "en" ? (t.label_en || t.type) : (t.label_zh || t.type))).join(S.lang === "en" ? ", " : "、")}</small>` : ""}
       </button>`).join("")}</div>
     <div class="diffs">
       <button data-new="easy">${T("簡單", "Easy")}<small>${T("市場較大、對手較弱、起始資金多", "Larger market, weaker rivals, more starting cash")}</small></button>
