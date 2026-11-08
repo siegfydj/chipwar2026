@@ -85,3 +85,13 @@ def test_all_companies_and_traits_have_english_copy():
     companies = json.loads((DATA_DIR / "companies.json").read_text(encoding="utf-8"))
     assert all(c.get("name_en") and c.get("desc_en") and c.get("strength_en") and c.get("weakness_en") for c in companies)
     assert all(t.get("label_en") and t.get("desc_en") for c in companies for t in c.get("traits", []))
+
+
+def test_localize_supports_events_without_choices():
+    from chipwar.i18n import localize
+
+    source = [{"id": "boom", "title": "中文標題", "text": "中文內容"}]
+    translated = {"boom": {"title": "English title", "text": "English text"}}
+    result = localize(source, translated)
+    assert result[0]["title"] == "English title"
+    assert result[0]["text"] == "English text"
