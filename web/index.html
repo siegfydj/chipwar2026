@@ -446,11 +446,12 @@ function autosave() {
 
 function render() {
   const c = S.company;
+  document.body.dataset.lang = S.lang;
   localizeStatic();
   const act = (S.traits || []).filter(t => t.active);
   $("date").innerHTML = esc(S.date + " · " + ({ easy: T("簡單", "Easy"), normal: T("普通", "Normal"), hard: T("困難", "Hard") }[S.difficulty] || ""))
     + (act.length ? `<small class="traitflag">⚠ ${act.length} ${T("項公司特性（滑過查看）", "active company traits (hover for details)")}</small>` : "");
-  $("date").title = act.map(t => `${t.label}：${t.desc}`).join("\n");
+  $("date").title = act.map(t => `${t.label}: ${t.desc}`).join("\n");
   $("kpis").innerHTML = hud(c);
   $("btn-lang").textContent = S.lang === "zh" ? "EN" : "中文";
   $("btn-mute").textContent = SFX.muted ? "🔇" : "🔊";
@@ -491,7 +492,7 @@ function render() {
       <dt>${T("公司債", "Corporate bonds")}</dt><dd>${c.listed ? `${fmt(f.bond_capacity)} ${T("億", "NT$100M")} @ ${pct(f.bond_rate, 2)} (minimum ${f.bond_min})` : T("上市後開放", "Available after IPO")}</dd>
       <dt>${T("股權募資", "Equity financing")}</dt><dd>${offerNote}</dd>
     </dl>
-    <div class="row"><label for="fin-amt">${T("金額", "Amount")}</label><input type="number" id="fin-amt" min="1" step="10" value="50"> 億
+    <div class="row"><label for="fin-amt">${T("金額", "Amount")}</label><input type="number" id="fin-amt" min="1" step="10" value="50"> ${T("億", "NT$100M")}
       <button id="btn-loan">${T("銀行借款", "Bank Loan")}</button><button id="btn-bond" ${c.listed ? "" : "disabled"}>${T("發行公司債", "Issue Bonds")}</button></div>
     <div class="row"><label for="fin-pct">${T("釋股", "Equity offered")}</label><input type="number" id="fin-pct" min="1" max="30" step="1" value="${c.listed ? 10 : 20}"> %
       <button id="btn-offer">${offerLabel}</button></div>
@@ -539,7 +540,7 @@ function hud(c) {
     `<div class="g" title="${esc(`${T("股價", "Share price")} ${fmt(c.share_price, 2)} ${T("元", "NTD")}; ${T("市值", "market cap")} ${fmt(c.market_cap, 0)} ${T("億", "NT$100M")}`)}"><div class="lab"><span>${T("股價 / 市值", "Share Price / Market Cap")}</span></div>
       <div class="gbig">${arrow} ${fmt(c.share_price, 1)}<small style="font-size:11px;opacity:.75"> ${T("元", "NTD")} · ${fmt(c.market_cap, 0)} ${T("億", "NT$100M")}</small></div></div>`,
     `<div class="g inline" title="${esc(`${T("我方持股", "Our stake")} ${pct(c.stake, 1)}`)}"><div class="pie" style="--p:${(c.stake * 100).toFixed(1)}"></div>
-      <div class="lab"><span>持股 · ${c.listed ? "已上市" : "未上市"}</span><b>${pct(c.stake, 0)}</b></div></div>`,
+      <div class="lab"><span>${T("持股", "Stake")} · ${c.listed ? T("已上市", "Listed") : T("未上市", "Private")}</span><b>${pct(c.stake, 0)}</b></div></div>`,
     `<div class="g" title="${T("目前最先進製程", "Current leading process node")}"><div class="lab"><span>${T("最先進製程", "Leading Process Node")}</span></div><div class="gbig">${esc(c.best_node)}</div></div>`,
   ].join("");
 }
@@ -618,7 +619,7 @@ function pnl(r) {
 function lineChart(series, h = 120) {
   const W = 320, H = h, L = 44, R = 6, T = 8, B = 18;
   const n = series[0].values.length;
-  if (n < 2) return '<p class="muted">${T("進行兩季以上即可看到走勢。", "Advance at least two quarters to see the trend.")}</p>';
+  if (n < 2) return `<p class="muted">${T("進行兩季以上即可看到走勢。", "Advance at least two quarters to see the trend.")}</p>`;
   const all = series.flatMap(s => s.values);
   let lo = Math.min(0, ...all), hi = Math.max(1, ...all);
   const x = i => L + (W - L - R) * i / (n - 1);
@@ -698,7 +699,7 @@ function rdPanel(c) {
       <button class="rdopt ${x.id === RD_TARGET ? "sel" : ""}" data-target="${esc(x.id)}" role="radio" aria-checked="${x.id === RD_TARGET}">
         <span class="hd"><b>${esc(x.name)}</b> <span class="pill">${KIND[x.kind] || x.kind}</span>${x.id === R.suggested ? ' <span class="pill sug">${T("建議", "Suggested")}</span>' : ""}</span>
         <span class="mbar" title="${fmt(x.progress)} / ${fmt(x.cost)} 億"><i style="width:${Math.min(100, x.progress / x.cost * 100)}%"></i></span>
-        <small class="muted">${fmt(x.cost, 0)} 億 · 史實 ${x.year}${x.year > S.year ? "（超前，成本加成）" : ""}${effText(x.effect) ? " · " + effText(x.effect) : ""}</small>
+        <small class="muted">${fmt(x.cost, 0)} ${T("億", "NT$100M")} · ${T("史實", "Historical")} ${x.year}${x.year > S.year ? T("（超前，成本加成）", " (ahead of history; cost premium)") : ""}${effText(x.effect) ? " · " + effText(x.effect) : ""}</small>
       </button>`).join("")}</div>
     <div class="row"><label for="rd-amt">${T("投入", "Invest")}</label><input type="number" id="rd-amt" min="1" step="10" value="${Math.max(1, Math.round(Math.min(c.cash, left)))}"> 億
       <button id="btn-rd">研發 ${esc(t.name)}</button></div>
@@ -712,8 +713,8 @@ function showTree() {
       <div class="tech ${t.status} k-${t.kind}" title="${esc(t.desc)}">
         <b>${t.status === "done" ? "✓ " : t.status === "available" ? "◆ " : "🔒 "}${esc(t.name)}</b>
         <small>${KIND[t.kind] || t.kind} · ${t.year}${effText(t.effect) ? " · " + effText(t.effect) : ""}</small>
-        ${t.status === "locked" ? `<small class="req">需要：${t.requires.filter(r => by[r].status !== "done").map(r => esc(by[r].name)).join("、")}</small>` : ""}
-        ${t.status === "available" ? `<small class="req">${fmt(t.progress, 0)} / ${fmt(t.cost, 0)} 億</small>` : ""}
+        ${t.status === "locked" ? `<small class="req">${T("需要：", "Requires: ")}${t.requires.filter(r => by[r].status !== "done").map(r => esc(by[r].name)).join(S.lang === "en" ? ", " : "、")}</small>` : ""}
+        ${t.status === "available" ? `<small class="req">${fmt(t.progress, 0)} / ${fmt(t.cost, 0)} ${T("億", "NT$100M")}</small>` : ""}
       </div>`).join("")}</div>`;
   openModal("tree", `<h2>${T("科技樹", "Technology Tree")} <em>✓ ${T("已完成", "Completed")}　◆ ${T("可研發", "Available")}　🔒 ${T("未解鎖", "Locked")}</em></h2>
     <div class="body"><div class="tree">${eras.map(col).join("")}</div>
