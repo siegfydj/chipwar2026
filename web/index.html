@@ -461,7 +461,7 @@ function render() {
   $("fabs").innerHTML = `<div class="fabgrid">${S.fabs.map(fabTile).join("")}</div>`;
 
   $("nodes").innerHTML = S.nodes.map(capRow).join("") +
-    '<div class="capkey"><span><i style="background:var(--accent)"></i>${T("已承諾", "Committed")}</span><span><i style="background:var(--chip)"></i>${T("可接單", "Available")}</span><span><i style="background:var(--bad)"></i>${T("超接", "Overbooked")}</span><span class="dots">●</span>${T("對手", "Rivals")}</div>';
+    `<div class="capkey"><span><i style="background:var(--accent)"></i>${T("已承諾", "Committed")}</span><span><i style="background:var(--chip)"></i>${T("可接單", "Available")}</span><span><i style="background:var(--bad)"></i>${T("超接", "Overbooked")}</span><span class="dots">●</span>${T("對手", "Rivals")}</div>`;
 
   $("rivals").innerHTML = race();
 
@@ -479,7 +479,7 @@ function render() {
   const b = S.build;
   $("build").innerHTML = `<div class="row"><span class="grow">新建 <b>${esc(b.node)}</b> 晶圓廠：${b.capacity}K 片/月，${b.quarters} 季完工</span></div>
     <div class="row"><span class="num">造價 ${fmt(b.cost, 0)} 億</span><button id="btn-build" ${b.cost > c.cash ? "disabled" : ""}>${T("動工", "Start Construction")}</button>
-    ${b.cost > c.cash ? '<span class="muted">${T("現金不足", "Insufficient cash")}</span>' : ""}</div>`;
+    ${b.cost > c.cash ? `<span class="muted">${T("現金不足", "Insufficient cash")}</span>` : ""}</div>`;
 
   const f = S.finance;
   const offerLabel = c.listed ? `現金增資（≤${pct(f.secondary_max)}）` : `IPO 上市（≤${pct(f.ipo_max)}）`;
@@ -536,11 +536,11 @@ function hud(c) {
     gauge(T("負債 億", "Debt (NT$100M)"), fmt(c.debt, 0), debtFrac, debtFrac > 0.75 ? "bad" : debtFrac > 0.45 ? "warn" : "good",
       `${T("負債", "Debt")} ${fmt(c.debt)} ${T("億", "NT$100M")}; ${T("銀行剩餘額度", "available bank credit")} ${fmt(f.bank_available)} ${T("億", "NT$100M")}`),
     gauge(T("客戶信任", "Customer Trust"), fmt(c.trust, 0), c.trust / 100, trustCls, T("0–100；越高訂單越多、搶單勝率越高", "0–100; higher trust improves offer volume and win rate")),
-    `<div class="g" title=`${T("股價", "Share price")} ${fmt(c.share_price, 2)} ${T("元", "NTD")}; ${T("市值", "market cap")} ${fmt(c.market_cap, 0)} ${T("億", "NT$100M")}`><div class="lab"><span>股價 / 市值</span></div>
+    `<div class="g" title="${esc(`${T("股價", "Share price")} ${fmt(c.share_price, 2)} ${T("元", "NTD")}; ${T("市值", "market cap")} ${fmt(c.market_cap, 0)} ${T("億", "NT$100M")}`)}"><div class="lab"><span>${T("股價 / 市值", "Share Price / Market Cap")}</span></div>
       <div class="gbig">${arrow} ${fmt(c.share_price, 1)}<small style="font-size:11px;opacity:.75"> 元 · ${fmt(c.market_cap, 0)} 億</small></div></div>`,
-    `<div class="g inline" title=`${T("我方持股", "Our stake")} ${pct(c.stake, 1)}`><div class="pie" style="--p:${(c.stake * 100).toFixed(1)}"></div>
+    `<div class="g inline" title="${esc(`${T("我方持股", "Our stake")} ${pct(c.stake, 1)}`)}"><div class="pie" style="--p:${(c.stake * 100).toFixed(1)}"></div>
       <div class="lab"><span>持股 · ${c.listed ? "已上市" : "未上市"}</span><b>${pct(c.stake, 0)}</b></div></div>`,
-    `<div class="g" title=T("目前最先進製程", "Current leading process node")><div class="lab"><span>最先進製程</span></div><div class="gbig">${esc(c.best_node)}</div></div>`,
+    `<div class="g" title="${T("目前最先進製程", "Current leading process node")}"><div class="lab"><span>${T("最先進製程", "Leading Process Node")}</span></div><div class="gbig">${esc(c.best_node)}</div></div>`,
   ].join("");
 }
 
