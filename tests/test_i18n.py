@@ -56,3 +56,18 @@ def test_engine_log_uses_english_for_english_games():
     g.log("現金不足，緊急融資 12.5 億（高利率）")
     assert "Cash shortfall" in g.messages[-1]
     assert "現金不足" not in g.messages[-1]
+
+
+def test_all_technology_tree_entries_have_english_descriptions():
+    techs = json.loads((DATA_DIR / "tech_tree.json").read_text(encoding="utf-8"))
+    assert len(techs) == 48
+    assert all(t.get("name_en") and t.get("desc_en") for t in techs)
+
+
+def test_finance_errors_are_translated():
+    from chipwar.i18n import message
+
+    assert message("借款金額必須大於 0", "en") == "Loan amount must be greater than zero."
+    assert message("銀行授信額度不足（剩餘 12.5 億）", "en") == (
+        "Insufficient bank credit (12.5 hundred million remaining)."
+    )
