@@ -118,37 +118,42 @@ Official setup guide: https://developers.cloudflare.com/pages/get-started/git-in
 - [x] Added root `.python-version` containing `3.12`.
 - [x] Opened PR #4: https://github.com/siegfydj/chipwar2026/pull/4
 - [x] PR #4 CI passed: `python -m chipwar.lint`, `python -m pytest -q`, and standalone web build all succeeded.
-- [ ] PR #4 still needs review/merge by the user or an authorized agent following the repository's PR rules.
-- [ ] User must connect the private repository to Cloudflare Pages and authorize GitHub access.
-- [ ] User must create the Pages project with the settings above and run the first deployment.
-- [ ] Verify the production deployment, obtain the actual `*.pages.dev` URL, and test that the game loads in a browser.
+- [x] PR #4 merged to `main`; Cloudflare project `chipwar2026` created by the user.
+- [x] Cloudflare Production deployment succeeded from `main` (commit short SHA `84eb01c` shown in Cloudflare dashboard).
+- [x] Production domain visible in Cloudflare: https://chipwar2026.pages.dev
+- [x] User opened the production game and confirmed the Chinese UI renders correctly.
+- [ ] English UI localization PR #5 must pass CI, be reviewed/merged, then deployed and browser-tested.
 
-**Do not claim the game is deployed.** As of this handoff, Cloudflare authorization/project creation has not been confirmed and no production URL has been verified.
+**Deployment is live.** English localization remains incomplete until PR #5 is merged and verified in production.
 
 ## 5. Open PRs and immediate next actions
 
-### PR #4 — Cloudflare Pages pipeline
+### PR #5 — English browser UI localization
+
+URL: https://github.com/siegfydj/chipwar2026/pull/5
+
+Branch: `feature/english-ui-localization`
+
+Current head: always verify the live head SHA on PR #5 before resuming; do not rely on a stale SHA in this snapshot.
+
+Scope: translate browser panels, HUD, finance, capacity, reports, technology tree, company selection, dialogs, all 69 event records, engine status messages, and financing validation errors. Add English descriptions for all 48 technology entries and all company/trait copy. CI now checks browser JavaScript syntax with `node --check` in addition to lint, pytest, and standalone build.
+
+Latest CI run: check the PR #5 Checks tab for the run matching its current head SHA. Intermediate runs were cancelled by newer commits, not failures.
+
+Next actions:
+1. Wait for CI on the final PR head and verify lint, pytest, standalone build, and JavaScript syntax check all pass.
+2. Review final diff for malformed template strings and language regressions.
+3. Confirm Cloudflare PR preview deployment succeeds.
+4. Merge PR #5 after checks are green (user has asked the agent to continue unless approval is required).
+5. Wait for Cloudflare automatic production deployment from `main`.
+6. Browser-test English mode: new game/company selection, technology tree, finance, event choices, logs, save/load, and new game restart.
+7. Update this handoff with final production verification.
+
+### PR #4 — Cloudflare Pages pipeline (completed)
 
 URL: https://github.com/siegfydj/chipwar2026/pull/4
 
-Branch: `deploy/cloudflare-pages`
-
-Head commit at handoff: `03412efe212d89d7f0df038ff2ec7ccaea364833`
-
-Files changed:
-- `.github/workflows/pages.yml`: remove the GitHub Pages deploy job; retain lint, tests, and standalone build on pushes/PRs.
-- `.python-version`: pin Python to 3.12 for Cloudflare.
-
-Latest observed PR CI run: https://github.com/siegfydj/chipwar2026/actions/runs/42481177025
-
-Observed result: build job completed successfully; lint, tests, and standalone web build all passed.
-
-Next actions:
-1. Refresh PR #4 and confirm the head SHA/checks have not changed.
-2. Review the diff. Merge only after the checks are green and no unexpected changes are present.
-3. Ask the user to finish Cloudflare GitHub authorization/project creation if not already done.
-4. Verify Cloudflare production deployment and the live game URL.
-5. Update this document with the merge commit, Cloudflare project name, production URL, and verification date. Never store credentials.
+Merged to `main`; CI passed. Cloudflare Git integration is now the sole deployment publisher. GitHub Actions only validates and builds the artifact.
 
 ## 6. Known history / completed deployment work
 
@@ -185,4 +190,4 @@ Do not turn this file into a chronological dump of every chat message. Keep dura
 
 ## 9. Current one-line status
 
-**Cloudflare deployment preparation is committed on PR #4 and CI is green; the PR merge and user-side Cloudflare GitHub authorization/first deployment are still outstanding.**
+**Cloudflare production is live at https://chipwar2026.pages.dev; PR #5 contains broad English localization and awaits final CI, preview, merge, and production browser QA.**
