@@ -127,7 +127,7 @@ class SemiconductorEngine:
         return f"{self.year} Q{self.quarter}"
 
     def log(self, msg: str):
-        self.messages.append(f"[{self.date}] {msg}")
+        self.messages.append(f"[{self.date}] {i18n.message(msg, self.lang)}")
 
     def add_modifier(self, path: str, op: str, value: float, quarters: int, source: str = ""):
         ev._apply(self, path, op, value)
@@ -226,7 +226,7 @@ class SemiconductorEngine:
                     co.unlocked_nodes.sort(key=self.node_order.index)
                     self.log(f"研發突破！{tid} 製程開發完成，可以建廠量產")
                 else:
-                    self.log(f"研發完成：{t['name_zh']}")
+                    self.log(f"研發完成：{t.get('name_en', t['name_zh']) if self.lang == 'en' else t['name_zh']}")
                 done = True
         return done
 
@@ -411,7 +411,7 @@ class SemiconductorEngine:
             self.quarter, self.year = 1, self.year + 1
 
         if self.game_over is None and self.year > cfg["end_year"]:
-            self.game_over = f"任期結束。最終市值 {report['market_cap']:.0f} 億"
+            self.game_over = i18n.message(f"任期結束。最終市值 {report['market_cap']:.0f} 億", self.lang)
         if self.game_over is None:
             self._begin_quarter()
         return report
