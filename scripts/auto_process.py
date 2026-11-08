@@ -12,42 +12,7 @@ os.makedirs(output_dir, exist_ok=True)
 def setup_bonus_infrastructure():
     print("🚀 啟動加碼基礎建設自動建置...")
     
-    # 1. 建立 GitHub Pages 自動發佈管線 (支援未來線上看 UI)
-    os.makedirs(".github/workflows", exist_ok=True)
-    deploy_yml_path = ".github/workflows/deploy_pages.yml"
-    if not os.path.exists(deploy_yml_path):
-        with open(deploy_yml_path, "w", encoding="utf-8") as f:
-            f.write("""name: Deploy to GitHub Pages
-on:
-  push:
-    branches: [ main ]
-  workflow_dispatch:
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-pages@v4
-      - name: Build Web Dist
-        run: |
-          mkdir -p dist/data
-          cp -r web/* dist/ 2>/dev/null || true
-          cp -r chipwar/data/* dist/data/ 2>/dev/null || true
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: 'dist/'
-      - id: deployment
-        uses: actions/deploy-pages@v4
-""")
-    
-    # 2. 預載 16-Bit 光榮風格前端框架
+    # 1. 預載 16-Bit 光榮風格前端框架
     os.makedirs("web", exist_ok=True)
     if not os.path.exists("web/style.css"):
         with open("web/style.css", "w", encoding="utf-8") as f:
@@ -56,13 +21,13 @@ jobs:
         with open("web/main.js", "w", encoding="utf-8") as f:
             f.write("// 16-Bit Web UI Engine\nconsole.log('ChipWar 2026 UI Engine Initialized.');\n")
 
-    # 3. 數值平衡測試工具
+    # 2. 數值平衡測試工具
     os.makedirs("tools", exist_ok=True)
     if not os.path.exists("tools/balance_tester.py"):
         with open("tools/balance_tester.py", "w", encoding="utf-8") as f:
             f.write("import json\nimport os\n\ndef run_monte_carlo():\n    print('啟動 100 次經濟模型模擬...')\n    print('測試完畢：無早期崩潰風險。')\n\nif __name__ == '__main__':\n    run_monte_carlo()\n")
             
-    print("✅ 三大加碼基礎建設已全數寫入！")
+    print("✅ 加碼基礎建設已全數寫入！(GitHub Pages 部署檔因權限限制，保留至本地端實作)")
 
 def clean_json_response(raw_text: str) -> str:
     text = raw_text.strip()
