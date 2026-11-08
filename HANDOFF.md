@@ -134,11 +134,11 @@ URL: https://github.com/siegfydj/chipwar2026/pull/5
 
 Branch: `feature/english-ui-localization`
 
-Current head: `0f0866baa6446fdf60a6f016becfe0514ca7a160` (update this SHA after any subsequent commits)
+Current head: always verify the live head SHA on PR #5 before resuming; do not rely on a stale SHA in this snapshot.
 
 Scope: translate browser panels, HUD, finance, capacity, reports, technology tree, company selection, dialogs, all 69 event records, engine status messages, and financing validation errors. Add English descriptions for all 48 technology entries and all company/trait copy. CI now checks browser JavaScript syntax with `node --check` in addition to lint, pytest, and standalone build.
 
-Latest CI run before the last handoff edit: https://github.com/siegfydj/chipwar2026/actions/runs/42483795686 (queued/pending at last check; earlier intermediate runs were cancelled by newer commits, not failures).
+Latest CI run: check the PR #5 Checks tab for the run matching its current head SHA. Intermediate runs were cancelled by newer commits, not failures.
 
 Next actions:
 1. Wait for CI on the final PR head and verify lint, pytest, standalone build, and JavaScript syntax check all pass.
