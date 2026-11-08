@@ -34,8 +34,8 @@ def localize(events: List[dict], tr: Dict[str, dict]) -> List[dict]:
                 if t.get(k):
                     e[k] = t[k]
             tch = t.get("choices", [])
-            if len(tch) == len(e.get("choices", [])):
-                for ch, c in zip(e["choices"], tch):
+            if tch and len(tch) == len(e.get("choices", [])):
+                for ch, c in zip(e.get("choices", []), tch):
                     ch.update({k: v for k, v in c.items() if k in ("label", "result") and v})
         out.append(e)
     return out
