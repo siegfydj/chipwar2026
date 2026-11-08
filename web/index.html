@@ -449,7 +449,7 @@ function render() {
   localizeStatic();
   const act = (S.traits || []).filter(t => t.active);
   $("date").innerHTML = esc(S.date + " · " + ({ easy: T("簡單", "Easy"), normal: T("普通", "Normal"), hard: T("困難", "Hard") }[S.difficulty] || ""))
-    + (act.length ? `<small class="traitflag">⚠ ${act.length} 項公司特性（滑過查看）</small>` : "");
+    + (act.length ? `<small class="traitflag">⚠ ${act.length} ${T("項公司特性（滑過查看）", "active company traits (hover for details)")}</small>` : "");
   $("date").title = act.map(t => `${t.label}：${t.desc}`).join("\n");
   $("kpis").innerHTML = hud(c);
   $("btn-lang").textContent = S.lang === "zh" ? "EN" : "中文";
@@ -468,27 +468,27 @@ function render() {
   $("btn-acceptall").disabled = !S.offers.some(o => o.fits);
   $("offers").innerHTML = battle() + (S.offers.length ? S.offers.map(o => `
     <div class="offer ${o.fits ? "" : "nofit"}">
-      <div class="who">${esc(o.client)} <span class="pill">${esc(o.node)}</span> <span class="muted" title="客戶關係（0–100）">♥${fmt(o.relation, 0)}</span></div>
-      <button data-accept="${o.index}">${o.fits ? "接單" : "⚠ 接單"}</button>
-      <div class="terms">每季 ${fmt(o.wafers)}K 片 × ${fmt(o.price, 2)} 萬 × ${o.quarters} 季 ≈ ${fmt(o.wafers * o.price * 0.1)} 億/季</div>
-      ${o.fits ? "" : `<div class="risk">⚠ 產能不足：${o.risk.quarters_short} 季短交，違約金約 ${fmt(o.risk.expected_penalty)} 億${o.risk.cancel_risk ? "，客戶可能取消合約" : ""}</div>`}
-    </div>`).join("") : '<p class="muted">本季沒有新訂單：市場需求已被你的合約與對手瓜分。等舊合約到期、研發新製程或提高信任度。</p>');
+      <div class="who">${esc(o.client)} <span class="pill">${esc(o.node)}</span> <span class="muted" title="${T("客戶關係（0–100）", "Customer relationship (0–100)")}">♥${fmt(o.relation, 0)}</span></div>
+      <button data-accept="${o.index}">${o.fits ? T("接單", "Accept") : "⚠ " + T("接單", "Accept")}</button>
+      <div class="terms">${T("每季", "Quarterly")} ${fmt(o.wafers)}K ${T("片", "wafers")} × ${fmt(o.price, 2)} ${T("萬", "NT$10K")} × ${o.quarters} ${T("季", "quarters")} ≈ ${fmt(o.wafers * o.price * 0.1)} ${T("億/季", "NT$100M/quarter")}</div>
+      ${o.fits ? "" : `<div class="risk">⚠ ${T("產能不足", "Insufficient capacity")}: ${o.risk.quarters_short} ${T("季短交，違約金約", "quarters of short delivery; estimated penalty")} ${fmt(o.risk.expected_penalty)} ${T("億", "NT$100M")}${o.risk.cancel_risk ? T("，客戶可能取消合約", "; customer may cancel the contract") : ""}</div>`}
+    </div>`).join("") : '<p class="muted">${T("本季沒有新訂單：市場需求已被你的合約與對手瓜分。等舊合約到期、研發新製程或提高信任度。", "No new offers this quarter. Market demand is allocated to existing contracts and competitors. Wait for contracts to expire, advance your process technology, or improve customer trust.")}</p>');
 
   $("rd").innerHTML = rdPanel(c);
 
   const b = S.build;
-  $("build").innerHTML = `<div class="row"><span class="grow">新建 <b>${esc(b.node)}</b> 晶圓廠：${b.capacity}K 片/月，${b.quarters} 季完工</span></div>
-    <div class="row"><span class="num">造價 ${fmt(b.cost, 0)} 億</span><button id="btn-build" ${b.cost > c.cash ? "disabled" : ""}>${T("動工", "Start Construction")}</button>
+  $("build").innerHTML = `<div class="row"><span class="grow">${T("新建", "Build a new")} <b>${esc(b.node)}</b> ${T("晶圓廠", "wafer fab")}: ${b.capacity}K ${T("片/月", "wafers/month")}, ${b.quarters} ${T("季完工", "quarters to complete")}</span></div>
+    <div class="row"><span class="num">${T("建造成本", "Construction cost")} ${fmt(b.cost, 0)} ${T("億", "NT$100M")}</span><button id="btn-build" ${b.cost > c.cash ? "disabled" : ""}>${T("動工", "Start Construction")}</button>
     ${b.cost > c.cash ? `<span class="muted">${T("現金不足", "Insufficient cash")}</span>` : ""}</div>`;
 
   const f = S.finance;
-  const offerLabel = c.listed ? `現金增資（≤${pct(f.secondary_max)}）` : `IPO 上市（≤${pct(f.ipo_max)}）`;
-  const offerNote = c.listed ? (f.secondary_cooldown ? `冷卻中，尚需 ${f.secondary_cooldown} 季` : "可增資")
-    : `近 4 季獲利 ${f.profitable_quarters}/${f.ipo_need} 季`;
+  const offerLabel = c.listed ? `${T("現金增資", "Secondary Offering")} (≤${pct(f.secondary_max)})` : `IPO (≤${pct(f.ipo_max)})`;
+  const offerNote = c.listed ? (f.secondary_cooldown ? `${T("冷卻中，尚需", "Cooldown:")} ${f.secondary_cooldown} ${T("季", "quarters")}` : T("可增資", "Eligible for offering"))
+    : `${T("近 4 季獲利", "Profitable quarters (last 4):")} ${f.profitable_quarters}/${f.ipo_need}`;
   $("finance").innerHTML = `
     <dl class="fin">
-      <dt>${T("銀行額度", "Bank credit")}</dt><dd>${fmt(f.bank_available)} 億 @ ${pct(f.bank_rate, 2)}</dd>
-      <dt>${T("公司債", "Corporate bonds")}</dt><dd>${c.listed ? `${fmt(f.bond_capacity)} 億 @ ${pct(f.bond_rate, 2)}（最低 ${f.bond_min}）` : "上市後開放"}</dd>
+      <dt>${T("銀行額度", "Bank credit")}</dt><dd>${fmt(f.bank_available)} ${T("億", "NT$100M")} @ ${pct(f.bank_rate, 2)}</dd>
+      <dt>${T("公司債", "Corporate bonds")}</dt><dd>${c.listed ? `${fmt(f.bond_capacity)} ${T("億", "NT$100M")} @ ${pct(f.bond_rate, 2)} (minimum ${f.bond_min})` : T("上市後開放", "Available after IPO")}</dd>
       <dt>${T("股權募資", "Equity financing")}</dt><dd>${offerNote}</dd>
     </dl>
     <div class="row"><label for="fin-amt">${T("金額", "Amount")}</label><input type="number" id="fin-amt" min="1" step="10" value="50"> 億
@@ -496,16 +496,16 @@ function render() {
     <div class="row"><label for="fin-pct">${T("釋股", "Equity offered")}</label><input type="number" id="fin-pct" min="1" max="30" step="1" value="${c.listed ? 10 : 20}"> %
       <button id="btn-offer">${offerLabel}</button></div>
     ${f.loans.length ? `<div class="scroll"><table><thead><tr><th>${T("種類", "Type")}</th><th class="n">${T("餘額", "Balance")}</th><th class="n">${T("利率", "Rate")}</th><th class="n">${T("剩餘季", "Quarters Left")}</th></tr></thead><tbody>${
-      f.loans.map(l => `<tr><td>${{ bank: "銀行", bond: "公司債", emergency: "緊急融資" }[l.kind] || l.kind}</td><td class="n">${fmt(l.principal)}</td><td class="n">${pct(l.rate, 2)}</td><td class="n">${l.quarters_left}</td></tr>`).join("")
+      f.loans.map(l => `<tr><td>${{ bank: T("銀行", "Bank"), bond: T("公司債", "Bonds"), emergency: T("緊急融資", "Emergency Loan") }[l.kind] || l.kind}</td><td class="n">${fmt(l.principal)}</td><td class="n">${pct(l.rate, 2)}</td><td class="n">${l.quarters_left}</td></tr>`).join("")
     }</tbody></table></div>` : ""}`;
 
   const r = S.last_report;
   $("report").innerHTML = r ? pnl(r) + `<details class="pl"><summary>${T("明細", "Details")}</summary><div class="report">${[
-      ["營收", r.revenue], ["其中現貨", r.spot], ["違約金", -r.penalty], ["營運費", -r.opex], ["人事費", -r.payroll],
-      ["利息", -r.interest], ["研發", -r.rd], ["折舊", -r.depreciation], ["股利", -r.dividend], ["稼動率", null]]
+      [T("營收", "Revenue"), r.revenue], [T("其中現貨", "Spot sales"), r.spot], [T("違約金", "Penalties"), -r.penalty], [T("營運費", "Operating expenses"), -r.opex], [T("人事費", "Payroll"), -r.payroll],
+      [T("利息", "Interest"), -r.interest], [T("研發", "R&D"), -r.rd], [T("折舊", "Depreciation"), -r.depreciation], [T("股利", "Dividends"), -r.dividend], [T("稼動率", "Utilization"), null]]
       .map(([k, v]) => `<div><span class="muted">${k}</span><b>${v === null ? pct(r.utilization) : fmt(v)}</b></div>`).join("")}
       </div></details>`
-    : '<p class="muted">按「下一季」結算後，這裡會顯示損益。</p>';
+    : '<p class="muted">${T("按「下一季」結算後，這裡會顯示損益。", "Quarterly results will appear here after you advance the turn.")}</p>';
 
   $("charts").innerHTML = charts(S.history);
   $("log").innerHTML = S.messages.slice().reverse().map(m => `<div>${esc(m)}</div>`).join("");
@@ -537,7 +537,7 @@ function hud(c) {
       `${T("負債", "Debt")} ${fmt(c.debt)} ${T("億", "NT$100M")}; ${T("銀行剩餘額度", "available bank credit")} ${fmt(f.bank_available)} ${T("億", "NT$100M")}`),
     gauge(T("客戶信任", "Customer Trust"), fmt(c.trust, 0), c.trust / 100, trustCls, T("0–100；越高訂單越多、搶單勝率越高", "0–100; higher trust improves offer volume and win rate")),
     `<div class="g" title="${esc(`${T("股價", "Share price")} ${fmt(c.share_price, 2)} ${T("元", "NTD")}; ${T("市值", "market cap")} ${fmt(c.market_cap, 0)} ${T("億", "NT$100M")}`)}"><div class="lab"><span>${T("股價 / 市值", "Share Price / Market Cap")}</span></div>
-      <div class="gbig">${arrow} ${fmt(c.share_price, 1)}<small style="font-size:11px;opacity:.75"> 元 · ${fmt(c.market_cap, 0)} 億</small></div></div>`,
+      <div class="gbig">${arrow} ${fmt(c.share_price, 1)}<small style="font-size:11px;opacity:.75"> ${T("元", "NTD")} · ${fmt(c.market_cap, 0)} ${T("億", "NT$100M")}</small></div></div>`,
     `<div class="g inline" title="${esc(`${T("我方持股", "Our stake")} ${pct(c.stake, 1)}`)}"><div class="pie" style="--p:${(c.stake * 100).toFixed(1)}"></div>
       <div class="lab"><span>持股 · ${c.listed ? "已上市" : "未上市"}</span><b>${pct(c.stake, 0)}</b></div></div>`,
     `<div class="g" title="${T("目前最先進製程", "Current leading process node")}"><div class="lab"><span>${T("最先進製程", "Leading Process Node")}</span></div><div class="gbig">${esc(c.best_node)}</div></div>`,
@@ -550,20 +550,20 @@ function fabTile(f) {
     const segs = Array.from({ length: f.build_total }, (_, i) => `<i class="${i < done ? "on" : ""}"></i>`).join("");
     return `<div class="fab building" title="${esc(f.name)}：建廠中，還要 ${f.quarters_left} 季">
       <div class="top"><span class="node">${esc(f.node)}</span><span class="nm">${esc(f.name)}</span></div>
-      <div class="segs">${segs}</div><div class="sub"><span>建廠中</span><span>剩 ${f.quarters_left} 季</span></div></div>`;
+      <div class="segs">${segs}</div><div class="sub"><span>${T("建廠中", "Building")}</span><span>${T("剩", "Remaining")} ${f.quarters_left} ${T("季", "quarters")}</span></div></div>`;
   }
   const cls = f.yield >= 0.8 ? "good" : f.yield >= 0.55 ? "warn" : "bad";
   return `<div class="fab" title="${esc(f.name)}：${f.capacity}K 片/月，良率 ${pct(f.yield, 1)}">
     <div class="top"><span class="node">${esc(f.node)}</span><span class="nm">${esc(f.name)}</span></div>
     <div class="mbar ${cls}"><i style="width:${f.yield * 100}%"></i></div>
-    <div class="sub"><span>良率 ${pct(f.yield)}</span><span>${f.capacity}K/月</span></div></div>`;
+    <div class="sub"><span>${T("良率", "Yield")} ${pct(f.yield)}</span><span>${f.capacity}K/月</span></div></div>`;
 }
 
 function capRow(n) {
   const cap = Math.max(n.capacity, n.committed, 1e-9);
   const used = Math.min(n.committed, n.capacity), over = Math.max(0, n.committed - n.capacity);
-  const dots = n.rivals.length ? `<span class="dots" title="${esc(n.rivals.join("、"))}">${"●".repeat(Math.min(6, n.rivals.length))}</span>` : '<span class="good" title="無對手">獨佔</span>';
-  const glut = n.oversupply < 0.999 ? ` <span class="warn" title="產能超過你可分到的市場需求，現貨與新訂單價格被壓低">供過於求 −${pct(1 - n.oversupply)}</span>` : "";
+  const dots = n.rivals.length ? `<span class="dots" title="${esc(n.rivals.join("、"))}">${"●".repeat(Math.min(6, n.rivals.length))}</span>` : '<span class="good" title="${T("無對手", "No rivals")}">${T("獨佔", "Sole supplier")}</span>';
+  const glut = n.oversupply < 0.999 ? ` <span class="warn" title="${T("產能超過你可分到的市場需求，現貨與新訂單價格被壓低", "Capacity exceeds your addressable demand, pushing down spot and new-contract prices")}">${T("供過於求", "Oversupply")} −${pct(1 - n.oversupply)}</span>` : "";
   return `<div class="caprow" title="${esc(n.node)}：產能 ${fmt(n.capacity)}K 片/季，已承諾 ${fmt(n.committed)}K 片，你可分到的市場需求 ${fmt(n.demand)}K 片/季，市價 ${fmt(n.price, 1)} 萬/片">
     <span class="nd">${esc(n.node)}</span>
     <div class="stack"><i class="used" style="width:${used / cap * 100}%"></i>${over ? `<i class="over" style="width:${over / cap * 100}%"></i>` : ""}</div>
@@ -574,10 +574,10 @@ function battle() {
   const b = S.battle, total = b.won + b.lost_total;
   if (!total) return "";
   const who = Object.entries(b.lost).map(([k, v]) => `${esc(k)} ${v}`).join("、");
-  return `<div class="battle" title="本季市場上出現的訂單：你拿下的 vs 被對手搶走的">
-    <div class="t">本季訂單爭奪：拿下 <span class="good">${b.won}</span> · 被搶 <span class="bad">${b.lost_total}</span></div>
+  return `<div class="battle" title="${T("本季市場上出現的訂單：你拿下的 vs 被對手搶走的", "Offers this quarter: won by you vs. taken by rivals")}">
+    <div class="t">${T("本季訂單爭奪：拿下", "Quarterly offer contest: won")} <span class="good">${b.won}</span> · ${T("被搶", "lost")} <span class="bad">${b.lost_total}</span></div>
     <div class="bar"><i class="w" style="width:${b.won / total * 100}%"></i><i class="l" style="width:${b.lost_total / total * 100}%"></i></div>
-    ${who ? `<div class="who">搶走訂單：${who}</div>` : ""}</div>`;
+    ${who ? `<div class="who">${T("搶走訂單", "Taken by rivals")}: ${who}</div>` : ""}</div>`;
 }
 
 function race() {
@@ -589,9 +589,9 @@ function race() {
       <span class="who" title="${esc(l.name)}">${esc(l.name)}</span>
       <div class="track" style="--step:${100 / N}%"><span class="car" style="left:clamp(14px, ${pos(l.idx)}%, calc(100% - 14px))">${esc(order[l.idx])}${l.ahead ? " ▲" : ""}</span></div>
       <span class="sh" title="在 ${esc(S.company.best_node)} 的預估市占">${l.share ? pct(l.share) : "—"}</span></div>`).join("");
-  const note = S.rivals.length ? "" : '<p class="muted">目前尚無對手投入晶圓代工。</p>';
+  const note = S.rivals.length ? "" : '<p class="muted">${T("目前尚無對手投入晶圓代工。", "No competitors have entered the foundry market yet.")}</p>';
   return `<div class="race">${rows}</div><div class="raceaxis"><span>${esc(order[0])}</span><span>${esc(order[N])}</span></div>
-    <p class="muted" style="font-size:11px;margin:4px 0 0">右欄：各家在 ${esc(S.company.best_node)} 的預估市占</p>${note}`;
+    <p class="muted" style="font-size:11px;margin:4px 0 0">${T("右欄：各家在", "Estimated market share at")} ${esc(S.company.best_node)}</p>${note}`;
 }
 
 function spark(values) {
@@ -600,7 +600,7 @@ function spark(values) {
   const x = i => 2 + (W - 4) * i / (v.length - 1), y = val => 3 + (H - 6) * (1 - (val - lo) / (hi - lo || 1));
   const pts = v.map((val, i) => `${x(i).toFixed(1)},${y(val).toFixed(1)}`).join(" ");
   const last = v[v.length - 1];
-  return `<svg class="spark" viewBox="0 0 ${W} ${H}" role="img" aria-label="近 ${v.length} 季淨利走勢">
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" role="img" aria-label="${T("近", "Net income over the last")} ${v.length} ${T("季淨利走勢", "quarters")}">
     <line x1="2" x2="${W - 2}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)" stroke-dasharray="2 2"/>
     <polyline points="${pts}" fill="none" stroke="${last >= 0 ? "var(--good)" : "var(--bad)"}" stroke-width="1.8"/>
     <circle cx="${x(v.length - 1)}" cy="${y(last)}" r="2.6" fill="${last >= 0 ? "var(--good)" : "var(--bad)"}"/></svg>`;
@@ -618,7 +618,7 @@ function pnl(r) {
 function lineChart(series, h = 120) {
   const W = 320, H = h, L = 44, R = 6, T = 8, B = 18;
   const n = series[0].values.length;
-  if (n < 2) return '<p class="muted">進行兩季以上即可看到走勢。</p>';
+  if (n < 2) return '<p class="muted">${T("進行兩季以上即可看到走勢。", "Advance at least two quarters to see the trend.")}</p>';
   const all = series.flatMap(s => s.values);
   let lo = Math.min(0, ...all), hi = Math.max(1, ...all);
   const x = i => L + (W - L - R) * i / (n - 1);
@@ -640,9 +640,9 @@ function lineChart(series, h = 120) {
 
 function charts(h) {
   const legend = items => `<div class="legend">${items.map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join("")}</div>`;
-  return legend([["var(--accent)", "營收"], ["var(--good)", "淨利"]]) +
+  return legend([["var(--accent)", T("營收", "Revenue")], ["var(--good)", T("淨利", "Net Income")]]) +
     lineChart([{ values: h.map(x => x.revenue), color: "var(--accent)" }, { values: h.map(x => x.net_income), color: "var(--good)" }]) +
-    legend([["var(--title-ink)", "市值"]]) +
+    legend([["var(--title-ink)", T("市值", "Market Cap")]]) +
     lineChart([{ values: h.map(x => x.market_cap), color: "var(--accent)", area: true }], 90);
 }
 
@@ -653,33 +653,33 @@ function openModal(kind, html) {
 function closeModal() { $("modal").hidden = true; $("dialog").dataset.kind = ""; }
 
 function showEvent(e) {
-  openModal("event", `<h2><span class="eyebrow">${esc(S.date)} · 事件</span>${esc(e.title)}</h2>
+  openModal("event", `<h2><span class="eyebrow">${esc(S.date)} · ${T("事件", "Event")}</span>${esc(e.title)}</h2>
     <div class="body"><p>${esc(e.text)}</p><div class="choices">${e.choices.map((c, i) =>
       `<button data-choice="${i}" ${c.enabled ? "" : "disabled"}>${esc(c.label)}</button>`).join("")}</div></div>`);
 }
 
 function showGameOver() {
   const c = S.company;
-  openModal("over", `<h2><span class="eyebrow">${esc(S.date)}</span>遊戲結束</h2>
+  openModal("over", `<h2><span class="eyebrow">${esc(S.date)}</span>${T("遊戲結束", "Game Over")}</h2>
     <div class="body"><p>${esc(S.game_over)}</p>
-    <p class="num">最終市值 ${fmt(c.market_cap, 0)} 億 · 最先進製程 ${esc(c.best_node)} · 晶圓廠 ${S.fabs.length} 座</p>
+    <p class="num">${T("最終市值", "Final Market Cap")} ${fmt(c.market_cap, 0)} ${T("億", "NT$100M")} · ${T("最先進製程", "Leading Node")} ${esc(c.best_node)} · ${T("晶圓廠", "Fabs")} ${S.fabs.length}</p>
     <div class="row"><button class="primary" data-new>重新開始</button></div></div>`);
 }
 
 function showSave() {
   const text = api.save_json();
   openModal("save", `<h2>${T("存檔", "Save Game")}</h2><div class="body">
-    <p>複製下方存檔碼並保存在任何地方；讀檔時貼回即可。遊戲也會自動存在這個瀏覽器中。</p>
+    <p>${T("複製下方存檔碼並保存在任何地方；讀檔時貼回即可。遊戲也會自動存在這個瀏覽器中。", "Copy the save code below and keep it somewhere safe. Paste it back to load later. The game is also autosaved in this browser.")}</p>
     <textarea id="save-text" readonly>${esc(text)}</textarea>
-    <div class="row"><button class="primary" id="btn-copy">複製存檔碼</button><button data-close>關閉</button><span id="copy-msg" class="muted"></span></div></div>`);
+    <div class="row"><button class="primary" id="btn-copy">${T("複製存檔碼", "Copy Save Code")}</button><button data-close>${T("關閉", "Close")}</button><span id="copy-msg" class="muted"></span></div></div>`);
 }
 
 function showLoad() {
   openModal("load", `<h2>${T("讀檔", "Load Game")}</h2><div class="body">
-    <p>貼上存檔碼，或選擇 chipwar 存檔檔案（.json）。</p>
+    <p>${T("貼上存檔碼，或選擇 chipwar 存檔檔案（.json）。", "Paste a save code or choose a Chipwar save file (.json).")}</p>
     <textarea id="load-text" placeholder='{"version": 1, ...}'></textarea>
     <div class="row"><input type="file" id="load-file" accept=".json,application/json"></div>
-    <div class="row"><button class="primary" id="btn-doload">讀取</button><button data-close>取消</button></div></div>`);
+    <div class="row"><button class="primary" id="btn-doload">${T("讀取", "Load")}</button><button data-close>${T("取消", "Cancel")}</button></div></div>`);
 }
 
 const KIND = { milestone: "Milestone", node: "Process Node", process: "Process Module", litho: "Lithography", wafer: "Wafer", packaging: "Packaging" };
@@ -694,15 +694,15 @@ function rdPanel(c) {
   if (!list.some(t => t.id === RD_TARGET)) RD_TARGET = R.suggested || list[0].id;
   const t = list.find(x => x.id === RD_TARGET);
   const left = Math.max(0, t.cost - t.progress);
-  return `<div class="rdlist" role="radiogroup" aria-label="研發目標">${list.map(x => `
+  return `<div class="rdlist" role="radiogroup" aria-label="${T("研發目標", "Research target")}">${list.map(x => `
       <button class="rdopt ${x.id === RD_TARGET ? "sel" : ""}" data-target="${esc(x.id)}" role="radio" aria-checked="${x.id === RD_TARGET}">
         <span class="hd"><b>${esc(x.name)}</b> <span class="pill">${KIND[x.kind] || x.kind}</span>${x.id === R.suggested ? ' <span class="pill sug">${T("建議", "Suggested")}</span>' : ""}</span>
         <span class="mbar" title="${fmt(x.progress)} / ${fmt(x.cost)} 億"><i style="width:${Math.min(100, x.progress / x.cost * 100)}%"></i></span>
         <small class="muted">${fmt(x.cost, 0)} 億 · 史實 ${x.year}${x.year > S.year ? "（超前，成本加成）" : ""}${effText(x.effect) ? " · " + effText(x.effect) : ""}</small>
       </button>`).join("")}</div>
-    <div class="row"><label for="rd-amt">投入</label><input type="number" id="rd-amt" min="1" step="10" value="${Math.max(1, Math.round(Math.min(c.cash, left)))}"> 億
+    <div class="row"><label for="rd-amt">${T("投入", "Invest")}</label><input type="number" id="rd-amt" min="1" step="10" value="${Math.max(1, Math.round(Math.min(c.cash, left)))}"> 億
       <button id="btn-rd">研發 ${esc(t.name)}</button></div>
-    <p class="muted small">下一個製程：${esc(R.next_node || "—")}。製程需要先完成前置技術，打開「科技樹」查看全貌。</p>`;
+    <p class="muted small">${T("下一個製程：", "Next process node:")} ${esc(R.next_node || "—")}. ${T("製程需要先完成前置技術，打開「科技樹」查看全貌。", "Complete prerequisite technologies first. Open the Technology Tree to view all dependencies.")}</p>`;
 }
 
 function showTree() {
@@ -717,7 +717,7 @@ function showTree() {
       </div>`).join("")}</div>`;
   openModal("tree", `<h2>${T("科技樹", "Technology Tree")} <em>✓ ${T("已完成", "Completed")}　◆ ${T("可研發", "Available")}　🔒 ${T("未解鎖", "Locked")}</em></h2>
     <div class="body"><div class="tree">${eras.map(col).join("")}</div>
-    <div class="row"><button data-close>關閉</button></div></div>`);
+    <div class="row"><button data-close>${T("關閉", "Close")}</button></div></div>`);
 }
 
 const DIFFK = { easy: "Easy", normal: "Normal", hard: "Hard", very_hard: "Very Hard" };
@@ -725,7 +725,7 @@ let NEW_CO = "tsmc";
 function showNew() {
   const cos = JSON.parse(api.companies());
   openModal("new", `<h2>${T("新遊戲", "New Game")}</h2><div class="body"><p>${T("目前進度會被覆蓋（可先存檔）。先選公司，再選難度：", "Current progress will be overwritten (save first if needed). Choose a company, then a difficulty:")}</p>
-    <div class="cos" role="radiogroup" aria-label="選擇公司">${cos.map(x => `
+    <div class="cos" role="radiogroup" aria-label="${T("選擇公司", "Choose a company")}">${cos.map(x => `
       <button class="co ${x.id === NEW_CO ? "sel" : ""}" data-co="${x.id}" role="radio" aria-checked="${x.id === NEW_CO}">
         <span class="hd"><b>${esc(S.lang === "en" ? x.name_en : x.name_zh)}</b> <span class="pill">${x.start_year}</span> <span class="pill d-${x.difficulty}">${DIFFK[x.difficulty] || x.difficulty}</span></span>
         <small>${esc(x.desc_zh)}</small>
@@ -737,16 +737,16 @@ function showNew() {
       <button class="primary" data-new="normal">${T("普通", "Normal")}<small>${T("建議：歷史對手與真實市場規模", "Recommended: historical rivals and realistic market size")}</small></button>
       <button data-new="hard">${T("困難", "Hard")}<small>${T("對手搶單更兇、價格戰更激烈、資金較少", "More aggressive rivals, tougher price wars, less starting cash")}</small></button>
     </div>
-    <div class="row"><button data-close>取消</button></div></div>`);
+    <div class="row"><button data-close>${T("取消", "Cancel")}</button></div></div>`);
 }
 
 function showOverbook(i) {
   const o = S.offers.find(x => x.index === i);
   openModal("overbook", `<h2><span class="eyebrow">${T("產能警告", "Capacity Warning")}</span>${T("確定接下這張單？", "Accept this contract?")}</h2><div class="body">
-    <p>${esc(o.client)} ${esc(o.node)}：每季 ${fmt(o.wafers)}K 片 × ${o.quarters} 季。</p>
-    <p class="bad">依目前產能（含建廠中），預估有 ${o.risk.quarters_short} 季短交，違約金約 ${fmt(o.risk.expected_penalty)} 億，
-      並損失客戶關係與信任度。${o.risk.cancel_risk ? "短交兩季以上，客戶會取消剩餘合約並暫停下單。" : ""}</p>
-    <div class="row"><button class="primary" data-accept-confirm="${i}">${T("仍要接單", "Accept Anyway")}</button><button data-close>取消</button></div></div>`);
+    <p>${esc(o.client)} ${esc(o.node)}：${T("每季", "Quarterly")} ${fmt(o.wafers)}K ${T("片", "wafers")} × ${o.quarters} ${T("季", "quarters")}.</p>
+    <p class="bad">${T("依目前產能（含建廠中），預估有", "Based on current capacity (including fabs under construction), an estimated")} ${o.risk.quarters_short} ${T("季短交，違約金約", "quarters of short delivery will incur penalties of about")} ${fmt(o.risk.expected_penalty)} ${T("億，", "NT$100M,")}
+      ${T("並損失客戶關係與信任度。", "and damage customer relationships and trust.")}${o.risk.cancel_risk ? T("短交兩季以上，客戶會取消剩餘合約並暫停下單。", "After two short-delivery quarters, the customer cancels the remaining contract and suspends new orders.") : ""}</p>
+    <div class="row"><button class="primary" data-accept-confirm="${i}">${T("仍要接單", "Accept Anyway")}</button><button data-close>${T("取消", "Cancel")}</button></div></div>`);
 }
 
 document.addEventListener("click", async ev => {
