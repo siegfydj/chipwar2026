@@ -134,42 +134,26 @@ URL: https://github.com/siegfydj/chipwar2026/pull/5
 
 Branch: `feature/english-ui-localization`
 
-Current head: `a2daf09b2d4a01609b69f276ca6ee9df5e38100b`
+Current head: `0f0866baa6446fdf60a6f016becfe0514ca7a160` (update this SHA after any subsequent commits)
 
-Scope: translate browser panels, HUD, finance, capacity, reports, technology tree, company selection, and dialogs; expose English technology/company names through the web API. PR CI is running at https://github.com/siegfydj/chipwar2026/actions/runs/42482961797.
+Scope: translate browser panels, HUD, finance, capacity, reports, technology tree, company selection, dialogs, all 69 event records, engine status messages, and financing validation errors. Add English descriptions for all 48 technology entries and all company/trait copy. CI now checks browser JavaScript syntax with `node --check` in addition to lint, pytest, and standalone build.
 
-Known remaining QA: event/engine-generated message log strings may still contain Chinese; review and complete a message-catalog translation pass after the UI PR is validated. Do not claim complete English localization until this is addressed.
+Latest CI run before the last handoff edit: https://github.com/siegfydj/chipwar2026/actions/runs/42483795686 (queued/pending at last check; earlier intermediate runs were cancelled by newer commits, not failures).
 
 Next actions:
-1. Confirm PR #5 CI passes (lint, pytest, standalone build).
-2. Review code diff for malformed template strings and translation regressions.
-3. Merge PR #5 only after checks are green.
-4. Wait for Cloudflare automatic production deployment from `main`.
-5. Browser-test English mode, new game/company selection, technology tree, finance, event choices, logs, save/load, and new game restart.
-6. Update this handoff with final verification.
+1. Wait for CI on the final PR head and verify lint, pytest, standalone build, and JavaScript syntax check all pass.
+2. Review final diff for malformed template strings and language regressions.
+3. Confirm Cloudflare PR preview deployment succeeds.
+4. Merge PR #5 after checks are green (user has asked the agent to continue unless approval is required).
+5. Wait for Cloudflare automatic production deployment from `main`.
+6. Browser-test English mode: new game/company selection, technology tree, finance, event choices, logs, save/load, and new game restart.
+7. Update this handoff with final production verification.
 
-### PR #4 — Cloudflare Pages pipeline
+### PR #4 — Cloudflare Pages pipeline (completed)
 
 URL: https://github.com/siegfydj/chipwar2026/pull/4
 
-Branch: `deploy/cloudflare-pages`
-
-Head commit at handoff: `03412efe212d89d7f0df038ff2ec7ccaea364833`
-
-Files changed:
-- `.github/workflows/pages.yml`: remove the GitHub Pages deploy job; retain lint, tests, and standalone build on pushes/PRs.
-- `.python-version`: pin Python to 3.12 for Cloudflare.
-
-Latest observed PR CI run: https://github.com/siegfydj/chipwar2026/actions/runs/42481177025
-
-Observed result: build job completed successfully; lint, tests, and standalone web build all passed.
-
-Next actions:
-1. Refresh PR #4 and confirm the head SHA/checks have not changed.
-2. Review the diff. Merge only after the checks are green and no unexpected changes are present.
-3. Ask the user to finish Cloudflare GitHub authorization/project creation if not already done.
-4. Verify Cloudflare production deployment and the live game URL.
-5. Update this document with the merge commit, Cloudflare project name, production URL, and verification date. Never store credentials.
+Merged to `main`; CI passed. Cloudflare Git integration is now the sole deployment publisher. GitHub Actions only validates and builds the artifact.
 
 ## 6. Known history / completed deployment work
 
@@ -206,4 +190,4 @@ Do not turn this file into a chronological dump of every chat message. Keep dura
 
 ## 9. Current one-line status
 
-**Cloudflare production is live at https://chipwar2026.pages.dev; PR #5 is implementing English UI localization and awaits CI/review/deployment QA.**
+**Cloudflare production is live at https://chipwar2026.pages.dev; PR #5 contains broad English localization and awaits final CI, preview, merge, and production browser QA.**
