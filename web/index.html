@@ -245,6 +245,7 @@ details.pl[open] summary { margin-bottom: 6px }
 .choices { display: flex; flex-direction: column; gap: 8px }
 .choices button { text-align: left; padding: 9px 12px }
 .choices button:disabled::after { content: "　（資金不足）"; color: var(--bad) }
+body[data-lang="en"] .choices button:disabled::after { content: " (insufficient funds)"; }
 textarea { width: 100%; min-height: 120px; font: 11px var(--f-data); background: var(--bg); color: var(--ink); border: 2px solid var(--line); border-radius: 3px }
 .boot { max-width: 560px; margin: 12vh auto 0; text-align: center; display: flex; flex-direction: column; gap: 14px }
 .boot h1 { font-size: 40px; letter-spacing: .12em }
@@ -697,11 +698,11 @@ function rdPanel(c) {
   const left = Math.max(0, t.cost - t.progress);
   return `<div class="rdlist" role="radiogroup" aria-label="${T("研發目標", "Research target")}">${list.map(x => `
       <button class="rdopt ${x.id === RD_TARGET ? "sel" : ""}" data-target="${esc(x.id)}" role="radio" aria-checked="${x.id === RD_TARGET}">
-        <span class="hd"><b>${esc(x.name)}</b> <span class="pill">${KIND[x.kind] || x.kind}</span>${x.id === R.suggested ? ' <span class="pill sug">${T("建議", "Suggested")}</span>' : ""}</span>
-        <span class="mbar" title="${fmt(x.progress)} / ${fmt(x.cost)} 億"><i style="width:${Math.min(100, x.progress / x.cost * 100)}%"></i></span>
+        <span class="hd"><b>${esc(x.name)}</b> <span class="pill">${KIND[x.kind] || x.kind}</span>${x.id === R.suggested ? ` <span class="pill sug">${T("建議", "Suggested")}</span>` : ""}</span>
+        <span class="mbar" title="${fmt(x.progress)} / ${fmt(x.cost)} ${T("億", "NT$100M")}"><i style="width:${Math.min(100, x.progress / x.cost * 100)}%"></i></span>
         <small class="muted">${fmt(x.cost, 0)} ${T("億", "NT$100M")} · ${T("史實", "Historical")} ${x.year}${x.year > S.year ? T("（超前，成本加成）", " (ahead of history; cost premium)") : ""}${effText(x.effect) ? " · " + effText(x.effect) : ""}</small>
       </button>`).join("")}</div>
-    <div class="row"><label for="rd-amt">${T("投入", "Invest")}</label><input type="number" id="rd-amt" min="1" step="10" value="${Math.max(1, Math.round(Math.min(c.cash, left)))}"> 億
+    <div class="row"><label for="rd-amt">${T("投入", "Invest")}</label><input type="number" id="rd-amt" min="1" step="10" value="${Math.max(1, Math.round(Math.min(c.cash, left)))}"> ${T("億", "NT$100M")}
       <button id="btn-rd">研發 ${esc(t.name)}</button></div>
     <p class="muted small">${T("下一個製程：", "Next process node:")} ${esc(R.next_node || "—")}. ${T("製程需要先完成前置技術，打開「科技樹」查看全貌。", "Complete prerequisite technologies first. Open the Technology Tree to view all dependencies.")}</p>`;
 }
@@ -712,7 +713,7 @@ function showTree() {
   const col = ([a, b]) => `<div class="era"><h3>${a}–${b > 2025 ? "" : b}</h3>${S.techs.filter(t => t.year >= a && t.year <= b).map(t => `
       <div class="tech ${t.status} k-${t.kind}" title="${esc(t.desc)}">
         <b>${t.status === "done" ? "✓ " : t.status === "available" ? "◆ " : "🔒 "}${esc(t.name)}</b>
-        <small>${KIND[t.kind] || t.kind} · ${t.year}${effText(t.effect) ? " · " + effText(t.effect) : ""}</small>
+        <small>${KIND[t.kind] || t.kind} · ${T("史實", "Historical")} ${t.year}${effText(t.effect) ? " · " + effText(t.effect) : ""}</small>
         ${t.status === "locked" ? `<small class="req">${T("需要：", "Requires: ")}${t.requires.filter(r => by[r].status !== "done").map(r => esc(by[r].name)).join(S.lang === "en" ? ", " : "、")}</small>` : ""}
         ${t.status === "available" ? `<small class="req">${fmt(t.progress, 0)} / ${fmt(t.cost, 0)} ${T("億", "NT$100M")}</small>` : ""}
       </div>`).join("")}</div>`;
