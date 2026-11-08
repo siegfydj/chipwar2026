@@ -10,6 +10,7 @@ from . import competitors as comp
 from . import events as ev
 from . import market as mkt
 from . import finance
+from . import i18n
 from . import save
 from . import traits as tr
 from .engine import SemiconductorEngine
