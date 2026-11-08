@@ -48,7 +48,7 @@ def test_english_web_state_uses_english_company_and_technology_copy():
 
 def test_english_web_errors_are_localized():
     j(w.new_game(1, "en", company="umc"))
-    r = j(w.build_fab())
+    r = j(w.research(0))
     assert not r["ok"]
-    assert "not been unlocked" in r["error"] or "insufficient cash" in r["error"]
+    assert "Invalid R&D investment" in r["error"]
     assert not any(chinese in r["error"] for chinese in "現金不足尚未掌握建廠")
