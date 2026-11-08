@@ -1,10 +1,586 @@
 [
-  {"id": "tsmc", "name_zh": "台積電", "name_en": "TSMC", "real": true, "start_year": 1987, "cash": 125, "trust": 50, "starting_techs": ["cleanroom", "wafer_6inch", "2um"], "first_fab_node": "2um", "strength": "技術研發與客戶信任度高", "weakness": "資本支出負擔極重", "bonus": {"type": "trust_bonus", "value": 5}, "desc_zh": "開創純代工商業模式，引領全球半導體技術浪潮。", "difficulty": "easy", "starting_fabs": ["2um"], "listed": false},
-  {"id": "umc", "name_zh": "聯電", "name_en": "UMC", "real": true, "start_year": 1990, "cash": 110, "trust": 45, "starting_techs": ["cleanroom", "wafer_6inch", "2um", "twin_well_cmos", "locos_sti", "1.5um", "1um"], "first_fab_node": "1um", "strength": "價格競爭力強", "weakness": "先進製程投資保守", "bonus": {"type": "fab_cost_mult", "value": 0.92}, "desc_zh": "專注特殊製程與價格彈性，靈活搶攻廣大成熟市場。", "difficulty": "hard", "starting_fabs": ["1.5um", "1um"], "listed": true, "traits": [{"type": "share_mult", "value": 0.75, "label_zh": "老二困境", "desc_zh": "長期屈居第二，搶單實力七成五"}, {"type": "rd_cost_mult", "value": 2.1, "min_tech_year": 2005, "label_zh": "保守投資文化", "desc_zh": "2005 年以後的先進技術研發成本為 2.1 倍"}]},
-  {"id": "chartered", "name_zh": "特許半導體", "name_en": "Chartered", "real": true, "start_year": 1987, "cash": 140, "trust": 40, "starting_techs": ["cleanroom", "wafer_6inch", "2um"], "first_fab_node": "2um", "strength": "新加坡政府資金支援", "weakness": "技術研發爬坡較慢", "bonus": {"type": "yield_bonus", "value": 0.03}, "desc_zh": "獲得國家級資源挹注，力圖在亞洲代工賽局佔有一席之地。", "difficulty": "hard", "starting_fabs": ["2um"], "listed": false},
-  {"id": "samsung", "name_zh": "三星晶圓代工", "name_en": "Samsung Foundry", "real": true, "start_year": 2005, "cash": 500, "trust": 50, "starting_techs": ["cleanroom", "wafer_6inch", "first_tapeout", "2um", "twin_well_cmos", "quality_cert", "locos_sti", "1.5um", "wafer_8inch", "tungsten_plug", "1um", "cmp_tech", "0.8um", "i_line_litho", "0.5um", "krf_litho", "0.35um", "salicide_tech", "0.25um", "copper_interconnect", "wafer_12inch", "0.18um", "low_k_dielectric", "arf_litho", "0.13um", "strained_silicon", "immersion_litho", "90nm", "65nm"], "first_fab_node": "65nm", "strength": "財閥口袋深厚且具垂直整合優勢", "weakness": "與客戶有競合疑慮", "bonus": {"type": "capacity_mult", "value": 1.2}, "desc_zh": "憑藉龐大財閥資本與先進記憶體技術，強勢跨入邏輯代工。", "difficulty": "normal", "starting_fabs": ["90nm", "65nm"], "listed": true, "traits": [{"type": "share_mult", "value": 0.5, "label_zh": "市占追趕者", "desc_zh": "品牌與生態系落後龍頭，搶單實力只有一半"}, {"type": "client_wary", "clients": ["Apple", "Qualcomm", "NVIDIA", "AMD", "Google"], "value": 0.55, "label_zh": "IDM 競合疑慮", "desc_zh": "三星自有手機與晶片，與這些客戶直接競爭，近半訂單會流失"}, {"type": "trust_gain_mult", "value": 0.6, "label_zh": "信任累積較慢", "desc_zh": "客戶擔心設計外洩，如期交貨帶來的信任只有六成"}, {"type": "cash_shock", "chance": 0.18, "frac": [-0.45, 0.05], "label_zh": "記憶體景氣循環", "desc_zh": "母公司記憶體事業景氣波動，現金不時大幅縮水"}, {"type": "rd_cost_mult", "value": 2.3, "min_tech_year": 2008, "label_zh": "先進邏輯研發落後", "desc_zh": "邏輯製程研發起步晚，2008 年後技術研發成本為 2.3 倍"}]},
-  {"id": "globalfoundries", "name_zh": "格羅方德", "name_en": "GlobalFoundries", "real": true, "start_year": 2009, "cash": 1200, "trust": 45, "starting_techs": ["cleanroom", "wafer_6inch", "first_tapeout", "2um", "twin_well_cmos", "quality_cert", "locos_sti", "1.5um", "wafer_8inch", "tungsten_plug", "1um", "cmp_tech", "0.8um", "i_line_litho", "0.5um", "krf_litho", "0.35um", "salicide_tech", "0.25um", "copper_interconnect", "wafer_12inch", "0.18um", "low_k_dielectric", "arf_litho", "0.13um", "strained_silicon", "immersion_litho", "90nm", "65nm", "ultra_low_k", "40nm"], "first_fab_node": "40nm", "strength": "承接AMD與特許晶圓廠基礎", "weakness": "虧損壓力大且先進研發卡關", "bonus": {"type": "fab_cost_mult", "value": 0.88}, "desc_zh": "主權基金背景與美歐據點，專注車用與成熟特殊製程。", "difficulty": "hard", "starting_fabs": ["65nm", "40nm"], "listed": false, "traits": [{"type": "share_mult", "value": 0.6, "label_zh": "二線代工", "desc_zh": "規模與技術落後龍頭，搶單實力六成"}, {"type": "start_debt", "amount": 1500, "rate": 0.07, "quarters": 20, "kind": "bond", "label_zh": "分拆遺留債務", "desc_zh": "自 AMD 分拆時承接 1500 億債務"}, {"type": "opex_mult", "value": 1.35, "until_year": 2014, "label_zh": "老舊晶圓廠虧損", "desc_zh": "2014 年前承接的舊廠營運成本高三成五"}, {"type": "rd_cost_mult", "value": 2.0, "min_tech_year": 2008, "label_zh": "研發資源不足", "desc_zh": "先進製程研發資金不足，研發成本加倍"}]},
-  {"id": "smic", "name_zh": "中芯國際", "name_en": "SMIC", "real": true, "start_year": 2000, "cash": 250, "trust": 35, "starting_techs": ["cleanroom", "wafer_6inch", "first_tapeout", "2um", "twin_well_cmos", "quality_cert", "locos_sti", "1.5um", "wafer_8inch", "tungsten_plug", "1um", "cmp_tech", "0.8um", "i_line_litho", "0.5um", "krf_litho", "0.35um", "salicide_tech", "0.25um", "0.18um"], "first_fab_node": "0.35um", "strength": "龐大內需市場與政府補貼", "weakness": "海外設備出口管制限制", "bonus": {"type": "fab_cost_mult", "value": 0.85}, "desc_zh": "肩負自主晶片製造使命，在政策扶持下急速追趕。", "difficulty": "hard", "starting_fabs": ["0.35um", "0.25um"], "listed": false, "traits": [{"type": "share_mult", "value": 0.6, "label_zh": "後進者", "desc_zh": "技術落後國際大廠，搶單實力六成"}, {"type": "tech_ban", "techs": ["euv_litho"], "from_year": 2019, "label_zh": "出口管制：無法取得 EUV", "desc_zh": "2019 年起荷蘭不發 EUV 出口許可，只能用 DUV 多重曝光做到 7nm 級"}, {"type": "client_ban", "clients": ["Apple", "NVIDIA", "Qualcomm", "AMD", "Broadcom", "Marvell", "Google", "Amazon AWS", "Xilinx", "AI accelerator startups"], "from_year": 2021, "label_zh": "實體清單：美國先進客戶撤單", "desc_zh": "2020 年底列入美國實體清單，美系先進製程客戶不再下單"}, {"type": "price_mult", "value": 0.9, "from_year": 2021, "label_zh": "制裁折價", "desc_zh": "為留住客戶，報價須比市場低約一成"}, {"type": "rd_cost_mult", "value": 1.75, "min_tech_year": 1990, "label_zh": "技術追趕者", "desc_zh": "技術授權與人才受限，所有研發成本為 1.75 倍"}]},
-  {"id": "intel_foundry", "name_zh": "英特爾晶圓代工", "name_en": "Intel Foundry", "real": true, "start_year": 2021, "cash": 1500, "trust": 40, "starting_techs": ["cleanroom", "wafer_6inch", "first_tapeout", "2um", "twin_well_cmos", "quality_cert", "locos_sti", "1.5um", "wafer_8inch", "tungsten_plug", "1um", "cmp_tech", "0.8um", "i_line_litho", "0.5um", "krf_litho", "0.35um", "salicide_tech", "0.25um", "copper_interconnect", "wafer_12inch", "0.18um", "low_k_dielectric", "arf_litho", "0.13um", "strained_silicon", "immersion_litho", "90nm", "65nm", "ultra_low_k", "40nm", "hkmg_gate_last", "double_patterning", "28nm", "finfet_tech", "16nm", "10nm", "7nm", "euv_litho", "5nm"], "first_fab_node": "5nm", "strength": "老牌IDM晶體管技術底蘊極深", "weakness": "文化轉型代工困難且成本昂貴", "bonus": {"type": "price_mult", "value": 1.1}, "desc_zh": "以IDM 2.0戰略強勢重回代工賽場，搶攻最先進製程巨額訂單。", "difficulty": "hard", "starting_fabs": ["7nm", "5nm"], "listed": true, "traits": [{"type": "share_mult", "value": 0.45, "label_zh": "代工新進者", "desc_zh": "缺乏代工 PDK 與 IP 生態，搶單實力不到一半"}, {"type": "opex_mult", "value": 2.0, "label_zh": "IDM 高成本結構", "desc_zh": "晶圓廠營運成本是純代工的兩倍"}, {"type": "client_wary", "clients": "all", "value": 0.6, "until_year": 2026, "label_zh": "客戶觀望", "desc_zh": "外部客戶對 18A 量產持觀望態度，2026 年前四成訂單流失"}, {"type": "trust_gain_mult", "value": 0.6, "label_zh": "代工信任從零開始", "desc_zh": "如期交貨帶來的信任只有六成"}, {"type": "start_debt", "amount": 3000, "rate": 0.05, "quarters": 24, "kind": "bond", "label_zh": "轉型債務", "desc_zh": "IDM 2.0 擴產舉債 3000 億"}, {"type": "rd_cost_mult", "value": 1.6, "min_tech_year": 2015, "label_zh": "代工製程需重新驗證", "desc_zh": "自家製程轉代工需重做 PDK 驗證，研發成本高六成"}]},
-  {"id": "startup", "name_zh": "新創晶圓廠", "name_en": "Apex Foundry", "real": false, "start_year": 1987, "cash": 125, "trust": 40, "starting_techs": ["cleanroom", "wafer_6inch", "2um"], "first_fab_node": "2um", "strength": "決策靈活無負擔", "weakness": "極度缺乏資金與技術積累", "bonus": {"type": "yield_bonus", "value": 0.05}, "desc_zh": "無後台背景的微型晶圓廠，挑戰在熾熱商戰中逆天改命。", "difficulty": "very_hard", "starting_fabs": ["2um"], "listed": false}
+  {
+    "id": "tsmc",
+    "name_zh": "台積電",
+    "name_en": "TSMC",
+    "real": true,
+    "start_year": 1987,
+    "cash": 125,
+    "trust": 50,
+    "starting_techs": [
+      "cleanroom",
+      "wafer_6inch",
+      "2um"
+    ],
+    "first_fab_node": "2um",
+    "strength": "技術研發與客戶信任度高",
+    "weakness": "資本支出負擔極重",
+    "bonus": {
+      "type": "trust_bonus",
+      "value": 5
+    },
+    "desc_zh": "開創純代工商業模式，引領全球半導體技術浪潮。",
+    "difficulty": "easy",
+    "starting_fabs": [
+      "2um"
+    ],
+    "listed": false,
+    "desc_en": "Founded the pure-play foundry model and became a global semiconductor technology leader.",
+    "strength_en": "Strong R&D and customer trust",
+    "weakness_en": "Extremely high capital expenditure"
+  },
+  {
+    "id": "umc",
+    "name_zh": "聯電",
+    "name_en": "UMC",
+    "real": true,
+    "start_year": 1990,
+    "cash": 110,
+    "trust": 45,
+    "starting_techs": [
+      "cleanroom",
+      "wafer_6inch",
+      "2um",
+      "twin_well_cmos",
+      "locos_sti",
+      "1.5um",
+      "1um"
+    ],
+    "first_fab_node": "1um",
+    "strength": "價格競爭力強",
+    "weakness": "先進製程投資保守",
+    "bonus": {
+      "type": "fab_cost_mult",
+      "value": 0.92
+    },
+    "desc_zh": "專注特殊製程與價格彈性，靈活搶攻廣大成熟市場。",
+    "difficulty": "hard",
+    "starting_fabs": [
+      "1.5um",
+      "1um"
+    ],
+    "listed": true,
+    "traits": [
+      {
+        "type": "share_mult",
+        "value": 0.75,
+        "label_zh": "老二困境",
+        "desc_zh": "長期屈居第二，搶單實力七成五",
+        "label_en": "Second-place handicap",
+        "desc_en": "Long-term position behind the market leader reduces order-winning strength to 75%."
+      },
+      {
+        "type": "rd_cost_mult",
+        "value": 2.1,
+        "min_tech_year": 2005,
+        "label_zh": "保守投資文化",
+        "desc_zh": "2005 年以後的先進技術研發成本為 2.1 倍",
+        "label_en": "Conservative investment culture",
+        "desc_en": "Advanced technology R&D costs 2.1 times more from 2005 onward."
+      }
+    ],
+    "desc_en": "Focuses on specialty processes and pricing flexibility across the mature-node market.",
+    "strength_en": "Strong price competitiveness",
+    "weakness_en": "Conservative investment in leading-edge processes"
+  },
+  {
+    "id": "chartered",
+    "name_zh": "特許半導體",
+    "name_en": "Chartered",
+    "real": true,
+    "start_year": 1987,
+    "cash": 140,
+    "trust": 40,
+    "starting_techs": [
+      "cleanroom",
+      "wafer_6inch",
+      "2um"
+    ],
+    "first_fab_node": "2um",
+    "strength": "新加坡政府資金支援",
+    "weakness": "技術研發爬坡較慢",
+    "bonus": {
+      "type": "yield_bonus",
+      "value": 0.03
+    },
+    "desc_zh": "獲得國家級資源挹注，力圖在亞洲代工賽局佔有一席之地。",
+    "difficulty": "hard",
+    "starting_fabs": [
+      "2um"
+    ],
+    "listed": false,
+    "desc_en": "Backed by Singaporean resources, competing for a place in the Asian foundry industry.",
+    "strength_en": "Singapore government funding support",
+    "weakness_en": "Slower technology ramp-up"
+  },
+  {
+    "id": "samsung",
+    "name_zh": "三星晶圓代工",
+    "name_en": "Samsung Foundry",
+    "real": true,
+    "start_year": 2005,
+    "cash": 500,
+    "trust": 50,
+    "starting_techs": [
+      "cleanroom",
+      "wafer_6inch",
+      "first_tapeout",
+      "2um",
+      "twin_well_cmos",
+      "quality_cert",
+      "locos_sti",
+      "1.5um",
+      "wafer_8inch",
+      "tungsten_plug",
+      "1um",
+      "cmp_tech",
+      "0.8um",
+      "i_line_litho",
+      "0.5um",
+      "krf_litho",
+      "0.35um",
+      "salicide_tech",
+      "0.25um",
+      "copper_interconnect",
+      "wafer_12inch",
+      "0.18um",
+      "low_k_dielectric",
+      "arf_litho",
+      "0.13um",
+      "strained_silicon",
+      "immersion_litho",
+      "90nm",
+      "65nm"
+    ],
+    "first_fab_node": "65nm",
+    "strength": "財閥口袋深厚且具垂直整合優勢",
+    "weakness": "與客戶有競合疑慮",
+    "bonus": {
+      "type": "capacity_mult",
+      "value": 1.2
+    },
+    "desc_zh": "憑藉龐大財閥資本與先進記憶體技術，強勢跨入邏輯代工。",
+    "difficulty": "normal",
+    "starting_fabs": [
+      "90nm",
+      "65nm"
+    ],
+    "listed": true,
+    "traits": [
+      {
+        "type": "share_mult",
+        "value": 0.5,
+        "label_zh": "市占追趕者",
+        "desc_zh": "品牌與生態系落後龍頭，搶單實力只有一半",
+        "label_en": "Market-share challenger",
+        "desc_en": "Brand and ecosystem lag the leader; order-winning strength is 50%."
+      },
+      {
+        "type": "client_wary",
+        "clients": [
+          "Apple",
+          "Qualcomm",
+          "NVIDIA",
+          "AMD",
+          "Google"
+        ],
+        "value": 0.55,
+        "label_zh": "IDM 競合疑慮",
+        "desc_zh": "三星自有手機與晶片，與這些客戶直接競爭，近半訂單會流失",
+        "label_en": "IDM customer conflict",
+        "desc_en": "Samsung competes directly with these customers in phones and chips, putting nearly half of their orders at risk."
+      },
+      {
+        "type": "trust_gain_mult",
+        "value": 0.6,
+        "label_zh": "信任累積較慢",
+        "desc_zh": "客戶擔心設計外洩，如期交貨帶來的信任只有六成",
+        "label_en": "Slower trust accumulation",
+        "desc_en": "On-time delivery generates only 60% of the usual trust gain."
+      },
+      {
+        "type": "cash_shock",
+        "chance": 0.18,
+        "frac": [
+          -0.45,
+          0.05
+        ],
+        "label_zh": "記憶體景氣循環",
+        "desc_zh": "母公司記憶體事業景氣波動，現金不時大幅縮水",
+        "label_en": "Memory-cycle exposure",
+        "desc_en": "Volatility in the parent company's memory business can sharply reduce available cash."
+      },
+      {
+        "type": "rd_cost_mult",
+        "value": 2.3,
+        "min_tech_year": 2008,
+        "label_zh": "先進邏輯研發落後",
+        "desc_zh": "邏輯製程研發起步晚，2008 年後技術研發成本為 2.3 倍",
+        "label_en": "Leading-edge logic R&D gap",
+        "desc_en": "Late entry into logic process development makes R&D 2.3 times more expensive after 2008."
+      }
+    ],
+    "desc_en": "Uses deep conglomerate capital and advanced memory expertise to expand into logic foundry services.",
+    "strength_en": "Deep capital and vertical integration",
+    "weakness_en": "Potential customer conflicts of interest"
+  },
+  {
+    "id": "globalfoundries",
+    "name_zh": "格羅方德",
+    "name_en": "GlobalFoundries",
+    "real": true,
+    "start_year": 2009,
+    "cash": 1200,
+    "trust": 45,
+    "starting_techs": [
+      "cleanroom",
+      "wafer_6inch",
+      "first_tapeout",
+      "2um",
+      "twin_well_cmos",
+      "quality_cert",
+      "locos_sti",
+      "1.5um",
+      "wafer_8inch",
+      "tungsten_plug",
+      "1um",
+      "cmp_tech",
+      "0.8um",
+      "i_line_litho",
+      "0.5um",
+      "krf_litho",
+      "0.35um",
+      "salicide_tech",
+      "0.25um",
+      "copper_interconnect",
+      "wafer_12inch",
+      "0.18um",
+      "low_k_dielectric",
+      "arf_litho",
+      "0.13um",
+      "strained_silicon",
+      "immersion_litho",
+      "90nm",
+      "65nm",
+      "ultra_low_k",
+      "40nm"
+    ],
+    "first_fab_node": "40nm",
+    "strength": "承接AMD與特許晶圓廠基礎",
+    "weakness": "虧損壓力大且先進研發卡關",
+    "bonus": {
+      "type": "fab_cost_mult",
+      "value": 0.88
+    },
+    "desc_zh": "主權基金背景與美歐據點，專注車用與成熟特殊製程。",
+    "difficulty": "hard",
+    "starting_fabs": [
+      "65nm",
+      "40nm"
+    ],
+    "listed": false,
+    "traits": [
+      {
+        "type": "share_mult",
+        "value": 0.6,
+        "label_zh": "二線代工",
+        "desc_zh": "規模與技術落後龍頭，搶單實力六成",
+        "label_en": "Second-tier foundry",
+        "desc_en": "Scale and technology trail the leaders; order-winning strength is 60%."
+      },
+      {
+        "type": "start_debt",
+        "amount": 1500,
+        "rate": 0.07,
+        "quarters": 20,
+        "kind": "bond",
+        "label_zh": "分拆遺留債務",
+        "desc_zh": "自 AMD 分拆時承接 1500 億債務",
+        "label_en": "Inherited spin-off debt",
+        "desc_en": "Assumed NT$150 billion of debt when separated from AMD."
+      },
+      {
+        "type": "opex_mult",
+        "value": 1.35,
+        "until_year": 2014,
+        "label_zh": "老舊晶圓廠虧損",
+        "desc_zh": "2014 年前承接的舊廠營運成本高三成五",
+        "label_en": "Legacy fab losses",
+        "desc_en": "Operating costs at inherited fabs are 35% higher through 2014."
+      },
+      {
+        "type": "rd_cost_mult",
+        "value": 2,
+        "min_tech_year": 2008,
+        "label_zh": "研發資源不足",
+        "desc_zh": "先進製程研發資金不足，研發成本加倍",
+        "label_en": "Insufficient R&D resources",
+        "desc_en": "Limited advanced-process R&D funding doubles research costs."
+      }
+    ],
+    "desc_en": "A sovereign-fund-backed global foundry focused on automotive and specialty processes.",
+    "strength_en": "AMD heritage and a global manufacturing footprint",
+    "weakness_en": "Loss pressure and constrained leading-edge R&D"
+  },
+  {
+    "id": "smic",
+    "name_zh": "中芯國際",
+    "name_en": "SMIC",
+    "real": true,
+    "start_year": 2000,
+    "cash": 250,
+    "trust": 35,
+    "starting_techs": [
+      "cleanroom",
+      "wafer_6inch",
+      "first_tapeout",
+      "2um",
+      "twin_well_cmos",
+      "quality_cert",
+      "locos_sti",
+      "1.5um",
+      "wafer_8inch",
+      "tungsten_plug",
+      "1um",
+      "cmp_tech",
+      "0.8um",
+      "i_line_litho",
+      "0.5um",
+      "krf_litho",
+      "0.35um",
+      "salicide_tech",
+      "0.25um",
+      "0.18um"
+    ],
+    "first_fab_node": "0.35um",
+    "strength": "龐大內需市場與政府補貼",
+    "weakness": "海外設備出口管制限制",
+    "bonus": {
+      "type": "fab_cost_mult",
+      "value": 0.85
+    },
+    "desc_zh": "肩負自主晶片製造使命，在政策扶持下急速追趕。",
+    "difficulty": "hard",
+    "starting_fabs": [
+      "0.35um",
+      "0.25um"
+    ],
+    "listed": false,
+    "traits": [
+      {
+        "type": "share_mult",
+        "value": 0.6,
+        "label_zh": "後進者",
+        "desc_zh": "技術落後國際大廠，搶單實力六成",
+        "label_en": "Technology follower",
+        "desc_en": "Technology lags global leaders; order-winning strength is 60%."
+      },
+      {
+        "type": "tech_ban",
+        "techs": [
+          "euv_litho"
+        ],
+        "from_year": 2019,
+        "label_zh": "出口管制：無法取得 EUV",
+        "desc_zh": "2019 年起荷蘭不發 EUV 出口許可，只能用 DUV 多重曝光做到 7nm 級",
+        "label_en": "EUV export controls",
+        "desc_en": "EUV lithography tools are unavailable from 2019; advanced nodes must rely on DUV multi-patterning."
+      },
+      {
+        "type": "client_ban",
+        "clients": [
+          "Apple",
+          "NVIDIA",
+          "Qualcomm",
+          "AMD",
+          "Broadcom",
+          "Marvell",
+          "Google",
+          "Amazon AWS",
+          "Xilinx",
+          "AI accelerator startups"
+        ],
+        "from_year": 2021,
+        "label_zh": "實體清單：美國先進客戶撤單",
+        "desc_zh": "2020 年底列入美國實體清單，美系先進製程客戶不再下單",
+        "label_en": "Restricted customer access",
+        "desc_en": "US advanced-process customers withdraw orders following export-control restrictions."
+      },
+      {
+        "type": "price_mult",
+        "value": 0.9,
+        "from_year": 2021,
+        "label_zh": "制裁折價",
+        "desc_zh": "為留住客戶，報價須比市場低約一成",
+        "label_en": "Sanctions discount",
+        "desc_en": "Quotes must be about 10% below market to retain customers."
+      },
+      {
+        "type": "rd_cost_mult",
+        "value": 1.75,
+        "min_tech_year": 1990,
+        "label_zh": "技術追趕者",
+        "desc_zh": "技術授權與人才受限，所有研發成本為 1.75 倍",
+        "label_en": "Technology catch-up costs",
+        "desc_en": "Restricted access to technology and talent makes R&D 1.75 times more expensive."
+      }
+    ],
+    "desc_en": "Pursues domestic semiconductor manufacturing and rapid technology catch-up with policy support.",
+    "strength_en": "Large domestic market and government support",
+    "weakness_en": "Restrictions on overseas semiconductor equipment"
+  },
+  {
+    "id": "intel_foundry",
+    "name_zh": "英特爾晶圓代工",
+    "name_en": "Intel Foundry",
+    "real": true,
+    "start_year": 2021,
+    "cash": 1500,
+    "trust": 40,
+    "starting_techs": [
+      "cleanroom",
+      "wafer_6inch",
+      "first_tapeout",
+      "2um",
+      "twin_well_cmos",
+      "quality_cert",
+      "locos_sti",
+      "1.5um",
+      "wafer_8inch",
+      "tungsten_plug",
+      "1um",
+      "cmp_tech",
+      "0.8um",
+      "i_line_litho",
+      "0.5um",
+      "krf_litho",
+      "0.35um",
+      "salicide_tech",
+      "0.25um",
+      "copper_interconnect",
+      "wafer_12inch",
+      "0.18um",
+      "low_k_dielectric",
+      "arf_litho",
+      "0.13um",
+      "strained_silicon",
+      "immersion_litho",
+      "90nm",
+      "65nm",
+      "ultra_low_k",
+      "40nm",
+      "hkmg_gate_last",
+      "double_patterning",
+      "28nm",
+      "finfet_tech",
+      "16nm",
+      "10nm",
+      "7nm",
+      "euv_litho",
+      "5nm"
+    ],
+    "first_fab_node": "5nm",
+    "strength": "老牌IDM晶體管技術底蘊極深",
+    "weakness": "文化轉型代工困難且成本昂貴",
+    "bonus": {
+      "type": "price_mult",
+      "value": 1.1
+    },
+    "desc_zh": "以IDM 2.0戰略強勢重回代工賽場，搶攻最先進製程巨額訂單。",
+    "difficulty": "hard",
+    "starting_fabs": [
+      "7nm",
+      "5nm"
+    ],
+    "listed": true,
+    "traits": [
+      {
+        "type": "share_mult",
+        "value": 0.45,
+        "label_zh": "代工新進者",
+        "desc_zh": "缺乏代工 PDK 與 IP 生態，搶單實力不到一半",
+        "label_en": "New foundry entrant",
+        "desc_en": "Limited foundry PDK and IP ecosystem keeps order-winning strength below half."
+      },
+      {
+        "type": "opex_mult",
+        "value": 2,
+        "label_zh": "IDM 高成本結構",
+        "desc_zh": "晶圓廠營運成本是純代工的兩倍",
+        "label_en": "High-cost IDM structure",
+        "desc_en": "Fab operating costs are twice those of a pure-play foundry."
+      },
+      {
+        "type": "client_wary",
+        "clients": "all",
+        "value": 0.6,
+        "until_year": 2026,
+        "label_zh": "客戶觀望",
+        "desc_zh": "外部客戶對 18A 量產持觀望態度，2026 年前四成訂單流失",
+        "label_en": "Customer hesitation",
+        "desc_en": "External customers remain cautious about 18A production, putting 40% of orders at risk through 2026."
+      },
+      {
+        "type": "trust_gain_mult",
+        "value": 0.6,
+        "label_zh": "代工信任從零開始",
+        "desc_zh": "如期交貨帶來的信任只有六成",
+        "label_en": "Foundry trust starts from zero",
+        "desc_en": "On-time delivery generates only 60% of the usual trust gain."
+      },
+      {
+        "type": "start_debt",
+        "amount": 3000,
+        "rate": 0.05,
+        "quarters": 24,
+        "kind": "bond",
+        "label_zh": "轉型債務",
+        "desc_zh": "IDM 2.0 擴產舉債 3000 億",
+        "label_en": "Transformation debt",
+        "desc_en": "IDM 2.0 expansion carries NT$300 billion in debt."
+      },
+      {
+        "type": "rd_cost_mult",
+        "value": 1.6,
+        "min_tech_year": 2015,
+        "label_zh": "代工製程需重新驗證",
+        "desc_zh": "自家製程轉代工需重做 PDK 驗證，研發成本高六成",
+        "label_en": "Foundry process requalification",
+        "desc_en": "Converting internal processes for foundry customers requires PDK requalification, increasing R&D costs by 60%."
+      }
+    ],
+    "desc_en": "Returns to foundry services under IDM 2.0, targeting high-value leading-edge manufacturing.",
+    "strength_en": "Deep transistor technology and IDM expertise",
+    "weakness_en": "Difficult cultural transition and high operating costs"
+  },
+  {
+    "id": "startup",
+    "name_zh": "新創晶圓廠",
+    "name_en": "Apex Foundry",
+    "real": false,
+    "start_year": 1987,
+    "cash": 125,
+    "trust": 40,
+    "starting_techs": [
+      "cleanroom",
+      "wafer_6inch",
+      "2um"
+    ],
+    "first_fab_node": "2um",
+    "strength": "決策靈活無負擔",
+    "weakness": "極度缺乏資金與技術積累",
+    "bonus": {
+      "type": "yield_bonus",
+      "value": 0.05
+    },
+    "desc_zh": "無後台背景的微型晶圓廠，挑戰在熾熱商戰中逆天改命。",
+    "difficulty": "very_hard",
+    "starting_fabs": [
+      "2um"
+    ],
+    "listed": false,
+    "desc_en": "A small independent foundry with no corporate backer, challenging the industry from scratch.",
+    "strength_en": "Agile decision-making without legacy constraints",
+    "weakness_en": "Severely limited capital and accumulated technology"
+  }
 ]
