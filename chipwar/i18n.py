@@ -62,6 +62,17 @@ def message(text: str, lang: str = "zh") -> str:
         return exact[text]
 
     patterns = [
+        (r"^借款金額必須大於 0$", r"Loan amount must be greater than zero."),
+        (r"^銀行授信額度不足（剩餘 ([\\d.]+) 億）$", r"Insufficient bank credit (\\1 hundred million remaining)."),
+        (r"^公司需先上市（IPO）才能發行公司債$", r"The company must complete an IPO before issuing bonds."),
+        (r"^公司債最低發行額 ([\\d.]+) 億$", r"Minimum bond issuance is NT$\\1 hundred million."),
+        (r"^發債額度不足（剩餘 ([\\d.]+) 億）$", r"Insufficient bond capacity (NT$\\1 hundred million remaining)."),
+        (r"^公司已上市$", r"The company is already publicly listed."),
+        (r"^IPO 釋股比例需介於 0 ~ ([\\d.]+%)$", r"IPO equity offering must be between 0 and \\1."),
+        (r"^上市條件：近 4 季中至少 (\\d+) 季獲利$", r"IPO requirement: profitable in at least \\1 of the last 4 quarters."),
+        (r"^公司需先上市$", r"The company must be listed first."),
+        (r"^現金增資比例需介於 0 ~ ([\\d.]+%)$", r"Secondary offering must be between 0 and \\1."),
+        (r"^距上次募資未滿 (\\d+) 季$", r"The required \\1-quarter fundraising cooldown has not elapsed."),
         (r"^遊戲已結束：(.+)$", r"Game over: \1"),
         (r"^尚未滿足前置技術：(.+)$", r"Prerequisite technologies not completed: \1"),
         (r"^尚未掌握 (.+) 製程$", r"The \1 process node has not been unlocked."),
