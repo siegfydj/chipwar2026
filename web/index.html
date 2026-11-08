@@ -311,6 +311,19 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = (n, d = 1) => (n ?? 0).toLocaleString("zh-TW", { minimumFractionDigits: d, maximumFractionDigits: d });
 const pct = (n, d = 0) => (n * 100).toFixed(d) + "%";
+const T = (zh, en) => S && S.lang === "en" ? en : zh;
+function localizeStatic() {
+  const headings = document.querySelectorAll(".grid .win > h2");
+  const labels = S.lang === "en" ? ["Fabs", "Capacity by Process", "Technology Race", "Quarterly Orders", "R&D", "Fab Construction", "Finance", "Last Quarter", "Business Trends", "News"] : ["晶圓廠", "各製程產能", "製程競賽", "本季訂單", "研發", "建廠", "財務", "上季成績", "經營走勢", "訊息"];
+  headings.forEach((h, i) => { if (labels[i]) h.childNodes[0].textContent = labels[i] + " "; });
+  const ids = { "btn-next": ["下一季 ▶", "Next Quarter ▶"], "btn-acceptall": ["接受所有可交付訂單", "Accept All Deliverable Orders"], "btn-tree": ["科技樹", "Technology Tree"], "btn-save": ["存檔", "Save"], "btn-load": ["讀檔", "Load"], "btn-new": ["新遊戲", "New Game"] };
+  Object.entries(ids).forEach(([id, pair]) => { const el = $(id); if (el) el.textContent = S.lang === "en" ? pair[1] : pair[0]; });
+  const ems = document.querySelectorAll(".grid .win > h2 em");
+  if (ems[1]) ems[1].textContent = T("已承諾 / 可接單", "Committed / Available");
+  if (ems[2]) ems[2].textContent = T("越右越先進", "More advanced → right");
+  if (ems[6] || ems[7]) { if (ems[6]) ems[6].textContent = T("億元", "NT$100M"); if (ems[7]) ems[7].textContent = T("億元", "NT$100M"); }
+  $("btn-lang").setAttribute("aria-label", T("切換語言", "Switch language"));
+}
 
 /* 8-bit sound effects, synthesized with Web Audio (no files). The AudioContext is created on the
    first user gesture; every call is guarded so a browser without audio just stays silent. */
@@ -433,8 +446,9 @@ function autosave() {
 
 function render() {
   const c = S.company;
+  localizeStatic();
   const act = (S.traits || []).filter(t => t.active);
-  $("date").innerHTML = esc(S.date + " · " + ({ easy: "簡單", normal: "普通", hard: "困難" }[S.difficulty] || ""))
+  $("date").innerHTML = esc(S.date + " · " + ({ easy: T("簡單", "Easy"), normal: T("普通", "Normal"), hard: T("困難", "Hard") }[S.difficulty] || ""))
     + (act.length ? `<small class="traitflag">⚠ ${act.length} 項公司特性（滑過查看）</small>` : "");
   $("date").title = act.map(t => `${t.label}：${t.desc}`).join("\n");
   $("kpis").innerHTML = hud(c);
@@ -443,11 +457,11 @@ function render() {
   $("btn-next").disabled = !!S.pending_event || !!S.game_over;
 
   const opFabs = S.fabs.filter(f => f.operational).length;
-  $("fabsum").textContent = `${opFabs} 座量產 · ${S.fabs.length - opFabs} 座建廠中`;
+  $("fabsum").textContent = `${opFabs} ${T("座量產", "operational")} · ${S.fabs.length - opFabs} ${T("座建廠中", "under construction")}`;
   $("fabs").innerHTML = `<div class="fabgrid">${S.fabs.map(fabTile).join("")}</div>`;
 
   $("nodes").innerHTML = S.nodes.map(capRow).join("") +
-    '<div class="capkey"><span><i style="background:var(--accent)"></i>已承諾</span><span><i style="background:var(--chip)"></i>可接單</span><span><i style="background:var(--bad)"></i>超接</span><span class="dots">●</span>對手</div>';
+    '<div class="capkey"><span><i style="background:var(--accent)"></i>${T("已承諾", "Committed")}</span><span><i style="background:var(--chip)"></i>${T("可接單", "Available")}</span><span><i style="background:var(--bad)"></i>${T("超接", "Overbooked")}</span><span class="dots">●</span>${T("對手", "Rivals")}</div>';
 
   $("rivals").innerHTML = race();
 
@@ -464,8 +478,8 @@ function render() {
 
   const b = S.build;
   $("build").innerHTML = `<div class="row"><span class="grow">新建 <b>${esc(b.node)}</b> 晶圓廠：${b.capacity}K 片/月，${b.quarters} 季完工</span></div>
-    <div class="row"><span class="num">造價 ${fmt(b.cost, 0)} 億</span><button id="btn-build" ${b.cost > c.cash ? "disabled" : ""}>動工</button>
-    ${b.cost > c.cash ? '<span class="muted">現金不足</span>' : ""}</div>`;
+    <div class="row"><span class="num">造價 ${fmt(b.cost, 0)} 億</span><button id="btn-build" ${b.cost > c.cash ? "disabled" : ""}>${T("動工", "Start Construction")}</button>
+    ${b.cost > c.cash ? '<span class="muted">${T("現金不足", "Insufficient cash")}</span>' : ""}</div>`;
 
   const f = S.finance;
   const offerLabel = c.listed ? `現金增資（≤${pct(f.secondary_max)}）` : `IPO 上市（≤${pct(f.ipo_max)}）`;
@@ -473,20 +487,20 @@ function render() {
     : `近 4 季獲利 ${f.profitable_quarters}/${f.ipo_need} 季`;
   $("finance").innerHTML = `
     <dl class="fin">
-      <dt>銀行額度</dt><dd>${fmt(f.bank_available)} 億 @ ${pct(f.bank_rate, 2)}</dd>
-      <dt>公司債</dt><dd>${c.listed ? `${fmt(f.bond_capacity)} 億 @ ${pct(f.bond_rate, 2)}（最低 ${f.bond_min}）` : "上市後開放"}</dd>
-      <dt>股權募資</dt><dd>${offerNote}</dd>
+      <dt>${T("銀行額度", "Bank credit")}</dt><dd>${fmt(f.bank_available)} 億 @ ${pct(f.bank_rate, 2)}</dd>
+      <dt>${T("公司債", "Corporate bonds")}</dt><dd>${c.listed ? `${fmt(f.bond_capacity)} 億 @ ${pct(f.bond_rate, 2)}（最低 ${f.bond_min}）` : "上市後開放"}</dd>
+      <dt>${T("股權募資", "Equity financing")}</dt><dd>${offerNote}</dd>
     </dl>
-    <div class="row"><label for="fin-amt">金額</label><input type="number" id="fin-amt" min="1" step="10" value="50"> 億
-      <button id="btn-loan">銀行借款</button><button id="btn-bond" ${c.listed ? "" : "disabled"}>發行公司債</button></div>
-    <div class="row"><label for="fin-pct">釋股</label><input type="number" id="fin-pct" min="1" max="30" step="1" value="${c.listed ? 10 : 20}"> %
+    <div class="row"><label for="fin-amt">${T("金額", "Amount")}</label><input type="number" id="fin-amt" min="1" step="10" value="50"> 億
+      <button id="btn-loan">${T("銀行借款", "Bank Loan")}</button><button id="btn-bond" ${c.listed ? "" : "disabled"}>${T("發行公司債", "Issue Bonds")}</button></div>
+    <div class="row"><label for="fin-pct">${T("釋股", "Equity offered")}</label><input type="number" id="fin-pct" min="1" max="30" step="1" value="${c.listed ? 10 : 20}"> %
       <button id="btn-offer">${offerLabel}</button></div>
-    ${f.loans.length ? `<div class="scroll"><table><thead><tr><th>種類</th><th class="n">餘額</th><th class="n">利率</th><th class="n">剩餘季</th></tr></thead><tbody>${
+    ${f.loans.length ? `<div class="scroll"><table><thead><tr><th>${T("種類", "Type")}</th><th class="n">${T("餘額", "Balance")}</th><th class="n">${T("利率", "Rate")}</th><th class="n">${T("剩餘季", "Quarters Left")}</th></tr></thead><tbody>${
       f.loans.map(l => `<tr><td>${{ bank: "銀行", bond: "公司債", emergency: "緊急融資" }[l.kind] || l.kind}</td><td class="n">${fmt(l.principal)}</td><td class="n">${pct(l.rate, 2)}</td><td class="n">${l.quarters_left}</td></tr>`).join("")
     }</tbody></table></div>` : ""}`;
 
   const r = S.last_report;
-  $("report").innerHTML = r ? pnl(r) + `<details class="pl"><summary>明細</summary><div class="report">${[
+  $("report").innerHTML = r ? pnl(r) + `<details class="pl"><summary>${T("明細", "Details")}</summary><div class="report">${[
       ["營收", r.revenue], ["其中現貨", r.spot], ["違約金", -r.penalty], ["營運費", -r.opex], ["人事費", -r.payroll],
       ["利息", -r.interest], ["研發", -r.rd], ["折舊", -r.depreciation], ["股利", -r.dividend], ["稼動率", null]]
       .map(([k, v]) => `<div><span class="muted">${k}</span><b>${v === null ? pct(r.utilization) : fmt(v)}</b></div>`).join("")}
@@ -594,7 +608,7 @@ function spark(values) {
 
 function pnl(r) {
   const up = r.net_income >= 0;
-  return `<div class="pnl"><div><div class="lbl">本季淨利</div>
+  return `<div class="pnl"><div><div class="lbl">${T("本季淨利", "Net Income This Quarter")}</div>
     <div class="big ${up ? "good" : "bad"}">${up ? "▲" : "▼"} ${fmt(Math.abs(r.net_income), 0)}<small>億</small></div>
     <div class="lbl">營收 ${fmt(r.revenue, 0)} 億 · 稼動率 ${pct(r.utilization)}</div>
     ${r.penalty > 0 ? `<div class="lbl bad">⚠ 短交違約金 ${fmt(r.penalty, 1)} 億</div>` : ""}</div>
@@ -654,14 +668,14 @@ function showGameOver() {
 
 function showSave() {
   const text = api.save_json();
-  openModal("save", `<h2>存檔</h2><div class="body">
+  openModal("save", `<h2>${T("存檔", "Save Game")}</h2><div class="body">
     <p>複製下方存檔碼並保存在任何地方；讀檔時貼回即可。遊戲也會自動存在這個瀏覽器中。</p>
     <textarea id="save-text" readonly>${esc(text)}</textarea>
     <div class="row"><button class="primary" id="btn-copy">複製存檔碼</button><button data-close>關閉</button><span id="copy-msg" class="muted"></span></div></div>`);
 }
 
 function showLoad() {
-  openModal("load", `<h2>讀檔</h2><div class="body">
+  openModal("load", `<h2>${T("讀檔", "Load Game")}</h2><div class="body">
     <p>貼上存檔碼，或選擇 chipwar 存檔檔案（.json）。</p>
     <textarea id="load-text" placeholder='{"version": 1, ...}'></textarea>
     <div class="row"><input type="file" id="load-file" accept=".json,application/json"></div>
@@ -676,13 +690,13 @@ let RD_TARGET = null;
 
 function rdPanel(c) {
   const R = S.research, list = R.targets;
-  if (!list.length) return '<p>所有技術都已研發完成。</p>';
+  if (!list.length) return `<p>${T("所有技術都已研發完成。", "All technologies have been researched.")}</p>`;
   if (!list.some(t => t.id === RD_TARGET)) RD_TARGET = R.suggested || list[0].id;
   const t = list.find(x => x.id === RD_TARGET);
   const left = Math.max(0, t.cost - t.progress);
   return `<div class="rdlist" role="radiogroup" aria-label="研發目標">${list.map(x => `
       <button class="rdopt ${x.id === RD_TARGET ? "sel" : ""}" data-target="${esc(x.id)}" role="radio" aria-checked="${x.id === RD_TARGET}">
-        <span class="hd"><b>${esc(x.name)}</b> <span class="pill">${KIND[x.kind] || x.kind}</span>${x.id === R.suggested ? ' <span class="pill sug">建議</span>' : ""}</span>
+        <span class="hd"><b>${esc(x.name)}</b> <span class="pill">${KIND[x.kind] || x.kind}</span>${x.id === R.suggested ? ' <span class="pill sug">${T("建議", "Suggested")}</span>' : ""}</span>
         <span class="mbar" title="${fmt(x.progress)} / ${fmt(x.cost)} 億"><i style="width:${Math.min(100, x.progress / x.cost * 100)}%"></i></span>
         <small class="muted">${fmt(x.cost, 0)} 億 · 史實 ${x.year}${x.year > S.year ? "（超前，成本加成）" : ""}${effText(x.effect) ? " · " + effText(x.effect) : ""}</small>
       </button>`).join("")}</div>
@@ -701,38 +715,38 @@ function showTree() {
         ${t.status === "locked" ? `<small class="req">需要：${t.requires.filter(r => by[r].status !== "done").map(r => esc(by[r].name)).join("、")}</small>` : ""}
         ${t.status === "available" ? `<small class="req">${fmt(t.progress, 0)} / ${fmt(t.cost, 0)} 億</small>` : ""}
       </div>`).join("")}</div>`;
-  openModal("tree", `<h2>科技樹 <em>✓ 已完成　◆ 可研發　🔒 未解鎖</em></h2>
+  openModal("tree", `<h2>${T("科技樹", "Technology Tree")} <em>✓ ${T("已完成", "Completed")}　◆ ${T("可研發", "Available")}　🔒 ${T("未解鎖", "Locked")}</em></h2>
     <div class="body"><div class="tree">${eras.map(col).join("")}</div>
     <div class="row"><button data-close>關閉</button></div></div>`);
 }
 
-const DIFFK = { easy: "簡單", normal: "普通", hard: "困難", very_hard: "極難" };
+const DIFFK = { easy: "Easy", normal: "Normal", hard: "Hard", very_hard: "Very Hard" };
 let NEW_CO = "tsmc";
 function showNew() {
   const cos = JSON.parse(api.companies());
-  openModal("new", `<h2>新遊戲</h2><div class="body"><p>目前進度會被覆蓋（可先存檔）。先選公司，再選難度：</p>
+  openModal("new", `<h2>${T("新遊戲", "New Game")}</h2><div class="body"><p>${T("目前進度會被覆蓋（可先存檔）。先選公司，再選難度：", "Current progress will be overwritten (save first if needed). Choose a company, then a difficulty:")}</p>
     <div class="cos" role="radiogroup" aria-label="選擇公司">${cos.map(x => `
       <button class="co ${x.id === NEW_CO ? "sel" : ""}" data-co="${x.id}" role="radio" aria-checked="${x.id === NEW_CO}">
-        <span class="hd"><b>${esc(x.name_zh)}</b> <span class="pill">${x.start_year}</span> <span class="pill d-${x.difficulty}">${DIFFK[x.difficulty] || x.difficulty}</span></span>
+        <span class="hd"><b>${esc(S.lang === "en" ? x.name_en : x.name_zh)}</b> <span class="pill">${x.start_year}</span> <span class="pill d-${x.difficulty}">${DIFFK[x.difficulty] || x.difficulty}</span></span>
         <small>${esc(x.desc_zh)}</small>
         <small>＋${esc(x.strength)}　－${esc(x.weakness)}${x.bonus && x.bonus.type !== "none" ? "　加成：" + effText(x.bonus) : ""}</small>
         ${(x.traits || []).length ? `<small class="handicap">⚠ ${x.traits.map(t => esc(t.label_zh || t.type)).join("、")}</small>` : ""}
       </button>`).join("")}</div>
     <div class="diffs">
-      <button data-new="easy">簡單<small>市場較大、對手較弱、起始資金多</small></button>
-      <button class="primary" data-new="normal">普通<small>建議：歷史對手與真實市場規模</small></button>
-      <button data-new="hard">困難<small>對手搶單更兇、價格戰更激烈、資金較少</small></button>
+      <button data-new="easy">${T("簡單", "Easy")}<small>${T("市場較大、對手較弱、起始資金多", "Larger market, weaker rivals, more starting cash")}</small></button>
+      <button class="primary" data-new="normal">${T("普通", "Normal")}<small>${T("建議：歷史對手與真實市場規模", "Recommended: historical rivals and realistic market size")}</small></button>
+      <button data-new="hard">${T("困難", "Hard")}<small>${T("對手搶單更兇、價格戰更激烈、資金較少", "More aggressive rivals, tougher price wars, less starting cash")}</small></button>
     </div>
     <div class="row"><button data-close>取消</button></div></div>`);
 }
 
 function showOverbook(i) {
   const o = S.offers.find(x => x.index === i);
-  openModal("overbook", `<h2><span class="eyebrow">產能警告</span>確定接下這張單？</h2><div class="body">
+  openModal("overbook", `<h2><span class="eyebrow">${T("產能警告", "Capacity Warning")}</span>${T("確定接下這張單？", "Accept this contract?")}</h2><div class="body">
     <p>${esc(o.client)} ${esc(o.node)}：每季 ${fmt(o.wafers)}K 片 × ${o.quarters} 季。</p>
     <p class="bad">依目前產能（含建廠中），預估有 ${o.risk.quarters_short} 季短交，違約金約 ${fmt(o.risk.expected_penalty)} 億，
       並損失客戶關係與信任度。${o.risk.cancel_risk ? "短交兩季以上，客戶會取消剩餘合約並暫停下單。" : ""}</p>
-    <div class="row"><button class="primary" data-accept-confirm="${i}">仍要接單</button><button data-close>取消</button></div></div>`);
+    <div class="row"><button class="primary" data-accept-confirm="${i}">${T("仍要接單", "Accept Anyway")}</button><button data-close>取消</button></div></div>`);
 }
 
 document.addEventListener("click", async ev => {
