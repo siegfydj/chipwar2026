@@ -36,3 +36,23 @@ def test_translation_lint_catches_bad_cost_unknown_id_and_choice_count():
     errors, _ = lint_translation(events(), tr)
     text = " ".join(errors)
     assert "NT$80.0B" in text and "unknown event id '2nm_rd_push'" in text and "1 translated choices" in text
+
+
+def test_engine_status_messages_are_translated_without_changing_chinese():
+    from chipwar.i18n import message
+
+    zh = "研發突破！1.5um 製程開發完成，可以建廠量產"
+    assert message(zh, "zh") == zh
+    assert message(zh, "en") == (
+        "R&D breakthrough! The 1.5um process node is ready for fab construction and mass production."
+    )
+    assert message("現金不足，緊急融資 12.5 億（高利率）", "en") == (
+        "Cash shortfall: emergency financing of NT$12.5 hundred million at a high interest rate."
+    )
+
+
+def test_engine_log_uses_english_for_english_games():
+    g = SemiconductorEngine(seed=7, lang="en")
+    g.log("現金不足，緊急融資 12.5 億（高利率）")
+    assert "Cash shortfall" in g.messages[-1]
+    assert "現金不足" not in g.messages[-1]
