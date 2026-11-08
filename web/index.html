@@ -246,6 +246,7 @@ details.pl[open] summary { margin-bottom: 6px }
 .choices button { text-align: left; padding: 9px 12px }
 .choices button:disabled::after { content: "　（資金不足）"; color: var(--bad) }
 body[data-lang="en"] .choices button:disabled::after { content: " (insufficient funds)"; }
+body[data-lang="en"] .choices button:disabled::after { content: " (insufficient funds)"; }
 textarea { width: 100%; min-height: 120px; font: 11px var(--f-data); background: var(--bg); color: var(--ink); border: 2px solid var(--line); border-radius: 3px }
 .boot { max-width: 560px; margin: 12vh auto 0; text-align: center; display: flex; flex-direction: column; gap: 14px }
 .boot h1 { font-size: 40px; letter-spacing: .12em }
@@ -322,7 +323,7 @@ function localizeStatic() {
   const ems = document.querySelectorAll(".grid .win > h2 em");
   if (ems[1]) ems[1].textContent = T("已承諾 / 可接單", "Committed / Available");
   if (ems[2]) ems[2].textContent = T("越右越先進", "More advanced → right");
-  if (ems[6] || ems[7]) { if (ems[6]) ems[6].textContent = T("億元", "NT$100M"); if (ems[7]) ems[7].textContent = T("億元", "NT$100M"); }
+  if (ems[3] || ems[4]) { if (ems[3]) ems[3].textContent = T("億元", "NT$100M"); if (ems[4]) ems[4].textContent = T("億元", "NT$100M"); }
   $("btn-lang").setAttribute("aria-label", T("切換語言", "Switch language"));
 }
 
@@ -382,9 +383,9 @@ function feedback(kind, res, prev) {
   const old = new Set(prev.messages), fresh = S.messages.filter(m => !old.has(m)).join("\n");
   let at = 220;
   const later = n => { SFX.play(n, at); at += 260; };
-  if (/研發突破/.test(fresh) && kind !== "research") later("unlock");
-  if (/完工/.test(fresh)) later("fabdone");
-  if (/被搶|短交|取消剩餘|資金缺口|緊急融資|退出|事故/.test(fresh) || (kind === "next" && S.last_report && S.last_report.net_income < 0)) later("bad");
+  if (/研發突破|R&D breakthrough/.test(fresh) && kind !== "research") later("unlock");
+  if (/完工|construction completed/.test(fresh)) later("fabdone");
+  if (/被搶|短交|取消剩餘|資金缺口|緊急融資|退出|事故|short delivery|contract cancelled|funding gap|emergency financing|incident/.test(fresh) || (kind === "next" && S.last_report && S.last_report.net_income < 0)) later("bad");
   if (S.game_over && !prev.game_over) later("gameover");
   else if (S.pending_event && !prev.pending_event) later("alert");
 }
