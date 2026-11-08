@@ -531,16 +531,16 @@ function hud(c) {
   const h = S.history, prev = h.length >= 2 ? h[h.length - 2].share_price : null;
   const arrow = prev == null ? "" : c.share_price > prev * 1.001 ? '<span class="up">▲</span>' : c.share_price < prev * 0.999 ? '<span class="down">▼</span>' : "－";
   return [
-    gauge("現金 億", cashTxt, fabs, c.cash < fabCost * 0.25 ? "bad" : fabs >= 1 ? "good" : "warn",
-      `現金 ${fmt(c.cash)} 億；新廠造價 ${fmt(fabCost, 0)} 億（滿格 = 夠蓋一座新廠）`),
-    gauge("負債 億", fmt(c.debt, 0), debtFrac, debtFrac > 0.75 ? "bad" : debtFrac > 0.45 ? "warn" : "good",
-      `負債 ${fmt(c.debt)} 億；銀行剩餘額度 ${fmt(f.bank_available)} 億`),
-    gauge("客戶信任", fmt(c.trust, 0), c.trust / 100, trustCls, "0–100；越高訂單越多、搶單勝率越高"),
-    `<div class="g" title="股價 ${fmt(c.share_price, 2)} 元；市值 ${fmt(c.market_cap, 0)} 億"><div class="lab"><span>股價 / 市值</span></div>
+    gauge(T("現金 億", "Cash (NT$100M)"), cashTxt, fabs, c.cash < fabCost * 0.25 ? "bad" : fabs >= 1 ? "good" : "warn",
+      `${T("現金", "Cash")} ${fmt(c.cash)} ${T("億", "NT$100M")}; ${T("新廠造價", "new fab cost")} ${fmt(fabCost, 0)} ${T("億", "NT$100M")}`),
+    gauge(T("負債 億", "Debt (NT$100M)"), fmt(c.debt, 0), debtFrac, debtFrac > 0.75 ? "bad" : debtFrac > 0.45 ? "warn" : "good",
+      `${T("負債", "Debt")} ${fmt(c.debt)} ${T("億", "NT$100M")}; ${T("銀行剩餘額度", "available bank credit")} ${fmt(f.bank_available)} ${T("億", "NT$100M")}`),
+    gauge(T("客戶信任", "Customer Trust"), fmt(c.trust, 0), c.trust / 100, trustCls, T("0–100；越高訂單越多、搶單勝率越高", "0–100; higher trust improves offer volume and win rate")),
+    `<div class="g" title=`${T("股價", "Share price")} ${fmt(c.share_price, 2)} ${T("元", "NTD")}; ${T("市值", "market cap")} ${fmt(c.market_cap, 0)} ${T("億", "NT$100M")}`><div class="lab"><span>股價 / 市值</span></div>
       <div class="gbig">${arrow} ${fmt(c.share_price, 1)}<small style="font-size:11px;opacity:.75"> 元 · ${fmt(c.market_cap, 0)} 億</small></div></div>`,
-    `<div class="g inline" title="我方持股 ${pct(c.stake, 1)}"><div class="pie" style="--p:${(c.stake * 100).toFixed(1)}"></div>
+    `<div class="g inline" title=`${T("我方持股", "Our stake")} ${pct(c.stake, 1)}`><div class="pie" style="--p:${(c.stake * 100).toFixed(1)}"></div>
       <div class="lab"><span>持股 · ${c.listed ? "已上市" : "未上市"}</span><b>${pct(c.stake, 0)}</b></div></div>`,
-    `<div class="g" title="目前最先進製程"><div class="lab"><span>最先進製程</span></div><div class="gbig">${esc(c.best_node)}</div></div>`,
+    `<div class="g" title=T("目前最先進製程", "Current leading process node")><div class="lab"><span>最先進製程</span></div><div class="gbig">${esc(c.best_node)}</div></div>`,
   ].join("");
 }
 
@@ -682,9 +682,9 @@ function showLoad() {
     <div class="row"><button class="primary" id="btn-doload">讀取</button><button data-close>取消</button></div></div>`);
 }
 
-const KIND = { milestone: "里程碑", node: "製程", process: "製程模組", litho: "微影", wafer: "晶圓", packaging: "封裝" };
-const EFFECT = { yield_bonus: v => `新廠良率 +${Math.round(v * 100)}%`, price_mult: v => `先進製程報價 ×${v}`,
-  fab_cost_mult: v => `建廠成本 ×${v}`, capacity_mult: v => `新廠產能 ×${v}`, trust_bonus: v => `信任度 +${v}`, none: () => "" };
+const KIND = { milestone: "Milestone", node: "Process Node", process: "Process Module", litho: "Lithography", wafer: "Wafer", packaging: "Packaging" };
+const EFFECT = { yield_bonus: v => `New fab yield +${Math.round(v * 100)}%`, price_mult: v => `Leading-node pricing ×${v}`,
+  fab_cost_mult: v => `Fab cost ×${v}`, capacity_mult: v => `New fab capacity ×${v}`, trust_bonus: v => `Trust +${v}`, none: () => "" };
 const effText = e => (EFFECT[(e || {}).type] || EFFECT.none)((e || {}).value);
 let RD_TARGET = null;
 
