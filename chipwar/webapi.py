@@ -46,9 +46,9 @@ def state() -> dict:
     for tid in g.techs.order:
         t = g.techs.techs[tid]
         status = "done" if tid in done else "available" if tid in avail else "locked"
-        techs.append({"id": tid, "name": t["name_zh"], "name_en": t.get("name_en", tid), "kind": t["kind"],
+        techs.append({"id": tid, "name": t.get("name_en", tid) if g.lang == "en" else t["name_zh"], "name_en": t.get("name_en", tid), "kind": t["kind"],
                       "year": t["year"], "requires": t["requires"], "status": status,
-                      "effect": t.get("effect", {}), "desc": t.get("desc_zh", ""),
+                      "effect": t.get("effect", {}), "desc": t.get("desc_en", t.get("desc_zh", "")) if g.lang == "en" else t.get("desc_zh", ""),
                       "cost": _r(g.tech_cost(tid), 1) if status == "available" else None,
                       "progress": _r(co.rd_progress.get(tid, 0.0), 1)})
     f = g.cfg["finance"]
@@ -65,10 +65,10 @@ def state() -> dict:
     return {
         "date": g.date, "year": g.year, "quarter": g.quarter, "lang": g.lang,
         "end_year": g.cfg["end_year"], "start_year": g.cfg["start_year"],
-        "company": {"id": g.company, "name": co.name, "cash": _r(co.cash, 1), "debt": _r(co.debt, 1), "trust": _r(co.trust, 1),
+        "company": {"id": g.company, "name": g.companies[g.company].get("name_en", co.name) if g.lang == "en" else co.name, "cash": _r(co.cash, 1), "debt": _r(co.debt, 1), "trust": _r(co.trust, 1),
                     "share_price": _r(co.share_price, 2), "stake": _r(co.stake, 4), "listed": co.listed,
                     "market_cap": _r(co.share_price * co.shares_total, 0), "best_node": best},
-        "traits": [{"label": t.get("label_zh", t["type"]), "desc": t.get("desc_zh", ""),
+        "traits": [{"label": ({"share_mult": "Market-share handicap", "rd_cost_mult": "Higher R&D costs", "client_wary": "Customer conflict of interest", "cash_shock": "Memory-cycle exposure", "start_debt": "Inherited debt", "opex_mult": "High operating costs", "tech_ban": "Technology export controls", "client_ban": "Customer restrictions", "price_mult": "Price discount"} .get(t["type"], t["type"]) if g.lang == "en" else t.get("label_zh", t["type"])), "desc": t.get("desc_en", t.get("desc_zh", "")) if g.lang == "en" else t.get("desc_zh", ""),
                     "active": tr.is_active(g, t)} for t in co.traits],
         "fabs": [{"name": x.name, "node": x.node, "capacity": x.capacity, "yield": _r(x.yield_rate, 3),
                   "operational": x.operational, "quarters_left": x.quarters_to_complete,
