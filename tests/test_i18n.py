@@ -79,3 +79,9 @@ def test_every_shipped_event_has_an_english_translation():
     assert set(e["id"] for e in source) == set(tr)
     assert all(tr[e["id"]].get("title") and tr[e["id"]].get("text") for e in source)
     assert all(len(tr[e["id"]].get("choices", [])) == len(e.get("choices", [])) for e in source)
+
+
+def test_all_companies_and_traits_have_english_copy():
+    companies = json.loads((DATA_DIR / "companies.json").read_text(encoding="utf-8"))
+    assert all(c.get("name_en") and c.get("desc_en") and c.get("strength_en") and c.get("weakness_en") for c in companies)
+    assert all(t.get("label_en") and t.get("desc_en") for c in companies for t in c.get("traits", []))
