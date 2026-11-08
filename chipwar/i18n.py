@@ -62,19 +62,19 @@ def message(text: str, lang: str = "zh") -> str:
         return exact[text]
 
     patterns = [
-        (r"^遊戲已結束：(.+)$", r"Game over: \\1"),
-        (r"^尚未滿足前置技術：(.+)$", r"Prerequisite technologies not completed: \\1"),
-        (r"^尚未掌握 (.+) 製程$", r"The \\1 process node has not been unlocked."),
-        (r"^建廠需 ([\\d.]+) 億，現金不足（([\\d.]+) 億）$", r"Fab construction costs NT$\\1 hundred million; insufficient cash (NT$\\2 hundred million available)."),
-        (r"^研發突破！(.+) 製程開發完成，可以建廠量產$", r"R&D breakthrough! The \\1 process node is ready for fab construction and mass production."),
-        (r"^研發完成：(.+)$", r"Research completed: \\1"),
-        (r"^(.+)（(.+)）動工，投資 ([\\d.]+) 億，(\\d+) 季後量產$", r"\\1 (\\2) construction started; investment NT$\\3 hundred million; production in \\4 quarters."),
-        (r"^簽下 (.+) (.+) 訂單：每季 ([\\d.]+)K 片 × ([\\d.]+) 萬，(\\d+) 季$", r"Contract signed with \\1 for \\2: \\3K wafers/quarter at NT$\\4 ten-thousand per wafer for \\5 quarters."),
-        (r"^⚠ 對 (.+) 短交 ([\\d.]+)K 片（(.+)），違約金 ([\\d.]+) 億$", r"⚠ Short delivery to \\1: \\2K wafers (\\3); penalty NT$\\4 hundred million."),
-        (r"^✖ (.+) 因多次短交取消剩餘 (\\d+) 季合約，(\\d+) 季內不再下單$", r"✖ \\1 contract cancelled after repeated short deliveries; \\2 quarters remaining. No new orders for \\3 quarters."),
-        (r"^現金不足，緊急融資 ([\\d.]+) 億（高利率）$", r"Cash shortfall: emergency financing of NT$\\1 hundred million at a high interest rate."),
-        (r"^⚠ 資金缺口 ([\\d.]+) 億且銀行拒絕融資（(\\d+)/(\\d+)）$", r"⚠ Funding gap of NT$\\1 hundred million; bank financing denied (distress quarter \\2 of \\3)."),
-        (r"^任期結束。最終市值 ([\\d.]+) 億$", r"Term ended. Final market capitalization: NT$\\1 hundred million."),
+        (r"^遊戲已結束：(.+)$", r"Game over: \1"),
+        (r"^尚未滿足前置技術：(.+)$", r"Prerequisite technologies not completed: \1"),
+        (r"^尚未掌握 (.+) 製程$", r"The \1 process node has not been unlocked."),
+        (r"^建廠需 ([\d.]+) 億，現金不足（([\d.]+) 億）$", r"Fab construction costs NT$\1 hundred million; insufficient cash (NT$\2 hundred million available)."),
+        (r"^研發突破！(.+) 製程開發完成，可以建廠量產$", r"R&D breakthrough! The \1 process node is ready for fab construction and mass production."),
+        (r"^研發完成：(.+)$", r"Research completed: \1"),
+        (r"^(.+)（(.+)）動工，投資 ([\d.]+) 億，(\d+) 季後量產$", r"\1 (\2) construction started; investment NT$\3 hundred million; production in \4 quarters."),
+        (r"^簽下 (.+) (.+) 訂單：每季 ([\d.]+)K 片 × ([\d.]+) 萬，(\d+) 季$", r"Contract signed with \1 for \2: \3K wafers/quarter at NT$\4 ten-thousand per wafer for \5 quarters."),
+        (r"^⚠ 對 (.+) 短交 ([\d.]+)K 片（(.+)），違約金 ([\d.]+) 億$", r"⚠ Short delivery to \1: \2K wafers (\3); penalty NT$\4 hundred million."),
+        (r"^✖ (.+) 因多次短交取消剩餘 (\d+) 季合約，(\d+) 季內不再下單$", r"✖ \1 contract cancelled after repeated short deliveries; \2 quarters remaining. No new orders for \3 quarters."),
+        (r"^現金不足，緊急融資 ([\d.]+) 億（高利率）$", r"Cash shortfall: emergency financing of NT$\1 hundred million at a high interest rate."),
+        (r"^⚠ 資金缺口 ([\d.]+) 億且銀行拒絕融資（(\d+)/(\d+)）$", r"⚠ Funding gap of NT$\1 hundred million; bank financing denied (distress quarter \2 of \3)."),
+        (r"^任期結束。最終市值 ([\d.]+) 億$", r"Term ended. Final market capitalization: NT$\1 hundred million."),
     ]
     for pattern, replacement in patterns:
         if re.match(pattern, text):
