@@ -71,3 +71,11 @@ def test_finance_errors_are_translated():
     assert message("銀行授信額度不足（剩餘 12.5 億）", "en") == (
         "Insufficient bank credit (12.5 hundred million remaining)."
     )
+
+
+def test_every_shipped_event_has_an_english_translation():
+    tr = json.loads((DATA_DIR / "events_en.json").read_text(encoding="utf-8"))
+    source = events()
+    assert set(e["id"] for e in source) == set(tr)
+    assert all(tr[e["id"]].get("title") and tr[e["id"]].get("text") for e in source)
+    assert all(len(tr[e["id"]].get("choices", [])) == len(e.get("choices", [])) for e in source)
