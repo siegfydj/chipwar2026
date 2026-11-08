@@ -33,3 +33,22 @@ def test_web_bridge_reports_errors_and_lang_switch():
     r = j(w.set_lang("en"))
     assert r["ok"] and r["state"]["lang"] == "en"
     assert j(w.load_json("not json"))["ok"] is False
+
+
+
+def test_english_web_state_uses_english_company_and_technology_copy():
+    r = j(w.new_game(11, "en", company="umc"))
+    st = r["state"]
+    assert st["lang"] == "en"
+    assert st["company"]["name"] == "UMC"
+    assert all(t["name"] == t["name_en"] for t in st["techs"])
+    assert st["traits"][0]["label"] == "Second-place handicap"
+    assert "Second-place handicap" in st["traits"][0]["label"]
+
+
+def test_english_web_errors_are_localized():
+    j(w.new_game(1, "en", company="umc"))
+    r = j(w.build_fab())
+    assert not r["ok"]
+    assert "not been unlocked" in r["error"] or "insufficient cash" in r["error"]
+    assert not any(chinese in r["error"] for chinese in "現金不足尚未掌握建廠")
