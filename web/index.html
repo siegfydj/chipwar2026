@@ -569,13 +569,13 @@ function capRow(n) {
   return `<div class="caprow" title="${esc(n.node)}: ${T("產能", "capacity")} ${fmt(n.capacity)}K ${T("片/季", "wafers/quarter")}, ${T("已承諾", "committed")} ${fmt(n.committed)}K, ${T("你可分到的市場需求", "addressable demand")} ${fmt(n.demand)}K, ${T("市價", "market price")} ${fmt(n.price, 1)} ${T("萬/片", "NT$10K/wafer")}">
     <span class="nd">${esc(n.node)}</span>
     <div class="stack"><i class="used" style="width:${used / cap * 100}%"></i>${over ? `<i class="over" style="width:${over / cap * 100}%"></i>` : ""}</div>
-    <span class="px">${fmt(n.price, 1)}萬 ${dots}${glut}</span></div>`;
+    <span class="px">${fmt(n.price, 1)}${T("萬", "NT$10K")} ${dots}${glut}</span></div>`;
 }
 
 function battle() {
   const b = S.battle, total = b.won + b.lost_total;
   if (!total) return "";
-  const who = Object.entries(b.lost).map(([k, v]) => `${esc(k)} ${v}`).join("、");
+  const who = Object.entries(b.lost).map(([k, v]) => `${esc(k)} ${v}`).join(S.lang === "en" ? ", " : "、");
   return `<div class="battle" title="${T("本季市場上出現的訂單：你拿下的 vs 被對手搶走的", "Offers this quarter: won by you vs. taken by rivals")}">
     <div class="t">${T("本季訂單爭奪：拿下", "Quarterly offer contest: won")} <span class="good">${b.won}</span> · ${T("被搶", "lost")} <span class="bad">${b.lost_total}</span></div>
     <div class="bar"><i class="w" style="width:${b.won / total * 100}%"></i><i class="l" style="width:${b.lost_total / total * 100}%"></i></div>
@@ -703,7 +703,7 @@ function rdPanel(c) {
         <small class="muted">${fmt(x.cost, 0)} ${T("億", "NT$100M")} · ${T("史實", "Historical")} ${x.year}${x.year > S.year ? T("（超前，成本加成）", " (ahead of history; cost premium)") : ""}${effText(x.effect) ? " · " + effText(x.effect) : ""}</small>
       </button>`).join("")}</div>
     <div class="row"><label for="rd-amt">${T("投入", "Invest")}</label><input type="number" id="rd-amt" min="1" step="10" value="${Math.max(1, Math.round(Math.min(c.cash, left)))}"> ${T("億", "NT$100M")}
-      <button id="btn-rd">研發 ${esc(t.name)}</button></div>
+      <button id="btn-rd">${T("研發", "Research")} ${esc(t.name)}</button></div>
     <p class="muted small">${T("下一個製程：", "Next process node:")} ${esc(R.next_node || "—")}. ${T("製程需要先完成前置技術，打開「科技樹」查看全貌。", "Complete prerequisite technologies first. Open the Technology Tree to view all dependencies.")}</p>`;
 }
 
