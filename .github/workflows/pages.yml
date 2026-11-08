@@ -39,3 +39,8 @@ jobs:
         run: |
           python tools/build_web.py --out dist/chipwar.html
           cp dist/chipwar.html dist/index.html
+
+      - name: Check browser JavaScript syntax
+        run: |
+          python -c "import re; from pathlib import Path; html=Path('web/index.html').read_text(); scripts=re.findall(r'<script(?:\\s[^>]*)?>(.*?)</script>', html, re.S|re.I); Path('/tmp/chipwar-inline.js').write_text('\\n'.join(scripts))"
+          node --check /tmp/chipwar-inline.js
