@@ -218,7 +218,9 @@ def load_json(text, lang=None) -> str:
         LAST_REPORT = None
         return _wrap(lambda: None)
     except (ValueError, KeyError, TypeError) as e:
-        return json.dumps({"ok": False, "error": f"讀檔失敗：{e}", "state": state() if G else None},
+        error_lang = lang or (G.lang if G else "zh")
+        error = i18n.message(f"讀檔失敗：{e}", error_lang)
+        return json.dumps({"ok": False, "error": error, "state": state() if G else None},
                           ensure_ascii=False)
 
 
