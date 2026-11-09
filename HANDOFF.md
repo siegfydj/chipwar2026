@@ -4,7 +4,8 @@
 >
 > **Language:** Communicate with the user in Traditional Chinese unless they request otherwise. Keep code, identifiers, and commit messages in English.
 >
-> **Last updated:** 2026-11-08 (Asia/Taipei)
+> **Last updated:** 2026-11-09 (Asia/Taipei)
+> **Active branch:** `docs/update-handoff-post-english-localization` (documentation follow-up)
 > **Repository:** `siegfydj/chipwar2026` (PRIVATE)
 > **Default branch:** `main`
 
@@ -122,32 +123,40 @@ Official setup guide: https://developers.cloudflare.com/pages/get-started/git-in
 - [x] Cloudflare Production deployment succeeded from `main` (commit short SHA `84eb01c` shown in Cloudflare dashboard).
 - [x] Production domain visible in Cloudflare: https://chipwar2026.pages.dev
 - [x] User opened the production game and confirmed the Chinese UI renders correctly.
-- [ ] English UI localization PR #5 must pass CI, be reviewed/merged, then deployed and browser-tested.
+- [x] English UI localization PR #5 merged to `main`.
+- [x] Main-branch CI and Cloudflare production deployment succeeded for commit `d6323f9dbdab19f49b3521cc9c66a39c5261ef85`.
+- [x] User manually confirmed the English interface in production is working correctly (2026-11-09).
 
-**Deployment is live.** English localization remains incomplete until PR #5 is merged and verified in production.
+**Deployment and English UI acceptance are complete.** Continue broader regression checks without changing balance or pending manual-playtest decisions.
 
 ## 5. Open PRs and immediate next actions
 
-### PR #5 — English browser UI localization
+### PR #5 — English browser UI localization (completed)
 
 URL: https://github.com/siegfydj/chipwar2026/pull/5
 
 Branch: `feature/english-ui-localization`
 
-Current head: always verify the live head SHA on PR #5 before resuming; do not rely on a stale SHA in this snapshot.
+Merged to `main`. Merge/main commit: `d6323f9dbdab19f49b3521cc9c66a39c5261ef85`.
 
-Scope: translate browser panels, HUD, finance, capacity, reports, technology tree, company selection, dialogs, all 69 event records, engine status messages, and financing validation errors. Add English descriptions for all 48 technology entries and all company/trait copy. CI now checks browser JavaScript syntax with `node --check` in addition to lint, pytest, and standalone build.
+Scope delivered:
+- Browser HUD, panels, capacity/market views, finance, quarterly reports, charts, technology tree, new-game/company selection, dialogs, and action feedback.
+- English descriptions for all 48 technology entries and all 8 playable companies.
+- English translations for all 69 historical/random events, including event choices/results.
+- Engine-generated status messages and financing/action validation errors.
+- Regression coverage for translation completeness, events without choices, and browser JavaScript syntax.
 
-Latest CI run: check the PR #5 Checks tab for the run matching its current head SHA. Intermediate runs were cancelled by newer commits, not failures.
+Verification:
+- [x] PR #5 required CI checks passed; automated suite reported 81 tests passing.
+- [x] Main-branch workflow run `42485216251` completed successfully.
+- [x] Cloudflare Pages deployment check on main completed successfully ("Deploy successful!").
+- [x] Production URL: https://chipwar2026.pages.dev
+- [x] User manually confirmed English UI works in production on 2026-11-09.
 
 Next actions:
-1. Wait for CI on the final PR head and verify lint, pytest, standalone build, and JavaScript syntax check all pass.
-2. Review final diff for malformed template strings and language regressions.
-3. Confirm Cloudflare PR preview deployment succeeds.
-4. Merge PR #5 after checks are green (user has asked the agent to continue unless approval is required).
-5. Wait for Cloudflare automatic production deployment from `main`.
-6. Browser-test English mode: new game/company selection, technology tree, finance, event choices, logs, save/load, and new game restart.
-7. Update this handoff with final production verification.
+1. Continue non-balance regression review of game flows and dynamic UI strings.
+2. Update this handoff as material issues are fixed; use feature branches and PRs.
+3. Do not reopen localization work unless a reproducible defect is found.
 
 ### PR #4 — Cloudflare Pages pipeline (completed)
 
@@ -190,4 +199,4 @@ Do not turn this file into a chronological dump of every chat message. Keep dura
 
 ## 9. Current one-line status
 
-**Cloudflare production is live at https://chipwar2026.pages.dev; PR #5 contains broad English localization and awaits final CI, preview, merge, and production browser QA.**
+**Cloudflare production is live at https://chipwar2026.pages.dev; PR #5 is merged, CI/deployment succeeded, and the user confirmed the English interface works in production. Broader regression review continues.**
