@@ -73,6 +73,7 @@ def message(text: str, lang: str = "zh") -> str:
         (r"^公司需先上市$", r"The company must be listed first."),
         (r"^現金增資比例需介於 0 ~ ([\d.]+%)$", r"Secondary offering must be between 0 and \1."),
         (r"^距上次募資未滿 (\d+) 季$", r"The required \1-quarter fundraising cooldown has not elapsed."),
+        (r"^讀檔失敗：(.+)$", r"Failed to load save: \1"),
         (r"^遊戲已結束：(.+)$", r"Game over: \1"),
         (r"^尚未滿足前置技術：(.+)$", r"Prerequisite technologies not completed: \1"),
         (r"^尚未掌握 (.+) 製程$", r"The \1 process node has not been unlocked."),

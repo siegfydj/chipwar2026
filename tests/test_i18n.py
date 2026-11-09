@@ -95,3 +95,17 @@ def test_localize_supports_events_without_choices():
     result = localize(source, translated)
     assert result[0]["title"] == "English title"
     assert result[0]["text"] == "English text"
+
+
+def test_save_load_errors_follow_the_active_language():
+    from chipwar import webapi
+
+    webapi.new_game(seed=11, lang="en")
+    english = json.loads(webapi.load_json("{"))
+    assert english["ok"] is False
+    assert english["error"].startswith("Failed to load save:")
+
+    webapi.new_game(seed=11, lang="zh")
+    chinese = json.loads(webapi.load_json("{"))
+    assert chinese["ok"] is False
+    assert chinese["error"].startswith("讀檔失敗：")
