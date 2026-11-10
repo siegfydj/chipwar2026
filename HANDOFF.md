@@ -197,6 +197,10 @@ Do not turn this file into a chronological dump of every chat message. Keep dura
 
 ---
 
+## 8a. Pending work inventory
+
+See `docs/handoff/NEXT_TASKS.md` (Claude Lead inventory, 2026-11-10): T1 Gemini-Actions cleanup and workflow hardening; T2 company directory + in-game panel; T3/T4 card negotiation data and system; T5 suppliers/lithography; T6 tutorial.
+
 ## 9. Current one-line status
 
 **Cloudflare production is live at https://chipwar2026.pages.dev; PR #5 is merged, CI/deployment succeeded, and the user confirmed the English interface works in production. Broader regression review continues.**
