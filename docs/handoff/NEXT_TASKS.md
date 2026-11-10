@@ -1,6 +1,6 @@
 # NEXT_TASKS — 可交接工作清單（2026-11-10，Claude Lead 盤點）
 
-> 給 ChatGPT / Copilot / 其他代理：先讀 `HANDOFF.md`。每個任務一個 feature branch＋PR，**不得直接推 main**。
+> 給 ChatGPT / 其他代理：先讀 `HANDOFF.md`。每個任務一個 feature branch＋PR，**不得直接推 main**。
 > 每個 PR 都必須通過：`python -m chipwar.lint`、`python -m pytest -q`、`python tools/build_web.py --out dist/chipwar.html`。
 > 不要改動平衡數值，以及聯電／格芯 2018 的待試玩分支（見 HANDOFF §7）。
 
@@ -11,14 +11,14 @@
 
 ---
 
-## T1｜清理 Gemini Actions 雜檔並收緊 workflow（建議負責：ChatGPT/Copilot，小）
+## T1｜清理 Gemini Actions 雜檔並收緊 workflow（建議負責：ChatGPT，小）
 問題：`.github/workflows/gemini_auto.yml` 在任何 issue 開啟時執行，`git add .` 後直接推 main，schema 檢查 `|| true` 不會擋。已推入無用檔案。
 - 刪除：`chipwar/engine/core_engine.py`（及空資料夾）、`web/main.js`、`web/style.css`、`chipwar/data/rules_config.json`、`chipwar/data/economy_config.json`、`chipwar/data/last_action_run.log`，並從 `web/index.html` 的 `FILES` 清單移除（確認沒有程式在讀）。
 - workflow 改為：只允許 `workflow_dispatch`（移除 `issues` 觸發）；輸出寫到新 branch 並開 PR，不推 main；`git add` 只加 `chipwar/data/*.json` 與 `docs/handoff/incoming/`；schema 檢查失敗要讓 job 失敗（拿掉 `|| true`）。
 - HANDOFF.md 移除「`chipwar/engine/core_engine.py` 是 placeholder」那段說明。
 - 完成標準：CI 綠燈、web build 正常、workflow 不再能寫 main。
 
-## T2｜企業名錄 `directory.json` ＋遊戲內「企業名錄」面板（建議負責：ChatGPT/Copilot，中）
+## T2｜企業名錄 `directory.json` ＋遊戲內「企業名錄」面板（建議負責：ChatGPT，中）
 來源：Gemini r7-fix 報告（Google Doc「chipwar2026_round7_company_directory_fix」，26 家：客戶 15＋對手 11，含節點歷史與里程碑；使用者可提供內容）＋ Perplexity 查證（llm-router `outputs/2026-11-04-chipwar2026-r7-verify/perplexity.md`，**衝突時以查證為準**）。
 - 新檔 `chipwar/data/directory.json`，每筆：`id, name_zh, name_en, country, roles[], segment, active:[start,end], as_customer{since,tier,size,best_node,milestones[{year,text_zh}]}, as_rival{foundry_since,best_node_history[[year,node]],notes_zh}, relationship_notes_zh, confidence`。節點 id 只用 `tech_nodes.json` 的 19 個。
 - 必須套用的查證修正：Cirrus Logic 中文名＝**思睿邏輯**；華虹最先進＝**28nm**（不是 65nm）；世界先進成為純代工＝**2004**；力積電最先進＝40nm；NVIDIA＝5nm 級；Realtek 最先進節點與 ATI 委外起始年＝「待查」（不要填數字）；intel_foundry 的 roles 含 customer 與 rival；不得出現真人姓名。
@@ -27,7 +27,7 @@
 - 網頁新增「企業名錄」面板（中英）：依角色篩選、每家顯示里程碑時間軸；英文模式顯示 name_en。
 - 完成標準：測試＋lint 綠燈，面板在手機寬度可用。
 
-## T3｜卡牌談判資料補齊（負責：**Copilot**，原 Gemini；完成後由 Perplexity 抽查事實、Claude 審查）
+## T3｜卡牌談判資料補齊（負責：**ChatGPT**，原 Gemini；完成後由 Perplexity 抽查事實、Claude 審查）
 設計：`docs/design/CARD_BATTLE.md`。需求規格：`docs/handoff/GEMINI_round8_order_battles_cards.md`＋`docs/handoff/GEMINI_followups_round6_8.md` 的「第 8 輪」段落（照規格做，不用管文中寫給 Gemini 的語氣）。
 - `chipwar/data/cards.json`：改寫成設計 schema，40～60 張（player 30～40、rival 10～20）。欄位：`id, name_zh, name_en, side, category, ap(1–3), effects[{criterion, value 1–5}], cost{cash, margin_pct, reserve_capacity_pct, penalty_risk}, requires{tech, company_type, min_relationship}, real_basis_zh, flavor_zh`；rival 卡加 `rivals[]`。`requires.tech` 只能用 `chipwar/data/tech_tree.json` 的 id 或 null；rival id 只能用 `competitors.json` 的 id。只收正當採購作法（不得有回扣、暗盤、漂綠）。
 - 新檔 `chipwar/data/committee.json`：12～20 位客戶委員，`{customer, eras[[start,end]], weights{price,tech,yield,capacity,trust,ecosystem}（每個 era 加總 100）, special_zh, confidence}`；customer 名稱對齊 `clients.json`。
@@ -35,10 +35,10 @@
 - 在 `chipwar/lint.py` 加入上述三檔的 schema 檢查與測試。**不改引擎與平衡。**
 - 每筆資料要有 `confidence`；不得出現真人姓名。
 
-## T4｜卡牌談判系統實作（建議負責：Claude 設計規格 → ChatGPT/Copilot 實作；等 T3）
+## T4｜卡牌談判系統實作（建議負責：Claude 設計規格 → ChatGPT 實作；等 T3）
 依 `CARD_BATTLE.md`：每年 Q4 年度產能分配會議（3～5 位客戶委員、6 個評選面向、支持度條、AP 制、3 回合）＋史實劇本戰。結果取代 `competitors.share` 的看不見的隨機搶單。開工前由 Claude 補一份引擎介面規格（`docs/design/CARD_BATTLE_ENGINE.md`）。
 
-## T5｜供應商與市場歷史資料（負責：**Copilot**，原 Gemini；完成後由 Perplexity 抽查、Claude 設計機制）
+## T5｜供應商與市場歷史資料（負責：**ChatGPT**，原 Gemini；完成後由 Perplexity 抽查、Claude 設計機制）
 需求規格：`docs/handoff/GEMINI_round6_market_suppliers.md`＋`GEMINI_followups_round6_8.md` 的「第 6 輪」段落。只做資料，不改引擎與平衡。
 - 新檔 `chipwar/data/market_history.json`：1987–2030 每年一筆（2026 起標 projection），欄位依規格 Part A。
 - 新檔 `chipwar/data/fab_history.json`：Part B（台積電歷年廠數、產能、資本支出、營收；各世代新廠規格；廠址限制）。
@@ -49,7 +49,7 @@
 首局引導 8～10 步（接單 → 研發 → 建廠 → 借款 → 事件 → 下一季），中英雙語，可跳過、可重看，以 localStorage 記住是否看過（try/catch）。
 
 ## 分工變更
-- 2026-11-10：使用者決定把原本給 Gemini 的 T3、T5 改派給 Copilot（Copilot 可直接讀 repo，不需 Google 文件轉交）。事實查證仍由 Perplexity 抽查。
+- 2026-11-10：使用者決定把原本給 Gemini 的 T3、T5 改派給 ChatGPT（原定 Copilot，但 Copilot 無法存取 GitHub；ChatGPT 可直接讀寫 repo 並開 PR，不需 Google 文件轉交）。事實查證仍由 Perplexity 抽查。
 
 ## 需要使用者處理
 - 聯電 2018／格芯 2018「繼續投資先進製程」分支的實際試玩（HANDOFF §7）。
