@@ -27,18 +27,29 @@
 - 網頁新增「企業名錄」面板（中英）：依角色篩選、每家顯示里程碑時間軸；英文模式顯示 name_en。
 - 完成標準：測試＋lint 綠燈，面板在手機寬度可用。
 
-## T3｜卡牌談判資料補齊（建議負責：Gemini 研究 → Claude 審查）
-設計：`docs/design/CARD_BATTLE.md`。現有 `cards.json` 40 張**不符設計 schema**（缺 `side/ap/effects{criterion,value}/requires/real_basis_zh`），`order_battles.json` 15 案大致可用，**委員權重（Part B）完全缺**。
-- 交接用 `docs/handoff/GEMINI_followups_round6_8.md` 的「第 8 輪」段落（資料請改用 Google 文件給 Gemini，Gemini 讀不到私人 GitHub）。
+## T3｜卡牌談判資料補齊（負責：**Copilot**，原 Gemini；完成後由 Perplexity 抽查事實、Claude 審查）
+設計：`docs/design/CARD_BATTLE.md`。需求規格：`docs/handoff/GEMINI_round8_order_battles_cards.md`＋`docs/handoff/GEMINI_followups_round6_8.md` 的「第 8 輪」段落（照規格做，不用管文中寫給 Gemini 的語氣）。
+- `chipwar/data/cards.json`：改寫成設計 schema，40～60 張（player 30～40、rival 10～20）。欄位：`id, name_zh, name_en, side, category, ap(1–3), effects[{criterion, value 1–5}], cost{cash, margin_pct, reserve_capacity_pct, penalty_risk}, requires{tech, company_type, min_relationship}, real_basis_zh, flavor_zh`；rival 卡加 `rivals[]`。`requires.tech` 只能用 `chipwar/data/tech_tree.json` 的 id 或 null；rival id 只能用 `competitors.json` 的 id。只收正當採購作法（不得有回扣、暗盤、漂綠）。
+- 新檔 `chipwar/data/committee.json`：12～20 位客戶委員，`{customer, eras[[start,end]], weights{price,tech,yield,capacity,trust,ecosystem}（每個 era 加總 100）, special_zh, confidence}`；customer 名稱對齊 `clients.json`。
+- `order_battles.json`：保留 15 案，補 `confidence` 與 `basis`，不確定的寫「待查」。
+- 在 `chipwar/lint.py` 加入上述三檔的 schema 檢查與測試。**不改引擎與平衡。**
+- 每筆資料要有 `confidence`；不得出現真人姓名。
 
 ## T4｜卡牌談判系統實作（建議負責：Claude 設計規格 → ChatGPT/Copilot 實作；等 T3）
 依 `CARD_BATTLE.md`：每年 Q4 年度產能分配會議（3～5 位客戶委員、6 個評選面向、支持度條、AP 制、3 回合）＋史實劇本戰。結果取代 `competitors.share` 的看不見的隨機搶單。開工前由 Claude 補一份引擎介面規格（`docs/design/CARD_BATTLE_ENGINE.md`）。
 
-## T5｜供應商與曝光機（ASML 等）機制（建議負責：Gemini 補 round 6 Part A/B → Claude 設計）
-`suppliers.json` 已有 14 家名錄型資料，但沒有機台世代、年出貨量、分配規則；round 6 的市場規模與晶圓廠歷史也未交。交接用 `GEMINI_followups_round6_8.md` 的「第 6 輪」段落。
+## T5｜供應商與市場歷史資料（負責：**Copilot**，原 Gemini；完成後由 Perplexity 抽查、Claude 設計機制）
+需求規格：`docs/handoff/GEMINI_round6_market_suppliers.md`＋`GEMINI_followups_round6_8.md` 的「第 6 輪」段落。只做資料，不改引擎與平衡。
+- 新檔 `chipwar/data/market_history.json`：1987–2030 每年一筆（2026 起標 projection），欄位依規格 Part A。
+- 新檔 `chipwar/data/fab_history.json`：Part B（台積電歷年廠數、產能、資本支出、營收；各世代新廠規格；廠址限制）。
+- 擴充 `chipwar/data/suppliers.json` 或新檔 `litho.json`：`{"suppliers": [...], "tool_generations": [...], "milestones": [...]}`（ASML、Nikon、Canon；g-line → High-NA；各時期市占要註明以營收或台數計）。已知更正：首台 High-NA 交給 Intel 奧勒岡；2004 年浸潤式機型為 XT:1250i。
+- 每個數字都要有 `confidence`；不確定寫「待查」，不要臆測。lint 加 schema 檢查與測試。
 
 ## T6｜新手教學（建議負責：ChatGPT，低優先）
 首局引導 8～10 步（接單 → 研發 → 建廠 → 借款 → 事件 → 下一季），中英雙語，可跳過、可重看，以 localStorage 記住是否看過（try/catch）。
+
+## 分工變更
+- 2026-11-10：使用者決定把原本給 Gemini 的 T3、T5 改派給 Copilot（Copilot 可直接讀 repo，不需 Google 文件轉交）。事實查證仍由 Perplexity 抽查。
 
 ## 需要使用者處理
 - 聯電 2018／格芯 2018「繼續投資先進製程」分支的實際試玩（HANDOFF §7）。
