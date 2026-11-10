@@ -1,16 +1,14 @@
 name: Gemini Data Generator (Zero-Code)
 
 on:
-  workflow_dispatch: # 完全移除 inputs 參數，實現真正一鍵執行
-  issues:
-    types: [opened]
+  workflow_dispatch:
 
 jobs:
   run-automation:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      issues: write
+      pull-requests: write
 
     steps:
       - name: 1. Checkout Repository
@@ -29,19 +27,29 @@ jobs:
       - name: 4. Run Universal Gemini Engine
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          # 直接讀取 Issue 內容，若為手動觸發則留空，交由 Python 腳本的預設批次佇列接手
-          INPUT_FILENAME: ${{ github.event.issue.title || '' }}
-          INPUT_PROMPT: ${{ github.event.issue.body || '' }}
         run: |
           python scripts/auto_process.py
 
       - name: 5. Validate JSON Schema
         run: |
-          python scripts/validate_schema.py || true
+          python scripts/validate_schema.py
 
-      - name: 6. Auto Commit & Push Changes
+      - name: 6. Create Branch and Pull Request
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add .
-          git diff-index --quiet HEAD || (git commit -m "auto: generate dataset via Gemini Actions" && git push)
+          BRANCH="gemini-data/${GITHUB_RUN_ID}"
+          git switch --create "$BRANCH"
+          git add -A -- 'chipwar/data/*.json' 'docs/handoff/incoming/'
+          if git diff --cached --quiet; then
+            echo "No generated data changes; no pull request needed."
+            exit 0
+          fi
+          git commit -m "auto: generate dataset via Gemini Actions"
+          git push --set-upstream origin "$BRANCH"
+          gh pr create --base main --head "$BRANCH" \
+            --title "Gemini generated data" \
+            --body "Automated data output. Schema validation passed before this pull request was opened."

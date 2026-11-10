@@ -49,7 +49,7 @@ Key files:
 | `docs/DESIGN.md` | Design, roadmap, mechanics, balance decisions |
 | `docs/MANUAL.md`, `docs/MANUAL.en.md` | Player manuals |
 
-Important: the active engine is the root module `chipwar/engine.py`. Do not confuse it with the separate nested placeholder path `chipwar/engine/core_engine.py`.
+The active game engine is the root module `chipwar/engine.py`.
 
 ## 2. User requirements and project guardrails
 
