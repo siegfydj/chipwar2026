@@ -35,8 +35,8 @@
 - 在 `chipwar/lint.py` 加入上述三檔的 schema 檢查與測試。**不改引擎與平衡。**
 - 每筆資料要有 `confidence`；不得出現真人姓名。
 
-## T4｜卡牌談判系統實作（建議負責：Claude 設計規格 → ChatGPT 實作；等 T3）
-依 `CARD_BATTLE.md`：每年 Q4 年度產能分配會議（3～5 位客戶委員、6 個評選面向、支持度條、AP 制、3 回合）＋史實劇本戰。結果取代 `competitors.share` 的看不見的隨機搶單。開工前由 Claude 補一份引擎介面規格（`docs/design/CARD_BATTLE_ENGINE.md`）。
+## T4｜卡牌談判系統實作（規格：`docs/design/CARD_BATTLE_ENGINE.md`；負責：ChatGPT，分 P1→P2→P3 三個 PR）
+T3 資料已合併。依規格 §10 分期實作，每期一個 PR，必須通過 §9 驗收（含平衡）。史實與模擬對手須分開標示（§8）；Huawei 2020 不做卡牌戰。
 
 ## T5｜供應商與市場歷史資料（負責：**ChatGPT**，原 Gemini；完成後由 Perplexity 抽查、Claude 設計機制）
 需求規格：`docs/handoff/GEMINI_round6_market_suppliers.md`＋`GEMINI_followups_round6_8.md` 的「第 6 輪」段落。只做資料，不改引擎與平衡。
