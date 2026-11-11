@@ -963,7 +963,6 @@
     "real_basis_zh": "以既有廠區與已核准擴產計畫承諾供貨能力",
     "flavor_zh": "對手提出正式且可履約的競爭方案。",
     "rivals": [
-      "tsmc",
       "samsung"
     ],
     "confidence": "med"
@@ -995,7 +994,6 @@
     "real_basis_zh": "以已進入風險試產或量產的製程節點吸引設計案",
     "flavor_zh": "對手提出正式且可履約的競爭方案。",
     "rivals": [
-      "tsmc",
       "samsung",
       "intel_foundry"
     ],
@@ -1028,7 +1026,6 @@
     "real_basis_zh": "以既有產品量產與客戶認證紀錄證明良率能力",
     "flavor_zh": "對手提出正式且可履約的競爭方案。",
     "rivals": [
-      "tsmc",
       "samsung",
       "umc"
     ],
@@ -1061,7 +1058,6 @@
     "real_basis_zh": "整合晶圓製造、封裝與測試的供應方案",
     "flavor_zh": "對手提出正式且可履約的競爭方案。",
     "rivals": [
-      "tsmc",
       "samsung",
       "intel_foundry"
     ],
@@ -1094,7 +1090,6 @@
     "real_basis_zh": "以多年交貨紀錄與品質系統降低客戶轉換風險",
     "flavor_zh": "對手提出正式且可履約的競爭方案。",
     "rivals": [
-      "tsmc",
       "umc",
       "globalfoundries",
       "chartered"
@@ -1194,7 +1189,6 @@
     "real_basis_zh": "以 PDK、IP 與 EDA 認證支援降低設計導入成本",
     "flavor_zh": "對手提出正式且可履約的競爭方案。",
     "rivals": [
-      "tsmc",
       "samsung",
       "intel_foundry"
     ],
@@ -1227,7 +1221,6 @@
     "real_basis_zh": "以多廠區與營運持續計畫降低中斷風險",
     "flavor_zh": "對手提出正式且可履約的競爭方案。",
     "rivals": [
-      "tsmc",
       "samsung",
       "globalfoundries",
       "intel_foundry"
