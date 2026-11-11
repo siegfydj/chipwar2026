@@ -281,6 +281,12 @@ def main(argv=None):
                 print("ERROR", f"[{name}]", e)
             print(f"{name}: {len(e2)} errors, {len(w2)} warnings")
             errors += e2
+    from .card_data_lint import lint_card_data_files
+    card_errors = lint_card_data_files(data)
+    for e in card_errors:
+        print("ERROR", "[card negotiation]", e)
+    print(f"card negotiation data: {len(card_errors)} errors")
+    errors += card_errors
     return 1 if errors else 0
 
 
