@@ -1,270 +1,291 @@
 [
   {
-    "id": "battle_ibm_pc_8088_1981",
-    "year": 1981,
-    "customer": "IBM",
+    "id": "xilinx_umc_fpga_1998",
+    "year": 1998,
+    "customer": "xilinx",
+    "product_zh": "FPGA",
     "contenders": [
-      "Intel",
-      "Motorola"
+      "umc"
     ],
-    "winner": "Intel",
+    "winner": "umc",
     "deciding_factors": [
-      "ecosystem",
-      "price",
-      "trust"
+      "tech",
+      "ecosystem"
     ],
-    "what_happened_zh": "IBM 開發首款個人電腦時，雖 Motorola 68000 效能更優，但 Intel 8088 成本低、配套支援晶片完善，且同意授權 AMD 等第二供應商保證供貨，最終拿下世紀訂單，奠定 x86 帝國基石。",
-    "lessons_zh": "生態系相容性與第二供應商保證，往往比單純的極致效能更能打動大客戶。",
-    "strategic_significance_zh": "奠定 Wintel 聯盟與 PC 產業長達 40 年的 x86 架構標準。"
+    "what_happened_zh": "UMC 與 Xilinx 以 FPGA 原型共同開發 0.18 微米製程，縮短設計到晶圓廠的技術落差。",
+    "lessons_zh": "客戶共同開發可加速製程成熟並形成長期合作。",
+    "confidence": "high",
+    "basis": "https://www.eetimes.com/umc-xilinx-close-design-to-fab-gap-at-0-18-micron/"
   },
   {
-    "id": "battle_nvidia_riva_tsmc_1995",
-    "year": 1995,
-    "customer": "NVIDIA",
+    "id": "nvidia_tsmc_riva128zx_1998",
+    "year": 1998,
+    "customer": "nvidia",
+    "product_zh": "3D 圖形處理器",
     "contenders": [
-      "TSMC",
-      "SGS-Thomson",
-      "UMC"
+      "tsmc",
+      "chartered"
     ],
-    "winner": "TSMC",
+    "winner": "tsmc",
     "deciding_factors": [
+      "capacity",
+      "tech"
+    ],
+    "what_happened_zh": "NVIDIA 宣布與台積電建立多年策略合作，RIVA 128ZX 起由台積電協助擴充製造能力。",
+    "lessons_zh": "早期 GPU 廠需以純代工夥伴擴大供應彈性。",
+    "confidence": "high",
+    "basis": "https://www.tomshardware.com/reviews/nvidia-announces-riva-128zx,58-3.html"
+  },
+  {
+    "id": "amd_gf_wafer_supply_2016",
+    "year": 2016,
+    "customer": "amd",
+    "product_zh": "CPU／GPU 晶圓供應",
+    "contenders": [
+      "globalfoundries",
+      "tsmc"
+    ],
+    "winner": "split",
+    "deciding_factors": [
+      "capacity",
       "trust",
-      "tech",
-      "yield"
+      "price"
     ],
-    "what_happened_zh": "NVIDIA 創立初期 NV1 遭遇挫敗面臨生死存亡，黃仁勳寫信尋求代工。張忠謀親自致電並保證全力支持 RIVA 128 製程良率，台積電純晶圓代工且不與客戶競爭的模式贏得終身夥伴。",
-    "lessons_zh": "高層親自建立的商業信任與不與客戶競爭原則，是代工廠最深護城河。",
-    "strategic_significance_zh": "催生全球最大獨立 GPU 公司，確立純晶圓代工與 Fabless 共生模式。"
+    "what_happened_zh": "AMD 與格芯修訂五年晶圓供應協議，並取得部分 14nm／7nm 產品轉向其他晶圓廠的彈性。",
+    "lessons_zh": "長約可維持供應，也應保留技術與產能調整空間。",
+    "confidence": "high",
+    "basis": "https://ir.amd.com/news-events/press-releases/detail/711/amd-announces-multi-year-amendment-to-the-wafer-supply-agreement-with-globalfoundries"
   },
   {
-    "id": "battle_qualcomm_28nm_crunch_2012",
-    "year": 2012,
-    "customer": "Qualcomm",
-    "contenders": [
-      "TSMC",
-      "GlobalFoundries",
-      "Samsung"
-    ],
-    "winner": "TSMC",
-    "deciding_factors": [
-      "tech",
-      "yield",
-      "capacity"
-    ],
-    "what_happened_zh": "高通 Snapdragon S4 採用台積電領先業界的 28nm HKMG 製程，因智慧型手機需求爆發導致產能嚴重吃緊。儘管三星與格羅方德極力爭搶轉單，台積電憑良率優勢與火速擴產保住核心份額。",
-    "lessons_zh": "製程節點首發良率是王道，產能危機時擴產速度決定客戶忠誠度。",
-    "strategic_significance_zh": "台積電 28nm 成為史上最長壽賺錢節點，徹底拉開與二線代工廠差距。"
-  },
-  {
-    "id": "battle_apple_a8_exclusive_2014",
+    "id": "ibm_gf_microelectronics_2014",
     "year": 2014,
-    "customer": "Apple",
+    "customer": "ibm",
+    "product_zh": "伺服器處理器",
     "contenders": [
-      "TSMC",
-      "Samsung"
+      "globalfoundries"
     ],
-    "winner": "TSMC",
+    "winner": "globalfoundries",
+    "deciding_factors": [
+      "tech",
+      "capacity",
+      "trust"
+    ],
+    "what_happened_zh": "IBM 將商用半導體技術業務出售給格芯，格芯並承諾成為 IBM 多世代伺服器處理器的獨家製造供應商。",
+    "lessons_zh": "IDM 可藉由資產移轉與長期供應合約延續產品路線。",
+    "confidence": "high",
+    "basis": "https://investors.gf.com/news-releases/news-release-details/globalfoundries-acquire-ibms-microelectronics-business"
+  },
+  {
+    "id": "amd_gf_7nm_exit_2018",
+    "year": 2018,
+    "customer": "amd",
+    "product_zh": "CPU／GPU 晶圓供應",
+    "contenders": [
+      "globalfoundries",
+      "tsmc"
+    ],
+    "winner": "tsmc",
+    "deciding_factors": [
+      "tech",
+      "capacity"
+    ],
+    "what_happened_zh": "格芯宣布暫停 7nm FinFET 計畫，AMD 申報文件指出其 7nm 產品組合轉以台積電製程為重心。",
+    "lessons_zh": "代工廠停止節點投資會迫使客戶重排產品供應。",
+    "confidence": "high",
+    "basis": "https://ir.amd.com/financial-information/sec-filings/content/0000002488-18-000189/amd0929201810q.htm"
+  },
+  {
+    "id": "apple_a8_tsmc_2014",
+    "year": 2014,
+    "customer": "apple",
+    "product_zh": "A 系列手機處理器",
+    "contenders": [
+      "tsmc",
+      "samsung"
+    ],
+    "winner": "tsmc",
+    "deciding_factors": [
+      "tech",
+      "capacity",
+      "trust"
+    ],
+    "what_happened_zh": "產業報導指出台積電取得 iPhone 6 A8 的獨家代工地位，成為 Apple 先進製程供應商。",
+    "lessons_zh": "穩定量產與保密合作有助取得高量旗艦訂單。",
+    "confidence": "med",
+    "basis": "https://www.eetimes.com/apple-seen-splitting-14-16nm-orders-among-foundries-into-2016/"
+  },
+  {
+    "id": "apple_a9_dual_source_2015",
+    "year": 2015,
+    "customer": "apple",
+    "product_zh": "A9 手機處理器",
+    "contenders": [
+      "tsmc",
+      "samsung"
+    ],
+    "winner": "split",
+    "deciding_factors": [
+      "tech",
+      "yield",
+      "capacity"
+    ],
+    "what_happened_zh": "A9 採雙來源製造，台積電與三星分別供應不同批次；當時報導指出分配比例仍屬分析師估計。",
+    "lessons_zh": "雙來源可分散供應風險，但需管理跨廠產品差異。",
+    "confidence": "med",
+    "basis": "https://www.eetimes.com/apple-seen-splitting-14-16nm-orders-among-foundries-into-2016/"
+  },
+  {
+    "id": "nvidia_rtx30_samsung_2020",
+    "year": 2020,
+    "customer": "nvidia",
+    "product_zh": "GeForce RTX GPU",
+    "contenders": [
+      "samsung",
+      "tsmc"
+    ],
+    "winner": "samsung",
+    "deciding_factors": [
+      "price",
+      "capacity"
+    ],
+    "what_happened_zh": "NVIDIA 官方產品資料標示 RTX 30 系列採用三星客製 8N 製程。",
+    "lessons_zh": "客戶會依產品定位與可用產能配置不同供應商。",
+    "confidence": "high",
+    "basis": "https://nvidianews.nvidia.com/news/nvidia-delivers-greatest-ever-generational-leap-in-performance-with-geforce-rtx-30-series-gpus"
+  },
+  {
+    "id": "huawei_tsmc_export_control_2020",
+    "year": 2020,
+    "customer": "huawei",
+    "product_zh": "手機與通訊晶片",
+    "contenders": [
+      "tsmc",
+      "smic"
+    ],
+    "winner": "none",
     "deciding_factors": [
       "trust",
-      "yield",
       "capacity"
     ],
-    "what_happened_zh": "蘋果因智慧手機專利訴訟決心去三星化。台積電歷經數年技術保密協同開發，在 20nm 節點展現極致良率與龐大產能調度能力，成功獨家拿下 iPhone 6 的 A8 處理器全部訂單。",
-    "lessons_zh": "掌握對手與客戶的競合矛盾，藉由巨額資本支出築起產能規模壁壘。",
-    "strategic_significance_zh": "台積電首次獨吞蘋果旗艦大單，營收與市值自此進入高速騰飛期。"
+    "what_happened_zh": "台積電年報記載因美國出口管制擴大，自 2020 年 9 月 15 日起停止向華為出貨。",
+    "lessons_zh": "法規限制可直接改變客戶可用的供應來源。",
+    "confidence": "high",
+    "basis": "https://investor.tsmc.com/static/annualReports/2022/english/pdf/2022_tsmc_ar_e_ch6.pdf"
   },
   {
-    "id": "battle_apple_a9_split_2015",
-    "year": 2015,
-    "customer": "Apple",
-    "contenders": [
-      "TSMC",
-      "Samsung"
-    ],
-    "winner": "TSMC (實質勝出)",
-    "deciding_factors": [
-      "tech",
-      "yield"
-    ],
-    "what_happened_zh": "蘋果 A9 採雙代工策略，三星 14nm 搶先量產，台積電以成熟度更高的 16nm 迎戰。新機發售後爆發晶片門事件，實測台積電版續航與發熱明顯優於三星，迫使蘋果後續世代全面回歸台積電。",
-    "lessons_zh": "帳面奈米數字不如實際能效與良率穩定度，終端口碑決定下一代訂單歸屬。",
-    "strategic_significance_zh": "終結雙代工策略，奠定蘋果此後十餘年先進製程完全獨家下單台積電。"
-  },
-  {
-    "id": "battle_apple_a10_info_2016",
-    "year": 2016,
-    "customer": "Apple",
-    "contenders": [
-      "TSMC",
-      "Samsung"
-    ],
-    "winner": "TSMC",
-    "deciding_factors": [
-      "tech",
-      "ecosystem"
-    ],
-    "what_happened_zh": "台積電率先研發出整合扇出型晶圓級封裝（InFO），能讓晶片更輕薄且散熱更佳，三星無法提供同等解決方案。蘋果將 iPhone 7 的 A10 Fusion 處理器再次獨家授予台積電。",
-    "lessons_zh": "先進封裝與前段製程整合已成為代工綁定大客戶的關鍵殺手鐧。",
-    "strategic_significance_zh": "開啟台積電先進封裝時代，拉開與競爭對手在前段整合後段的技術斷層。"
-  },
-  {
-    "id": "battle_nvidia_pascal_volta_2016",
-    "year": 2016,
-    "customer": "NVIDIA",
-    "contenders": [
-      "TSMC",
-      "Samsung"
-    ],
-    "winner": "TSMC",
-    "deciding_factors": [
-      "yield",
-      "tech",
-      "trust"
-    ],
-    "what_happened_zh": "NVIDIA 評估 Pascal 與頂級資料中心 Volta 架構，三星 14nm 雖報價誘人但大晶片良率存疑。台積電客製化 16nm 及 CoWoS 封裝展現超高可靠度，贏得頂規 GPU 獨家合約。",
-    "lessons_zh": "大尺寸高效能運算（HPC）晶片對良率缺陷容忍度極低，可靠度重於價格。",
-    "strategic_significance_zh": "奠定輝達在深度學習與資料中心 GPU 霸業的硬體代工根基。"
-  },
-  {
-    "id": "battle_amd_zen2_7nm_2018",
-    "year": 2018,
-    "customer": "AMD",
-    "contenders": [
-      "TSMC",
-      "GlobalFoundries"
-    ],
-    "winner": "TSMC",
-    "deciding_factors": [
-      "tech",
-      "yield",
-      "capacity"
-    ],
-    "what_happened_zh": "格羅方德不堪巨額資本支出宣布無限期停止 7nm 研發。面臨生死存亡的 AMD 果斷修訂供貨協議，將次世代 Zen 2 伺服器與桌上型晶片全數押注台積電 7nm，一舉在製程上超越 Intel。",
-    "lessons_zh": "代工廠資本開支落後會引發連鎖崩盤，客戶會毫不留情轉向技術領先者。",
-    "strategic_significance_zh": "AMD 靠台積電製程優勢上演半導體史上最大逆襲，重創 Intel 資料中心壟斷。"
-  },
-  {
-    "id": "battle_nvidia_rtx30_ampere_2020",
-    "year": 2020,
-    "customer": "NVIDIA",
-    "contenders": [
-      "Samsung",
-      "TSMC"
-    ],
-    "winner": "Samsung",
-    "deciding_factors": [
-      "price",
-      "capacity"
-    ],
-    "what_happened_zh": "台積電 7nm 產能被蘋果與 AMD 搶佔且報價強硬，黃仁勳選擇利用三星 8nm 深度客製低成本代工 RTX 30 系列遊戲卡，台積電僅保留少數頂級 A100 訂單，藉以維持高額毛利率。",
-    "lessons_zh": "利用第二代工廠做籌碼壓低成本並確保消費端龐大產能，是晶片巨頭的議價策略。",
-    "strategic_significance_zh": "三星拿下史上最大單一 GPU 訂單，但功耗表現亦為後續回流台積電埋下伏筆。"
-  },
-  {
-    "id": "battle_ps5_xbox_7nm_2020",
-    "year": 2020,
-    "customer": "Sony / Microsoft",
-    "contenders": [
-      "TSMC",
-      "Samsung"
-    ],
-    "winner": "TSMC",
-    "deciding_factors": [
-      "capacity",
-      "yield",
-      "ecosystem"
-    ],
-    "what_happened_zh": "Sony PS5 與微軟 Xbox Series X 均採用 AMD 客製架構。台積電 7nm 展現驚人產能彈性，在疫情居家娛樂需求暴增下，同時滿足兩大家用主機數千萬顆龐大晶片穩定交付。",
-    "lessons_zh": "長週期大批量遊戲主機訂單能填補晶圓廠產能利用率，提供穩定現金流。",
-    "strategic_significance_zh": "台積電獨占次世代遊戲機市場，展示極限產能調配與成熟製程維護能力。"
-  },
-  {
-    "id": "battle_mediatek_dimensity9000_2021",
+    "id": "qualcomm_8gen1_split_2021",
     "year": 2021,
-    "customer": "MediaTek",
+    "customer": "qualcomm",
+    "product_zh": "Snapdragon 行動平台",
     "contenders": [
-      "TSMC",
-      "Samsung"
+      "samsung"
     ],
-    "winner": "TSMC",
+    "winner": "samsung",
     "deciding_factors": [
       "tech",
-      "yield"
+      "capacity"
     ],
-    "what_happened_zh": "聯發科為了撕掉中低階標籤並搶攻旗艦市場，不惜重金領先業界搶下台積電 4nm 產能推出天璣 9000。此舉正面截殺採用三星 4nm 的高通，讓聯發科在旗艦能效評價上打出漂亮勝仗。",
-    "lessons_zh": "後進者若想在品牌形象超車，率先採用最先進製程是高風險但高報酬的豪賭。",
-    "strategic_significance_zh": "聯發科首度在頂級旗艦能效戰勝高通，成功叩關高階旗艦智慧手機市場。"
+    "what_happened_zh": "Snapdragon 8 Gen 1 由三星 4nm 製造；後續升級版轉由台積電製造，屬不同產品世代的供應轉換。",
+    "lessons_zh": "不同世代的量產表現會影響下一代供應商選擇。",
+    "confidence": "med",
+    "basis": "https://investor.tsmc.com/static/annualReports/2022/english/pdf/2022_tsmc_ar_e_ch6.pdf"
   },
   {
-    "id": "battle_qualcomm_snapdragon_tsmc_return_2022",
+    "id": "qualcomm_8plus_gen1_tsmc_2022",
     "year": 2022,
-    "customer": "Qualcomm",
+    "customer": "qualcomm",
+    "product_zh": "Snapdragon 行動平台",
     "contenders": [
-      "TSMC",
-      "Samsung"
+      "tsmc",
+      "samsung"
     ],
-    "winner": "TSMC",
+    "winner": "tsmc",
     "deciding_factors": [
       "yield",
       "tech",
       "trust"
     ],
-    "what_happened_zh": "三星代工的 Snapdragon 8 Gen 1 良率低迷且出現嚴重發熱與降頻問題，重創客戶信心。高通緊急在半年內將更新版 8+ Gen 1 全數轉單台積電 4nm，功耗大幅改善，旗艦訂單全面回歸。",
-    "lessons_zh": "產品翻車代價極高，良率與能效劣勢會讓晶片大廠即使付出轉單成本也要換代工。",
-    "strategic_significance_zh": "重創三星高階晶圓代工聲譽，確立台積電在 4nm/3nm 旗艦行動晶片的實質獨佔。"
+    "what_happened_zh": "Snapdragon 8+ Gen 1 改由台積電 4nm 製造，與前代三星代工形成供應商轉換。",
+    "lessons_zh": "量產能效與穩定性是高階行動晶片的重要採購條件。",
+    "confidence": "high",
+    "basis": "https://investor.tsmc.com/static/annualReports/2022/english/pdf/2022_tsmc_ar_e_ch6.pdf"
   },
   {
-    "id": "battle_tesla_hw4_fsd_2022",
-    "year": 2022,
-    "customer": "Tesla",
-    "contenders": [
-      "Samsung",
-      "TSMC"
-    ],
-    "winner": "Samsung (HW4.0 初期)",
-    "deciding_factors": [
-      "price",
-      "capacity",
-      "trust"
-    ],
-    "what_happened_zh": "特斯拉自動駕駛晶片需要車規等級高可靠度但同時追求極端量產成本。三星憑藉奧斯汀晶圓廠的地緣優勢與具競爭力的 7nm 製程報價，擊敗台積電拿下 HW 4.0 初期主要代工份額。",
-    "lessons_zh": "車規晶片客戶除了技術，更在意外包彈性、在地生產支援與長週期製造成本。",
-    "strategic_significance_zh": "三星在自駕車車規晶片取得重要灘頭堡，平衡了台積電在車用領域的獨大。"
-  },
-  {
-    "id": "battle_intel_meteor_lake_tsmc_2023",
+    "id": "intel_meteor_lake_tiles_2023",
     "year": 2023,
-    "customer": "Intel",
+    "customer": "intel",
+    "product_zh": "Meteor Lake 模組化處理器",
     "contenders": [
-      "TSMC",
-      "Intel Foundry"
+      "tsmc",
+      "intel_foundry"
     ],
-    "winner": "TSMC",
+    "winner": "tsmc",
     "deciding_factors": [
       "tech",
-      "yield"
+      "capacity",
+      "ecosystem"
     ],
-    "what_happened_zh": "Intel 自身 Intel 4 製程面臨產能重整且先進封裝需要模組化拆分。為保證筆電旗艦 Core Ultra 準時上市，Intel 破天荒將 GPU 與 I/O Tile 外包給台積電 5nm 與 6nm 打造。",
-    "lessons_zh": "當 IDM 自家節點進度延誤，為確保市場生存，競爭對手也會變成代工救星。",
-    "strategic_significance_zh": "打破 Intel 晶片自製傳統，台積電實質成為最大競爭對手核心產品的代工者。"
+    "what_happened_zh": "Meteor Lake 部分 I/O、SoC 與圖形 tile 由台積電製造，CPU compute tile 則由 Intel 自製。",
+    "lessons_zh": "IDM 可採 chiplet 分工，把特定模組交由外部先進代工。",
+    "confidence": "high",
+    "basis": "https://www.tomshardware.com/news/intel-details-3d-chip-packaging-tech-for-meteor-lake-arrow-lake-and-lunar-lake"
   },
   {
-    "id": "battle_nvidia_blackwell_cowos_2024",
-    "year": 2024,
-    "customer": "NVIDIA",
+    "id": "nvidia_hopper_cowos_2022",
+    "year": 2022,
+    "customer": "nvidia",
+    "product_zh": "HPC GPU",
     "contenders": [
-      "TSMC",
-      "Samsung",
-      "Intel Foundry"
+      "tsmc"
     ],
-    "winner": "TSMC",
+    "winner": "tsmc",
+    "deciding_factors": [
+      "tech",
+      "ecosystem",
+      "capacity"
+    ],
+    "what_happened_zh": "Hopper 世代資料中心 GPU 採用台積電先進製程與 CoWoS 封裝供應鏈。",
+    "lessons_zh": "AI 加速器競爭不只看前段節點，也取決於封裝整合。",
+    "confidence": "med",
+    "basis": "https://www.reuters.com/technology/nvidia-ceo-says-its-advanced-packaging-technology-needs-are-changing-2025-01-16/"
+  },
+  {
+    "id": "nvidia_blackwell_cowos_2024",
+    "year": 2024,
+    "customer": "nvidia",
+    "product_zh": "AI 加速器",
+    "contenders": [
+      "tsmc",
+      "samsung",
+      "intel_foundry"
+    ],
+    "winner": "tsmc",
     "deciding_factors": [
       "ecosystem",
-      "tech",
-      "capacity"
+      "capacity",
+      "tech"
     ],
-    "what_happened_zh": "全球生成式 AI 爆發，NVIDIA 推出由雙晶粒封裝組成的 Blackwell B200。三星與 Intel 試圖瓜分，但台積電客製化 4NP 與具備量產實績的 CoWoS-L 先進封裝生態完全無可取代，囊括全部訂單。",
-    "lessons_zh": "先進製程加封裝垂直整合的一體化方案，能鎖死 AI 時代最頂級的利潤與訂單。",
-    "strategic_significance_zh": "確立台積電在兆級參數 AI 運算晶片的獨尊地位，成為全球 AI 算力唯一命脈。"
+    "what_happened_zh": "Blackwell 產品使用台積電 CoWoS-L 等先進封裝技術，封裝產能成為供應擴張的重要限制。",
+    "lessons_zh": "先進封裝產能與製程需共同納入訂單分配。",
+    "confidence": "high",
+    "basis": "https://www.reuters.com/technology/nvidia-ceo-says-its-advanced-packaging-technology-needs-are-changing-2025-01-16/"
+  },
+  {
+    "id": "nvidia_blackwell_capacity_2025",
+    "year": 2025,
+    "customer": "nvidia",
+    "product_zh": "AI 加速器",
+    "contenders": [
+      "tsmc"
+    ],
+    "winner": "tsmc",
+    "deciding_factors": [
+      "capacity",
+      "ecosystem"
+    ],
+    "what_happened_zh": "NVIDIA 表示 Blackwell 需求強勁，CoWoS-L 需求與產能轉換仍是供應鏈重點。",
+    "lessons_zh": "委員會應評估封裝產能爬坡與供應轉換風險。",
+    "confidence": "high",
+    "basis": "https://www.reuters.com/technology/nvidia-ceo-says-its-advanced-packaging-technology-needs-are-changing-2025-01-16/"
   }
 ]
