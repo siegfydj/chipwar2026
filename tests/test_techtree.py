@@ -79,6 +79,8 @@ def test_every_company_starts_and_plays(cid):
             g.resolve_event([i for i, ok in enumerate(__import__("chipwar").events.available_choices(g, g.pending_event)) if ok][0])
         if g.game_over:
             break
+        if g.pending_meeting:
+            g.auto_meeting()
         g.step_quarter()
 
 
