@@ -1,5 +1,7 @@
 # NEXT_TASKS — 可交接工作清單（2026-11-10，Claude Lead 盤點）
 
+> **2026-11-11 更新：最新狀態與執行順序以 `docs/handoff/HANDOFF_WHILE_CLAUDE_AWAY.md` 為準。** T1、T3、T4 P1 已完成；T2、T6 資料已就緒。
+
 > 給 ChatGPT / 其他代理：先讀 `HANDOFF.md`。每個任務一個 feature branch＋PR，**不得直接推 main**。
 > 每個 PR 都必須通過：`python -m chipwar.lint`、`python -m pytest -q`、`python tools/build_web.py --out dist/chipwar.html`。
 > 不要改動平衡數值，以及聯電／格芯 2018 的待試玩分支（見 HANDOFF §7）。
