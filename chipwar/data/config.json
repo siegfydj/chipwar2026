@@ -77,5 +77,20 @@
     "bonus_type": "none",
     "value": 1.0,
     "salary": 2.5
+  },
+  "card_battle": {
+    "enabled": true,
+    "meeting_quarter": 4,
+    "committee_size": {"easy": 3, "normal": 4, "hard": 5},
+    "rounds": 3,
+    "ap_per_round": 3,
+    "hand_size": 5,
+    "rival_ap_per_round": {"easy": 2, "normal": 3, "hard": 4},
+    "support_k": 12,
+    "support_clamp": [5, 95],
+    "direct_support_mult": 2,
+    "penalty_mult": {"none": 1.0, "low": 1.0, "med": 1.25, "high": 1.5},
+    "allocation_quarters": 4,
+    "scripted_quarter": 2
   }
 }

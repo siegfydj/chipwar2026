@@ -5,6 +5,7 @@ competitor definitions) is reloaded from chipwar/data on load.
 """
 from __future__ import annotations
 
+import copy
 import json
 from dataclasses import asdict
 from pathlib import Path
@@ -13,7 +14,7 @@ from typing import Union
 from .engine import SemiconductorEngine
 from .models import Company, Contract, Fab, KeyFigure, Loan, Market, Modifier
 
-VERSION = 2
+VERSION = 3          # v3: card negotiation state (pending_meeting, allocations, meeting_log)
 RIVAL_STATE = ("node", "lag_offset", "strength", "price_aggr", "history")
 
 
@@ -42,6 +43,9 @@ def to_dict(eng: SemiconductorEngine) -> dict:
         "modifiers": [asdict(m) for m in eng.modifiers],
         "fired_events": sorted(eng.fired_events),
         "pending_event": eng.pending_event["id"] if eng.pending_event else None,
+        "pending_meeting": copy.deepcopy(eng.pending_meeting),
+        "allocations": copy.deepcopy(eng.allocations),
+        "meeting_log": copy.deepcopy(eng.meeting_log),
         "offers": [asdict(o) for o in eng.offers],
         "history": eng.history,
         "messages": eng.messages,
@@ -54,7 +58,7 @@ def to_dict(eng: SemiconductorEngine) -> dict:
 
 
 def from_dict(d: dict) -> SemiconductorEngine:
-    if d.get("version") not in (1, VERSION):
+    if d.get("version") not in (1, 2, VERSION):
         raise ValueError(f"unsupported save version {d.get('version')}")
     eng = SemiconductorEngine(seed=0, lang=d.get("lang", "zh"), difficulty=d.get("difficulty", "normal"),
                               company=d.get("company", "tsmc"))
@@ -84,6 +88,10 @@ def from_dict(d: dict) -> SemiconductorEngine:
     if pid and eng.pending_event is None:
         raise ValueError(f"saved pending event '{pid}' no longer exists")
     eng.offers = [Contract(**o) for o in d["offers"]]
+    # v1/v2 saves predate card negotiation: no meeting in progress, no allocations
+    eng.pending_meeting = copy.deepcopy(d.get("pending_meeting"))
+    eng.allocations = copy.deepcopy(d.get("allocations") or {})
+    eng.meeting_log = copy.deepcopy(d.get("meeting_log") or [])
     eng.history = d["history"]
     eng.messages = d["messages"]
     eng.game_over = d["game_over"]

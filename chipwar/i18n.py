@@ -57,9 +57,18 @@ def message(text: str, lang: str = "zh") -> str:
         "無此選項": "Choice not found.",
         "條件不足，無法選擇此選項": "Requirements not met; this choice is unavailable.",
         "公司破產": "The company has gone bankrupt.",
+        "請先完成年度產能分配會議": "Finish the annual capacity-allocation meeting first.",
+        "目前沒有進行中的會議": "There is no meeting in progress.",
+        "無此卡片": "Card not found.",
+        "此卡不在手牌中": "This card is not in your hand.",
+        "此卡不是玩家卡": "This is not a player card.",
+        "本場會議已使用過此卡": "This card has already been played in this meeting.",
     }
     if text in exact:
         return exact[text]
+    if text.startswith("年度產能分配會議："):
+        parts = re.findall(r"拿下 (\d+)%（(.+?)）", text)
+        return "Annual capacity-allocation meeting: " + ", ".join(f"won {p}% ({c})" for p, c in parts)
 
     patterns = [
         (r"^借款金額必須大於 0$", r"Loan amount must be greater than zero."),
@@ -86,6 +95,11 @@ def message(text: str, lang: str = "zh") -> str:
         (r"^✖ (.+) 因多次短交取消剩餘 (\d+) 季合約，(\d+) 季內不再下單$", r"✖ \1 contract cancelled after repeated short deliveries; \2 quarters remaining. No new orders for \3 quarters."),
         (r"^現金不足，緊急融資 ([\d.]+) 億（高利率）$", r"Cash shortfall: emergency financing of NT$\1 hundred million at a high interest rate."),
         (r"^⚠ 資金缺口 ([\d.]+) 億且銀行拒絕融資（(\d+)/(\d+)）$", r"⚠ Funding gap of NT$\1 hundred million; bank financing denied (distress quarter \2 of \3)."),
+        (r"^談判點數不足（需要 (\d+)，剩餘 (\d+)）$", r"Not enough negotiation points (need \1, \2 left)."),
+        (r"^尚未研發所需技術：(.+)$", r"Required technology not researched: \1"),
+        (r"^公司類型不符（限 (.+)）$", r"Company type not allowed (\1 only)."),
+        (r"^與 (.+) 的關係不足（需要 ([\d.]+)，目前 ([\d.]+)）$", r"Relationship with \1 too low (need \2, now \3)."),
+        (r"^現金不足（需要 ([\d.]+) 億，現有 ([-\d.]+) 億）$", r"Insufficient cash (need NT$\1 hundred million, have NT$\2 hundred million)."),
         (r"^任期結束。最終市值 ([\d.]+) 億$", r"Term ended. Final market capitalization: NT$\1 hundred million."),
     ]
     for pattern, replacement in patterns:
