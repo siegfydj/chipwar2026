@@ -199,6 +199,9 @@ Do not turn this file into a chronological dump of every chat message. Keep dura
 
 ## 8a. Pending work inventory
 
+**Start here while Claude is away (until next Tuesday): `docs/handoff/HANDOFF_WHILE_CLAUDE_AWAY.md`** — the single ordered task list with copy-paste prompts and acceptance criteria.
+
+
 See `docs/handoff/NEXT_TASKS.md` (Claude Lead inventory, 2026-11-10): T1 Gemini-Actions cleanup and workflow hardening; T2 company directory + in-game panel; T3/T4 card negotiation data and system; T5 suppliers/lithography; T6 tutorial.
 
 ## 9. Current one-line status
