@@ -32,7 +32,7 @@
       "yield": 25,
       "capacity": 15,
       "trust": 20,
-      "ecosystem": 15
+      "ecosystem": 10
     },
     "special_zh": "重視車用與工業產品的品質追溯及長期供貨。",
     "confidence": "med"
@@ -51,7 +51,7 @@
       "yield": 20,
       "capacity": 20,
       "trust": 15,
-      "ecosystem": 15
+      "ecosystem": 10
     },
     "special_zh": "兼具 IDM 與代工採購經驗，重視技術與供應保障。",
     "confidence": "med"
@@ -70,7 +70,7 @@
       "yield": 20,
       "capacity": 15,
       "trust": 15,
-      "ecosystem": 20
+      "ecosystem": 15
     },
     "special_zh": "FPGA 客戶重視製程協同、良率與設計生態。",
     "confidence": "med"
