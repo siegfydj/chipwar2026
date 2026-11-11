@@ -174,7 +174,8 @@ save v3 (`save.py`, v1/v2 saves load with no meeting and empty allocations); con
   vol_max`, 4 quarters, priced like a normal offer without the ±10% roll, only if the client got no offer
   that quarter and the node still has uncontracted demand. Annual meetings carry `label: "simulated"`.
 - With `card_battle.enabled = false` nothing new runs and no extra RNG draw happens: proven bit-identical
-  to pre-T4 main (`tests/test_negotiation.py` golden hashes from 75cd67c; PR #? has the 40-game check).
+  to pre-T4 main (`tests/test_negotiation.py` golden hashes from 75cd67c; the T4 P1 PR also compares 40 games ×
+  40 and × full length — 8 companies × seeds 1, 2, 3, 7, 11 — against a 75cd67c worktree).
 - P1 has no meeting UI: `webapi.next_quarter()` and the CLI delegate a pending meeting to `auto_play`
   ("委任幕僚") so the existing UIs do not stall. P2 replaces this with the meeting screen.
 
@@ -197,3 +198,20 @@ Everything else keeps the spec value. Note on noise: a 50-seed bankruptcy rate m
 the RNG stream changes at all (main itself: Samsung 2/50 on seeds 1–50 vs 5/50 on 51–100), so several
 neighbouring configs land within a few runs of each other; the chosen one is the only tested one that met
 every target on seeds 1–50.
+
+Acceptance (normal, competent bot, seeds 1–50 = `tools/simulate.py --seed 1 --runs 50 --company <id>`):
+
+| Company | main 75cd67c bankrupt | T4 P1 bankrupt | Δ |
+|---|---|---|---|
+| TSMC | 4/50 (8%) | 4/50 (8%) | 0pp |
+| UMC | 14/50 (28%) | 18/50 (36%) | +8pp |
+| Chartered | 26/50 (52%) | 25/50 (50%) | −2pp |
+| Samsung | 2/50 (4%) | 4/50 (8%) | +4pp |
+| GlobalFoundries | 12/50 (24%) | 8/50 (16%) | −8pp |
+| SMIC | 12/50 (24%) | 14/50 (28%) | +4pp |
+| Intel Foundry | 0/50 (0%) | 0/50 (0%) | 0pp |
+| Startup | 34/50 (68%) | 34/50 (68%) | 0pp |
+
+TSMC median 28nm 2012 / 7nm 2018 (main: 2011 / 2017). Spam bot: 50/50 bankrupt (main 50/50).
+Out-of-sample check, seeds 51–100: everything within ±10pp except GlobalFoundries 11/50 → 17/50 (+12pp);
+TSMC 2/50 → 5/50, 28nm 2011 / 7nm 2017.
