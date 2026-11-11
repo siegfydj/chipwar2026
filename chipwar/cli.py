@@ -102,6 +102,8 @@ def main():
     while not g.game_over:
         if g.pending_event:
             handle_event(g)
+        if g.pending_meeting and not g.pending_event:
+            g.auto_meeting()    # T4 P1: no meeting UI yet; staff negotiates (result is in the log)
         status(g)
         print("1.下一季  2.訂單  3.研發  4.建廠  5.財務  6.存檔  7.讀檔  0.離開")
         c = ask("> ")

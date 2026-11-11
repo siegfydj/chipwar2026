@@ -199,6 +199,8 @@ def next_quarter() -> str:
 
     def run():
         global LAST_REPORT
+        if G.pending_meeting and not G.pending_event:
+            G.auto_meeting()    # T4 P1 stopgap: no meeting UI until P2, so delegate to staff (auto_play)
         r = G.step_quarter()
         LAST_REPORT = {k: _r(v, 2) for k, v in r.items()}
     return _wrap(run)
