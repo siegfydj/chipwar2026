@@ -1,0 +1,1075 @@
+[
+ {
+  "id": "xilinx",
+  "name_zh": "賽靈思",
+  "name_en": "Xilinx",
+  "country": "美國",
+  "roles": [
+   "customer"
+  ],
+  "segment": "Fabless",
+  "active": [
+   1987,
+   2022
+  ],
+  "as_customer": {
+   "since": 1987,
+   "tier": "leading",
+   "size": "L",
+   "best_node": "7nm",
+   "milestones": [
+    {
+     "year": 1987,
+     "text_zh": "晶圓代工創始期首批無晶圓廠客戶之一。"
+    },
+    {
+     "year": 2002,
+     "text_zh": "Virtex-II Pro 採用 0.13um 銅製程量產。"
+    },
+    {
+     "year": 2011,
+     "text_zh": "7 系列 FPGA 採用 28nm HKMG 製程。"
+    },
+    {
+     "year": 2019,
+     "text_zh": "Versal ACAP 採用 7nm 製程量產。"
+    }
+   ]
+  },
+  "as_rival": null,
+  "relationship_notes_zh": "FPGA 發明者，先進節點長期首發驗證夥伴；2022 年併入 AMD。",
+  "confidence": "med"
+ },
+ {
+  "id": "altera",
+  "name_zh": "阿爾特拉",
+  "name_en": "Altera",
+  "country": "美國",
+  "roles": [
+   "customer"
+  ],
+  "segment": "Fabless",
+  "active": [
+   1988,
+   2015
+  ],
+  "as_customer": {
+   "since": 1988,
+   "tier": "leading",
+   "size": "L",
+   "best_node": "28nm",
+   "milestones": [
+    {
+     "year": 1988,
+     "text_zh": "開始委外代工 PLD／FPGA 晶片。"
+    },
+    {
+     "year": 2010,
+     "text_zh": "Stratix V 高階 FPGA 採用 28nm 製程。"
+    },
+    {
+     "year": 2013,
+     "text_zh": "Arria 10 採用 20nm 製程（遊戲歸 28nm 級）。"
+    }
+   ]
+  },
+  "as_rival": null,
+  "relationship_notes_zh": "早期 FPGA 雙雄之一，高毛利先進製程客戶；2015 年併入 Intel。",
+  "confidence": "med"
+ },
+ {
+  "id": "nvidia",
+  "name_zh": "輝達",
+  "name_en": "NVIDIA",
+  "country": "美國",
+  "roles": [
+   "customer"
+  ],
+  "segment": "Fabless",
+  "active": [
+   1998,
+   2030
+  ],
+  "as_customer": {
+   "since": 1998,
+   "tier": "leading",
+   "size": "XL",
+   "best_node": "5nm",
+   "milestones": [
+    {
+     "year": 1998,
+     "text_zh": "RIVA TNT 採用 0.35um 製程，開啟長期代工合作。"
+    },
+    {
+     "year": 2010,
+     "text_zh": "克服 40nm 良率瓶頸量產 Fermi GPU。"
+    },
+    {
+     "year": 2020,
+     "text_zh": "A100 採用 7nm；消費級 Ampere 改由三星 8nm 代工。"
+    },
+    {
+     "year": 2022,
+     "text_zh": "H100 採用 4N（5nm 級）與 CoWoS 先進封裝。"
+    }
+   ]
+  },
+  "as_rival": null,
+  "relationship_notes_zh": "GPU 與 AI 霸主，先進製程與 CoWoS 核心客戶。",
+  "confidence": "high"
+ },
+ {
+  "id": "qualcomm",
+  "name_zh": "高通",
+  "name_en": "Qualcomm",
+  "country": "美國",
+  "roles": [
+   "customer"
+  ],
+  "segment": "Fabless",
+  "active": [
+   1995,
+   2030
+  ],
+  "as_customer": {
+   "since": 1995,
+   "tier": "leading",
+   "size": "XL",
+   "best_node": "3nm",
+   "milestones": [
+    {
+     "year": 1995,
+     "text_zh": "開始委外代工 CDMA 基頻與通訊晶片。"
+    },
+    {
+     "year": 2012,
+     "text_zh": "Snapdragon S4 採用 28nm 製程。"
+    },
+    {
+     "year": 2020,
+     "text_zh": "旗艦處理器在台積電與三星之間雙源配置。"
+    },
+    {
+     "year": 2024,
+     "text_zh": "Snapdragon 8 Elite 採用 3nm 製程。"
+    }
+   ]
+  },
+  "as_rival": null,
+  "relationship_notes_zh": "行動通訊巨頭，採多元代工配置策略。",
+  "confidence": "high"
+ },
+ {
+  "id": "broadcom",
+  "name_zh": "博通",
+  "name_en": "Broadcom",
+  "country": "美國",
+  "roles": [
+   "customer"
+  ],
+  "segment": "Fabless",
+  "active": [
+   1994,
+   2030
+  ],
+  "as_customer": {
+   "since": 1994,
+   "tier": "leading",
+   "size": "XL",
+   "best_node": "3nm",
+   "milestones": [
+    {
+     "year": 1994,
+     "text_zh": "委外代工網通與高速通訊晶片。"
+    },
+    {
+     "year": 2012,
+     "text_zh": "網路交換器晶片採用 28nm 製程。"
+    },
+    {
+     "year": 2025,
+     "text_zh": "Tomahawk 6 交換器晶片採用 3nm 製程出貨。"
+    }
+   ]
+  },
+  "as_rival": null,
+  "relationship_notes_zh": "網通與雲端 ASIC 大廠，消耗龐大邏輯產能。",
+  "confidence": "high"
+ },
+ {
+  "id": "ati",
+  "name_zh": "冶天科技",
+  "name_en": "ATI",
+  "country": "加拿大",
+  "roles": [
+   "customer"
+  ],
+  "segment": "Fabless",
+  "active": [
+   1985,
+   2006
+  ],
+  "as_customer": {
+   "since": "待查",
+   "tier": "leading",
+   "size": "L",
+   "best_node": "90nm",
+   "milestones": [
+    {
+     "year": 2003,
+     "text_zh": "Radeon 9800 採用 0.15um 製程。"
+    },
+    {
+     "year": 2005,
+     "text_zh": "Radeon X1800 採用 90nm 製程。"
+    }
+   ]
+  },
+  "as_rival": null,
+  "relationship_notes_zh": "獨立 GPU 先驅；2006 年被 AMD 收購。開始委外台積電的年份無法確認。",
+  "confidence": "med"
+ },
+ {
+  "id": "cirrus_logic",
+  "name_zh": "思睿邏輯",
+  "name_en": "Cirrus Logic",
+  "country": "美國",
+  "roles": [
+   "customer"
+  ],
+  "segment": "Fabless",
+  "active": [
+   1984,
+   2030
+  ],
+  "as_customer": {
+   "since": 1989,
+   "tier": "mature",
+   "size": "M",
+   "best_node": "28nm",
+   "milestones": [
+    {
+     "year": 1989,
+     "text_zh": "PC 音效與顯示控制晶片的早期委外代工客戶。"
+    },
+    {
+     "year": 1994,
+     "text_zh": "與 IBM 合資 MiCRUS 晶圓廠以確保產能。"
+    },
+    {
+     "year": 2012,
+     "text_zh": "手機音訊混合訊號晶片採用成熟製程。"
+    }
+   ]
+  },
+  "as_rival": null,
+  "relationship_notes_zh": "PC 音訊先驅，現專注手機混合訊號 IC；主要代工廠為格芯與台積電。",
+  "confidence": "med"
+ },
+ {
+  "id": "mediatek",
+  "name_zh": "聯發科技",
+  "name_en": "MediaTek",
+  "country": "台灣",
+  "roles": [
+   "customer"
+  ],
+  "segment": "Fabless",
+  "active": [
+   1997,
+   2030
+  ],
+  "as_customer": {
+   "since": 1997,
+   "tier": "leading",
+   "size": "XL",
+   "best_node": "3nm",
+   "milestones": [
+    {
+     "year": 1997,
+     "text_zh": "自聯電衍生獨立，光碟機晶片委外代工。"
+    },
+    {
+     "year": 2004,
+     "text_zh": "手機單晶片大量帶動成熟製程投片。"
+    },
+    {
+     "year": 2011,
+     "text_zh": "手機晶片採用 28nm 製程。"
+    },
+    {
+     "year": 2024,
+     "text_zh": "天璣旗艦晶片採用 3nm 製程量產。"
+    }
+   ]
+  },
+  "as_rival": null,
+  "relationship_notes_zh": "手機與消費性晶片龍頭，亞洲代工基本盤。",
+  "confidence": "high"
+ },
+ {
+  "id": "amd",
+  "name_zh": "超微半導體",
+  "name_en": "AMD",
+  "country": "美國",
+  "roles": [
+   "customer"
+  ],
+  "segment": "Fabless",
+  "active": [
+   1969,
+   2030
+  ],
+  "as_customer": {
+   "since": 2009,
+   "tier": "leading",
+   "size": "XL",
+   "best_node": "3nm",
+   "milestones": [
+    {
+     "year": 2009,
+     "text_zh": "製造部門分拆為格芯，轉型無晶圓廠。"
+    },
+    {
+     "year": 2019,
+     "text_zh": "Zen 2 CPU 與 RDNA GPU 採用 7nm 製程。"
+    },
+    {
+     "year": 2022,
+     "text_zh": "Zen 4 採用 5nm 製程與小晶片封裝。"
+    },
+    {
+     "year": 2025,
+     "text_zh": "Instinct MI355X 採用 3nm 製程。"
+    }
+   ]
+  },
+  "as_rival": null,
+  "relationship_notes_zh": "由 IDM 轉型純設計，靠先進代工實現 CPU／GPU 逆襲。",
+  "confidence": "high"
+ },
+ {
+  "id": "apple",
+  "name_zh": "蘋果公司",
+  "name_en": "Apple",
+  "country": "美國",
+  "roles": [
+   "customer"
+  ],
+  "segment": "System/OEM",
+  "active": [
+   2014,
+   2030
+  ],
+  "as_customer": {
+   "since": 2014,
+   "tier": "leading",
+   "size": "XL",
+   "best_node": "3nm",
+   "milestones": [
+    {
+     "year": 2014,
+     "text_zh": "A8 採用 20nm 製程，首度委由台積電代工。"
+    },
+    {
+     "year": 2015,
+     "text_zh": "A9 由台積電與三星分單代工。"
+    },
+    {
+     "year": 2016,
+     "text_zh": "A10 起由台積電獨家代工，並採用 InFO 封裝。"
+    },
+    {
+     "year": 2023,
+     "text_zh": "A17 Pro 與 M3 採用 3nm 首期產能。"
+    }
+   ]
+  },
+  "as_rival": null,
+  "relationship_notes_zh": "最大單一客戶，長期包下首發先進節點產能。",
+  "confidence": "high"
+ },
+ {
+  "id": "marvell",
+  "name_zh": "邁威爾科技",
+  "name_en": "Marvell",
+  "country": "美國",
+  "roles": [
+   "customer"
+  ],
+  "segment": "Fabless",
+  "active": [
+   1995,
+   2030
+  ],
+  "as_customer": {
+   "since": 1998,
+   "tier": "leading",
+   "size": "L",
+   "best_node": "3nm",
+   "milestones": [
+    {
+     "year": 1998,
+     "text_zh": "委外代工儲存控制與硬碟讀取通道晶片。"
+    },
+    {
+     "year": 2012,
+     "text_zh": "網通基礎設施晶片採用 28nm 製程。"
+    },
+    {
+     "year": 2024,
+     "text_zh": "資料中心客製化晶片推進至 3nm。"
+    }
+   ]
+  },
+  "as_rival": null,
+  "relationship_notes_zh": "儲存、網通與雲端客製化晶片要角。",
+  "confidence": "med"
+ },
+ {
+  "id": "realtek",
+  "name_zh": "瑞昱半導體",
+  "name_en": "Realtek",
+  "country": "台灣",
+  "roles": [
+   "customer"
+  ],
+  "segment": "Fabless",
+  "active": [
+   1987,
+   2030
+  ],
+  "as_customer": {
+   "since": 1988,
+   "tier": "mature",
+   "size": "L",
+   "best_node": "待查",
+   "milestones": [
+    {
+     "year": 1988,
+     "text_zh": "PC 網路卡晶片早期委外代工客戶。"
+    }
+   ]
+  },
+  "as_rival": null,
+  "relationship_notes_zh": "網通與 PC 周邊晶片，成熟製程大量客戶；各產品製程未公開。",
+  "confidence": "med"
+ },
+ {
+  "id": "google",
+  "name_zh": "谷歌",
+  "name_en": "Google",
+  "country": "美國",
+  "roles": [
+   "customer"
+  ],
+  "segment": "Hyperscaler",
+  "active": [
+   1998,
+   2030
+  ],
+  "as_customer": {
+   "since": 2015,
+   "tier": "leading",
+   "size": "M",
+   "best_node": "3nm",
+   "milestones": [
+    {
+     "year": 2015,
+     "text_zh": "第一代 TPU AI 加速晶片投入量產。"
+    },
+    {
+     "year": 2025,
+     "text_zh": "Tensor G5 手機晶片改由台積電 3nm 代工。"
+    }
+   ]
+  },
+  "as_rival": null,
+  "relationship_notes_zh": "雲端 TPU 與 Pixel 手機自研晶片下單者。",
+  "confidence": "med"
+ },
+ {
+  "id": "amazon",
+  "name_zh": "亞馬遜",
+  "name_en": "Amazon AWS",
+  "country": "美國",
+  "roles": [
+   "customer"
+  ],
+  "segment": "Hyperscaler",
+  "active": [
+   1994,
+   2030
+  ],
+  "as_customer": {
+   "since": 2018,
+   "tier": "leading",
+   "size": "M",
+   "best_node": "3nm",
+   "milestones": [
+    {
+     "year": 2018,
+     "text_zh": "Annapurna 團隊推出首款 Graviton 伺服器晶片。"
+    },
+    {
+     "year": 2025,
+     "text_zh": "Trainium3 採用 3nm 製程上市。"
+    }
+   ]
+  },
+  "as_rival": null,
+  "relationship_notes_zh": "Annapurna Labs 自研伺服器 CPU 與 AI 訓練晶片。",
+  "confidence": "high"
+ },
+ {
+  "id": "bitmain",
+  "name_zh": "比特大陸",
+  "name_en": "Bitmain",
+  "country": "中國",
+  "roles": [
+   "customer"
+  ],
+  "segment": "Fabless",
+  "active": [
+   2013,
+   2030
+  ],
+  "as_customer": {
+   "since": 2015,
+   "tier": "leading",
+   "size": "L",
+   "best_node": "5nm",
+   "milestones": [
+    {
+     "year": 2015,
+     "text_zh": "挖礦 ASIC 開始大量投片。"
+    },
+    {
+     "year": 2017,
+     "text_zh": "比特幣暴漲帶動 16nm 急單。"
+    },
+    {
+     "year": 2023,
+     "text_zh": "S21 系列礦機晶片採用 5nm 製程。"
+    }
+   ]
+  },
+  "as_rival": null,
+  "relationship_notes_zh": "加密貨幣 ASIC 龍頭，訂單週期性極強。",
+  "confidence": "med"
+ },
+ {
+  "id": "umc",
+  "name_zh": "聯華電子",
+  "name_en": "UMC",
+  "country": "台灣",
+  "roles": [
+   "rival"
+  ],
+  "segment": "Pure-play",
+  "active": [
+   1980,
+   2030
+  ],
+  "as_customer": null,
+  "as_rival": {
+   "foundry_since": 1995,
+   "best_node_history": [
+    [
+     1985,
+     "2um"
+    ],
+    [
+     1992,
+     "0.8um"
+    ],
+    [
+     1997,
+     "0.35um"
+    ],
+    [
+     2003,
+     "0.13um"
+    ],
+    [
+     2007,
+     "65nm"
+    ],
+    [
+     2016,
+     "16nm"
+    ]
+   ],
+   "notes_zh": "1995 年轉型純晶圓代工；2018 年宣布停止 12nm 以下先進製程投資，轉攻成熟特殊製程。"
+  },
+  "relationship_notes_zh": "早期代工雙雄之一。",
+  "confidence": "high"
+ },
+ {
+  "id": "chartered",
+  "name_zh": "特許半導體",
+  "name_en": "Chartered",
+  "country": "新加坡",
+  "roles": [
+   "rival"
+  ],
+  "segment": "Pure-play",
+  "active": [
+   1987,
+   2010
+  ],
+  "as_customer": null,
+  "as_rival": {
+   "foundry_since": 1987,
+   "best_node_history": [
+    [
+     1990,
+     "2um"
+    ],
+    [
+     1994,
+     "1um"
+    ],
+    [
+     1998,
+     "0.5um"
+    ],
+    [
+     2001,
+     "0.25um"
+    ],
+    [
+     2005,
+     "0.13um"
+    ],
+    [
+     2009,
+     "65nm"
+    ]
+   ],
+   "notes_zh": "新加坡政府支持，IBM Common Platform 聯盟成員；最先進量產 65nm；2010 年併入格芯。"
+  },
+  "relationship_notes_zh": "1990～2000 年代主要代工對手。",
+  "confidence": "high"
+ },
+ {
+  "id": "samsung",
+  "name_zh": "三星電子晶圓代工",
+  "name_en": "Samsung Foundry",
+  "country": "南韓",
+  "roles": [
+   "rival"
+  ],
+  "segment": "IDM",
+  "active": [
+   2005,
+   2030
+  ],
+  "as_customer": null,
+  "as_rival": {
+   "foundry_since": 2005,
+   "best_node_history": [
+    [
+     2001,
+     "0.18um"
+    ],
+    [
+     2006,
+     "90nm"
+    ],
+    [
+     2010,
+     "40nm"
+    ],
+    [
+     2016,
+     "10nm"
+    ],
+    [
+     2020,
+     "5nm"
+    ],
+    [
+     2025,
+     "2nm"
+    ]
+   ],
+   "notes_zh": "記憶體與邏輯垂直整合；3nm 率先導入 GAA；2025 年 2nm（SF2）量產。"
+  },
+  "relationship_notes_zh": "先進製程主要對手，同時與部分客戶在終端產品競爭。",
+  "confidence": "high"
+ },
+ {
+  "id": "globalfoundries",
+  "name_zh": "格羅方德",
+  "name_en": "GlobalFoundries",
+  "country": "美國",
+  "roles": [
+   "rival"
+  ],
+  "segment": "Pure-play",
+  "active": [
+   2009,
+   2030
+  ],
+  "as_customer": null,
+  "as_rival": {
+   "foundry_since": 2009,
+   "best_node_history": [
+    [
+     2009,
+     "65nm"
+    ],
+    [
+     2010,
+     "40nm"
+    ],
+    [
+     2012,
+     "28nm"
+    ],
+    [
+     2015,
+     "16nm"
+    ]
+   ],
+   "notes_zh": "由 AMD 製造部門分拆，2010 年併入特許；2018 年放棄 7nm，最先進為 12nm（16nm 級）。"
+  },
+  "relationship_notes_zh": "美系特殊製程代工大廠。",
+  "confidence": "high"
+ },
+ {
+  "id": "smic",
+  "name_zh": "中芯國際",
+  "name_en": "SMIC",
+  "country": "中國",
+  "roles": [
+   "rival"
+  ],
+  "segment": "Pure-play",
+  "active": [
+   2000,
+   2030
+  ],
+  "as_customer": null,
+  "as_rival": {
+   "foundry_since": 2001,
+   "best_node_history": [
+    [
+     2001,
+     "0.35um"
+    ],
+    [
+     2003,
+     "0.18um"
+    ],
+    [
+     2007,
+     "90nm"
+    ],
+    [
+     2009,
+     "65nm"
+    ],
+    [
+     2015,
+     "28nm"
+    ],
+    [
+     2022,
+     "7nm"
+    ]
+   ],
+   "notes_zh": "受美國實體清單管制，以 DUV 多重曝光實現 7nm 級（N+1 2022、N+2 2023）。"
+  },
+  "relationship_notes_zh": "中國最大晶圓代工廠。",
+  "confidence": "high"
+ },
+ {
+  "id": "intel_foundry",
+  "name_zh": "英特爾晶圓代工",
+  "name_en": "Intel Foundry",
+  "country": "美國",
+  "roles": [
+   "customer",
+   "rival"
+  ],
+  "segment": "IDM",
+  "active": [
+   2021,
+   2030
+  ],
+  "as_customer": {
+   "since": "待查",
+   "tier": "leading",
+   "size": "XL",
+   "best_node": "3nm",
+   "milestones": [
+    {
+     "year": 2024,
+     "text_zh": "Lunar Lake／Arrow Lake 運算晶粒委外 3nm 製程代工。"
+    }
+   ]
+  },
+  "as_rival": {
+   "foundry_since": 2021,
+   "best_node_history": [
+    [
+     2012,
+     "28nm"
+    ],
+    [
+     2014,
+     "16nm"
+    ],
+    [
+     2020,
+     "10nm"
+    ],
+    [
+     2024,
+     "5nm"
+    ],
+    [
+     2025,
+     "3nm"
+    ],
+    [
+     2026,
+     "2nm"
+    ]
+   ],
+   "notes_zh": "IDM 2.0 對外代工事業；18A 2025 年自家產品量產，外部客戶尚未量產。"
+  },
+  "relationship_notes_zh": "同時是台積電的客戶與先進製程對手。",
+  "confidence": "high"
+ },
+ {
+  "id": "vanguard",
+  "name_zh": "世界先進",
+  "name_en": "Vanguard (VIS)",
+  "country": "台灣",
+  "roles": [
+   "rival"
+  ],
+  "segment": "Specialty",
+  "active": [
+   1994,
+   2030
+  ],
+  "as_customer": null,
+  "as_rival": {
+   "foundry_since": 2004,
+   "best_node_history": [
+    [
+     2004,
+     "0.18um"
+    ],
+    [
+     2012,
+     "0.13um"
+    ]
+   ],
+   "notes_zh": "2004 年終止 DRAM 成為純代工；8 吋廠最先進 0.11um（0.13um 級）；VSMC 40nm 預計 2027 量產。"
+  },
+  "relationship_notes_zh": "電源管理與面板驅動 IC 特殊製程。",
+  "confidence": "high"
+ },
+ {
+  "id": "psmc",
+  "name_zh": "力積電",
+  "name_en": "PSMC",
+  "country": "台灣",
+  "roles": [
+   "rival"
+  ],
+  "segment": "Pure-play",
+  "active": [
+   1994,
+   2030
+  ],
+  "as_customer": null,
+  "as_rival": {
+   "foundry_since": "待查",
+   "best_node_history": [
+    [
+     2015,
+     "90nm"
+    ],
+    [
+     2018,
+     "65nm"
+    ],
+    [
+     2024,
+     "40nm"
+    ]
+   ],
+   "notes_zh": "前身力晶半導體；銅鑼廠 2024 年量產，最先進邏輯為 40nm（28nm 開發中）。"
+  },
+  "relationship_notes_zh": "記憶體與成熟邏輯代工。",
+  "confidence": "med"
+ },
+ {
+  "id": "tower",
+  "name_zh": "高塔半導體",
+  "name_en": "Tower Semiconductor",
+  "country": "以色列",
+  "roles": [
+   "rival"
+  ],
+  "segment": "Specialty",
+  "active": [
+   1993,
+   2030
+  ],
+  "as_customer": null,
+  "as_rival": {
+   "foundry_since": 1993,
+   "best_node_history": [
+    [
+     1993,
+     "1um"
+    ],
+    [
+     2010,
+     "0.18um"
+    ],
+    [
+     2016,
+     "65nm"
+    ]
+   ],
+   "notes_zh": "RF-SOI、SiGe、CIS 與電源管理特殊製程；主力最先進平台 65nm。"
+  },
+  "relationship_notes_zh": "類比與射頻特殊製程代工龍頭。",
+  "confidence": "med"
+ },
+ {
+  "id": "hua_hong",
+  "name_zh": "華虹半導體",
+  "name_en": "Hua Hong",
+  "country": "中國",
+  "roles": [
+   "rival"
+  ],
+  "segment": "Pure-play",
+  "active": [
+   1997,
+   2030
+  ],
+  "as_customer": null,
+  "as_rival": {
+   "foundry_since": 1997,
+   "best_node_history": [
+    [
+     1997,
+     "0.5um"
+    ],
+    [
+     2011,
+     "0.13um"
+    ],
+    [
+     2016,
+     "90nm"
+    ],
+    [
+     2023,
+     "28nm"
+    ]
+   ],
+   "notes_zh": "子公司上海華力最先進至 28/22nm（28nm 級）；主攻嵌入式記憶體與功率元件。"
+  },
+  "relationship_notes_zh": "中國第二大晶圓代工廠。",
+  "confidence": "med"
+ },
+ {
+  "id": "rapidus",
+  "name_zh": "拉比達斯",
+  "name_en": "Rapidus",
+  "country": "日本",
+  "roles": [
+   "rival"
+  ],
+  "segment": "Pure-play",
+  "active": [
+   2022,
+   2030
+  ],
+  "as_customer": null,
+  "as_rival": {
+   "foundry_since": 2022,
+   "best_node_history": [],
+   "notes_zh": "2022 年成立；2025 年北海道千歲 2nm 試產線運轉，量產目標 2027 年（尚無量產節點）。"
+  },
+  "relationship_notes_zh": "日本國家級先進邏輯代工新創。",
+  "confidence": "high"
+ },
+ {
+  "id": "nexchip",
+  "name_zh": "晶合集成",
+  "name_en": "Nexchip",
+  "country": "中國",
+  "roles": [
+   "rival"
+  ],
+  "segment": "Pure-play",
+  "active": [
+   2015,
+   2030
+  ],
+  "as_customer": null,
+  "as_rival": {
+   "foundry_since": 2015,
+   "best_node_history": [
+    [
+     2015,
+     "0.13um"
+    ],
+    [
+     2020,
+     "65nm"
+    ],
+    [
+     2023,
+     "28nm"
+    ]
+   ],
+   "notes_zh": "面板驅動 IC 與成熟製程代工，近年快速擴產。"
+  },
+  "relationship_notes_zh": "中國成熟製程代工新勢力。",
+  "confidence": "low"
+ },
+ {
+  "id": "db_hitek",
+  "name_zh": "DB HiTek",
+  "name_en": "DB HiTek",
+  "country": "南韓",
+  "roles": [
+   "rival"
+  ],
+  "segment": "Specialty",
+  "active": [
+   2001,
+   2030
+  ],
+  "as_customer": null,
+  "as_rival": {
+   "foundry_since": 2001,
+   "best_node_history": [
+    [
+     2001,
+     "0.35um"
+    ],
+    [
+     2010,
+     "90nm"
+    ]
+   ],
+   "notes_zh": "類比與高壓特殊製程，專注電源管理與感測器。"
+  },
+  "relationship_notes_zh": "南韓類比特殊製程代工廠。",
+  "confidence": "low"
+ }
+]
