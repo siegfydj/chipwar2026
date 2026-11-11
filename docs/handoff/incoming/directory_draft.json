@@ -38,7 +38,7 @@
   },
   "as_rival": null,
   "relationship_notes_zh": "FPGA 發明者，先進節點長期首發驗證夥伴；2022 年併入 AMD。",
-  "confidence": "med"
+  "confidence": "high"
  },
  {
   "id": "altera",
@@ -75,7 +75,7 @@
   },
   "as_rival": null,
   "relationship_notes_zh": "早期 FPGA 雙雄之一，高毛利先進製程客戶；2015 年併入 Intel。",
-  "confidence": "med"
+  "confidence": "high"
  },
  {
   "id": "nvidia",
@@ -98,7 +98,7 @@
    "milestones": [
     {
      "year": 1998,
-     "text_zh": "RIVA TNT 採用 0.35um 製程，開啟長期代工合作。"
+     "text_zh": "RIVA 128ZX 起由台積電參與代工（與 SGS-Thomson 雙來源）；RIVA TNT 為首款台積電代工的全新設計。"
     },
     {
      "year": 2010,
@@ -188,7 +188,7 @@
     },
     {
      "year": 2025,
-     "text_zh": "Tomahawk 6 交換器晶片採用 3nm 製程出貨。"
+     "text_zh": "Tomahawk 6 交換器晶片採 3nm 製程出貨（代工廠未公開）。"
     }
    ]
   },
@@ -227,7 +227,7 @@
   },
   "as_rival": null,
   "relationship_notes_zh": "獨立 GPU 先驅；2006 年被 AMD 收購。開始委外台積電的年份無法確認。",
-  "confidence": "med"
+  "confidence": "high"
  },
  {
   "id": "cirrus_logic",
@@ -264,7 +264,7 @@
   },
   "as_rival": null,
   "relationship_notes_zh": "PC 音訊先驅，現專注手機混合訊號 IC；主要代工廠為格芯與台積電。",
-  "confidence": "med"
+  "confidence": "high"
  },
  {
   "id": "mediatek",
@@ -418,7 +418,7 @@
     },
     {
      "year": 2024,
-     "text_zh": "資料中心客製化晶片推進至 3nm。"
+     "text_zh": "發表 3nm 1.6T PAM4 資料中心互連晶片。"
     }
    ]
   },
@@ -975,11 +975,11 @@
      "90nm"
     ],
     [
-     2023,
+     2018,
      "28nm"
     ]
    ],
-   "notes_zh": "子公司上海華力最先進至 28/22nm（28nm 級）；主攻嵌入式記憶體與功率元件。"
+   "notes_zh": "子公司上海華力 2018 年 28nm LP 量產（28nm 級）；主攻嵌入式記憶體與功率元件。"
   },
   "relationship_notes_zh": "中國第二大晶圓代工廠。",
   "confidence": "med"
@@ -1025,21 +1025,17 @@
    "best_node_history": [
     [
      2015,
-     "0.13um"
+     "0.18um"
     ],
     [
-     2020,
-     "65nm"
-    ],
-    [
-     2023,
-     "28nm"
+     2024,
+     "40nm"
     ]
    ],
-   "notes_zh": "面板驅動 IC 與成熟製程代工，近年快速擴產。"
+   "notes_zh": "2015 年 5 月成立；已量產 150nm～40nm，28nm OLED 驅動晶片仍在驗證。"
   },
   "relationship_notes_zh": "中國成熟製程代工新勢力。",
-  "confidence": "low"
+  "confidence": "med"
  },
  {
   "id": "db_hitek",

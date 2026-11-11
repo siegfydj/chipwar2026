@@ -19,3 +19,8 @@ Curated (`gemini_t2_rivals_curated.json`):
 - Restored Chartered and Rapidus (Rapidus: no production node yet, 2nm target 2027). Kept Nexchip and DB HiTek as directory-only extras (confidence low).
 - Vanguard 2004 pure-play, PSMC 40nm, Hua Hong 28nm, Tower 65nm per Perplexity r7-verify.
 `directory_draft.json` = 15 customers + 13 rivals (28 entries), ready for T2 (ChatGPT: move to chipwar/data/directory.json, add lint + panel).
+
+# Perplexity verification (2026-11-11, 18 items)
+15 confirmed (Apple A7–A10, NVIDIA A100/RTX30, AMD MI300/MI355X and 2009 fabless, Cirrus Logic MiCRUS, Xilinx, Altera, ATI, Qualcomm, MediaTek, Google, Bitmain, DB HiTek 90nm) → confidence raised to high where applicable.
+Corrected: NVIDIA's TSMC relationship starts with RIVA 128ZX (1998, dual-sourced with SGS-Thomson), TNT = first all-new TSMC design (Claude's earlier claim was wrong); Nexchip best node 40nm (28nm not in volume); Hua Hong/HLMC 28nm volume 2018; Marvell 2024 3nm = interconnect DSP; Broadcom foundry for Tomahawk 6 not public.
+For T4 P3: order_battles.json case `nvidia_tsmc_riva128zx_1998` should record the dual source (SGS-Thomson + TSMC); do not change it while T4 P1 is in progress.
