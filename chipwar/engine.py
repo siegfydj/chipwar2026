@@ -15,6 +15,7 @@ from . import events as ev
 from . import traits as tr
 from . import i18n
 from . import market as mkt
+from . import negotiation as nego
 from . import finance
 from . import techtree as tt
 from .finance import ActionError
@@ -65,6 +66,9 @@ class SemiconductorEngine:
         self.modifiers: List[Modifier] = []
         self.fired_events: set = set()
         self.pending_event: Optional[dict] = None
+        self.pending_meeting: Optional[dict] = None   # card negotiation (negotiation.py), JSON state
+        self.allocations: Dict[str, dict] = {}        # client -> allocation from the last meeting
+        self.meeting_log: List[dict] = []             # summaries of the last 8 meetings
         self.offers: List[Contract] = []
         self.history: List[dict] = []
         self.messages: List[str] = []
@@ -285,6 +289,16 @@ class SemiconductorEngine:
         self._require_no_event()
         return finance.secondary_offering(self, fraction)
 
+    # ------------------------------------------------------------------ card negotiation (T4)
+    def play_card(self, card_id: str) -> dict:
+        return nego.play_card(self, card_id)
+
+    def end_round(self) -> Optional[dict]:
+        return nego.end_round(self)
+
+    def auto_meeting(self) -> dict:
+        return nego.auto_meeting(self)
+
     def resolve_event(self, choice: int) -> str:
         e = self.pending_event
         if not e:
@@ -304,6 +318,8 @@ class SemiconductorEngine:
     # ------------------------------------------------------------------ turn
     def step_quarter(self) -> dict:
         self._require_no_event()
+        if self.pending_meeting:
+            raise ActionError("請先完成年度產能分配會議")
         co, cfg = self.player, self.cfg
         k = cfg["wafers_to_yi"]
 
@@ -329,12 +345,16 @@ class SemiconductorEngine:
             short = c.wafers_per_quarter - delivered
             r = self.relation(c.client_name)
             if short > 1e-6:
-                penalty += short * c.price_per_wafer * k * cfg["penalty_rate"]
+                pen = short * c.price_per_wafer * k * cfg["penalty_rate"]
+                alloc = nego.allocation(self, c.client_name) if self.allocations else None
+                if alloc is not None:
+                    pen *= alloc["penalty_mult"]
+                penalty += pen
                 co.trust -= cfg["trust_loss_shortfall"] * short / c.wafers_per_quarter
                 co.relations[c.client_name] = max(0.0, r - rel["loss"] * short / c.wafers_per_quarter)
                 c.shortfalls += 1
                 self.log(f"⚠ 對 {c.client_name} 短交 {short:.1f}K 片（{c.tech_node}），違約金 "
-                         f"{short * c.price_per_wafer * k * cfg['penalty_rate']:.1f} 億")
+                         f"{pen:.1f} 億")
             else:
                 co.trust += cfg["trust_gain_delivery"] * co.bonus("customer_trust") * tr.mult(self, "trust_gain_mult")
                 co.relations[c.client_name] = min(100.0, r + rel["gain"])
@@ -450,6 +470,9 @@ class SemiconductorEngine:
                 self.pending_event = e
             else:
                 self.log(f"事件「{e['title']}」：{e.get('text', '')}")
+        # card negotiation: annual meeting after the event roll (the event is handled first)
+        if self.quarter == self.cfg.get("card_battle", {}).get("meeting_quarter") and nego.enabled(self):
+            nego.start_meeting(self)
 
     def _client_pool(self, node: str) -> List[dict]:
         co = self.player
@@ -458,6 +481,32 @@ class SemiconductorEngine:
         tier = "leading" if node == co.best_node else "mature"
         pool = [c for c in active if c["tier"] == tier]
         return pool or active
+
+    def _reserve_offers(self, committed: Dict[str, float]) -> int:
+        """Meeting reserve guarantee: a client with reserve > 0 gets at least one offer of
+        reserve × its reference volume per quarter while the market on that node has room."""
+        m, co, n_added = self.market_cfg, self.player, 0
+        offered = {o.client_name for o in self.offers}
+        for name in sorted(self.allocations):
+            a = nego.allocation(self, name)
+            if a is None or a["reserve"] <= 0 or name in offered:
+                continue
+            cl = next((c for c in self.clients if c["name"] == name), None)
+            if (cl is None or not cl["from"] <= self.year <= cl.get("to", 9999)
+                    or co.banned_until.get(name, -1) > self.t or tr.client_banned(self, name)):
+                continue
+            node = a["node"] if a["node"] in co.unlocked_nodes else co.best_node
+            tn = self.tech_tree[node]
+            vol = round(a["reserve"] * tn.fab_capacity * 3 * tn.base_yield * cl["vol_max"], 1)
+            open_ = (mkt.node_demand(self, node) * m["contract_fraction"] * comp.share(self, node)
+                     - committed.get(node, 0.0) - sum(o.wafers_per_quarter for o in self.offers if o.tech_node == node))
+            if vol <= 0 or open_ < vol:
+                continue
+            price = (self.wafer_price(node) * cl.get("price_mult", 1.0) * mkt.oversupply_factor(self, node)
+                     * a["price_mult"])
+            self.offers.append(Contract(name, node, vol, round(price, 2), 4))
+            n_added += 1
+        return n_added
 
     def _generate_offers(self):
         """Offers come out of the bounded market: on each node, the contract part of your addressable
@@ -489,7 +538,13 @@ class SemiconductorEngine:
                 price = (self.wafer_price(node) * self.rng.uniform(0.9, 1.1) * cl.get("price_mult", 1.0)
                          * mkt.oversupply_factor(self, node))
                 leading = cl["tier"] == "leading" and node == co.best_node
-                if self.rng.random() > comp.share(self, node, leading=leading):
+                alloc = nego.allocation(self, cl["name"]) if self.allocations else None
+                if alloc is not None:                   # meeting allocation replaces the hidden roll
+                    price *= alloc["price_mult"]
+                    win = alloc["share"]
+                else:
+                    win = comp.share(self, node, leading=leading)
+                if self.rng.random() > win:
                     winner = comp.pick_winner(self, node)
                     key = winner.name if winner else "其他業者"
                     lost[key] = lost.get(key, 0) + 1
@@ -501,6 +556,8 @@ class SemiconductorEngine:
                 won += 1
                 self.offers.append(Contract(cl["name"], node, round(vol, 1), round(price, 2),
                                             self.rng.randint(4, 8)))
+        if self.allocations:
+            won += self._reserve_offers(committed)
         self.battle = {"won": won, "lost": lost}
         if lost:
             self.log(f"訂單爭奪：拿下 {won} 張，被搶 {sum(lost.values())} 張（"

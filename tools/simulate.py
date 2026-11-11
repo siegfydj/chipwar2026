@@ -39,9 +39,16 @@ def _resolve_event(g: SemiconductorEngine):
             g.resolve_event(pick)
 
 
+def _meeting(g: SemiconductorEngine):
+    """Card negotiation: delegate the annual meeting to negotiation.auto_play (once the event is handled)."""
+    if g.pending_meeting and not g.pending_event and not g.game_over:
+        g.auto_meeting()
+
+
 def spam_turn(g: SemiconductorEngine):
     co = g.player
     _resolve_event(g)
+    _meeting(g)
     for i in reversed(range(len(g.offers))):
         g.accept_offer(i)
     try:
@@ -84,6 +91,7 @@ def _research(g: SemiconductorEngine, budget: float):
 def bot_turn(g: SemiconductorEngine):
     co = g.player
     _resolve_event(g)
+    _meeting(g)
     # take offers that fit operational capacity (fabs under construction count only
     # if they finish within 1 quarter)
     cap = g.capacity_by_node()

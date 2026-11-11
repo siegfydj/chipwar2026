@@ -153,3 +153,65 @@ and if a rival is ahead of your best node, leading-edge clients discount you (×
 - Samsung (4% bankrupt) and Intel Foundry (0%) stay as designed: "safe but can't grow like TSMC" (much lower market cap).
 - Chartered stays at ~52% bankrupt (hard).
 - UMC 2018 / GlobalFoundries 2018 "keep investing in leading edge" branches: **pending manual playtest** by the user.
+
+## Card negotiation engine (T4 P1)
+
+Spec: `docs/design/CARD_BATTLE_ENGINE.md` v1.0 §2–§7. Code: `chipwar/negotiation.py`; engine hooks in
+`engine.py` (`pending_meeting`, `allocations`, `meeting_log`, `play_card` / `end_round` / `auto_meeting`);
+save v3 (`save.py`, v1/v2 saves load with no meeting and empty allocations); config `card_battle`.
+
+- Every `meeting_quarter` (Q4) `_begin_quarter()` runs its existing steps unchanged and then, if enabled,
+  builds the meeting. A same-quarter event is resolved first (meeting actions refuse while it is pending);
+  `step_quarter()` refuses while a meeting is pending. Committee members without a covering rival get a
+  1.0 allocation without negotiating; if nobody can be negotiated with, the meeting closes immediately.
+- One `eng.rng.shuffle` of the eligible player deck per meeting (cards whose `requires.tech` /
+  `company_type` the player meets, sorted by id first); everything else is deterministic.
+- Interpretation choices (the spec is silent): rival cards (`rival_<c>` or `<c>`) **add** to the rival's
+  `mods_rival[c]`; player `rival_<c>` cards subtract from it. Each rival card is used at most once per
+  committee member. Greedy value = weight × value / AP (a `support` effect counts as
+  `direct_support_mult × 100 / support_k` weight points). `penalty_risk` is the highest level among the
+  cards played for that member. The reserve guarantee offer is `reserve × fab reference output × client
+  vol_max`, 4 quarters, priced like a normal offer without the ±10% roll, only if the client got no offer
+  that quarter and the node still has uncontracted demand. Annual meetings carry `label: "simulated"`.
+- With `card_battle.enabled = false` nothing new runs and no extra RNG draw happens: proven bit-identical
+  to pre-T4 main (`tests/test_negotiation.py` golden hashes from 75cd67c; the T4 P1 PR also compares 40 games ×
+  40 and × full length — 8 companies × seeds 1, 2, 3, 7, 11 — against a 75cd67c worktree).
+- P1 has no meeting UI: `webapi.next_quarter()` and the CLI delegate a pending meeting to `auto_play`
+  ("委任幕僚") so the existing UIs do not stall. P2 replaces this with the meeting screen.
+
+### Balance tuning (only the `card_battle` block was changed)
+
+With the spec's initial values (committee 3/4/5, hand 5, allocations last 4 quarters) the normal 50-seed
+run put Samsung at 19/50 bankrupt (baseline 2/50, +34pp) and SMIC at 24/50 (baseline 12/50, +24pp).
+Ablations showed the cause is the reserve guarantee: four members × a year of guaranteed small orders push
+the bot's leading-node build trigger, and Samsung's memory-cycle cash shocks then sink it (without reserve
+offers Samsung was 8/50; without meetings at all it reproduces the baseline 2/50). Committee allocations
+also ignore `share_mult` traits, which helps GlobalFoundries. Final values (normal changed from the spec):
+
+| key | spec | final | why |
+|---|---|---|---|
+| `committee_size` | 3 / 4 / 5 | **1 / 2 / 3** | fewer clients on allocations: the meeting matters for the two biggest buyers, the rest keep the old roll |
+| `allocation_quarters` | 4 | **2** | allocations (and reserve guarantees) cover the two quarters after the meeting, then the old roll returns |
+| `hand_size` | 5 | **4** | fewer capacity/reserve cards in hand per member |
+
+Everything else keeps the spec value. Note on noise: a 50-seed bankruptcy rate moves by ±3–5 runs when
+the RNG stream changes at all (main itself: Samsung 2/50 on seeds 1–50 vs 5/50 on 51–100), so several
+neighbouring configs land within a few runs of each other; the chosen one is the only tested one that met
+every target on seeds 1–50.
+
+Acceptance (normal, competent bot, seeds 1–50 = `tools/simulate.py --seed 1 --runs 50 --company <id>`):
+
+| Company | main 75cd67c bankrupt | T4 P1 bankrupt | Δ |
+|---|---|---|---|
+| TSMC | 4/50 (8%) | 4/50 (8%) | 0pp |
+| UMC | 14/50 (28%) | 18/50 (36%) | +8pp |
+| Chartered | 26/50 (52%) | 25/50 (50%) | −2pp |
+| Samsung | 2/50 (4%) | 4/50 (8%) | +4pp |
+| GlobalFoundries | 12/50 (24%) | 8/50 (16%) | −8pp |
+| SMIC | 12/50 (24%) | 14/50 (28%) | +4pp |
+| Intel Foundry | 0/50 (0%) | 0/50 (0%) | 0pp |
+| Startup | 34/50 (68%) | 34/50 (68%) | 0pp |
+
+TSMC median 28nm 2012 / 7nm 2018 (main: 2011 / 2017). Spam bot: 50/50 bankrupt (main 50/50).
+Out-of-sample check, seeds 51–100: everything within ±10pp except GlobalFoundries 11/50 → 17/50 (+12pp);
+TSMC 2/50 → 5/50, 28nm 2011 / 7nm 2017.

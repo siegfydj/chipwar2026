@@ -15,6 +15,8 @@ def new(seed=0):
 def advance_to(g, year):
     while g.year < year:
         g.player.cash = max(g.player.cash, 1000)      # keep alive; we test rivals
+        if g.pending_meeting:                         # annual card negotiation (delegated)
+            g.auto_meeting()
         g.step_quarter()
 
 
@@ -69,6 +71,7 @@ def test_strong_rivals_steal_all_offers():
     advance_to(g, 1996)
     for r in g.rivals:
         r.strength = 1e9
+    g.allocations = {}              # committee allocations replace this roll; test the legacy path
     g._generate_offers()
     assert g.offers == [] or all(not comp.covering(g, o.tech_node) for o in g.offers)
 

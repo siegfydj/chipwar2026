@@ -143,6 +143,44 @@ def lint_battles(items, company_ids, rival_ids):
     return errors
 
 
+DIFFICULTIES = {"easy", "normal", "hard"}
+CARD_BATTLE_INT = ("rounds", "ap_per_round", "hand_size", "allocation_quarters")
+
+
+def lint_card_battle_config(cb):
+    """config.json "card_battle" block (T4 engine, docs/design/CARD_BATTLE_ENGINE.md §2)."""
+    errors = []
+    if not isinstance(cb, dict):
+        return ["card_battle: block missing"]
+    if not isinstance(cb.get("enabled"), bool):
+        errors.append("card_battle: enabled must be true/false")
+    for key in ("meeting_quarter", "scripted_quarter"):
+        if cb.get(key) not in (1, 2, 3, 4):
+            errors.append(f"card_battle: {key} must be 1..4")
+    for key in CARD_BATTLE_INT:
+        v = cb.get(key)
+        if isinstance(v, bool) or not isinstance(v, int) or v < 1:
+            errors.append(f"card_battle: {key} must be a positive integer")
+    for key in ("committee_size", "rival_ap_per_round"):
+        v = cb.get(key)
+        if not isinstance(v, dict) or set(v) != DIFFICULTIES or any(
+                isinstance(x, bool) or not isinstance(x, int) or x < 0 for x in v.values()):
+            errors.append(f"card_battle: {key} must map easy/normal/hard to non-negative integers")
+    for key in ("support_k", "direct_support_mult"):
+        v = cb.get(key)
+        if isinstance(v, bool) or not isinstance(v, (int, float)) or v <= 0:
+            errors.append(f"card_battle: {key} must be a positive number")
+    clamp = cb.get("support_clamp")
+    if not (isinstance(clamp, list) and len(clamp) == 2 and all(isinstance(x, (int, float)) for x in clamp)
+            and 0 <= clamp[0] < clamp[1] <= 100):
+        errors.append("card_battle: support_clamp must be [lo, hi] with 0 <= lo < hi <= 100")
+    pm = cb.get("penalty_mult")
+    if not isinstance(pm, dict) or set(pm) != RISKS or any(
+            not isinstance(x, (int, float)) or x < 1 for x in pm.values()):
+        errors.append(f"card_battle: penalty_mult must map {sorted(RISKS)} to numbers >= 1")
+    return errors
+
+
 def lint_card_data_files(data_dir: Path):
     data_dir = Path(data_dir)
     cards = json.loads((data_dir / "cards.json").read_text(encoding="utf-8"))
@@ -156,4 +194,7 @@ def lint_card_data_files(data_dir: Path):
     errors += lint_cards(cards, tech_ids, rivals)
     errors += lint_committees(committee, clients)
     errors += lint_battles(battles, companies, rivals)
+    config = json.loads((data_dir / "config.json").read_text(encoding="utf-8"))
+    if "card_battle" in config:
+        errors += lint_card_battle_config(config["card_battle"])
     return errors

@@ -1,0 +1,12 @@
+{
+ "_comment": "sha256 of json.dumps(history, sort_keys=True) after 20 quarters of tools/simulate.py bot_turn, generated from origin/main 75cd67c (pre-T4, no card negotiation). tests/test_negotiation.py requires card_battle.enabled=false to reproduce these exactly. Regenerate only from a commit whose disabled behaviour is the intended reference.",
+ "source_commit": "75cd67ca819d8451f0d941b51cb4dc1fe02f7fad",
+ "quarters": 20,
+ "history_sha256": {
+  "tsmc/1": "40840da796be30bf76ad307a64e08d3cc13010de65cb7cd00b97c1366e5b664e",
+  "tsmc/2": "cc7cbd60f14611e5f004e61922b53e6312ca5af2e7e70c25a537de2151c18596",
+  "samsung/3": "a069c23a9820aaa4064bbf97f8e30455bd3ec354f9ab8352ec2b39aa1f78eae9",
+  "smic/4": "4ff3d1a282940399db56580ab0921fb2a2e475d30d74902e620f3870e428ecdb",
+  "umc/5": "a8d4102b5fb176954ee959eba678d3c00290b0db6a607b3dcb837a20b3f226c3"
+ }
+}
