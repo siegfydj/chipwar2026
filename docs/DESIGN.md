@@ -149,6 +149,13 @@ and if a rival is ahead of your best node, leading-edge clients discount you (×
    The normalizer auto-fixes the common mistakes; the linter (`python -m chipwar.lint`) blocks the rest.
 4. Re-run without `--dry-run`, then `pytest` + `tools/simulate.py --runs 30`.
 
+### T5 historical market, TSMC fab and lithography reference data
+
+- `chipwar/data/market_history.json`: one row per year, 1987–2030. Every metric carries field-level confidence and a data-status/basis note. Historical publisher coverage changes between pure-play, top-foundry and major-foundry series; `market_scope` records those breaks. 2012–2018 estimates are calculated from the four-major-foundry sample in the 2024 Journal of Industrial Ecology study divided by its representativeness including Samsung Foundry. Missing global wafer shipment and leading-two-node market-share values remain `null` / `待查`. 2026–2030 revenue is a clearly marked 10% nominal-CAGR scenario, not an external forecast.
+- `chipwar/data/fab_history.json`: TSMC annual fab count, 8-inch-equivalent monthly capacity, capex and revenue for 1987–2025. Fab counts are populated only for supported official snapshots; unknown years stay `待查`. Capacity interpolation is marked low confidence, while each metric has its own `basis_by_field`. Fab-site openings, ten typical new-fab node classes and Hsinchu/Taichung/Tainan/Kaohsiung infrastructure constraints are kept as separate reference sections. Typical construction costs, scanner counts and node-level capacity ranges are planning estimates, not company disclosures.
+- `chipwar/data/litho.json`: ASML, Nikon and Canon, source-specific market-share observations (revenue vs units), seven lithography generations from g-line to High-NA EUV, recent system shipments and milestones. The 2004 immersion model is XT:1250i; first High-NA EXE shipment went to Intel in 2023 and integration followed in Oregon in 2024. Undisclosed shares and shipment data remain `待查`; named-vendor shares are not forced to sum to 100% because other suppliers and source scopes exist.
+- `python -m chipwar.lint` validates T5 schemas and uncertainty markers; `tests/test_t5_data_lint.py` guards year coverage, confidence, known corrections and missing-data handling. These files are reference data only: no engine, market model or balance values are changed by T5.
+
 ### Balance decisions (user, 2026-11-05)
 - Samsung (4% bankrupt) and Intel Foundry (0%) stay as designed: "safe but can't grow like TSMC" (much lower market cap).
 - Chartered stays at ~52% bankrupt (hard).
