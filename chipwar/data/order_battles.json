@@ -23,8 +23,7 @@
     "customer": "nvidia",
     "product_zh": "3D 圖形處理器",
     "contenders": [
-      "tsmc",
-      "chartered"
+      "tsmc"
     ],
     "winner": "tsmc",
     "deciding_factors": [
@@ -51,7 +50,7 @@
       "trust",
       "price"
     ],
-    "what_happened_zh": "AMD 與格芯修訂五年晶圓供應協議，並取得部分 14nm／7nm 產品轉向其他晶圓廠的彈性。",
+    "what_happened_zh": "AMD 與格芯修訂五年晶圓供應協議（2016–2020），付出 1 億美元與後續按量付款，取得部分 14nm／7nm 產品轉向其他晶圓廠的合約彈性；7nm 實際大量移轉台積電自 2019 年 Zen 2 起。",
     "lessons_zh": "長約可維持供應，也應保留技術與產能調整空間。",
     "confidence": "high",
     "basis": "https://ir.amd.com/news-events/press-releases/detail/711/amd-announces-multi-year-amendment-to-the-wafer-supply-agreement-with-globalfoundries"
@@ -185,10 +184,10 @@
       "tech",
       "capacity"
     ],
-    "what_happened_zh": "Snapdragon 8 Gen 1 由三星 4nm 製造；後續升級版轉由台積電製造，屬不同產品世代的供應轉換。",
+    "what_happened_zh": "Snapdragon 8 Gen 1 由三星 4nm 獨家製造（Qualcomm CEO Amon 於 2021 年 12 月證實）；半年後的升級版 8+ Gen 1 轉由台積電 4nm 製造，屬不同產品世代的供應轉換。",
     "lessons_zh": "不同世代的量產表現會影響下一代供應商選擇。",
-    "confidence": "med",
-    "basis": "https://investor.tsmc.com/static/annualReports/2022/english/pdf/2022_tsmc_ar_e_ch6.pdf"
+    "confidence": "high",
+    "basis": "https://www.thelec.net/news/articleView.html?idxno=3645"
   },
   {
     "id": "qualcomm_8plus_gen1_tsmc_2022",
@@ -208,7 +207,7 @@
     "what_happened_zh": "Snapdragon 8+ Gen 1 改由台積電 4nm 製造，與前代三星代工形成供應商轉換。",
     "lessons_zh": "量產能效與穩定性是高階行動晶片的重要採購條件。",
     "confidence": "high",
-    "basis": "https://investor.tsmc.com/static/annualReports/2022/english/pdf/2022_tsmc_ar_e_ch6.pdf"
+    "basis": "https://www.techinsights.com/blog/qualcomm-snapdragon-8-gen1-soc"
   },
   {
     "id": "intel_meteor_lake_tiles_2023",
@@ -244,10 +243,10 @@
       "ecosystem",
       "capacity"
     ],
-    "what_happened_zh": "Hopper 世代資料中心 GPU 採用台積電先進製程與 CoWoS 封裝供應鏈。",
+    "what_happened_zh": "Hopper 世代資料中心 GPU（H100）採用台積電 4N 客製製程，並以 CoWoS-S 先進封裝供應。",
     "lessons_zh": "AI 加速器競爭不只看前段節點，也取決於封裝整合。",
-    "confidence": "med",
-    "basis": "https://www.reuters.com/technology/nvidia-ceo-says-its-advanced-packaging-technology-needs-are-changing-2025-01-16/"
+    "confidence": "high",
+    "basis": "https://nvidianews.nvidia.com/news/nvidia-announces-hopper-architecture-the-next-generation-of-accelerated-computing"
   },
   {
     "id": "nvidia_blackwell_cowos_2024",
@@ -255,9 +254,7 @@
     "customer": "nvidia",
     "product_zh": "AI 加速器",
     "contenders": [
-      "tsmc",
-      "samsung",
-      "intel_foundry"
+      "tsmc"
     ],
     "winner": "tsmc",
     "deciding_factors": [
