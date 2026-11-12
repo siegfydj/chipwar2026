@@ -18,11 +18,27 @@ from .finance import ActionError
 
 G: Optional[SemiconductorEngine] = None
 LAST_REPORT: Optional[dict] = None
+LAST_MEETING: Optional[dict] = None
 
 
 def _r(v, n=2):
     return round(v, n) if isinstance(v, float) else v
 
+
+
+
+def _event_category(event_id: str) -> str:
+    """Stable-ID classification for programmatic event artwork; never parse display copy."""
+    key = (event_id or "").lower()
+    if any(x in key for x in ("quake", "earthquake", "fire", "flood", "typhoon", "disaster", "pandemic", "accident")):
+        return "disaster"
+    if any(x in key for x in ("export", "sanction", "embargo", "trade_war", "geopolit", "tariff", "war_")):
+        return "geopolitics"
+    if any(x in key for x in ("node", "euv", "litho", "process", "technology", "tech_", "yield", "fab_")):
+        return "technology"
+    if any(x in key for x in ("customer", "client", "apple", "qualcomm", "nvidia", "amd", "google", "intel_audit")):
+        return "customer"
+    return "market"
 
 def state() -> dict:
     g = G
@@ -72,6 +88,7 @@ def state() -> dict:
         e = g.pending_event
         ok = ev.available_choices(g, e)
         pe = {"id": e["id"], "title": e["title"], "text": e.get("text", ""),
+              "category": _event_category(e["id"]),
               "choices": [{"label": c["label"], "enabled": ok[i]} for i, c in enumerate(e["choices"])]}
     return {
         "date": g.date, "year": g.year, "quarter": g.quarter, "lang": g.lang,
@@ -129,6 +146,7 @@ def state() -> dict:
                      "share_price": _r(h.get("share_price", 0.0), 2)}
                     for h in g.history],
         "last_report": LAST_REPORT or ({k: _r(v, 2) for k, v in g.history[-1].items()} if g.history else None),
+        "last_meeting": LAST_MEETING,
         "messages": g.messages[-40:],
         "game_over": g.game_over,
         "end_state_warning": g.end_state_warning,
@@ -153,10 +171,11 @@ def companies() -> str:
 
 
 def new_game(seed=None, lang="zh", difficulty="normal", company="tsmc") -> str:
-    global G, LAST_REPORT
+    global G, LAST_REPORT, LAST_MEETING
     G = SemiconductorEngine(seed=None if seed in (None, "") else int(seed), lang=lang,
                             difficulty=difficulty or "normal", company=company or "tsmc")
     LAST_REPORT = None
+    LAST_MEETING = None
     return _wrap(lambda: None)
 
 
@@ -208,12 +227,13 @@ def resolve(choice) -> str:
 
 
 def next_quarter() -> str:
-    global LAST_REPORT
+    global LAST_REPORT, LAST_MEETING
 
     def run():
-        global LAST_REPORT
+        global LAST_REPORT, LAST_MEETING
+        LAST_MEETING = None
         if G.pending_meeting and not G.pending_event:
-            G.auto_meeting()    # T4 P1 stopgap: no meeting UI until P2, so delegate to staff (auto_play)
+            LAST_MEETING = G.auto_meeting()    # T4 P1 automatic meeting: expose summary for UI feedback
         r = G.step_quarter()
         LAST_REPORT = {k: _r(v, 2) for k, v in r.items()}
     return _wrap(run)
@@ -224,13 +244,14 @@ def save_json() -> str:
 
 
 def load_json(text, lang=None) -> str:
-    global G, LAST_REPORT
+    global G, LAST_REPORT, LAST_MEETING
     try:
         d = json.loads(text)
         if lang:
             d["lang"] = lang
         G = save.from_dict(d)
         LAST_REPORT = None
+        LAST_MEETING = None
         return _wrap(lambda: None)
     except (ValueError, KeyError, TypeError) as e:
         error_lang = lang or (G.lang if G else "zh")
