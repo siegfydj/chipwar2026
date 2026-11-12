@@ -64,3 +64,37 @@ Do not revert to nulls merely because direct data are unavailable. Preserve usef
 - TrendForce 2025 foundry revenue: https://www.trendforce.com/presscenter/news/20260312-12965.html
 
 **Note:** this is a review brief. It prepares Claude/another AI to challenge the assumptions; no external Claude review has yet been performed.
+
+
+---
+
+## GPT-6 independent review notes (2026-11-12)
+
+This is a second AI review pass based on the primary sources listed above. It is not an external Claude response; the earlier `@claude` PR comment remains unanswered at the time of this update.
+
+### Findings and decisions
+
+1. **The weighted proxy is suitable as a game reference, not a direct measured global node-share statistic.** Multiplying TSMC's latest-two-node mix by its foundry market share estimates the TSMC contribution to global foundry revenue, assuming compatible denominators. It does not independently reveal competitors' node mix. The peer increment is a separate model assumption and must remain low confidence.
+
+2. **The market denominator changes across years.** TSMC disclosures use terms such as dedicated foundry, total semiconductor foundry, and total foundry segment; Gartner reports worldwide foundry services; Counterpoint's 2025 figure is pure-foundry share. The annual `market_scope` and each market-share input's basis must be read before comparing levels across source breaks. The resulting 1987–2030 series is a game-world history curve with mixed evidence quality, not a perfectly comparable statistical time series.
+
+3. **2015 was corrected.** The 48% figure in the TSMC 2015 report is the broad aggregate for 28nm and below, not the newest two nodes alone. The newest 16/20nm cohort pair contributed 20%. The estimate now uses 20% × 55% + 2.2pp peer uplift = **13.2%** rather than 28.6%.
+
+4. **2016 was corrected.** The TSMC 4Q17 Management Report's FY2016 table shows 10nm at 0% and 16/20nm at 28%; TSMC's 2016 annual report says 10nm production ramp began in 4Q16 but shipments commenced in 1Q17. The estimate now uses 28% × 56% + 3.5pp = **19.18%** rather than treating the 10nm share as an unreported 22% combined mix.
+
+5. **2024 was corrected.** The 2024 Form 20-F reports 3nm 18% and 5nm 34%, which sum to **52%**, not 52.6%. The estimate is now 52% × 65.3% + 1.6pp = **35.56%**.
+
+6. **2017–2018 anchors were confirmed.** TSMC's reports show 2017 10nm 10% + 16/20nm 25% = 35%, and 2018 7nm 9% + 10nm 11% = 20%.
+
+7. **2025 remains intentionally low confidence.** TSMC reported 3nm at 24% of wafer revenue and said 2nm entered high-volume manufacturing in 4Q25, but did not disclose a separate 2nm revenue percentage in the cited report. The 25% combined 2nm+3nm input is therefore a small modelled uplift over the known 3nm share. Do not mistake it for the 7nm-and-below share (74%), which is a different metric and includes 5nm/7nm.
+
+### Remaining uncertainties to keep visible
+
+- Peer contributions (+1.0 to +3.5 percentage points) are analyst/game assumptions. Public sources cited here do not give a matching annual worldwide node-by-node revenue split for all competitors.
+- 1987–2004 values remain a low-confidence historical scaffold and should be treated as a game-design curve rather than recovered statistics.
+- 2026–2030 values remain scenario assumptions; they are not forecasts from Gartner, Counterpoint, TrendForce or TSMC.
+- The judgement bands are not statistical confidence intervals. Consider widening them in sensitivity testing if a downstream game mechanic is highly sensitive to this field.
+
+### Recommended use in the simulation
+
+Use `leading_node_share` as a coherent market-pressure and technology-cycle input. Let it move the world's advanced-node contract demand and pricing, but permit scripted events and scenario design to deliberately diverge from this curve. Historical evidence supplies the initial frame; the simulation is allowed to become fictional as long as the data remain labelled.
