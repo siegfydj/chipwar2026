@@ -144,7 +144,47 @@ def update_valuation(eng: "SemiconductorEngine") -> float:
     co = eng.player
     eq = book_equity(eng)
     ttm = sum(h["net_income"] for h in eng.history[-4:])
-    mcap = (max(0.0, eq) * f["pb"] + max(0.0, ttm) * f["pe"]) * eng.market.sentiment
-    mcap = max(mcap, max(0.0, eq) * f["min_pb"], 1.0)
-    co.share_price = mcap / co.shares_total
+    end_cfg = eng.cfg.get("end_states", {})
+    enabled = end_cfg.get("enabled", False)
+    if enabled and eq < 0:
+        # T7: negative book equity is not assigned an artificial one-unit market-cap floor.
+        mcap = 0.0
+    else:
+        mcap = (max(0.0, eq) * f["pb"] + max(0.0, ttm) * f["pe"]) * eng.market.sentiment
+        floor = 0.0 if enabled else 1.0
+        mcap = max(mcap, max(0.0, eq) * f["min_pb"], floor)
+    co.share_price = mcap / co.shares_total if co.shares_total > 0 else 0.0
     return mcap
+
+
+def strongest_rival_market_value(eng: "SemiconductorEngine"):
+    """Estimate the strongest active rival's value from the year's foundry market baseline.
+
+    This is a game-model estimate, not a reported public-company market capitalization:
+    rival revenue is allocated by competitive strength, then multiplied by a configurable
+    revenue multiple and converted from USD billions into the game's NT$100M unit.
+    """
+    from . import competitors as comp
+
+    row = getattr(eng, "market_history", {}).get(eng.year)
+    revenue = row.get("foundry_revenue_usd_b") if row else None
+    if revenue is None or revenue <= 0:
+        return None
+    rivals = [r for r in eng.rivals if r.active(eng.year) and r.node and r.strength > 0]
+    if not rivals:
+        return None
+    player_weight = max(0.0, comp.player_strength(eng))
+    weights = [(r, max(0.0, r.strength)) for r in rivals]
+    total = player_weight + sum(w for _, w in weights)
+    if total <= 0:
+        return None
+    cfg = eng.cfg.get("end_states", {})
+    fx = float(cfg.get("rival_valuation_fx_twd", 32.0))
+    multiple = float(cfg.get("rival_revenue_multiple", 2.0))
+    estimates = [
+        (r, float(revenue) * fx * 10.0 * multiple * weight / total)
+        for r, weight in weights
+    ]
+    rival, value = max(estimates, key=lambda item: item[1])
+    return {"name": rival.name, "market_cap": value, "revenue_usd_b": float(revenue),
+            "method": "foundry_revenue × competitive_strength_share × revenue_multiple × FX"}
