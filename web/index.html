@@ -929,7 +929,7 @@ function render() {
     </div>`).join("") : `<small class="muted">${T("尚無有效合約", "No active contracts yet")}</small>`}
   </div>`;
   $("offers").innerHTML = contractHtml + battle() + (S.offers.length ? S.offers.map(o => `
-    <div class="offer ${o.fits ? "" : "nofit"}">
+    <div class="offer ${o.fits ? "" : "nofit"}" data-client="${esc(o.client)}">
       <div class="who">${esc(o.client)} <span class="pill">${esc(o.node)}</span> <span class="muted" title="${T("客戶關係（0–100）", "Customer relationship (0–100)")}">♥${fmt(o.relation, 0)}</span></div>
       <div class="offer-actions"><button data-accept="${o.index}">${o.fits ? T("接單", "Accept") : "⚠ " + T("接單", "Accept")}</button><button class="decline" data-decline="${o.index}">${T("婉拒", "Decline")}</button></div>
       <div class="terms">${T("每季", "Quarterly")} ${fmt(o.wafers)}K ${T("片", "wafers")} × ${fmt(o.price, 2)} ${T("萬", "NT$10K")} × ${o.quarters} ${T("季", "quarters")} ≈ ${fmt(o.wafers * o.price * 0.1)} ${T("億/季", "NT$100M/quarter")}</div>
