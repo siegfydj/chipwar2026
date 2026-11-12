@@ -300,7 +300,7 @@ def meeting_state() -> str:
 
 
 def play_card(card_id) -> str:
-    return _wrap(nego.play_card, str(card_id))
+    return _wrap(lambda: nego.play_card(G, str(card_id)))
 
 
 def end_round() -> str:
