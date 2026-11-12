@@ -104,7 +104,11 @@ def test_weighted_global_node_share_formula_and_public_anchor_values():
         peer = inputs["other_foundries_increment_percentage_points"]["value"]
         assert abs(mix * tsmc / 10000 + peer / 100 - row["leading_node_share"]) < 0.001
         assert all(inputs[k]["basis"] and inputs[k]["confidence"] in {"high", "med", "low"} for k in inputs)
-    assert rows[2015]["leading_node_pair"] == ["16/20nm", "28nm"]
+    assert rows[2015]["leading_node_pair"] == ["16nm", "20nm"]
+    assert rows[2015]["leading_node_share"] == 0.132
+    assert rows[2016]["leading_node_pair"] == ["10nm", "16/20nm"]
+    assert rows[2016]["leading_node_share"] == 0.1918
+    assert rows[2024]["leading_node_share"] == 0.3556
     assert rows[2024]["leading_node_share"] > 0.30
     assert rows[2025]["leading_node_share"] < rows[2024]["leading_node_share"]
 

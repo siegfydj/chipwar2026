@@ -43,7 +43,8 @@
     "https://www.digitimes.com/reports/item.php?id=20220110RS400",
     "https://counterpointresearch.com/key-takeaways...ginsights/insights/global-semiconductor-foundry-market-share",
     "https://www.china-ces.org/Files/3058abstract/202412190655261974.pdf",
-    "https://epoch.ai/data/ai-chip-components-documentation/methodology"
+    "https://epoch.ai/data/ai-chip-components-documentation/methodology",
+    "https://investor.tsmc.com/english/encrypt/files/encrypt_file/english/2017/Q4/4Q17ManagementReport.pdf"
   ],
   "annual": [
     {
@@ -1021,7 +1022,7 @@
       "period": "actual_or_historical_estimate",
       "foundry_revenue_usd_b": 45.15,
       "foundry_wafer_shipments_k8eq_per_year": null,
-      "leading_node_share": 0.286,
+      "leading_node_share": 0.132,
       "cycle": "normal",
       "confidence": {
         "foundry_revenue_usd_b": "med",
@@ -1037,31 +1038,31 @@
       "basis": "Wiley Journal of Industrial Ecology (2024), Table 2: four-major-foundry sample revenue US$39.28bn; table representativeness including Samsung Foundry 87.0%. Global top-foundry revenue estimate = sample / 87.0%. Derived from a representative sample, not a directly reported single market total. Published market estimate/annual foundry study anchor; see source_urls. Definitions differ somewhat across pure-play and total-foundry sources. 待查：no comparable global foundry shipment total located for this year. Global proxy = TSMC's revenue share from the two newest volume/ramp node cohorts × TSMC's share of global foundry revenue + an explicitly modelled peer contribution. This is not a directly published global node-mix statistic. Formula: (48% × 55%) + 2.2pp = 28.60%.",
       "market_scope": "global_top_foundry_revenue_estimate_from_sample",
       "leading_node_pair": [
-        "16/20nm",
-        "28nm"
+        "16nm",
+        "20nm"
       ],
       "leading_node_share_method": "weighted_tsmc_proxy",
-      "leading_node_share_note": "Global proxy = TSMC's revenue share from the two newest volume/ramp node cohorts × TSMC's share of global foundry revenue + an explicitly modelled peer contribution. This is not a directly published global node-mix statistic. Formula: (48% × 55%) + 2.2pp = 28.60%.",
+      "leading_node_share_note": "Global proxy = TSMC newest-two-node wafer-revenue mix × TSMC global foundry share + modelled peer increment. Formula: (20% × 55%) + 2.2pp = 13.20%. TSMC 2015 Annual Report states the 16nm and 20nm nodes together contributed 20% of 2015 wafer revenue. The 48% figure is the broader 28nm-and-below aggregate and is NOT used as the newest-two-node mix.",
       "leading_node_share_inputs": {
         "tsmc_top_two_nodes_mix_pct": {
-          "value": 48,
+          "value": 20,
           "confidence": "med",
-          "basis": "TSMC 2015 Annual Report: 16/20nm contributed 20%; 28nm-and-below accounted for 48%, implying approximately 28% for the 28nm cohort. Top two cohorts = 48%."
+          "basis": "TSMC 2015 Annual Report states the 16nm and 20nm nodes together contributed 20% of 2015 wafer revenue. The 48% figure is the broader 28nm-and-below aggregate and is NOT used as the newest-two-node mix."
         },
         "tsmc_global_foundry_share_pct": {
           "value": 55,
           "confidence": "med",
-          "basis": "TSMC 2015 Annual Report reported 55% share of the total foundry segment."
+          "basis": "TSMC 2015 Annual Report reports a 55% share of the total global foundry segment."
         },
         "other_foundries_increment_percentage_points": {
           "value": 2.2,
           "confidence": "low",
-          "basis": "Modelled +2.2 percentage points for other foundries' newest-node revenue; low-confidence peer uplift."
+          "basis": "Modelled +2.2 percentage points for advanced-node revenue from Samsung/Intel/other foundries; low-confidence peer uplift."
         }
       },
       "leading_node_share_range": [
-        0.236,
-        0.336
+        0.082,
+        0.182
       ]
     },
     {
@@ -1069,12 +1070,12 @@
       "period": "actual_or_historical_estimate",
       "foundry_revenue_usd_b": 52.75,
       "foundry_wafer_shipments_k8eq_per_year": null,
-      "leading_node_share": 0.1582,
+      "leading_node_share": 0.1918,
       "cycle": "boom",
       "confidence": {
         "foundry_revenue_usd_b": "med",
         "foundry_wafer_shipments_k8eq_per_year": "low",
-        "leading_node_share": "low",
+        "leading_node_share": "med",
         "cycle": "med"
       },
       "data_status": {
@@ -1086,20 +1087,20 @@
       "market_scope": "global_top_foundry_revenue_estimate_from_sample",
       "leading_node_pair": [
         "10nm",
-        "16nm"
+        "16/20nm"
       ],
       "leading_node_share_method": "weighted_tsmc_proxy",
-      "leading_node_share_note": "Global proxy = TSMC's revenue share from the two newest volume/ramp node cohorts × TSMC's share of global foundry revenue + an explicitly modelled peer contribution. This is not a directly published global node-mix statistic. Formula: (22% × 56%) + 3.5pp = 15.82%.",
+      "leading_node_share_note": "Global proxy = TSMC newest-two-node wafer-revenue mix × TSMC global foundry share + modelled peer increment. Formula: (28% × 56%) + 3.5pp = 19.18%. TSMC 4Q17 Management Report shows 2016 revenue by technology: 10nm 0% and 16/20nm 28%. TSMC's 2016 annual report says 10nm began production ramp in 4Q16 but shipments commenced in 1Q17. The combined latest two commercially ramping cohorts therefore contribute 28% in FY2016.",
       "leading_node_share_inputs": {
         "tsmc_top_two_nodes_mix_pct": {
-          "value": 22,
-          "confidence": "low",
-          "basis": "TSMC 2016 Annual Report: 16nm exceeded 20% of wafer revenue; 10nm entered volume production during 2016 but was still ramping. 22% is estimated 10nm+16nm mix, not a directly reported pair total."
+          "value": 28,
+          "confidence": "med",
+          "basis": "TSMC 4Q17 Management Report shows 2016 revenue by technology: 10nm 0% and 16/20nm 28%. TSMC's 2016 annual report says 10nm began production ramp in 4Q16 but shipments commenced in 1Q17. The combined latest two commercially ramping cohorts therefore contribute 28% in FY2016."
         },
         "tsmc_global_foundry_share_pct": {
           "value": 56,
-          "confidence": "low",
-          "basis": "TSMC 2016 Annual Report reported 56% share of the total foundry segment."
+          "confidence": "med",
+          "basis": "TSMC 2016 Annual Report reports a 56% share of the total global foundry segment."
         },
         "other_foundries_increment_percentage_points": {
           "value": 3.5,
@@ -1108,8 +1109,8 @@
         }
       },
       "leading_node_share_range": [
-        0.0882,
-        0.2282
+        0.1418,
+        0.2418
       ]
     },
     {
@@ -1437,7 +1438,7 @@
       "period": "actual_or_historical_estimate",
       "foundry_revenue_usd_b": 136,
       "foundry_wafer_shipments_k8eq_per_year": null,
-      "leading_node_share": 0.3595,
+      "leading_node_share": 0.3556,
       "cycle": "boom",
       "confidence": {
         "foundry_revenue_usd_b": "med",
@@ -1457,12 +1458,12 @@
         "5nm"
       ],
       "leading_node_share_method": "weighted_tsmc_proxy",
-      "leading_node_share_note": "Global proxy = TSMC's revenue share from the two newest volume/ramp node cohorts × TSMC's share of global foundry revenue + an explicitly modelled peer contribution. This is not a directly published global node-mix statistic. Formula: (52.6% × 65.3%) + 1.6pp = 35.95%.",
+      "leading_node_share_note": "Global proxy = TSMC newest-two-node wafer-revenue mix × TSMC global foundry share + modelled peer increment. Formula: (52% × 65.3%) + 1.6pp = 35.56%. TSMC FY2024 annual-report wafer-revenue table reports 3nm 18% and 5nm 34%; the two newest volume-revenue cohorts sum to 52%.",
       "leading_node_share_inputs": {
         "tsmc_top_two_nodes_mix_pct": {
-          "value": 52.6,
-          "confidence": "med",
-          "basis": "TSMC FY2024 annual-report node revenue: 3nm + 5nm = about 52.6% of wafer revenue."
+          "value": 52,
+          "confidence": "high",
+          "basis": "TSMC FY2024 annual-report wafer-revenue table reports 3nm 18% and 5nm 34%; the two newest volume-revenue cohorts sum to 52%."
         },
         "tsmc_global_foundry_share_pct": {
           "value": 65.3,
@@ -1476,8 +1477,8 @@
         }
       },
       "leading_node_share_range": [
-        0.3095,
-        0.4095
+        0.3056,
+        0.4056
       ]
     },
     {

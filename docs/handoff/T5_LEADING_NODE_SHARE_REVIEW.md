@@ -24,18 +24,18 @@ Non-anchor years use interpolation/smoothing. 1987–2004 is a low-confidence hi
 - 2010: TSMC 2Q10 technology mix: 40/45nm 16%, 65nm 27%.
 - 2012: TSMC 2Q12 mix: 28nm 7%, 40/45nm 28%; TSMC annual report says 45% share.
 - 2014: TSMC 3Q14 mix: 20nm 9%, 28nm 34%; annual report says 54% share.
-- 2015: TSMC annual report: 16/20nm 20%, 28nm-and-below 48%, foundry share 55%.
-- 2016: 16nm above 20%; 10nm entered volume production; TSMC share 56%.
+- 2015: TSMC annual report: the 16nm and 20nm nodes together contributed 20% of wafer revenue; 28nm-and-below was a broader 48% aggregate and must not be substituted for the newest-two-node mix. Foundry share 55%.
+- 2016: TSMC 4Q17 Management Report gives FY2016 10nm at 0% and 16/20nm at 28%; TSMC's annual report says 10nm volume ramp began in 4Q16 but shipments commenced in 1Q17. TSMC share 56%.
 - 2017–18: TSMC 4Q18 charts report FY2017/FY2018 node mix.
 - 2020–22: TSMC 4Q21/4Q23 presentation node-mix data.
-- 2023–24: 3nm/5nm revenue disclosures.
+- 2023–24: 3nm/5nm revenue disclosures; FY2024 was 18% + 34% = 52% of TSMC wafer revenue (not 52.6%).
 - 2025: 3nm was 24% of TSMC wafer revenue; 2nm entered HVM in 4Q25. Counterpoint reports TSMC 72% of pure-foundry market in 4Q25; note denominator mismatch.
 
 ## Please challenge
 
 1. Does the TSMC weighted proxy plus peer increment reasonably represent the **global** newest-two-node share, or is it biased?
 2. Are the modelled peer increments (roughly 1–3.5pp) defensible? Suggest alternatives with evidence.
-3. Is the 2016 dip plausible because 10nm had just begun volume production?
+3. Does the 2016 value correctly use 10nm 0% and 16/20nm 28% from the FY2016 table, given 10nm shipments only commenced in 1Q17?
 4. Is the 2018 dip plausible given TSMC's 7nm+10nm mix?
 5. Is the 2025 dip plausible because the pair changes from 3nm/5nm to 2nm/3nm, while 2nm only entered HVM in Q4?
 6. Are the early 1987–2004 values plausible as a game-world scaffold?
