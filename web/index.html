@@ -694,11 +694,15 @@ function feedback(kind, res, prev, capture) {
   const oldContracts = new Set((prev.contracts || []).map(c => [c.client, c.node, c.wafers].join("|")));
   const addedContracts = (S.contracts || []).filter(c => !oldContracts.has([c.client, c.node, c.wafers].join("|")));
   if (addedContracts.length) {
-    FX.fly(capture, $("offers"), "✓ " + addedContracts.map(c => c.client).join(" · "));
-    FX.pulse("#offers", "good");
-    addedContracts.forEach(c => FX.floatText("#offers", "♥ " + c.client + " " + fmt(c.relation, 0), "gain"));
+    FX.fly(capture, $("#contracts-active"), "✓ " + addedContracts.map(c => c.client).join(" · "));
+    FX.pulse("#contracts-active", "good");
+    addedContracts.forEach(c => { FX.floatText("#contracts-active", "♥ " + c.client + " " + fmt(c.relation, 0), "gain"); FX.relationBar(c.client, 0, c.relation); });
     if (kind === "acceptall") FX.banner(T("訂單已全部接受", "Orders accepted"), addedContracts.length + " " + T("份新合約", "new contracts"), "good");
   }
+  (S.contracts || []).forEach(c => {
+    const old = (prev.contracts || []).find(x => x.client === c.client && x.node === c.node);
+    if (old && Math.abs((c.relation || 0) - (old.relation || 0)) > 0.1) FX.relationBar(c.client, old.relation || 0, c.relation || 0);
+  });
 
   // R&D progress and unlocks.
   const oldTech = Object.fromEntries((prev.techs || []).filter(t => !t.hidden).map(t => [t.id, t]));
