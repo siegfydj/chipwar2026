@@ -520,8 +520,8 @@ def test_disabled_card_battle_is_bit_identical_to_pre_t4():
     assert _disabled_fingerprints() == golden
 
 
-def test_web_bridge_does_not_stall_on_meeting():
-    """P1 has no meeting UI: webapi.next_quarter delegates a pending meeting to auto_play (P2 adds the UI)."""
+def test_web_bridge_exposes_and_completes_interactive_meeting():
+    """P2 replaces the P1 web auto-play stopgap with a playable bilingual meeting API."""
     from chipwar import webapi as w
     r = json.loads(w.new_game(5, "zh"))
     met = False
@@ -533,7 +533,24 @@ def test_web_bridge_does_not_stall_on_meeting():
             ch = [i for i, c in enumerate(st["pending_event"]["choices"]) if c["enabled"]][-1]
             r = json.loads(w.resolve(ch))
             continue
+        if st.get("meeting_active"):
+            met = True
+            meeting = json.loads(w.meeting_state())
+            assert meeting["ok"], meeting["error"]
+            payload = meeting["result"]
+            assert payload["client"] and payload["member_count"] >= 1
+            assert set(payload["weights"]) == {"price", "tech", "yield", "capacity", "trust", "ecosystem"}
+            assert payload["hand"]
+            # Exercise a real player action when the dealt hand contains a playable card.
+            playable = next((card for card in payload["hand"] if card["playable"]), None)
+            if playable:
+                played = json.loads(w.play_card(playable["id"]))
+                assert played["ok"], played["error"]
+            closed = json.loads(w.end_round())
+            assert closed["ok"], closed["error"]
+            continue
         r = json.loads(w.next_quarter())
         assert r["ok"], r["error"]
-        met = met or any("年度產能分配會議" in m for m in r["state"]["messages"])
     assert met and w.G.meeting_log
+    assert not w.G.pending_meeting
+    assert json.loads(w.auto_meeting())["ok"] is False
