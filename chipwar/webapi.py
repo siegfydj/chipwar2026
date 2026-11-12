@@ -106,7 +106,7 @@ def state() -> dict:
                    for i, o in enumerate(g.offers)],
         "techs": techs,
         "research": {"suggested": sug, "next_node": g.next_research_node(),
-                     "targets": [t for t in techs if t["status"] == "available"]},
+                     "targets": [t for t in techs if t.get("status") == "available"]},
         "build": {"node": best, "cost": _r(g.fab_cost(best), 1),
                   "quarters": g.tech_tree[best].build_quarters,
                   "capacity": g.tech_tree[best].fab_capacity},
