@@ -503,12 +503,12 @@ const SFX = (() => {
   return {
     play(name, delay = 0) {
       if (muted || !sounds[name]) return;
-      const go = () => { try { sounds[name](); } catch (e) { /* no audio */ } };
+      const go = () => { if (muted) return; try { sounds[name](); } catch (e) { /* no audio */ } };
       if (delay) { const id = setTimeout(() => { scheduled.delete(id); go(); }, delay); scheduled.add(id); } else go();
     },
     cancelScheduled,
     get muted() { return muted; },
-    toggle() { muted = !muted; try { localStorage.setItem("chipwar.muted", muted ? "1" : "0"); } catch (e) { /* ignore */ } if (!muted) ac(); return muted; },
+    toggle() { muted = !muted; if (muted) cancelScheduled(); try { localStorage.setItem("chipwar.muted", muted ? "1" : "0"); } catch (e) { /* ignore */ } if (!muted) ac(); return muted; },
   };
 })();
 
@@ -533,7 +533,7 @@ const FX = (() => {
     frames.forEach(cancelAnimationFrame); frames.clear();
     animations.forEach(a => { try { a.cancel(); } catch (e) { /* ignore */ } }); animations.clear();
     if (root) root.replaceChildren();
-    document.querySelectorAll(".fx-pulse").forEach(el => el.classList.remove("fx-pulse", "fx-kind-good", "fx-kind-bad", "fx-kind-warn", "reduced"));
+    document.querySelectorAll(".fx-pulse, .fx-shake").forEach(el => el.classList.remove("fx-pulse", "fx-kind-good", "fx-kind-bad", "fx-kind-warn", "fx-shake", "reduced"));
   }
   function beginBatch() { cancelAll(); }
   function rectOf(anchor) {
@@ -1342,7 +1342,7 @@ document.addEventListener("click", async ev => {
   const num = id => Number($(id).value);
   const prev = S;
   const run = (kind, fn, ...args) => { const source = { offer: FX.capture(t.closest(".offer") || (kind === "next" ? $("offers") : t)), contracts: Array.from(document.querySelectorAll(".active-contract")).map(el => ({ client: el.dataset.contract, snapshot: FX.capture(el) })), offers: Array.from(document.querySelectorAll(".offer")).map(el => ({ client: el.dataset.client || "", snapshot: FX.capture(el) })) }; const r = act(fn, ...args); feedback(kind, r, prev, source); return r; };
-  if (t.id === "btn-motion") { const mode = FX.cycleMode(); document.body.dataset.motion = FX.effectiveMode; FX.refreshControl(); toast(mode === "on" ? T("動畫已開啟", "Animations on") : mode === "reduced" ? T("動畫已簡化", "Reduced animations") : T("動畫已關閉；音效仍獨立運作", "Animations off; sound remains independent")); SFX.play("click"); return; }
+  if (t.id === "btn-motion") { FX.beginBatch(); const mode = FX.cycleMode(); document.body.dataset.motion = FX.effectiveMode; FX.refreshControl(); toast(mode === "on" ? T("動畫已開啟", "Animations on") : mode === "reduced" ? T("動畫已簡化", "Reduced animations") : T("動畫已關閉；音效仍獨立運作", "Animations off; sound remains independent")); SFX.play("click"); return; }
   if (t.id === "btn-mute") { SFX.toggle(); $("btn-mute").textContent = SFX.muted ? "🔇" : "🔊"; SFX.play("click"); return; }
   const isAction = ["btn-next", "btn-acceptall", "btn-rd", "btn-build", "btn-loan", "btn-bond", "btn-offer"].includes(t.id)
     || t.dataset.accept !== undefined || t.dataset.acceptConfirm !== undefined || t.dataset.decline !== undefined || t.dataset.choice !== undefined;
