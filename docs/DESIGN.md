@@ -160,3 +160,20 @@ and if a rival is ahead of your best node, leading-edge clients discount you (×
 - Samsung (4% bankrupt) and Intel Foundry (0%) stay as designed: "safe but can't grow like TSMC" (much lower market cap).
 - Chartered stays at ~52% bankrupt (hard).
 - UMC 2018 / GlobalFoundries 2018 "keep investing in leading edge" branches: **pending manual playtest** by the user.
+
+
+### T5 leading-node revenue share: estimated global proxy (2026-11-12)
+
+The first T5 draft left the 1987–2030 global newest-two-node revenue share blank. That was too conservative: no single source publishes a consistent worldwide annual node mix, but public company disclosures and third-party market-share reports support useful anchors. The field is now populated for all years with a range, confidence, method, node-pair labels and explanatory notes.
+
+**Definition:** estimated share of global foundry-services revenue from the two newest commercially relevant node cohorts in volume production or meaningful ramp that year. Node labels are historical cohorts and are not perfectly comparable between suppliers.
+
+**Weighted-anchor formula:** `global newest-two-node share ≈ TSMC newest-two-node wafer-revenue mix × TSMC global foundry share + peer contribution`.
+
+TSMC technology mix comes from annual reports or quarterly presentations. TSMC global share uses company annual reports or independent analyst estimates (Gartner, Digitimes, Counterpoint). A peer-contribution term accounts for Samsung/Intel/other foundries producing those same leading cohorts. The peer term is a clearly identified low-confidence modelling adjustment, not an observed statistic.
+
+Anchors include 2005 (130/90nm), 2006 (90/130nm), 2010 (40/65nm), 2012 (28/40nm), 2014 (20/28nm), 2015 (16/20 and 28nm), 2016 (ramping 10/16nm), 2017–18 (10/16nm then 7/10nm), 2020–22 (7/5nm), 2023–24 (3/5nm), and 2025 (2/3nm, with 2nm only entering high-volume production in Q4). Non-anchor years are interpolated. 1987–2004 is a low-confidence historical scaffold. 2026–2030 are scenarios, not published forecasts.
+
+`leading_node_share_range` is an analyst judgement band (normally ±5pp for medium-confidence proxy anchors, ±7pp for low-confidence interpolation/anchors and ±8pp for future scenarios), **not** a statistical confidence interval. Denominator changes between total-foundry and pure-play-foundry sources are flagged, especially in 2025. Use the values as game-design references, not audited industry facts.
+
+**Design intent:** history provides the framework; it does not prohibit speculative gameplay. Missing facts can be represented by explicitly labelled low-confidence estimates and fictional scenarios.

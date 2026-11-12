@@ -11,7 +11,12 @@
     "projection": "2026–2030 revenue uses an explicitly stated 10% nominal CAGR scenario from the 2025 anchor. It is a scenario, not a consensus forecast. Unavailable shipment and leading-node fields remain null.",
     "confidence": "high/med/low. Interpolated cells are low. Missing numeric values are null with data_status=待查.",
     "market_scope": "Coverage differs by historical publisher: early series are pure-play estimates; later series vary between total-foundry and major-foundry coverage. Compare adjacent years only with caution; this field records the intended source coverage class.",
-    "derived_2012_2018": "2012–2018 values are derived from the four-company sample revenue in the 2024 Wiley study divided by the study’s coverage percentage including Samsung Foundry (Table 2 notes); these are not direct market-research totals."
+    "derived_2012_2018": "2012–2018 values are derived from the four-company sample revenue in the 2024 Wiley study divided by the study’s coverage percentage including Samsung Foundry (Table 2 notes); these are not direct market-research totals.",
+    "leading_node_share": "Estimated share of global foundry-services revenue represented by the two newest commercially relevant process-node cohorts in volume production or meaningful ramp in that year. Node labels are historical cohorts and are not perfectly comparable between vendors.",
+    "leading_node_share_method": "Anchor formula: (TSMC wafer-revenue mix from its two newest commercial node cohorts × TSMC share of global foundry revenue) + a modelled peer contribution in percentage points. TSMC technology mix comes from annual reports/quarterly presentations; TSMC market share from company disclosures and third-party Gartner/Digitimes/Counterpoint estimates. Non-anchor years are smoothed interpolations; 1987–2004 is a low-confidence historical scaffold; 2026–2030 are scenarios, not forecasts.",
+    "leading_node_share_range": "leading_node_share_range is a judgement band in fraction units, not a statistical confidence interval: normally ±5pp for medium-confidence proxy anchors, ±7pp for low-confidence interpolation/anchors, and ±8pp for future scenarios.",
+    "leading_node_share_caveat": "No single source publishes a comparable annual worldwide node-revenue series for 1987–2030. TSMC is used as a weighted proxy because it is the largest foundry; peer contribution is modelled separately. Denominator changes (total-foundry vs pure-play foundry) are explicitly flagged, especially for 2025. Treat values as game-design references, not audited market facts.",
+    "game_design_note": "History supplies a framework, not a prohibition on creative play. Missing facts may be represented by clearly labelled low-confidence estimates and speculative scenarios so gameplay can continue without presenting them as established history."
   },
   "source_urls": [
     "https://www.edn.com/order-up/",
@@ -20,7 +25,25 @@
     "https://www.edn.com/pure-play-foundry-industry-returns-to-growth-in-2006/",
     "https://onlinelibrary.wiley.com/doi/full/10.1111/jiec.13529",
     "https://www.cmbi.com.hk/upload/202512/20251230833518.pdf",
-    "https://www.trendforce.com/presscenter/news/20260312-12965.html"
+    "https://www.trendforce.com/presscenter/news/20260312-12965.html",
+    "https://investor.tsmc.com/static/annualReports/2005_Business_Overview_E.pdf",
+    "https://investor.tsmc.com/chinese/encrypt/files/encrypt_file/chinese/2006/Q1/1Q06Release.pdf",
+    "https://investor.tsmc.com/english/encrypt/files/encrypt_file/english/2010/Q2/2Q10Presentation.pdf",
+    "https://investor.tsmc.com/english/encrypt/files/encrypt_file/english/2012/Q2/2Q12PresentationUploadEnglish.pdf",
+    "https://investor.tsmc.com/english/encrypt/files/encrypt_file/english/2014/Q3/3Q14PresentationUpload%28E%29.pdf",
+    "https://investor.tsmc.com/static/annualReports/2015/english/e_1_1.html",
+    "https://investor.tsmc.com/static/annualReports/2016/english/e_1_1.html",
+    "https://investor.tsmc.com/english/encrypt/files/encrypt_file/english/2018/Q4/4Q18PresentationUpload%28E%29.pdf",
+    "https://investor.tsmc.com/english/encrypt/files/encrypt_file/qr/phase4_reports/2022-01/928c8296c16294cfc2f89962aa7c2492638ca642/4Q21Presentation%28E%29WoG.pdf",
+    "https://investor.tsmc.com/english/encrypt/files/encrypt_file/qr/phase4_reports/2024-01/0f19b52822baddae1aceca0f52f07f0dcce2116c/4Q23Presentation%28E%29%20WoG.pdf",
+    "https://investor.tsmc.com/english/encrypt/files/encrypt_file/qr/phase4_reports/2024-07/a7b6832477369ed48c1393d17389636ba181c467/2Q24%20Presentation%20%28E%29%20WoG.pdf",
+    "https://investor.tsmc.com/static/annualReports/2025/english/index.html",
+    "https://www.gartner.com/en/documents/5457363",
+    "https://www.gartner.com/en/documents/6534802",
+    "https://www.digitimes.com/reports/item.php?id=20220110RS400",
+    "https://counterpointresearch.com/key-takeaways...ginsights/insights/global-semiconductor-foundry-market-share",
+    "https://www.china-ces.org/Files/3058abstract/202412190655261974.pdf",
+    "https://epoch.ai/data/ai-chip-components-documentation/methodology"
   ],
   "annual": [
     {
@@ -28,7 +51,7 @@
       "period": "actual_or_historical_estimate",
       "foundry_revenue_usd_b": null,
       "foundry_wafer_shipments_k8eq_per_year": null,
-      "leading_node_share": null,
+      "leading_node_share": 0.08,
       "cycle": null,
       "confidence": {
         "foundry_revenue_usd_b": "low",
@@ -39,18 +62,28 @@
       "data_status": {
         "foundry_revenue_usd_b": "待查",
         "foundry_wafer_shipments_k8eq_per_year": "待查",
-        "leading_node_share": "待查",
+        "leading_node_share": "historical_model_estimate",
         "cycle": "待查"
       },
-      "basis": "待查：no comparable global foundry revenue series located for this year. 待查：no comparable global foundry shipment total located for this year. Global latest-two-node revenue share is not disclosed on a consistent annual market-wide basis; left null rather than substituting TSMC-only or sub-7nm metrics.",
-      "market_scope": "pure_play_foundry_estimate"
+      "basis": "待查：no comparable global foundry revenue series located for this year. 待查：no comparable global foundry shipment total located for this year. Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "market_scope": "pure_play_foundry_estimate",
+      "leading_node_pair": [
+        "2um",
+        "1.5um"
+      ],
+      "leading_node_share_method": "historical_interpolation",
+      "leading_node_share_note": "Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "leading_node_share_range": [
+        0.01,
+        0.15
+      ]
     },
     {
       "year": 1988,
       "period": "actual_or_historical_estimate",
       "foundry_revenue_usd_b": null,
       "foundry_wafer_shipments_k8eq_per_year": null,
-      "leading_node_share": null,
+      "leading_node_share": 0.09,
       "cycle": null,
       "confidence": {
         "foundry_revenue_usd_b": "low",
@@ -61,18 +94,28 @@
       "data_status": {
         "foundry_revenue_usd_b": "待查",
         "foundry_wafer_shipments_k8eq_per_year": "待查",
-        "leading_node_share": "待查",
+        "leading_node_share": "historical_model_estimate",
         "cycle": "待查"
       },
-      "basis": "待查：no comparable global foundry revenue series located for this year. 待查：no comparable global foundry shipment total located for this year. Global latest-two-node revenue share is not disclosed on a consistent annual market-wide basis; left null rather than substituting TSMC-only or sub-7nm metrics.",
-      "market_scope": "pure_play_foundry_estimate"
+      "basis": "待查：no comparable global foundry revenue series located for this year. 待查：no comparable global foundry shipment total located for this year. Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "market_scope": "pure_play_foundry_estimate",
+      "leading_node_pair": [
+        "2um",
+        "1.5um"
+      ],
+      "leading_node_share_method": "historical_interpolation",
+      "leading_node_share_note": "Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "leading_node_share_range": [
+        0.02,
+        0.16
+      ]
     },
     {
       "year": 1989,
       "period": "actual_or_historical_estimate",
       "foundry_revenue_usd_b": null,
       "foundry_wafer_shipments_k8eq_per_year": null,
-      "leading_node_share": null,
+      "leading_node_share": 0.1,
       "cycle": null,
       "confidence": {
         "foundry_revenue_usd_b": "low",
@@ -83,18 +126,28 @@
       "data_status": {
         "foundry_revenue_usd_b": "待查",
         "foundry_wafer_shipments_k8eq_per_year": "待查",
-        "leading_node_share": "待查",
+        "leading_node_share": "historical_model_estimate",
         "cycle": "待查"
       },
-      "basis": "待查：no comparable global foundry revenue series located for this year. 待查：no comparable global foundry shipment total located for this year. Global latest-two-node revenue share is not disclosed on a consistent annual market-wide basis; left null rather than substituting TSMC-only or sub-7nm metrics.",
-      "market_scope": "pure_play_foundry_estimate"
+      "basis": "待查：no comparable global foundry revenue series located for this year. 待查：no comparable global foundry shipment total located for this year. Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "market_scope": "pure_play_foundry_estimate",
+      "leading_node_pair": [
+        "1um",
+        "0.8um"
+      ],
+      "leading_node_share_method": "historical_interpolation",
+      "leading_node_share_note": "Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "leading_node_share_range": [
+        0.03,
+        0.17
+      ]
     },
     {
       "year": 1990,
       "period": "actual_or_historical_estimate",
       "foundry_revenue_usd_b": null,
       "foundry_wafer_shipments_k8eq_per_year": null,
-      "leading_node_share": null,
+      "leading_node_share": 0.11,
       "cycle": null,
       "confidence": {
         "foundry_revenue_usd_b": "low",
@@ -105,18 +158,28 @@
       "data_status": {
         "foundry_revenue_usd_b": "待查",
         "foundry_wafer_shipments_k8eq_per_year": "待查",
-        "leading_node_share": "待查",
+        "leading_node_share": "historical_model_estimate",
         "cycle": "待查"
       },
-      "basis": "待查：no comparable global foundry revenue series located for this year. 待查：no comparable global foundry shipment total located for this year. Global latest-two-node revenue share is not disclosed on a consistent annual market-wide basis; left null rather than substituting TSMC-only or sub-7nm metrics.",
-      "market_scope": "pure_play_foundry_estimate"
+      "basis": "待查：no comparable global foundry revenue series located for this year. 待查：no comparable global foundry shipment total located for this year. Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "market_scope": "pure_play_foundry_estimate",
+      "leading_node_pair": [
+        "1um",
+        "0.8um"
+      ],
+      "leading_node_share_method": "historical_interpolation",
+      "leading_node_share_note": "Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "leading_node_share_range": [
+        0.04,
+        0.18
+      ]
     },
     {
       "year": 1991,
       "period": "actual_or_historical_estimate",
       "foundry_revenue_usd_b": null,
       "foundry_wafer_shipments_k8eq_per_year": null,
-      "leading_node_share": null,
+      "leading_node_share": 0.12,
       "cycle": null,
       "confidence": {
         "foundry_revenue_usd_b": "low",
@@ -127,18 +190,28 @@
       "data_status": {
         "foundry_revenue_usd_b": "待查",
         "foundry_wafer_shipments_k8eq_per_year": "待查",
-        "leading_node_share": "待查",
+        "leading_node_share": "historical_model_estimate",
         "cycle": "待查"
       },
-      "basis": "待查：no comparable global foundry revenue series located for this year. 待查：no comparable global foundry shipment total located for this year. Global latest-two-node revenue share is not disclosed on a consistent annual market-wide basis; left null rather than substituting TSMC-only or sub-7nm metrics.",
-      "market_scope": "pure_play_foundry_estimate"
+      "basis": "待查：no comparable global foundry revenue series located for this year. 待查：no comparable global foundry shipment total located for this year. Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "market_scope": "pure_play_foundry_estimate",
+      "leading_node_pair": [
+        "1um",
+        "0.8um"
+      ],
+      "leading_node_share_method": "historical_interpolation",
+      "leading_node_share_note": "Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "leading_node_share_range": [
+        0.05,
+        0.19
+      ]
     },
     {
       "year": 1992,
       "period": "actual_or_historical_estimate",
       "foundry_revenue_usd_b": null,
       "foundry_wafer_shipments_k8eq_per_year": null,
-      "leading_node_share": null,
+      "leading_node_share": 0.13,
       "cycle": null,
       "confidence": {
         "foundry_revenue_usd_b": "low",
@@ -149,18 +222,28 @@
       "data_status": {
         "foundry_revenue_usd_b": "待查",
         "foundry_wafer_shipments_k8eq_per_year": "待查",
-        "leading_node_share": "待查",
+        "leading_node_share": "historical_model_estimate",
         "cycle": "待查"
       },
-      "basis": "待查：no comparable global foundry revenue series located for this year. 待查：no comparable global foundry shipment total located for this year. Global latest-two-node revenue share is not disclosed on a consistent annual market-wide basis; left null rather than substituting TSMC-only or sub-7nm metrics.",
-      "market_scope": "pure_play_foundry_estimate"
+      "basis": "待查：no comparable global foundry revenue series located for this year. 待查：no comparable global foundry shipment total located for this year. Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "market_scope": "pure_play_foundry_estimate",
+      "leading_node_pair": [
+        "1um",
+        "0.8um"
+      ],
+      "leading_node_share_method": "historical_interpolation",
+      "leading_node_share_note": "Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "leading_node_share_range": [
+        0.06,
+        0.2
+      ]
     },
     {
       "year": 1993,
       "period": "actual_or_historical_estimate",
       "foundry_revenue_usd_b": null,
       "foundry_wafer_shipments_k8eq_per_year": null,
-      "leading_node_share": null,
+      "leading_node_share": 0.14,
       "cycle": null,
       "confidence": {
         "foundry_revenue_usd_b": "low",
@@ -171,18 +254,28 @@
       "data_status": {
         "foundry_revenue_usd_b": "待查",
         "foundry_wafer_shipments_k8eq_per_year": "待查",
-        "leading_node_share": "待查",
+        "leading_node_share": "historical_model_estimate",
         "cycle": "待查"
       },
-      "basis": "待查：no comparable global foundry revenue series located for this year. 待查：no comparable global foundry shipment total located for this year. Global latest-two-node revenue share is not disclosed on a consistent annual market-wide basis; left null rather than substituting TSMC-only or sub-7nm metrics.",
-      "market_scope": "pure_play_foundry_estimate"
+      "basis": "待查：no comparable global foundry revenue series located for this year. 待查：no comparable global foundry shipment total located for this year. Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "market_scope": "pure_play_foundry_estimate",
+      "leading_node_pair": [
+        "0.8um",
+        "0.5um"
+      ],
+      "leading_node_share_method": "historical_interpolation",
+      "leading_node_share_note": "Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "leading_node_share_range": [
+        0.07,
+        0.21
+      ]
     },
     {
       "year": 1994,
       "period": "actual_or_historical_estimate",
       "foundry_revenue_usd_b": null,
       "foundry_wafer_shipments_k8eq_per_year": null,
-      "leading_node_share": null,
+      "leading_node_share": 0.15,
       "cycle": null,
       "confidence": {
         "foundry_revenue_usd_b": "low",
@@ -193,18 +286,28 @@
       "data_status": {
         "foundry_revenue_usd_b": "待查",
         "foundry_wafer_shipments_k8eq_per_year": "待查",
-        "leading_node_share": "待查",
+        "leading_node_share": "historical_model_estimate",
         "cycle": "待查"
       },
-      "basis": "待查：no comparable global foundry revenue series located for this year. 待查：no comparable global foundry shipment total located for this year. Global latest-two-node revenue share is not disclosed on a consistent annual market-wide basis; left null rather than substituting TSMC-only or sub-7nm metrics.",
-      "market_scope": "pure_play_foundry_estimate"
+      "basis": "待查：no comparable global foundry revenue series located for this year. 待查：no comparable global foundry shipment total located for this year. Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "market_scope": "pure_play_foundry_estimate",
+      "leading_node_pair": [
+        "0.8um",
+        "0.5um"
+      ],
+      "leading_node_share_method": "historical_interpolation",
+      "leading_node_share_note": "Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "leading_node_share_range": [
+        0.08,
+        0.22
+      ]
     },
     {
       "year": 1995,
       "period": "actual_or_historical_estimate",
       "foundry_revenue_usd_b": null,
       "foundry_wafer_shipments_k8eq_per_year": 2852,
-      "leading_node_share": null,
+      "leading_node_share": 0.16,
       "cycle": null,
       "confidence": {
         "foundry_revenue_usd_b": "low",
@@ -215,18 +318,28 @@
       "data_status": {
         "foundry_revenue_usd_b": "待查",
         "foundry_wafer_shipments_k8eq_per_year": "ok",
-        "leading_node_share": "待查",
+        "leading_node_share": "historical_model_estimate",
         "cycle": "待查"
       },
-      "basis": "待查：no comparable global foundry revenue series located for this year. Semico Research table reported in EDN: thousands of 8-inch-equivalent foundry wafers; 2001–2005 cells are explicitly forecasts in the source. Global latest-two-node revenue share is not disclosed on a consistent annual market-wide basis; left null rather than substituting TSMC-only or sub-7nm metrics.",
-      "market_scope": "pure_play_foundry_estimate"
+      "basis": "待查：no comparable global foundry revenue series located for this year. Semico Research table reported in EDN: thousands of 8-inch-equivalent foundry wafers; 2001–2005 cells are explicitly forecasts in the source. Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "market_scope": "pure_play_foundry_estimate",
+      "leading_node_pair": [
+        "0.8um",
+        "0.5um"
+      ],
+      "leading_node_share_method": "historical_interpolation",
+      "leading_node_share_note": "Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "leading_node_share_range": [
+        0.09,
+        0.23
+      ]
     },
     {
       "year": 1996,
       "period": "actual_or_historical_estimate",
       "foundry_revenue_usd_b": null,
       "foundry_wafer_shipments_k8eq_per_year": 4175,
-      "leading_node_share": null,
+      "leading_node_share": 0.17,
       "cycle": null,
       "confidence": {
         "foundry_revenue_usd_b": "low",
@@ -237,18 +350,28 @@
       "data_status": {
         "foundry_revenue_usd_b": "待查",
         "foundry_wafer_shipments_k8eq_per_year": "ok",
-        "leading_node_share": "待查",
+        "leading_node_share": "historical_model_estimate",
         "cycle": "待查"
       },
-      "basis": "待查：no comparable global foundry revenue series located for this year. Semico Research table reported in EDN: thousands of 8-inch-equivalent foundry wafers; 2001–2005 cells are explicitly forecasts in the source. Global latest-two-node revenue share is not disclosed on a consistent annual market-wide basis; left null rather than substituting TSMC-only or sub-7nm metrics.",
-      "market_scope": "pure_play_foundry_estimate"
+      "basis": "待查：no comparable global foundry revenue series located for this year. Semico Research table reported in EDN: thousands of 8-inch-equivalent foundry wafers; 2001–2005 cells are explicitly forecasts in the source. Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "market_scope": "pure_play_foundry_estimate",
+      "leading_node_pair": [
+        "0.8um",
+        "0.5um"
+      ],
+      "leading_node_share_method": "historical_interpolation",
+      "leading_node_share_note": "Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "leading_node_share_range": [
+        0.1,
+        0.24
+      ]
     },
     {
       "year": 1997,
       "period": "actual_or_historical_estimate",
       "foundry_revenue_usd_b": 3.56,
       "foundry_wafer_shipments_k8eq_per_year": 6495,
-      "leading_node_share": null,
+      "leading_node_share": 0.18,
       "cycle": null,
       "confidence": {
         "foundry_revenue_usd_b": "med",
@@ -259,18 +382,28 @@
       "data_status": {
         "foundry_revenue_usd_b": "ok",
         "foundry_wafer_shipments_k8eq_per_year": "ok",
-        "leading_node_share": "待查",
+        "leading_node_share": "historical_model_estimate",
         "cycle": "待查：series break or source coverage changes; not classified from a non-comparable adjacent year."
       },
-      "basis": "EDN historical foundry-market account: 1997 and 1998 are reported pure-play foundry revenue figures; the 1999 figure in the same source is a contemporaneous forecast, not an audited final result. Semico Research table reported in EDN: thousands of 8-inch-equivalent foundry wafers; 2001–2005 cells are explicitly forecasts in the source. Global latest-two-node revenue share is not disclosed on a consistent annual market-wide basis; left null rather than substituting TSMC-only or sub-7nm metrics.",
-      "market_scope": "pure_play_foundry_estimate"
+      "basis": "EDN historical foundry-market account: 1997 and 1998 are reported pure-play foundry revenue figures; the 1999 figure in the same source is a contemporaneous forecast, not an audited final result. Semico Research table reported in EDN: thousands of 8-inch-equivalent foundry wafers; 2001–2005 cells are explicitly forecasts in the source. Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "market_scope": "pure_play_foundry_estimate",
+      "leading_node_pair": [
+        "0.35um",
+        "0.25um"
+      ],
+      "leading_node_share_method": "historical_interpolation",
+      "leading_node_share_note": "Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "leading_node_share_range": [
+        0.11,
+        0.25
+      ]
     },
     {
       "year": 1998,
       "period": "actual_or_historical_estimate",
       "foundry_revenue_usd_b": 3.69,
       "foundry_wafer_shipments_k8eq_per_year": 6460,
-      "leading_node_share": null,
+      "leading_node_share": 0.19,
       "cycle": "normal",
       "confidence": {
         "foundry_revenue_usd_b": "med",
@@ -281,17 +414,27 @@
       "data_status": {
         "foundry_revenue_usd_b": "ok",
         "foundry_wafer_shipments_k8eq_per_year": "ok",
-        "leading_node_share": "待查"
+        "leading_node_share": "historical_model_estimate"
       },
-      "basis": "EDN historical foundry-market account: 1997 and 1998 are reported pure-play foundry revenue figures; the 1999 figure in the same source is a contemporaneous forecast, not an audited final result. Semico Research table reported in EDN: thousands of 8-inch-equivalent foundry wafers; 2001–2005 cells are explicitly forecasts in the source. Global latest-two-node revenue share is not disclosed on a consistent annual market-wide basis; left null rather than substituting TSMC-only or sub-7nm metrics.",
-      "market_scope": "pure_play_foundry_estimate"
+      "basis": "EDN historical foundry-market account: 1997 and 1998 are reported pure-play foundry revenue figures; the 1999 figure in the same source is a contemporaneous forecast, not an audited final result. Semico Research table reported in EDN: thousands of 8-inch-equivalent foundry wafers; 2001–2005 cells are explicitly forecasts in the source. Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "market_scope": "pure_play_foundry_estimate",
+      "leading_node_pair": [
+        "0.35um",
+        "0.25um"
+      ],
+      "leading_node_share_method": "historical_interpolation",
+      "leading_node_share_note": "Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "leading_node_share_range": [
+        0.12,
+        0.26
+      ]
     },
     {
       "year": 1999,
       "period": "actual_or_historical_estimate",
       "foundry_revenue_usd_b": 5.61,
       "foundry_wafer_shipments_k8eq_per_year": 9108,
-      "leading_node_share": null,
+      "leading_node_share": 0.2,
       "cycle": "boom",
       "confidence": {
         "foundry_revenue_usd_b": "low",
@@ -302,17 +445,27 @@
       "data_status": {
         "foundry_revenue_usd_b": "contemporaneous_forecast",
         "foundry_wafer_shipments_k8eq_per_year": "ok",
-        "leading_node_share": "待查"
+        "leading_node_share": "historical_model_estimate"
       },
-      "basis": "EDN historical foundry-market account: global pure-play foundry revenue anchors; 1999 figure is a contemporaneous forecast, not an audited final result. Semico Research table reported in EDN: thousands of 8-inch-equivalent foundry wafers; 2001–2005 cells are explicitly forecasts in the source. Global latest-two-node revenue share is not disclosed on a consistent annual market-wide basis; left null rather than substituting TSMC-only or sub-7nm metrics.",
-      "market_scope": "pure_play_foundry_estimate"
+      "basis": "EDN historical foundry-market account: global pure-play foundry revenue anchors; 1999 figure is a contemporaneous forecast, not an audited final result. Semico Research table reported in EDN: thousands of 8-inch-equivalent foundry wafers; 2001–2005 cells are explicitly forecasts in the source. Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "market_scope": "pure_play_foundry_estimate",
+      "leading_node_pair": [
+        "0.35um",
+        "0.25um"
+      ],
+      "leading_node_share_method": "historical_interpolation",
+      "leading_node_share_note": "Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "leading_node_share_range": [
+        0.13,
+        0.27
+      ]
     },
     {
       "year": 2000,
       "period": "actual_or_historical_estimate",
       "foundry_revenue_usd_b": 10.8,
       "foundry_wafer_shipments_k8eq_per_year": 12752,
-      "leading_node_share": null,
+      "leading_node_share": 0.21,
       "cycle": "boom",
       "confidence": {
         "foundry_revenue_usd_b": "med",
@@ -323,17 +476,27 @@
       "data_status": {
         "foundry_revenue_usd_b": "ok",
         "foundry_wafer_shipments_k8eq_per_year": "ok",
-        "leading_node_share": "待查"
+        "leading_node_share": "historical_model_estimate"
       },
-      "basis": "EDN “Foundries by the Numbers” reports approximately US$10.8bn global pure-play foundry revenue in 2000; this is a pure-play definition, not a fully consistent all-IDM series. Published market estimate/annual foundry study anchor; see source_urls. Definitions differ somewhat across pure-play and total-foundry sources. Semico Research table reported in EDN: thousands of 8-inch-equivalent foundry wafers; 2001–2005 cells are explicitly forecasts in the source. Global latest-two-node revenue share is not disclosed on a consistent annual market-wide basis; left null rather than substituting TSMC-only or sub-7nm metrics.",
-      "market_scope": "pure_play_foundry_estimate"
+      "basis": "EDN “Foundries by the Numbers” reports approximately US$10.8bn global pure-play foundry revenue in 2000; this is a pure-play definition, not a fully consistent all-IDM series. Published market estimate/annual foundry study anchor; see source_urls. Definitions differ somewhat across pure-play and total-foundry sources. Semico Research table reported in EDN: thousands of 8-inch-equivalent foundry wafers; 2001–2005 cells are explicitly forecasts in the source. Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "market_scope": "pure_play_foundry_estimate",
+      "leading_node_pair": [
+        "0.35um",
+        "0.25um"
+      ],
+      "leading_node_share_method": "historical_interpolation",
+      "leading_node_share_note": "Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "leading_node_share_range": [
+        0.14,
+        0.28
+      ]
     },
     {
       "year": 2001,
       "period": "actual_or_historical_estimate",
       "foundry_revenue_usd_b": 12.13,
       "foundry_wafer_shipments_k8eq_per_year": 12687,
-      "leading_node_share": null,
+      "leading_node_share": 0.22,
       "cycle": null,
       "confidence": {
         "foundry_revenue_usd_b": "low",
@@ -344,18 +507,28 @@
       "data_status": {
         "foundry_revenue_usd_b": "ok",
         "foundry_wafer_shipments_k8eq_per_year": "ok",
-        "leading_node_share": "待查",
+        "leading_node_share": "historical_model_estimate",
         "cycle": "待查：series break or source coverage changes; not classified from a non-comparable adjacent year."
       },
-      "basis": "Geometric interpolation between adjacent published annual foundry-revenue anchors; model estimate, not an observed annual statistic. Semico Research table reported in EDN: thousands of 8-inch-equivalent foundry wafers; 2001–2005 cells are explicitly forecasts in the source. Global latest-two-node revenue share is not disclosed on a consistent annual market-wide basis; left null rather than substituting TSMC-only or sub-7nm metrics.",
-      "market_scope": "mixed_foundry_scope_by_source"
+      "basis": "Geometric interpolation between adjacent published annual foundry-revenue anchors; model estimate, not an observed annual statistic. Semico Research table reported in EDN: thousands of 8-inch-equivalent foundry wafers; 2001–2005 cells are explicitly forecasts in the source. Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "market_scope": "mixed_foundry_scope_by_source",
+      "leading_node_pair": [
+        "0.18um",
+        "0.13um"
+      ],
+      "leading_node_share_method": "historical_interpolation",
+      "leading_node_share_note": "Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "leading_node_share_range": [
+        0.15,
+        0.29
+      ]
     },
     {
       "year": 2002,
       "period": "actual_or_historical_estimate",
       "foundry_revenue_usd_b": 13.62,
       "foundry_wafer_shipments_k8eq_per_year": 16223,
-      "leading_node_share": null,
+      "leading_node_share": 0.22,
       "cycle": null,
       "confidence": {
         "foundry_revenue_usd_b": "low",
@@ -366,18 +539,28 @@
       "data_status": {
         "foundry_revenue_usd_b": "ok",
         "foundry_wafer_shipments_k8eq_per_year": "ok",
-        "leading_node_share": "待查",
+        "leading_node_share": "historical_model_estimate",
         "cycle": "待查：series break or source coverage changes; not classified from a non-comparable adjacent year."
       },
-      "basis": "Geometric interpolation between adjacent published annual foundry-revenue anchors; model estimate, not an observed annual statistic. Semico Research table reported in EDN: thousands of 8-inch-equivalent foundry wafers; 2001–2005 cells are explicitly forecasts in the source. Global latest-two-node revenue share is not disclosed on a consistent annual market-wide basis; left null rather than substituting TSMC-only or sub-7nm metrics.",
-      "market_scope": "mixed_foundry_scope_by_source"
+      "basis": "Geometric interpolation between adjacent published annual foundry-revenue anchors; model estimate, not an observed annual statistic. Semico Research table reported in EDN: thousands of 8-inch-equivalent foundry wafers; 2001–2005 cells are explicitly forecasts in the source. Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "market_scope": "mixed_foundry_scope_by_source",
+      "leading_node_pair": [
+        "0.18um",
+        "0.13um"
+      ],
+      "leading_node_share_method": "historical_interpolation",
+      "leading_node_share_note": "Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "leading_node_share_range": [
+        0.15,
+        0.29
+      ]
     },
     {
       "year": 2003,
       "period": "actual_or_historical_estimate",
       "foundry_revenue_usd_b": 15.29,
       "foundry_wafer_shipments_k8eq_per_year": 20986,
-      "leading_node_share": null,
+      "leading_node_share": 0.23,
       "cycle": null,
       "confidence": {
         "foundry_revenue_usd_b": "low",
@@ -388,18 +571,28 @@
       "data_status": {
         "foundry_revenue_usd_b": "ok",
         "foundry_wafer_shipments_k8eq_per_year": "ok",
-        "leading_node_share": "待查",
+        "leading_node_share": "historical_model_estimate",
         "cycle": "待查：series break or source coverage changes; not classified from a non-comparable adjacent year."
       },
-      "basis": "Geometric interpolation between adjacent published annual foundry-revenue anchors; model estimate, not an observed annual statistic. Semico Research table reported in EDN: thousands of 8-inch-equivalent foundry wafers; 2001–2005 cells are explicitly forecasts in the source. Global latest-two-node revenue share is not disclosed on a consistent annual market-wide basis; left null rather than substituting TSMC-only or sub-7nm metrics.",
-      "market_scope": "mixed_foundry_scope_by_source"
+      "basis": "Geometric interpolation between adjacent published annual foundry-revenue anchors; model estimate, not an observed annual statistic. Semico Research table reported in EDN: thousands of 8-inch-equivalent foundry wafers; 2001–2005 cells are explicitly forecasts in the source. Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "market_scope": "mixed_foundry_scope_by_source",
+      "leading_node_pair": [
+        "0.18um",
+        "0.13um"
+      ],
+      "leading_node_share_method": "historical_interpolation",
+      "leading_node_share_note": "Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "leading_node_share_range": [
+        0.16,
+        0.3
+      ]
     },
     {
       "year": 2004,
       "period": "actual_or_historical_estimate",
       "foundry_revenue_usd_b": 17.17,
       "foundry_wafer_shipments_k8eq_per_year": 27102,
-      "leading_node_share": null,
+      "leading_node_share": 0.23,
       "cycle": null,
       "confidence": {
         "foundry_revenue_usd_b": "med",
@@ -410,40 +603,77 @@
       "data_status": {
         "foundry_revenue_usd_b": "ok",
         "foundry_wafer_shipments_k8eq_per_year": "ok",
-        "leading_node_share": "待查",
+        "leading_node_share": "historical_model_estimate",
         "cycle": "待查：series break or source coverage changes; not classified from a non-comparable adjacent year."
       },
-      "basis": "EE Times report gives approximately US$17.17bn foundry revenue for 2004; scope is industry foundry revenue as reported in that article. Published market estimate/annual foundry study anchor; see source_urls. Definitions differ somewhat across pure-play and total-foundry sources. Semico Research table reported in EDN: thousands of 8-inch-equivalent foundry wafers; 2001–2005 cells are explicitly forecasts in the source. Global latest-two-node revenue share is not disclosed on a consistent annual market-wide basis; left null rather than substituting TSMC-only or sub-7nm metrics.",
-      "market_scope": "industry_foundry_estimate"
+      "basis": "EE Times report gives approximately US$17.17bn foundry revenue for 2004; scope is industry foundry revenue as reported in that article. Published market estimate/annual foundry study anchor; see source_urls. Definitions differ somewhat across pure-play and total-foundry sources. Semico Research table reported in EDN: thousands of 8-inch-equivalent foundry wafers; 2001–2005 cells are explicitly forecasts in the source. Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "market_scope": "industry_foundry_estimate",
+      "leading_node_pair": [
+        "0.18um",
+        "0.13um"
+      ],
+      "leading_node_share_method": "historical_interpolation",
+      "leading_node_share_note": "Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "leading_node_share_range": [
+        0.16,
+        0.3
+      ]
     },
     {
       "year": 2005,
       "period": "actual_or_historical_estimate",
       "foundry_revenue_usd_b": 16.4,
       "foundry_wafer_shipments_k8eq_per_year": 30169,
-      "leading_node_share": null,
+      "leading_node_share": 0.24,
       "cycle": null,
       "confidence": {
         "foundry_revenue_usd_b": "med",
         "foundry_wafer_shipments_k8eq_per_year": "low",
-        "leading_node_share": "low",
+        "leading_node_share": "med",
         "cycle": "low"
       },
       "data_status": {
         "foundry_revenue_usd_b": "ok",
         "foundry_wafer_shipments_k8eq_per_year": "ok",
-        "leading_node_share": "待查",
+        "leading_node_share": "third_party_weighted_proxy_estimate",
         "cycle": "待查：series break or source coverage changes; not classified from a non-comparable adjacent year."
       },
-      "basis": "EDN/iSuppli reports US$16.4bn for pure-play foundries in 2005 and US$19.7bn forecast for 2006; this differs in scope from all-foundry totals. Published market estimate/annual foundry study anchor; see source_urls. Definitions differ somewhat across pure-play and total-foundry sources. Semico Research table reported in EDN: thousands of 8-inch-equivalent foundry wafers; 2001–2005 cells are explicitly forecasts in the source. Global latest-two-node revenue share is not disclosed on a consistent annual market-wide basis; left null rather than substituting TSMC-only or sub-7nm metrics.",
-      "market_scope": "pure_play_foundry_estimate"
+      "basis": "EDN/iSuppli reports US$16.4bn for pure-play foundries in 2005 and US$19.7bn forecast for 2006; this differs in scope from all-foundry totals. Published market estimate/annual foundry study anchor; see source_urls. Definitions differ somewhat across pure-play and total-foundry sources. Semico Research table reported in EDN: thousands of 8-inch-equivalent foundry wafers; 2001–2005 cells are explicitly forecasts in the source. Global proxy = TSMC's revenue share from the two newest volume/ramp node cohorts × TSMC's share of global foundry revenue + an explicitly modelled peer contribution. This is not a directly published global node-mix statistic. Formula: (45% × 50%) + 1.5pp = 24.00%.",
+      "market_scope": "pure_play_foundry_estimate",
+      "leading_node_pair": [
+        "0.13um",
+        "90nm"
+      ],
+      "leading_node_share_method": "weighted_tsmc_proxy",
+      "leading_node_share_note": "Global proxy = TSMC's revenue share from the two newest volume/ramp node cohorts × TSMC's share of global foundry revenue + an explicitly modelled peer contribution. This is not a directly published global node-mix statistic. Formula: (45% × 50%) + 1.5pp = 24.00%.",
+      "leading_node_share_inputs": {
+        "tsmc_top_two_nodes_mix_pct": {
+          "value": 45,
+          "confidence": "med",
+          "basis": "TSMC 2005 Annual Report: 45% of wafer revenue came from 0.13µm and below; 90nm and below exceeded 17% in 4Q05. The two newest commercial cohorts are approximated as 130nm + 90nm."
+        },
+        "tsmc_global_foundry_share_pct": {
+          "value": 50,
+          "confidence": "med",
+          "basis": "TSMC 2005 Annual Report estimated 50% share of the dedicated foundry segment."
+        },
+        "other_foundries_increment_percentage_points": {
+          "value": 1.5,
+          "confidence": "low",
+          "basis": "Modelled +1.5 percentage points for other foundries' newest-node revenue; low-confidence peer uplift."
+        }
+      },
+      "leading_node_share_range": [
+        0.19,
+        0.29
+      ]
     },
     {
       "year": 2006,
       "period": "actual_or_historical_estimate",
       "foundry_revenue_usd_b": 19.7,
       "foundry_wafer_shipments_k8eq_per_year": null,
-      "leading_node_share": null,
+      "leading_node_share": 0.2501,
       "cycle": "boom",
       "confidence": {
         "foundry_revenue_usd_b": "low",
@@ -454,17 +684,44 @@
       "data_status": {
         "foundry_revenue_usd_b": "source_forecast",
         "foundry_wafer_shipments_k8eq_per_year": "待查",
-        "leading_node_share": "待查"
+        "leading_node_share": "third_party_weighted_proxy_estimate"
       },
-      "basis": "EDN/iSuppli reports US$19.7bn as a 2006 forecast, not a final audited result. Published market estimate/annual foundry study anchor; see source_urls. Definitions differ somewhat across pure-play and total-foundry sources. 待查：no comparable global foundry shipment total located for this year. Global latest-two-node revenue share is not disclosed on a consistent annual market-wide basis; left null rather than substituting TSMC-only or sub-7nm metrics.",
-      "market_scope": "global_foundry_estimate_scope_varies"
+      "basis": "EDN/iSuppli reports US$19.7bn as a 2006 forecast, not a final audited result. Published market estimate/annual foundry study anchor; see source_urls. Definitions differ somewhat across pure-play and total-foundry sources. 待查：no comparable global foundry shipment total located for this year. Global proxy = TSMC's revenue share from the two newest volume/ramp node cohorts × TSMC's share of global foundry revenue + an explicitly modelled peer contribution. This is not a directly published global node-mix statistic. Formula: (49% × 49%) + 1pp = 25.01%.",
+      "market_scope": "global_foundry_estimate_scope_varies",
+      "leading_node_pair": [
+        "0.13um",
+        "90nm"
+      ],
+      "leading_node_share_method": "weighted_tsmc_proxy",
+      "leading_node_share_note": "Global proxy = TSMC's revenue share from the two newest volume/ramp node cohorts × TSMC's share of global foundry revenue + an explicitly modelled peer contribution. This is not a directly published global node-mix statistic. Formula: (49% × 49%) + 1pp = 25.01%.",
+      "leading_node_share_inputs": {
+        "tsmc_top_two_nodes_mix_pct": {
+          "value": 49,
+          "confidence": "low",
+          "basis": "TSMC 1Q06 release: N90- was 20% and 0.11/0.13µm was 29%; combined newest-node proxy 49%. This is a quarterly observation, not FY mix."
+        },
+        "tsmc_global_foundry_share_pct": {
+          "value": 49,
+          "confidence": "low",
+          "basis": "Estimated TSMC global foundry share near 49% from contemporary market rankings; denominator differs by source."
+        },
+        "other_foundries_increment_percentage_points": {
+          "value": 1,
+          "confidence": "low",
+          "basis": "Modelled +1.0 percentage point for peer advanced-node revenue; low-confidence peer uplift."
+        }
+      },
+      "leading_node_share_range": [
+        0.1801,
+        0.3201
+      ]
     },
     {
       "year": 2007,
       "period": "actual_or_historical_estimate",
       "foundry_revenue_usd_b": 21.64,
       "foundry_wafer_shipments_k8eq_per_year": null,
-      "leading_node_share": null,
+      "leading_node_share": 0.24,
       "cycle": "normal",
       "confidence": {
         "foundry_revenue_usd_b": "low",
@@ -475,17 +732,27 @@
       "data_status": {
         "foundry_revenue_usd_b": "ok",
         "foundry_wafer_shipments_k8eq_per_year": "待查",
-        "leading_node_share": "待查"
+        "leading_node_share": "historical_model_estimate"
       },
-      "basis": "Geometric interpolation between adjacent published annual foundry-revenue anchors; model estimate, not an observed annual statistic. Geometric interpolation between adjacent published annual foundry-revenue anchors; model estimate, not an observed annual statistic. 待查：no comparable global foundry shipment total located for this year. Global latest-two-node revenue share is not disclosed on a consistent annual market-wide basis; left null rather than substituting TSMC-only or sub-7nm metrics.",
-      "market_scope": "global_foundry_estimate_scope_varies"
+      "basis": "Geometric interpolation between adjacent published annual foundry-revenue anchors; model estimate, not an observed annual statistic. Geometric interpolation between adjacent published annual foundry-revenue anchors; model estimate, not an observed annual statistic. 待查：no comparable global foundry shipment total located for this year. Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "market_scope": "global_foundry_estimate_scope_varies",
+      "leading_node_pair": [
+        "90nm",
+        "65nm"
+      ],
+      "leading_node_share_method": "historical_interpolation",
+      "leading_node_share_note": "Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "leading_node_share_range": [
+        0.17,
+        0.31
+      ]
     },
     {
       "year": 2008,
       "period": "actual_or_historical_estimate",
       "foundry_revenue_usd_b": 23.77,
       "foundry_wafer_shipments_k8eq_per_year": null,
-      "leading_node_share": null,
+      "leading_node_share": 0.22,
       "cycle": "normal",
       "confidence": {
         "foundry_revenue_usd_b": "low",
@@ -496,17 +763,27 @@
       "data_status": {
         "foundry_revenue_usd_b": "ok",
         "foundry_wafer_shipments_k8eq_per_year": "待查",
-        "leading_node_share": "待查"
+        "leading_node_share": "historical_model_estimate"
       },
-      "basis": "Geometric interpolation between adjacent published annual foundry-revenue anchors; model estimate, not an observed annual statistic. Geometric interpolation between adjacent published annual foundry-revenue anchors; model estimate, not an observed annual statistic. 待查：no comparable global foundry shipment total located for this year. Global latest-two-node revenue share is not disclosed on a consistent annual market-wide basis; left null rather than substituting TSMC-only or sub-7nm metrics.",
-      "market_scope": "global_foundry_estimate_scope_varies"
+      "basis": "Geometric interpolation between adjacent published annual foundry-revenue anchors; model estimate, not an observed annual statistic. Geometric interpolation between adjacent published annual foundry-revenue anchors; model estimate, not an observed annual statistic. 待查：no comparable global foundry shipment total located for this year. Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "market_scope": "global_foundry_estimate_scope_varies",
+      "leading_node_pair": [
+        "90nm",
+        "65nm"
+      ],
+      "leading_node_share_method": "historical_interpolation",
+      "leading_node_share_note": "Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "leading_node_share_range": [
+        0.15,
+        0.29
+      ]
     },
     {
       "year": 2009,
       "period": "actual_or_historical_estimate",
       "foundry_revenue_usd_b": 26.11,
       "foundry_wafer_shipments_k8eq_per_year": null,
-      "leading_node_share": null,
+      "leading_node_share": 0.22,
       "cycle": "normal",
       "confidence": {
         "foundry_revenue_usd_b": "low",
@@ -517,38 +794,75 @@
       "data_status": {
         "foundry_revenue_usd_b": "ok",
         "foundry_wafer_shipments_k8eq_per_year": "待查",
-        "leading_node_share": "待查"
+        "leading_node_share": "historical_model_estimate"
       },
-      "basis": "Geometric interpolation between adjacent published annual foundry-revenue anchors; model estimate, not an observed annual statistic. Geometric interpolation between adjacent published annual foundry-revenue anchors; model estimate, not an observed annual statistic. 待查：no comparable global foundry shipment total located for this year. Global latest-two-node revenue share is not disclosed on a consistent annual market-wide basis; left null rather than substituting TSMC-only or sub-7nm metrics.",
-      "market_scope": "global_foundry_estimate_scope_varies"
+      "basis": "Geometric interpolation between adjacent published annual foundry-revenue anchors; model estimate, not an observed annual statistic. Geometric interpolation between adjacent published annual foundry-revenue anchors; model estimate, not an observed annual statistic. 待查：no comparable global foundry shipment total located for this year. Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "market_scope": "global_foundry_estimate_scope_varies",
+      "leading_node_pair": [
+        "90nm",
+        "65nm"
+      ],
+      "leading_node_share_method": "historical_interpolation",
+      "leading_node_share_note": "Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "leading_node_share_range": [
+        0.15,
+        0.29
+      ]
     },
     {
       "year": 2010,
       "period": "actual_or_historical_estimate",
       "foundry_revenue_usd_b": 28.68,
       "foundry_wafer_shipments_k8eq_per_year": null,
-      "leading_node_share": null,
+      "leading_node_share": 0.2185,
       "cycle": "normal",
       "confidence": {
         "foundry_revenue_usd_b": "low",
         "foundry_wafer_shipments_k8eq_per_year": "low",
-        "leading_node_share": "low",
+        "leading_node_share": "med",
         "cycle": "low"
       },
       "data_status": {
         "foundry_revenue_usd_b": "ok",
         "foundry_wafer_shipments_k8eq_per_year": "待查",
-        "leading_node_share": "待查"
+        "leading_node_share": "third_party_weighted_proxy_estimate"
       },
-      "basis": "Geometric interpolation between adjacent published annual foundry-revenue anchors; model estimate, not an observed annual statistic. Geometric interpolation between adjacent published annual foundry-revenue anchors; model estimate, not an observed annual statistic. 待查：no comparable global foundry shipment total located for this year. Global latest-two-node revenue share is not disclosed on a consistent annual market-wide basis; left null rather than substituting TSMC-only or sub-7nm metrics.",
-      "market_scope": "global_foundry_estimate_scope_varies"
+      "basis": "Geometric interpolation between adjacent published annual foundry-revenue anchors; model estimate, not an observed annual statistic. Geometric interpolation between adjacent published annual foundry-revenue anchors; model estimate, not an observed annual statistic. 待查：no comparable global foundry shipment total located for this year. Global proxy = TSMC's revenue share from the two newest volume/ramp node cohorts × TSMC's share of global foundry revenue + an explicitly modelled peer contribution. This is not a directly published global node-mix statistic. Formula: (43% × 45%) + 2.5pp = 21.85%.",
+      "market_scope": "global_foundry_estimate_scope_varies",
+      "leading_node_pair": [
+        "40/45nm",
+        "65nm"
+      ],
+      "leading_node_share_method": "weighted_tsmc_proxy",
+      "leading_node_share_note": "Global proxy = TSMC's revenue share from the two newest volume/ramp node cohorts × TSMC's share of global foundry revenue + an explicitly modelled peer contribution. This is not a directly published global node-mix statistic. Formula: (43% × 45%) + 2.5pp = 21.85%.",
+      "leading_node_share_inputs": {
+        "tsmc_top_two_nodes_mix_pct": {
+          "value": 43,
+          "confidence": "med",
+          "basis": "TSMC 2Q10 presentation: 40/45nm 16% + 65nm 27% = 43%; quarterly mix used as annual proxy."
+        },
+        "tsmc_global_foundry_share_pct": {
+          "value": 45,
+          "confidence": "med",
+          "basis": "Estimated TSMC total-foundry share ~45%, interpolated from published share snapshots; medium-low confidence."
+        },
+        "other_foundries_increment_percentage_points": {
+          "value": 2.5,
+          "confidence": "low",
+          "basis": "Modelled +2.5 percentage points for Samsung/IDM and other foundries; low-confidence peer uplift."
+        }
+      },
+      "leading_node_share_range": [
+        0.1685,
+        0.2685
+      ]
     },
     {
       "year": 2011,
       "period": "actual_or_historical_estimate",
       "foundry_revenue_usd_b": 31.51,
       "foundry_wafer_shipments_k8eq_per_year": null,
-      "leading_node_share": null,
+      "leading_node_share": 0.21,
       "cycle": "normal",
       "confidence": {
         "foundry_revenue_usd_b": "low",
@@ -559,39 +873,76 @@
       "data_status": {
         "foundry_revenue_usd_b": "ok",
         "foundry_wafer_shipments_k8eq_per_year": "待查",
-        "leading_node_share": "待查"
+        "leading_node_share": "historical_model_estimate"
       },
-      "basis": "Geometric interpolation between adjacent published annual foundry-revenue anchors; model estimate, not an observed annual statistic. Geometric interpolation between adjacent published annual foundry-revenue anchors; model estimate, not an observed annual statistic. 待查：no comparable global foundry shipment total located for this year. Global latest-two-node revenue share is not disclosed on a consistent annual market-wide basis; left null rather than substituting TSMC-only or sub-7nm metrics.",
-      "market_scope": "global_foundry_estimate_scope_varies"
+      "basis": "Geometric interpolation between adjacent published annual foundry-revenue anchors; model estimate, not an observed annual statistic. Geometric interpolation between adjacent published annual foundry-revenue anchors; model estimate, not an observed annual statistic. 待查：no comparable global foundry shipment total located for this year. Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "market_scope": "global_foundry_estimate_scope_varies",
+      "leading_node_pair": [
+        "40/45nm",
+        "65nm"
+      ],
+      "leading_node_share_method": "historical_interpolation",
+      "leading_node_share_note": "Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "leading_node_share_range": [
+        0.14,
+        0.28
+      ]
     },
     {
       "year": 2012,
       "period": "actual_or_historical_estimate",
       "foundry_revenue_usd_b": 34.61,
       "foundry_wafer_shipments_k8eq_per_year": null,
-      "leading_node_share": null,
+      "leading_node_share": 0.1775,
       "cycle": null,
       "confidence": {
         "foundry_revenue_usd_b": "med",
         "foundry_wafer_shipments_k8eq_per_year": "low",
-        "leading_node_share": "low",
+        "leading_node_share": "med",
         "cycle": "low"
       },
       "data_status": {
         "foundry_revenue_usd_b": "ok",
         "foundry_wafer_shipments_k8eq_per_year": "待查",
-        "leading_node_share": "待查",
+        "leading_node_share": "third_party_weighted_proxy_estimate",
         "cycle": "待查：series break or source coverage changes; not classified from a non-comparable adjacent year."
       },
-      "basis": "Wiley Journal of Industrial Ecology (2024), Table 2: four-major-foundry sample revenue US$26.34bn; table representativeness including Samsung Foundry 76.1%. Global top-foundry revenue estimate = sample / 76.1%. Derived from a representative sample, not a directly reported single market total. Published market estimate/annual foundry study anchor; see source_urls. Definitions differ somewhat across pure-play and total-foundry sources. 待查：no comparable global foundry shipment total located for this year. Global latest-two-node revenue share is not disclosed on a consistent annual market-wide basis; left null rather than substituting TSMC-only or sub-7nm metrics.",
-      "market_scope": "global_top_foundry_revenue_estimate_from_sample"
+      "basis": "Wiley Journal of Industrial Ecology (2024), Table 2: four-major-foundry sample revenue US$26.34bn; table representativeness including Samsung Foundry 76.1%. Global top-foundry revenue estimate = sample / 76.1%. Derived from a representative sample, not a directly reported single market total. Published market estimate/annual foundry study anchor; see source_urls. Definitions differ somewhat across pure-play and total-foundry sources. 待查：no comparable global foundry shipment total located for this year. Global proxy = TSMC's revenue share from the two newest volume/ramp node cohorts × TSMC's share of global foundry revenue + an explicitly modelled peer contribution. This is not a directly published global node-mix statistic. Formula: (35% × 45%) + 2pp = 17.75%.",
+      "market_scope": "global_top_foundry_revenue_estimate_from_sample",
+      "leading_node_pair": [
+        "28nm",
+        "40/45nm"
+      ],
+      "leading_node_share_method": "weighted_tsmc_proxy",
+      "leading_node_share_note": "Global proxy = TSMC's revenue share from the two newest volume/ramp node cohorts × TSMC's share of global foundry revenue + an explicitly modelled peer contribution. This is not a directly published global node-mix statistic. Formula: (35% × 45%) + 2pp = 17.75%.",
+      "leading_node_share_inputs": {
+        "tsmc_top_two_nodes_mix_pct": {
+          "value": 35,
+          "confidence": "med",
+          "basis": "TSMC 2Q12 presentation: 28nm 7% + 40/45nm 28% = 35%; quarterly mix used as annual proxy."
+        },
+        "tsmc_global_foundry_share_pct": {
+          "value": 45,
+          "confidence": "med",
+          "basis": "TSMC 2012 Annual Report reported 45% share of the worldwide foundry segment."
+        },
+        "other_foundries_increment_percentage_points": {
+          "value": 2,
+          "confidence": "low",
+          "basis": "Modelled +2.0 percentage points for Samsung/IDM and other foundries; low-confidence peer uplift."
+        }
+      },
+      "leading_node_share_range": [
+        0.1275,
+        0.2275
+      ]
     },
     {
       "year": 2013,
       "period": "actual_or_historical_estimate",
       "foundry_revenue_usd_b": 35.87,
       "foundry_wafer_shipments_k8eq_per_year": null,
-      "leading_node_share": null,
+      "leading_node_share": 0.21,
       "cycle": "normal",
       "confidence": {
         "foundry_revenue_usd_b": "med",
@@ -602,59 +953,123 @@
       "data_status": {
         "foundry_revenue_usd_b": "ok",
         "foundry_wafer_shipments_k8eq_per_year": "待查",
-        "leading_node_share": "待查"
+        "leading_node_share": "historical_model_estimate"
       },
-      "basis": "Wiley Journal of Industrial Ecology (2024), Table 2: four-major-foundry sample revenue US$30.49bn; table representativeness including Samsung Foundry 85.0%. Global top-foundry revenue estimate = sample / 85.0%. Derived from a representative sample, not a directly reported single market total. Published market estimate/annual foundry study anchor; see source_urls. Definitions differ somewhat across pure-play and total-foundry sources. 待查：no comparable global foundry shipment total located for this year. Global latest-two-node revenue share is not disclosed on a consistent annual market-wide basis; left null rather than substituting TSMC-only or sub-7nm metrics.",
-      "market_scope": "global_top_foundry_revenue_estimate_from_sample"
+      "basis": "Wiley Journal of Industrial Ecology (2024), Table 2: four-major-foundry sample revenue US$30.49bn; table representativeness including Samsung Foundry 85.0%. Global top-foundry revenue estimate = sample / 85.0%. Derived from a representative sample, not a directly reported single market total. Published market estimate/annual foundry study anchor; see source_urls. Definitions differ somewhat across pure-play and total-foundry sources. 待查：no comparable global foundry shipment total located for this year. Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "market_scope": "global_top_foundry_revenue_estimate_from_sample",
+      "leading_node_pair": [
+        "28nm",
+        "40/45nm"
+      ],
+      "leading_node_share_method": "historical_interpolation",
+      "leading_node_share_note": "Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "leading_node_share_range": [
+        0.14,
+        0.28
+      ]
     },
     {
       "year": 2014,
       "period": "actual_or_historical_estimate",
       "foundry_revenue_usd_b": 42.45,
       "foundry_wafer_shipments_k8eq_per_year": null,
-      "leading_node_share": null,
+      "leading_node_share": 0.2572,
       "cycle": "boom",
       "confidence": {
         "foundry_revenue_usd_b": "med",
         "foundry_wafer_shipments_k8eq_per_year": "low",
-        "leading_node_share": "low",
+        "leading_node_share": "med",
         "cycle": "med"
       },
       "data_status": {
         "foundry_revenue_usd_b": "ok",
         "foundry_wafer_shipments_k8eq_per_year": "待查",
-        "leading_node_share": "待查"
+        "leading_node_share": "third_party_weighted_proxy_estimate"
       },
-      "basis": "Wiley Journal of Industrial Ecology (2024), Table 2: four-major-foundry sample revenue US$36.17bn; table representativeness including Samsung Foundry 85.2%. Global top-foundry revenue estimate = sample / 85.2%. Derived from a representative sample, not a directly reported single market total. Published market estimate/annual foundry study anchor; see source_urls. Definitions differ somewhat across pure-play and total-foundry sources. 待查：no comparable global foundry shipment total located for this year. Global latest-two-node revenue share is not disclosed on a consistent annual market-wide basis; left null rather than substituting TSMC-only or sub-7nm metrics.",
-      "market_scope": "global_top_foundry_revenue_estimate_from_sample"
+      "basis": "Wiley Journal of Industrial Ecology (2024), Table 2: four-major-foundry sample revenue US$36.17bn; table representativeness including Samsung Foundry 85.2%. Global top-foundry revenue estimate = sample / 85.2%. Derived from a representative sample, not a directly reported single market total. Published market estimate/annual foundry study anchor; see source_urls. Definitions differ somewhat across pure-play and total-foundry sources. 待查：no comparable global foundry shipment total located for this year. Global proxy = TSMC's revenue share from the two newest volume/ramp node cohorts × TSMC's share of global foundry revenue + an explicitly modelled peer contribution. This is not a directly published global node-mix statistic. Formula: (43% × 54%) + 2.5pp = 25.72%.",
+      "market_scope": "global_top_foundry_revenue_estimate_from_sample",
+      "leading_node_pair": [
+        "20nm",
+        "28nm"
+      ],
+      "leading_node_share_method": "weighted_tsmc_proxy",
+      "leading_node_share_note": "Global proxy = TSMC's revenue share from the two newest volume/ramp node cohorts × TSMC's share of global foundry revenue + an explicitly modelled peer contribution. This is not a directly published global node-mix statistic. Formula: (43% × 54%) + 2.5pp = 25.72%.",
+      "leading_node_share_inputs": {
+        "tsmc_top_two_nodes_mix_pct": {
+          "value": 43,
+          "confidence": "med",
+          "basis": "TSMC 3Q14 presentation: 20nm 9% + 28nm 34% = 43%; quarterly mix used as annual proxy."
+        },
+        "tsmc_global_foundry_share_pct": {
+          "value": 54,
+          "confidence": "med",
+          "basis": "TSMC 2014 Annual Report reported 54% share of the total foundry segment."
+        },
+        "other_foundries_increment_percentage_points": {
+          "value": 2.5,
+          "confidence": "low",
+          "basis": "Modelled +2.5 percentage points for other foundries' newest-node revenue; low-confidence peer uplift."
+        }
+      },
+      "leading_node_share_range": [
+        0.2072,
+        0.3072
+      ]
     },
     {
       "year": 2015,
       "period": "actual_or_historical_estimate",
       "foundry_revenue_usd_b": 45.15,
       "foundry_wafer_shipments_k8eq_per_year": null,
-      "leading_node_share": null,
+      "leading_node_share": 0.286,
       "cycle": "normal",
       "confidence": {
         "foundry_revenue_usd_b": "med",
         "foundry_wafer_shipments_k8eq_per_year": "low",
-        "leading_node_share": "low",
+        "leading_node_share": "med",
         "cycle": "med"
       },
       "data_status": {
         "foundry_revenue_usd_b": "ok",
         "foundry_wafer_shipments_k8eq_per_year": "待查",
-        "leading_node_share": "待查"
+        "leading_node_share": "third_party_weighted_proxy_estimate"
       },
-      "basis": "Wiley Journal of Industrial Ecology (2024), Table 2: four-major-foundry sample revenue US$39.28bn; table representativeness including Samsung Foundry 87.0%. Global top-foundry revenue estimate = sample / 87.0%. Derived from a representative sample, not a directly reported single market total. Published market estimate/annual foundry study anchor; see source_urls. Definitions differ somewhat across pure-play and total-foundry sources. 待查：no comparable global foundry shipment total located for this year. Global latest-two-node revenue share is not disclosed on a consistent annual market-wide basis; left null rather than substituting TSMC-only or sub-7nm metrics.",
-      "market_scope": "global_top_foundry_revenue_estimate_from_sample"
+      "basis": "Wiley Journal of Industrial Ecology (2024), Table 2: four-major-foundry sample revenue US$39.28bn; table representativeness including Samsung Foundry 87.0%. Global top-foundry revenue estimate = sample / 87.0%. Derived from a representative sample, not a directly reported single market total. Published market estimate/annual foundry study anchor; see source_urls. Definitions differ somewhat across pure-play and total-foundry sources. 待查：no comparable global foundry shipment total located for this year. Global proxy = TSMC's revenue share from the two newest volume/ramp node cohorts × TSMC's share of global foundry revenue + an explicitly modelled peer contribution. This is not a directly published global node-mix statistic. Formula: (48% × 55%) + 2.2pp = 28.60%.",
+      "market_scope": "global_top_foundry_revenue_estimate_from_sample",
+      "leading_node_pair": [
+        "16/20nm",
+        "28nm"
+      ],
+      "leading_node_share_method": "weighted_tsmc_proxy",
+      "leading_node_share_note": "Global proxy = TSMC's revenue share from the two newest volume/ramp node cohorts × TSMC's share of global foundry revenue + an explicitly modelled peer contribution. This is not a directly published global node-mix statistic. Formula: (48% × 55%) + 2.2pp = 28.60%.",
+      "leading_node_share_inputs": {
+        "tsmc_top_two_nodes_mix_pct": {
+          "value": 48,
+          "confidence": "med",
+          "basis": "TSMC 2015 Annual Report: 16/20nm contributed 20%; 28nm-and-below accounted for 48%, implying approximately 28% for the 28nm cohort. Top two cohorts = 48%."
+        },
+        "tsmc_global_foundry_share_pct": {
+          "value": 55,
+          "confidence": "med",
+          "basis": "TSMC 2015 Annual Report reported 55% share of the total foundry segment."
+        },
+        "other_foundries_increment_percentage_points": {
+          "value": 2.2,
+          "confidence": "low",
+          "basis": "Modelled +2.2 percentage points for other foundries' newest-node revenue; low-confidence peer uplift."
+        }
+      },
+      "leading_node_share_range": [
+        0.236,
+        0.336
+      ]
     },
     {
       "year": 2016,
       "period": "actual_or_historical_estimate",
       "foundry_revenue_usd_b": 52.75,
       "foundry_wafer_shipments_k8eq_per_year": null,
-      "leading_node_share": null,
+      "leading_node_share": 0.1582,
       "cycle": "boom",
       "confidence": {
         "foundry_revenue_usd_b": "med",
@@ -665,59 +1080,140 @@
       "data_status": {
         "foundry_revenue_usd_b": "ok",
         "foundry_wafer_shipments_k8eq_per_year": "待查",
-        "leading_node_share": "待查"
+        "leading_node_share": "third_party_weighted_proxy_estimate"
       },
-      "basis": "Wiley Journal of Industrial Ecology (2024), Table 2: four-major-foundry sample revenue US$43.78bn; table representativeness including Samsung Foundry 83.0%. Global top-foundry revenue estimate = sample / 83.0%. Derived from a representative sample, not a directly reported single market total. Published market estimate/annual foundry study anchor; see source_urls. Definitions differ somewhat across pure-play and total-foundry sources. 待查：no comparable global foundry shipment total located for this year. Global latest-two-node revenue share is not disclosed on a consistent annual market-wide basis; left null rather than substituting TSMC-only or sub-7nm metrics.",
-      "market_scope": "global_top_foundry_revenue_estimate_from_sample"
+      "basis": "Wiley Journal of Industrial Ecology (2024), Table 2: four-major-foundry sample revenue US$43.78bn; table representativeness including Samsung Foundry 83.0%. Global top-foundry revenue estimate = sample / 83.0%. Derived from a representative sample, not a directly reported single market total. Published market estimate/annual foundry study anchor; see source_urls. Definitions differ somewhat across pure-play and total-foundry sources. 待查：no comparable global foundry shipment total located for this year. Global proxy = TSMC's revenue share from the two newest volume/ramp node cohorts × TSMC's share of global foundry revenue + an explicitly modelled peer contribution. This is not a directly published global node-mix statistic. Formula: (22% × 56%) + 3.5pp = 15.82%.",
+      "market_scope": "global_top_foundry_revenue_estimate_from_sample",
+      "leading_node_pair": [
+        "10nm",
+        "16nm"
+      ],
+      "leading_node_share_method": "weighted_tsmc_proxy",
+      "leading_node_share_note": "Global proxy = TSMC's revenue share from the two newest volume/ramp node cohorts × TSMC's share of global foundry revenue + an explicitly modelled peer contribution. This is not a directly published global node-mix statistic. Formula: (22% × 56%) + 3.5pp = 15.82%.",
+      "leading_node_share_inputs": {
+        "tsmc_top_two_nodes_mix_pct": {
+          "value": 22,
+          "confidence": "low",
+          "basis": "TSMC 2016 Annual Report: 16nm exceeded 20% of wafer revenue; 10nm entered volume production during 2016 but was still ramping. 22% is estimated 10nm+16nm mix, not a directly reported pair total."
+        },
+        "tsmc_global_foundry_share_pct": {
+          "value": 56,
+          "confidence": "low",
+          "basis": "TSMC 2016 Annual Report reported 56% share of the total foundry segment."
+        },
+        "other_foundries_increment_percentage_points": {
+          "value": 3.5,
+          "confidence": "low",
+          "basis": "Modelled +3.5 percentage points for Intel/Samsung leading-node output; low-confidence peer uplift."
+        }
+      },
+      "leading_node_share_range": [
+        0.0882,
+        0.2282
+      ]
     },
     {
       "year": 2017,
       "period": "actual_or_historical_estimate",
       "foundry_revenue_usd_b": 55.18,
       "foundry_wafer_shipments_k8eq_per_year": null,
-      "leading_node_share": null,
+      "leading_node_share": 0.23,
       "cycle": "normal",
       "confidence": {
         "foundry_revenue_usd_b": "med",
         "foundry_wafer_shipments_k8eq_per_year": "low",
-        "leading_node_share": "low",
+        "leading_node_share": "med",
         "cycle": "med"
       },
       "data_status": {
         "foundry_revenue_usd_b": "ok",
         "foundry_wafer_shipments_k8eq_per_year": "待查",
-        "leading_node_share": "待查"
+        "leading_node_share": "third_party_weighted_proxy_estimate"
       },
-      "basis": "Wiley Journal of Industrial Ecology (2024), Table 2: four-major-foundry sample revenue US$46.30bn; table representativeness including Samsung Foundry 83.9%. Global top-foundry revenue estimate = sample / 83.9%. Derived from a representative sample, not a directly reported single market total. Published market estimate/annual foundry study anchor; see source_urls. Definitions differ somewhat across pure-play and total-foundry sources. 待查：no comparable global foundry shipment total located for this year. Global latest-two-node revenue share is not disclosed on a consistent annual market-wide basis; left null rather than substituting TSMC-only or sub-7nm metrics.",
-      "market_scope": "global_top_foundry_revenue_estimate_from_sample"
+      "basis": "Wiley Journal of Industrial Ecology (2024), Table 2: four-major-foundry sample revenue US$46.30bn; table representativeness including Samsung Foundry 83.9%. Global top-foundry revenue estimate = sample / 83.9%. Derived from a representative sample, not a directly reported single market total. Published market estimate/annual foundry study anchor; see source_urls. Definitions differ somewhat across pure-play and total-foundry sources. 待查：no comparable global foundry shipment total located for this year. Global proxy = TSMC's revenue share from the two newest volume/ramp node cohorts × TSMC's share of global foundry revenue + an explicitly modelled peer contribution. This is not a directly published global node-mix statistic. Formula: (35% × 56%) + 3.4pp = 23.00%.",
+      "market_scope": "global_top_foundry_revenue_estimate_from_sample",
+      "leading_node_pair": [
+        "10nm",
+        "16/20nm"
+      ],
+      "leading_node_share_method": "weighted_tsmc_proxy",
+      "leading_node_share_note": "Global proxy = TSMC's revenue share from the two newest volume/ramp node cohorts × TSMC's share of global foundry revenue + an explicitly modelled peer contribution. This is not a directly published global node-mix statistic. Formula: (35% × 56%) + 3.4pp = 23.00%.",
+      "leading_node_share_inputs": {
+        "tsmc_top_two_nodes_mix_pct": {
+          "value": 35,
+          "confidence": "med",
+          "basis": "TSMC 4Q18 presentation gives FY2017 mix: 10nm 10% + 16/20nm 25% = 35%."
+        },
+        "tsmc_global_foundry_share_pct": {
+          "value": 56,
+          "confidence": "med",
+          "basis": "Estimated TSMC total-foundry share near 56%, between published 2016 and later snapshots; medium-low confidence."
+        },
+        "other_foundries_increment_percentage_points": {
+          "value": 3.4,
+          "confidence": "low",
+          "basis": "Modelled +3.4 percentage points for Samsung/Intel leading-node output; low-confidence peer uplift."
+        }
+      },
+      "leading_node_share_range": [
+        0.18,
+        0.28
+      ]
     },
     {
       "year": 2018,
       "period": "actual_or_historical_estimate",
       "foundry_revenue_usd_b": 66.01,
       "foundry_wafer_shipments_k8eq_per_year": null,
-      "leading_node_share": null,
+      "leading_node_share": 0.14,
       "cycle": "boom",
       "confidence": {
         "foundry_revenue_usd_b": "med",
         "foundry_wafer_shipments_k8eq_per_year": "low",
-        "leading_node_share": "low",
+        "leading_node_share": "med",
         "cycle": "med"
       },
       "data_status": {
         "foundry_revenue_usd_b": "ok",
         "foundry_wafer_shipments_k8eq_per_year": "待查",
-        "leading_node_share": "待查"
+        "leading_node_share": "third_party_weighted_proxy_estimate"
       },
-      "basis": "Wiley Journal of Industrial Ecology (2024), Table 2: four-major-foundry sample revenue US$48.65bn; table representativeness including Samsung Foundry 73.7%. Global top-foundry revenue estimate = sample / 73.7%. Derived from a representative sample, not a directly reported single market total. Published market estimate/annual foundry study anchor; see source_urls. Definitions differ somewhat across pure-play and total-foundry sources. 待查：no comparable global foundry shipment total located for this year. Global latest-two-node revenue share is not disclosed on a consistent annual market-wide basis; left null rather than substituting TSMC-only or sub-7nm metrics.",
-      "market_scope": "global_top_foundry_revenue_estimate_from_sample"
+      "basis": "Wiley Journal of Industrial Ecology (2024), Table 2: four-major-foundry sample revenue US$48.65bn; table representativeness including Samsung Foundry 73.7%. Global top-foundry revenue estimate = sample / 73.7%. Derived from a representative sample, not a directly reported single market total. Published market estimate/annual foundry study anchor; see source_urls. Definitions differ somewhat across pure-play and total-foundry sources. 待查：no comparable global foundry shipment total located for this year. Global proxy = TSMC's revenue share from the two newest volume/ramp node cohorts × TSMC's share of global foundry revenue + an explicitly modelled peer contribution. This is not a directly published global node-mix statistic. Formula: (20% × 58%) + 2.4pp = 14.00%.",
+      "market_scope": "global_top_foundry_revenue_estimate_from_sample",
+      "leading_node_pair": [
+        "7nm",
+        "10nm"
+      ],
+      "leading_node_share_method": "weighted_tsmc_proxy",
+      "leading_node_share_note": "Global proxy = TSMC's revenue share from the two newest volume/ramp node cohorts × TSMC's share of global foundry revenue + an explicitly modelled peer contribution. This is not a directly published global node-mix statistic. Formula: (20% × 58%) + 2.4pp = 14.00%.",
+      "leading_node_share_inputs": {
+        "tsmc_top_two_nodes_mix_pct": {
+          "value": 20,
+          "confidence": "med",
+          "basis": "TSMC 4Q18 presentation: 7nm 9% + 10nm 11% = 20% of FY2018 wafer revenue."
+        },
+        "tsmc_global_foundry_share_pct": {
+          "value": 58,
+          "confidence": "med",
+          "basis": "Estimated TSMC total-foundry share near 58%; source definitions differ; medium-low confidence."
+        },
+        "other_foundries_increment_percentage_points": {
+          "value": 2.4,
+          "confidence": "low",
+          "basis": "Modelled +2.4 percentage points for Samsung/Intel leading-node output; low-confidence peer uplift."
+        }
+      },
+      "leading_node_share_range": [
+        0.09,
+        0.19
+      ]
     },
     {
       "year": 2019,
       "period": "actual_or_historical_estimate",
-      "foundry_revenue_usd_b": 62.0,
+      "foundry_revenue_usd_b": 62,
       "foundry_wafer_shipments_k8eq_per_year": null,
-      "leading_node_share": null,
+      "leading_node_share": 0.19,
       "cycle": null,
       "confidence": {
         "foundry_revenue_usd_b": "med",
@@ -728,123 +1224,268 @@
       "data_status": {
         "foundry_revenue_usd_b": "ok",
         "foundry_wafer_shipments_k8eq_per_year": "待查",
-        "leading_node_share": "待查",
+        "leading_node_share": "historical_model_estimate",
         "cycle": "待查：series break or source coverage changes; not classified from a non-comparable adjacent year."
       },
-      "basis": "CMBI semiconductor foundry industry report (2025-12-30) historical/estimated global foundry revenue series; figures are publisher estimates and market coverage may differ from earlier source series. Published market estimate/annual foundry study anchor; see source_urls. Definitions differ somewhat across pure-play and total-foundry sources. 待查：no comparable global foundry shipment total located for this year. Global latest-two-node revenue share is not disclosed on a consistent annual market-wide basis; left null rather than substituting TSMC-only or sub-7nm metrics.",
-      "market_scope": "global_foundry_industry_estimate"
+      "basis": "CMBI semiconductor foundry industry report (2025-12-30) historical/estimated global foundry revenue series; figures are publisher estimates and market coverage may differ from earlier source series. Published market estimate/annual foundry study anchor; see source_urls. Definitions differ somewhat across pure-play and total-foundry sources. 待查：no comparable global foundry shipment total located for this year. Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "market_scope": "global_foundry_industry_estimate",
+      "leading_node_pair": [
+        "7nm",
+        "10nm"
+      ],
+      "leading_node_share_method": "historical_interpolation",
+      "leading_node_share_note": "Low-confidence annual interpolation/modelled trend between disclosed technology-mix anchors. 1987–2004 is a game-world scaffold based on the historical node-transition curve, not a directly observed global statistic.",
+      "leading_node_share_range": [
+        0.12,
+        0.26
+      ]
     },
     {
       "year": 2020,
       "period": "actual_or_historical_estimate",
-      "foundry_revenue_usd_b": 77.0,
+      "foundry_revenue_usd_b": 77,
       "foundry_wafer_shipments_k8eq_per_year": null,
-      "leading_node_share": null,
+      "leading_node_share": 0.2496,
       "cycle": "boom",
       "confidence": {
         "foundry_revenue_usd_b": "med",
         "foundry_wafer_shipments_k8eq_per_year": "low",
-        "leading_node_share": "low",
+        "leading_node_share": "med",
         "cycle": "med"
       },
       "data_status": {
         "foundry_revenue_usd_b": "ok",
         "foundry_wafer_shipments_k8eq_per_year": "待查",
-        "leading_node_share": "待查"
+        "leading_node_share": "third_party_weighted_proxy_estimate"
       },
-      "basis": "CMBI semiconductor foundry industry report (2025-12-30) historical/estimated global foundry revenue series; figures are publisher estimates and market coverage may differ from earlier source series. Published market estimate/annual foundry study anchor; see source_urls. Definitions differ somewhat across pure-play and total-foundry sources. 待查：no comparable global foundry shipment total located for this year. Global latest-two-node revenue share is not disclosed on a consistent annual market-wide basis; left null rather than substituting TSMC-only or sub-7nm metrics.",
-      "market_scope": "global_foundry_industry_estimate"
+      "basis": "CMBI semiconductor foundry industry report (2025-12-30) historical/estimated global foundry revenue series; figures are publisher estimates and market coverage may differ from earlier source series. Published market estimate/annual foundry study anchor; see source_urls. Definitions differ somewhat across pure-play and total-foundry sources. 待查：no comparable global foundry shipment total located for this year. Global proxy = TSMC's revenue share from the two newest volume/ramp node cohorts × TSMC's share of global foundry revenue + an explicitly modelled peer contribution. This is not a directly published global node-mix statistic. Formula: (41% × 56%) + 2pp = 24.96%.",
+      "market_scope": "global_foundry_industry_estimate",
+      "leading_node_pair": [
+        "5nm",
+        "7nm"
+      ],
+      "leading_node_share_method": "weighted_tsmc_proxy",
+      "leading_node_share_note": "Global proxy = TSMC's revenue share from the two newest volume/ramp node cohorts × TSMC's share of global foundry revenue + an explicitly modelled peer contribution. This is not a directly published global node-mix statistic. Formula: (41% × 56%) + 2pp = 24.96%.",
+      "leading_node_share_inputs": {
+        "tsmc_top_two_nodes_mix_pct": {
+          "value": 41,
+          "confidence": "med",
+          "basis": "TSMC 4Q21 presentation reports FY2020 mix: 7nm 33% + 5nm 8% = 41%."
+        },
+        "tsmc_global_foundry_share_pct": {
+          "value": 56,
+          "confidence": "med",
+          "basis": "Estimated TSMC worldwide foundry revenue share 56%; third-party market-share series, medium confidence."
+        },
+        "other_foundries_increment_percentage_points": {
+          "value": 2,
+          "confidence": "low",
+          "basis": "Modelled +2.0 percentage points for Samsung/other vendors' newest-node revenue; low-confidence peer uplift."
+        }
+      },
+      "leading_node_share_range": [
+        0.1996,
+        0.2996
+      ]
     },
     {
       "year": 2021,
       "period": "actual_or_historical_estimate",
-      "foundry_revenue_usd_b": 103.0,
+      "foundry_revenue_usd_b": 103,
       "foundry_wafer_shipments_k8eq_per_year": null,
-      "leading_node_share": null,
+      "leading_node_share": 0.3205,
       "cycle": "boom",
       "confidence": {
         "foundry_revenue_usd_b": "med",
         "foundry_wafer_shipments_k8eq_per_year": "low",
-        "leading_node_share": "low",
+        "leading_node_share": "med",
         "cycle": "med"
       },
       "data_status": {
         "foundry_revenue_usd_b": "ok",
         "foundry_wafer_shipments_k8eq_per_year": "待查",
-        "leading_node_share": "待查"
+        "leading_node_share": "third_party_weighted_proxy_estimate"
       },
-      "basis": "CMBI semiconductor foundry industry report (2025-12-30) historical/estimated global foundry revenue series; figures are publisher estimates and market coverage may differ from earlier source series. Published market estimate/annual foundry study anchor; see source_urls. Definitions differ somewhat across pure-play and total-foundry sources. 待查：no comparable global foundry shipment total located for this year. Global latest-two-node revenue share is not disclosed on a consistent annual market-wide basis; left null rather than substituting TSMC-only or sub-7nm metrics.",
-      "market_scope": "global_foundry_industry_estimate"
+      "basis": "CMBI semiconductor foundry industry report (2025-12-30) historical/estimated global foundry revenue series; figures are publisher estimates and market coverage may differ from earlier source series. Published market estimate/annual foundry study anchor; see source_urls. Definitions differ somewhat across pure-play and total-foundry sources. 待查：no comparable global foundry shipment total located for this year. Global proxy = TSMC's revenue share from the two newest volume/ramp node cohorts × TSMC's share of global foundry revenue + an explicitly modelled peer contribution. This is not a directly published global node-mix statistic. Formula: (50% × 59.5%) + 2.3pp = 32.05%.",
+      "market_scope": "global_foundry_industry_estimate",
+      "leading_node_pair": [
+        "5nm",
+        "7nm"
+      ],
+      "leading_node_share_method": "weighted_tsmc_proxy",
+      "leading_node_share_note": "Global proxy = TSMC's revenue share from the two newest volume/ramp node cohorts × TSMC's share of global foundry revenue + an explicitly modelled peer contribution. This is not a directly published global node-mix statistic. Formula: (50% × 59.5%) + 2.3pp = 32.05%.",
+      "leading_node_share_inputs": {
+        "tsmc_top_two_nodes_mix_pct": {
+          "value": 50,
+          "confidence": "med",
+          "basis": "TSMC 4Q21 presentation: 7nm 31% + 5nm 19% = 50% of FY2021 wafer revenue."
+        },
+        "tsmc_global_foundry_share_pct": {
+          "value": 59.5,
+          "confidence": "med",
+          "basis": "Digitimes Research reported TSMC global foundry revenue share of 59.5% in 2021."
+        },
+        "other_foundries_increment_percentage_points": {
+          "value": 2.3,
+          "confidence": "low",
+          "basis": "Modelled +2.3 percentage points for Samsung's newest-node revenue; low-confidence peer uplift."
+        }
+      },
+      "leading_node_share_range": [
+        0.2705,
+        0.3705
+      ]
     },
     {
       "year": 2022,
       "period": "actual_or_historical_estimate",
-      "foundry_revenue_usd_b": 133.0,
+      "foundry_revenue_usd_b": 133,
       "foundry_wafer_shipments_k8eq_per_year": null,
-      "leading_node_share": null,
+      "leading_node_share": 0.35,
       "cycle": "boom",
       "confidence": {
         "foundry_revenue_usd_b": "med",
         "foundry_wafer_shipments_k8eq_per_year": "low",
-        "leading_node_share": "low",
+        "leading_node_share": "med",
         "cycle": "med"
       },
       "data_status": {
         "foundry_revenue_usd_b": "ok",
         "foundry_wafer_shipments_k8eq_per_year": "待查",
-        "leading_node_share": "待查"
+        "leading_node_share": "third_party_weighted_proxy_estimate"
       },
-      "basis": "CMBI semiconductor foundry industry report (2025-12-30) historical/estimated global foundry revenue series; figures are publisher estimates and market coverage may differ from earlier source series. Published market estimate/annual foundry study anchor; see source_urls. Definitions differ somewhat across pure-play and total-foundry sources. 待查：no comparable global foundry shipment total located for this year. Global latest-two-node revenue share is not disclosed on a consistent annual market-wide basis; left null rather than substituting TSMC-only or sub-7nm metrics.",
-      "market_scope": "global_foundry_industry_estimate"
+      "basis": "CMBI semiconductor foundry industry report (2025-12-30) historical/estimated global foundry revenue series; figures are publisher estimates and market coverage may differ from earlier source series. Published market estimate/annual foundry study anchor; see source_urls. Definitions differ somewhat across pure-play and total-foundry sources. 待查：no comparable global foundry shipment total located for this year. Global proxy = TSMC's revenue share from the two newest volume/ramp node cohorts × TSMC's share of global foundry revenue + an explicitly modelled peer contribution. This is not a directly published global node-mix statistic. Formula: (53% × 60%) + 3.2pp = 35.00%.",
+      "market_scope": "global_foundry_industry_estimate",
+      "leading_node_pair": [
+        "5nm",
+        "7nm"
+      ],
+      "leading_node_share_method": "weighted_tsmc_proxy",
+      "leading_node_share_note": "Global proxy = TSMC's revenue share from the two newest volume/ramp node cohorts × TSMC's share of global foundry revenue + an explicitly modelled peer contribution. This is not a directly published global node-mix statistic. Formula: (53% × 60%) + 3.2pp = 35.00%.",
+      "leading_node_share_inputs": {
+        "tsmc_top_two_nodes_mix_pct": {
+          "value": 53,
+          "confidence": "med",
+          "basis": "TSMC 4Q23 presentation's FY2022 mix: 5nm 26% + 7nm 27% = 53%; 3nm had not yet reached volume revenue."
+        },
+        "tsmc_global_foundry_share_pct": {
+          "value": 60,
+          "confidence": "med",
+          "basis": "Estimated TSMC total-foundry share around 60% from 2022 market-share reports; medium confidence."
+        },
+        "other_foundries_increment_percentage_points": {
+          "value": 3.2,
+          "confidence": "low",
+          "basis": "Modelled +3.2 percentage points for Samsung/SMIC and other leading-node output; low-confidence peer uplift."
+        }
+      },
+      "leading_node_share_range": [
+        0.3,
+        0.4
+      ]
     },
     {
       "year": 2023,
       "period": "actual_or_historical_estimate",
-      "foundry_revenue_usd_b": 117.0,
+      "foundry_revenue_usd_b": 117,
       "foundry_wafer_shipments_k8eq_per_year": null,
-      "leading_node_share": null,
+      "leading_node_share": 0.2599,
       "cycle": "bust",
       "confidence": {
         "foundry_revenue_usd_b": "med",
         "foundry_wafer_shipments_k8eq_per_year": "low",
-        "leading_node_share": "low",
+        "leading_node_share": "med",
         "cycle": "med"
       },
       "data_status": {
         "foundry_revenue_usd_b": "ok",
         "foundry_wafer_shipments_k8eq_per_year": "待查",
-        "leading_node_share": "待查"
+        "leading_node_share": "third_party_weighted_proxy_estimate"
       },
-      "basis": "CMBI semiconductor foundry industry report (2025-12-30) historical/estimated global foundry revenue series; figures are publisher estimates and market coverage may differ from earlier source series. Published market estimate/annual foundry study anchor; see source_urls. Definitions differ somewhat across pure-play and total-foundry sources. 待查：no comparable global foundry shipment total located for this year. Global latest-two-node revenue share is not disclosed on a consistent annual market-wide basis; left null rather than substituting TSMC-only or sub-7nm metrics.",
-      "market_scope": "global_foundry_industry_estimate"
+      "basis": "CMBI semiconductor foundry industry report (2025-12-30) historical/estimated global foundry revenue series; figures are publisher estimates and market coverage may differ from earlier source series. Published market estimate/annual foundry study anchor; see source_urls. Definitions differ somewhat across pure-play and total-foundry sources. 待查：no comparable global foundry shipment total located for this year. Global proxy = TSMC's revenue share from the two newest volume/ramp node cohorts × TSMC's share of global foundry revenue + an explicitly modelled peer contribution. This is not a directly published global node-mix statistic. Formula: (39% × 61%) + 2.2pp = 25.99%.",
+      "market_scope": "global_foundry_industry_estimate",
+      "leading_node_pair": [
+        "3nm",
+        "5nm"
+      ],
+      "leading_node_share_method": "weighted_tsmc_proxy",
+      "leading_node_share_note": "Global proxy = TSMC's revenue share from the two newest volume/ramp node cohorts × TSMC's share of global foundry revenue + an explicitly modelled peer contribution. This is not a directly published global node-mix statistic. Formula: (39% × 61%) + 2.2pp = 25.99%.",
+      "leading_node_share_inputs": {
+        "tsmc_top_two_nodes_mix_pct": {
+          "value": 39,
+          "confidence": "med",
+          "basis": "TSMC 4Q23 presentation: 3nm 6% + 5nm 33% = 39% of FY2023 wafer revenue."
+        },
+        "tsmc_global_foundry_share_pct": {
+          "value": 61,
+          "confidence": "med",
+          "basis": "Gartner reported TSMC exceeded 60% share of foundry services in 2023; 61% is a midpoint estimate."
+        },
+        "other_foundries_increment_percentage_points": {
+          "value": 2.2,
+          "confidence": "low",
+          "basis": "Modelled +2.2 percentage points for Samsung/other leading-node revenue; low-confidence peer uplift."
+        }
+      },
+      "leading_node_share_range": [
+        0.2099,
+        0.3099
+      ]
     },
     {
       "year": 2024,
       "period": "actual_or_historical_estimate",
-      "foundry_revenue_usd_b": 136.0,
+      "foundry_revenue_usd_b": 136,
       "foundry_wafer_shipments_k8eq_per_year": null,
-      "leading_node_share": null,
+      "leading_node_share": 0.3595,
       "cycle": "boom",
       "confidence": {
         "foundry_revenue_usd_b": "med",
         "foundry_wafer_shipments_k8eq_per_year": "low",
-        "leading_node_share": "low",
+        "leading_node_share": "med",
         "cycle": "med"
       },
       "data_status": {
         "foundry_revenue_usd_b": "ok",
         "foundry_wafer_shipments_k8eq_per_year": "待查",
-        "leading_node_share": "待查"
+        "leading_node_share": "third_party_weighted_proxy_estimate"
       },
-      "basis": "CMBI semiconductor foundry industry report (2025-12-30) historical/estimated global foundry revenue series; figures are publisher estimates and market coverage may differ from earlier source series. Published market estimate/annual foundry study anchor; see source_urls. Definitions differ somewhat across pure-play and total-foundry sources. 待查：no comparable global foundry shipment total located for this year. Global latest-two-node revenue share is not disclosed on a consistent annual market-wide basis; left null rather than substituting TSMC-only or sub-7nm metrics.",
-      "market_scope": "global_foundry_industry_estimate"
+      "basis": "CMBI semiconductor foundry industry report (2025-12-30) historical/estimated global foundry revenue series; figures are publisher estimates and market coverage may differ from earlier source series. Published market estimate/annual foundry study anchor; see source_urls. Definitions differ somewhat across pure-play and total-foundry sources. 待查：no comparable global foundry shipment total located for this year. Global proxy = TSMC's revenue share from the two newest volume/ramp node cohorts × TSMC's share of global foundry revenue + an explicitly modelled peer contribution. This is not a directly published global node-mix statistic. Formula: (52.6% × 65.3%) + 1.6pp = 35.95%.",
+      "market_scope": "global_foundry_industry_estimate",
+      "leading_node_pair": [
+        "3nm",
+        "5nm"
+      ],
+      "leading_node_share_method": "weighted_tsmc_proxy",
+      "leading_node_share_note": "Global proxy = TSMC's revenue share from the two newest volume/ramp node cohorts × TSMC's share of global foundry revenue + an explicitly modelled peer contribution. This is not a directly published global node-mix statistic. Formula: (52.6% × 65.3%) + 1.6pp = 35.95%.",
+      "leading_node_share_inputs": {
+        "tsmc_top_two_nodes_mix_pct": {
+          "value": 52.6,
+          "confidence": "med",
+          "basis": "TSMC FY2024 annual-report node revenue: 3nm + 5nm = about 52.6% of wafer revenue."
+        },
+        "tsmc_global_foundry_share_pct": {
+          "value": 65.3,
+          "confidence": "med",
+          "basis": "Gartner's 2024 worldwide foundry market-share abstract reports TSMC at 65.3%."
+        },
+        "other_foundries_increment_percentage_points": {
+          "value": 1.6,
+          "confidence": "low",
+          "basis": "Modelled +1.6 percentage points for Samsung/other leading-node revenue; low-confidence peer uplift."
+        }
+      },
+      "leading_node_share_range": [
+        0.3095,
+        0.4095
+      ]
     },
     {
       "year": 2025,
       "period": "actual_or_historical_estimate",
       "foundry_revenue_usd_b": 169.5,
       "foundry_wafer_shipments_k8eq_per_year": null,
-      "leading_node_share": null,
+      "leading_node_share": 0.19,
       "cycle": null,
       "confidence": {
         "foundry_revenue_usd_b": "med",
@@ -855,18 +1496,45 @@
       "data_status": {
         "foundry_revenue_usd_b": "ok",
         "foundry_wafer_shipments_k8eq_per_year": "待查",
-        "leading_node_share": "待查",
+        "leading_node_share": "third_party_weighted_proxy_estimate",
         "cycle": "待查：series break or source coverage changes; not classified from a non-comparable adjacent year."
       },
-      "basis": "TrendForce 2026-03-12 estimates the top-10 foundry market at US$169.5bn for 2025; CMBI 2025 report gives a nearby US$171bn estimate. Use US$169.5bn and mark medium confidence; source coverage may differ slightly. Published market estimate/annual foundry study anchor; see source_urls. Definitions differ somewhat across pure-play and total-foundry sources. 待查：no comparable global foundry shipment total located for this year. Global latest-two-node revenue share is not disclosed on a consistent annual market-wide basis; left null rather than substituting TSMC-only or sub-7nm metrics.",
-      "market_scope": "top10_foundry_market_estimate"
+      "basis": "TrendForce 2026-03-12 estimates the top-10 foundry market at US$169.5bn for 2025; CMBI 2025 report gives a nearby US$171bn estimate. Use US$169.5bn and mark medium confidence; source coverage may differ slightly. Published market estimate/annual foundry study anchor; see source_urls. Definitions differ somewhat across pure-play and total-foundry sources. 待查：no comparable global foundry shipment total located for this year. Global proxy = TSMC's revenue share from the two newest volume/ramp node cohorts × TSMC's share of global foundry revenue + an explicitly modelled peer contribution. This is not a directly published global node-mix statistic. Formula: (25% × 72%) + 1pp = 19.00%.",
+      "market_scope": "top10_foundry_market_estimate",
+      "leading_node_pair": [
+        "2nm",
+        "3nm"
+      ],
+      "leading_node_share_method": "weighted_tsmc_proxy",
+      "leading_node_share_note": "Global proxy = TSMC's revenue share from the two newest volume/ramp node cohorts × TSMC's share of global foundry revenue + an explicitly modelled peer contribution. This is not a directly published global node-mix statistic. Formula: (25% × 72%) + 1pp = 19.00%.",
+      "leading_node_share_inputs": {
+        "tsmc_top_two_nodes_mix_pct": {
+          "value": 25,
+          "confidence": "low",
+          "basis": "TSMC 2025 Annual Report: 3nm represented 24% of wafer revenue; 2nm entered high-volume manufacturing in 4Q25 but is not separately quantified. Use 25% as an estimated 2nm+3nm pair."
+        },
+        "tsmc_global_foundry_share_pct": {
+          "value": 72,
+          "confidence": "low",
+          "basis": "Counterpoint Research Q4 2025 reports TSMC at 72% of the pure-foundry market; denominator differs from total-foundry sources."
+        },
+        "other_foundries_increment_percentage_points": {
+          "value": 1,
+          "confidence": "low",
+          "basis": "Modelled +1.0 percentage point for Samsung/other 2nm/3nm revenue; low-confidence peer uplift."
+        }
+      },
+      "leading_node_share_range": [
+        0.12,
+        0.26
+      ]
     },
     {
       "year": 2026,
       "period": "projection",
       "foundry_revenue_usd_b": 186.45,
       "foundry_wafer_shipments_k8eq_per_year": null,
-      "leading_node_share": null,
+      "leading_node_share": 0.22,
       "cycle": "normal",
       "confidence": {
         "foundry_revenue_usd_b": "low",
@@ -877,18 +1545,28 @@
       "data_status": {
         "foundry_revenue_usd_b": "scenario_projection",
         "foundry_wafer_shipments_k8eq_per_year": "待查",
-        "leading_node_share": "待查",
+        "leading_node_share": "scenario_projection",
         "cycle": "scenario_assumption"
       },
-      "basis": "Geometric interpolation between adjacent published annual foundry-revenue anchors; model estimate, not an observed annual statistic. Projection scenario only: 10% nominal CAGR from the 2025 global-foundry revenue anchor; not a third-party forecast; data_status=scenario_projection. Shipment volume and newest-two-node revenue share are not projected because no comparable public series was found. 待查：scenario projection intentionally omits wafer volume. Global latest-two-node revenue share is not disclosed on a consistent annual market-wide basis; left null rather than substituting TSMC-only or sub-7nm metrics.",
-      "market_scope": "scenario_projection"
+      "basis": "Geometric interpolation between adjacent published annual foundry-revenue anchors; model estimate, not an observed annual statistic. Projection scenario only: 10% nominal CAGR from the 2025 global-foundry revenue anchor; not a third-party forecast; data_status=scenario_projection. Shipment volume and newest-two-node revenue share are not projected because no comparable public series was found. 待查：scenario projection intentionally omits wafer volume. Forward scenario, not a published forecast. Assumes 2nm/3nm and successor-node ramps increase their share of global foundry revenue as AI/HPC mix expands; ±8 percentage-point scenario band.",
+      "market_scope": "scenario_projection",
+      "leading_node_pair": [
+        "2nm",
+        "3nm"
+      ],
+      "leading_node_share_method": "scenario_projection",
+      "leading_node_share_note": "Forward scenario, not a published forecast. Assumes 2nm/3nm and successor-node ramps increase their share of global foundry revenue as AI/HPC mix expands; ±8 percentage-point scenario band.",
+      "leading_node_share_range": [
+        0.14,
+        0.3
+      ]
     },
     {
       "year": 2027,
       "period": "projection",
       "foundry_revenue_usd_b": 205.1,
       "foundry_wafer_shipments_k8eq_per_year": null,
-      "leading_node_share": null,
+      "leading_node_share": 0.25,
       "cycle": "normal",
       "confidence": {
         "foundry_revenue_usd_b": "low",
@@ -899,18 +1577,28 @@
       "data_status": {
         "foundry_revenue_usd_b": "scenario_projection",
         "foundry_wafer_shipments_k8eq_per_year": "待查",
-        "leading_node_share": "待查",
+        "leading_node_share": "scenario_projection",
         "cycle": "scenario_assumption"
       },
-      "basis": "Geometric interpolation between adjacent published annual foundry-revenue anchors; model estimate, not an observed annual statistic. Projection scenario only: 10% nominal CAGR from the 2025 global-foundry revenue anchor; not a third-party forecast; data_status=scenario_projection. Shipment volume and newest-two-node revenue share are not projected because no comparable public series was found. 待查：scenario projection intentionally omits wafer volume. Global latest-two-node revenue share is not disclosed on a consistent annual market-wide basis; left null rather than substituting TSMC-only or sub-7nm metrics.",
-      "market_scope": "scenario_projection"
+      "basis": "Geometric interpolation between adjacent published annual foundry-revenue anchors; model estimate, not an observed annual statistic. Projection scenario only: 10% nominal CAGR from the 2025 global-foundry revenue anchor; not a third-party forecast; data_status=scenario_projection. Shipment volume and newest-two-node revenue share are not projected because no comparable public series was found. 待查：scenario projection intentionally omits wafer volume. Forward scenario, not a published forecast. Assumes 2nm/3nm and successor-node ramps increase their share of global foundry revenue as AI/HPC mix expands; ±8 percentage-point scenario band.",
+      "market_scope": "scenario_projection",
+      "leading_node_pair": [
+        "2nm",
+        "3nm"
+      ],
+      "leading_node_share_method": "scenario_projection",
+      "leading_node_share_note": "Forward scenario, not a published forecast. Assumes 2nm/3nm and successor-node ramps increase their share of global foundry revenue as AI/HPC mix expands; ±8 percentage-point scenario band.",
+      "leading_node_share_range": [
+        0.17,
+        0.33
+      ]
     },
     {
       "year": 2028,
       "period": "projection",
       "foundry_revenue_usd_b": 225.6,
       "foundry_wafer_shipments_k8eq_per_year": null,
-      "leading_node_share": null,
+      "leading_node_share": 0.28,
       "cycle": "normal",
       "confidence": {
         "foundry_revenue_usd_b": "low",
@@ -921,18 +1609,28 @@
       "data_status": {
         "foundry_revenue_usd_b": "scenario_projection",
         "foundry_wafer_shipments_k8eq_per_year": "待查",
-        "leading_node_share": "待查",
+        "leading_node_share": "scenario_projection",
         "cycle": "scenario_assumption"
       },
-      "basis": "Geometric interpolation between adjacent published annual foundry-revenue anchors; model estimate, not an observed annual statistic. Projection scenario only: 10% nominal CAGR from the 2025 global-foundry revenue anchor; not a third-party forecast; data_status=scenario_projection. Shipment volume and newest-two-node revenue share are not projected because no comparable public series was found. 待查：scenario projection intentionally omits wafer volume. Global latest-two-node revenue share is not disclosed on a consistent annual market-wide basis; left null rather than substituting TSMC-only or sub-7nm metrics.",
-      "market_scope": "scenario_projection"
+      "basis": "Geometric interpolation between adjacent published annual foundry-revenue anchors; model estimate, not an observed annual statistic. Projection scenario only: 10% nominal CAGR from the 2025 global-foundry revenue anchor; not a third-party forecast; data_status=scenario_projection. Shipment volume and newest-two-node revenue share are not projected because no comparable public series was found. 待查：scenario projection intentionally omits wafer volume. Forward scenario, not a published forecast. Assumes 2nm/3nm and successor-node ramps increase their share of global foundry revenue as AI/HPC mix expands; ±8 percentage-point scenario band.",
+      "market_scope": "scenario_projection",
+      "leading_node_pair": [
+        "successor node A (scenario)",
+        "successor node B (scenario)"
+      ],
+      "leading_node_share_method": "scenario_projection",
+      "leading_node_share_note": "Forward scenario, not a published forecast. Assumes 2nm/3nm and successor-node ramps increase their share of global foundry revenue as AI/HPC mix expands; ±8 percentage-point scenario band.",
+      "leading_node_share_range": [
+        0.2,
+        0.36
+      ]
     },
     {
       "year": 2029,
       "period": "projection",
       "foundry_revenue_usd_b": 248.16,
       "foundry_wafer_shipments_k8eq_per_year": null,
-      "leading_node_share": null,
+      "leading_node_share": 0.31,
       "cycle": "normal",
       "confidence": {
         "foundry_revenue_usd_b": "low",
@@ -943,18 +1641,28 @@
       "data_status": {
         "foundry_revenue_usd_b": "scenario_projection",
         "foundry_wafer_shipments_k8eq_per_year": "待查",
-        "leading_node_share": "待查",
+        "leading_node_share": "scenario_projection",
         "cycle": "scenario_assumption"
       },
-      "basis": "Geometric interpolation between adjacent published annual foundry-revenue anchors; model estimate, not an observed annual statistic. Projection scenario only: 10% nominal CAGR from the 2025 global-foundry revenue anchor; not a third-party forecast; data_status=scenario_projection. Shipment volume and newest-two-node revenue share are not projected because no comparable public series was found. 待查：scenario projection intentionally omits wafer volume. Global latest-two-node revenue share is not disclosed on a consistent annual market-wide basis; left null rather than substituting TSMC-only or sub-7nm metrics.",
-      "market_scope": "scenario_projection"
+      "basis": "Geometric interpolation between adjacent published annual foundry-revenue anchors; model estimate, not an observed annual statistic. Projection scenario only: 10% nominal CAGR from the 2025 global-foundry revenue anchor; not a third-party forecast; data_status=scenario_projection. Shipment volume and newest-two-node revenue share are not projected because no comparable public series was found. 待查：scenario projection intentionally omits wafer volume. Forward scenario, not a published forecast. Assumes 2nm/3nm and successor-node ramps increase their share of global foundry revenue as AI/HPC mix expands; ±8 percentage-point scenario band.",
+      "market_scope": "scenario_projection",
+      "leading_node_pair": [
+        "successor node A (scenario)",
+        "successor node B (scenario)"
+      ],
+      "leading_node_share_method": "scenario_projection",
+      "leading_node_share_note": "Forward scenario, not a published forecast. Assumes 2nm/3nm and successor-node ramps increase their share of global foundry revenue as AI/HPC mix expands; ±8 percentage-point scenario band.",
+      "leading_node_share_range": [
+        0.23,
+        0.39
+      ]
     },
     {
       "year": 2030,
       "period": "projection",
       "foundry_revenue_usd_b": 272.98,
       "foundry_wafer_shipments_k8eq_per_year": null,
-      "leading_node_share": null,
+      "leading_node_share": 0.34,
       "cycle": "normal",
       "confidence": {
         "foundry_revenue_usd_b": "low",
@@ -965,11 +1673,21 @@
       "data_status": {
         "foundry_revenue_usd_b": "scenario_projection",
         "foundry_wafer_shipments_k8eq_per_year": "待查",
-        "leading_node_share": "待查",
+        "leading_node_share": "scenario_projection",
         "cycle": "scenario_assumption"
       },
-      "basis": "Geometric interpolation between adjacent published annual foundry-revenue anchors; model estimate, not an observed annual statistic. Projection scenario only: 10% nominal CAGR from the 2025 global-foundry revenue anchor; not a third-party forecast; data_status=scenario_projection. Shipment volume and newest-two-node revenue share are not projected because no comparable public series was found. 待查：scenario projection intentionally omits wafer volume. Global latest-two-node revenue share is not disclosed on a consistent annual market-wide basis; left null rather than substituting TSMC-only or sub-7nm metrics.",
-      "market_scope": "scenario_projection"
+      "basis": "Geometric interpolation between adjacent published annual foundry-revenue anchors; model estimate, not an observed annual statistic. Projection scenario only: 10% nominal CAGR from the 2025 global-foundry revenue anchor; not a third-party forecast; data_status=scenario_projection. Shipment volume and newest-two-node revenue share are not projected because no comparable public series was found. 待查：scenario projection intentionally omits wafer volume. Forward scenario, not a published forecast. Assumes 2nm/3nm and successor-node ramps increase their share of global foundry revenue as AI/HPC mix expands; ±8 percentage-point scenario band.",
+      "market_scope": "scenario_projection",
+      "leading_node_pair": [
+        "successor node A (scenario)",
+        "successor node B (scenario)"
+      ],
+      "leading_node_share_method": "scenario_projection",
+      "leading_node_share_note": "Forward scenario, not a published forecast. Assumes 2nm/3nm and successor-node ramps increase their share of global foundry revenue as AI/HPC mix expands; ±8 percentage-point scenario band.",
+      "leading_node_share_range": [
+        0.26,
+        0.42
+      ]
     }
   ]
 }

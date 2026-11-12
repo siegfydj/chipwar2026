@@ -72,3 +72,45 @@ def test_litho_observed_shipment_counts_have_per_vendor_confidence():
                     assert observation["data_status_by_vendor"][vendor] == "待查"
                 else:
                     assert value >= 0
+
+
+def test_global_leading_node_share_is_estimated_for_every_year_with_method_and_range():
+    doc = json.loads((DATA / "market_history.json").read_text(encoding="utf-8"))
+    rows = doc["annual"]
+    assert all(row["leading_node_share"] is not None for row in rows)
+    assert [row["year"] for row in rows] == list(range(1987, 2031))
+    for row in rows:
+        value = row["leading_node_share"]
+        low, high = row["leading_node_share_range"]
+        assert 0 <= low <= value <= high <= 1
+        assert len(row["leading_node_pair"]) == 2
+        assert row["leading_node_share_method"] in {
+            "weighted_tsmc_proxy", "historical_interpolation", "scenario_projection"
+        }
+        assert row["leading_node_share_note"]
+        assert row["confidence"]["leading_node_share"] in {"high", "med", "low"}
+        assert row["data_status"]["leading_node_share"] != "待查"
+
+
+def test_weighted_global_node_share_formula_and_public_anchor_values():
+    doc = json.loads((DATA / "market_history.json").read_text(encoding="utf-8"))
+    rows = {row["year"]: row for row in doc["annual"]}
+    for year in (2005, 2006, 2010, 2012, 2014, 2015, 2016, 2017, 2018, 2020, 2021, 2022, 2023, 2024, 2025):
+        row = rows[year]
+        assert row["leading_node_share_method"] == "weighted_tsmc_proxy"
+        inputs = row["leading_node_share_inputs"]
+        mix = inputs["tsmc_top_two_nodes_mix_pct"]["value"]
+        tsmc = inputs["tsmc_global_foundry_share_pct"]["value"]
+        peer = inputs["other_foundries_increment_percentage_points"]["value"]
+        assert abs(mix * tsmc / 10000 + peer / 100 - row["leading_node_share"]) < 0.001
+        assert all(inputs[k]["basis"] and inputs[k]["confidence"] in {"high", "med", "low"} for k in inputs)
+    assert rows[2015]["leading_node_pair"] == ["16/20nm", "28nm"]
+    assert rows[2024]["leading_node_share"] > 0.30
+    assert rows[2025]["leading_node_share"] < rows[2024]["leading_node_share"]
+
+
+def test_future_leading_node_share_is_scenario_not_historical_claim():
+    doc = json.loads((DATA / "market_history.json").read_text(encoding="utf-8"))
+    future = [row for row in doc["annual"] if row["year"] >= 2026]
+    assert all(row["leading_node_share_method"] == "scenario_projection" for row in future)
+    assert all(row["data_status"]["leading_node_share"] == "scenario_projection" for row in future)

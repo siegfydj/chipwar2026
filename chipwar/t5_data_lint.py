@@ -67,6 +67,42 @@ def lint_market_history(data_dir: Path = DATA) -> List[str]:
         share = row.get("leading_node_share")
         if share is not None and not 0 <= share <= 1:
             errors.append(f"market_history.json {year}: leading_node_share must be 0..1")
+        if share is not None:
+            pair = row.get("leading_node_pair")
+            method = row.get("leading_node_share_method")
+            band = row.get("leading_node_share_range")
+            if not (isinstance(pair, list) and len(pair) == 2 and all(isinstance(x, str) and x for x in pair)):
+                errors.append(f"market_history.json {year}: leading_node_pair must identify two node cohorts")
+            if method not in {"weighted_tsmc_proxy", "historical_interpolation", "scenario_projection"}:
+                errors.append(f"market_history.json {year}: invalid leading_node_share_method")
+            if not (isinstance(band, list) and len(band) == 2 and all(_is_number(x) for x in band)
+                    and 0 <= band[0] <= share <= band[1] <= 1):
+                errors.append(f"market_history.json {year}: leading_node_share_range must contain estimate within 0..1")
+            if not row.get("leading_node_share_note"):
+                errors.append(f"market_history.json {year}: leading_node_share_note is required")
+            if method == "weighted_tsmc_proxy":
+                inputs = row.get("leading_node_share_inputs", {})
+                needed = ("tsmc_top_two_nodes_mix_pct", "tsmc_global_foundry_share_pct",
+                          "other_foundries_increment_percentage_points")
+                if any(not isinstance(inputs.get(k), dict) for k in needed):
+                    errors.append(f"market_history.json {year}: weighted proxy needs three documented inputs")
+                else:
+                    vals = []
+                    for k in needed:
+                        item = inputs[k]
+                        if not _is_number(item.get("value")) or not item.get("basis"):
+                            errors.append(f"market_history.json {year}.{k}: value and basis required")
+                        _confidence(item.get("confidence"), f"market_history.json {year}.{k}", errors)
+                        vals.append(item.get("value") if _is_number(item.get("value")) else 0)
+                    calc = vals[0] * vals[1] / 10000 + vals[2] / 100
+                    if abs(calc - share) > 0.001:
+                        errors.append(f"market_history.json {year}: weighted proxy calculation mismatch")
+            if method == "scenario_projection" and year < 2026:
+                errors.append(f"market_history.json {year}: scenario_projection only allowed from 2026")
+            if year >= 2026 and method != "scenario_projection":
+                errors.append(f"market_history.json {year}: projection years must use scenario_projection")
+            if row.get("data_status", {}).get("leading_node_share") == "待查":
+                errors.append(f"market_history.json {year}: populated estimate cannot be marked 待查")
         if not row.get("market_scope"):
             errors.append(f"market_history.json {year}: market_scope is required because source coverage changes by era")
         if not row.get("basis"):
