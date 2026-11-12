@@ -521,7 +521,7 @@ const FX = (() => {
   function effective() { return mode === "off" ? "off" : (mode === "reduced" || systemReduced()) ? "reduced" : "on"; }
   function layer() {
     if (!root || !root.isConnected) { root = document.getElementById("fx-layer");
-      if (!root) { root = document.createElement("div"); root.id = "fx-layer"; root.setAttribute("aria-hidden", "true"); document.body.appendChild(root); }
+      if (!root) { root = document.createElement("div"); root.id = "fx-layer"; root.setAttribute("aria-label", T("遊戲回饋動畫", "Game feedback")); document.body.appendChild(root); }
     }
     return root;
   }
@@ -550,7 +550,7 @@ const FX = (() => {
     const m = effective(); if (m === "off") return;
     const r = rectOf(anchor), el = document.createElement("div");
     el.className = "fx-float " + kind + (m === "reduced" ? " reduced" : "");
-    el.textContent = text; el.style.left = Math.max(8, Math.min(window.innerWidth - 180, r.left + r.width / 2)) + "px";
+    el.textContent = text; el.setAttribute("aria-hidden", "true"); el.style.left = Math.max(8, Math.min(window.innerWidth - 180, r.left + r.width / 2)) + "px";
     el.style.top = Math.max(8, r.top + Math.min(r.height, 22)) + "px"; add(el, m === "reduced" ? 300 : 920);
   }
   function countTo(el, from, to, ms = 520, formatter = v => String(Math.round(v))) {
@@ -586,7 +586,7 @@ const FX = (() => {
     const r = rectOf(anchor), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
     const count = kind === "coins" ? 9 : 8;
     for (let i = 0; i < count; i++) {
-      const p = document.createElement("i"); p.className = "fx-particle " + kind;
+      const p = document.createElement("i"); p.className = "fx-particle " + kind; p.setAttribute("aria-hidden", "true");
       const angle = (Math.PI * 2 * i / count) - Math.PI / 2, distance = 24 + (i % 3) * 12;
       p.style.left = (cx - 3) + "px"; p.style.top = (cy - 3) + "px";
       p.style.setProperty("--dx", Math.cos(angle) * distance + "px");
@@ -596,14 +596,14 @@ const FX = (() => {
   }
   function banner(title, sub = "", kind = "info") {
     const m = effective(); if (m === "off") return;
-    const el = document.createElement("div"); el.className = "fx-banner " + kind + (m === "reduced" ? " reduced" : "");
+    const el = document.createElement("div"); el.className = "fx-banner " + kind + (m === "reduced" ? " reduced" : ""); el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite");
     const b = document.createElement("b"), small = document.createElement("small"); b.textContent = title; small.textContent = sub;
     el.append(b); if (sub) el.append(small); add(el, m === "reduced" ? 450 : 1080);
   }
   const eventIcons = { market: "📈", geopolitics: "🌐", disaster: "⚠", technology: "⚙", customer: "🤝" };
   function card(eventState) {
     const m = effective(); if (m === "off" || !eventState) return;
-    const el = document.createElement("div"); el.className = "fx-card-result" + (m === "reduced" ? " reduced" : "");
+    const el = document.createElement("div"); el.className = "fx-card-result" + (m === "reduced" ? " reduced" : ""); el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite");
     const icon = document.createElement("div"), title = document.createElement("b"), sub = document.createElement("small");
     icon.className = "icon"; icon.textContent = eventIcons[eventState.category] || eventIcons.market;
     title.textContent = eventState.title || ""; sub.textContent = T("事件已發生，請選擇處理方式。", "An event has occurred. Choose how to respond.");
@@ -623,7 +623,7 @@ const FX = (() => {
   function report(r) {
     if (!r || effective() === "off") return;
     const el = document.createElement("section"), head = document.createElement("h3"), grid = document.createElement("div"), skip = document.createElement("button");
-    el.id = "fx-report-summary"; el.className = "fx-report " + (r.net_income >= 0 ? "good" : "bad") + (effective() === "reduced" ? " reduced" : "");
+    el.id = "fx-report-summary"; el.className = "fx-report " + (r.net_income >= 0 ? "good" : "bad") + (effective() === "reduced" ? " reduced" : ""); el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite");
     head.textContent = T("季度結算", "Quarterly Report"); grid.className = "fx-report-grid";
     const costs = (r.opex || 0) + (r.payroll || 0) + (r.interest || 0) + (r.rd || 0) + (r.depreciation || 0) + (r.penalty || 0) + (r.dividend || 0);
     const values = [[T("營收", "Revenue"), r.revenue], [T("總成本", "Costs"), costs], [T("淨利", "Net Income"), r.net_income]];
@@ -640,7 +640,7 @@ const FX = (() => {
     const m = effective(); if (!summary || m === "off") return;
     const results = (summary.results || []).slice(0, 4);
     const el = document.createElement("section"), head = document.createElement("h3");
-    el.className = "fx-meeting" + (m === "reduced" ? " reduced" : "");
+    el.className = "fx-meeting" + (m === "reduced" ? " reduced" : ""); el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite");
     head.textContent = T("年度產能分配", "Annual Allocation Results"); el.append(head);
     results.forEach(item => {
       const row = document.createElement("div"), label = document.createElement("span"), value = document.createElement("b"), track = document.createElement("i"), meter = document.createElement("span");
@@ -654,7 +654,7 @@ const FX = (() => {
   function fly(snapshot, destination, label) {
     const m = effective(); if (!snapshot || m === "off") return;
     const r = rectOf(destination), el = document.createElement("div");
-    el.className = "fx-fly" + (m === "reduced" ? " reduced" : ""); el.textContent = label || snapshot.text || T("已更新", "Updated");
+    el.className = "fx-fly" + (m === "reduced" ? " reduced" : ""); el.setAttribute("aria-hidden", "true"); el.textContent = label || snapshot.text || T("已更新", "Updated");
     el.style.left = snapshot.left + "px"; el.style.top = snapshot.top + "px";
     el.style.width = Math.min(220, Math.max(90, snapshot.width)) + "px"; add(el, m === "reduced" ? 300 : 780);
     const dx = r.left + r.width / 2 - snapshot.left, dy = r.top + r.height / 2 - snapshot.top;
