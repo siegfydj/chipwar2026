@@ -546,8 +546,10 @@ def test_web_bridge_exposes_and_completes_interactive_meeting():
             if playable:
                 played = json.loads(w.play_card(playable["id"]))
                 assert played["ok"], played["error"]
+                r = played
             closed = json.loads(w.end_round())
             assert closed["ok"], closed["error"]
+            r = closed
             continue
         r = json.loads(w.next_quarter())
         assert r["ok"], r["error"]
