@@ -93,6 +93,8 @@ input[type=number] {
 .fx-float.gain { color: var(--good); } .fx-float.loss { color: var(--bad); } .fx-float.info { color: var(--accent); }
 @keyframes fx-float { from { opacity: 0; transform: translate3d(0,10px,0) scale(.92); } 18% { opacity: 1; } to { opacity: 0; transform: translate3d(0,-42px,0) scale(1.04); } }
 .fx-pulse { animation: fx-pulse 520ms ease-out both; }
+.fx-shake { animation: fx-shake 360ms ease both; }
+@keyframes fx-shake { 0%,100% { transform: translateX(0); } 18%,54%,82% { transform: translateX(-5px); } 36%,72% { transform: translateX(5px); } }
 .fx-pulse.fx-kind-bad { --fx-pulse-color: var(--bad); } .fx-pulse.fx-kind-good { --fx-pulse-color: var(--good); } .fx-pulse.fx-kind-warn { --fx-pulse-color: var(--warn); }
 @keyframes fx-pulse { 0%,100% { transform: scale(1); } 35% { transform: scale(1.012); filter: drop-shadow(0 0 5px var(--fx-pulse-color)); } }
 .fx-particle { position: fixed; width: 7px; height: 7px; border-radius: 2px; z-index: 1; animation: fx-particle 820ms cubic-bezier(.15,.7,.25,1) both; }
@@ -564,6 +566,13 @@ const FX = (() => {
     };
     rafId = requestAnimationFrame(tick); frames.add(rafId);
   }
+  function shake(anchor) {
+    const el = typeof anchor === "string" ? document.querySelector(anchor) : anchor;
+    const m = effective(); if (!el || m === "off") return;
+    el.classList.remove("fx-shake", "reduced"); void el.offsetWidth;
+    el.classList.add("fx-shake"); if (m === "reduced") el.classList.add("reduced");
+    later(() => el.classList.remove("fx-shake", "reduced"), m === "reduced" ? 300 : 380);
+  }
   function pulse(anchor, kind = "good") {
     const el = typeof anchor === "string" ? document.querySelector(anchor) : anchor;
     const m = effective(); if (!el || m === "off") return;
@@ -673,7 +682,7 @@ const FX = (() => {
   function cycleMode() { mode = modes[(modes.indexOf(mode) + 1) % modes.length]; try { localStorage.setItem("chipwar.animations", mode); } catch (e) { /* ignore */ } return mode; }
   function label() { return mode === "on" && systemReduced() ? T("動畫：簡化（系統設定）", "Motion: Reduced (System)") : mode === "on" ? T("動畫：開", "Motion: On") : mode === "reduced" ? T("動畫：簡化", "Motion: Reduced") : T("動畫：關", "Motion: Off"); }
   function refreshControl() { const b = document.getElementById("btn-motion"); if (b) { b.textContent = label(); b.title = label(); b.setAttribute("aria-label", label()); } }
-  return { beginBatch, capture, floatText, countTo, pulse, burst, banner, card, cardResult, report, meeting, fly, progressBar, relationBar, dismissReport, cycleMode, refreshControl, get mode() { return mode; }, get effectiveMode() { return effective(); } };
+  return { beginBatch, capture, floatText, countTo, pulse, shake, burst, banner, card, cardResult, report, meeting, fly, progressBar, relationBar, dismissReport, cycleMode, refreshControl, get mode() { return mode; }, get effectiveMode() { return effective(); } };
 })();
 
 document.addEventListener("click", ev => { if (ev.target.closest("[data-fx-dismiss]")) FX.dismissReport(); });
@@ -682,7 +691,7 @@ document.addEventListener("keydown", ev => { if (ev.key === "Escape") FX.dismiss
 function feedback(kind, res, prev, capture) {
   if (!res) return;
   FX.beginBatch(); SFX.cancelScheduled();
-  if (!res.ok) { SFX.play("bad"); FX.pulse("#toast", "bad"); return; }
+  if (!res.ok) { SFX.play("bad"); FX.pulse("#toast", "bad"); FX.shake("#toast"); return; }
   if (!prev) return;
   const oldC = prev.company || {}, newC = S.company || {};
   const cashDelta = (newC.cash || 0) - (oldC.cash || 0);
