@@ -529,15 +529,15 @@ class SemiconductorEngine:
     def _end_state_warning_text(self, kind, elapsed, remaining, equity, market_cap, share_price, stake, rival):
         if self.lang == "en":
             if kind == "negative_equity":
-                return f"WARNING: Book equity is negative ({equity:.1f}) for {elapsed} quarter(s). Bankruptcy liquidation in {remaining} more quarter(s) unless equity recovers."
+                return f"WARNING: Book equity is negative ({equity:.1f}) for {elapsed} quarter(s). Raise equity, reduce debt, improve earnings or sell assets; bankruptcy liquidation in {remaining} more quarter(s) unless equity recovers."
             if kind == "acquisition":
-                return f"WARNING: Market value ({market_cap:.1f}) is below 5% of {rival['name']} estimated value ({rival['market_cap']:.1f}) and owner stake is {stake:.0%}. Acquisition in {remaining} more quarter(s) unless conditions recover."
-            return f"WARNING: Listed-company price ({share_price:.2f}) or market value ({market_cap:.1f}) is below the delisting threshold. Delisting in {remaining} more quarter(s) unless conditions recover."
+                return f"WARNING: Market value ({market_cap:.1f}) is below 5% of {rival['name']} estimated value ({rival['market_cap']:.1f}) and owner stake is {stake:.0%}. Raise equity, improve earnings or restore owner control; acquisition in {remaining} more quarter(s) unless conditions recover."
+            return f"WARNING: Listed-company price ({share_price:.2f}) or market value ({market_cap:.1f}) is below the delisting threshold. Consider an equity offering, earnings recovery or asset sales; delisting in {remaining} more quarter(s) unless conditions recover."
         if kind == "negative_equity":
-            return f"警告：帳面淨值已連續 {elapsed} 季為負（{equity:.1f} 億），若未改善，{remaining} 季後將破產清算。"
+            return f"警告：帳面淨值已連續 {elapsed} 季為負（{equity:.1f} 億）；可考慮增資、減債、改善獲利或出售資產，若未改善，{remaining} 季後將破產清算。"
         if kind == "acquisition":
-            return f"警告：市值 {market_cap:.1f} 億低於 {rival['name']} 估計市值的 5%，且經營團隊持股僅 {stake:.0%}；若未改善，{remaining} 季後可能遭併購。"
-        return f"警告：上市公司股價 {share_price:.2f} 元或市值 {market_cap:.1f} 億低於下市門檻；若未改善，{remaining} 季後將下市。"
+            return f"警告：市值 {market_cap:.1f} 億低於 {rival['name']} 估計市值的 5%，且經營團隊持股僅 {stake:.0%}；可考慮增資、改善獲利或提高控制權，若未改善，{remaining} 季後可能遭併購。"
+        return f"警告：上市公司股價 {share_price:.2f} 元或市值 {market_cap:.1f} 億低於下市門檻；可考慮增資、改善獲利或處分資產，若未改善，{remaining} 季後將下市。"
 
     def _end_state_terminal_text(self, kind, equity, market_cap, share_price, stake, rival):
         if self.lang == "en":
