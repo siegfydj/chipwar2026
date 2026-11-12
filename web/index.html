@@ -614,12 +614,15 @@ const FX = (() => {
     el.id = "fx-report-summary"; el.className = "fx-report " + (r.net_income >= 0 ? "good" : "bad") + (effective() === "reduced" ? " reduced" : "");
     head.textContent = T("季度結算", "Quarterly Report"); grid.className = "fx-report-grid";
     const costs = (r.opex || 0) + (r.payroll || 0) + (r.interest || 0) + (r.rd || 0) + (r.depreciation || 0) + (r.penalty || 0) + (r.dividend || 0);
-    [[T("營收", "Revenue"), r.revenue], [T("總成本", "Costs"), costs], [T("淨利", "Net Income"), r.net_income]].forEach(([label, value]) => {
+    const values = [[T("營收", "Revenue"), r.revenue], [T("總成本", "Costs"), costs], [T("淨利", "Net Income"), r.net_income]];
+    const numbers = [];
+    values.forEach(([label, value]) => {
       const cell = document.createElement("div"), small = document.createElement("small"), bold = document.createElement("b");
-      small.textContent = label; bold.textContent = fmt(value || 0, 0); cell.append(small, bold); grid.append(cell);
+      small.textContent = label; bold.textContent = fmt(0, 0); cell.append(small, bold); grid.append(cell); numbers.push([bold, Number(value) || 0]);
     });
     skip.className = "fx-skip"; skip.type = "button"; skip.dataset.fxDismiss = "1"; skip.textContent = T("略過 ✕", "Skip ✕");
     el.append(head, grid, skip); add(el, effective() === "reduced" ? 600 : 1200);
+    numbers.forEach(([node, value]) => countTo(node, 0, value, 720, v => fmt(v, 0)));
   }
   function meeting(summary) {
     const m = effective(); if (!summary || m === "off") return;
