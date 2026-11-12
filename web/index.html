@@ -602,10 +602,18 @@ const FX = (() => {
     el.append(head, grid, skip); add(el, effective() === "reduced" ? 600 : 1200);
   }
   function meeting(summary) {
-    if (!summary || effective() === "off") return;
-    const list = (summary.results || []).slice(0, 3).map(x => x.client + " " + Math.round((x.share || 0) * 100) + "%").join(" · ");
-    banner(T("年度產能分配完成", "Annual Allocation Results"), list, "good");
-    (summary.results || []).forEach((x, i) => floatText("#offers", x.client + " " + Math.round((x.share || 0) * 100) + "%", (x.share || 0) >= .5 ? "gain" : "loss"));
+    const m = effective(); if (!summary || m === "off") return;
+    const results = (summary.results || []).slice(0, 4);
+    const el = document.createElement("section"), head = document.createElement("h3");
+    el.className = "fx-meeting" + (m === "reduced" ? " reduced" : "");
+    head.textContent = T("年度產能分配", "Annual Allocation Results"); el.append(head);
+    results.forEach(item => {
+      const row = document.createElement("div"), label = document.createElement("span"), value = document.createElement("b"), track = document.createElement("i"), meter = document.createElement("span");
+      row.className = "fx-meeting-row"; label.textContent = item.client; value.textContent = Math.round((item.share || 0) * 100) + "%";
+      meter.className = "fx-meeting-meter"; track.style.transform = "scaleX(" + (item.share || 0) + ")"; meter.append(track); row.append(label, meter, value); el.append(row);
+    });
+    add(el, m === "reduced" ? 600 : 1180);
+    results.forEach(item => floatText("#offers", item.client + " " + Math.round((item.share || 0) * 100) + "%", (item.share || 0) >= .5 ? "gain" : "loss"));
   }
   function fly(snapshot, destination, label) {
     const m = effective(); if (!snapshot || m === "off") return;
@@ -636,7 +644,7 @@ const FX = (() => {
   function cycleMode() { mode = modes[(modes.indexOf(mode) + 1) % modes.length]; try { localStorage.setItem("chipwar.animations", mode); } catch (e) { /* ignore */ } return mode; }
   function label() { return mode === "on" && systemReduced() ? T("動畫：簡化（系統設定）", "Motion: Reduced (System)") : mode === "on" ? T("動畫：開", "Motion: On") : mode === "reduced" ? T("動畫：簡化", "Motion: Reduced") : T("動畫：關", "Motion: Off"); }
   function refreshControl() { const b = document.getElementById("btn-motion"); if (b) { b.textContent = label(); b.title = label(); b.setAttribute("aria-label", label()); } }
-  return { beginBatch, capture, floatText, countTo, pulse, burst, banner, card, cardResult, report, meeting, fly, dismissReport, cycleMode, refreshControl, get mode() { return mode; }, get effectiveMode() { return effective(); } };
+  return { beginBatch, capture, floatText, countTo, pulse, burst, banner, card, cardResult, report, meeting, fly, progressBar, relationBar, dismissReport, cycleMode, refreshControl, get mode() { return mode; }, get effectiveMode() { return effective(); } };
 })();
 
 document.addEventListener("click", ev => { if (ev.target.closest("[data-fx-dismiss]")) FX.dismissReport(); });
