@@ -136,6 +136,19 @@ input[type=number] {
   .fx-float, .fx-particle, .fx-banner, .fx-card-result, .fx-report, .fx-pulse, #dialog[data-kind="event"] .body { animation-duration: 1ms !important; }
 }
 
+/* T9 contract rows and transform-only progress meters. */
+.contract-list { border: 1px solid var(--line); border-radius: 4px; padding: 7px 8px; margin-bottom: 8px; background: color-mix(in srgb, var(--chip) 45%, var(--panel)); display: grid; gap: 6px; }
+.contract-list-head { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .04em; }
+.active-contract { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 3px 8px; align-items: center; padding: 4px 0; border-top: 1px dashed var(--line); }
+.active-contract .contract-main { min-width: 0; font-size: 12px; font-weight: 700; overflow-wrap: anywhere; }
+.active-contract .contract-terms { color: var(--muted); font: 10px var(--f-data); grid-column: 1; }
+.active-contract .contract-rel { grid-column: 2; grid-row: 1 / span 2; display: grid; grid-template-columns: 54px auto; gap: 5px; align-items: center; font-size: 10px; color: var(--muted); }
+.contract-meter { display: block; width: 54px; height: 7px; background: var(--chip); border: 1px solid var(--line); overflow: hidden; }
+.contract-meter i { display: block; width: 100%; height: 100%; background: var(--good); transform-origin: left; }
+.build-meter { height: 5px; background: var(--chip); border: 1px solid var(--line); overflow: hidden; margin-top: 2px; }
+.build-meter i { display: block; height: 100%; width: 100%; background: var(--warn); transform-origin: left; }
+.rdopt .mbar i, .fab .mbar i, .build-meter i, .contract-meter i { transform-origin: left; }
+.rdopt .mbar i, .fab .mbar i { width: 100% !important; }
 /* columns */
 .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; align-items: start }
 @media (max-width: 1100px) { .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) } .col3 { grid-column: 1 / -1 } }
@@ -908,12 +921,13 @@ function fabTile(f) {
     const segs = Array.from({ length: f.build_total }, (_, i) => `<i class="${i < done ? "on" : ""}"></i>`).join("");
     return `<div class="fab building" data-fab="${esc(f.name)}" title="${esc(f.name)}: ${T("建廠中，還要", "under construction;")} ${f.quarters_left} ${T("季", "quarters")}">
       <div class="top"><span class="node">${esc(f.node)}</span><span class="nm">${esc(f.name)}</span></div>
-      <div class="segs">${segs}</div><div class="sub"><span>${T("建廠中", "Building")}</span><span>${T("剩", "Remaining")} ${f.quarters_left} ${T("季", "quarters")}</span></div></div>`;
+      <div class="segs">${segs}</div><div class="build-meter"><i data-fx-build="${done / f.build_total}" style="transform:scaleX(${done / f.build_total})"></i></div>
+      <div class="sub"><span>${T("建廠中", "Building")}</span><span>${T("剩", "Remaining")} ${f.quarters_left} ${T("季", "quarters")}</span></div></div>`;
   }
   const cls = f.yield >= 0.8 ? "good" : f.yield >= 0.55 ? "warn" : "bad";
   return `<div class="fab" data-fab="${esc(f.name)}" title="${esc(f.name)}: ${f.capacity}K ${T("片/月", "wafers/month")}, ${T("良率", "yield")} ${pct(f.yield, 1)}">
     <div class="top"><span class="node">${esc(f.node)}</span><span class="nm">${esc(f.name)}</span></div>
-    <div class="mbar ${cls}"><i data-fx-yield="${f.yield}" style="width:${f.yield * 100}%"></i></div>
+    <div class="mbar ${cls}"><i data-fx-yield="${f.yield}" style="transform:scaleX(${f.yield})"></i></div>
     <div class="sub"><span>${T("良率", "Yield")} <b data-fx-yield-label="${f.yield}">${pct(f.yield)}</b></span><span>${f.capacity}K/月</span></div></div>`;
 }
 
@@ -1064,7 +1078,7 @@ function rdPanel(c) {
   return `<div class="rdlist" role="radiogroup" aria-label="${T("研發目標", "Research target")}">${list.map(x => `
       <button class="rdopt ${x.id === RD_TARGET ? "sel" : ""}" data-target="${esc(x.id)}" role="radio" aria-checked="${x.id === RD_TARGET}">
         <span class="hd"><b>${esc(x.name)}</b> <span class="pill">${KIND[x.kind] || x.kind}</span>${x.id === R.suggested ? ` <span class="pill sug">${T("建議", "Suggested")}</span>` : ""}</span>
-        <span class="mbar" title="${fmt(x.progress)} / ${fmt(x.cost)} ${T("億", "NT$100M")}"><i style="width:${Math.min(100, x.progress / x.cost * 100)}%"></i></span>
+        <span class="mbar" title="${fmt(x.progress)} / ${fmt(x.cost)} ${T("億", "NT$100M")}"><i data-rd-tech="${esc(x.id)}" style="transform:scaleX(${Math.max(0, Math.min(1, x.progress / x.cost))})"></i></span>
         <small class="muted">${fmt(x.cost, 0)} ${T("億", "NT$100M")} · ${T("史實", "Historical")} ${x.year}${x.year > S.year ? T("（超前，成本加成）", " (ahead of history; cost premium)") : ""}${effText(x.effect) ? " · " + effText(x.effect) : ""}</small>
       </button>`).join("")}</div>
     <div class="row"><label for="rd-amt">${T("投入", "Invest")}</label><input type="number" id="rd-amt" min="1" step="10" value="${Math.max(1, Math.round(Math.min(c.cash, left)))}"> ${T("億", "NT$100M")}
