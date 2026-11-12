@@ -187,6 +187,18 @@ def accept(index) -> str:
     return _wrap(G.accept_offer, int(index))
 
 
+def decline_offer(index) -> str:
+    """Dismiss an unaccepted offer without changing game economics."""
+    def run():
+        i = int(index)
+        if not 0 <= i < len(G.offers):
+            raise ActionError("無此訂單")
+        offer = G.offers.pop(i)
+        G.log(f"婉拒 {offer.client_name} {offer.tech_node} 訂單")
+        return offer.client_name
+    return _wrap(run)
+
+
 def accept_all() -> str:
     def run():
         # best-paying first; re-check delivery risk after each acceptance (indexes shift)
