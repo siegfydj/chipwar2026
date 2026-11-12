@@ -202,6 +202,7 @@ def accept(index) -> str:
 def decline_offer(index) -> str:
     """Dismiss an unaccepted offer without changing game economics."""
     def run():
+        G._require_no_event()
         i = int(index)
         if not 0 <= i < len(G.offers):
             raise ActionError("無此訂單")
