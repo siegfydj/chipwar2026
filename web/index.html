@@ -453,7 +453,7 @@ function localizeStatic() {
 /* 8-bit sound effects, synthesized with Web Audio (no files). The AudioContext is created on the
    first user gesture; every call is guarded so a browser without audio just stays silent. */
 const SFX = (() => {
-  let ctx = null, muted = false, activeVoices = 0;
+  let ctx = null, muted = false, voiceWindows = [];
   const scheduled = new Set();
   try { muted = localStorage.getItem("chipwar.muted") === "1"; } catch (e) { muted = false; }
   function ac() {
@@ -464,11 +464,12 @@ const SFX = (() => {
     } catch (e) { return null; }
   }
   function tone(freq, dur, { type = "square", vol = 0.05, at = 0, slide = null } = {}) {
-    if (activeVoices >= 3) return;
     const c = ac(); if (!c) return;
-    const t = c.currentTime + at, o = c.createOscillator(), g = c.createGain();
-    activeVoices++;
-    o.onended = () => { activeVoices = Math.max(0, activeVoices - 1); };
+    const t = c.currentTime + at;
+    voiceWindows = voiceWindows.filter(w => w.end > c.currentTime);
+    if (voiceWindows.filter(w => w.start < t + dur + 0.02 && w.end > t).length >= 3) return;
+    voiceWindows.push({ start: t, end: t + dur + 0.02 });
+    const o = c.createOscillator(), g = c.createGain();
     o.type = type; o.frequency.setValueAtTime(freq, t);
     if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + dur);
     g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
@@ -640,7 +641,10 @@ const FX = (() => {
     el.style.left = snapshot.left + "px"; el.style.top = snapshot.top + "px";
     el.style.width = Math.min(220, Math.max(90, snapshot.width)) + "px"; add(el, m === "reduced" ? 300 : 780);
     const dx = r.left + r.width / 2 - snapshot.left, dy = r.top + r.height / 2 - snapshot.top;
-    if (m === "on" && el.animate) { const a = el.animate([{ transform: "translate(0,0) scale(1)", opacity: 1 }, { transform: "translate(" + dx + "px," + dy + "px) scale(.25)", opacity: 0 }], { duration: 760, easing: "cubic-bezier(.2,.7,.2,1)", fill: "forwards" }); animations.add(a); }
+    if (m === "on" && el.animate) {
+      const a = el.animate([{ transform: "translate(0,0) scale(1)", opacity: 1 }, { transform: "translate(" + dx + "px," + dy + "px) scale(.25)", opacity: 0 }], { duration: 760, easing: "cubic-bezier(.2,.7,.2,1)", fill: "forwards" });
+      animations.add(a); a.onfinish = () => animations.delete(a); a.oncancel = () => animations.delete(a);
+    }
   }
   function progressBar(el, from, to) {
     if (!el) return;
@@ -649,7 +653,7 @@ const FX = (() => {
     el.style.transformOrigin = "left";
     if (m === "reduced" || !el.animate) { el.style.transform = "scaleX(" + b + ")"; return; }
     const anim = el.animate([{ transform: "scaleX(" + a + ")" }, { transform: "scaleX(" + b + ")" }], { duration: 620, easing: "cubic-bezier(.2,.7,.2,1)", fill: "forwards" });
-    animations.add(anim);
+    animations.add(anim); anim.onfinish = () => animations.delete(anim); anim.oncancel = () => animations.delete(anim);
   }
   function relationBar(client, from, to) {
     const row = [...document.querySelectorAll(".active-contract")].find(el => el.dataset.contract === client);
@@ -795,7 +799,7 @@ function feedback(kind, res, prev, capture) {
   }
 
   // Automatic annual card-meeting summary (T4 P1 fallback).
-  if (S.last_meeting && S.last_meeting !== prev.last_meeting) {
+  if (S.last_meeting && (!prev.last_meeting || S.last_meeting.t !== prev.last_meeting.t || S.last_meeting.date !== prev.last_meeting.date)) {
     FX.meeting(S.last_meeting);
     const avg = (S.last_meeting.results || []).reduce((n, x) => n + (x.share || 0), 0) / Math.max(1, (S.last_meeting.results || []).length);
     SFX.play(avg >= 0.5 ? "accept" : "lose", 120);
@@ -816,7 +820,11 @@ function feedback(kind, res, prev, capture) {
   }
 
   if (S.game_over && !prev.game_over) {
-    FX.banner(T("遊戲結束", "Game Over"), S.game_over, "bad"); FX.pulse("#dialog", "bad"); SFX.play("gameover", 120);
+    const completedTerm = !S.end_state_result;
+    FX.banner(completedTerm ? T("任期完成！", "Term Completed!") : T("遊戲結束", "Game Over"), S.game_over, completedTerm ? "good" : "bad");
+    FX.pulse("#dialog", completedTerm ? "good" : "bad");
+    if (completedTerm) { FX.burst("#app", "confetti"); SFX.play("victory", 120); }
+    else SFX.play("gameover", 120);
   }
 }
 function toast(msg, bad) { const t = $("toast"); t.textContent = msg || ""; t.className = "toast " + (bad ? "bad" : "good"); }
