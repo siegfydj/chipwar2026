@@ -380,6 +380,33 @@ textarea { width: 100%; min-height: 120px; font: 11px var(--f-data); background:
 .boot .meter i { width: 30%; animation: slide 1.4s ease-in-out infinite alternate }
 @keyframes slide { from { margin-left: 0 } to { margin-left: 70% } }
 @media (prefers-reduced-motion: reduce) { .boot .meter i { animation: none; width: 100% } }
+/* T4 P2: dedicated, scroll-safe annual negotiation workspace. */
+.meeting-screen { position:fixed; inset:0; z-index:9000; overflow-y:auto; overscroll-behavior:contain; padding:clamp(10px,3vw,28px); background:var(--overlay); display:grid; place-items:start center; }
+.meeting-panel { width:min(1040px,100%); margin:auto; padding:clamp(12px,2.5vw,24px); border:2px solid var(--accent); border-radius:6px; background:var(--panel); color:var(--ink); box-shadow:0 16px 48px rgba(0,0,0,.35); }
+.meeting-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; border-bottom:1px solid var(--line); padding-bottom:10px; }
+.meeting-committee { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:8px; margin:12px 0; }
+.meeting-member { border:1px solid var(--line); border-radius:4px; padding:8px; background:color-mix(in srgb,var(--panel) 88%,var(--accent)); min-width:0; }
+.meeting-member.current { border:2px solid var(--accent); box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 18%,transparent); }
+.meeting-member.done { opacity:.55; }
+.meeting-support { display:grid; grid-template-columns:auto 1fr auto; gap:10px; align-items:center; margin:12px 0; }
+.meeting-track,.meeting-weight-track { height:10px; background:var(--chip); border-radius:99px; overflow:hidden; }
+.meeting-track i,.meeting-weight-track i { display:block; height:100%; background:var(--good); transform-origin:left; transition:width .25s ease; }
+.meeting-weight { display:grid; grid-template-columns:88px minmax(50px,1fr) 38px; align-items:center; gap:8px; font-size:12px; margin:4px 0; }
+.meeting-weight-track { height:7px; }
+.meeting-weight-track i { background:var(--accent); }
+.meeting-columns { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(240px,.75fr); gap:14px; }
+.meeting-hand { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:8px; }
+.meeting-card { display:flex; flex-direction:column; align-items:stretch; text-align:left; min-height:142px; white-space:normal; padding:10px; gap:5px; }
+.meeting-card:disabled { cursor:not-allowed; opacity:.58; }
+.meeting-card strong { font-size:14px; }
+.meeting-card small { color:var(--muted); font-size:11px; }
+.meeting-card .reason { color:var(--bad); }
+.meeting-log { border:1px solid var(--line); border-radius:4px; padding:9px; max-height:280px; overflow:auto; }
+.meeting-log-row { padding:5px 0; border-bottom:1px solid var(--line); font-size:12px; }
+.meeting-log-row:last-child { border:0; }
+.meeting-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; margin-top:14px; }
+@media(max-width:680px) { .meeting-screen { padding:0; } .meeting-panel { min-height:100%; border-radius:0; border-left:0;border-right:0; } .meeting-columns { grid-template-columns:1fr; } .meeting-hand { grid-template-columns:repeat(2,minmax(0,1fr)); } .meeting-card { min-width:0; font-size:12px; padding:8px; } .meeting-weight { grid-template-columns:72px minmax(36px,1fr) 34px; } }
+@media(prefers-reduced-motion:reduce) { .meeting-track i,.meeting-weight-track i { transition:none; } }
 </style>
 
 <div id="boot" class="boot">
@@ -425,6 +452,8 @@ textarea { width: 100%; min-height: 120px; font: 11px var(--f-data); background:
     </div>
   </main>
 </div>
+
+<div id="meeting-screen" class="meeting-screen" hidden aria-modal="true" role="dialog" aria-labelledby="meeting-title"></div>
 
 <div class="overlay" id="modal" hidden><div class="dialog" role="dialog" aria-modal="true" id="dialog"></div></div>
 
@@ -930,7 +959,7 @@ function render() {
   $("btn-lang").textContent = S.lang === "zh" ? "EN" : "中文";
   $("btn-mute").textContent = SFX.muted ? "🔇" : "🔊";
   FX.refreshControl();
-  $("btn-next").disabled = !!S.pending_event || !!S.game_over;
+  $("btn-next").disabled = !!S.pending_event || !!S.meeting_active || !!S.game_over;
 
   const opFabs = S.fabs.filter(f => f.operational).length;
   $("fabsum").textContent = `${opFabs} ${T("座量產", "operational")} · ${S.fabs.length - opFabs} ${T("座建廠中", "under construction")}`;
@@ -998,6 +1027,7 @@ function render() {
   if (S.game_over) showGameOver();
   else if (S.pending_event) showEvent(S.pending_event);
   else if ($("dialog").dataset.kind === "event") closeModal();
+  renderMeetingScreen();
 }
 
 function gauge(label, value, frac, cls = "", title = "", valueId = "") {
@@ -1054,6 +1084,30 @@ function capRow(n) {
     <span class="nd">${esc(n.node)}</span>
     <div class="stack"><i class="used" style="width:${used / cap * 100}%"></i>${over ? `<i class="over" style="width:${over / cap * 100}%"></i>` : ""}</div>
     <span class="px">${fmt(n.price, 1)}${T("萬", "NT$10K")} ${dots}${glut}</span></div>`;
+}
+
+function renderMeetingScreen() {
+  const root = $("meeting-screen");
+  if (!root) return;
+  if (!S.meeting_active || S.pending_event || S.game_over) { root.hidden = true; root.innerHTML = ""; return; }
+  const response = call("meeting_state");
+  if (!response.ok || !response.result) { root.hidden = true; toast(response.error || T("無法載入會議。", "Unable to load meeting."), true); return; }
+  const m = response.result;
+  const labels = { price:T("價格","Price"), tech:T("技術","Technology"), yield:T("良率","Yield"), capacity:T("產能","Capacity"), trust:T("信任","Trust"), ecosystem:T("生態系","Ecosystem") };
+  const weightRows = Object.entries(m.weights).map(([k,v]) => `<div class="meeting-weight"><span>${labels[k] || esc(k)}</span><span class="meeting-weight-track"><i style="width:${Math.max(0,Math.min(100,v))}%"></i></span><b class="num">${v}%</b></div>`).join("");
+  const committee = m.members.map((x,i) => `<div class="meeting-member ${i===m.current?"current":""} ${x.done?"done":""}"><b>${esc(x.client)}</b><div class="meeting-track"><i style="width:${Math.max(0,Math.min(100,x.support))}%"></i></div><small>${Math.round(x.support)}% · ${x.done?T("完成","Done"):i===m.current?T("談判中","Negotiating"):T("待談","Waiting")}</small></div>`).join("");
+  const hand = m.hand.map(card => {
+    const cost = card.cost || {}, req = card.requires || {};
+    const effects = (card.effects || []).map(e => `${labels[e.criterion] || e.criterion} ${e.value>0?"+":""}${e.value}`).join(" · ");
+    const costs = [cost.cash ? `${fmt(cost.cash,1)} ${T("億現金","cash")}` : "",cost.margin_pct ? `${cost.margin_pct}% ${T("折價","discount")}` : "",cost.reserve_capacity_pct ? `${cost.reserve_capacity_pct}% ${T("保證產能","reserved capacity")}` : "",cost.penalty_risk && cost.penalty_risk!=="none" ? `${T("違約風險","Penalty risk")}: ${cost.penalty_risk}` : ""].filter(Boolean).join(" · ");
+    const requirements = [req.tech ? `${T("技術","Tech")}: ${req.tech}` : "",req.company_type && req.company_type!=="any" ? req.company_type : "",req.min_relationship ? `${T("關係","Relation")} ≥ ${req.min_relationship}` : ""].filter(Boolean).join(" · ");
+    return `<button class="meeting-card" data-meeting-card="${esc(card.id)}" ${card.playable?"":"disabled"} title="${esc(card.reason || card.flavor)}"><strong>${esc(card.name)}</strong><small>${T("談判點數","AP")} ${card.ap} · ${esc(card.category)}</small><span>${esc(effects)}</span><small>${esc(costs || T("無額外成本","No extra cost"))}</small><small>${esc(requirements || T("無額外門檻","No extra requirements"))}</small>${card.playable?"":`<small class="reason">${esc(card.reason)}</small>`}</button>`;
+  }).join("");
+  const plays = m.plays.length ? m.plays.map(p=>`<div class="meeting-log-row"><b>${p.side==="player"?T("我方","You"):T("對手","Rival")}</b> · R${p.round} · ${esc(p.name)}</div>`).join("") : `<small class="muted">${T("尚未出牌","No cards played yet")}</small>`;
+  root.hidden = false;
+  root.innerHTML = `<section class="meeting-panel"><div class="meeting-head"><div><small class="muted">${esc(m.date)} · ${T("年度產能分配會議","Annual Capacity Allocation")}</small><h2 id="meeting-title">${T("客戶委員談判","Customer Committee Negotiation")}</h2><b>${esc(m.client)} · ${esc(m.node)}</b></div><div class="num">${T("回合","Round")} ${m.round}/${m.rounds} · ${T("委員","Committee")} ${m.current+1}/${m.member_count}<br>${T("談判點數","Action Points")} <b>${m.ap}/${m.ap_per_round}</b></div></div>
+  <div class="meeting-committee">${committee}</div><div class="meeting-columns"><div><h3>${T("客戶評估權重","Customer Evaluation Weights")}</h3>${weightRows}<div class="meeting-support"><b>${T("我方支持度","Our Support")}</b><span class="meeting-track"><i style="width:${Math.max(0,Math.min(100,m.support))}%"></i></span><b class="num">${Math.round(m.support)}%</b></div><h3>${T("手牌","Your Hand")}</h3><div class="meeting-hand">${hand || `<p class="muted">${T("手牌已用完，請結束回合。","No cards left. End the round.")}</p>`}</div></div><aside><h3>${T("談判紀錄","Negotiation Log")}</h3><div class="meeting-log" aria-live="polite">${plays}</div><p class="muted">${T("現金","Cash")}: ${fmt(m.cash,1)} ${T("億","NT$100M")} · ${T("對手","Rival")}: ${esc(m.rival_id || "—")}</p></aside></div>
+  <div class="meeting-actions"><button data-meeting-delegate>${T("委任幕僚 / Delegate to staff","Delegate to staff")}</button><button class="primary" data-meeting-end>${T("結束回合，對手出牌","End Round · Rival Plays")}</button></div></section>`;
 }
 
 function battle() {
@@ -1345,7 +1399,7 @@ document.addEventListener("click", async ev => {
   if (t.id === "btn-motion") { FX.beginBatch(); const mode = FX.cycleMode(); document.body.dataset.motion = FX.effectiveMode; FX.refreshControl(); toast(mode === "on" ? T("動畫已開啟", "Animations on") : mode === "reduced" ? T("動畫已簡化", "Reduced animations") : T("動畫已關閉；音效仍獨立運作", "Animations off; sound remains independent")); SFX.play("click"); return; }
   if (t.id === "btn-mute") { SFX.toggle(); $("btn-mute").textContent = SFX.muted ? "🔇" : "🔊"; SFX.play("click"); return; }
   const isAction = ["btn-next", "btn-acceptall", "btn-rd", "btn-build", "btn-loan", "btn-bond", "btn-offer"].includes(t.id)
-    || t.dataset.accept !== undefined || t.dataset.acceptConfirm !== undefined || t.dataset.decline !== undefined || t.dataset.choice !== undefined;
+    || t.dataset.accept !== undefined || t.dataset.acceptConfirm !== undefined || t.dataset.decline !== undefined || t.dataset.choice !== undefined || t.dataset.meetingCard !== undefined || t.dataset.meetingEnd !== undefined || t.dataset.meetingDelegate !== undefined;
   if (!isAction) SFX.play("click");
   if (t.id === "btn-next") { const r = run("next", "next_quarter"); if (r && r.ok) toast(T(`${S.date} 開始。`, `${S.date} started.`)); }
   else if (t.id === "btn-acceptall") { const r = run("acceptall", "accept_all"); if (r && r.ok) toast(T(`接下 ${r.result} 張訂單。`, `Accepted ${r.result} contracts.`)); }
@@ -1364,6 +1418,9 @@ document.addEventListener("click", async ev => {
   else if (t.id === "btn-loan") { const r = run("loan", "loan", num("fin-amt")); if (r && r.ok) toast(T("已借款。", "Loan received.")); }
   else if (t.id === "btn-bond") { const r = run("bond", "bond", num("fin-amt")); if (r && r.ok) toast(T("公司債發行完成。", "Bonds issued.")); }
   else if (t.id === "btn-offer") { const r = run("offering", "offering", num("fin-pct")); if (r && r.ok) toast(T(`募得 ${fmt(r.result)} 億。`, `Raised ${fmt(r.result)} hundred million.`)); }
+  else if (t.dataset.meetingCard !== undefined) { const r = run("card", "play_card", t.dataset.meetingCard); if (r && r.ok) toast(T("已打出談判卡。","Card played.")); }
+  else if (t.dataset.meetingEnd !== undefined) { const r = run("meeting-end", "end_round"); if (r && r.ok) toast(r.result ? T("年度會議完成，配額已生效。","Meeting complete; allocations are active.") : T("對手已回應，進入下一回合。","Rival responded; next round begins.")); }
+  else if (t.dataset.meetingDelegate !== undefined) { const r = run("meeting-delegate", "auto_meeting"); if (r && r.ok) toast(T("幕僚已完成年度談判。","Staff completed the annual negotiation.")); }
   else if (t.dataset.choice !== undefined) { closeModal(); run("resolve", "resolve", Number(t.dataset.choice)); }
   else if (t.id === "btn-lang") { act("set_lang", S.lang === "zh" ? "en" : "zh"); }
   else if (t.id === "btn-save") showSave();
