@@ -121,6 +121,10 @@ input[type=number] {
 .fx-report-grid small { display: block; font-size: 10px; color: var(--muted); } .fx-report-grid b { font: 700 13px var(--f-data); }
 .fx-report .fx-skip { position: absolute; right: 6px; top: 5px; border: 0; padding: 0 5px; font-size: 11px; background: transparent; }
 @keyframes fx-report { 0% { opacity: 0; transform: translate(-50%,12px); } 10%,88% { opacity: 1; transform: translate(-50%,0); } 100% { opacity: 0; transform: translate(-50%,8px); } }
+@keyframes fx-fade { from { opacity: 0; } 20%,80% { opacity: 1; } to { opacity: 0; } }
+.fx-float.reduced, .fx-banner.reduced, .fx-card-result.reduced, .fx-report.reduced, .fx-fly.reduced { animation-name: fx-fade; animation-duration: 420ms; }
+.fx-pulse.reduced { animation: fx-pulse-reduced 280ms ease-out both; }
+@keyframes fx-pulse-reduced { from { opacity: .55; } to { opacity: 1; } }
 .fx-report.good { border-color: var(--good); } .fx-report.bad { border-color: var(--bad); }
 .event-icon { display: inline-grid; place-items: center; width: 34px; height: 34px; margin-right: 8px; border-radius: 5px; background: var(--chip); font: 700 22px var(--f-data); vertical-align: middle; }
 #dialog[data-kind="event"] h2 { align-items: center; } #dialog[data-kind="event"] .body { animation: fx-banner 420ms ease both; }
@@ -516,18 +520,21 @@ const FX = (() => {
     const m = effective();
     if (m !== "on" || !Number.isFinite(from) || !Number.isFinite(to)) { el.textContent = formatter(to); return; }
     const start = performance.now(), duration = Math.max(180, Math.min(650, ms));
+    let rafId = null;
     const tick = now => {
+      if (rafId != null) frames.delete(rafId);
       const p = Math.min(1, (now - start) / duration), eased = 1 - Math.pow(1 - p, 3);
       el.textContent = formatter(from + (to - from) * eased);
-      if (p < 1) { const id = requestAnimationFrame(tick); frames.add(id); } else el.textContent = formatter(to);
+      if (p < 1) { rafId = requestAnimationFrame(tick); frames.add(rafId); } else el.textContent = formatter(to);
     };
-    const id = requestAnimationFrame(tick); frames.add(id);
+    rafId = requestAnimationFrame(tick); frames.add(rafId);
   }
   function pulse(anchor, kind = "good") {
     const el = typeof anchor === "string" ? document.querySelector(anchor) : anchor;
     const m = effective(); if (!el || m === "off") return;
-    el.classList.remove("fx-pulse", "good", "bad", "warn"); void el.offsetWidth;
-    el.classList.add("fx-pulse", kind); later(() => el.classList.remove("fx-pulse", "good", "bad", "warn"), m === "reduced" ? 300 : 560);
+    el.classList.remove("fx-pulse", "good", "bad", "warn", "reduced"); void el.offsetWidth;
+    el.classList.add("fx-pulse", kind); if (m === "reduced") el.classList.add("reduced");
+    later(() => el.classList.remove("fx-pulse", "good", "bad", "warn", "reduced"), m === "reduced" ? 300 : 560);
   }
   function burst(anchor, kind = "coins") {
     const m = effective(); if (m !== "on") return;
@@ -571,7 +578,7 @@ const FX = (() => {
   function report(r) {
     if (!r || effective() === "off") return;
     const el = document.createElement("section"), head = document.createElement("h3"), grid = document.createElement("div"), skip = document.createElement("button");
-    el.className = "fx-report " + (r.net_income >= 0 ? "good" : "bad");
+    el.id = "fx-report-summary"; el.className = "fx-report " + (r.net_income >= 0 ? "good" : "bad") + (effective() === "reduced" ? " reduced" : "");
     head.textContent = T("季度結算", "Quarterly Report"); grid.className = "fx-report-grid";
     const costs = (r.opex || 0) + (r.payroll || 0) + (r.interest || 0) + (r.rd || 0) + (r.depreciation || 0) + (r.penalty || 0) + (r.dividend || 0);
     [[T("營收", "Revenue"), r.revenue], [T("總成本", "Costs"), costs], [T("淨利", "Net Income"), r.net_income]].forEach(([label, value]) => {
@@ -590,7 +597,7 @@ const FX = (() => {
   function fly(snapshot, destination, label) {
     const m = effective(); if (!snapshot || m === "off") return;
     const r = rectOf(destination), el = document.createElement("div");
-    el.className = "fx-fly"; el.textContent = label || snapshot.text || T("已更新", "Updated");
+    el.className = "fx-fly" + (m === "reduced" ? " reduced" : ""); el.textContent = label || snapshot.text || T("已更新", "Updated");
     el.style.left = snapshot.left + "px"; el.style.top = snapshot.top + "px";
     el.style.width = Math.min(220, Math.max(90, snapshot.width)) + "px"; add(el, m === "reduced" ? 300 : 780);
     const dx = r.left + r.width / 2 - snapshot.left, dy = r.top + r.height / 2 - snapshot.top;
@@ -598,7 +605,7 @@ const FX = (() => {
   }
   function dismissReport() { const el = document.querySelector(".fx-report"); cleanupNode(el); }
   function cycleMode() { mode = modes[(modes.indexOf(mode) + 1) % modes.length]; try { localStorage.setItem("chipwar.animations", mode); } catch (e) { /* ignore */ } return mode; }
-  function label() { return mode === "on" ? T("動畫：開", "Motion: On") : mode === "reduced" ? T("動畫：簡化", "Motion: Reduced") : T("動畫：關", "Motion: Off"); }
+  function label() { return mode === "on" && systemReduced() ? T("動畫：簡化（系統設定）", "Motion: Reduced (System)") : mode === "on" ? T("動畫：開", "Motion: On") : mode === "reduced" ? T("動畫：簡化", "Motion: Reduced") : T("動畫：關", "Motion: Off"); }
   function refreshControl() { const b = document.getElementById("btn-motion"); if (b) { b.textContent = label(); b.title = label(); b.setAttribute("aria-label", label()); } }
   return { beginBatch, capture, floatText, countTo, pulse, burst, banner, card, cardResult, report, meeting, fly, dismissReport, cycleMode, refreshControl, get mode() { return mode; }, get effectiveMode() { return effective(); } };
 })();
@@ -616,7 +623,7 @@ function feedback(kind, res, prev, capture) {
   const debtDelta = (newC.debt || 0) - (oldC.debt || 0);
   const trustDelta = (newC.trust || 0) - (oldC.trust || 0);
   const baseSound = { accept: "accept", acceptall: "accept", research: "research", build: "build",
-    loan: "cash", bond: "cash", offering: "cash", next: "tick", resolve: "tick" }[kind] || "click";
+    loan: "click", bond: "click", offering: "click", next: "tick", resolve: "tick" }[kind] || "click";
   SFX.play(baseSound);
 
   // Core HUD figures roll from the actual before/after state, not from translated log text.
@@ -726,8 +733,8 @@ function feedback(kind, res, prev, capture) {
   // Every quarter gets a compact, skippable settlement summary.
   if (kind === "next" && S.last_report) {
     FX.report(S.last_report);
-    if ((S.last_report.net_income || 0) > 0) { FX.burst("#report", "coins"); SFX.play("coin", 130); }
-    else if ((S.last_report.net_income || 0) < 0) { FX.floatText("#report", "−" + fmt(Math.abs(S.last_report.net_income), 1) + " " + T("億淨利", "net income"), "loss"); SFX.play("bad", 130); }
+    if ((S.last_report.net_income || 0) > 0) { FX.burst("#fx-report-summary", "coins"); SFX.play("coin", 130); }
+    else if ((S.last_report.net_income || 0) < 0) { FX.floatText("#fx-report-summary", "−" + fmt(Math.abs(S.last_report.net_income), 1) + " " + T("億淨利", "net income"), "loss"); SFX.play("bad", 130); }
   }
 
   if (S.game_over && !prev.game_over) {
