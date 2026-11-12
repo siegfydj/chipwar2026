@@ -773,7 +773,14 @@ function feedback(kind, res, prev, capture) {
   const removedClients = [...oldClientNames].filter(n => !newClientNames.has(n));
   if (kind === "next" && penalty > 0.001) {
     FX.pulse("#contracts-active", "bad"); FX.floatText("#contracts-active", "−" + fmt(penalty, 1) + " " + T("億違約金", "penalty"), "loss"); SFX.play("bad", 120);
-    if (removedClients.length) { FX.banner(T("客戶取消合約", "Customer Contract Lost"), removedClients.join(" · "), "bad"); SFX.play("lose", 260); }
+    if (removedClients.length) {
+      removedClients.forEach(client => {
+        const row = (capture && capture.contracts || []).find(x => x.client === client);
+        if (row) FX.fly(row.snapshot, $("#offers"), "✖ " + client);
+      });
+      FX.banner(T("客戶取消合約", "Customer Contract Lost"), removedClients.join(" · "), "bad");
+      FX.pulse("#contracts-active", "bad"); SFX.play("lose", 260);
+    }
   }
   const oldLost = prev.battle ? (prev.battle.lost_total || 0) : 0;
   const newLost = S.battle ? (S.battle.lost_total || 0) : 0;
