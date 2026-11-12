@@ -418,7 +418,8 @@ function localizeStatic() {
 /* 8-bit sound effects, synthesized with Web Audio (no files). The AudioContext is created on the
    first user gesture; every call is guarded so a browser without audio just stays silent. */
 const SFX = (() => {
-  let ctx = null, muted = false;
+  let ctx = null, muted = false, activeVoices = 0;
+  const scheduled = new Set();
   try { muted = localStorage.getItem("chipwar.muted") === "1"; } catch (e) { muted = false; }
   function ac() {
     try {
@@ -428,8 +429,11 @@ const SFX = (() => {
     } catch (e) { return null; }
   }
   function tone(freq, dur, { type = "square", vol = 0.05, at = 0, slide = null } = {}) {
+    if (activeVoices >= 3) return;
     const c = ac(); if (!c) return;
     const t = c.currentTime + at, o = c.createOscillator(), g = c.createGain();
+    activeVoices++;
+    o.onended = () => { activeVoices = Math.max(0, activeVoices - 1); };
     o.type = type; o.frequency.setValueAtTime(freq, t);
     if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + dur);
     g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
@@ -444,22 +448,163 @@ const SFX = (() => {
     build: () => { tone(98, 0.12, { type: "sawtooth", vol: 0.045 }); tone(82, 0.14, { type: "sawtooth", vol: 0.045, at: 0.14 }); },
     fabdone: () => seq([392, 523, 659, 784], 0.08, { type: "triangle", vol: 0.08 }),
     coin: () => { tone(988, 0.06); tone(1319, 0.22, { at: 0.06 }); },
+    cash: () => seq([659, 988, 1319], 0.1, { type: "triangle", vol: 0.045 }),
+    pay: () => seq([392, 294], 0.09, { type: "triangle", vol: 0.045 }),
     tick: () => seq([330, 494], 0.05, { type: "triangle", vol: 0.06 }),
     alert: () => seq([880, 0, 880, 0, 1175], 0.07, { vol: 0.045 }),
     bad: () => tone(150, 0.32, { type: "sawtooth", vol: 0.05, slide: 70 }),
+    lose: () => seq([440, 330, 220], 0.08, { type: "triangle", vol: 0.045 }),
+    card: () => seq([587, 740, 880], 0.065, { type: "triangle", vol: 0.04 }),
     gameover: () => seq([523, 440, 349, 262, 196], 0.2, { type: "triangle", vol: 0.08 }),
+    victory: () => seq([523, 659, 784, 1047], 0.1, { type: "triangle", vol: 0.06 }),
   };
+  function cancelScheduled() { scheduled.forEach(clearTimeout); scheduled.clear(); }
   return {
     play(name, delay = 0) {
       if (muted || !sounds[name]) return;
       const go = () => { try { sounds[name](); } catch (e) { /* no audio */ } };
-      delay ? setTimeout(go, delay) : go();
+      if (delay) { const id = setTimeout(() => { scheduled.delete(id); go(); }, delay); scheduled.add(id); } else go();
     },
+    cancelScheduled,
     get muted() { return muted; },
     toggle() { muted = !muted; try { localStorage.setItem("chipwar.muted", muted ? "1" : "0"); } catch (e) { /* ignore */ } if (!muted) ac(); return muted; },
   };
 })();
 
+/* One animation system for all game feedback. Effects are transient, non-blocking and cancelable. */
+const FX = (() => {
+  const modes = ["on", "reduced", "off"];
+  let mode = "on", root = null, timers = new Set(), frames = new Set(), animations = new Set();
+  try { const saved = localStorage.getItem("chipwar.animations"); if (modes.includes(saved)) mode = saved; } catch (e) { /* ignore */ }
+  function systemReduced() { try { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { return false; } }
+  function effective() { return mode === "off" ? "off" : (mode === "reduced" || systemReduced()) ? "reduced" : "on"; }
+  function layer() {
+    if (!root || !root.isConnected) { root = document.getElementById("fx-layer");
+      if (!root) { root = document.createElement("div"); root.id = "fx-layer"; root.setAttribute("aria-hidden", "true"); document.body.appendChild(root); }
+    }
+    return root;
+  }
+  function cleanupNode(node) { if (node && node.parentNode) node.parentNode.removeChild(node); }
+  function later(fn, ms) { const id = setTimeout(() => { timers.delete(id); fn(); }, ms); timers.add(id); return id; }
+  function add(node, ms) { layer().appendChild(node); later(() => cleanupNode(node), ms); return node; }
+  function cancelAll() {
+    timers.forEach(clearTimeout); timers.clear();
+    frames.forEach(cancelAnimationFrame); frames.clear();
+    animations.forEach(a => { try { a.cancel(); } catch (e) { /* ignore */ } }); animations.clear();
+    if (root) root.replaceChildren();
+  }
+  function beginBatch() { cancelAll(); }
+  function rectOf(anchor) {
+    const el = typeof anchor === "string" ? document.querySelector(anchor) : anchor;
+    if (el && el.getBoundingClientRect) { const r = el.getBoundingClientRect(); if (r.width || r.height) return r; }
+    return { left: window.innerWidth / 2 - 40, top: window.innerHeight / 2, width: 80, height: 20 };
+  }
+  function capture(el) {
+    if (!el || !el.getBoundingClientRect) return null;
+    const r = el.getBoundingClientRect();
+    return { left: r.left, top: r.top, width: r.width, height: r.height, text: (el.innerText || el.textContent || "").trim().slice(0, 90) };
+  }
+  function floatText(anchor, text, kind = "info") {
+    const m = effective(); if (m === "off") return;
+    const r = rectOf(anchor), el = document.createElement("div");
+    el.className = "fx-float " + kind + (m === "reduced" ? " reduced" : "");
+    el.textContent = text; el.style.left = Math.max(8, Math.min(window.innerWidth - 180, r.left + r.width / 2)) + "px";
+    el.style.top = Math.max(8, r.top + Math.min(r.height, 22)) + "px"; add(el, m === "reduced" ? 300 : 920);
+  }
+  function countTo(el, from, to, ms = 520, formatter = v => String(Math.round(v))) {
+    if (!el) return;
+    const m = effective();
+    if (m !== "on" || !Number.isFinite(from) || !Number.isFinite(to)) { el.textContent = formatter(to); return; }
+    const start = performance.now(), duration = Math.max(180, Math.min(650, ms));
+    const tick = now => {
+      const p = Math.min(1, (now - start) / duration), eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = formatter(from + (to - from) * eased);
+      if (p < 1) { const id = requestAnimationFrame(tick); frames.add(id); } else el.textContent = formatter(to);
+    };
+    const id = requestAnimationFrame(tick); frames.add(id);
+  }
+  function pulse(anchor, kind = "good") {
+    const el = typeof anchor === "string" ? document.querySelector(anchor) : anchor;
+    const m = effective(); if (!el || m === "off") return;
+    el.classList.remove("fx-pulse", "good", "bad", "warn"); void el.offsetWidth;
+    el.classList.add("fx-pulse", kind); later(() => el.classList.remove("fx-pulse", "good", "bad", "warn"), m === "reduced" ? 300 : 560);
+  }
+  function burst(anchor, kind = "coins") {
+    const m = effective(); if (m !== "on") return;
+    const r = rectOf(anchor), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const count = kind === "coins" ? 9 : 8;
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement("i"); p.className = "fx-particle " + kind;
+      const angle = (Math.PI * 2 * i / count) - Math.PI / 2, distance = 24 + (i % 3) * 12;
+      p.style.left = (cx - 3) + "px"; p.style.top = (cy - 3) + "px";
+      p.style.setProperty("--dx", Math.cos(angle) * distance + "px");
+      p.style.setProperty("--dy", Math.sin(angle) * distance - 10 + "px");
+      p.style.setProperty("--rot", (i % 2 ? 120 : -120) + "deg"); add(p, 850);
+    }
+  }
+  function banner(title, sub = "", kind = "info") {
+    const m = effective(); if (m === "off") return;
+    const el = document.createElement("div"); el.className = "fx-banner " + kind + (m === "reduced" ? " reduced" : "");
+    const b = document.createElement("b"), small = document.createElement("small"); b.textContent = title; small.textContent = sub;
+    el.append(b); if (sub) el.append(small); add(el, m === "reduced" ? 450 : 1080);
+  }
+  const eventIcons = { market: "📈", geopolitics: "🌐", disaster: "⚠", technology: "⚙", customer: "🤝" };
+  function card(eventState) {
+    const m = effective(); if (m === "off" || !eventState) return;
+    const el = document.createElement("div"); el.className = "fx-card-result" + (m === "reduced" ? " reduced" : "");
+    const icon = document.createElement("div"), title = document.createElement("b"), sub = document.createElement("small");
+    icon.className = "icon"; icon.textContent = eventIcons[eventState.category] || eventIcons.market;
+    title.textContent = eventState.title || ""; sub.textContent = T("事件已發生，請選擇處理方式。", "An event has occurred. Choose how to respond.");
+    el.append(icon, title, sub); add(el, m === "reduced" ? 500 : 1080);
+  }
+  function cardResult(eventState, deltaCash, deltaTrust) {
+    const m = effective(); if (m === "off" || !eventState) return;
+    const el = document.createElement("div"); el.className = "fx-card-result" + (m === "reduced" ? " reduced" : "");
+    const icon = document.createElement("div"), title = document.createElement("b"), sub = document.createElement("small");
+    icon.className = "icon"; icon.textContent = eventIcons[eventState.category] || eventIcons.market;
+    title.textContent = eventState.title || T("事件結果", "Event result");
+    const items = []; if (Math.abs(deltaCash) > 0.01) items.push((deltaCash > 0 ? "+" : "") + fmt(deltaCash, 1) + " " + T("億", "NT$100M"));
+    if (Math.abs(deltaTrust) > 0.1) items.push((deltaTrust > 0 ? "+" : "") + fmt(deltaTrust, 1) + " " + T("信任度", "trust"));
+    sub.textContent = items.join(" · ") || T("選擇已執行", "Choice applied");
+    el.append(icon, title, sub); add(el, m === "reduced" ? 500 : 1080);
+  }
+  function report(r) {
+    if (!r || effective() === "off") return;
+    const el = document.createElement("section"), head = document.createElement("h3"), grid = document.createElement("div"), skip = document.createElement("button");
+    el.className = "fx-report " + (r.net_income >= 0 ? "good" : "bad");
+    head.textContent = T("季度結算", "Quarterly Report"); grid.className = "fx-report-grid";
+    const costs = (r.opex || 0) + (r.payroll || 0) + (r.interest || 0) + (r.rd || 0) + (r.depreciation || 0) + (r.penalty || 0) + (r.dividend || 0);
+    [[T("營收", "Revenue"), r.revenue], [T("總成本", "Costs"), costs], [T("淨利", "Net Income"), r.net_income]].forEach(([label, value]) => {
+      const cell = document.createElement("div"), small = document.createElement("small"), bold = document.createElement("b");
+      small.textContent = label; bold.textContent = fmt(value || 0, 0); cell.append(small, bold); grid.append(cell);
+    });
+    skip.className = "fx-skip"; skip.type = "button"; skip.dataset.fxDismiss = "1"; skip.textContent = T("略過 ✕", "Skip ✕");
+    el.append(head, grid, skip); add(el, effective() === "reduced" ? 600 : 1200);
+  }
+  function meeting(summary) {
+    if (!summary || effective() === "off") return;
+    const list = (summary.results || []).slice(0, 3).map(x => x.client + " " + Math.round((x.share || 0) * 100) + "%").join(" · ");
+    banner(T("年度產能分配完成", "Annual Allocation Results"), list, "good");
+    (summary.results || []).forEach((x, i) => floatText("#offers", x.client + " " + Math.round((x.share || 0) * 100) + "%", (x.share || 0) >= .5 ? "gain" : "loss"));
+  }
+  function fly(snapshot, destination, label) {
+    const m = effective(); if (!snapshot || m === "off") return;
+    const r = rectOf(destination), el = document.createElement("div");
+    el.className = "fx-fly"; el.textContent = label || snapshot.text || T("已更新", "Updated");
+    el.style.left = snapshot.left + "px"; el.style.top = snapshot.top + "px";
+    el.style.width = Math.min(220, Math.max(90, snapshot.width)) + "px"; add(el, m === "reduced" ? 300 : 780);
+    const dx = r.left + r.width / 2 - snapshot.left, dy = r.top + r.height / 2 - snapshot.top;
+    if (m === "on" && el.animate) { const a = el.animate([{ transform: "translate(0,0) scale(1)", opacity: 1 }, { transform: "translate(" + dx + "px," + dy + "px) scale(.25)", opacity: 0 }], { duration: 760, easing: "cubic-bezier(.2,.7,.2,1)", fill: "forwards" }); animations.add(a); }
+  }
+  function dismissReport() { const el = document.querySelector(".fx-report"); cleanupNode(el); }
+  function cycleMode() { mode = modes[(modes.indexOf(mode) + 1) % modes.length]; try { localStorage.setItem("chipwar.animations", mode); } catch (e) { /* ignore */ } return mode; }
+  function label() { return mode === "on" ? T("動畫：開", "Motion: On") : mode === "reduced" ? T("動畫：簡化", "Motion: Reduced") : T("動畫：關", "Motion: Off"); }
+  function refreshControl() { const b = document.getElementById("btn-motion"); if (b) { b.textContent = label(); b.title = label(); b.setAttribute("aria-label", label()); } }
+  return { beginBatch, capture, floatText, countTo, pulse, burst, banner, card, cardResult, report, meeting, fly, dismissReport, cycleMode, refreshControl, get mode() { return mode; }, get effectiveMode() { return effective(); } };
+})();
+
+document.addEventListener("click", ev => { if (ev.target.closest("[data-fx-dismiss]")) FX.dismissReport(); });
+document.addEventListener("keydown", ev => { if (ev.key === "Escape") FX.dismissReport(); });
 /* Sound for what an action changed: the action itself, then news that arrived with it. */
 function feedback(kind, res, prev) {
   if (!res) return;
