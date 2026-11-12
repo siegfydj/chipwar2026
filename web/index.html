@@ -633,9 +633,10 @@ const FX = (() => {
     results.forEach(item => {
       const row = document.createElement("div"), label = document.createElement("span"), value = document.createElement("b"), track = document.createElement("i"), meter = document.createElement("span");
       row.className = "fx-meeting-row"; label.textContent = item.client; value.textContent = Math.round((item.share || 0) * 100) + "%";
-      meter.className = "fx-meeting-meter"; track.style.transform = "scaleX(" + (item.share || 0) + ")"; meter.append(track); row.append(label, meter, value); el.append(row);
+      meter.className = "fx-meeting-meter"; track.dataset.meetingShare = String(item.share || 0); track.style.transform = "scaleX(0)"; meter.append(track); row.append(label, meter, value); el.append(row);
     });
     add(el, m === "reduced" ? 600 : 1180);
+    el.querySelectorAll("[data-meeting-share]").forEach(track => progressBar(track, 0, Number(track.dataset.meetingShare)));
     results.forEach(item => floatText("#offers", item.client + " " + Math.round((item.share || 0) * 100) + "%", (item.share || 0) >= .5 ? "gain" : "loss"));
   }
   function fly(snapshot, destination, label) {
