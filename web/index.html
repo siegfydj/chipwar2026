@@ -94,6 +94,7 @@ input[type=number] {
 @keyframes fx-float { from { opacity: 0; transform: translate3d(0,10px,0) scale(.92); } 18% { opacity: 1; } to { opacity: 0; transform: translate3d(0,-42px,0) scale(1.04); } }
 .fx-pulse { animation: fx-pulse 520ms ease-out both; }
 .fx-shake { animation: fx-shake 360ms ease both; }
+.fx-shake.reduced { animation: fx-fade 280ms ease both; }
 @keyframes fx-shake { 0%,100% { transform: translateX(0); } 18%,54%,82% { transform: translateX(-5px); } 36%,72% { transform: translateX(5px); } }
 .fx-pulse.fx-kind-bad { --fx-pulse-color: var(--bad); } .fx-pulse.fx-kind-good { --fx-pulse-color: var(--good); } .fx-pulse.fx-kind-warn { --fx-pulse-color: var(--warn); }
 @keyframes fx-pulse { 0%,100% { transform: scale(1); } 35% { transform: scale(1.012); filter: drop-shadow(0 0 5px var(--fx-pulse-color)); } }
