@@ -784,7 +784,13 @@ function feedback(kind, res, prev, capture) {
   }
   const oldLost = prev.battle ? (prev.battle.lost_total || 0) : 0;
   const newLost = S.battle ? (S.battle.lost_total || 0) : 0;
-  if (newLost > oldLost) { FX.pulse("#offers", "bad"); FX.floatText("#offers", "−" + (newLost - oldLost) + " " + T("筆訂單被對手搶走", "orders won by rivals"), "loss"); SFX.play("lose", 120); }
+  if (newLost > oldLost) {
+    FX.pulse("#offers", "bad"); FX.pulse("#rivals", "warn");
+    FX.banner(T("對手搶走訂單", "Rival Won Orders"), "−" + (newLost - oldLost) + " " + T("筆訂單", "orders"), "bad");
+    const lostOffer = capture && capture.offers && capture.offers[0];
+    if (lostOffer) FX.fly(lostOffer.snapshot, $("#rivals"), T("對手取得訂單", "Rival acquired order"));
+    SFX.play("lose", 120);
+  }
   if (kind === "decline") {
     FX.fly(capture && capture.offer, $("#toast"), T("婉拒訂單", "Offer declined"));
     FX.floatText("#offers", T("訂單已婉拒", "Offer declined"), "info");
