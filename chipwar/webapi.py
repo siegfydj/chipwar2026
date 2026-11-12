@@ -28,15 +28,27 @@ def _r(v, n=2):
 
 
 def _event_category(event_id: str) -> str:
-    """Stable-ID classification for programmatic event artwork; never parse display copy."""
+    """Map stable event IDs to procedural icon categories; never inspect display copy."""
     key = (event_id or "").lower()
-    if any(x in key for x in ("quake", "earthquake", "fire", "flood", "typhoon", "disaster", "pandemic", "accident")):
+    disaster = {
+        "rand_power_outage", "921_earthquake", "sars_outbreak", "tohoku_quake",
+        "pandemic_shortage_2020", "drought_crisis", "taiwan_quake_2024", "fab_contamination",
+    }
+    geopolitics = {"huawei_export_ban", "us_tariffs_2025", "spec_taiwan_strait"}
+    technology = {
+        "tech_transfer", "copper_lowk", "65nm_competition", "40nm_ramp", "28nm_battle",
+        "euv_consortium", "finfet_transition", "info_packaging", "7nm_race", "gf_drop_7nm",
+        "gf_7nm_decision", "euv_mass_production", "2nm_mass_production", "spec_high_na_euv",
+        "spec_backside_power", "spec_cpo_photonics",
+    }
+    customer = {"rand_customer_bankruptcy", "apple_a8_order", "trust_crisis"}
+    if key in disaster or any(x in key for x in ("earthquake", "quake", "flood", "typhoon", "fire", "accident", "outage")):
         return "disaster"
-    if any(x in key for x in ("export", "sanction", "embargo", "trade_war", "geopolit", "tariff", "war_")):
+    if key in geopolitics or any(x in key for x in ("export", "sanction", "embargo", "trade_war", "geopolit", "tariff", "strait")):
         return "geopolitics"
-    if any(x in key for x in ("node", "euv", "litho", "process", "technology", "tech_", "yield", "fab_")):
+    if key in technology or any(x in key for x in ("node", "euv", "litho", "process", "technology", "tech_", "yield", "fab_", "nm_")):
         return "technology"
-    if any(x in key for x in ("customer", "client", "apple", "qualcomm", "nvidia", "amd", "google", "intel_audit")):
+    if key in customer or any(x in key for x in ("customer", "client", "apple", "qualcomm", "nvidia", "amd", "google")):
         return "customer"
     return "market"
 
