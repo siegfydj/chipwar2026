@@ -87,6 +87,51 @@ input[type=number] {
   color: var(--bad); padding: 9px 12px; margin: -4px 0 14px; font-weight: 700; border-radius: 3px
 }
 
+/* T9: transient effects are isolated in one non-interactive overlay layer. */
+#fx-layer { position: fixed; inset: 0; z-index: 10000; pointer-events: none; overflow: hidden; }
+.fx-float { position: fixed; z-index: 2; white-space: nowrap; font: 800 15px var(--f-data); text-shadow: 0 1px 2px var(--panel); animation: fx-float 900ms cubic-bezier(.2,.7,.2,1) both; }
+.fx-float.gain { color: var(--good); } .fx-float.loss { color: var(--bad); } .fx-float.info { color: var(--accent); }
+@keyframes fx-float { from { opacity: 0; transform: translate3d(0,10px,0) scale(.92); } 18% { opacity: 1; } to { opacity: 0; transform: translate3d(0,-42px,0) scale(1.04); } }
+.fx-pulse { animation: fx-pulse 520ms ease-out both; }
+.fx-pulse.bad { --fx-pulse-color: var(--bad); } .fx-pulse.good { --fx-pulse-color: var(--good); } .fx-pulse.warn { --fx-pulse-color: var(--warn); }
+@keyframes fx-pulse { 0%,100% { transform: scale(1); } 35% { transform: scale(1.012); filter: drop-shadow(0 0 5px var(--fx-pulse-color)); } }
+.fx-particle { position: fixed; width: 7px; height: 7px; border-radius: 2px; z-index: 1; animation: fx-particle 820ms cubic-bezier(.15,.7,.25,1) both; }
+.fx-particle.coins { background: var(--accent); box-shadow: 0 0 5px var(--warn); }
+.fx-particle.sparks { background: var(--good); box-shadow: 0 0 6px var(--good); }
+.fx-particle.dust { background: var(--muted); opacity: .7; }
+.fx-particle.confetti { background: var(--accent); }
+@keyframes fx-particle { from { opacity: .95; transform: translate3d(0,0,0) scale(1); } to { opacity: 0; transform: translate3d(var(--dx),var(--dy),0) rotate(var(--rot)) scale(.25); } }
+.fx-banner { position: fixed; z-index: 3; top: max(14px, env(safe-area-inset-top)); left: 50%; width: min(520px, calc(100vw - 28px)); transform: translateX(-50%);
+  border: 2px solid var(--accent); background: var(--title); color: var(--title-ink); padding: 10px 14px; border-radius: 5px; text-align: center;
+  box-shadow: 0 6px 22px rgba(0,0,0,.24); animation: fx-banner 1050ms ease both; }
+.fx-banner.bad { border-color: var(--bad); } .fx-banner.good { border-color: var(--good); }
+.fx-banner b { display: block; font: 800 15px var(--f-display); } .fx-banner small { display: block; opacity: .88; font-size: 11px; margin-top: 2px; }
+@keyframes fx-banner { 0% { opacity: 0; transform: translate(-50%,-14px) scale(.98); } 12%,78% { opacity: 1; transform: translate(-50%,0) scale(1); } 100% { opacity: 0; transform: translate(-50%,-8px) scale(.99); } }
+.fx-card-result { position: fixed; z-index: 3; left: 50%; top: 20%; width: min(430px, calc(100vw - 32px)); transform: translateX(-50%);
+  padding: 14px; border: 2px solid var(--line); border-radius: 6px; background: var(--panel); box-shadow: 0 10px 28px rgba(0,0,0,.28);
+  animation: fx-card-flip 1050ms ease both; text-align: center; }
+.fx-card-result .icon { font-size: 30px; line-height: 1.2; } .fx-card-result b { display: block; font-family: var(--f-display); }
+.fx-card-result small { display: block; color: var(--muted); margin-top: 4px; }
+@keyframes fx-card-flip { 0% { opacity: 0; transform: translateX(-50%) perspective(700px) rotateY(82deg) scale(.92); } 18%,82% { opacity: 1; transform: translateX(-50%) perspective(700px) rotateY(0) scale(1); } 100% { opacity: 0; transform: translateX(-50%) perspective(700px) rotateY(-12deg) scale(.98); } }
+.fx-report { position: fixed; z-index: 4; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); width: min(520px, calc(100vw - 28px));
+  transform: translateX(-50%); border: 2px solid var(--accent); background: var(--panel); color: var(--ink); border-radius: 5px;
+  box-shadow: 0 8px 26px rgba(0,0,0,.28); padding: 10px 12px; animation: fx-report 1150ms ease both; pointer-events: auto; }
+.fx-report h3 { font-size: 14px; margin-bottom: 6px; } .fx-report-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
+.fx-report-grid div { min-width: 0; padding: 5px; background: var(--chip); border-radius: 3px; text-align: center; }
+.fx-report-grid small { display: block; font-size: 10px; color: var(--muted); } .fx-report-grid b { font: 700 13px var(--f-data); }
+.fx-report .fx-skip { position: absolute; right: 6px; top: 5px; border: 0; padding: 0 5px; font-size: 11px; background: transparent; }
+@keyframes fx-report { 0% { opacity: 0; transform: translate(-50%,12px); } 10%,88% { opacity: 1; transform: translate(-50%,0); } 100% { opacity: 0; transform: translate(-50%,8px); } }
+.fx-report.good { border-color: var(--good); } .fx-report.bad { border-color: var(--bad); }
+.event-icon { display: inline-grid; place-items: center; width: 34px; height: 34px; margin-right: 8px; border-radius: 5px; background: var(--chip); font: 700 22px var(--f-data); vertical-align: middle; }
+#dialog[data-kind="event"] h2 { align-items: center; } #dialog[data-kind="event"] .body { animation: fx-banner 420ms ease both; }
+.fx-fly { position: fixed; z-index: 5; max-width: 220px; padding: 7px 9px; border: 1px solid var(--accent); border-radius: 4px; background: var(--panel); color: var(--ink);
+  font-size: 11px; font-weight: 700; pointer-events: none; transform-origin: top left; box-shadow: 0 4px 12px rgba(0,0,0,.18); }
+.fx-motion-state { font-size: 10px; opacity: .8; margin-left: 3px; }
+@media (max-width: 720px) { .fx-report { bottom: max(10px, env(safe-area-inset-bottom)); } .fx-card-result { top: 15%; } .fx-float { font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) {
+  .fx-float, .fx-particle, .fx-banner, .fx-card-result, .fx-report, .fx-pulse, #dialog[data-kind="event"] .body { animation-duration: 1ms !important; }
+}
+
 /* columns */
 .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; align-items: start }
 @media (max-width: 1100px) { .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) } .col3 { grid-column: 1 / -1 } }
@@ -312,6 +357,7 @@ textarea { width: 100%; min-height: 120px; font: 11px var(--f-data); background:
     <div class="acts">
       <button class="primary" id="btn-next">下一季 ▶</button>
       <button id="btn-mute" aria-label="音效開關">🔊</button>
+      <button id="btn-motion" aria-label="動畫設定" title="動畫：開">動畫：開</button>
       <button id="btn-lang" aria-label="切換事件語言">EN</button>
       <button id="btn-save">存檔</button>
       <button id="btn-load">讀檔</button>
@@ -360,7 +406,7 @@ function localizeStatic() {
   const headings = document.querySelectorAll(".grid .win > h2");
   const labels = S.lang === "en" ? ["Fabs", "Capacity by Process", "Technology Race", "Quarterly Orders", "R&D", "Fab Construction", "Finance", "Last Quarter", "Business Trends", "News"] : ["晶圓廠", "各製程產能", "製程競賽", "本季訂單", "研發", "建廠", "財務", "上季成績", "經營走勢", "訊息"];
   headings.forEach((h, i) => { if (labels[i]) h.childNodes[0].textContent = labels[i] + " "; });
-  const ids = { "btn-next": ["下一季 ▶", "Next Quarter ▶"], "btn-acceptall": ["接受所有可交付訂單", "Accept All Deliverable Orders"], "btn-tree": ["科技樹", "Technology Tree"], "btn-save": ["存檔", "Save"], "btn-load": ["讀檔", "Load"], "btn-new": ["新遊戲", "New Game"] };
+  const ids = { "btn-next": ["下一季 ▶", "Next Quarter ▶"], "btn-motion": ["動畫：開", "Motion: On"], "btn-acceptall": ["接受所有可交付訂單", "Accept All Deliverable Orders"], "btn-tree": ["科技樹", "Technology Tree"], "btn-save": ["存檔", "Save"], "btn-load": ["讀檔", "Load"], "btn-new": ["新遊戲", "New Game"] };
   Object.entries(ids).forEach(([id, pair]) => { const el = $(id); if (el) el.textContent = S.lang === "en" ? pair[1] : pair[0]; });
   const ems = document.querySelectorAll(".grid .win > h2 em");
   if (ems[1]) ems[1].textContent = T("已承諾 / 可接單", "Committed / Available");
