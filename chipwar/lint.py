@@ -287,6 +287,12 @@ def main(argv=None):
         print("ERROR", "[card negotiation]", e)
     print(f"card negotiation data: {len(card_errors)} errors")
     errors += card_errors
+    from .t5_data_lint import lint_t5_data
+    t5_errors = lint_t5_data(data)
+    for e in t5_errors:
+        print("ERROR", "[T5 data]", e)
+    print(f"T5 data: {len(t5_errors)} errors")
+    errors += t5_errors
     return 1 if errors else 0
 
 
