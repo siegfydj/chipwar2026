@@ -9,6 +9,7 @@ from typing import Optional
 from . import competitors as comp
 from . import events as ev
 from . import market as mkt
+from . import negotiation as nego
 from . import finance
 from . import i18n
 from . import save
@@ -153,6 +154,7 @@ def state() -> dict:
                        "quarters_left": l.quarters_left} for l in co.loans],
         },
         "pending_event": pe,
+        "meeting_active": bool(g.pending_meeting and not g.pending_event),
         "history": [{"date": h["date"], "revenue": _r(h["revenue"], 1), "net_income": _r(h["net_income"], 1),
                      "market_cap": _r(h.get("market_cap", 0.0), 0), "cash": _r(h["cash"], 1),
                      "share_price": _r(h.get("share_price", 0.0), 2)}
@@ -170,7 +172,7 @@ def state() -> dict:
 def _wrap(fn, *args) -> str:
     try:
         res = fn(*args)
-        out = {"ok": True, "error": None, "result": res if isinstance(res, (str, int, float, bool)) else None}
+        out = {"ok": True, "error": None, "result": res if isinstance(res, (str, int, float, bool, dict, list)) else None}
     except (ActionError, ValueError) as e:
         out = {"ok": False, "error": i18n.message(str(e), G.lang if G else "zh")}
     out["state"] = state()
@@ -251,14 +253,82 @@ def resolve(choice) -> str:
     return _wrap(G.resolve_event, int(choice))
 
 
+def meeting_state() -> str:
+    """Return the current meeting, localized hand cards, weights, and complete play log."""
+    def payload():
+        nego._require_meeting(G)
+        mt = G.pending_meeting
+        member = nego.current_member(G)
+        all_cards = nego.cards(G)
+        hand = []
+        for card_id in mt["hand"]:
+            card = all_cards[card_id]
+            playable, reason = nego.card_playable(G, card, member)
+            cost = card.get("cost") or {}
+            req = card.get("requires") or {}
+            hand.append({
+                "id": card_id,
+                "name": card.get("name_en", card_id) if G.lang == "en" else card.get("name_zh", card_id),
+                "category": card.get("category", ""),
+                "ap": card.get("ap", 0),
+                "effects": card.get("effects", []),
+                "cost": cost,
+                "requires": req,
+                "flavor": card.get("flavor_en", card.get("flavor_zh", "")) if G.lang == "en" else card.get("flavor_zh", ""),
+                "playable": playable,
+                "reason": i18n.message(reason, G.lang) if reason else "",
+            })
+        plays = []
+        for play in member.get("plays", []):
+            card = all_cards.get(play["card"], {})
+            plays.append({
+                "side": play["side"], "round": play["round"], "card": play["card"],
+                "name": card.get("name_en", play["card"]) if G.lang == "en" else card.get("name_zh", play["card"]),
+            })
+        return {
+            "date": G.date, "round": mt["round"], "rounds": nego.cfg(G).get("rounds", 3),
+            "ap": mt["ap"], "ap_per_round": nego.cfg(G).get("ap_per_round", 3),
+            "current": mt["current"], "member_count": len(mt["members"]),
+            "client": member["client"], "node": member["node"], "rival_id": member.get("rival_id"),
+            "support": member["support"], "weights": member["weights"],
+            "members": [{"client": m["client"], "support": m["support"], "done": m["done"],
+                         "weights": m["weights"]} for m in mt["members"]],
+            "hand": hand, "plays": plays,
+            "cash": _r(G.player.cash, 1),
+        }
+    return _wrap(payload)
+
+
+def play_card(card_id) -> str:
+    return _wrap(lambda: nego.play_card(G, str(card_id)))
+
+
+def end_round() -> str:
+    global LAST_MEETING
+    def run():
+        global LAST_MEETING
+        result = nego.end_round(G)
+        if result is not None:
+            LAST_MEETING = result
+        return result
+    return _wrap(run)
+
+
+def auto_meeting() -> str:
+    global LAST_MEETING
+    def run():
+        global LAST_MEETING
+        LAST_MEETING = nego.auto_meeting(G)
+        return LAST_MEETING
+    return _wrap(run)
+
+
 def next_quarter() -> str:
     global LAST_REPORT, LAST_MEETING
 
     def run():
         global LAST_REPORT, LAST_MEETING
         LAST_MEETING = None
-        if G.pending_meeting and not G.pending_event:
-            LAST_MEETING = G.auto_meeting()    # T4 P1 automatic meeting: expose summary for UI feedback
         r = G.step_quarter()
         LAST_REPORT = {k: _r(v, 2) for k, v in r.items()}
     return _wrap(run)
