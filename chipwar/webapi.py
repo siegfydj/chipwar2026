@@ -43,12 +43,22 @@ def state() -> dict:
     done = set(co.researched)
     avail = set(g.research_targets())
     sug = g.suggested_target()
+    reveal = {
+        tid for tid in g.techs.order
+        if tid in done or tid in avail
+        or any(req in done for req in g.techs.techs[tid]["requires"])
+    }
     techs = []
     for tid in g.techs.order:
         t = g.techs.techs[tid]
+        if tid not in reveal:
+            # Do not send identifying metadata for technologies behind the fog.
+            techs.append({"hidden": True, "kind": t["kind"]})
+            continue
         status = "done" if tid in done else "available" if tid in avail else "locked"
+        visible_requires = [req for req in t["requires"] if req in reveal]
         techs.append({"id": tid, "name": t.get("name_en", tid) if g.lang == "en" else t["name_zh"], "name_en": t.get("name_en", tid), "kind": t["kind"],
-                      "year": t["year"], "requires": t["requires"], "status": status,
+                      "year": t["year"], "requires": visible_requires, "status": status,
                       "effect": t.get("effect", {}), "desc": t.get("desc_en", t.get("desc_zh", "")) if g.lang == "en" else t.get("desc_zh", ""),
                       "cost": _r(g.tech_cost(tid), 1) if status == "available" else None,
                       "progress": _r(co.rd_progress.get(tid, 0.0), 1)})
