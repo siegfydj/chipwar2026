@@ -606,23 +606,134 @@ const FX = (() => {
 document.addEventListener("click", ev => { if (ev.target.closest("[data-fx-dismiss]")) FX.dismissReport(); });
 document.addEventListener("keydown", ev => { if (ev.key === "Escape") FX.dismissReport(); });
 /* Sound for what an action changed: the action itself, then news that arrived with it. */
-function feedback(kind, res, prev) {
+function feedback(kind, res, prev, capture) {
   if (!res) return;
-  if (!res.ok) { SFX.play("bad"); return; }
-  const sound = { accept: "accept", acceptall: "accept", research: res.result ? "unlock" : "research", build: "build",
-    loan: "coin", bond: "coin", offering: "coin", next: "tick" }[kind] || "click";
-  SFX.play(sound);
+  FX.beginBatch(); SFX.cancelScheduled();
+  if (!res.ok) { SFX.play("bad"); FX.pulse("#toast", "bad"); return; }
   if (!prev) return;
-  const old = new Set(prev.messages), fresh = S.messages.filter(m => !old.has(m)).join("\n");
-  let at = 220;
-  const later = n => { SFX.play(n, at); at += 260; };
-  if (/研發突破|R&D breakthrough/.test(fresh) && kind !== "research") later("unlock");
-  if (/完工|construction completed/.test(fresh)) later("fabdone");
-  if (/被搶|短交|取消剩餘|資金缺口|緊急融資|退出|事故|short delivery|contract cancelled|funding gap|emergency financing|incident/.test(fresh) || (kind === "next" && S.last_report && S.last_report.net_income < 0)) later("bad");
-  if (S.game_over && !prev.game_over) later("gameover");
-  else if (S.pending_event && !prev.pending_event) later("alert");
-}
+  const oldC = prev.company || {}, newC = S.company || {};
+  const cashDelta = (newC.cash || 0) - (oldC.cash || 0);
+  const debtDelta = (newC.debt || 0) - (oldC.debt || 0);
+  const trustDelta = (newC.trust || 0) - (oldC.trust || 0);
+  const baseSound = { accept: "accept", acceptall: "accept", research: "research", build: "build",
+    loan: "cash", bond: "cash", offering: "cash", next: "tick", resolve: "tick" }[kind] || "click";
+  SFX.play(baseSound);
 
+  // Core HUD figures roll from the actual before/after state, not from translated log text.
+  FX.countTo($("hud-cash"), oldC.cash, newC.cash, 520, v => fmt(v, 0));
+  FX.countTo($("hud-debt"), oldC.debt, newC.debt, 520, v => fmt(v, 0));
+  FX.countTo($("hud-trust"), oldC.trust, newC.trust, 520, v => fmt(v, 0));
+  FX.countTo($("hud-share-price"), oldC.share_price, newC.share_price, 520, v => fmt(v, 1));
+  FX.countTo($("hud-market-cap"), oldC.market_cap, newC.market_cap, 520, v => fmt(v, 0));
+
+  if (Math.abs(cashDelta) > 0.05) {
+    FX.floatText("#kpis", (cashDelta > 0 ? "+" : "−") + fmt(Math.abs(cashDelta), 1) + " " + T("億現金", "cash"), cashDelta > 0 ? "gain" : "loss");
+    if (cashDelta > 0) FX.burst("#kpis", "coins");
+    SFX.play(cashDelta > 0 ? (kind === "loan" || kind === "bond" || kind === "offering" ? "cash" : "coin") : "pay", 90);
+  }
+  if (Math.abs(debtDelta) > 0.05) FX.floatText("#finance", (debtDelta > 0 ? "+" : "−") + fmt(Math.abs(debtDelta), 1) + " " + T("億負債", "debt"), debtDelta > 0 ? "info" : "gain");
+  if (Math.abs(trustDelta) > 0.2) {
+    FX.pulse("#kpis", trustDelta > 0 ? "good" : "bad");
+    FX.floatText("#kpis", (trustDelta > 0 ? "+" : "−") + fmt(Math.abs(trustDelta), 1) + " " + T("信任度", "trust"), trustDelta > 0 ? "gain" : "loss");
+  }
+
+  // Accepted contracts fly into the order panel and show the resulting customer relationship.
+  const oldContracts = new Set((prev.contracts || []).map(c => [c.client, c.node, c.wafers].join("|")));
+  const addedContracts = (S.contracts || []).filter(c => !oldContracts.has([c.client, c.node, c.wafers].join("|")));
+  if (addedContracts.length) {
+    FX.fly(capture, $("offers"), "✓ " + addedContracts.map(c => c.client).join(" · "));
+    FX.pulse("#offers", "good");
+    addedContracts.forEach(c => FX.floatText("#offers", "♥ " + c.client + " " + fmt(c.relation, 0), "gain"));
+    if (kind === "acceptall") FX.banner(T("訂單已全部接受", "Orders accepted"), addedContracts.length + " " + T("份新合約", "new contracts"), "good");
+  }
+
+  // R&D progress and unlocks.
+  const oldTech = Object.fromEntries((prev.techs || []).filter(t => !t.hidden).map(t => [t.id, t]));
+  const newTech = (S.techs || []).filter(t => !t.hidden);
+  const unlocked = newTech.filter(t => t.status === "done" && oldTech[t.id] && oldTech[t.id].status !== "done");
+  if (unlocked.length) {
+    FX.banner(T("技術解鎖！", "Technology Unlocked!"), unlocked.map(t => t.name).join(" · "), "good");
+    FX.burst("#rd", "sparks"); FX.pulse("#rd", "good"); SFX.play("unlock", 120);
+  } else if (kind === "research") {
+    FX.pulse("#rd", "good"); FX.floatText("#rd", T("研發進度增加", "R&D progress added"), "info");
+  }
+
+  // Fab construction, completion, yield improvement and capacity changes.
+  const oldFabs = Object.fromEntries((prev.fabs || []).map(f => [f.name, f]));
+  const newFabs = S.fabs || [];
+  const startedFabs = newFabs.filter(f => !oldFabs[f.name]);
+  const completedFabs = newFabs.filter(f => oldFabs[f.name] && !oldFabs[f.name].operational && f.operational);
+  if (startedFabs.length) { FX.banner(T("晶圓廠動工", "Fab construction started"), startedFabs.map(f => f.name + " · " + f.node).join(" · "), "info"); FX.burst("#fabs", "dust"); FX.pulse("#fabs", "warn"); }
+  if (completedFabs.length) { FX.banner(T("晶圓廠完工！", "Fab Completed!"), completedFabs.map(f => f.name + " · " + f.node).join(" · "), "good"); FX.burst("#fabs", "sparks"); FX.pulse("#fabs", "good"); SFX.play("fabdone", 120); }
+  for (const f of newFabs) {
+    const old = oldFabs[f.name];
+    if (old && f.operational && old.yield != null && f.yield > old.yield + 0.001) {
+      FX.pulse("#fabs", "good"); FX.floatText("#fabs", f.name + " · Yield " + pct(f.yield), "gain");
+    }
+  }
+  const oldCapacity = (prev.nodes || []).reduce((n, x) => n + (x.capacity || 0), 0);
+  const newCapacity = (S.nodes || []).reduce((n, x) => n + (x.capacity || 0), 0);
+  if (newCapacity > oldCapacity + 0.01) { FX.pulse("#nodes", "good"); FX.floatText("#nodes", "+" + fmt(newCapacity - oldCapacity, 1) + "K " + T("產能", "capacity"), "gain"); }
+
+  // Contract shortfalls, customer cancellations and expired unaccepted offers.
+  const penalty = S.last_report ? (S.last_report.penalty || 0) : 0;
+  const oldClientNames = new Set((prev.contracts || []).map(c => c.client));
+  const newClientNames = new Set((S.contracts || []).map(c => c.client));
+  const removedClients = [...oldClientNames].filter(n => !newClientNames.has(n));
+  if (kind === "next" && penalty > 0.001) {
+    FX.pulse("#offers", "bad"); FX.floatText("#offers", "−" + fmt(penalty, 1) + " " + T("億違約金", "penalty"), "loss"); SFX.play("bad", 120);
+    if (removedClients.length) { FX.banner(T("客戶取消合約", "Customer Contract Lost"), removedClients.join(" · "), "bad"); SFX.play("lose", 260); }
+  }
+  const oldLost = prev.battle ? (prev.battle.lost_total || 0) : 0;
+  const newLost = S.battle ? (S.battle.lost_total || 0) : 0;
+  if (newLost > oldLost) { FX.pulse("#offers", "bad"); FX.floatText("#offers", "−" + (newLost - oldLost) + " " + T("筆訂單被對手搶走", "orders won by rivals"), "loss"); SFX.play("lose", 120); }
+  if (kind === "next") {
+    const currentKeys = new Set((S.offers || []).map(o => [o.client, o.node].join("|")));
+    const activeContracts = new Set((S.contracts || []).map(c => [c.client, c.node].join("|")));
+    const expired = (prev.offers || []).filter(o => !currentKeys.has([o.client, o.node].join("|")) && !activeContracts.has([o.client, o.node].join("|")));
+    if (expired.length) { FX.floatText("#offers", T("逾期未接訂單", "Unaccepted offers expired") + " ×" + expired.length, "info"); SFX.play("click", 140); }
+  }
+
+  // Competitors reaching a new process node.
+  const oldRivals = Object.fromEntries((prev.rivals || []).map(r => [r.name, r.node]));
+  const advanced = (S.rivals || []).filter(r => oldRivals[r.name] && r.node && r.node !== oldRivals[r.name]);
+  if (advanced.length) { FX.banner(T("對手製程突破", "Rival Technology Advance"), advanced.map(r => r.name + " · " + r.node).join(" · "), "warn"); FX.pulse("#rivals", "warn"); SFX.play("alert", 120); }
+
+  // Market movement and T7 danger countdowns.
+  const oldCap = Number(oldC.market_cap || 0), newCap = Number(newC.market_cap || 0);
+  if (oldCap > 0 && Math.abs(newCap - oldCap) / oldCap >= 0.1) {
+    const up = newCap >= oldCap; FX.pulse("#kpis", up ? "good" : "bad"); FX.floatText("#kpis", (up ? "▲ " : "▼ ") + fmt(Math.abs((newCap / oldCap - 1) * 100), 0) + "%", up ? "gain" : "loss");
+    SFX.play(up ? "tick" : "bad", 180);
+  }
+  if (S.end_state_warning && (!prev.end_state_warning || prev.end_state_warning.kind !== S.end_state_warning.kind || prev.end_state_warning.quarters_remaining !== S.end_state_warning.quarters_remaining)) {
+    FX.banner(T("公司存續警告", "Company Survival Warning"), S.end_state_warning.message, "bad"); FX.pulse("#end-warning", "bad"); SFX.play("alert", 120);
+  }
+
+  // Automatic annual card-meeting summary (T4 P1 fallback).
+  if (S.last_meeting && S.last_meeting !== prev.last_meeting) {
+    FX.meeting(S.last_meeting);
+    const avg = (S.last_meeting.results || []).reduce((n, x) => n + (x.share || 0), 0) / Math.max(1, (S.last_meeting.results || []).length);
+    SFX.play(avg >= 0.5 ? "accept" : "lose", 120);
+  }
+
+  // Event arrival and outcome are driven by structured state changes.
+  if (S.pending_event && !prev.pending_event) { FX.card(S.pending_event); SFX.play("alert", 120); }
+  else if (prev.pending_event && !S.pending_event && kind === "resolve") {
+    FX.cardResult(prev.pending_event, cashDelta, trustDelta);
+    if (cashDelta > 0 || trustDelta > 0.1) SFX.play("unlock", 120); else if (cashDelta < 0 || trustDelta < -0.1) SFX.play("bad", 120);
+  }
+
+  // Every quarter gets a compact, skippable settlement summary.
+  if (kind === "next" && S.last_report) {
+    FX.report(S.last_report);
+    if ((S.last_report.net_income || 0) > 0) { FX.burst("#report", "coins"); SFX.play("coin", 130); }
+    else if ((S.last_report.net_income || 0) < 0) { FX.floatText("#report", "−" + fmt(Math.abs(S.last_report.net_income), 1) + " " + T("億淨利", "net income"), "loss"); SFX.play("bad", 130); }
+  }
+
+  if (S.game_over && !prev.game_over) {
+    FX.banner(T("遊戲結束", "Game Over"), S.game_over, "bad"); FX.pulse("#dialog", "bad"); SFX.play("gameover", 120);
+  }
+}
 function toast(msg, bad) { const t = $("toast"); t.textContent = msg || ""; t.className = "toast " + (bad ? "bad" : "good"); }
 
 async function boot() {
@@ -1095,7 +1206,8 @@ document.addEventListener("click", async ev => {
   const t = ev.target.closest("button"); if (!t || t.disabled) return;
   const num = id => Number($(id).value);
   const prev = S;
-  const run = (kind, fn, ...args) => { const r = act(fn, ...args); feedback(kind, r, prev); return r; };
+  const run = (kind, fn, ...args) => { const source = FX.capture(t.closest(".offer") || (kind === "next" ? $("offers") : t)); const r = act(fn, ...args); feedback(kind, r, prev, source); return r; };
+  if (t.id === "btn-motion") { const mode = FX.cycleMode(); FX.refreshControl(); toast(mode === "on" ? T("動畫已開啟", "Animations on") : mode === "reduced" ? T("動畫已簡化", "Reduced animations") : T("動畫已關閉；音效仍獨立運作", "Animations off; sound remains independent")); SFX.play("click"); return; }
   if (t.id === "btn-mute") { SFX.toggle(); $("btn-mute").textContent = SFX.muted ? "🔇" : "🔊"; SFX.play("click"); return; }
   const isAction = ["btn-next", "btn-acceptall", "btn-rd", "btn-build", "btn-loan", "btn-bond", "btn-offer"].includes(t.id)
     || t.dataset.accept !== undefined || t.dataset.acceptConfirm !== undefined || t.dataset.choice !== undefined;
