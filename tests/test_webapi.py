@@ -41,7 +41,7 @@ def test_english_web_state_uses_english_company_and_technology_copy():
     st = r["state"]
     assert st["lang"] == "en"
     assert st["company"]["name"] == "UMC"
-    assert all(t["name"] == t["name_en"] for t in st["techs"])
+    assert all(t["name"] == t["name_en"] for t in st["techs"] if not t.get("hidden"))
     assert st["traits"][0]["label"] == "Second-place handicap"
     assert "Second-place handicap" in st["traits"][0]["label"]
 
@@ -52,3 +52,33 @@ def test_english_web_errors_are_localized():
     assert not r["ok"]
     assert "Invalid R&D investment" in r["error"]
     assert not any(chinese in r["error"] for chinese in "現金不足尚未掌握建廠")
+
+
+def test_technology_fog_hides_identifiers_years_and_effects_until_revealed():
+    r = j(w.new_game(19, "zh", company="tsmc"))
+    st = r["state"]
+    hidden = [t for t in st["techs"] if t.get("hidden")]
+    visible = [t for t in st["techs"] if not t.get("hidden")]
+
+    assert hidden
+    assert visible
+    assert all(set(t) == {"hidden", "kind"} for t in hidden)
+    assert "2nm" not in json.dumps(hidden, ensure_ascii=False)
+
+    # 2um is complete, so its child is revealed even though another prerequisite remains.
+    frontier = next(t for t in visible if t["id"] == "1.5um")
+    assert frontier["status"] == "locked"
+    assert frontier["year"] == 1989
+    assert "2um" in frontier["requires"]
+    assert all(t["id"] in {x["id"] for x in visible} for t in st["research"]["targets"])
+    assert all(t["status"] == "available" for t in st["research"]["targets"])
+
+
+def test_english_fog_payload_does_not_reveal_hidden_technology_copy():
+    st = j(w.new_game(23, "en", company="tsmc"))["state"]
+    hidden = [t for t in st["techs"] if t.get("hidden")]
+    visible = [t for t in st["techs"] if not t.get("hidden")]
+
+    assert hidden
+    assert all(set(t) == {"hidden", "kind"} for t in hidden)
+    assert all(t["name"] == t["name_en"] for t in visible)

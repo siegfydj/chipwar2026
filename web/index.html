@@ -142,14 +142,51 @@ td.n, th.n { text-align: right }
 .cos { display: grid; gap: 6px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-bottom: 10px }
 .pill.d-hard, .pill.d-very_hard { background: color-mix(in srgb, var(--bad) 18%, var(--panel)); color: var(--bad) }
 .pill.d-easy { background: color-mix(in srgb, var(--good) 18%, var(--panel)); color: var(--good) }
-.tree { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); max-height: 65vh; overflow: auto }
-.era h3 { margin: 0 0 4px; font-size: 13px; color: var(--muted) }
-.tech { border: 1px solid var(--line); border-radius: 3px; padding: 4px 6px; margin-bottom: 4px; display: grid; gap: 1px }
-.tech small { font-size: 11px; color: var(--muted) } .tech .req { color: var(--ink) }
-.tech.done { opacity: .75 } .tech.done b { color: var(--good) }
-.tech.available { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent) }
-.tech.locked { opacity: .55 }
-.tech.k-node b::after { content: " ●"; color: var(--accent) }
+/* T8 technology river: only the river viewport scrolls horizontally on narrow screens. */
+#dialog[data-kind="tree"] { width: min(1180px, calc(100vw - 24px)); }
+#dialog[data-kind="tree"] .body { max-height: 82vh; overflow-y: auto; overflow-x: hidden; }
+.tree-river-viewport {
+  width: 100%; max-width: 100%; overflow-x: auto; overflow-y: hidden;
+  overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--line); background: var(--bg); border-radius: 4px;
+}
+.tree-river-canvas { position: relative; width: 2320px; max-width: none; }
+.tree-river-axis { position: absolute; top: 0; left: 0; right: 0; height: 34px; border-bottom: 2px solid var(--line); }
+.tree-river-axis span { position: absolute; top: 5px; transform: translateX(-50%); font: 11px var(--f-data); color: var(--muted); white-space: nowrap; }
+.tree-river-axis span:first-child { transform: none; }
+.tree-river-lane { position: relative; border-bottom: 1px dashed var(--line); }
+.tree-river-lane:last-child { border-bottom: 0; }
+.tree-river-label { position: absolute; left: 8px; top: 10px; width: 128px; padding: 5px 6px; font-size: 12px; font-weight: 700; color: var(--muted); border-right: 1px solid var(--line); }
+.tree-river-label small { display: block; font-size: 10px; font-weight: 400; }
+.tree-river-node {
+  position: absolute; width: 156px; min-height: 76px; margin: 0; padding: 6px 8px;
+  z-index: 4; border: 1px solid var(--line); border-radius: 3px;
+  background: var(--panel); text-align: left; overflow-wrap: anywhere;
+}
+.tree-river-node b { display: block; font-size: 12px; line-height: 1.3; }
+.tree-river-node small { display: block; font-size: 10px; line-height: 1.35; color: var(--muted); font-weight: 400; }
+.tree-river-node.done { border-color: var(--good); }
+.tree-river-node.done b { color: var(--good); }
+.tree-river-node.available { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.tree-river-node.locked { border-style: dashed; opacity: .9; }
+.tree-river-node.k-node { border-width: 2px; }
+.tree-river-links { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: visible; }
+.tree-river-links path { fill: none; stroke: var(--muted); stroke-width: 1.6; opacity: .65; }
+.tree-river-marker { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--bad); z-index: 3; pointer-events: none; opacity: .8; }
+.tree-river-marker span { position: absolute; top: 0; left: 3px; white-space: nowrap; background: var(--bad); color: white; font: 10px var(--f-data); padding: 2px 5px; }
+.tree-fog-shelf { display: flex; align-items: center; gap: 12px; padding: 10px; border: 1px dashed var(--line); border-radius: 4px; color: var(--muted); }
+.tree-fog-icon { width: 44px; height: 44px; display: grid; place-items: center; border: 2px dashed var(--line); border-radius: 6px; font: 900 24px var(--f-data); opacity: .65; }
+.tree-legend { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 11px; color: var(--muted); }
+.tree-legend span { display: inline-flex; align-items: center; gap: 4px; }
+.tree-legend i { width: 11px; height: 11px; border: 2px solid var(--line); display: inline-block; }
+.tree-legend .done { border-color: var(--good); }
+.tree-legend .available { border-color: var(--accent); }
+.tree-legend .locked { border-style: dashed; }
+@media (max-width: 720px) {
+  #dialog[data-kind="tree"] { width: calc(100vw - 16px); }
+  #dialog[data-kind="tree"] .body { padding: 10px; }
+  .tree-river-viewport { max-height: 58vh; }
+}
 .diffs { display: grid; gap: 8px } .diffs button { text-align: left; padding: 8px 10px } .diffs small { display: block; color: var(--muted); font-weight: 400 }
 .fin { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 13px }
 .fin dt { color: var(--muted) } .fin dd { margin: 0; font-family: var(--f-data) }
@@ -725,18 +762,111 @@ function rdPanel(c) {
 }
 
 function showTree() {
-  const by = Object.fromEntries(S.techs.map(t => [t.id, t]));
-  const eras = [[1987, 1994], [1995, 2002], [2003, 2010], [2011, 2018], [2019, 2030]];
-  const col = ([a, b]) => `<div class="era"><h3>${a}–${b > 2025 ? "" : b}</h3>${S.techs.filter(t => t.year >= a && t.year <= b).map(t => `
-      <div class="tech ${t.status} k-${t.kind}" title="${esc(t.desc)}">
-        <b>${t.status === "done" ? "✓ " : t.status === "available" ? "◆ " : "🔒 "}${esc(t.name)}</b>
-        <small>${KIND[t.kind] || t.kind} · ${T("史實", "Historical")} ${t.year}${effText(t.effect) ? " · " + effText(t.effect) : ""}</small>
-        ${t.status === "locked" ? `<small class="req">${T("需要：", "Requires: ")}${t.requires.filter(r => by[r].status !== "done").map(r => esc(by[r].name)).join(S.lang === "en" ? ", " : "、")}</small>` : ""}
-        ${t.status === "available" ? `<small class="req">${fmt(t.progress, 0)} / ${fmt(t.cost, 0)} ${T("億", "NT$100M")}</small>` : ""}
-      </div>`).join("")}</div>`;
-  openModal("tree", `<h2>${T("科技樹", "Technology Tree")} <em>✓ ${T("已完成", "Completed")}　◆ ${T("可研發", "Available")}　🔒 ${T("未解鎖", "Locked")}</em></h2>
-    <div class="body"><div class="tree">${eras.map(col).join("")}</div>
-    <div class="row"><button data-close>${T("關閉", "Close")}</button></div></div>`);
+  const kinds = ["milestone", "node", "process", "litho", "wafer", "packaging"];
+  const kindNames = {
+    milestone: T("里程碑", "Milestones"), node: T("製程節點", "Process nodes"),
+    process: T("製程技術", "Process modules"), litho: T("微影技術", "Lithography"),
+    wafer: T("晶圓尺寸", "Wafer sizes"), packaging: T("封裝技術", "Packaging")
+  };
+  const kindDesc = {
+    milestone: T("公司與產品里程碑", "Company and product milestones"),
+    node: T("邏輯製程世代", "Logic process generations"),
+    process: T("關鍵製程模組", "Key process modules"),
+    litho: T("曝光與微影世代", "Lithography generations"),
+    wafer: T("晶圓尺寸演進", "Wafer-size evolution"),
+    packaging: T("先進封裝技術", "Advanced packaging")
+  };
+  const known = (S.techs || []).filter(t => !t.hidden);
+  const by = Object.fromEntries(known.map(t => [t.id, t]));
+  const canvasWidth = 2320, cardWidth = 156, leftPad = 150;
+  const yearX = year => leftPad + (Math.max(1987, Math.min(2030, year)) - 1987) / 43 * (canvasWidth - leftPad - cardWidth - 12);
+  const positions = {};
+  let laneY = 34;
+  let lanesHtml = "";
+  kinds.forEach(kind => {
+    const items = known.filter(t => t.kind === kind).sort((a, b) => a.year - b.year || a.id.localeCompare(b.id));
+    const trackEnds = [];
+    items.forEach(t => {
+      const x = yearX(t.year);
+      let track = trackEnds.findIndex(end => x >= end + 10);
+      if (track < 0) { track = trackEnds.length; trackEnds.push(0); }
+      trackEnds[track] = x + cardWidth;
+      t._riverX = x;
+      t._riverTrack = track;
+    });
+    const tracks = Math.max(1, trackEnds.length);
+    const laneHeight = 34 + tracks * 104;
+    lanesHtml += '<div class="tree-river-lane" style="height:' + laneHeight + 'px">'
+      + '<div class="tree-river-label">' + kindNames[kind] + '<small>' + kindDesc[kind] + '</small></div>';
+    if (!items.length) {
+      lanesHtml += '<div class="muted small" style="position:absolute;left:' + leftPad + 'px;top:13px">'
+        + T("尚無已揭露技術", "No revealed technologies yet") + '</div>';
+    }
+    items.forEach(t => {
+      const x = t._riverX;
+      const y = laneY + 34 + t._riverTrack * 104 + 8;
+      positions[t.id] = { x: x, y: y + 38 };
+      const symbol = t.status === "done" ? "✓ " : t.status === "available" ? "◆ " : "◇ ";
+      const stateText = t.status === "done" ? T("已完成", "Completed")
+        : t.status === "available" ? T("可研發", "Researchable") : T("前置未齊", "Prerequisites pending");
+      const unmet = t.status === "locked"
+        ? t.requires.filter(r => by[r] && by[r].status !== "done").map(r => by[r].name).join(S.lang === "en" ? ", " : "、")
+        : "";
+      const detail = t.status === "available"
+        ? fmt(t.progress, 0) + " / " + fmt(t.cost, 0) + " " + T("億", "NT$100M")
+        : (t.status === "locked" && unmet ? T("尚需：", "Still needs: ") + esc(unmet) : stateText);
+      const effect = effText(t.effect);
+      lanesHtml += '<div class="tree-river-node tech ' + t.status + ' k-' + t.kind
+        + '" data-tech-id="' + esc(t.id) + '" title="' + esc(t.desc) + '" style="left:' + x
+        + 'px;top:' + (34 + t._riverTrack * 104 + 8) + 'px">'
+        + '<b>' + symbol + esc(t.name) + '</b>'
+        + '<small>' + stateText + (effect ? ' · ' + esc(effect) : '') + '</small>'
+        + (detail ? '<small>' + detail + '</small>' : '')
+        + '</div>';
+    });
+    lanesHtml += '</div>';
+    laneY += laneHeight;
+  });
+
+  const paths = [];
+  known.forEach(t => {
+    const target = positions[t.id];
+    if (!target) return;
+    (t.requires || []).forEach(req => {
+      const source = positions[req];
+      if (!source) return;
+      const x1 = source.x + cardWidth, y1 = source.y;
+      const x2 = target.x, y2 = target.y;
+      const bend = Math.max(24, (x2 - x1) * 0.45);
+      paths.push('<path d="M ' + x1 + ' ' + y1 + ' C ' + (x1 + bend) + ' ' + y1
+        + ', ' + (x2 - bend) + ' ' + y2 + ', ' + x2 + ' ' + y2 + '"></path>');
+    });
+  });
+  const canvasHeight = laneY + 8;
+  const ticks = [1987, 1995, 2003, 2011, 2019, 2027, 2030].map(y =>
+    '<span style="left:' + (yearX(y) + cardWidth / 2) + 'px">' + y + '</span>').join("");
+  const markerX = yearX(S.year) + cardWidth / 2;
+  const fog = (S.techs || []).some(t => t.hidden)
+    ? '<div class="tree-fog-shelf"><div class="tree-fog-icon">?</div><div><b>'
+      + T("迷霧中的技術", "Unrevealed technologies")
+      + '</b><div class="small">' + T("完成前置技術後，未知技術會逐步顯現。迷霧卡不提供名稱、效果或年代資訊。",
+        "Unknown technologies are revealed as prerequisites are completed. Fog cards do not disclose names, effects or years.")
+      + '</div></div></div>' : "";
+  openModal("tree", '<h2>' + T("科技樹時間河道", "Technology River")
+    + ' <em>✓ ' + T("已完成", "Completed") + '　◆ ' + T("可研發", "Researchable")
+    + '　◇ ' + T("已揭露", "Revealed") + '　? ' + T("迷霧", "Fog") + '</em></h2>'
+    + '<div class="body"><div class="tree-legend"><span><i class="done"></i>' + T("已完成", "Completed")
+    + '</span><span><i class="available"></i>' + T("可研發", "Researchable")
+    + '</span><span><i class="locked"></i>' + T("已揭露但前置未齊", "Revealed, prerequisites pending")
+    + '</span></div><div class="tree-river-viewport"><div class="tree-river-canvas" style="height:'
+    + canvasHeight + 'px"><div class="tree-river-axis">' + ticks + '</div>'
+    + '<svg class="tree-river-links" width="' + canvasWidth + '" height="' + canvasHeight
+    + '" viewBox="0 0 ' + canvasWidth + ' ' + canvasHeight + '" aria-hidden="true">' + paths.join("") + '</svg>'
+    + '<div class="tree-river-marker" style="left:' + markerX + 'px"><span>'
+    + T("今年 ", "NOW ") + S.year + '</span></div>'
+    + '<div class="tree-river-lanes" style="padding-top:34px">' + lanesHtml + '</div>'
+    + '</div></div>' + fog
+    + '<div class="row"><button data-close>' + T("關閉", "Close") + '</button></div></div>');
 }
 
 const DIFFK = { easy: "Easy", normal: "Normal", hard: "Hard", very_hard: "Very Hard" };
