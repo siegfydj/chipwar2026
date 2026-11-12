@@ -23,6 +23,7 @@
 | T6 新手教學 | 🟡 腳本完成（`docs/handoff/incoming/gemini_t6_tutorial_script.json`）；**遊戲內教學未做** |
 | T7 公司結局（破產／下市／被併購） | ⬜ 未開始（P1 已合併，可以開始） |
 | T8 科技樹時間河道＋迷霧 | ⬜ 未開始 |
+| T9 動畫＋音效回饋（2026-11-12 追加） | ⬜ 未開始；規格 `docs/design/FEEDBACK_FX.md`。現有基礎：`SFX` 8-bit 音效 |
 
 ---
 
@@ -34,6 +35,7 @@
 |---|---|---|---|
 | 1 | **T7 公司結局** | ChatGPT | 試玩回饋最直接的問題（什麼都不做卻不會倒） |
 | 2 | **T8 科技樹河道＋迷霧** | ChatGPT | 只改介面，風險低 |
+| 2.5 | **T9 動畫＋音效回饋** | ChatGPT | 只改介面；先做好 `FX` 模組，後面的面板與會議畫面直接沿用 |
 | 3 | **T2 企業名錄面板** | ChatGPT | 資料已就緒 |
 | 4 | **T4 P2 會議畫面** | ChatGPT | 取代自動談判，最有感的新功能 |
 | 5 | **T6 遊戲內教學** | ChatGPT | 等 P2 完成，教學第 9 步才能介紹會議 |
@@ -67,6 +69,12 @@ Balance: TSMC normal 50 runs must stay 5–15% bankrupt (all end states combined
 Do task T8, spec in docs/design/PLAYTEST_2026-11-11.md §2: replace per-tech year labels with a horizontal era "river" (1987→2030 axis, lanes by kind, prerequisite lines, a "this year" marker), and fog of war — a tech shows its name/effect only when it is researched, researchable, or at least one prerequisite is done; otherwise show a "?" card with no name, effect or year. zh/en, phone width (only the river scrolls horizontally). UI only: web/index.html and minimal webapi.py state fields; no rule changes. Include phone + desktop screenshots in the PR.
 ```
 驗收：未解鎖技術不洩漏名稱與年份；規則不變（114 項測試照過）。
+
+### ②-2 T9 動畫＋音效回饋（ChatGPT，T8 之後）
+```
+Do task T9, spec in docs/design/FEEDBACK_FX.md (read it fully; its §3 table is the acceptance checklist). Every player action and every event outcome must have a visible animation/graphic effect AND a sound, in the style of business sim games (floating +/- money text, rolling numbers, coin particles, build/unlock banners, event cards that flip to show the result, an end-of-quarter report). Build one FX module next to the existing SFX (Web Audio, synthesized, no asset files, no CDN) and extend feedback() to drive both from state differences, not from message text. Add an "Animations: on / reduced / off" setting, honour prefers-reduced-motion, keep every effect skippable and ≤1.2s, phone width OK. UI only: web/index.html plus read-only webapi.py fields; no rule, data or balance changes. Do not copy art, music or assets from any existing game. PR must include the §3 table ticked row by row and phone + desktop captures.
+```
+驗收：`FEEDBACK_FX.md` §3 每一列都有效果與音效；關動畫／靜音各自有效；引擎與資料無變更。**之後的 T2、P2、T6、P3 都必須沿用 `FX`／`SFX`。**
 
 ### ③ T2 企業名錄面板（ChatGPT）
 ```
@@ -120,6 +128,7 @@ Part C：{"suppliers":[{"id":"asml","share_by_year":{"1987":..,...,"2025":..},"m
 - 三星、英特爾低破產率是刻意設計；特許半導體約 52% 破產維持。
 - UMC 2018、GlobalFoundries 2018 的「繼續投資先進製程」分支**待使用者試玩**，任何代理都不得改動或自行決定。
 - 史實與模擬必須分開標示；Huawei 2020 不做卡牌戰，SMIC 只能標「可能的替代供應來源（遊戲推演）」。
+- 所有行動與事件都要有動畫／圖像＋音效回饋（2026-11-12），新介面一律沿用 `FX`／`SFX`（`docs/design/FEEDBACK_FX.md`）。
 - T4 P1 的 `card_battle` 調參（委員 1/2/3、配額 2 季、手牌 4）與「網頁自動談判」暫時方案已接受，P2 才取代。
 - GlobalFoundries 在種子 51–100 為 +12pp（驗收種子 1–50 在範圍內），已知、可接受，P2 後再調。
 
