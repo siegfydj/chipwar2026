@@ -5,6 +5,7 @@ import pytest
 from chipwar import SemiconductorEngine
 from chipwar import finance
 from chipwar.save import from_dict, to_dict
+from chipwar.lint import lint_end_states
 
 
 def game():
@@ -123,3 +124,16 @@ def test_v3_save_loads_with_clean_end_state_defaults():
     }
     assert restored.end_state_warning is None
     assert restored.end_state_result is None
+
+def test_end_state_configuration_passes_lint():
+    g = game()
+    assert lint_end_states(g.cfg) == []
+
+
+def test_existing_liquidity_bankruptcy_is_not_mislabelled_as_negative_equity():
+    g = game()
+    g.game_over = "公司破產"
+    evaluate(g, 0)
+    assert g.end_state_result["kind"] == "bankruptcy"
+    assert "銀行拒絕緊急融資" in g.end_state_result["reason"]
+    assert "連續 4 季為負" not in g.end_state_result["reason"]
