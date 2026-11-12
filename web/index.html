@@ -616,6 +616,22 @@ const FX = (() => {
     const dx = r.left + r.width / 2 - snapshot.left, dy = r.top + r.height / 2 - snapshot.top;
     if (m === "on" && el.animate) { const a = el.animate([{ transform: "translate(0,0) scale(1)", opacity: 1 }, { transform: "translate(" + dx + "px," + dy + "px) scale(.25)", opacity: 0 }], { duration: 760, easing: "cubic-bezier(.2,.7,.2,1)", fill: "forwards" }); animations.add(a); }
   }
+  function progressBar(el, from, to) {
+    if (!el) return;
+    const m = effective(), a = Math.max(0, Math.min(1, Number(from) || 0)), b = Math.max(0, Math.min(1, Number(to) || 0));
+    if (m === "off") { el.style.transform = "scaleX(" + b + ")"; return; }
+    el.style.transformOrigin = "left";
+    if (m === "reduced" || !el.animate) { el.style.transform = "scaleX(" + b + ")"; return; }
+    const anim = el.animate([{ transform: "scaleX(" + a + ")" }, { transform: "scaleX(" + b + ")" }], { duration: 620, easing: "cubic-bezier(.2,.7,.2,1)", fill: "forwards" });
+    animations.add(anim);
+  }
+  function relationBar(client, from, to) {
+    const row = [...document.querySelectorAll(".active-contract")].find(el => el.dataset.contract === client);
+    if (!row) return;
+    progressBar(row.querySelector("[data-contract-rel]"), from / 100, to / 100);
+    countTo(row.querySelector("[data-contract-rel-label]"), from, to, 520, v => fmt(v, 0));
+    pulse(row, to >= from ? "good" : "bad");
+  }
   function dismissReport() { const el = document.querySelector(".fx-report"); cleanupNode(el); }
   function cycleMode() { mode = modes[(modes.indexOf(mode) + 1) % modes.length]; try { localStorage.setItem("chipwar.animations", mode); } catch (e) { /* ignore */ } return mode; }
   function label() { return mode === "on" && systemReduced() ? T("動畫：簡化（系統設定）", "Motion: Reduced (System)") : mode === "on" ? T("動畫：開", "Motion: On") : mode === "reduced" ? T("動畫：簡化", "Motion: Reduced") : T("動畫：關", "Motion: Off"); }
