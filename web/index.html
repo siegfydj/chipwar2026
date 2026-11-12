@@ -728,7 +728,8 @@ function feedback(kind, res, prev, capture) {
   const debtDelta = (newC.debt || 0) - (oldC.debt || 0);
   const trustDelta = (newC.trust || 0) - (oldC.trust || 0);
   const baseSound = { accept: "accept", acceptall: "accept", research: "research", build: "build",
-    loan: "click", bond: "click", offering: "click", next: "tick", resolve: "tick" }[kind] || "click";
+    loan: "click", bond: "click", offering: "click", next: "tick", resolve: "tick",
+    card: "card", "meeting-end": "tick", "meeting-delegate": "accept" }[kind] || "click";
   SFX.play(baseSound);
 
   // Core HUD figures roll from the actual before/after state, not from translated log text.
