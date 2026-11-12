@@ -460,9 +460,10 @@ class SemiconductorEngine:
         # Preserve the original immediate liquidity-bankruptcy rule and attach its figures.
         if self.game_over:
             if self.game_over == "公司破產" and self.end_state_result is None:
+                reason = ("Bankruptcy: the company had a funding shortfall and could not obtain emergency financing."
+                          if self.lang == "en" else "公司破產：持續資金缺口且銀行拒絕緊急融資。")
                 self.end_state_result = {
-                    "kind": "bankruptcy", "reason": self._end_state_terminal_text(
-                        "bankruptcy", equity, market_cap, share_price, stake, rival),
+                    "kind": "bankruptcy", "reason": reason,
                     "book_equity": equity, "market_cap": market_cap, "share_price": share_price,
                     "stake": stake, "rival_name": rival["name"] if rival else None,
                     "rival_market_cap": rival["market_cap"] if rival else None,
