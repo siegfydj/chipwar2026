@@ -82,3 +82,22 @@ def test_english_fog_payload_does_not_reveal_hidden_technology_copy():
     assert hidden
     assert all(set(t) == {"hidden", "kind"} for t in hidden)
     assert all(t["name"] == t["name_en"] for t in visible)
+
+
+def test_t9_event_categories_use_stable_ids_and_support_event_artwork():
+    assert w._event_category("taiwan_earthquake_921") == "disaster"
+    assert w._event_category("us_export_sanctions_2022") == "geopolitics"
+    assert w._event_category("euv_lithography_breakthrough") == "technology"
+    assert w._event_category("nvidia_customer_order") == "customer"
+    assert w._event_category("foundry_market_cycle") == "market"
+
+
+def test_t9_web_state_exposes_ephemeral_automatic_meeting_result():
+    j(w.new_game(31, "zh", company="tsmc"))
+    summary = {"kind": "annual", "results": [{"client": "Test Client", "share": 0.72}]}
+    w.LAST_MEETING = summary
+    try:
+        state = j(w.get_state())["state"]
+        assert state["last_meeting"] == summary
+    finally:
+        w.LAST_MEETING = None
