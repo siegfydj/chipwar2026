@@ -109,12 +109,17 @@ def test_t9_web_state_exposes_ephemeral_automatic_meeting_result():
 
 def test_t9_declining_an_offer_removes_only_that_offer_without_economic_side_effects():
     state = j(w.new_game(41, "zh", company="tsmc"))["state"]
+    if state["pending_event"]:
+        choice = next(i for i, item in enumerate(state["pending_event"]["choices"]) if item["enabled"])
+        state = j(w.resolve(choice))["state"]
     assert state["offers"]
     target = state["offers"][0]
     cash_before = state["company"]["cash"]
+    trust_before = state["company"]["trust"]
     count_before = len(state["offers"])
     result = j(w.decline_offer(0))
     assert result["ok"]
     assert result["result"] == target["client"]
     assert len(result["state"]["offers"]) == count_before - 1
     assert result["state"]["company"]["cash"] == cash_before
+    assert result["state"]["company"]["trust"] == trust_before
