@@ -141,8 +141,15 @@ input[type=number] {
   font-size: 11px; font-weight: 700; pointer-events: none; transform-origin: top left; box-shadow: 0 4px 12px rgba(0,0,0,.18); }
 .fx-motion-state { font-size: 10px; opacity: .8; margin-left: 3px; }
 @media (max-width: 720px) { .fx-report { bottom: max(10px, env(safe-area-inset-bottom)); } .fx-card-result { top: 15%; } .fx-float { font-size: 13px; } }
+body[data-motion="off"] *, body[data-motion="off"] *::before, body[data-motion="off"] *::after {
+  animation: none !important; transition: none !important; scroll-behavior: auto !important;
+}
+body[data-motion="reduced"] .gbar > i, body[data-motion="reduced"] .mbar > i,
+body[data-motion="reduced"] .contract-meter i { transition: none !important; }
+body[data-motion="reduced"] #dialog[data-kind="event"] .body { animation: fx-fade 300ms ease both; }
+body[data-motion="off"] #dialog[data-kind="event"] .body { animation: none !important; }
 @media (prefers-reduced-motion: reduce) {
-  .fx-float, .fx-particle, .fx-banner, .fx-card-result, .fx-report, .fx-pulse, #dialog[data-kind="event"] .body { animation-duration: 1ms !important; }
+  .fx-float, .fx-particle, .fx-banner, .fx-card-result, .fx-report, .fx-meeting, .fx-pulse, #dialog[data-kind="event"] .body { animation-duration: 1ms !important; }
 }
 
 /* T9 contract rows and transform-only progress meters. */
@@ -864,6 +871,7 @@ function autosave() {
 function render() {
   const c = S.company;
   document.body.dataset.lang = S.lang;
+  document.body.dataset.motion = FX.effectiveMode;
   localizeStatic();
   const act = (S.traits || []).filter(t => t.active);
   $("date").innerHTML = esc(S.date + " · " + ({ easy: T("簡單", "Easy"), normal: T("普通", "Normal"), hard: T("困難", "Hard") }[S.difficulty] || ""))
