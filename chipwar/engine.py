@@ -75,6 +75,10 @@ class SemiconductorEngine:
         self.game_over: Optional[str] = None
         self._q_rd = 0.0
         self._distress = 0
+        self.market_history = {r["year"]: r for r in load_json("market_history.json")["annual"]}
+        self._end_state_streaks = {"negative_equity": 0, "delisting": 0, "acquisition": 0}
+        self.end_state_warning: Optional[dict] = None
+        self.end_state_result: Optional[dict] = None
         self.battle: dict = {"won": 0, "lost": {}}     # this quarter's offer contest
 
         s = self.cfg["start"]
@@ -418,6 +422,8 @@ class SemiconductorEngine:
         report["market_cap"] = finance.update_valuation(self)
         report["share_price"] = co.share_price
         report["stake"] = co.stake
+        report["book_equity"] = finance.book_equity(self)
+        self._evaluate_end_states(report)
 
         # 6. tick modifiers, advance clock
         for m in self.modifiers[:]:
@@ -435,6 +441,116 @@ class SemiconductorEngine:
         if self.game_over is None:
             self._begin_quarter()
         return report
+
+    def _evaluate_end_states(self, report: dict):
+        """Update T7 warning streaks and resolve bankruptcy, delisting or acquisition."""
+        cfg = self.cfg.get("end_states", {})
+        if not cfg.get("enabled", False):
+            self.end_state_warning = None
+            self.end_state_result = None
+            return
+
+        co = self.player
+        equity = finance.book_equity(self)
+        market_cap = float(report.get("market_cap", 0.0))
+        share_price = float(co.share_price)
+        stake = float(co.stake)
+        rival = finance.strongest_rival_market_value(self)
+
+        # Preserve the original immediate liquidity-bankruptcy rule and attach its figures.
+        if self.game_over:
+            if self.game_over == "公司破產" and self.end_state_result is None:
+                self.end_state_result = {
+                    "kind": "bankruptcy", "reason": self._end_state_terminal_text(
+                        "bankruptcy", equity, market_cap, share_price, stake, rival),
+                    "book_equity": equity, "market_cap": market_cap, "share_price": share_price,
+                    "stake": stake, "rival_name": rival["name"] if rival else None,
+                    "rival_market_cap": rival["market_cap"] if rival else None,
+                }
+            self.end_state_warning = None
+            return
+
+        thresholds = {
+            "negative_equity": max(1, int(cfg.get("bankruptcy_negative_equity_quarters", 4))),
+            "delisting": max(1, int(cfg.get("delisting_quarters", 4))),
+            "acquisition": max(1, int(cfg.get("acquisition_quarters", 4))),
+        }
+        conditions = {
+            "negative_equity": equity < 0,
+            "delisting": co.listed and (
+                share_price < float(cfg.get("delisting_share_price_below", 1.0))
+                or market_cap < float(cfg.get("delisting_market_cap_below", 50.0))),
+            "acquisition": co.listed and rival is not None
+                and stake < float(cfg.get("acquisition_player_stake_below", 0.30))
+                and market_cap < rival["market_cap"] * float(cfg.get("acquisition_market_cap_ratio", 0.05)),
+        }
+        for kind, active in conditions.items():
+            self._end_state_streaks[kind] = self._end_state_streaks.get(kind, 0) + 1 if active else 0
+
+        # Bankruptcy takes precedence; otherwise a qualifying acquisition precedes delisting.
+        terminal = next((kind for kind in ("negative_equity", "acquisition", "delisting")
+                         if self._end_state_streaks[kind] >= thresholds[kind]), None)
+        if terminal:
+            kind = "bankruptcy" if terminal == "negative_equity" else terminal
+            reason = self._end_state_terminal_text(kind, equity, market_cap, share_price, stake, rival)
+            self.end_state_result = {
+                "kind": kind, "reason": reason, "book_equity": equity, "market_cap": market_cap,
+                "share_price": share_price, "stake": stake,
+                "rival_name": rival["name"] if rival else None,
+                "rival_market_cap": rival["market_cap"] if rival else None,
+            }
+            self.game_over = reason
+            self.end_state_warning = None
+            self.log(reason)
+            return
+
+        warning_kind = next((kind for kind in ("negative_equity", "acquisition", "delisting")
+                             if self._end_state_streaks[kind] > 0), None)
+        if warning_kind is None:
+            self.end_state_warning = None
+            return
+
+        elapsed = self._end_state_streaks[warning_kind]
+        remaining = max(0, thresholds[warning_kind] - elapsed)
+        message = self._end_state_warning_text(
+            warning_kind, elapsed, remaining, equity, market_cap, share_price, stake, rival)
+        previous_kind = self.end_state_warning.get("kind") if self.end_state_warning else None
+        self.end_state_warning = {
+            "kind": warning_kind, "elapsed_quarters": elapsed, "quarters_remaining": remaining,
+            "message": message, "book_equity": equity, "market_cap": market_cap,
+            "share_price": share_price, "stake": stake,
+            "rival_name": rival["name"] if rival else None,
+            "rival_market_cap": rival["market_cap"] if rival else None,
+        }
+        if elapsed == 1 or previous_kind != warning_kind:
+            self.log(message)
+
+    def _end_state_warning_text(self, kind, elapsed, remaining, equity, market_cap, share_price, stake, rival):
+        if self.lang == "en":
+            if kind == "negative_equity":
+                return f"WARNING: Book equity is negative ({equity:.1f}) for {elapsed} quarter(s). Bankruptcy liquidation in {remaining} more quarter(s) unless equity recovers."
+            if kind == "acquisition":
+                return f"WARNING: Market value ({market_cap:.1f}) is below 5% of {rival['name']} estimated value ({rival['market_cap']:.1f}) and owner stake is {stake:.0%}. Acquisition in {remaining} more quarter(s) unless conditions recover."
+            return f"WARNING: Listed-company price ({share_price:.2f}) or market value ({market_cap:.1f}) is below the delisting threshold. Delisting in {remaining} more quarter(s) unless conditions recover."
+        if kind == "negative_equity":
+            return f"警告：帳面淨值已連續 {elapsed} 季為負（{equity:.1f} 億），若未改善，{remaining} 季後將破產清算。"
+        if kind == "acquisition":
+            return f"警告：市值 {market_cap:.1f} 億低於 {rival['name']} 估計市值的 5%，且經營團隊持股僅 {stake:.0%}；若未改善，{remaining} 季後可能遭併購。"
+        return f"警告：上市公司股價 {share_price:.2f} 元或市值 {market_cap:.1f} 億低於下市門檻；若未改善，{remaining} 季後將下市。"
+
+    def _end_state_terminal_text(self, kind, equity, market_cap, share_price, stake, rival):
+        if self.lang == "en":
+            if kind == "bankruptcy":
+                return f"Bankruptcy liquidation: book equity remained negative for 4 consecutive quarters (final equity {equity:.1f})."
+            if kind == "acquisition":
+                return f"Acquired by {rival['name']}: market value {market_cap:.1f} is below 5% of the rival's estimated value {rival['market_cap']:.1f}, with owner stake at {stake:.0%}."
+            if kind == "delisting":
+                return f"Delisted: share price {share_price:.2f} or market value {market_cap:.1f} remained below the threshold for 4 consecutive quarters."
+        if kind == "bankruptcy":
+            return f"破產清算：帳面淨值連續 4 季為負（最終淨值 {equity:.1f} 億）。"
+        if kind == "acquisition":
+            return f"遭{rival['name']}併購：本公司市值 {market_cap:.1f} 億低於對手估計市值 {rival['market_cap']:.1f} 億的 5%，經營團隊持股 {stake:.0%}。"
+        return f"股票下市：股價 {share_price:.2f} 元或市值 {market_cap:.1f} 億連續 4 季低於門檻。"
 
     def _emergency_funding(self):
         co = self.player
