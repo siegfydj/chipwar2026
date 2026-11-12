@@ -93,7 +93,7 @@ input[type=number] {
 .fx-float.gain { color: var(--good); } .fx-float.loss { color: var(--bad); } .fx-float.info { color: var(--accent); }
 @keyframes fx-float { from { opacity: 0; transform: translate3d(0,10px,0) scale(.92); } 18% { opacity: 1; } to { opacity: 0; transform: translate3d(0,-42px,0) scale(1.04); } }
 .fx-pulse { animation: fx-pulse 520ms ease-out both; }
-.fx-pulse.bad { --fx-pulse-color: var(--bad); } .fx-pulse.good { --fx-pulse-color: var(--good); } .fx-pulse.warn { --fx-pulse-color: var(--warn); }
+.fx-pulse.fx-kind-bad { --fx-pulse-color: var(--bad); } .fx-pulse.fx-kind-good { --fx-pulse-color: var(--good); } .fx-pulse.fx-kind-warn { --fx-pulse-color: var(--warn); }
 @keyframes fx-pulse { 0%,100% { transform: scale(1); } 35% { transform: scale(1.012); filter: drop-shadow(0 0 5px var(--fx-pulse-color)); } }
 .fx-particle { position: fixed; width: 7px; height: 7px; border-radius: 2px; z-index: 1; animation: fx-particle 820ms cubic-bezier(.15,.7,.25,1) both; }
 .fx-particle.coins { background: var(--accent); box-shadow: 0 0 5px var(--warn); }
@@ -528,7 +528,7 @@ const FX = (() => {
     frames.forEach(cancelAnimationFrame); frames.clear();
     animations.forEach(a => { try { a.cancel(); } catch (e) { /* ignore */ } }); animations.clear();
     if (root) root.replaceChildren();
-    document.querySelectorAll(".fx-pulse").forEach(el => el.classList.remove("fx-pulse", "good", "bad", "warn", "reduced"));
+    document.querySelectorAll(".fx-pulse").forEach(el => el.classList.remove("fx-pulse", "fx-kind-good", "fx-kind-bad", "fx-kind-warn", "reduced"));
   }
   function beginBatch() { cancelAll(); }
   function rectOf(anchor) {
@@ -565,9 +565,9 @@ const FX = (() => {
   function pulse(anchor, kind = "good") {
     const el = typeof anchor === "string" ? document.querySelector(anchor) : anchor;
     const m = effective(); if (!el || m === "off") return;
-    el.classList.remove("fx-pulse", "good", "bad", "warn", "reduced"); void el.offsetWidth;
-    el.classList.add("fx-pulse", kind); if (m === "reduced") el.classList.add("reduced");
-    later(() => el.classList.remove("fx-pulse", "good", "bad", "warn", "reduced"), m === "reduced" ? 300 : 560);
+    el.classList.remove("fx-pulse", "fx-kind-good", "fx-kind-bad", "fx-kind-warn", "reduced"); void el.offsetWidth;
+    el.classList.add("fx-pulse", "fx-kind-" + kind); if (m === "reduced") el.classList.add("reduced");
+    later(() => el.classList.remove("fx-pulse", "fx-kind-good", "fx-kind-bad", "fx-kind-warn", "reduced"), m === "reduced" ? 300 : 560);
   }
   function burst(anchor, kind = "coins") {
     const m = effective(); if (m !== "on") return;
