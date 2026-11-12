@@ -86,8 +86,12 @@ def test_english_fog_payload_does_not_reveal_hidden_technology_copy():
 
 def test_t9_event_categories_use_stable_ids_and_support_event_artwork():
     assert w._event_category("taiwan_earthquake_921") == "disaster"
+    assert w._event_category("rand_power_outage") == "disaster"
+    assert w._event_category("921_earthquake") == "disaster"
     assert w._event_category("us_export_sanctions_2022") == "geopolitics"
     assert w._event_category("euv_lithography_breakthrough") == "technology"
+    assert w._event_category("gf_drop_7nm") == "technology"
+    assert w._event_category("2nm_mass_production") == "technology"
     assert w._event_category("nvidia_customer_order") == "customer"
     assert w._event_category("foundry_market_cycle") == "market"
 
