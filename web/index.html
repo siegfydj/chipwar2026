@@ -708,6 +708,11 @@ function feedback(kind, res, prev, capture) {
   const oldTech = Object.fromEntries((prev.techs || []).filter(t => !t.hidden).map(t => [t.id, t]));
   const newTech = (S.techs || []).filter(t => !t.hidden);
   const unlocked = newTech.filter(t => t.status === "done" && oldTech[t.id] && oldTech[t.id].status !== "done");
+  const progressed = newTech.filter(t => t.status === "available" && oldTech[t.id] && t.progress > oldTech[t.id].progress + 0.01);
+  progressed.forEach(t => {
+    const el = [...document.querySelectorAll("[data-rd-tech]")].find(x => x.dataset.rdTech === t.id);
+    FX.progressBar(el, oldTech[t.id].cost ? oldTech[t.id].progress / oldTech[t.id].cost : 0, t.cost ? t.progress / t.cost : 0);
+  });
   if (unlocked.length) {
     FX.banner(T("技術解鎖！", "Technology Unlocked!"), unlocked.map(t => t.name).join(" · "), "good");
     FX.burst("#rd", "sparks"); FX.pulse("#rd", "good"); SFX.play("unlock", 120);
