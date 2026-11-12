@@ -693,6 +693,7 @@ function render() {
   $("kpis").innerHTML = hud(c);
   $("btn-lang").textContent = S.lang === "zh" ? "EN" : "中文";
   $("btn-mute").textContent = SFX.muted ? "🔇" : "🔊";
+  FX.refreshControl();
   $("btn-next").disabled = !!S.pending_event || !!S.game_over;
 
   const opFabs = S.fabs.filter(f => f.operational).length;
@@ -754,16 +755,16 @@ function render() {
   else if ($("dialog").dataset.kind === "event") closeModal();
 }
 
-function gauge(label, value, frac, cls = "", title = "") {
+function gauge(label, value, frac, cls = "", title = "", valueId = "") {
   const w = Math.max(0, Math.min(100, frac * 100));
-  return `<div class="g" title="${esc(title)}"><div class="lab"><span>${label}</span><b>${value}</b></div>
+  return `<div class="g" title="${esc(title)}"><div class="lab"><span>${label}</span><b${valueId ? ` id="${valueId}"` : ""}>${value}</b></div>
     <div class="gbar ${cls}"><i style="width:${w}%"></i></div></div>`;
 }
 
 function hud(c) {
   const f = S.finance, fabCost = S.build.cost;
   const fabs = c.cash / fabCost;
-  const cashTxt = c.cash < 0 ? `<span class="down">${fmt(c.cash, 0)}</span>` : fmt(c.cash, 0);
+  const cashTxt = fmt(c.cash, 0);
   const debtCap = Math.max(1, c.debt + f.bank_available + (c.listed ? f.bond_capacity : 0));   // debt vs total borrowing room
   const debtFrac = c.debt / debtCap;
   const trustCls = c.trust >= 60 ? "good" : c.trust >= 30 ? "warn" : "bad";
@@ -771,12 +772,12 @@ function hud(c) {
   const arrow = prev == null ? "" : c.share_price > prev * 1.001 ? '<span class="up">▲</span>' : c.share_price < prev * 0.999 ? '<span class="down">▼</span>' : "－";
   return [
     gauge(T("現金 億", "Cash (NT$100M)"), cashTxt, fabs, c.cash < fabCost * 0.25 ? "bad" : fabs >= 1 ? "good" : "warn",
-      `${T("現金", "Cash")} ${fmt(c.cash)} ${T("億", "NT$100M")}; ${T("新廠造價", "new fab cost")} ${fmt(fabCost, 0)} ${T("億", "NT$100M")}`),
+      `${T("現金", "Cash")} ${fmt(c.cash)} ${T("億", "NT$100M")}; ${T("新廠造價", "new fab cost")} ${fmt(fabCost, 0)} ${T("億", "NT$100M")}`, "hud-cash"),
     gauge(T("負債 億", "Debt (NT$100M)"), fmt(c.debt, 0), debtFrac, debtFrac > 0.75 ? "bad" : debtFrac > 0.45 ? "warn" : "good",
-      `${T("負債", "Debt")} ${fmt(c.debt)} ${T("億", "NT$100M")}; ${T("銀行剩餘額度", "available bank credit")} ${fmt(f.bank_available)} ${T("億", "NT$100M")}`),
-    gauge(T("客戶信任", "Customer Trust"), fmt(c.trust, 0), c.trust / 100, trustCls, T("0–100；越高訂單越多、搶單勝率越高", "0–100; higher trust improves offer volume and win rate")),
+      `${T("負債", "Debt")} ${fmt(c.debt)} ${T("億", "NT$100M")}; ${T("銀行剩餘額度", "available bank credit")} ${fmt(f.bank_available)} ${T("億", "NT$100M")}`, "hud-debt"),
+    gauge(T("客戶信任", "Customer Trust"), fmt(c.trust, 0), c.trust / 100, trustCls, T("0–100；越高訂單越多、搶單勝率越高", "0–100; higher trust improves offer volume and win rate"), "hud-trust"),
     `<div class="g" title="${esc(`${T("股價", "Share price")} ${fmt(c.share_price, 2)} ${T("元", "NTD")}; ${T("市值", "market cap")} ${fmt(c.market_cap, 0)} ${T("億", "NT$100M")}`)}"><div class="lab"><span>${T("股價 / 市值", "Share Price / Market Cap")}</span></div>
-      <div class="gbig">${arrow} ${fmt(c.share_price, 1)}<small style="font-size:11px;opacity:.75"> ${T("元", "NTD")} · ${fmt(c.market_cap, 0)} ${T("億", "NT$100M")}</small></div></div>`,
+      <div class="gbig">${arrow} <span id="hud-share-price">${fmt(c.share_price, 1)}</span><small style="font-size:11px;opacity:.75"> ${T("元", "NTD")} · <span id="hud-market-cap">${fmt(c.market_cap, 0)}</span> ${T("億", "NT$100M")}</small></div></div>`,
     `<div class="g inline" title="${esc(`${T("我方持股", "Our stake")} ${pct(c.stake, 1)}`)}"><div class="pie" style="--p:${(c.stake * 100).toFixed(1)}"></div>
       <div class="lab"><span>${T("持股", "Stake")} · ${c.listed ? T("已上市", "Listed") : T("未上市", "Private")}</span><b>${pct(c.stake, 0)}</b></div></div>`,
     `<div class="g" title="${T("目前最先進製程", "Current leading process node")}"><div class="lab"><span>${T("最先進製程", "Leading Process Node")}</span></div><div class="gbig">${esc(c.best_node)}</div></div>`,
@@ -787,15 +788,15 @@ function fabTile(f) {
   if (!f.operational) {
     const done = f.build_total - f.quarters_left;
     const segs = Array.from({ length: f.build_total }, (_, i) => `<i class="${i < done ? "on" : ""}"></i>`).join("");
-    return `<div class="fab building" title="${esc(f.name)}: ${T("建廠中，還要", "under construction;")} ${f.quarters_left} ${T("季", "quarters")}">
+    return `<div class="fab building" data-fab="${esc(f.name)}" title="${esc(f.name)}: ${T("建廠中，還要", "under construction;")} ${f.quarters_left} ${T("季", "quarters")}">
       <div class="top"><span class="node">${esc(f.node)}</span><span class="nm">${esc(f.name)}</span></div>
       <div class="segs">${segs}</div><div class="sub"><span>${T("建廠中", "Building")}</span><span>${T("剩", "Remaining")} ${f.quarters_left} ${T("季", "quarters")}</span></div></div>`;
   }
   const cls = f.yield >= 0.8 ? "good" : f.yield >= 0.55 ? "warn" : "bad";
-  return `<div class="fab" title="${esc(f.name)}: ${f.capacity}K ${T("片/月", "wafers/month")}, ${T("良率", "yield")} ${pct(f.yield, 1)}">
+  return `<div class="fab" data-fab="${esc(f.name)}" title="${esc(f.name)}: ${f.capacity}K ${T("片/月", "wafers/month")}, ${T("良率", "yield")} ${pct(f.yield, 1)}">
     <div class="top"><span class="node">${esc(f.node)}</span><span class="nm">${esc(f.name)}</span></div>
-    <div class="mbar ${cls}"><i style="width:${f.yield * 100}%"></i></div>
-    <div class="sub"><span>${T("良率", "Yield")} ${pct(f.yield)}</span><span>${f.capacity}K/月</span></div></div>`;
+    <div class="mbar ${cls}"><i data-fx-yield="${f.yield}" style="width:${f.yield * 100}%"></i></div>
+    <div class="sub"><span>${T("良率", "Yield")} <b data-fx-yield-label="${f.yield}">${pct(f.yield)}</b></span><span>${f.capacity}K/月</span></div></div>`;
 }
 
 function capRow(n) {
@@ -892,7 +893,8 @@ function openModal(kind, html) {
 function closeModal() { $("modal").hidden = true; $("dialog").dataset.kind = ""; }
 
 function showEvent(e) {
-  openModal("event", `<h2><span class="eyebrow">${esc(S.date)} · ${T("事件", "Event")}</span>${esc(e.title)}</h2>
+  const icon = ({ market: "📈", geopolitics: "🌐", disaster: "⚠", technology: "⚙", customer: "🤝" })[e.category] || "📈";
+  openModal("event", `<h2><span class="event-icon">${icon}</span><span><span class="eyebrow">${esc(S.date)} · ${T("事件", "Event")}</span>${esc(e.title)}</span></h2>
     <div class="body"><p>${esc(e.text)}</p><div class="choices">${e.choices.map((c, i) =>
       `<button data-choice="${i}" ${c.enabled ? "" : "disabled"}>${esc(c.label)}</button>`).join("")}</div></div>`);
 }
