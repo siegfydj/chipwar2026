@@ -850,7 +850,7 @@ function feedback(kind, res, prev, capture) {
   }
 
   if (S.game_over && !prev.game_over) {
-    const completedTerm = !S.end_state_result;
+    const completedTerm = S.year > S.end_year;
     FX.banner(completedTerm ? T("任期完成！", "Term Completed!") : T("遊戲結束", "Game Over"), S.game_over, completedTerm ? "good" : "bad");
     FX.pulse("#dialog", completedTerm ? "good" : "bad");
     if (completedTerm) { FX.burst("#app", "confetti"); SFX.play("victory", 120); }
