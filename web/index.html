@@ -121,6 +121,8 @@ input[type=number] {
 .fx-report-grid small { display: block; font-size: 10px; color: var(--muted); } .fx-report-grid b { font: 700 13px var(--f-data); }
 .fx-report .fx-skip { position: absolute; right: 6px; top: 5px; border: 0; padding: 0 5px; font-size: 11px; background: transparent; }
 @keyframes fx-report { 0% { opacity: 0; transform: translate(-50%,12px); } 10%,88% { opacity: 1; transform: translate(-50%,0); } 100% { opacity: 0; transform: translate(-50%,8px); } }
+body[data-ending="failure"] #app { filter: grayscale(.78); transition: filter 800ms ease; }
+body[data-ending="victory"] #app { filter: saturate(1.12); }
 @keyframes fx-fade { from { opacity: 0; } 20%,80% { opacity: 1; } to { opacity: 0; } }
 .fx-float.reduced, .fx-banner.reduced, .fx-card-result.reduced, .fx-report.reduced, .fx-fly.reduced { animation-name: fx-fade; animation-duration: 420ms; }
 .fx-pulse.reduced { animation: fx-pulse-reduced 280ms ease-out both; }
@@ -892,6 +894,7 @@ function render() {
   const c = S.company;
   document.body.dataset.lang = S.lang;
   document.body.dataset.motion = FX.effectiveMode;
+  document.body.dataset.ending = S.game_over ? (S.end_state_result ? "failure" : "victory") : "";
   localizeStatic();
   const act = (S.traits || []).filter(t => t.active);
   $("date").innerHTML = esc(S.date + " · " + ({ easy: T("簡單", "Easy"), normal: T("普通", "Normal"), hard: T("困難", "Hard") }[S.difficulty] || ""))
@@ -1316,7 +1319,7 @@ document.addEventListener("click", async ev => {
   const num = id => Number($(id).value);
   const prev = S;
   const run = (kind, fn, ...args) => { const source = FX.capture(t.closest(".offer") || (kind === "next" ? $("offers") : t)); const r = act(fn, ...args); feedback(kind, r, prev, source); return r; };
-  if (t.id === "btn-motion") { const mode = FX.cycleMode(); FX.refreshControl(); toast(mode === "on" ? T("動畫已開啟", "Animations on") : mode === "reduced" ? T("動畫已簡化", "Reduced animations") : T("動畫已關閉；音效仍獨立運作", "Animations off; sound remains independent")); SFX.play("click"); return; }
+  if (t.id === "btn-motion") { const mode = FX.cycleMode(); document.body.dataset.motion = FX.effectiveMode; FX.refreshControl(); toast(mode === "on" ? T("動畫已開啟", "Animations on") : mode === "reduced" ? T("動畫已簡化", "Reduced animations") : T("動畫已關閉；音效仍獨立運作", "Animations off; sound remains independent")); SFX.play("click"); return; }
   if (t.id === "btn-mute") { SFX.toggle(); $("btn-mute").textContent = SFX.muted ? "🔇" : "🔊"; SFX.play("click"); return; }
   const isAction = ["btn-next", "btn-acceptall", "btn-rd", "btn-build", "btn-loan", "btn-bond", "btn-offer"].includes(t.id)
     || t.dataset.accept !== undefined || t.dataset.acceptConfirm !== undefined || t.dataset.decline !== undefined || t.dataset.choice !== undefined;
