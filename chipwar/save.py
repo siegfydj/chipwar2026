@@ -14,7 +14,7 @@ from typing import Union
 from .engine import SemiconductorEngine
 from .models import Company, Contract, Fab, KeyFigure, Loan, Market, Modifier
 
-VERSION = 3          # v3: card negotiation state (pending_meeting, allocations, meeting_log)
+VERSION = 4          # v4: T7 end-state streaks and warning/result details
 RIVAL_STATE = ("node", "lag_offset", "strength", "price_aggr", "history")
 
 
@@ -52,13 +52,16 @@ def to_dict(eng: SemiconductorEngine) -> dict:
         "game_over": eng.game_over,
         "q_rd": eng._q_rd,
         "distress": eng._distress,
+        "end_state_streaks": copy.deepcopy(eng._end_state_streaks),
+        "end_state_warning": copy.deepcopy(eng.end_state_warning),
+        "end_state_result": copy.deepcopy(eng.end_state_result),
         "rivals": {r.id: {k: getattr(r, k) for k in RIVAL_STATE} for r in eng.rivals},
         "rng": _rng_to_json(eng.rng.getstate()),
     }
 
 
 def from_dict(d: dict) -> SemiconductorEngine:
-    if d.get("version") not in (1, 2, VERSION):
+    if d.get("version") not in (1, 2, 3, VERSION):
         raise ValueError(f"unsupported save version {d.get('version')}")
     eng = SemiconductorEngine(seed=0, lang=d.get("lang", "zh"), difficulty=d.get("difficulty", "normal"),
                               company=d.get("company", "tsmc"))
@@ -97,6 +100,11 @@ def from_dict(d: dict) -> SemiconductorEngine:
     eng.game_over = d["game_over"]
     eng._q_rd = d["q_rd"]
     eng._distress = d["distress"]
+    eng._end_state_streaks = copy.deepcopy(d.get("end_state_streaks") or {
+        "negative_equity": 0, "delisting": 0, "acquisition": 0
+    })
+    eng.end_state_warning = copy.deepcopy(d.get("end_state_warning"))
+    eng.end_state_result = copy.deepcopy(d.get("end_state_result"))
     for r in eng.rivals:
         for k, v in d["rivals"].get(r.id, {}).items():
             setattr(r, k, v)

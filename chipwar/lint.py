@@ -132,6 +132,36 @@ def lint(events: List[dict]) -> Tuple[List[str], List[str]]:
     return errors, warnings
 
 
+def lint_end_states(config: dict) -> List[str]:
+    """Validate the data-driven T7 thresholds and valuation assumptions."""
+    errors = []
+    cfg = config.get("end_states")
+    if not isinstance(cfg, dict):
+        return ["config.json: missing end_states object"]
+    if not isinstance(cfg.get("enabled"), bool):
+        errors.append("config.json end_states.enabled must be boolean")
+    positive_ints = (
+        "bankruptcy_negative_equity_quarters", "delisting_quarters", "acquisition_quarters"
+    )
+    for key in positive_ints:
+        value = cfg.get(key)
+        if isinstance(value, bool) or not isinstance(value, int) or value < 1:
+            errors.append(f"config.json end_states.{key} must be a positive integer")
+    positive_numbers = (
+        "delisting_share_price_below", "delisting_market_cap_below",
+        "rival_valuation_fx_twd", "rival_revenue_multiple"
+    )
+    for key in positive_numbers:
+        value = cfg.get(key)
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or value <= 0:
+            errors.append(f"config.json end_states.{key} must be a positive number")
+    for key in ("acquisition_market_cap_ratio", "acquisition_player_stake_below"):
+        value = cfg.get(key)
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 < value < 1:
+            errors.append(f"config.json end_states.{key} must be between 0 and 1")
+    return errors
+
+
 def _cost_yi(ch: dict) -> float:
     return _choice_cost(ch)
 
@@ -293,6 +323,11 @@ def main(argv=None):
         print("ERROR", "[T5 data]", e)
     print(f"T5 data: {len(t5_errors)} errors")
     errors += t5_errors
+    end_state_errors = lint_end_states(json.loads((data / "config.json").read_text(encoding="utf-8")))
+    for e in end_state_errors:
+        print("ERROR", "[T7 end states]", e)
+    print(f"T7 end-state config: {len(end_state_errors)} errors")
+    errors += end_state_errors
     return 1 if errors else 0
 
 

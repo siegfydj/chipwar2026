@@ -81,6 +81,11 @@ input[type=number] {
 .kpi b { font-size: 16px; color: var(--bar-strong) }
 .bar .acts { display: flex; flex-wrap: wrap; gap: 8px }
 .bar button:not(.primary) { background: transparent; color: var(--title-ink); border-color: color-mix(in srgb, var(--title-ink) 45%, transparent) }
+.end-warning {
+  border: 2px solid var(--bad); border-left-width: 7px;
+  background: color-mix(in srgb, var(--bad) 12%, var(--panel));
+  color: var(--bad); padding: 9px 12px; margin: -4px 0 14px; font-weight: 700; border-radius: 3px
+}
 
 /* columns */
 .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; align-items: start }
@@ -276,6 +281,7 @@ textarea { width: 100%; min-height: 120px; font: 11px var(--f-data); background:
       <button id="btn-new">新遊戲</button>
     </div>
   </header>
+  <div class="end-warning" id="end-warning" role="alert" aria-live="assertive" hidden></div>
   <p class="toast" id="toast" role="status"></p>
   <main class="grid">
     <div class="col">
@@ -453,6 +459,9 @@ function render() {
   $("date").innerHTML = esc(S.date + " · " + ({ easy: T("簡單", "Easy"), normal: T("普通", "Normal"), hard: T("困難", "Hard") }[S.difficulty] || ""))
     + (act.length ? `<small class="traitflag">⚠ ${act.length} ${T("項公司特性（滑過查看）", "active company traits (hover for details)")}</small>` : "");
   $("date").title = act.map(t => `${t.label}: ${t.desc}`).join("\n");
+  const ew = S.end_state_warning;
+  $("end-warning").hidden = !ew;
+  $("end-warning").textContent = ew ? ew.message : "";
   $("kpis").innerHTML = hud(c);
   $("btn-lang").textContent = S.lang === "zh" ? "EN" : "中文";
   $("btn-mute").textContent = SFX.muted ? "🔇" : "🔊";
@@ -660,11 +669,19 @@ function showEvent(e) {
       `<button data-choice="${i}" ${c.enabled ? "" : "disabled"}>${esc(c.label)}</button>`).join("")}</div></div>`);
 }
 
+function endStateSummary() {
+  const e = S.end_state_result;
+  if (!e) return "";
+  return `<p class="muted">${T("帳面淨值", "Book equity")} ${fmt(e.book_equity, 1)} ${T("億", "NT$100M")} · ${T("股價", "Share price")} ${fmt(e.share_price, 2)} ${T("元", "NTD")} · ${T("經營團隊持股", "Owner stake")} ${pct(e.stake, 0)}</p>`
+    + (e.rival_name ? `<p class="muted">${T("對手估計市值", "Estimated rival value")}: ${esc(e.rival_name)} · ${fmt(e.rival_market_cap, 0)} ${T("億", "NT$100M")}</p>` : "");
+}
+
 function showGameOver() {
   const c = S.company;
   openModal("over", `<h2><span class="eyebrow">${esc(S.date)}</span>${T("遊戲結束", "Game Over")}</h2>
     <div class="body"><p>${esc(S.game_over)}</p>
     <p class="num">${T("最終市值", "Final Market Cap")} ${fmt(c.market_cap, 0)} ${T("億", "NT$100M")} · ${T("最先進製程", "Leading Node")} ${esc(c.best_node)} · ${T("晶圓廠", "Fabs")} ${S.fabs.length}</p>
+    ${endStateSummary()}
     <div class="row"><button class="primary" data-new>${T("重新開始", "Restart")}</button></div></div>`);
 }
 

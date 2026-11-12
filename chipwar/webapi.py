@@ -121,6 +121,9 @@ def state() -> dict:
         "last_report": LAST_REPORT or ({k: _r(v, 2) for k, v in g.history[-1].items()} if g.history else None),
         "messages": g.messages[-40:],
         "game_over": g.game_over,
+        "end_state_warning": g.end_state_warning,
+        "end_state_result": g.end_state_result,
+        "book_equity": _r(finance.book_equity(g), 1),
     }
 
 

@@ -163,8 +163,13 @@ def run(seed: int, verbose: bool, policy: str = "competent", difficulty: str = "
     if verbose:
         print("RESULT:", g.game_over)
     last = g.history[-1]
+    outcome = (g.end_state_result or {}).get("kind")
+    if outcome is None:
+        outcome = "bankruptcy" if g.game_over == "公司破產" else "term"
     return {"end": g.game_over, "year": last["date"], "node": g.player.best_node,
-            "mcap": last["market_cap"], "cash": last["cash"], "bankrupt": g.game_over == "公司破產",
+            "mcap": last["market_cap"], "cash": last["cash"], "outcome": outcome,
+            "bankrupt": outcome == "bankruptcy", "delisted": outcome == "delisting",
+            "acquired": outcome == "acquisition",
             "first_profit": first_profit, **{m: reached.get(m) for m in MILESTONES}}
 
 
