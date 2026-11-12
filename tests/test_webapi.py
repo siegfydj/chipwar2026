@@ -101,3 +101,16 @@ def test_t9_web_state_exposes_ephemeral_automatic_meeting_result():
         assert state["last_meeting"] == summary
     finally:
         w.LAST_MEETING = None
+
+
+def test_t9_declining_an_offer_removes_only_that_offer_without_economic_side_effects():
+    state = j(w.new_game(41, "zh", company="tsmc"))["state"]
+    assert state["offers"]
+    target = state["offers"][0]
+    cash_before = state["company"]["cash"]
+    count_before = len(state["offers"])
+    result = j(w.decline_offer(0))
+    assert result["ok"]
+    assert result["result"] == target["client"]
+    assert len(result["state"]["offers"]) == count_before - 1
+    assert result["state"]["company"]["cash"] == cash_before
