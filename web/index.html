@@ -729,8 +729,17 @@ function feedback(kind, res, prev, capture) {
   if (completedFabs.length) { FX.banner(T("晶圓廠完工！", "Fab Completed!"), completedFabs.map(f => f.name + " · " + f.node).join(" · "), "good"); FX.burst("#fabs", "sparks"); FX.pulse("#fabs", "good"); SFX.play("fabdone", 120); }
   for (const f of newFabs) {
     const old = oldFabs[f.name];
+    const card = [...document.querySelectorAll(".fab[data-fab]")].find(el => el.dataset.fab === f.name);
+    if (old && !old.operational && !f.operational && old.quarters_left !== f.quarters_left) {
+      const from = (f.build_total - old.quarters_left) / f.build_total;
+      const to = (f.build_total - f.quarters_left) / f.build_total;
+      FX.progressBar(card && card.querySelector(".build-meter i"), from, to);
+      FX.pulse(card, "warn"); FX.floatText(card, f.name + " · " + Math.round(to * 100) + "%", "info");
+    }
     if (old && f.operational && old.yield != null && f.yield > old.yield + 0.001) {
-      FX.pulse("#fabs", "good"); FX.floatText("#fabs", f.name + " · Yield " + pct(f.yield), "gain");
+      FX.progressBar(card && card.querySelector("[data-fx-yield]"), old.yield, f.yield);
+      FX.countTo(card && card.querySelector("[data-fx-yield-label]"), old.yield * 100, f.yield * 100, 520, v => pct(v / 100));
+      FX.pulse(card, "good"); FX.floatText(card, f.name + " · Yield " + pct(f.yield), "gain");
     }
   }
   const oldCapacity = (prev.nodes || []).reduce((n, x) => n + (x.capacity || 0), 0);
@@ -743,7 +752,7 @@ function feedback(kind, res, prev, capture) {
   const newClientNames = new Set((S.contracts || []).map(c => c.client));
   const removedClients = [...oldClientNames].filter(n => !newClientNames.has(n));
   if (kind === "next" && penalty > 0.001) {
-    FX.pulse("#offers", "bad"); FX.floatText("#offers", "−" + fmt(penalty, 1) + " " + T("億違約金", "penalty"), "loss"); SFX.play("bad", 120);
+    FX.pulse("#contracts-active", "bad"); FX.floatText("#contracts-active", "−" + fmt(penalty, 1) + " " + T("億違約金", "penalty"), "loss"); SFX.play("bad", 120);
     if (removedClients.length) { FX.banner(T("客戶取消合約", "Customer Contract Lost"), removedClients.join(" · "), "bad"); SFX.play("lose", 260); }
   }
   const oldLost = prev.battle ? (prev.battle.lost_total || 0) : 0;
