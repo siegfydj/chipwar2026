@@ -111,7 +111,7 @@ input[type=number] {
   padding: 14px; border: 2px solid var(--line); border-radius: 6px; background: var(--panel); box-shadow: 0 10px 28px rgba(0,0,0,.28);
   animation: fx-card-flip 1050ms ease both; text-align: center; }
 .fx-card-result .icon { font-size: 30px; line-height: 1.2; } .fx-card-result b { display: block; font-family: var(--f-display); }
-.fx-card-result small { display: block; color: var(--muted); margin-top: 4px; }
+.fx-card-result small { display: block; color: var(--muted); margin-top: 4px; overflow-wrap: anywhere; }
 @keyframes fx-card-flip { 0% { opacity: 0; transform: translateX(-50%) perspective(700px) rotateY(82deg) scale(.92); } 18%,82% { opacity: 1; transform: translateX(-50%) perspective(700px) rotateY(0) scale(1); } 100% { opacity: 0; transform: translateX(-50%) perspective(700px) rotateY(-12deg) scale(.98); } }
 .fx-report { position: fixed; z-index: 4; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); width: min(520px, calc(100vw - 28px));
   transform: translateX(-50%); border: 2px solid var(--accent); background: var(--panel); color: var(--ink); border-radius: 5px;
@@ -528,6 +528,7 @@ const FX = (() => {
     frames.forEach(cancelAnimationFrame); frames.clear();
     animations.forEach(a => { try { a.cancel(); } catch (e) { /* ignore */ } }); animations.clear();
     if (root) root.replaceChildren();
+    document.querySelectorAll(".fx-pulse").forEach(el => el.classList.remove("fx-pulse", "good", "bad", "warn", "reduced"));
   }
   function beginBatch() { cancelAll(); }
   function rectOf(anchor) {
@@ -596,7 +597,7 @@ const FX = (() => {
     title.textContent = eventState.title || ""; sub.textContent = T("事件已發生，請選擇處理方式。", "An event has occurred. Choose how to respond.");
     el.append(icon, title, sub); add(el, m === "reduced" ? 500 : 1080);
   }
-  function cardResult(eventState, deltaCash, deltaTrust) {
+  function cardResult(eventState, deltaCash, deltaTrust, resultText) {
     const m = effective(); if (m === "off" || !eventState) return;
     const el = document.createElement("div"); el.className = "fx-card-result" + (m === "reduced" ? " reduced" : "");
     const icon = document.createElement("div"), title = document.createElement("b"), sub = document.createElement("small");
@@ -604,7 +605,7 @@ const FX = (() => {
     title.textContent = eventState.title || T("事件結果", "Event result");
     const items = []; if (Math.abs(deltaCash) > 0.01) items.push((deltaCash > 0 ? "+" : "") + fmt(deltaCash, 1) + " " + T("億", "NT$100M"));
     if (Math.abs(deltaTrust) > 0.1) items.push((deltaTrust > 0 ? "+" : "") + fmt(deltaTrust, 1) + " " + T("信任度", "trust"));
-    sub.textContent = items.join(" · ") || T("選擇已執行", "Choice applied");
+    sub.textContent = [resultText || T("選擇已執行", "Choice applied"), items.join(" · ")].filter(Boolean).join(" · ").slice(0, 260);
     el.append(icon, title, sub); add(el, m === "reduced" ? 500 : 1080);
   }
   function report(r) {
@@ -808,7 +809,7 @@ function feedback(kind, res, prev, capture) {
   // Event arrival and outcome are driven by structured state changes.
   if (S.pending_event && !prev.pending_event) { FX.card(S.pending_event); SFX.play("alert", 120); }
   else if (prev.pending_event && !S.pending_event && kind === "resolve") {
-    FX.cardResult(prev.pending_event, cashDelta, trustDelta);
+    FX.cardResult(prev.pending_event, cashDelta, trustDelta, res.result);
     if (cashDelta > 0 || trustDelta > 0.1) SFX.play("unlock", 120); else if (cashDelta < 0 || trustDelta < -0.1) SFX.play("bad", 120);
   }
 
