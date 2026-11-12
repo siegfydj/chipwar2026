@@ -422,7 +422,6 @@ class SemiconductorEngine:
         report["market_cap"] = finance.update_valuation(self)
         report["share_price"] = co.share_price
         report["stake"] = co.stake
-        report["book_equity"] = finance.book_equity(self)
         self._evaluate_end_states(report)
 
         # 6. tick modifiers, advance clock
