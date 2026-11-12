@@ -1,0 +1,827 @@
+{
+  "schema_version": 1,
+  "share_definition": "share_pct is share of global lithography-tool market; metric is explicitly set to revenue or units per snapshot. Shares from separate metrics/years must not be compared directly. For proxy years, confidence is low and the basis explains the estimation. These are the individually reported/estimated named-vendor shares only; unlisted suppliers and source coverage differences mean the three named vendors are not forced to sum to 100%. Shares for 2010, 2015, 2020 and 2025 are null/待查 where no directly comparable company-level market-share observation was found; 2023 ASML 92% is separately sourced and is not carried forward as a 2025 actual.",
+  "suppliers": [
+    {
+      "id": "asml",
+      "name_zh": "艾司摩爾",
+      "name_en": "ASML Holding N.V.",
+      "country": "Netherlands",
+      "share_snapshots": [
+        {
+          "year": 1987,
+          "metric": "units",
+          "share_pct": 5.8,
+          "confidence": "med",
+          "basis": "Computer History/Dataquest stepper shipment table: 30 of 520 units in 1987; stepper-only unit basis."
+        },
+        {
+          "year": 1995,
+          "metric": "revenue",
+          "share_pct": 14.0,
+          "confidence": "med",
+          "basis": "RIETI microlithography industry paper, global market share."
+        },
+        {
+          "year": 2000,
+          "metric": "revenue",
+          "share_pct": 30.0,
+          "confidence": "med",
+          "basis": "RIETI microlithography industry paper; ASML share approx. 30% (about 37% after SVGL acquisition)."
+        },
+        {
+          "year": 2005,
+          "metric": "revenue",
+          "share_pct": 48.4,
+          "confidence": "med",
+          "basis": "The Information Network figure reported by EE Times; revenue market share."
+        },
+        {
+          "year": 2010,
+          "metric": "revenue",
+          "share_pct": null,
+          "confidence": "low",
+          "basis": "No directly comparable public company-level global lithography revenue-share observation located for 2010; do not interpolate or infer market share from product mix. 待查.",
+          "data_status": "待查"
+        },
+        {
+          "year": 2015,
+          "metric": "revenue",
+          "share_pct": null,
+          "confidence": "low",
+          "basis": "No directly comparable public company-level global lithography revenue-share observation located for 2015; do not interpolate or infer market share from product mix. 待查.",
+          "data_status": "待查"
+        },
+        {
+          "year": 2020,
+          "metric": "revenue",
+          "share_pct": null,
+          "confidence": "low",
+          "basis": "No directly comparable public company-level global lithography revenue-share observation located for 2020; do not interpolate or infer market share from product mix. 待查.",
+          "data_status": "待查"
+        },
+        {
+          "year": 2023,
+          "metric": "revenue",
+          "share_pct": 92.0,
+          "confidence": "med",
+          "basis": "European Commission staff working document reports ASML held 92% of global lithography sales in 2023; source states sales value basis."
+        },
+        {
+          "year": 2025,
+          "metric": "revenue",
+          "share_pct": null,
+          "confidence": "low",
+          "basis": "No directly comparable public company-level global lithography revenue-share observation located for 2025; do not interpolate or infer market share from product mix. 待查.",
+          "data_status": "待查"
+        }
+      ],
+      "confidence": "high",
+      "basis": "Company annual reports and industry market-share studies listed in source_urls."
+    },
+    {
+      "id": "nikon",
+      "name_zh": "尼康",
+      "name_en": "Nikon Corporation",
+      "country": "Japan",
+      "share_snapshots": [
+        {
+          "year": 1987,
+          "metric": "units",
+          "share_pct": 43.3,
+          "confidence": "med",
+          "basis": "Computer History/Dataquest stepper shipment table: 225 of 520 units in 1987; stepper-only unit basis."
+        },
+        {
+          "year": 1995,
+          "metric": "revenue",
+          "share_pct": 45.0,
+          "confidence": "med",
+          "basis": "RIETI microlithography industry paper."
+        },
+        {
+          "year": 2000,
+          "metric": "revenue",
+          "share_pct": 36.0,
+          "confidence": "med",
+          "basis": "RIETI microlithography industry paper."
+        },
+        {
+          "year": 2005,
+          "metric": "revenue",
+          "share_pct": 33.1,
+          "confidence": "med",
+          "basis": "The Information Network figure reported by EE Times; revenue market share."
+        },
+        {
+          "year": 2010,
+          "metric": "revenue",
+          "share_pct": null,
+          "confidence": "low",
+          "basis": "No directly comparable public company-level global lithography revenue-share observation located for 2010; do not interpolate or infer market share from product mix. 待查.",
+          "data_status": "待查"
+        },
+        {
+          "year": 2015,
+          "metric": "revenue",
+          "share_pct": null,
+          "confidence": "low",
+          "basis": "No directly comparable public company-level global lithography revenue-share observation located for 2015; do not interpolate or infer market share from product mix. 待查.",
+          "data_status": "待查"
+        },
+        {
+          "year": 2020,
+          "metric": "revenue",
+          "share_pct": null,
+          "confidence": "low",
+          "basis": "No directly comparable public company-level global lithography revenue-share observation located for 2020; do not interpolate or infer market share from product mix. 待查.",
+          "data_status": "待查"
+        },
+        {
+          "year": 2023,
+          "metric": "revenue",
+          "share_pct": null,
+          "confidence": "low",
+          "data_status": "待查",
+          "basis": "EU source quantifies ASML share but does not provide an individually comparable Nikon or Canon share; 待查."
+        },
+        {
+          "year": 2025,
+          "metric": "revenue",
+          "share_pct": null,
+          "confidence": "low",
+          "basis": "No directly comparable public company-level global lithography revenue-share observation located for 2025; do not interpolate or infer market share from product mix. 待查.",
+          "data_status": "待查"
+        }
+      ],
+      "confidence": "high",
+      "basis": "Company lithography history and industry market-share studies listed in source_urls."
+    },
+    {
+      "id": "canon",
+      "name_zh": "佳能",
+      "name_en": "Canon Inc.",
+      "country": "Japan",
+      "share_snapshots": [
+        {
+          "year": 1987,
+          "metric": "units",
+          "share_pct": 17.9,
+          "confidence": "med",
+          "basis": "Computer History/Dataquest stepper shipment table: 93 of 520 units in 1987; stepper-only unit basis."
+        },
+        {
+          "year": 1995,
+          "metric": "revenue",
+          "share_pct": 29.0,
+          "confidence": "med",
+          "basis": "RIETI microlithography industry paper."
+        },
+        {
+          "year": 2000,
+          "metric": "revenue",
+          "share_pct": 21.0,
+          "confidence": "med",
+          "basis": "RIETI microlithography industry paper."
+        },
+        {
+          "year": 2005,
+          "metric": "revenue",
+          "share_pct": null,
+          "confidence": "low",
+          "basis": "EE Times/The Information Network reports Canon ranked third but does not publish Canon's 2005 revenue percentage in the retrieved article; exact share 待查. Do not calculate it as the residual because other lithography vendors also exist.",
+          "data_status": "待查"
+        },
+        {
+          "year": 2010,
+          "metric": "revenue",
+          "share_pct": null,
+          "confidence": "low",
+          "basis": "No directly comparable public company-level global lithography revenue-share observation located for 2010; do not interpolate or infer market share from product mix. 待查.",
+          "data_status": "待查"
+        },
+        {
+          "year": 2015,
+          "metric": "revenue",
+          "share_pct": null,
+          "confidence": "low",
+          "basis": "No directly comparable public company-level global lithography revenue-share observation located for 2015; do not interpolate or infer market share from product mix. 待查.",
+          "data_status": "待查"
+        },
+        {
+          "year": 2020,
+          "metric": "revenue",
+          "share_pct": null,
+          "confidence": "low",
+          "basis": "No directly comparable public company-level global lithography revenue-share observation located for 2020; do not interpolate or infer market share from product mix. 待查.",
+          "data_status": "待查"
+        },
+        {
+          "year": 2023,
+          "metric": "revenue",
+          "share_pct": null,
+          "confidence": "low",
+          "data_status": "待查",
+          "basis": "EU source quantifies ASML share but does not provide an individually comparable Nikon or Canon share; 待查."
+        },
+        {
+          "year": 2025,
+          "metric": "revenue",
+          "share_pct": null,
+          "confidence": "low",
+          "basis": "No directly comparable public company-level global lithography revenue-share observation located for 2025; do not interpolate or infer market share from product mix. 待查.",
+          "data_status": "待查"
+        }
+      ],
+      "confidence": "high",
+      "basis": "Company lithography history and industry market-share studies listed in source_urls."
+    }
+  ],
+  "tool_generations": [
+    {
+      "id": "g_line",
+      "name": "g-line",
+      "wavelength_nm": 436,
+      "numerical_aperture": "待查",
+      "first_commercial_year": 1980,
+      "first_shipment_note": "Nikon NSR-1010G was announced and started shipment in 1980; Canon introduced semiconductor projection lithography in 1970, but it was not necessarily a stepper.",
+      "approx_units_per_year": null,
+      "observed_shipments": [],
+      "unit_price_usd_m_range": [
+        1,
+        4
+      ],
+      "confidence": {
+        "first_commercial_year": "med",
+        "approx_units_per_year": "low",
+        "unit_price": "low",
+        "wavelength_nm": "high",
+        "numerical_aperture": "low"
+      },
+      "basis": "Nikon official history and Canon industrial lithography history; price/shipment volume are not publicly disclosed as a consistent series."
+    },
+    {
+      "id": "i_line",
+      "name": "i-line",
+      "wavelength_nm": 365,
+      "numerical_aperture": "待查",
+      "first_commercial_year": 1984,
+      "first_shipment_note": "Nikon reports the world first i-line stepper produced in 1984; Canon later launched FPA-3000i4 in 1994 for 64M DRAM production.",
+      "approx_units_per_year": null,
+      "observed_shipments": [
+        {
+          "year": 2024,
+          "units": {
+            "asml": 65,
+            "nikon": 18,
+            "canon": 182
+          },
+          "confidence_by_vendor": {
+            "asml": "high",
+            "nikon": "low",
+            "canon": "low"
+          },
+          "basis_by_vendor": {
+            "asml": "ASML 2026-01-28 FY2025 press conference: official product-line system sales recognised by ASML.",
+            "nikon": "2024 model-level competitor shipment estimate from industry compilation based on Morgan Stanley Securities; not company-reported exact totals.",
+            "canon": "2024 model-level competitor shipment estimate from industry compilation based on Morgan Stanley Securities; not company-reported exact totals."
+          },
+          "data_status_by_vendor": {
+            "asml": "reported_sales_units",
+            "nikon": "third_party_estimate",
+            "canon": "third_party_estimate"
+          }
+        },
+        {
+          "year": 2025,
+          "units": {
+            "asml": 54,
+            "nikon": null,
+            "canon": null
+          },
+          "confidence_by_vendor": {
+            "asml": "high",
+            "nikon": "low",
+            "canon": "low"
+          },
+          "basis_by_vendor": {
+            "asml": "ASML 2026-01-28 FY2025 press conference: official product-line system sales recognised by ASML.",
+            "nikon": "Vendor-specific annual system sales not separately disclosed in the source set.",
+            "canon": "Vendor-specific annual system sales not separately disclosed in the source set."
+          },
+          "data_status_by_vendor": {
+            "asml": "reported_sales_units",
+            "nikon": "待查",
+            "canon": "待查"
+          }
+        }
+      ],
+      "unit_price_usd_m_range": [
+        2,
+        8
+      ],
+      "confidence": {
+        "first_commercial_year": "high",
+        "approx_units_per_year": "low",
+        "unit_price": "low",
+        "wavelength_nm": "high",
+        "numerical_aperture": "low"
+      },
+      "basis": "Nikon and Canon official histories; 2024 model-level shipment compilation; pricing is an indicative range only."
+    },
+    {
+      "id": "krf",
+      "name": "KrF",
+      "wavelength_nm": 248,
+      "numerical_aperture": "待查",
+      "first_commercial_year": 2000,
+      "first_shipment_note": "ASML announced its PAS 5500/750E as the industry first KrF system optimized for high-volume production in April 2000; first shipments were scheduled for Q2 2000.",
+      "approx_units_per_year": null,
+      "observed_shipments": [
+        {
+          "year": 2024,
+          "units": {
+            "asml": 152,
+            "nikon": 3,
+            "canon": 51
+          },
+          "confidence_by_vendor": {
+            "asml": "high",
+            "nikon": "low",
+            "canon": "low"
+          },
+          "basis_by_vendor": {
+            "asml": "ASML 2026-01-28 FY2025 press conference: official product-line system sales recognised by ASML.",
+            "nikon": "2024 model-level competitor shipment estimate from industry compilation based on Morgan Stanley Securities; not company-reported exact totals.",
+            "canon": "2024 model-level competitor shipment estimate from industry compilation based on Morgan Stanley Securities; not company-reported exact totals."
+          },
+          "data_status_by_vendor": {
+            "asml": "reported_sales_units",
+            "nikon": "third_party_estimate",
+            "canon": "third_party_estimate"
+          }
+        },
+        {
+          "year": 2025,
+          "units": {
+            "asml": 78,
+            "nikon": null,
+            "canon": null
+          },
+          "confidence_by_vendor": {
+            "asml": "high",
+            "nikon": "low",
+            "canon": "low"
+          },
+          "basis_by_vendor": {
+            "asml": "ASML 2026-01-28 FY2025 press conference: official product-line system sales recognised by ASML.",
+            "nikon": "Vendor-specific annual system sales not separately disclosed in the source set.",
+            "canon": "Vendor-specific annual system sales not separately disclosed in the source set."
+          },
+          "data_status_by_vendor": {
+            "asml": "reported_sales_units",
+            "nikon": "待查",
+            "canon": "待查"
+          }
+        }
+      ],
+      "unit_price_usd_m_range": [
+        8,
+        25
+      ],
+      "confidence": {
+        "first_commercial_year": "high",
+        "approx_units_per_year": "low",
+        "unit_price": "low",
+        "wavelength_nm": "high",
+        "numerical_aperture": "low"
+      },
+      "basis": "ASML official 2000 press release identifies its industry-first high-volume KrF lithography scanner and first shipment schedule."
+    },
+    {
+      "id": "arf_dry",
+      "name": "ArF dry",
+      "wavelength_nm": 193,
+      "numerical_aperture": "待查",
+      "first_commercial_year": 1999,
+      "first_shipment_note": "Nikon identifies NSR-S302A as its first dry ArF scanner in 1999.",
+      "approx_units_per_year": null,
+      "observed_shipments": [
+        {
+          "year": 2024,
+          "units": {
+            "asml": 28,
+            "nikon": 7,
+            "canon": 0
+          },
+          "confidence_by_vendor": {
+            "asml": "high",
+            "nikon": "low",
+            "canon": "low"
+          },
+          "basis_by_vendor": {
+            "asml": "ASML 2026-01-28 FY2025 press conference: official product-line system sales recognised by ASML.",
+            "nikon": "2024 model-level competitor shipment estimate from industry compilation based on Morgan Stanley Securities; not company-reported exact totals.",
+            "canon": "2024 model-level competitor shipment estimate from industry compilation based on Morgan Stanley Securities; not company-reported exact totals."
+          },
+          "data_status_by_vendor": {
+            "asml": "reported_sales_units",
+            "nikon": "third_party_estimate",
+            "canon": "third_party_estimate"
+          }
+        },
+        {
+          "year": 2025,
+          "units": {
+            "asml": 16,
+            "nikon": null,
+            "canon": null
+          },
+          "confidence_by_vendor": {
+            "asml": "high",
+            "nikon": "low",
+            "canon": "low"
+          },
+          "basis_by_vendor": {
+            "asml": "ASML 2026-01-28 FY2025 press conference: official product-line system sales recognised by ASML.",
+            "nikon": "Vendor-specific annual system sales not separately disclosed in the source set.",
+            "canon": "Vendor-specific annual system sales not separately disclosed in the source set."
+          },
+          "data_status_by_vendor": {
+            "asml": "reported_sales_units",
+            "nikon": "待查",
+            "canon": "待查"
+          }
+        }
+      ],
+      "unit_price_usd_m_range": [
+        20,
+        50
+      ],
+      "confidence": {
+        "first_commercial_year": "high",
+        "approx_units_per_year": "low",
+        "unit_price": "low",
+        "wavelength_nm": "high",
+        "numerical_aperture": "low"
+      },
+      "basis": "Nikon official history; 2024 model-level shipment compilation; pricing is indicative only."
+    },
+    {
+      "id": "arf_immersion",
+      "name": "ArF immersion",
+      "wavelength_nm": 193,
+      "numerical_aperture": "greater than 1.0; later 1.35",
+      "first_commercial_year": 2004,
+      "first_shipment_note": "ASML announced XT:1250i in 2003 and customer shipment began in 2004. XT:1250i is the corrected 2004 model. Nikon introduced NSR-S609B for high-volume ArF immersion in 2005.",
+      "approx_units_per_year": null,
+      "observed_shipments": [
+        {
+          "year": 2024,
+          "units": {
+            "asml": 129,
+            "nikon": 4,
+            "canon": 0
+          },
+          "confidence_by_vendor": {
+            "asml": "high",
+            "nikon": "low",
+            "canon": "low"
+          },
+          "basis_by_vendor": {
+            "asml": "ASML 2026-01-28 FY2025 press conference: official product-line system sales recognised by ASML.",
+            "nikon": "2024 model-level competitor shipment estimate from industry compilation based on Morgan Stanley Securities; not company-reported exact totals.",
+            "canon": "2024 model-level competitor shipment estimate from industry compilation based on Morgan Stanley Securities; not company-reported exact totals."
+          },
+          "data_status_by_vendor": {
+            "asml": "reported_sales_units",
+            "nikon": "third_party_estimate",
+            "canon": "third_party_estimate"
+          }
+        },
+        {
+          "year": 2025,
+          "units": {
+            "asml": 131,
+            "nikon": null,
+            "canon": null
+          },
+          "confidence_by_vendor": {
+            "asml": "high",
+            "nikon": "low",
+            "canon": "low"
+          },
+          "basis_by_vendor": {
+            "asml": "ASML 2026-01-28 FY2025 press conference: official product-line system sales recognised by ASML.",
+            "nikon": "Vendor-specific annual system sales not separately disclosed in the source set.",
+            "canon": "Vendor-specific annual system sales not separately disclosed in the source set."
+          },
+          "data_status_by_vendor": {
+            "asml": "reported_sales_units",
+            "nikon": "待查",
+            "canon": "待查"
+          }
+        }
+      ],
+      "unit_price_usd_m_range": [
+        60,
+        110
+      ],
+      "confidence": {
+        "first_commercial_year": "high",
+        "approx_units_per_year": "low",
+        "unit_price": "low",
+        "wavelength_nm": "high",
+        "numerical_aperture": "low"
+      },
+      "basis": "ASML and Nikon official histories/press releases; 2024 model-level shipments."
+    },
+    {
+      "id": "euv_nxe",
+      "name": "EUV (NXE)",
+      "wavelength_nm": 13.5,
+      "numerical_aperture": 0.33,
+      "first_commercial_year": 2013,
+      "first_shipment_note": "Pre-production NXE:3100 shipped in 2010; first production NXE:3300 shipped in 2013.",
+      "approx_units_per_year": null,
+      "observed_shipments": [
+        {
+          "year": 2024,
+          "units": {
+            "asml": 42,
+            "nikon": 0,
+            "canon": 0
+          },
+          "confidence_by_vendor": {
+            "asml": "high",
+            "nikon": "high",
+            "canon": "high"
+          },
+          "basis_by_vendor": {
+            "asml": "ASML 2026-01-28 FY2025 press conference: official product-line system sales recognised by ASML.",
+            "nikon": "No commercially shipping system for this vendor/generation in the cited period, or no sale included in the model-level dataset; zero is only used where the source explicitly shows zero.",
+            "canon": "No commercially shipping system for this vendor/generation in the cited period, or no sale included in the model-level dataset; zero is only used where the source explicitly shows zero."
+          },
+          "data_status_by_vendor": {
+            "asml": "reported_sales_units",
+            "nikon": "zero_in_observed_dataset",
+            "canon": "zero_in_observed_dataset"
+          }
+        },
+        {
+          "year": 2025,
+          "units": {
+            "asml": 44,
+            "nikon": 0,
+            "canon": 0
+          },
+          "confidence_by_vendor": {
+            "asml": "high",
+            "nikon": "high",
+            "canon": "high"
+          },
+          "basis_by_vendor": {
+            "asml": "ASML 2026-01-28 FY2025 press conference: official product-line system sales recognised by ASML.",
+            "nikon": "No commercially shipping system for this vendor/generation in the cited period, or no sale included in the model-level dataset; zero is only used where the source explicitly shows zero.",
+            "canon": "No commercially shipping system for this vendor/generation in the cited period, or no sale included in the model-level dataset; zero is only used where the source explicitly shows zero."
+          },
+          "data_status_by_vendor": {
+            "asml": "reported_sales_units",
+            "nikon": "zero_in_observed_dataset",
+            "canon": "zero_in_observed_dataset"
+          }
+        }
+      ],
+      "unit_price_usd_m_range": [
+        190,
+        280
+      ],
+      "confidence": {
+        "first_commercial_year": "high",
+        "approx_units_per_year": "high",
+        "unit_price": "low",
+        "wavelength_nm": "high",
+        "numerical_aperture": "high"
+      },
+      "basis": "ASML official EUV milestone/annual report. Price band is indicative, not an official price list."
+    },
+    {
+      "id": "high_na_exe",
+      "name": "High-NA EUV (EXE)",
+      "wavelength_nm": 13.5,
+      "numerical_aperture": 0.55,
+      "first_commercial_year": 2023,
+      "first_shipment_note": "First EXE:5000 modules were shipped to Intel in December 2023; system integration/installation took place at Intel Oregon in 2024. Intel is the first recipient; do not describe the first delivery as going to ASML or another foundry.",
+      "approx_units_per_year": null,
+      "observed_shipments": [
+        {
+          "year": 2024,
+          "units": {
+            "asml": 2,
+            "nikon": 0,
+            "canon": 0
+          },
+          "confidence_by_vendor": {
+            "asml": "high",
+            "nikon": "high",
+            "canon": "high"
+          },
+          "basis_by_vendor": {
+            "asml": "ASML 2026-01-28 FY2025 press conference: official product-line system sales recognised by ASML.",
+            "nikon": "No commercially shipping system for this vendor/generation in the cited period, or no sale included in the model-level dataset; zero is only used where the source explicitly shows zero.",
+            "canon": "No commercially shipping system for this vendor/generation in the cited period, or no sale included in the model-level dataset; zero is only used where the source explicitly shows zero."
+          },
+          "data_status_by_vendor": {
+            "asml": "reported_sales_units",
+            "nikon": "zero_in_observed_dataset",
+            "canon": "zero_in_observed_dataset"
+          }
+        },
+        {
+          "year": 2025,
+          "units": {
+            "asml": 4,
+            "nikon": 0,
+            "canon": 0
+          },
+          "confidence_by_vendor": {
+            "asml": "high",
+            "nikon": "high",
+            "canon": "high"
+          },
+          "basis_by_vendor": {
+            "asml": "ASML 2026-01-28 FY2025 press conference: official product-line system sales recognised by ASML.",
+            "nikon": "No commercially shipping system for this vendor/generation in the cited period, or no sale included in the model-level dataset; zero is only used where the source explicitly shows zero.",
+            "canon": "No commercially shipping system for this vendor/generation in the cited period, or no sale included in the model-level dataset; zero is only used where the source explicitly shows zero."
+          },
+          "data_status_by_vendor": {
+            "asml": "reported_sales_units",
+            "nikon": "zero_in_observed_dataset",
+            "canon": "zero_in_observed_dataset"
+          }
+        }
+      ],
+      "unit_price_usd_m_range": [
+        250,
+        350
+      ],
+      "confidence": {
+        "first_commercial_year": "high",
+        "approx_units_per_year": "high",
+        "unit_price": "low",
+        "wavelength_nm": "high",
+        "numerical_aperture": "high"
+      },
+      "basis": "ASML official High-NA shipment history and 2024/2025 annual reports. Price band indicative only; exact contract prices are confidential."
+    }
+  ],
+  "milestones": [
+    {
+      "year": 1970,
+      "supplier_id": "canon",
+      "event_zh": "Canon 推出 PPC-1，日本首款半導體微影設備；此產品屬投影式等倍曝光，不應與後來 stepper 世代混為一談。",
+      "confidence": "high",
+      "basis": "Canon official industrial IP history."
+    },
+    {
+      "year": 1978,
+      "supplier_id": "canon",
+      "event_zh": "Canon PLA-500FA 導入雷射自動對位機制，後續成為微影設備重要對位技術路線。",
+      "confidence": "high",
+      "basis": "Canon official industrial IP history."
+    },
+    {
+      "year": 1980,
+      "supplier_id": "nikon",
+      "event_zh": "Nikon NSR-1010G 開始出貨，為日本製造的首款 stepper。",
+      "confidence": "high",
+      "basis": "Nikon official semiconductor lithography history."
+    },
+    {
+      "year": 1984,
+      "supplier_id": "asml",
+      "event_zh": "Philips 與 ASM International 成立 ASM Lithography，並推出 PAS 2000 stepper。",
+      "confidence": "high",
+      "basis": "ASML official corporate history."
+    },
+    {
+      "year": 1984,
+      "supplier_id": "nikon",
+      "event_zh": "Nikon 生產全球首款 i-line stepper NSR-1010i2。",
+      "confidence": "high",
+      "basis": "Nikon official semiconductor lithography history."
+    },
+    {
+      "year": 1994,
+      "supplier_id": "canon",
+      "event_zh": "Canon 推出 FPA-3000i4 i-line stepper，面向 64M DRAM 量產。",
+      "confidence": "high",
+      "basis": "Canon official industrial IP history."
+    },
+    {
+      "year": 1999,
+      "supplier_id": "nikon",
+      "event_zh": "Nikon 推出 NSR-S302A，首款 dry ArF scanner。",
+      "confidence": "high",
+      "basis": "Nikon official semiconductor lithography history."
+    },
+    {
+      "year": 2002,
+      "supplier_id": "asml",
+      "event_zh": "ASML 超越 Nikon，成為全球微影設備市場領先供應商；研究報告指出其市占已逾五成。",
+      "confidence": "med",
+      "basis": "RIETI industry paper and contemporaneous industry reports."
+    },
+    {
+      "year": 2003,
+      "supplier_id": "asml",
+      "event_zh": "ASML 宣布 XT:1250i，業界首批浸潤式微影系統之一；首批客戶交付於 2004 年開始。",
+      "confidence": "high",
+      "basis": "ASML official press release."
+    },
+    {
+      "year": 2004,
+      "supplier_id": "asml",
+      "event_zh": "ASML XT:1250i 開始客戶交付；本資料更正 2004 年浸潤式型號為 XT:1250i。",
+      "confidence": "high",
+      "basis": "ASML official press release and T5 task correction."
+    },
+    {
+      "year": 2005,
+      "supplier_id": "nikon",
+      "event_zh": "Nikon 推出 NSR-S609B ArF immersion scanner，進入高量產浸潤式曝光市場。",
+      "confidence": "high",
+      "basis": "Nikon official semiconductor lithography history."
+    },
+    {
+      "year": 2012,
+      "supplier_id": "asml",
+      "event_zh": "Intel、Samsung、TSMC 參與 ASML 客戶共同投資計畫，支持 EUV 等下一代微影研發。",
+      "confidence": "high",
+      "basis": "ASML official lab-to-fab EUV history."
+    },
+    {
+      "year": 2013,
+      "supplier_id": "asml",
+      "event_zh": "首台 NXE:3300 生產型 EUV 系統出貨，EUV 由研發邁向量產導入。",
+      "confidence": "high",
+      "basis": "ASML official EUV lab-to-fab history."
+    },
+    {
+      "year": 2019,
+      "supplier_id": "asml",
+      "event_zh": "荷蘭政府未核發 ASML 對中國出口 EUV 系統所需許可；不是所有 DUV 機型一律禁運。",
+      "confidence": "high",
+      "basis": "Dutch government / ASML public statements; specific scope is EUV systems."
+    },
+    {
+      "year": 2023,
+      "supplier_id": "asml",
+      "event_zh": "荷蘭擴大對部分先進半導體製造設備出口許可要求；對 DUV 的限制取決於具體機型與許可範圍。",
+      "confidence": "high",
+      "basis": "Dutch government export-control announcement; scope is selected advanced equipment, not all DUV."
+    },
+    {
+      "year": 2023,
+      "supplier_id": "asml",
+      "event_zh": "首批 High-NA EUV EXE:5000 模組於 12 月運往 Intel。",
+      "confidence": "high",
+      "basis": "ASML official High-NA history."
+    },
+    {
+      "year": 2024,
+      "supplier_id": "asml",
+      "event_zh": "High-NA EUV 系統在 Intel Oregon 完成首批安裝／整合；Intel 為首批接收者。",
+      "confidence": "high",
+      "basis": "Intel official High-NA installation material and ASML annual report."
+    },
+    {
+      "year": 2025,
+      "supplier_id": "asml",
+      "event_zh": "ASML 年報列示 44 套 NXE 與 4 套 EXE 系統認列銷售；此為公司銷售認列數，不等於完整全產業出貨總量。",
+      "confidence": "high",
+      "basis": "ASML 2025 Annual Report."
+    }
+  ],
+  "source_urls": [
+    "https://www.rieti.go.jp/cn/events/05021401/pdf/4-2_chuma.pdf",
+    "https://www.eetimes.com/asml-nikon-tie-in-litho-share/",
+    "https://siliconsemiconductor.net/article/68167/ASML_leads_Lithography_market_in_2005",
+    "https://www.sec.gov/Archives/edgar/data/937966/000134100406002666/asml99-1.htm",
+    "https://www.nikon.com/business/semi/history/",
+    "https://global.canon/en/intellectual-property/history/industrial.html",
+    "https://www.asml.com/en/company/about-asml/history",
+    "https://www.asml.com/en/news/press-releases/2003/asml-introduces-industry-first-immersion-lithography-tool",
+    "https://www.asml.com/en/company/stories/2022/making-euv-lab-to-fab",
+    "https://www.asml.com/en/company/stories/2024/5-things-high-na-euv",
+    "https://www.asml.com/investors/annual-report/2025",
+    "https://eu.36kr.com/en/p/3438089402862983",
+    "https://www.asml.com/en/news/press-releases/2003/tsmc-selects-asml-for-industry-first-immersion-tool-order",
+    "https://www.sec.gov/Archives/edgar/data/937966/000095017204000038/asmlex2.txt",
+    "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+    "https://www.asml.com/en/news/press-releases/2000/asml-introduces-krf-lithography-scanner-optimized-for",
+    "https://ourbrand.asml.com/m/e333f07a490e187a/original/2026_01_28-Presentation-ASML-Press-Conference-Q4FY2025.pdf",
+    "https://ec.europa.eu/commission/presscorner/detail/en/ip_23_1661"
+  ],
+  "share_coverage_note": "No fabricated residual is assigned to Canon or other vendors. Where a source names a vendor but does not publish its percentage, share_pct is null with data_status=待查. Proxy snapshots are low confidence and explicitly identified."
+}

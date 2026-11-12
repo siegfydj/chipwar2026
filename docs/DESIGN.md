@@ -215,3 +215,26 @@ Acceptance (normal, competent bot, seeds 1–50 = `tools/simulate.py --seed 1 --
 TSMC median 28nm 2012 / 7nm 2018 (main: 2011 / 2017). Spam bot: 50/50 bankrupt (main 50/50).
 Out-of-sample check, seeds 51–100: everything within ±10pp except GlobalFoundries 11/50 → 17/50 (+12pp);
 TSMC 2/50 → 5/50, 28nm 2011 / 7nm 2017.
+
+### T5 historical market, TSMC fab and lithography reference data
+
+- `chipwar/data/market_history.json`: one row per year, 1987–2030. Every metric carries field-level confidence and a data-status/basis note. Historical publisher coverage changes between pure-play, top-foundry and major-foundry series; `market_scope` records those breaks. 2012–2018 estimates are calculated from the four-major-foundry sample in the 2024 Journal of Industrial Ecology study divided by its representativeness including Samsung Foundry. Global wafer shipment data remain partly `待查`; leading-node revenue share is populated as a clearly labelled weighted proxy or interpolation, with per-year ranges and confidence. 2026–2030 revenue is a clearly marked 10% nominal-CAGR scenario, not an external forecast.
+- `chipwar/data/fab_history.json`: TSMC annual fab count, 8-inch-equivalent monthly capacity, capex and revenue for 1987–2025. Fab counts are populated only for supported official snapshots; unknown years stay `待查`. Capacity interpolation is marked low confidence, while each metric has its own `basis_by_field`. Fab-site openings, ten typical new-fab node classes and Hsinchu/Taichung/Tainan/Kaohsiung infrastructure constraints are kept as separate reference sections. Typical construction costs, scanner counts and node-level capacity ranges are planning estimates, not company disclosures.
+- `chipwar/data/litho.json`: ASML, Nikon and Canon, source-specific market-share observations (revenue vs units), seven lithography generations from g-line to High-NA EUV, recent system shipments and milestones. The 2004 immersion model is XT:1250i; first High-NA EXE shipment went to Intel in 2023 and integration followed in Oregon in 2024. Undisclosed shares and shipment data remain `待查`; named-vendor shares are not forced to sum to 100% because other suppliers and source scopes exist.
+- `python -m chipwar.lint` validates T5 schemas and uncertainty markers; `tests/test_t5_data_lint.py` guards year coverage, confidence, known corrections and missing-data handling. These files are reference data only: no engine, market model or balance values are changed by T5.
+
+### T5 leading-node revenue share: estimated global proxy (2026-11-12)
+
+The first T5 draft left the 1987–2030 global newest-two-node revenue share blank. That was too conservative: no single source publishes a consistent worldwide annual node mix, but public company disclosures and third-party market-share reports support useful anchors. The field is now populated for all years with a range, confidence, method, node-pair labels and explanatory notes.
+
+**Definition:** estimated share of global foundry-services revenue from the two newest commercially relevant node cohorts in volume production or meaningful ramp that year. Node labels are historical cohorts and are not perfectly comparable between suppliers.
+
+**Weighted-anchor formula:** `global newest-two-node share ≈ TSMC newest-two-node wafer-revenue mix × TSMC global foundry share + peer contribution`.
+
+TSMC technology mix comes from annual reports or quarterly presentations. TSMC global share uses company annual reports or independent analyst estimates (Gartner, Digitimes, Counterpoint). A peer-contribution term accounts for Samsung/Intel/other foundries producing those same leading cohorts. The peer term is a clearly identified low-confidence modelling adjustment, not an observed statistic.
+
+Anchors include 2005 (130/90nm), 2006 (90/130nm), 2010 (40/65nm), 2012 (28/40nm), 2014 (20/28nm), 2015 (16/20nm combined = 20%; the 48% 28nm-and-below aggregate is not misused), 2016 (10nm + 16/20nm combined = 28%; 10nm had 0% FY revenue as shipments started in 1Q17), 2017–18 (10/16nm then 7/10nm), 2020–22 (7/5nm), 2023–24 (3/5nm; FY2024 = 18% + 34% = 52%), and 2025 (2/3nm, with 2nm only entering high-volume production in Q4). Non-anchor years are interpolated. 1987–2004 is a low-confidence historical scaffold. 2026–2030 are scenarios, not published forecasts.
+
+`leading_node_share_range` is an analyst judgement band (normally ±5pp for medium-confidence proxy anchors, ±7pp for low-confidence interpolation/anchors and ±8pp for future scenarios), **not** a statistical confidence interval. Denominator changes between total-foundry and pure-play-foundry sources are flagged, especially in 2025. Use the values as game-design references, not audited industry facts.
+
+**Design intent:** history provides the framework; it does not prohibit speculative gameplay. Missing facts can be represented by explicitly labelled low-confidence estimates and fictional scenarios.
