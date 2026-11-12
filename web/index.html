@@ -714,7 +714,7 @@ function feedback(kind, res, prev, capture) {
   const oldContracts = new Set((prev.contracts || []).map(c => [c.client, c.node, c.wafers].join("|")));
   const addedContracts = (S.contracts || []).filter(c => !oldContracts.has([c.client, c.node, c.wafers].join("|")));
   if (addedContracts.length) {
-    FX.fly(capture, $("#contracts-active"), "✓ " + addedContracts.map(c => c.client).join(" · "));
+    FX.fly(capture && capture.offer, $("#contracts-active"), "✓ " + addedContracts.map(c => c.client).join(" · "));
     FX.pulse("#contracts-active", "good");
     addedContracts.forEach(c => { FX.floatText("#contracts-active", "♥ " + c.client + " " + fmt(c.relation, 0), "gain"); FX.relationBar(c.client, 0, c.relation); });
     if (kind === "acceptall") FX.banner(T("訂單已全部接受", "Orders accepted"), addedContracts.length + " " + T("份新合約", "new contracts"), "good");
@@ -779,7 +779,7 @@ function feedback(kind, res, prev, capture) {
   const newLost = S.battle ? (S.battle.lost_total || 0) : 0;
   if (newLost > oldLost) { FX.pulse("#offers", "bad"); FX.floatText("#offers", "−" + (newLost - oldLost) + " " + T("筆訂單被對手搶走", "orders won by rivals"), "loss"); SFX.play("lose", 120); }
   if (kind === "decline") {
-    FX.fly(capture, $("#toast"), T("婉拒訂單", "Offer declined"));
+    FX.fly(capture && capture.offer, $("#toast"), T("婉拒訂單", "Offer declined"));
     FX.floatText("#offers", T("訂單已婉拒", "Offer declined"), "info");
     FX.pulse("#offers", "warn");
   }
@@ -1318,7 +1318,7 @@ document.addEventListener("click", async ev => {
   const t = ev.target.closest("button"); if (!t || t.disabled) return;
   const num = id => Number($(id).value);
   const prev = S;
-  const run = (kind, fn, ...args) => { const source = FX.capture(t.closest(".offer") || (kind === "next" ? $("offers") : t)); const r = act(fn, ...args); feedback(kind, r, prev, source); return r; };
+  const run = (kind, fn, ...args) => { const source = { offer: FX.capture(t.closest(".offer") || (kind === "next" ? $("offers") : t)), contracts: Array.from(document.querySelectorAll(".active-contract")).map(el => ({ client: el.dataset.contract, snapshot: FX.capture(el) })), offers: Array.from(document.querySelectorAll(".offer")).map(el => ({ client: el.dataset.client || "", snapshot: FX.capture(el) })) }; const r = act(fn, ...args); feedback(kind, r, prev, source); return r; };
   if (t.id === "btn-motion") { const mode = FX.cycleMode(); document.body.dataset.motion = FX.effectiveMode; FX.refreshControl(); toast(mode === "on" ? T("動畫已開啟", "Animations on") : mode === "reduced" ? T("動畫已簡化", "Reduced animations") : T("動畫已關閉；音效仍獨立運作", "Animations off; sound remains independent")); SFX.play("click"); return; }
   if (t.id === "btn-mute") { SFX.toggle(); $("btn-mute").textContent = SFX.muted ? "🔇" : "🔊"; SFX.play("click"); return; }
   const isAction = ["btn-next", "btn-acceptall", "btn-rd", "btn-build", "btn-loan", "btn-bond", "btn-offer"].includes(t.id)
