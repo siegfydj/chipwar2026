@@ -1,6 +1,6 @@
 # NEXT_TASKS — 可交接工作清單（2026-11-10，Claude Lead 盤點）
 
-> **2026-11-11 更新：最新狀態與執行順序以 `docs/handoff/HANDOFF_WHILE_CLAUDE_AWAY.md` 為準。** T1、T3、T4 P1 已完成；T2、T6 資料已就緒。
+> **2026-11-13 更新：最新狀態與執行順序以 `docs/handoff/HANDOFF_WHILE_CLAUDE_AWAY.md` 為準。** T2 已合併；新核准的逐筆訂單戰鬥系統見 `docs/design/ORDER_COMBAT_SYSTEM.md`。T4 P3 史實劇本戰併入新系統，不再獨立實作。
 
 > 給 ChatGPT / 其他代理：先讀 `HANDOFF.md`。每個任務一個 feature branch＋PR，**不得直接推 main**。
 > 每個 PR 都必須通過：`python -m chipwar.lint`、`python -m pytest -q`、`python tools/build_web.py --out dist/chipwar.html`。
@@ -20,7 +20,7 @@
 - HANDOFF.md 移除「`chipwar/engine/core_engine.py` 是 placeholder」那段說明。
 - 完成標準：CI 綠燈、web build 正常、workflow 不再能寫 main。
 
-## T2｜企業名錄 `directory.json` ＋遊戲內「企業名錄」面板（建議負責：ChatGPT，中）
+## T2｜企業名錄 `directory.json` ＋遊戲內「企業名錄」面板（✅ 已合併 PR #30）
 來源：Gemini r7-fix 報告（Google Doc「chipwar2026_round7_company_directory_fix」，26 家：客戶 15＋對手 11，含節點歷史與里程碑；使用者可提供內容）＋ Perplexity 查證（llm-router `outputs/2026-11-04-chipwar2026-r7-verify/perplexity.md`，**衝突時以查證為準**）。
 - 新檔 `chipwar/data/directory.json`，每筆：`id, name_zh, name_en, country, roles[], segment, active:[start,end], as_customer{since,tier,size,best_node,milestones[{year,text_zh}]}, as_rival{foundry_since,best_node_history[[year,node]],notes_zh}, relationship_notes_zh, confidence`。節點 id 只用 `tech_nodes.json` 的 19 個。
 - 必須套用的查證修正：Cirrus Logic 中文名＝**思睿邏輯**；華虹最先進＝**28nm**（不是 65nm）；世界先進成為純代工＝**2004**；力積電最先進＝40nm；NVIDIA＝5nm 級；Realtek 最先進節點與 ATI 委外起始年＝「待查」（不要填數字）；intel_foundry 的 roles 含 customer 與 rival；不得出現真人姓名。
@@ -37,8 +37,8 @@
 - 在 `chipwar/lint.py` 加入上述三檔的 schema 檢查與測試。**不改引擎與平衡。**
 - 每筆資料要有 `confidence`；不得出現真人姓名。
 
-## T4｜卡牌談判系統實作（規格：`docs/design/CARD_BATTLE_ENGINE.md`；負責：ChatGPT，分 P1→P2→P3 三個 PR）
-T3 資料已合併。依規格 §10 分期實作，每期一個 PR，必須通過 §9 驗收（含平衡）。史實與模擬對手須分開標示（§8）；Huawei 2020 不做卡牌戰。
+## T4｜卡牌談判系統（P1／P2 已完成；原 P3 納入 T15）
+T3 資料、P1 引擎與 P2 會議畫面已完成。原 §8 史實劇本戰不得另建第二套引擎，改由 T15 Order Combat 共用戰鬥流程處理；史實與模擬對手仍須分開標示，Huawei 2020 不做卡牌戰。
 
 ## T5｜供應商與市場歷史資料（負責：**ChatGPT**，原 Gemini；完成後由 Perplexity 抽查、Claude 設計機制）
 需求規格：`docs/handoff/GEMINI_round6_market_suppliers.md`＋`GEMINI_followups_round6_8.md` 的「第 6 輪」段落。只做資料，不改引擎與平衡。
@@ -65,6 +65,10 @@ T3 資料已合併。依規格 §10 分期實作，每期一個 PR，必須通�
 ## T14｜人物頭像：五片組裝式像素畫（負責：ChatGPT；2026-11-13 使用者追加）
 規格：`docs/design/PORTRAITS.md`。上、眼、鼻、下、口五片零件＋服裝組合成頭像，零件以資料儲存、Canvas 繪製、全部原創；特殊人物用專屬零件。T10 資料就位後進行。
 
+
+## T15｜逐筆訂單戰鬥系統（使用者核准，2026-11-13）
+規格：`docs/design/ORDER_COMBAT_SYSTEM.md`。每筆新訂單機會都建立獨立戰鬥階段；戰鬥勝出才產生可接／婉拒的 offer；沿用既有 42 張卡牌、AP／回合制與六項評選標準。人物攻防沿用 T10 的五項屬性（精力、營運、研發、商務、忠誠），不另建平行屬性系統。逐筆戰報、逐場手動或委任自動結算；戰鬥 UI 最後採原創 8-bit 像素風，沿用 T14 肖像及 FX／SFX。原 T4 P3 史實劇本戰併入此系統。
+
 ## T4 P4／P5｜預算審議攻防戰、事件卡牌化（Claude 先補規格）
 規格大綱：同上 §3、§4。
 
@@ -73,4 +77,4 @@ T3 資料已合併。依規格 §10 分期實作，每期一個 PR，必須通�
 
 ## 需要使用者處理
 - 聯電 2018／格芯 2018「繼續投資先進製程」分支的實際試玩（HANDOFF §7）。
-- T2 需要使用者把 Gemini r7-fix 的 Google Doc 內容提供給執行者（或由 Claude 轉成 JSON 草稿）。
+- T2 資料與面板已在 main；後續像素風與企業名稱匿名化列為最終視覺／內容階段，不動穩定 ID。
