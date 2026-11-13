@@ -282,6 +282,86 @@ def lint_companies(companies: List[dict], techs: List[dict], node_ids: List[str]
     return errors, warnings
 
 
+
+def lint_directory(entries, node_names, competitors):
+    """Validate the curated company directory without changing its source facts."""
+    errors = []
+    if not isinstance(entries, list):
+        return ["directory: expected a JSON array"]
+
+    known_nodes = set(node_names)
+    rival_by_id = {r.get("id"): r for r in competitors.get("rivals", []) if r.get("id")}
+    seen = set()
+
+    def check_node(cid, where, node):
+        if node is None:
+            return
+        if not isinstance(node, str) or (node != "待查" and node not in known_nodes):
+            errors.append(f"directory {cid}: unknown node '{node}' in {where}")
+
+    for index, company in enumerate(entries):
+        if not isinstance(company, dict):
+            errors.append(f"directory entry {index}: expected an object")
+            continue
+        cid = company.get("id")
+        if not isinstance(cid, str) or not cid.strip():
+            errors.append(f"directory entry {index}: missing or invalid id")
+            cid = f"entry_{index}"
+        if cid in seen:
+            errors.append(f"directory {cid}: duplicate id")
+        seen.add(cid)
+
+        active = company.get("active")
+        if (not isinstance(active, list) or len(active) != 2
+                or any(not isinstance(y, int) or isinstance(y, bool) for y in active)
+                or active[0] > active[1]):
+            errors.append(f"directory {cid}: active must be [start, end] with start <= end")
+
+        customer = company.get("as_customer")
+        rival = company.get("as_rival")
+        roles = company.get("roles")
+        expected_roles = []
+        if customer is not None:
+            expected_roles.append("customer")
+        if rival is not None:
+            expected_roles.append("rival")
+        if (not isinstance(roles, list) or len(roles) != len(set(roles))
+                or set(roles) != set(expected_roles)):
+            errors.append(f"directory {cid}: roles must match non-null as_customer/as_rival")
+
+        if customer is not None:
+            if not isinstance(customer, dict):
+                errors.append(f"directory {cid}: as_customer must be an object or null")
+            else:
+                check_node(cid, "as_customer.best_node", customer.get("best_node"))
+
+        if rival is not None:
+            if not isinstance(rival, dict):
+                errors.append(f"directory {cid}: as_rival must be an object or null")
+            else:
+                history = rival.get("best_node_history", [])
+                if not isinstance(history, list):
+                    errors.append(f"directory {cid}: best_node_history must be an array")
+                    history = []
+                game_rival = rival_by_id.get(cid)
+                game_timeline = (game_rival or {}).get("timeline", {})
+                for item in history:
+                    if (not isinstance(item, list) or len(item) != 2
+                            or not isinstance(item[0], int) or isinstance(item[0], bool)):
+                        errors.append(f"directory {cid}: invalid best_node_history entry {item!r}")
+                        continue
+                    year, node = item
+                    check_node(cid, f"best_node_history[{year}]", node)
+                    if game_rival is not None and game_timeline.get(node) != year:
+                        errors.append(
+                            f"directory {cid}: {year}/{node} does not match competitors.json timeline"
+                        )
+        elif cid in rival_by_id:
+            errors.append(f"directory {cid}: game competitor exists but as_rival is null")
+
+    return errors
+
+
 def main(argv=None):
     argv = argv if argv is not None else sys.argv[1:]
     path = Path(argv[0]) if argv else Path(__file__).parent / "data" / "events.json"
@@ -328,6 +408,17 @@ def main(argv=None):
         print("ERROR", "[T7 end states]", e)
     print(f"T7 end-state config: {len(end_state_errors)} errors")
     errors += end_state_errors
+    directory_path = data / "directory.json"
+    if directory_path.exists():
+        node_names = [n["name"] for n in json.loads((data / "tech_nodes.json").read_text(encoding="utf-8"))]
+        rivals = json.loads((data / "competitors.json").read_text(encoding="utf-8"))
+        directory_errors = lint_directory(
+            json.loads(directory_path.read_text(encoding="utf-8")), node_names, rivals
+        )
+        for e in directory_errors:
+            print("ERROR", "[T2 directory]", e)
+        print(f"T2 directory: {len(directory_errors)} errors")
+        errors += directory_errors
     return 1 if errors else 0
 
 
