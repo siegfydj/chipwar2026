@@ -20,7 +20,7 @@
 - HANDOFF.md 移除「`chipwar/engine/core_engine.py` 是 placeholder」那段說明。
 - 完成標準：CI 綠燈、web build 正常、workflow 不再能寫 main。
 
-## T2｜企業名錄 `directory.json` ＋遊戲內「企業名錄」面板 <badge>✅ 已合併 PR #30</badge>
+## T2｜企業名錄 `directory.json` ＋遊戲內「企業名錄」面板（✅ 已合併 PR #30）
 來源：Gemini r7-fix 報告（Google Doc「chipwar2026_round7_company_directory_fix」，26 家：客戶 15＋對手 11，含節點歷史與里程碑；使用者可提供內容）＋ Perplexity 查證（llm-router `outputs/2026-11-04-chipwar2026-r7-verify/perplexity.md`，**衝突時以查證為準**）。
 - 新檔 `chipwar/data/directory.json`，每筆：`id, name_zh, name_en, country, roles[], segment, active:[start,end], as_customer{since,tier,size,best_node,milestones[{year,text_zh}]}, as_rival{foundry_since,best_node_history[[year,node]],notes_zh}, relationship_notes_zh, confidence`。節點 id 只用 `tech_nodes.json` 的 19 個。
 - 必須套用的查證修正：Cirrus Logic 中文名＝**思睿邏輯**；華虹最先進＝**28nm**（不是 65nm）；世界先進成為純代工＝**2004**；力積電最先進＝40nm；NVIDIA＝5nm 級；Realtek 最先進節點與 ATI 委外起始年＝「待查」（不要填數字）；intel_foundry 的 roles 含 customer 與 rival；不得出現真人姓名。
