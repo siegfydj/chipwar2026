@@ -63,7 +63,7 @@
 - 六項既有卡牌評選標準仍是戰鬥計分軸：`price`、`tech`、`yield`、`capacity`、`trust`、`ecosystem`。
 - 五項人物屬性映射到這六項分數與防守修正；公式與係數放在 `config.json` 的 `order_battle` 區塊，不寫死在程式。
 - 角色的 archetype 提供可辨識的被動特性／戰術技能；能力需有成本、條件、冷卻或每戰次數限制。不得僅用人物能力值直接保證勝利。
-- `exec_049`～`exec_054` 的特殊人物資料依使用者已批准的規則原樣保留；不得刪除、改名、改寫或自行移除其 `abilities`。`exec_049` 的 `corporate_spy`／`charm` 實際遊戲效果尚未定義，需保留原始能力 ID，另待專案擁有者確認效果規格；不得由代理自行中性化或改寫。
+- `exec_049`～`exec_054` 的特殊人物資料依使用者已批准的規則原樣保留；不得刪除、改名、改寫或自行移除其 `abilities`。`exec_049` 的 `corporate_spy`／`charm` 原始能力 ID 必須保留；Alice-vs-Jensen 的保證觸發與對局必敗結果依 `SPECIAL_EVENTS.md` 實作，其他技能效果沿用 T10／T13 規格。
 
 ### 3.3 對手人物
 
