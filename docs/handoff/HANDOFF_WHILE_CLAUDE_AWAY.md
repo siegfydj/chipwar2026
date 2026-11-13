@@ -6,10 +6,32 @@
 
 ---
 
-## 0. 目前狀態（main = `46745ad`，2026-11-11）
+## 0. 目前狀態（main = `b67ce76`，2026-11-13 由 Claude 依 main 實測更新）
 
 | 項目 | 狀態 |
 |---|---|
+| 部署 | Cloudflare Pages：https://chipwar2026.pages.dev（main 合併即自動部署） |
+| 測試 | 138 passed；`python -m chipwar.lint` 0 errors；8 家公司平衡在目標內（2026-11-13 實測） |
+| T1 清理 Gemini Actions | ✅ 完成（PR #10） |
+| T3 卡牌資料 | ✅ 完成 |
+| T4 P1 卡牌談判引擎 | ✅ 完成（PR #17） |
+| T5 市場／晶圓廠／曝光機資料 | ✅ 完成（PR #18，ChatGPT；Gemini 重做已取消） |
+| T7 公司結局 | ✅ 完成（PR #21） |
+| T8 科技樹時間河道＋迷霧 | ✅ 完成（PR #22）；後續美術改版在 PR #28（進行中，獨立於下列順序） |
+| T9 動畫＋音效回饋 | ✅ 完成（PR #23）；規格 `docs/design/FEEDBACK_FX.md`，之後的介面一律沿用 `FX`／`SFX` |
+| T4 P2 會議畫面 | ✅ 完成（PR #25） |
+| 走勢圖開局錯誤 | ✅ 已修（PR #26） |
+| **T2 企業名錄面板** | ⬜ **下一個**。資料已在 main：`docs/handoff/incoming/directory_draft.json`（28 家，已查證） |
+| T6 遊戲內教學 | ⬜ 腳本在 `docs/handoff/incoming/gemini_t6_tutorial_script.json`；P2 已完成，可以做 |
+| T4 P3 史實劇本戰 | ⬜ 未開始（規格 `docs/design/CARD_BATTLE_ENGINE.md` §8） |
+| T10 高管 | 🟡 資料草稿在 main：`docs/handoff/incoming/executives_draft.json`（54 位）；專屬小傳與外觀設定已由 Gemini 交付並審查，待 ChatGPT 併入；引擎與介面未做 |
+| T14 頭像（五片組裝像素畫） | ⬜ 未開始；規格 `docs/design/PORTRAITS.md`；頭像零件要在此任務中原創製作，repo 內目前沒有素材 |
+| T11～T13 廠區／機台／商戰 | ⬜ 未開始；規格 `docs/design/EXECUTIVES_FACTIONS.md` |
+| T4 P4／P5 預算審議、事件卡牌化 | ⬜ 只有大綱，等 Claude 寫規格 |
+
+**現在的執行順序（ChatGPT，一次一項）：T2 → T6 → T4 P3 → T10（先併入小傳與外觀資料）→ T14 → T11 → T12。** 本檔 §1、§2 中 T7、T8、T9、P2 的段落已完成，僅供參考。
+
+---|---|
 | 部署 | Cloudflare Pages：https://chipwar2026.pages.dev（main 合併即自動部署） |
 | 測試 | 114 passed；`python -m chipwar.lint` 0 errors |
 | T1 清理 Gemini Actions | ✅ 完成（PR #10） |
