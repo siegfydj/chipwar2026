@@ -255,6 +255,25 @@ td.n, th.n { text-align: right }
 .tree-river-node.available { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
 .tree-river-node.locked { border-style: dashed; opacity: .9; }
 .tree-river-node.k-node { border-width: 2px; }
+.tree-river-node { cursor: pointer; color: var(--ink); font: inherit; }
+.tree-river-node:hover { z-index: 6; border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 28%, transparent), 0 4px 14px rgba(0,0,0,.22); }
+.tree-river-node:focus-visible { z-index: 7; outline: 3px solid var(--accent); outline-offset: 2px; }
+.tree-river-node .tree-node-hint { opacity: .72; font-size: 9px; }
+#dialog[data-kind="tech-detail"] { width: min(560px, calc(100vw - 24px)); }
+.tree-detail-body { display: grid; gap: 12px; }
+.tree-detail-desc { margin: 0; font-size: 14px; line-height: 1.75; }
+.tree-detail-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 7px; }
+.tree-detail-stat { min-width: 0; padding: 8px; border: 1px solid var(--line); background: color-mix(in srgb, var(--chip) 48%, var(--panel)); border-radius: 3px; }
+.tree-detail-stat small { display: block; color: var(--muted); font-size: 10px; }
+.tree-detail-stat b { display: block; margin-top: 3px; font: 700 12px var(--f-data); overflow-wrap: anywhere; }
+.tree-detail-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.tree-detail-chip { padding: 4px 7px; border: 1px solid var(--line); border-radius: 3px; font-size: 11px; background: var(--panel); }
+.tree-detail-chip.done { border-color: var(--good); }
+.tree-detail-chip.available { border-color: var(--accent); }
+@media (max-width: 720px) {
+  #dialog[data-kind="tech-detail"] { width: calc(100vw - 20px); }
+  .tree-detail-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .tree-river-links { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: visible; }
 .tree-river-links path { fill: none; stroke: var(--muted); stroke-width: 1.6; opacity: .65; }
 .tree-river-marker { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--bad); z-index: 3; pointer-events: none; opacity: .8; }
@@ -1257,6 +1276,37 @@ function rdPanel(c) {
     <p class="muted small">${T("下一個製程：", "Next process node:")} ${esc(R.next_node || "—")}. ${T("製程需要先完成前置技術，打開「科技樹」查看全貌。", "Complete prerequisite technologies first. Open the Technology Tree to view all dependencies.")}</p>`;
 }
 
+function showTechDetails(id) {
+  const tech = (S.techs || []).find(t => !t.hidden && t.id === id);
+  if (!tech) return;
+  const status = tech.status === "done" ? T("已完成", "Completed")
+    : tech.status === "available" ? T("可研發", "Researchable")
+    : T("已揭露・前置技術未完成", "Revealed · prerequisites pending");
+  const kind = ({ milestone: T("公司里程碑", "Company milestone"), node: T("製程節點", "Process node"),
+    process: T("製程技術", "Process technology"), litho: T("微影技術", "Lithography"),
+    wafer: T("晶圓尺寸", "Wafer size"), packaging: T("封裝技術", "Packaging") })[tech.kind] || tech.kind;
+  const by = Object.fromEntries((S.techs || []).filter(t => !t.hidden).map(t => [t.id, t]));
+  const prereqs = (tech.requires || []).map(id => by[id]).filter(Boolean);
+  const prereqHtml = prereqs.length
+    ? prereqs.map(t => '<span class="tree-detail-chip ' + t.status + '">' + esc(t.name) + '</span>').join("")
+    : '<span class="muted small">' + T("無前置技術", "No prerequisites") + '</span>';
+  const effect = effText(tech.effect);
+  const cost = tech.status === "available" && tech.cost != null
+    ? '<div class="tree-detail-stat"><small>' + T("研發成本", "R&D cost") + '</small><b>' + fmt(tech.cost, 1) + ' ' + T("億", "NT$100M") + '</b></div>' : "";
+  const progress = tech.status === "available"
+    ? '<div class="tree-detail-stat"><small>' + T("研發進度", "Research progress") + '</small><b>' + fmt(tech.progress, 1) + ' / ' + fmt(tech.cost, 1) + ' ' + T("億", "NT$100M") + '</b></div>' : "";
+  const year = '<div class="tree-detail-stat"><small>' + T("歷史導入年代", "Historical introduction") + '</small><b>' + tech.year + '</b></div>';
+  const equipment = tech.kind === "litho"
+    ? '<p class="muted small">' + T("設備脈絡：此類技術由微影曝光設備實現；ASML 是重要供應商之一。實際設備世代依技術年代而異。",
+      "Equipment context: this technology is implemented with lithography scanners; ASML is one of the major suppliers. Specific scanner generations depend on the technology era.") + '</p>' : "";
+  openModal("tech-detail", '<h2><span class="eyebrow">' + esc(kind) + ' · ' + status + '</span>' + esc(tech.name) + '</h2>'
+    + '<div class="body tree-detail-body"><p class="tree-detail-desc">' + esc(tech.desc || T("目前沒有補充說明。", "No additional description available.")) + '</p>'
+    + '<div class="tree-detail-stats">' + year + cost + progress
+    + (effect ? '<div class="tree-detail-stat"><small>' + T("遊戲效果", "Game effect") + '</small><b>' + esc(effect) + '</b></div>' : "") + '</div>'
+    + '<section><b>' + T("前置技術", "Prerequisites") + '</b><div class="tree-detail-chips">' + prereqHtml + '</div></section>'
+    + equipment + '<div class="row"><button data-close>' + T("返回科技河道", "Back to Technology River") + '</button></div></div>');
+}
+
 function showTree() {
   const kinds = ["milestone", "node", "process", "litho", "wafer", "packaging"];
   const kindNames = {
@@ -1312,13 +1362,14 @@ function showTree() {
         ? fmt(t.progress, 0) + " / " + fmt(t.cost, 0) + " " + T("億", "NT$100M")
         : (t.status === "locked" && unmet ? T("尚需：", "Still needs: ") + esc(unmet) : stateText);
       const effect = effText(t.effect);
-      lanesHtml += '<div class="tree-river-node tech ' + t.status + ' k-' + t.kind
-        + '" data-tech-id="' + esc(t.id) + '" title="' + esc(t.desc) + '" style="left:' + x
+      lanesHtml += '<button type="button" class="tree-river-node tech ' + t.status + ' k-' + t.kind
+        + '" data-tech-id="' + esc(t.id) + '" aria-label="' + esc(T("查看技術介紹：", "View technology details: ") + t.name) + '" title="' + esc(t.desc) + '" style="left:' + x
         + 'px;top:' + (34 + t._riverTrack * 104 + 8) + 'px">'
         + '<b>' + symbol + esc(t.name) + '</b>'
         + '<small>' + stateText + (effect ? ' · ' + esc(effect) : '') + '</small>'
         + (detail ? '<small>' + detail + '</small>' : '')
-        + '</div>';
+        + '<small class="tree-node-hint">' + T("點擊查看技術介紹", "Click for details") + '</small>'
+        + '</button>';
     });
     lanesHtml += '</div>';
     laneY += laneHeight;
@@ -1415,6 +1466,7 @@ document.addEventListener("click", async ev => {
   else if (t.dataset.decline !== undefined) { const r = run("decline", "decline_offer", Number(t.dataset.decline)); if (r && r.ok) toast(T("已婉拒訂單。", "Offer declined.")); }
   else if (t.id === "btn-rd") { const r = run("research", "research", num("rd-amt"), RD_TARGET); if (r && r.ok) toast(r.result ? T("研發完成！", "Research completed!") : T("已投入研發。", "R&D investment added.")); }
   else if (t.dataset.target !== undefined) { RD_TARGET = t.dataset.target; render(); }
+  else if (t.dataset.techId !== undefined) showTechDetails(t.dataset.techId);
   else if (t.id === "btn-tree") showTree();
   else if (t.dataset.co !== undefined) { NEW_CO = t.dataset.co; document.querySelectorAll(".co").forEach(b => { b.classList.toggle("sel", b.dataset.co === NEW_CO); b.setAttribute("aria-checked", b.dataset.co === NEW_CO); }); }
   else if (t.id === "btn-build") { const r = run("build", "build_fab"); if (r && r.ok) toast(T("新廠動工。", "Fab construction started.")); }
