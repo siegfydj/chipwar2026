@@ -8,7 +8,7 @@
 | 草稿 | 本專案的做法 | 原因 |
 |---|---|---|
 | TypeScript interface | Python dataclass＋`chipwar/data/*.json`，由 lint 檢查 schema | 引擎是 Python（Pyodide 網頁版共用） |
-| 高管姓名用真實人物（張忠謀、梁孟松） | **一律使用虛構姓名與原型（archetype）**，不得影射可辨識的真實個人；公司與產品可用真名 | 專案既有規則「遊戲資料不得出現真實人名」 |
+| 高管姓名用真實人物（張忠謀、梁孟松） | **一律使用虛構姓名與原型（archetype）**，不得影射可辨識的真實個人；公司與產品可用真名 | 專案既有規則「遊戲資料不得出現真實人名」。**例外（使用者 2026-11-13 核准）**：五位遮字姓名的特殊人物（`based_on_real_person`），由 `executives.special_characters` 開關控制，見 `docs/handoff/incoming/executives_draft_notes.md` |
 | 欄位 `驻扎人員`（簡體、中英混用） | `staff_ids` | 識別字一律英文 snake_case |
 | `Faction` 另立一套陣營資料 | 沿用現有玩家公司（`companies.json`）與對手（`competitors.json`），只加新欄位 | 避免兩套重複狀態 |
 | `Fab` 另立 | 擴充現有 `engine.Fab`，不重寫 | 現有產能、良率、建廠邏輯與平衡不能壞 |
