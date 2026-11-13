@@ -1159,13 +1159,13 @@ function pnl(r) {
 }
 
 function lineChart(series, h = 120) {
-  const W = 320, H = h, L = 44, R = 6, T = 8, B = 18;
+  const W = 320, H = h, L = 44, R = 6, TOP = 8, B = 18;
   const n = series[0].values.length;
   if (n < 2) return `<p class="muted">${T("進行兩季以上即可看到走勢。", "Advance at least two quarters to see the trend.")}</p>`;
   const all = series.flatMap(s => s.values);
   let lo = Math.min(0, ...all), hi = Math.max(1, ...all);
   const x = i => L + (W - L - R) * i / (n - 1);
-  const y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
+  const y = v => TOP + (H - TOP - B) * (1 - (v - lo) / (hi - lo));
   const ticks = [lo, (lo + hi) / 2, hi];
   let svg = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img">`;
   for (const t of ticks) svg += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)" stroke-width=".5"/><text x="${L - 4}" y="${y(t) + 3}" text-anchor="end">${Math.abs(t) >= 1000 ? fmt(t / 1000, 0) + "k" : fmt(t, 0)}</text>`;
