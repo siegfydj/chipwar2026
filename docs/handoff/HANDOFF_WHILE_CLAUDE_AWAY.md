@@ -27,10 +27,11 @@
 | T10 高管 | 🟡 資料草稿在 main：`docs/handoff/incoming/executives_draft.json`（54 位）；引擎與介面未做。exec_049～054 必須原樣保留，依審查紀錄處理 |
 | T14 頭像（五片組裝像素畫） | ⬜ 未開始；規格 `docs/design/PORTRAITS.md`；頭像零件要在此任務中原創製作，repo 內目前沒有素材 |
 | T15 逐筆訂單戰鬥系統 | 🆕 已核准設計：`docs/design/ORDER_COMBAT_SYSTEM.md`；依賴 T10 高管與 T14 像素頭像；每筆訂單獨立戰鬥，整合原 T4 P3 |
+| T16 特別事件／產業年曆 | 🆕 已核准設計：`docs/design/SPECIAL_EVENTS.md`；涵蓋年度半導體／電腦大會、2026 NVIDIA 創辦人致敬、exec_051 台灣參訪／夜市鏈、間諜事件池權重 ×2；依賴 T10，8-bit 視覺沿用 T14／FX／SFX |
 | T11～T13 廠區／機台／商戰 | ⬜ 未開始；規格 `docs/design/EXECUTIVES_FACTIONS.md` |
 | T4 P4／P5 預算審議、事件卡牌化 | ⬜ 只有大綱，等 Claude 寫規格 |
 
-**現在的執行順序（ChatGPT，一次一項）：T6 → T10 → T14 → T15（逐筆訂單戰鬥；整合原 T4 P3）→ T11 → T12。** T2、T7、T8、T9、T4 P2 與事件視窗 PR #31 已完成。本檔較後面的舊任務表為歷史紀錄，與此順序衝突時以本段為準。
+**現在的執行順序（ChatGPT，一次一項）：T6 → T10 → T14 → T16（特別事件／產業年曆）→ T15（逐筆訂單戰鬥；整合原 T4 P3）→ T11 → T12。** T2、T7、T8、T9、T4 P2 與事件視窗 PR #31 已完成。本檔較後面的舊任務表為歷史紀錄，與此順序衝突時以本段為準。
 
 ---|---|
 | 部署 | Cloudflare Pages：https://chipwar2026.pages.dev（main 合併即自動部署） |
