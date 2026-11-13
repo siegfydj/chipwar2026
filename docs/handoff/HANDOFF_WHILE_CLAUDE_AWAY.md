@@ -6,7 +6,7 @@
 
 ---
 
-## 0. 目前狀態（main = `b67ce76`，2026-11-13 由 Claude 依 main 實測更新）
+## 0. 目前狀態（main = `24464a2`，2026-11-13；PR #31 已合併）
 
 | 項目 | 狀態 |
 |---|---|
@@ -21,15 +21,16 @@
 | T9 動畫＋音效回饋 | ✅ 完成（PR #23）；規格 `docs/design/FEEDBACK_FX.md`，之後的介面一律沿用 `FX`／`SFX` |
 | T4 P2 會議畫面 | ✅ 完成（PR #25） |
 | 走勢圖開局錯誤 | ✅ 已修（PR #26） |
-| **T2 企業名錄面板** | ⬜ **下一個**。資料已在 main：`docs/handoff/incoming/directory_draft.json`（28 家，已查證） |
+| **T2 企業名錄面板** | ✅ 已合併（PR #30）；目前畫面已可用，後續像素風改版併入最終 UI 視覺階段 |
 | T6 遊戲內教學 | ⬜ 腳本在 `docs/handoff/incoming/gemini_t6_tutorial_script.json`；P2 已完成，可以做 |
-| T4 P3 史實劇本戰 | ⬜ 未開始（規格 `docs/design/CARD_BATTLE_ENGINE.md` §8） |
-| T10 高管 | 🟡 資料草稿在 main：`docs/handoff/incoming/executives_draft.json`（54 位）；專屬小傳與外觀設定已由 Gemini 交付並審查，待 ChatGPT 併入；引擎與介面未做 |
+| T4 P3 史實劇本戰 | ↪ 納入新 T15 Order Combat，不再獨立建引擎；保留史實／模擬標示與 Huawei 不觸發規則 |
+| T10 高管 | 🟡 資料草稿在 main：`docs/handoff/incoming/executives_draft.json`（54 位）；引擎與介面未做。exec_049～054 必須原樣保留，依審查紀錄處理 |
 | T14 頭像（五片組裝像素畫） | ⬜ 未開始；規格 `docs/design/PORTRAITS.md`；頭像零件要在此任務中原創製作，repo 內目前沒有素材 |
+| T15 逐筆訂單戰鬥系統 | 🆕 已核准設計：`docs/design/ORDER_COMBAT_SYSTEM.md`；依賴 T10 高管與 T14 像素頭像；每筆訂單獨立戰鬥，整合原 T4 P3 |
 | T11～T13 廠區／機台／商戰 | ⬜ 未開始；規格 `docs/design/EXECUTIVES_FACTIONS.md` |
 | T4 P4／P5 預算審議、事件卡牌化 | ⬜ 只有大綱，等 Claude 寫規格 |
 
-**現在的執行順序（ChatGPT，一次一項）：T2 → T6 → T4 P3 → T10（先併入小傳與外觀資料）→ T14 → T11 → T12。** 本檔 §1、§2 中 T7、T8、T9、P2 的段落已完成，僅供參考。
+**現在的執行順序（ChatGPT，一次一項）：T6 → T10 → T14 → T15（逐筆訂單戰鬥；整合原 T4 P3）→ T11 → T12。** T2、T7、T8、T9、T4 P2 與事件視窗 PR #31 已完成。本檔較後面的舊任務表為歷史紀錄，與此順序衝突時以本段為準。
 
 ---|---|
 | 部署 | Cloudflare Pages：https://chipwar2026.pages.dev（main 合併即自動部署） |
@@ -148,7 +149,8 @@ Part C：{"suppliers":[{"id":"asml","share_by_year":{"1987":..,...,"2025":..},"m
 
 ## 4. 不能動的決定（使用者已確認）
 
-- **特殊人物 exec_049～054（專案擁有者 2026-11-13 最高權限決定）**：這六位必須保留在高管名單中，優先於「不得出現真實人名」與「只做合法商業手段」兩條規則；任何代理不得刪除、改名或改寫其內容。其餘資料仍適用原規則。詳見 `docs/handoff/incoming/executives_draft_notes.md`。
+- **特殊人物 exec_049～054（專案擁有者 2026-11-13 最高權限決定）**：這六位必須保留在高管名單中；任何代理不得刪除、改名或改寫其內容。其餘資料仍適用原規則。詳見 `docs/handoff/incoming/executives_draft_notes.md`。
+- **公司名稱匿名化延後至最後發行階段**：開發中保留穩定內部 ID；只在最終內容／視覺階段替換顯示名稱、商標與識別圖，不得破壞歷史資料與存檔相容性。
 - 三星、英特爾低破產率是刻意設計；特許半導體約 52% 破產維持。
 - UMC 2018、GlobalFoundries 2018 的「繼續投資先進製程」分支**待使用者試玩**，任何代理都不得改動或自行決定。
 - 史實與模擬必須分開標示；Huawei 2020 不做卡牌戰，SMIC 只能標「可能的替代供應來源（遊戲推演）」。
