@@ -308,6 +308,14 @@ class SemiconductorEngine:
         if not e:
             raise ActionError("目前沒有待處理事件")
         choices = e.get("choices", [])
+        if not choices:
+            if choice != -1:
+                raise ActionError("此事件沒有選項，請確認後繼續")
+            # Effects for no-choice events are applied immediately in _begin_quarter().
+            # This path only clears a legacy/stale save that restored such an event as pending.
+            self.pending_event = None
+            self.log(f"事件「{e['title']}」已確認")
+            return e.get("result", "")
         if not 0 <= choice < len(choices):
             raise ActionError("無此選項")
         if not ev.available_choices(self, e)[choice]:

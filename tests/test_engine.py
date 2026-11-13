@@ -125,6 +125,19 @@ def test_dated_event_fires_with_choices():
     assert g.player.trust == pytest.approx(min(100, trust + 10))
 
 
+def test_legacy_pending_event_without_choices_can_be_acknowledged():
+    g = new()
+    event = {"id": "legacy_no_choice", "title": "Legacy Event", "text": "Acknowledgement only"}
+    g.pending_event = event
+
+    with pytest.raises(ActionError):
+        g.step_quarter()
+
+    assert g.resolve_event(-1) == ""
+    assert g.pending_event is None
+    g.step_quarter()
+
+
 def test_event_data_is_valid():
     g = new()
     import json

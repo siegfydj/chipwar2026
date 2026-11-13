@@ -25,6 +25,25 @@ def test_web_bridge_plays_quarters_and_saves():
     assert r2["ok"] and r2["state"]["date"] == r["state"]["date"]
 
 
+def test_web_bridge_can_recover_a_legacy_pending_event_without_choices():
+    j(w.new_game(7, "zh"))
+    w.G.pending_event = {
+        "id": "legacy_no_choice",
+        "title": "Legacy Event",
+        "text": "Acknowledgement only",
+    }
+
+    blocked = j(w.next_quarter())
+    assert blocked["ok"] is False
+    assert blocked["state"]["pending_event"]["id"] == "legacy_no_choice"
+    assert blocked["state"]["pending_event"]["choices"] == []
+
+    recovered = j(w.resolve(-1))
+    assert recovered["ok"] is True
+    assert recovered["state"]["pending_event"] is None
+    assert j(w.next_quarter())["ok"] is True
+
+
 def test_web_bridge_reports_errors_and_lang_switch():
     j(w.new_game(1, "zh"))
     r = j(w.build_fab())             # 100億 fab with 125 cash is allowed; second one is not
