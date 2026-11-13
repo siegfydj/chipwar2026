@@ -2,7 +2,7 @@
 
 > 狀態：使用者已核准玩法方向（2026-11-13）；本文件先定義資料、引擎與介面邊界，尚未實作戰鬥程式。
 > 目標：讓每一筆市場訂單都成為一場可追蹤的策略戰鬥。沿用 T4 卡牌與 AP／回合制核心；人物能力參與攻防；一般訂單與史實劇本戰共用同一套結算框架。
-> 相關規格：`CARD_BATTLE.md`、`CARD_BATTLE_ENGINE.md`、`EXECUTIVES_FACTIONS.md`、`PORTRAITS.md`、`FEEDBACK_FX.md`。
+> 相關規格：`CARD_BATTLE.md`、`CARD_BATTLE_ENGINE.md`、`EXECUTIVES_FACTIONS.md`、`PORTRAITS.md`、`SPECIAL_EVENTS.md`、`FEEDBACK_FX.md`。
 
 ---
 
@@ -63,7 +63,7 @@
 - 六項既有卡牌評選標準仍是戰鬥計分軸：`price`、`tech`、`yield`、`capacity`、`trust`、`ecosystem`。
 - 五項人物屬性映射到這六項分數與防守修正；公式與係數放在 `config.json` 的 `order_battle` 區塊，不寫死在程式。
 - 角色的 archetype 提供可辨識的被動特性／戰術技能；能力需有成本、條件、冷卻或每戰次數限制。不得僅用人物能力值直接保證勝利。
-- `exec_049`～`exec_054` 的特殊人物資料依使用者已批准的規則原樣保留；不得刪除、改名、改寫或自行移除其 `abilities`。`exec_049` 的 `corporate_spy`／`charm` 實際遊戲效果尚未定義，需保留原始能力 ID，另待專案擁有者確認效果規格；不得由代理自行中性化或改寫。
+- `exec_049`～`exec_054` 的特殊人物必須保留及保有穩定 ID；依使用者最新決定，`exec_051` 的顯示姓名、小傳與外觀可再虛構化修飾以避開真實人物，其戰鬥觸發 ID 不變。`exec_049` Alice Huang 是唯一可完整顯示名稱與原創角色設定者；其 `corporate_spy`／`charm` 能力 ID 必須保留。Alice-vs-Jensen 的保證觸發與對局必敗結果依 `SPECIAL_EVENTS.md` 實作。
 
 ### 3.3 對手人物
 
@@ -100,6 +100,10 @@
 - Huawei 2020 出口管制案維持不做卡牌戰；`battle: false` 與 `contender_status.smic = simulated_alternative` 必須由 lint 驗證。
 - NVIDIA RIVA 128ZX 1998 案按交接文件修正為雙來源（SGS-Thomson 與 TSMC）；不得把遊戲選出的對手冒充史實競爭者。
 - 玩家非 TSMC 時，史實專屬案例依既有規格不觸發；一般模擬訂單戰鬥則照常運作。
+- 人物專屬事件、產業大會及間諜遭遇依 `SPECIAL_EVENTS.md` 提供的事件修正接入 OrderBattle；修正需在戰報中分別列示人物、卡牌與事件來源，且一個事件效果只能套用一次。
+- `exec_051` 有效任用時，台灣參訪／夜市鏈 100% 觸發一次並成為有限次數的戰鬥修正；若敵對陣營擁有有效 `exec_049`，而 Jensen 角色參與對抗該陣營的訂單戰鬥，Alice 的特殊反制 100% 觸發，該場 Jensen 對局必敗。此規則只影響該場，不擴散至其他訂單。
+- `exec_049` 的 Alice Huang 間諜遭遇是專案虛構劇情，不得與現實人物或新聞指控建立關聯。
+- 若間諜事件曝光，依 `SPECIAL_EVENTS.md` 高機率建立政府監管關注／正式聽證會連鎖；其調查狀態、證據、玩家回應與裁定需存檔，並在戰報與季度事件紀錄中可追蹤。
 
 ## 7. UI 與美術方向（後續階段）
 

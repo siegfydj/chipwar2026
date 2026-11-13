@@ -27,10 +27,11 @@
 | T10 高管 | 🟡 資料草稿在 main：`docs/handoff/incoming/executives_draft.json`（54 位）；引擎與介面未做。exec_049～054 必須原樣保留，依審查紀錄處理 |
 | T14 頭像（五片組裝像素畫） | ⬜ 未開始；規格 `docs/design/PORTRAITS.md`；頭像零件要在此任務中原創製作，repo 內目前沒有素材 |
 | T15 逐筆訂單戰鬥系統 | 🆕 已核准設計：`docs/design/ORDER_COMBAT_SYSTEM.md`；依賴 T10 高管與 T14 像素頭像；每筆訂單獨立戰鬥，整合原 T4 P3 |
+| T16 特別事件／產業年曆 | 🆕 已核准設計：`docs/design/SPECIAL_EVENTS.md`；涵蓋年度半導體／電腦大會、2026 NVIDIA 創辦人致敬、exec_051 台灣參訪／夜市鏈 100% 觸發、敵對陣營擁有 exec_049 時 Alice 對 Jensen 的 100% 必敗反制，以及曝光後高機率政府監管／聽證會連鎖；依賴 T10，8-bit 視覺沿用 T14／FX／SFX |
 | T11～T13 廠區／機台／商戰 | ⬜ 未開始；規格 `docs/design/EXECUTIVES_FACTIONS.md` |
 | T4 P4／P5 預算審議、事件卡牌化 | ⬜ 只有大綱，等 Claude 寫規格 |
 
-**現在的執行順序（ChatGPT，一次一項）：T6 → T10 → T14 → T15（逐筆訂單戰鬥；整合原 T4 P3）→ T11 → T12。** T2、T7、T8、T9、T4 P2 與事件視窗 PR #31 已完成。本檔較後面的舊任務表為歷史紀錄，與此順序衝突時以本段為準。
+**現在的執行順序（ChatGPT，一次一項）：T6 → T10 → T14 → T16（特別事件／產業年曆）→ T15（逐筆訂單戰鬥；整合原 T4 P3）→ T11 → T12。** T2、T7、T8、T9、T4 P2 與事件視窗 PR #31 已完成。本檔較後面的舊任務表為歷史紀錄，與此順序衝突時以本段為準。
 
 ---|---|
 | 部署 | Cloudflare Pages：https://chipwar2026.pages.dev（main 合併即自動部署） |
@@ -149,7 +150,7 @@ Part C：{"suppliers":[{"id":"asml","share_by_year":{"1987":..,...,"2025":..},"m
 
 ## 4. 不能動的決定（使用者已確認）
 
-- **特殊人物 exec_049～054（專案擁有者 2026-11-13 最高權限決定）**：這六位必須保留在高管名單中；任何代理不得刪除、改名或改寫其內容。其餘資料仍適用原規則。詳見 `docs/handoff/incoming/executives_draft_notes.md`。
+- **特殊人物 exec_049～054**：必須保留穩定 ID 與角色資料。依使用者最新決定，`exec_051` 的顯示姓名、小傳與外觀可進一步虛構化修飾，避免直接對應 Jensen Huang；`exec_049` Alice Huang 是唯一可完整顯示角色名與原創角色設定者，不遮字。Alice 的遊戲間諜事件仍屬遊戲劇情，不宣稱為現實事實。詳見 `docs/handoff/incoming/executives_draft_notes.md`。
 - **公司名稱匿名化延後至最後發行階段**：開發中保留穩定內部 ID；只在最終內容／視覺階段替換顯示名稱、商標與識別圖，不得破壞歷史資料與存檔相容性。
 - 三星、英特爾低破產率是刻意設計；特許半導體約 52% 破產維持。
 - UMC 2018、GlobalFoundries 2018 的「繼續投資先進製程」分支**待使用者試玩**，任何代理都不得改動或自行決定。
