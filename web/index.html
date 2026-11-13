@@ -141,7 +141,12 @@ body[data-ending="victory"] #app { filter: saturate(1.12); }
 @media (max-width: 720px) { .fx-meeting { top: 72px; } }
 .fx-report.good { border-color: var(--good); } .fx-report.bad { border-color: var(--bad); }
 .event-icon { display: inline-grid; place-items: center; width: 34px; height: 34px; margin-right: 8px; border-radius: 5px; background: var(--chip); font: 700 22px var(--f-data); vertical-align: middle; }
-#dialog[data-kind="event"] h2 { align-items: center; } #dialog[data-kind="event"] .body { animation: fx-banner 420ms ease both; }
+#dialog[data-kind="event"] h2 { align-items: center; }
+#dialog[data-kind="event"] .body { animation: event-body-enter 320ms ease both; }
+@keyframes event-body-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 .fx-fly { position: fixed; z-index: 5; max-width: 220px; padding: 7px 9px; border: 1px solid var(--accent); border-radius: 4px; background: var(--panel); color: var(--ink);
   font-size: 11px; font-weight: 700; pointer-events: none; transform-origin: top left; box-shadow: 0 4px 12px rgba(0,0,0,.18); }
 .fx-motion-state { font-size: 10px; opacity: .8; margin-left: 3px; }
@@ -151,7 +156,7 @@ body[data-motion="off"] *, body[data-motion="off"] *::before, body[data-motion="
 }
 body[data-motion="reduced"] .gbar > i, body[data-motion="reduced"] .mbar > i,
 body[data-motion="reduced"] .contract-meter i { transition: none !important; }
-body[data-motion="reduced"] #dialog[data-kind="event"] .body { animation: fx-fade 300ms ease both; }
+body[data-motion="reduced"] #dialog[data-kind="event"] .body { animation: none !important; }
 body[data-motion="off"] #dialog[data-kind="event"] .body { animation: none !important; }
 @media (prefers-reduced-motion: reduce) {
   .fx-float, .fx-particle, .fx-banner, .fx-card-result, .fx-report, .fx-meeting, .fx-pulse, #dialog[data-kind="event"] .body { animation-duration: 1ms !important; }
