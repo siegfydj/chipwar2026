@@ -463,6 +463,78 @@ textarea { width: 100%; min-height: 120px; font: 11px var(--f-data); background:
   .directory-card { padding:9px; }
 }
 
+/* T6: In-game Tutorial */
+.tutorial-overlay {
+  position: fixed; inset: 0; z-index: 10001; pointer-events: auto;
+  overflow: hidden;
+}
+.tutorial-spotlight {
+  position: fixed;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  box-shadow: 0 0 0 9999px rgba(16, 24, 33, 0.7), 0 0 16px rgba(226, 172, 11, 0.6);
+  pointer-events: none;
+  z-index: 1;
+  transition: top .25s ease, left .25s ease, width .25s ease, height .25s ease;
+}
+.tutorial-card {
+  position: fixed; z-index: 2;
+  width: min(440px, calc(100vw - 32px));
+  background: var(--panel);
+  border: 3px double var(--accent);
+  border-radius: 6px;
+  box-shadow: 0 12px 36px rgba(0,0,0,0.4);
+  padding: 14px 16px;
+  color: var(--ink);
+  display: flex; flex-direction: column; gap: 10px;
+  transition: top .25s ease, left .25s ease;
+}
+.tutorial-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  border-bottom: 1px solid var(--line); padding-bottom: 6px;
+}
+.tutorial-step-badge {
+  font: 700 12px var(--f-data);
+  background: var(--chip); color: var(--accent-ink);
+  padding: 2px 8px; border-radius: 12px;
+}
+.tutorial-head h3 {
+  font-size: 15px; flex: 1 1 auto; color: var(--title-ink);
+  background: var(--title); padding: 3px 8px; border-radius: 3px; margin: 0;
+}
+.tutorial-skip {
+  background: transparent; border: 0; font-size: 16px; color: var(--muted);
+  cursor: pointer; padding: 2px 6px; line-height: 1;
+}
+.tutorial-skip:hover { color: var(--bad); }
+.tutorial-body p {
+  margin: 0; font-size: 14px; line-height: 1.6;
+}
+.tutorial-actions {
+  display: flex; align-items: center; gap: 8px; margin-top: 4px;
+}
+.tutorial-actions .grow { flex: 1 1 auto; }
+.tutorial-skip-link {
+  background: transparent; border: 0; color: var(--muted); font-size: 12px;
+  cursor: pointer; text-decoration: underline; padding: 4px;
+}
+.tutorial-skip-link:hover { color: var(--ink); }
+@media (max-width: 720px) {
+  .tutorial-card {
+    position: fixed !important;
+    left: 12px !important; right: 12px !important;
+    bottom: max(12px, env(safe-area-inset-bottom)) !important;
+    top: auto !important; width: auto !important;
+    transform: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tutorial-spotlight, .tutorial-card { transition: none !important; }
+}
+body[data-motion="off"] .tutorial-spotlight, body[data-motion="off"] .tutorial-card {
+  transition: none !important;
+}
+
 </style>
 
 <div id="boot" class="boot">
@@ -482,6 +554,7 @@ textarea { width: 100%; min-height: 120px; font: 11px var(--f-data); background:
       <button id="btn-mute" aria-label="音效開關">🔊</button>
       <button id="btn-motion" aria-label="動畫設定" title="動畫：開">動畫：開</button>
       <button id="btn-lang" aria-label="切換事件語言">EN</button>
+      <button id="btn-tutorial">教學</button>
       <button id="btn-save">存檔</button>
       <button id="btn-load">讀檔</button>
       <button id="btn-new">新遊戲</button>
@@ -531,6 +604,26 @@ textarea { width: 100%; min-height: 120px; font: 11px var(--f-data); background:
 
 <div class="overlay" id="modal" hidden><div class="dialog" role="dialog" aria-modal="true" id="dialog"></div></div>
 
+<div id="tutorial-overlay" class="tutorial-overlay" hidden aria-modal="true" role="dialog" aria-labelledby="tutorial-title">
+  <div class="tutorial-spotlight" id="tutorial-spotlight"></div>
+  <div class="tutorial-card" id="tutorial-card">
+    <div class="tutorial-head">
+      <div class="tutorial-step-badge"><span id="tutorial-step-curr">1</span> / 10</div>
+      <h3 id="tutorial-title"></h3>
+      <button class="tutorial-skip" id="btn-tutorial-skip" aria-label="Skip tutorial" type="button">✕</button>
+    </div>
+    <div class="tutorial-body">
+      <p id="tutorial-text"></p>
+    </div>
+    <div class="tutorial-actions">
+      <button id="btn-tutorial-prev" type="button">上一步</button>
+      <span class="grow"></span>
+      <button class="tutorial-skip-link" id="btn-tutorial-skip-link" type="button">跳過教學</button>
+      <button class="primary" id="btn-tutorial-next" type="button">下一步 ▶</button>
+    </div>
+  </div>
+</div>
+
 <!-- filled by tools/build_web.py for the single-file build; empty = fetch files next to the page -->
 <script type="application/json" id="chipwar-bundle"></script>
 <script>window.PYODIDE_BASE = "https://cdn.jsdelivr.net/npm/pyodide@0.26.4/";</script>
@@ -550,13 +643,16 @@ function localizeStatic() {
   const headings = document.querySelectorAll(".grid .win > h2");
   const labels = S.lang === "en" ? ["Fabs", "Capacity by Process", "Technology Race", "Quarterly Orders", "R&D", "Fab Construction", "Finance", "Last Quarter", "Business Trends", "News"] : ["晶圓廠", "各製程產能", "製程競賽", "本季訂單", "研發", "建廠", "財務", "上季成績", "經營走勢", "訊息"];
   headings.forEach((h, i) => { if (labels[i]) h.childNodes[0].textContent = labels[i] + " "; });
-  const ids = { "btn-next": ["下一季 ▶", "Next Quarter ▶"], "btn-motion": ["動畫：開", "Motion: On"], "btn-acceptall": ["接受所有可交付訂單", "Accept All Deliverable Orders"], "btn-tree": ["科技樹", "Technology Tree"], "btn-save": ["存檔", "Save"], "btn-load": ["讀檔", "Load"], "btn-new": ["新遊戲", "New Game"], "btn-resume-event": ["重新開啟事件", "Reopen pending event"] };
+  const ids = { "btn-next": ["下一季 ▶", "Next Quarter ▶"], "btn-motion": ["動畫：開", "Motion: On"], "btn-acceptall": ["接受所有可交付訂單", "Accept All Deliverable Orders"], "btn-tree": ["科技樹", "Technology Tree"], "btn-tutorial": ["教學", "Tutorial"], "btn-save": ["存檔", "Save"], "btn-load": ["讀檔", "Load"], "btn-new": ["新遊戲", "New Game"], "btn-resume-event": ["重新開啟事件", "Reopen pending event"] };
   Object.entries(ids).forEach(([id, pair]) => { const el = $(id); if (el) el.textContent = S.lang === "en" ? pair[1] : pair[0]; });
   const ems = document.querySelectorAll(".grid .win > h2 em");
   if (ems[1]) ems[1].textContent = T("已承諾 / 可接單", "Committed / Available");
   if (ems[2]) ems[2].textContent = T("越右越先進", "More advanced → right");
   if (ems[3] || ems[4]) { if (ems[3]) ems[3].textContent = T("億元", "NT$100M"); if (ems[4]) ems[4].textContent = T("億元", "NT$100M"); }
   $("btn-lang").setAttribute("aria-label", T("切換語言", "Switch language"));
+  const btnTut = $("btn-tutorial");
+  if (btnTut) btnTut.setAttribute("aria-label", T("新手教學", "Tutorial"));
+  if (typeof TUTORIAL_ACTIVE !== "undefined" && TUTORIAL_ACTIVE) renderTutorialStep();
 }
 
 /* 8-bit sound effects, synthesized with Web Audio (no files). The AudioContext is created on the
@@ -991,6 +1087,9 @@ async function boot() {
     $("boot").hidden = true; $("app").hidden = false;
     apply(res);
     if (saved && res.ok) toast("已載入自動存檔：" + res.state.date);
+    if (!saved && !hasSeenTutorial()) {
+      setTimeout(() => startTutorial(), 400);
+    }
   } catch (err) {
     $("bootmsg").innerHTML = '<span class="bad">引擎載入失敗：' + esc(err.message || err) + "</span><br>請重新整理頁面再試一次。";
     console.error(err);
@@ -1602,8 +1701,291 @@ function showOverbook(i) {
     <div class="row"><button class="primary" data-accept-confirm="${i}">${T("仍要接單", "Accept Anyway")}</button><button data-close>${T("取消", "Cancel")}</button></div></div>`);
 }
 
+const TUTORIAL_KEY = "chipwar.tutorial.seen";
+const TUTORIAL_STEPS = [
+  {
+    step: 1,
+    target: "header",
+    title_zh: "掌握全局",
+    text_zh: "總裁，請先確認頂部資訊。現金流、客戶信任度與市值是我們的命脈，務必隨時留意。",
+    title_en: "Master the Overview",
+    text_en: "President, check the top bar. Cash, trust and market cap are our lifelines; watch them at all times."
+  },
+  {
+    step: 2,
+    target: "offers",
+    title_zh: "承接訂單",
+    text_zh: "審慎評估每筆訂單！若接單後產能不足，將面臨鉅額違約金，更會重創客戶信任度。",
+    title_en: "Accept Orders",
+    text_en: "Evaluate orders carefully! Insufficient capacity leads to penalties and severely damages client trust."
+  },
+  {
+    step: 3,
+    target: "rnd",
+    title_zh: "推進研發",
+    text_zh: "技術領先才能主導市場。請盡快投入研發，注意科技樹皆有前置條件，切勿急躁。",
+    title_en: "Advance R&D",
+    text_en: "Tech leadership dominates the market. Invest in R&D promptly, but note all nodes have prerequisites."
+  },
+  {
+    step: 4,
+    target: "fabs",
+    title_zh: "擴建廠房",
+    text_zh: "產能即是權力。新建晶圓廠需耗時四至八個季度，請總裁務必提早規劃建廠時程。",
+    title_en: "Expand Fabs",
+    text_en: "Capacity is power. New fabs take 4 to 8 quarters to build. Plan your expansion well in advance, President."
+  },
+  {
+    step: 5,
+    target: "finance",
+    title_zh: "籌措資金",
+    text_zh: "資金不足時可向銀行借款，但借款要付利息，連續虧損將陷入財務危機，量力而為。",
+    title_en: "Secure Funding",
+    text_en: "Borrow from banks when cash runs short, but loans carry interest; overleveraging leads to distress."
+  },
+  {
+    step: 6,
+    target: "event",
+    title_zh: "歷史抉擇",
+    text_zh: "時局動盪，危機亦是轉機。每個歷史事件均提供無需花費現金的保守選項，請妥善定奪。",
+    title_en: "Historical Choices",
+    text_en: "In turbulent times, every event offers a cost-free conservative option. Decide wisely, President."
+  },
+  {
+    step: 7,
+    target: "next",
+    title_zh: "推進局勢",
+    text_zh: "若各項政令皆已下達，請按下「下一季」推進時間。商場如戰場，機遇稍縱即逝。",
+    title_en: "Advance Time",
+    text_en: "Once all orders are issued, press \"Next Quarter\". The battlefield of commerce waits for no one."
+  },
+  {
+    step: 8,
+    target: "report",
+    title_zh: "檢閱季報",
+    text_zh: "季度結束後，請務必檢閱財報與市占率變化。數字不會說謊，這將是調整戰略的依據。",
+    title_en: "Review Reports",
+    text_en: "Always review financial reports and market share post-quarter. Numbers dictate our next strategic move."
+  },
+  {
+    step: 9,
+    target: "rivals",
+    title_zh: "敵對競爭",
+    text_zh: "競爭對手將無情搶單！每年第四季將召開產能分配會議，這是決定明年市占的關鍵戰役。",
+    title_en: "Fierce Rivals",
+    text_en: "Rivals will ruthlessly steal orders! The Q4 capacity meeting is the crucial battle for next year's share."
+  },
+  {
+    step: 10,
+    target: "header",
+    title_zh: "終局目標",
+    text_zh: "我們的征途直至2030年。屆時公司的總市值，將是評價您身為總裁的最佳證明。武運昌隆！",
+    title_en: "Ultimate Goal",
+    text_en: "Our campaign ends in 2030; the final market cap judges your rule. May fortune favor you, President!"
+  }
+];
+
+let TUTORIAL_ACTIVE = false, TUTORIAL_STEP = 0, TUTORIAL_TEMP_EVENT = false;
+
+function hasSeenTutorial() {
+  try { return localStorage.getItem(TUTORIAL_KEY) === "1"; }
+  catch (e) { return false; }
+}
+
+function markTutorialSeen() {
+  try { localStorage.setItem(TUTORIAL_KEY, "1"); }
+  catch (e) {}
+}
+
+function startTutorial() {
+  if (busy) return;
+  closeModal();
+  TUTORIAL_ACTIVE = true;
+  TUTORIAL_STEP = 0;
+  const overlay = $("tutorial-overlay");
+  if (overlay) overlay.hidden = false;
+  renderTutorialStep();
+  SFX.play("click");
+}
+
+function closeTutorial() {
+  TUTORIAL_ACTIVE = false;
+  const overlay = $("tutorial-overlay");
+  if (overlay) overlay.hidden = true;
+  if (TUTORIAL_TEMP_EVENT) {
+    TUTORIAL_TEMP_EVENT = false;
+    if (!S || !S.pending_event) {
+      const er = $("event-recovery");
+      if (er) er.hidden = true;
+    }
+  }
+}
+
+function skipTutorial() {
+  closeTutorial();
+  markTutorialSeen();
+  SFX.play("click");
+  toast(T("已跳過教學，可隨時點擊頂部「教學」重新查看。", "Tutorial skipped. Click \"Tutorial\" at the top anytime to replay."));
+}
+
+function nextTutorialStep() {
+  if (!TUTORIAL_ACTIVE) return;
+  if (TUTORIAL_STEP >= TUTORIAL_STEPS.length - 1) {
+    closeTutorial();
+    markTutorialSeen();
+    SFX.play("unlock");
+    toast(T("教學完成！祝總裁運營順利！", "Tutorial complete! Best of luck, President!"));
+    return;
+  }
+  TUTORIAL_STEP++;
+  SFX.play("click");
+  renderTutorialStep();
+}
+
+function prevTutorialStep() {
+  if (!TUTORIAL_ACTIVE || TUTORIAL_STEP <= 0) return;
+  TUTORIAL_STEP--;
+  SFX.play("click");
+  renderTutorialStep();
+}
+
+function getTutorialTarget(targetKey) {
+  switch (targetKey) {
+    case "header":
+      return $("kpis") || document.querySelector(".bar");
+    case "offers":
+      return $("offers") ? ($("offers").closest(".win") || $("offers")) : null;
+    case "rnd":
+      return $("rd") ? ($("rd").closest(".win") || $("rd")) : null;
+    case "fabs":
+      return $("fabs") ? ($("fabs").closest(".win") || $("fabs")) : null;
+    case "finance":
+      return $("finance") ? ($("finance").closest(".win") || $("finance")) : null;
+    case "event":
+      if ($("dialog") && $("dialog").dataset.kind === "event" && !$("modal").hidden) {
+        return $("dialog");
+      }
+      return $("event-recovery");
+    case "next":
+      return $("btn-next");
+    case "report":
+      return $("report") ? ($("report").closest(".win") || $("report")) : null;
+    case "rivals":
+      return $("rivals") ? ($("rivals").closest(".win") || $("rivals")) : null;
+    default:
+      return null;
+  }
+}
+
+function updateTutorialPosition() {
+  if (!TUTORIAL_ACTIVE) return;
+  const step = TUTORIAL_STEPS[TUTORIAL_STEP];
+  if (!step) return;
+  const target = getTutorialTarget(step.target);
+  const spotlight = $("tutorial-spotlight");
+  const card = $("tutorial-card");
+  if (!spotlight || !card) return;
+
+  if (target) {
+    const rect = target.getBoundingClientRect();
+    const pad = 6;
+    spotlight.style.display = "block";
+    spotlight.style.top = Math.max(0, rect.top - pad) + "px";
+    spotlight.style.left = Math.max(0, rect.left - pad) + "px";
+    spotlight.style.width = Math.min(window.innerWidth, rect.width + pad * 2) + "px";
+    spotlight.style.height = (rect.height + pad * 2) + "px";
+
+    if (window.innerWidth > 720) {
+      const cardHeight = card.offsetHeight || 180;
+      const cardWidth = card.offsetWidth || 400;
+      if (rect.bottom + cardHeight + 20 < window.innerHeight) {
+        card.style.top = (rect.bottom + 12) + "px";
+        card.style.left = Math.max(16, Math.min(rect.left, window.innerWidth - cardWidth - 16)) + "px";
+      } else if (rect.top - cardHeight - 20 > 0) {
+        card.style.top = (rect.top - cardHeight - 12) + "px";
+        card.style.left = Math.max(16, Math.min(rect.left, window.innerWidth - cardWidth - 16)) + "px";
+      } else {
+        card.style.top = "calc(50% - 90px)";
+        card.style.left = "calc(50% - 200px)";
+      }
+    }
+  } else {
+    spotlight.style.display = "none";
+  }
+}
+
+function renderTutorialStep() {
+  if (!TUTORIAL_ACTIVE) return;
+  const step = TUTORIAL_STEPS[TUTORIAL_STEP];
+  if (!step) return;
+
+  if (step.target === "event") {
+    const er = $("event-recovery");
+    if (er && er.hidden) {
+      TUTORIAL_TEMP_EVENT = true;
+      er.hidden = false;
+      const titleEl = $("event-recovery-title");
+      if (titleEl) titleEl.textContent = T("⚠ 歷史抉擇（示意）", "⚠ Historical Event (Preview)");
+      const nameEl = $("event-recovery-name");
+      if (nameEl) nameEl.textContent = T("每季初可能觸發重大產業或地緣事件", "Major industry or geopolitical events may trigger each quarter");
+    }
+  } else if (TUTORIAL_TEMP_EVENT) {
+    TUTORIAL_TEMP_EVENT = false;
+    if (!S || !S.pending_event) {
+      const er = $("event-recovery");
+      if (er) er.hidden = true;
+    }
+  }
+
+  const target = getTutorialTarget(step.target);
+  if (target && typeof target.scrollIntoView === "function") {
+    target.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  $("tutorial-step-curr").textContent = step.step;
+  $("tutorial-title").textContent = T(step.title_zh, step.title_en);
+  $("tutorial-text").textContent = T(step.text_zh, step.text_en);
+
+  const prevBtn = $("btn-tutorial-prev");
+  if (prevBtn) {
+    prevBtn.disabled = (TUTORIAL_STEP === 0);
+    prevBtn.textContent = T("上一步", "Back");
+  }
+  const nextBtn = $("btn-tutorial-next");
+  if (nextBtn) {
+    const isLast = (TUTORIAL_STEP === TUTORIAL_STEPS.length - 1);
+    nextBtn.textContent = isLast ? T("完成教學 ▶", "Finish ▶") : T("下一步 ▶", "Next ▶");
+  }
+  const skipLink = $("btn-tutorial-skip-link");
+  if (skipLink) skipLink.textContent = T("跳過教學", "Skip Tutorial");
+  const skipBtn = $("btn-tutorial-skip");
+  if (skipBtn) skipBtn.setAttribute("title", T("跳過教學", "Skip Tutorial"));
+
+  requestAnimationFrame(() => {
+    updateTutorialPosition();
+  });
+}
+
+window.addEventListener("resize", () => {
+  if (TUTORIAL_ACTIVE) updateTutorialPosition();
+});
+window.addEventListener("scroll", () => {
+  if (TUTORIAL_ACTIVE) updateTutorialPosition();
+}, { passive: true });
+
+document.addEventListener("keydown", ev => {
+  if (!TUTORIAL_ACTIVE) return;
+  if (ev.key === "Escape") { skipTutorial(); ev.preventDefault(); }
+  else if (ev.key === "ArrowRight" || ev.key === "Enter") { nextTutorialStep(); ev.preventDefault(); }
+  else if (ev.key === "ArrowLeft") { prevTutorialStep(); ev.preventDefault(); }
+});
+
 document.addEventListener("click", async ev => {
   const t = ev.target.closest("button"); if (!t || t.disabled) return;
+  if (t.id === "btn-tutorial") { startTutorial(); return; }
+  if (t.id === "btn-tutorial-next") { nextTutorialStep(); return; }
+  if (t.id === "btn-tutorial-prev") { prevTutorialStep(); return; }
+  if (t.id === "btn-tutorial-skip" || t.id === "btn-tutorial-skip-link") { skipTutorial(); return; }
   if (t.dataset.directoryFilter !== undefined) {
     DIRECTORY_FILTER = t.dataset.directoryFilter;
     renderDirectory();

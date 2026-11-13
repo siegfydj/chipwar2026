@@ -47,8 +47,8 @@ T3 資料、P1 引擎與 P2 會議畫面已完成。原 §8 史實劇本戰不�
 - 擴充 `chipwar/data/suppliers.json` 或新檔 `litho.json`：`{"suppliers": [...], "tool_generations": [...], "milestones": [...]}`（ASML、Nikon、Canon；g-line → High-NA；各時期市占要註明以營收或台數計）。已知更正：首台 High-NA 交給 Intel 奧勒岡；2004 年浸潤式機型為 XT:1250i。
 - 每個數字都要有 `confidence`；不確定寫「待查」，不要臆測。lint 加 schema 檢查與測試。
 
-## T6｜新手教學（建議負責：ChatGPT，低優先）
-首局引導 8～10 步（接單 → 研發 → 建廠 → 借款 → 事件 → 下一季），中英雙語，可跳過、可重看，以 localStorage 記住是否看過（try/catch）。
+## T6｜新手教學（✅ 已完成 feature/t6-in-game-tutorial）
+首局引導 10 步（掌握全局 → 接單 → 研發 → 建廠 → 籌資 → 抉擇 → 下一季 → 季報 → 競爭 → 終局），中英雙語，可跳過、可重看，以 localStorage 記住是否看過（try/catch），第 9 步使用 T4 後文本，高亮 10 步目標區域與平滑捲動，頂部選單提供隨時重播。
 
 ## T7｜公司結局機制（負責：ChatGPT；**T4 P1 合併後**）
 規格：`docs/design/PLAYTEST_2026-11-11.md` §1。破產清算（淨值為負連續 4 季）、下市、被併購三種結局，提前警告，移除市值人為下限，disabled 時行為不變。

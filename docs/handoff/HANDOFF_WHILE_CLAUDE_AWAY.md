@@ -22,7 +22,7 @@
 | T4 P2 會議畫面 | ✅ 完成（PR #25） |
 | 走勢圖開局錯誤 | ✅ 已修（PR #26） |
 | **T2 企業名錄面板** | ✅ 已合併（PR #30）；目前畫面已可用，後續像素風改版併入最終 UI 視覺階段 |
-| T6 遊戲內教學 | ⬜ 腳本在 `docs/handoff/incoming/gemini_t6_tutorial_script.json`；P2 已完成，可以做 |
+| T6 遊戲內教學 | ✅ 完成（`feature/t6-in-game-tutorial`）；可跳過、可重播、localStorage 記憶、高亮 10 步目標區域、第 9 步使用 T4 後文本 |
 | T4 P3 史實劇本戰 | ↪ 納入新 T15 Order Combat，不再獨立建引擎；保留史實／模擬標示與 Huawei 不觸發規則 |
 | T10 高管 | 🟡 資料草稿在 main：`docs/handoff/incoming/executives_draft.json`（54 位）；引擎與介面未做。exec_049～054 必須原樣保留，依審查紀錄處理 |
 | T14 頭像（五片組裝像素畫） | ⬜ 未開始；規格 `docs/design/PORTRAITS.md`；頭像零件要在此任務中原創製作，repo 內目前沒有素材 |
