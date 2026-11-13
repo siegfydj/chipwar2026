@@ -1008,6 +1008,21 @@ function apply(res) {
   if (!res) return;
   if (!res.ok) toast(res.error, true);
   if (res.state) { S = res.state; render(); autosave(); }
+  // If the engine blocks an action for a pending event, re-sync explicitly instead of
+  // trusting a possibly stale client snapshot. This restores the event dialog after a
+  // hidden/replaced modal or an out-of-sync browser state.
+  if (!res.ok && /請先處理當前事件|Resolve the current event first/i.test(res.error || "")) {
+    try {
+      const latest = call("get_state");
+      if (latest && latest.state) {
+        S = latest.state;
+        render();
+        autosave();
+      }
+    } catch (e) {
+      toast(T("目前事件仍待處理；請按「重新開啟事件」恢復。", "An event is still pending; use Reopen pending event to resume."), true);
+    }
+  }
 }
 
 function autosave() {
