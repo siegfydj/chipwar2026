@@ -304,6 +304,11 @@ svg.chart text { fill: var(--muted); font: 10px var(--f-data) }
 .legend { display: flex; gap: 14px; font-size: 11px; color: var(--muted) }
 .legend i { display: inline-block; width: 12px; height: 3px; vertical-align: middle; margin-right: 4px }
 .toast { min-height: 1.4em; font-size: 13px }
+.event-recovery { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin:4px 0 10px; padding:8px 12px; border:2px solid var(--warn); border-radius:4px; background:color-mix(in srgb,var(--warn) 10%,var(--panel)); color:var(--ink); }
+.event-recovery[hidden] { display:none !important; }
+.event-recovery strong { color:var(--warn); }
+.event-recovery button { padding:5px 12px; border-color:var(--warn); }
+@media(max-width:720px) { .event-recovery { align-items:stretch; flex-direction:column; } .event-recovery button { width:100%; } }
 
 /* HUD gauges in the title bar: segmented retro meters, exact value on hover */
 .gauges { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 6px 16px; flex: 1 1 560px; min-width: 0 }
@@ -479,6 +484,11 @@ textarea { width: 100%; min-height: 120px; font: 11px var(--f-data); background:
   </header>
   <div class="end-warning" id="end-warning" role="alert" aria-live="assertive" hidden></div>
   <p class="toast" id="toast" role="status"></p>
+  <div class="event-recovery" id="event-recovery" role="alert" aria-live="assertive" hidden>
+    <strong id="event-recovery-title">⚠ 有待處理事件</strong>
+    <span id="event-recovery-name"></span>
+    <button id="btn-resume-event" type="button">重新開啟事件</button>
+  </div>
   <main class="grid">
     <div class="col">
       <section class="win"><h2>晶圓廠 <em id="fabsum"></em></h2><div class="body scroll" id="fabs"></div></section>
@@ -535,7 +545,7 @@ function localizeStatic() {
   const headings = document.querySelectorAll(".grid .win > h2");
   const labels = S.lang === "en" ? ["Fabs", "Capacity by Process", "Technology Race", "Quarterly Orders", "R&D", "Fab Construction", "Finance", "Last Quarter", "Business Trends", "News"] : ["晶圓廠", "各製程產能", "製程競賽", "本季訂單", "研發", "建廠", "財務", "上季成績", "經營走勢", "訊息"];
   headings.forEach((h, i) => { if (labels[i]) h.childNodes[0].textContent = labels[i] + " "; });
-  const ids = { "btn-next": ["下一季 ▶", "Next Quarter ▶"], "btn-motion": ["動畫：開", "Motion: On"], "btn-acceptall": ["接受所有可交付訂單", "Accept All Deliverable Orders"], "btn-tree": ["科技樹", "Technology Tree"], "btn-save": ["存檔", "Save"], "btn-load": ["讀檔", "Load"], "btn-new": ["新遊戲", "New Game"] };
+  const ids = { "btn-next": ["下一季 ▶", "Next Quarter ▶"], "btn-motion": ["動畫：開", "Motion: On"], "btn-acceptall": ["接受所有可交付訂單", "Accept All Deliverable Orders"], "btn-tree": ["科技樹", "Technology Tree"], "btn-save": ["存檔", "Save"], "btn-load": ["讀檔", "Load"], "btn-new": ["新遊戲", "New Game"], "btn-resume-event": ["重新開啟事件", "Reopen pending event"] };
   Object.entries(ids).forEach(([id, pair]) => { const el = $(id); if (el) el.textContent = S.lang === "en" ? pair[1] : pair[0]; });
   const ems = document.querySelectorAll(".grid .win > h2 em");
   if (ems[1]) ems[1].textContent = T("已承諾 / 可接單", "Committed / Available");
@@ -1091,6 +1101,13 @@ function render() {
     + (act.length ? `<small class="traitflag">⚠ ${act.length} ${T("項公司特性（滑過查看）", "active company traits (hover for details)")}</small>` : "");
   $("date").title = act.map(t => `${t.label}: ${t.desc}`).join("\n");
   const ew = S.end_state_warning;
+  $("event-recovery").hidden = !S.pending_event;
+  if (S.pending_event) {
+    $("event-recovery-title").textContent = T("⚠ 有待處理事件", "⚠ Pending event");
+    $("event-recovery-name").textContent = S.pending_event.title || S.pending_event.id || "";
+  } else {
+    $("event-recovery-name").textContent = "";
+  }
   $("end-warning").hidden = !ew;
   $("end-warning").textContent = ew ? ew.message : "";
   $("kpis").innerHTML = hud(c);
@@ -1333,9 +1350,12 @@ function closeModal() { $("modal").hidden = true; $("dialog").dataset.kind = "";
 
 function showEvent(e) {
   const icon = ({ market: "📈", geopolitics: "🌐", disaster: "⚠", technology: "⚙", customer: "🤝" })[e.category] || "📈";
+  const choices = Array.isArray(e.choices) ? e.choices : [];
+  const actions = choices.length
+    ? choices.map((c, i) => `<button data-choice="${i}" ${c.enabled ? "" : "disabled"}>${esc(c.label)}</button>`).join("")
+    : `<button class="primary" data-choice="-1">${T("確認事件並繼續", "Acknowledge and continue")}</button>`;
   openModal("event", `<h2><span class="event-icon">${icon}</span><span><span class="eyebrow">${esc(S.date)} · ${T("事件", "Event")}</span>${esc(e.title)}</span></h2>
-    <div class="body"><p>${esc(e.text)}</p><div class="choices">${e.choices.map((c, i) =>
-      `<button data-choice="${i}" ${c.enabled ? "" : "disabled"}>${esc(c.label)}</button>`).join("")}</div></div>`);
+    <div class="body"><p>${esc(e.text || "")}</p><div class="choices">${actions}</div></div>`);
 }
 
 function endStateSummary() {
@@ -1568,6 +1588,13 @@ document.addEventListener("click", async ev => {
     DIRECTORY_FILTER = t.dataset.directoryFilter;
     renderDirectory();
     SFX.play("click");
+    return;
+  }
+  if (t.id === "btn-resume-event") {
+    const fresh = call("get_state");
+    if (fresh && fresh.state) apply(fresh);
+    if (S && S.pending_event) showEvent(S.pending_event);
+    else toast(T("目前沒有待處理事件。", "There is no pending event."), false);
     return;
   }
   const num = id => Number($(id).value);
