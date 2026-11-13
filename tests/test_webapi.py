@@ -27,8 +27,11 @@ def test_web_bridge_plays_quarters_and_saves():
 
 def test_web_bridge_can_recover_a_legacy_pending_event_without_choices():
     j(w.new_game(7, "zh"))
-    event = next(e for e in w.G.event_defs if e["id"] == "dotcom_boom_2000")
-    w.G.pending_event = event
+    w.G.pending_event = {
+        "id": "legacy_no_choice",
+        "title": "Legacy Event",
+        "text": "Acknowledgement only",
+    }
 
     blocked = j(w.next_quarter())
     assert blocked["ok"] is False

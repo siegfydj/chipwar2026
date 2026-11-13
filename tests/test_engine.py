@@ -127,8 +127,7 @@ def test_dated_event_fires_with_choices():
 
 def test_legacy_pending_event_without_choices_can_be_acknowledged():
     g = new()
-    event = next(e for e in g.event_defs if e["id"] == "dotcom_boom_2000")
-    assert event.get("choices", []) == []
+    event = {"id": "legacy_no_choice", "title": "Legacy Event", "text": "Acknowledgement only"}
     g.pending_event = event
 
     with pytest.raises(ActionError):

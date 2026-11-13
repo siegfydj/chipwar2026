@@ -99,10 +99,11 @@ def state() -> dict:
     pe = None
     if g.pending_event:
         e = g.pending_event
+        choices = e.get("choices", [])
         ok = ev.available_choices(g, e)
         pe = {"id": e["id"], "title": e["title"], "text": e.get("text", ""),
               "category": _event_category(e["id"]),
-              "choices": [{"label": c["label"], "enabled": ok[i]} for i, c in enumerate(e["choices"])]}
+              "choices": [{"label": c.get("label", ""), "enabled": ok[i]} for i, c in enumerate(choices)]}
     return {
         "date": g.date, "year": g.year, "quarter": g.quarter, "lang": g.lang,
         "end_year": g.cfg["end_year"], "start_year": g.cfg["start_year"],
