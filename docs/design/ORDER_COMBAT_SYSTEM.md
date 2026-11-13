@@ -2,7 +2,7 @@
 
 > 狀態：使用者已核准玩法方向（2026-11-13）；本文件先定義資料、引擎與介面邊界，尚未實作戰鬥程式。
 > 目標：讓每一筆市場訂單都成為一場可追蹤的策略戰鬥。沿用 T4 卡牌與 AP／回合制核心；人物能力參與攻防；一般訂單與史實劇本戰共用同一套結算框架。
-> 相關規格：`CARD_BATTLE.md`、`CARD_BATTLE_ENGINE.md`、`EXECUTIVES_FACTIONS.md`、`PORTRAITS.md`、`FEEDBACK_FX.md`。
+> 相關規格：`CARD_BATTLE.md`、`CARD_BATTLE_ENGINE.md`、`EXECUTIVES_FACTIONS.md`、`PORTRAITS.md`、`SPECIAL_EVENTS.md`、`FEEDBACK_FX.md`。
 
 ---
 
@@ -100,6 +100,9 @@
 - Huawei 2020 出口管制案維持不做卡牌戰；`battle: false` 與 `contender_status.smic = simulated_alternative` 必須由 lint 驗證。
 - NVIDIA RIVA 128ZX 1998 案按交接文件修正為雙來源（SGS-Thomson 與 TSMC）；不得把遊戲選出的對手冒充史實競爭者。
 - 玩家非 TSMC 時，史實專屬案例依既有規格不觸發；一般模擬訂單戰鬥則照常運作。
+- 人物專屬事件、產業大會及間諜遭遇依 `SPECIAL_EVENTS.md` 提供的事件修正接入 OrderBattle；修正需在戰報中分別列示人物、卡牌與事件來源，且一個事件效果只能套用一次。
+- `exec_051` 台灣參訪／夜市獎勵只能作為一次性、有限次數的戰鬥修正；`exec_051` 啟用時間諜事件池權重 ×2，不得直接把所有敵方傷害或所有負面事件翻倍。
+- `exec_049` 的 Alice Huang 間諜遭遇是專案虛構劇情，不得與現實人物或新聞指控建立關聯。
 
 ## 7. UI 與美術方向（後續階段）
 
