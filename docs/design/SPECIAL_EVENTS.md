@@ -46,9 +46,9 @@
   "name_en": "COMPUTEX",
   "category": "computer_expo",
   "region": "taiwan",
-  "active_years": [1981, 2030],
+  "active_years": [1981, 2027],
   "recurrence": "annual",
-  "season_window": [2, 3],
+  "month_window": [6, 6],
   "themes": ["pc", "ai_computing", "systems", "supply_chain"],
   "audiences": ["foundry", "fabless", "oem", "odm", "suppliers"],
   "confidence": "high",
@@ -189,7 +189,8 @@ COMDEX、CeBIT 等歷史電腦展可另列為「歷史展會系列」，只在�
 - NVIDIA 官方 CEO transition 公告（2026-11-12）：https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition/
 - 美國 SEC NVIDIA 8-K（董事會接受 Jensen Huang 辭任，2026-11-11）：https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/nvda-20261111.htm
 - CES 官方歷史年表（1998 年起統一為每年一場）：https://www.ces.tech/about-ces/ces-history/
-- COMPUTEX 官方活動資料：https://www.computex.biz/SinglePage.aspx?index=831&language=EN&switchIndex=832
+- COMPUTEX 官方創辦年份與活動介紹：https://www.computextaipei.com.tw/en/menu/1246FB4642B32687D0636733C6861689/info.html
+- COMPUTEX 官方活動日期與場館資料：https://www.computex.biz/SinglePage.aspx?index=831&language=EN&switchIndex=832
 - SEMICON Taiwan 官方網站與年度資訊：https://www.semicontaiwan.org/
 - SEMICON Korea 官方年度資訊：https://www.semiconkorea.org/
 - SEMICON West 官方活動資訊：https://www.semiconwest.org/
