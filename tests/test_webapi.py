@@ -35,7 +35,7 @@ def test_web_bridge_can_recover_a_legacy_pending_event_without_choices():
 
     blocked = j(w.next_quarter())
     assert blocked["ok"] is False
-    assert blocked["state"]["pending_event"]["id"] == "dotcom_boom_2000"
+    assert blocked["state"]["pending_event"]["id"] == "legacy_no_choice"
     assert blocked["state"]["pending_event"]["choices"] == []
 
     recovered = j(w.resolve(-1))
