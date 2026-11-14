@@ -105,8 +105,11 @@
       "hvm_year": 2001,
       "lead_time_quarters_design_value": 3,
       "pilot_basis": "Nikon official history records NSR-S302A dry ArF scanner in 1999.",
-      "hvm_basis": "ESTIMATE, low confidence: 2001 is a game-design choice, not a sourced year. Perplexity's report defines it from the 1999 first ArF scanners and an ASML-page statement about a 2001 TSMC installation that was not confirmed against a primary document, and its other citations are market-research or forum pages. Replace with an ASML/Nikon/TSMC primary source when found.",
-      "source_urls": [],
+      "hvm_basis": "Vendor primary source (read from the document itself): ASML Annual Report 2001, 2001 highlights — \"We shipped our first TWINSCAN AT:1100, a dual-stage ArF (193 nm) lithography system for 300 mm wafer processing and the industry's first high productivity tool for volume applications at 0.10 micron line width\"; and the shareholder letter — \"last year we started shipping 193 nm technology at the 0.10 micron line width for volume production\". Meaning: vendor-side availability of a volume-production-class ArF dry scanner in 2001 (the vendor's own 'industry's first' claim). It is not evidence of fab-level volume adoption, which followed in 2002-2004. Nikon's S306C press release (27 June 2001) is only an announcement: it says orders open in spring 2002, so it is not used as shipment evidence. Confidence: medium-high.",
+      "source_urls": [
+        "https://media.asml.com/asmlnetherlaaea-asmlcom-prd-5369/media/project/asmlcom/asmlcom/asml/files/investors/financial-results/a-results/2001/asml_annual_report2001cor_uk.pdf",
+        "https://www.nikonprecision.com/s306c-press-release/"
+      ],
       "basis": "verified"
     },
     {
