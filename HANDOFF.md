@@ -5,7 +5,7 @@
 > **Language:** Communicate with the user in Traditional Chinese unless they request otherwise. Keep code, identifiers, and commit messages in English.
 >
 > **Last updated:** 2026-11-15 (Asia/Taipei)
-> **Active branch:** `feature/t17-phase-a-addendum` (T17 Phase A addendum)
+> **Active branch:** `feature/handoff-phase-b-acceptance-guardrails` (docs-only handoff update)
 > **Repository:** `siegfydj/chipwar2026` (PRIVATE)
 > **Default branch:** `main`
 
@@ -215,16 +215,35 @@ See `docs/handoff/NEXT_TASKS.md` (Claude Lead inventory, 2026-11-10): T1 Gemini-
 
 ## 9. Current one-line status
 
-**Cloudflare production is live at https://chipwar2026.pages.dev. T17 Phase A addendum is under review in PR #38; latest CI pending after T5 validator compatibility fix. Phase B has not started. The user confirmed the English interface works in production.**
+**Cloudflare production is live at https://chipwar2026.pages.dev. T17 Phase A addendum PR #38 is merged to main at `ec0b49a9db5c78f01be13b2a15e82e3afc9724c7`; main CI run #43629895030 passed all steps, including 149 pytest tests, T7 paired 50-seed balance report, standalone web build, and JavaScript syntax check. Phase B has not started. Its balance acceptance stop-rule is defined in section 8d.**
 
 
 ## 8c. T17 Phase A addendum (2026-11-15)
 
 - User supplied the full Perplexity row-by-row 24-class report as a conversation attachment. It contains cited rows but no explicit correct/wrong/not-found verdict labels; therefore no non-lithography vendor/model claims are accepted as verified.
-- Active branch: `feature/t17-phase-a-addendum`, based on main `35591b1f63f9788cc8c4ca7e8b66c1412ac761b4`.
-- Latest code commit: pending this compatibility fix; PR #38: https://github.com/siegfydj/chipwar2026/pull/38.
+- Feature branch: `feature/t17-phase-a-addendum`; PR #38: https://github.com/siegfydj/chipwar2026/pull/38.
+- PR #38 merged by the user. Merge commit / current main SHA at verification: `ec0b49a9db5c78f01be13b2a15e82e3afc9724c7`.
 - Scope: split lithography dates into pilot/HVM; correct KrF 1991 pilot and null HVM; add EUV 2010/2018; High-NA 2023/null; classify all non-lithography dependencies as generic game_design; record 300mm wafer adoption separately; add bilingual dependency basis badges to revealed tech details; include new data/linter in web build manifest.
 - Counts: 7 verified lithography generation records; 24 equipment + 8 software + 19 material metadata records (51 game_design); 48 tech dependency mapping rows are also marked game_design.
-- First CI attempt failed in the existing T5 lithography validator because it still required `first_commercial_year`; T17 lint itself reported 0 errors and 5 expected null-HVM warnings. T5 validation is being migrated to `pilot_year`/`hvm_year`; rerun all checks on the updated PR head.
-- Required validation: `python -m chipwar.lint`, `python -m pytest -q`, `python tools/build_web.py --out dist/chipwar.html`, `cp dist/chipwar.html dist/index.html`. Do not report success until the corresponding CI jobs complete.
-- Phase B remains separate and not started. Do not merge PR without user approval.
+- Initial PR CI exposed a T5 validator compatibility issue with the retired `first_commercial_year` field. The validator was migrated to `pilot_year`/`hvm_year` before merge.
+- Main CI run #43629895030 on merge commit `ec0b49a9db5c78f01be13b2a15e82e3afc9724c7` completed successfully. `python -m chipwar.lint`: 0 errors, 5 expected warnings for null verified HVM years (g-line, i-line, KrF, ArF dry, High-NA); `python -m pytest -q`: 149 passed; T7 paired 50-seed report: PASS; standalone web build produced `dist/chipwar.html` (835 KB); `node --check` passed. Run: https://github.com/siegfydj/chipwar2026/actions/runs/43629895030.
+- T7 50-seed baseline output (baseline bankrupt / T7 combined end-state / delta pp): TSMC 4/50 → 4/50 (+0.0); UMC 18/50 → 18/50 (+0.0); Chartered 25/50 → 25/50 (+0.0; 1 delisted); Samsung 4/50 → 4/50 (+0.0); GlobalFoundries 8/50 → 8/50 (+0.0; 1 delisted); SMIC 14/50 → 14/50 (+0.0); Intel Foundry 0/50 → 0/50 (+0.0); Startup 34/50 → 34/50 (+0.0; 1 delisted). Script acceptance line: TSMC normal T7 combined end-state rate = 8.0% (4/50). This is a Phase A/main regression baseline, **not** Phase B acceptance.
+- Phase B remains separate and has not started. See section 8d for mandatory stop-rule and Claude review handoff.
+
+
+## 8d. Phase B balance acceptance — mandatory user rule (2026-11-15)
+
+This section records the user's explicit instruction. It overrides any agent's default tendency to tune parameters until a test passes.
+
+- **No Phase B implementation or balance tuning is authorized merely by this handoff.** Phase B remains not started unless separately directed by the user.
+- Before running Phase B acceptance, use the exact acceptance targets/thresholds already approved for Phase B. Do not invent, relax, or silently reinterpret a target. If the approved target cannot be located or is ambiguous, stop and ask the user before proceeding.
+- Run the prescribed balance acceptance against the unmodified target values.
+- **If any required balance acceptance target is not met, STOP immediately and report.**
+  - Do not change other balance values or attempt an automatic balancing pass.
+  - Do not alter parameters, weights, event probabilities, company traits, difficulty, starting resources, or any other balance-related values to force a pass.
+  - Preserve the failed run output, logs, seed/configuration, measured values, target values, and the exact gap/reproduction steps.
+  - Report the failure to the user and wait for explicit direction. No further balance changes or experiments that alter balance are allowed without that direction.
+- If the acceptance targets are met, record the complete evidence and open a feature-branch PR. **Claude is the designated reviewer after the PR is opened.** ChatGPT must not self-approve, substitute its own review for Claude's review, or merge the PR. The user retains merge authority.
+- The existing T7 paired 50-seed report in main CI run #43629895030 is a Phase A regression baseline only; it does not itself satisfy or pre-approve Phase B acceptance.
+- This rule applies to every agent and handoff (ChatGPT, Claude, Gemini, Codex, or human contributor). Never treat a failed acceptance as permission to tune unrelated values.
+
