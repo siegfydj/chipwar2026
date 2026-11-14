@@ -18,14 +18,14 @@
         {
           "year": 1995,
           "metric": "revenue",
-          "share_pct": 14.0,
+          "share_pct": 14,
           "confidence": "med",
           "basis": "RIETI microlithography industry paper, global market share."
         },
         {
           "year": 2000,
           "metric": "revenue",
-          "share_pct": 30.0,
+          "share_pct": 30,
           "confidence": "med",
           "basis": "RIETI microlithography industry paper; ASML share approx. 30% (about 37% after SVGL acquisition)."
         },
@@ -63,7 +63,7 @@
         {
           "year": 2023,
           "metric": "revenue",
-          "share_pct": 92.0,
+          "share_pct": 92,
           "confidence": "med",
           "basis": "European Commission staff working document reports ASML held 92% of global lithography sales in 2023; source states sales value basis."
         },
@@ -95,14 +95,14 @@
         {
           "year": 1995,
           "metric": "revenue",
-          "share_pct": 45.0,
+          "share_pct": 45,
           "confidence": "med",
           "basis": "RIETI microlithography industry paper."
         },
         {
           "year": 2000,
           "metric": "revenue",
-          "share_pct": 36.0,
+          "share_pct": 36,
           "confidence": "med",
           "basis": "RIETI microlithography industry paper."
         },
@@ -173,14 +173,14 @@
         {
           "year": 1995,
           "metric": "revenue",
-          "share_pct": 29.0,
+          "share_pct": 29,
           "confidence": "med",
           "basis": "RIETI microlithography industry paper."
         },
         {
           "year": 2000,
           "metric": "revenue",
-          "share_pct": 21.0,
+          "share_pct": 21,
           "confidence": "med",
           "basis": "RIETI microlithography industry paper."
         },
@@ -243,7 +243,6 @@
       "name": "g-line",
       "wavelength_nm": 436,
       "numerical_aperture": "待查",
-      "first_commercial_year": 1980,
       "first_shipment_note": "Nikon NSR-1010G was announced and started shipment in 1980; Canon introduced semiconductor projection lithography in 1970, but it was not necessarily a stepper.",
       "approx_units_per_year": null,
       "observed_shipments": [],
@@ -252,20 +251,25 @@
         4
       ],
       "confidence": {
-        "first_commercial_year": "med",
         "approx_units_per_year": "low",
         "unit_price": "low",
         "wavelength_nm": "high",
-        "numerical_aperture": "low"
+        "numerical_aperture": "low",
+        "pilot_year": "med",
+        "hvm_year": "low"
       },
-      "basis": "Nikon official history and Canon industrial lithography history; price/shipment volume are not publicly disclosed as a consistent series."
+      "basis": "Nikon official history and Canon industrial lithography history; price/shipment volume are not publicly disclosed as a consistent series.",
+      "pilot_year": 1980,
+      "hvm_year": null,
+      "data_basis": "verified",
+      "pilot_basis": "Nikon official history records NSR-1010G shipment in 1980.",
+      "hvm_basis": "No generation-wide HVM year supplied; null."
     },
     {
       "id": "i_line",
       "name": "i-line",
       "wavelength_nm": 365,
       "numerical_aperture": "待查",
-      "first_commercial_year": 1984,
       "first_shipment_note": "Nikon reports the world first i-line stepper produced in 1984; Canon later launched FPA-3000i4 in 1994 for 64M DRAM production.",
       "approx_units_per_year": null,
       "observed_shipments": [
@@ -321,21 +325,26 @@
         8
       ],
       "confidence": {
-        "first_commercial_year": "high",
         "approx_units_per_year": "low",
         "unit_price": "low",
         "wavelength_nm": "high",
-        "numerical_aperture": "low"
+        "numerical_aperture": "low",
+        "pilot_year": "high",
+        "hvm_year": "low"
       },
-      "basis": "Nikon and Canon official histories; 2024 model-level shipment compilation; pricing is an indicative range only."
+      "basis": "Nikon and Canon official histories; 2024 model-level shipment compilation; pricing is an indicative range only.",
+      "pilot_year": 1984,
+      "hvm_year": null,
+      "data_basis": "verified",
+      "pilot_basis": "Nikon official history records the first i-line stepper in 1984.",
+      "hvm_basis": "No generation-wide HVM year supplied; null."
     },
     {
       "id": "krf",
       "name": "KrF",
       "wavelength_nm": 248,
       "numerical_aperture": "待查",
-      "first_commercial_year": 2000,
-      "first_shipment_note": "ASML announced its PAS 5500/750E as the industry first KrF system optimized for high-volume production in April 2000; first shipments were scheduled for Q2 2000.",
+      "first_shipment_note": "ASML PAS 5000/70 pilot in 1991; Nikon NSR-S201A scanner in 1995. PAS 5500/750E (2000) was a volume-optimised model, not the first KrF shipment.",
       "approx_units_per_year": null,
       "observed_shipments": [
         {
@@ -390,20 +399,25 @@
         25
       ],
       "confidence": {
-        "first_commercial_year": "high",
         "approx_units_per_year": "low",
         "unit_price": "low",
         "wavelength_nm": "high",
-        "numerical_aperture": "low"
+        "numerical_aperture": "low",
+        "pilot_year": "high",
+        "hvm_year": "low"
       },
-      "basis": "ASML official 2000 press release identifies its industry-first high-volume KrF lithography scanner and first shipment schedule."
+      "basis": "ASML's 2000 press release describes the PAS 5500/750E as a KrF system optimised for high-volume production; this is not the first KrF shipment. Pilot history is separately recorded as 1991.",
+      "pilot_year": 1991,
+      "hvm_year": null,
+      "data_basis": "verified",
+      "pilot_basis": "ASML PAS 5000/70 KrF pilot in 1991; Nikon NSR-S201A scanner confirmed in 1995. PAS 5500/750E in 2000 was volume-optimised, not the first shipment.",
+      "hvm_basis": "No verified KrF HVM year supplied; null with lint warning. 2000 refers to PAS 5500/750E volume optimisation, not first shipment."
     },
     {
       "id": "arf_dry",
       "name": "ArF dry",
       "wavelength_nm": 193,
       "numerical_aperture": "待查",
-      "first_commercial_year": 1999,
       "first_shipment_note": "Nikon identifies NSR-S302A as its first dry ArF scanner in 1999.",
       "approx_units_per_year": null,
       "observed_shipments": [
@@ -459,20 +473,25 @@
         50
       ],
       "confidence": {
-        "first_commercial_year": "high",
         "approx_units_per_year": "low",
         "unit_price": "low",
         "wavelength_nm": "high",
-        "numerical_aperture": "low"
+        "numerical_aperture": "low",
+        "pilot_year": "high",
+        "hvm_year": "low"
       },
-      "basis": "Nikon official history; 2024 model-level shipment compilation; pricing is indicative only."
+      "basis": "Nikon official history; 2024 model-level shipment compilation; pricing is indicative only.",
+      "pilot_year": 1999,
+      "hvm_year": null,
+      "data_basis": "verified",
+      "pilot_basis": "Nikon official history records NSR-S302A dry ArF scanner in 1999.",
+      "hvm_basis": "No generation-wide HVM year supplied; null."
     },
     {
       "id": "arf_immersion",
       "name": "ArF immersion",
       "wavelength_nm": 193,
       "numerical_aperture": "greater than 1.0; later 1.35",
-      "first_commercial_year": 2004,
       "first_shipment_note": "ASML announced XT:1250i in 2003 and customer shipment began in 2004. XT:1250i is the corrected 2004 model. Nikon introduced NSR-S609B for high-volume ArF immersion in 2005.",
       "approx_units_per_year": null,
       "observed_shipments": [
@@ -528,21 +547,26 @@
         110
       ],
       "confidence": {
-        "first_commercial_year": "high",
         "approx_units_per_year": "low",
         "unit_price": "low",
         "wavelength_nm": "high",
-        "numerical_aperture": "low"
+        "numerical_aperture": "low",
+        "pilot_year": "high",
+        "hvm_year": "high"
       },
-      "basis": "ASML and Nikon official histories/press releases; 2024 model-level shipments."
+      "basis": "ASML and Nikon official histories/press releases; 2024 model-level shipments.",
+      "pilot_year": 2004,
+      "hvm_year": 2007,
+      "data_basis": "verified",
+      "pilot_basis": "ASML first immersion system customer shipments began in 2004 (XT:1250i).",
+      "hvm_basis": "ASML annual report records XT:1900i HVM shipments beginning in 2007."
     },
     {
       "id": "euv_nxe",
       "name": "EUV (NXE)",
       "wavelength_nm": 13.5,
       "numerical_aperture": 0.33,
-      "first_commercial_year": 2013,
-      "first_shipment_note": "Pre-production NXE:3100 shipped in 2010; first production NXE:3300 shipped in 2013.",
+      "first_shipment_note": "Pre-production NXE:3100 pilot shipment in 2010; EUV high-volume manufacturing milestone in 2018.",
       "approx_units_per_year": null,
       "observed_shipments": [
         {
@@ -597,20 +621,25 @@
         280
       ],
       "confidence": {
-        "first_commercial_year": "high",
         "approx_units_per_year": "high",
         "unit_price": "low",
         "wavelength_nm": "high",
-        "numerical_aperture": "high"
+        "numerical_aperture": "high",
+        "pilot_year": "high",
+        "hvm_year": "high"
       },
-      "basis": "ASML official EUV milestone/annual report. Price band is indicative, not an official price list."
+      "basis": "ASML official EUV milestone/annual report. Price band is indicative, not an official price list.",
+      "pilot_year": 2010,
+      "hvm_year": 2018,
+      "data_basis": "verified",
+      "pilot_basis": "NXE:3100 pilot shipment in 2010.",
+      "hvm_basis": "EUV HVM milestone in 2018, per user-supplied verified timeline."
     },
     {
       "id": "high_na_exe",
       "name": "High-NA EUV (EXE)",
       "wavelength_nm": 13.5,
       "numerical_aperture": 0.55,
-      "first_commercial_year": 2023,
       "first_shipment_note": "First EXE:5000 modules were shipped to Intel in December 2023; system integration/installation took place at Intel Oregon in 2024. Intel is the first recipient; do not describe the first delivery as going to ASML or another foundry.",
       "approx_units_per_year": null,
       "observed_shipments": [
@@ -666,13 +695,19 @@
         350
       ],
       "confidence": {
-        "first_commercial_year": "high",
         "approx_units_per_year": "high",
         "unit_price": "low",
         "wavelength_nm": "high",
-        "numerical_aperture": "high"
+        "numerical_aperture": "high",
+        "pilot_year": "high",
+        "hvm_year": "low"
       },
-      "basis": "ASML official High-NA shipment history and 2024/2025 annual reports. Price band indicative only; exact contract prices are confidential."
+      "basis": "ASML official High-NA shipment history and 2024/2025 annual reports. Price band indicative only; exact contract prices are confidential.",
+      "pilot_year": 2023,
+      "hvm_year": null,
+      "data_basis": "verified",
+      "pilot_basis": "ASML confirms first EXE:5000 modules shipped to Intel in December 2023.",
+      "hvm_basis": "HVM not achieved/verified in the supplied timeline; null. 2025–2026 is forecast only."
     }
   ],
   "milestones": [
@@ -712,11 +747,25 @@
       "basis": "Nikon official semiconductor lithography history."
     },
     {
+      "year": 1991,
+      "supplier_id": "asml",
+      "event_zh": "ASML PAS 5000/70 KrF 步進機首批出貨（pilot）。",
+      "confidence": "high",
+      "basis": "User-supplied verified timeline; Perplexity row-by-row report."
+    },
+    {
       "year": 1994,
       "supplier_id": "canon",
       "event_zh": "Canon 推出 FPA-3000i4 i-line stepper，面向 64M DRAM 量產。",
       "confidence": "high",
       "basis": "Canon official industrial IP history."
+    },
+    {
+      "year": 1995,
+      "supplier_id": "nikon",
+      "event_zh": "Nikon NSR-S201A KrF 掃描機正式確認。",
+      "confidence": "high",
+      "basis": "User-supplied verified timeline; Perplexity row-by-row report."
     },
     {
       "year": 1999,
@@ -754,6 +803,13 @@
       "basis": "Nikon official semiconductor lithography history."
     },
     {
+      "year": 2010,
+      "supplier_id": "asml",
+      "event_zh": "NXE:3100 EUV 試產系統首批出貨（pilot）。",
+      "confidence": "high",
+      "basis": "ASML EUV milestone timeline; user-supplied verified timeline."
+    },
+    {
       "year": 2012,
       "supplier_id": "asml",
       "event_zh": "Intel、Samsung、TSMC 參與 ASML 客戶共同投資計畫，支持 EUV 等下一代微影研發。",
@@ -766,6 +822,13 @@
       "event_zh": "首台 NXE:3300 生產型 EUV 系統出貨，EUV 由研發邁向量產導入。",
       "confidence": "high",
       "basis": "ASML official EUV lab-to-fab history."
+    },
+    {
+      "year": 2018,
+      "supplier_id": "asml",
+      "event_zh": "EUV 進入高量產導入（HVM）里程碑。",
+      "confidence": "high",
+      "basis": "User-supplied verified timeline."
     },
     {
       "year": 2019,

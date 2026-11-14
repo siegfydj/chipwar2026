@@ -798,7 +798,7 @@
     {
       "year": 2016,
       "operating_fab_count": null,
-      "capacity_k8eq_wafers_per_month": 1875.0,
+      "capacity_k8eq_wafers_per_month": 1875,
       "capex_usd_b": 10.487,
       "revenue_usd_b": 29.39,
       "confidence": {
@@ -987,7 +987,7 @@
     {
       "year": 2023,
       "operating_fab_count": 12,
-      "capacity_k8eq_wafers_per_month": 3000.0,
+      "capacity_k8eq_wafers_per_month": 3000,
       "capex_usd_b": 30.15,
       "revenue_usd_b": 69.35,
       "confidence": {
@@ -1565,7 +1565,7 @@
       ],
       "water_supply_park_m3_per_day": 569000,
       "tsmc_water_consumption_park_m3_per_day": 68000,
-      "tsmc_water_share_pct": 12.0,
+      "tsmc_water_share_pct": 12,
       "power_constraint": "High dependency on stable grid; TSMC reports grid outages, dips and surges can interrupt production. No site-specific spare-power figure disclosed (待查).",
       "land_constraint": "TSMC disclosed approximately 1,241,998 m² of leased Hsinchu Science Park land across corporate headquarters and fabs in 2023 Form 20-F; expansion also depends on park land availability.",
       "confidence": {
@@ -1647,5 +1647,27 @@
     "https://www.tsmc.com/english/aboutTSMC/company_profile",
     "https://www.computerhistory.org/collections/catalog/102707019",
     "https://investor.tsmc.com/sites/ir/annual-report/2025/2025%20Annual%20Report.E.pdf"
+  ],
+  "wafer_size_milestones": [
+    {
+      "id": "tsmc_customer_300mm_processing",
+      "date": "2000-11",
+      "year": 2000,
+      "company": "TSMC",
+      "event_zh": "開始處理客戶 300mm 晶圓。",
+      "event_en": "Began processing customer 300mm wafers.",
+      "basis": "verified",
+      "basis_note": "User-supplied verified timeline; wafer-size adoption milestone, separate from process-node tool generations."
+    },
+    {
+      "id": "intel_300mm_volume_shipments",
+      "date": "2002",
+      "year": 2002,
+      "company": "Intel",
+      "event_zh": "開始 300mm 晶圓量產出貨。",
+      "event_en": "Began 300mm wafer volume shipments.",
+      "basis": "verified",
+      "basis_note": "User-supplied verified timeline; wafer-size adoption milestone, separate from process-node tool generations."
+    }
   ]
 }

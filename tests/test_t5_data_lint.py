@@ -30,9 +30,15 @@ def test_litho_corrections_and_share_metric_are_explicit():
     doc = json.loads((DATA / "litho.json").read_text(encoding="utf-8"))
     immersion = next(x for x in doc["tool_generations"] if x["id"] == "arf_immersion")
     high_na = next(x for x in doc["tool_generations"] if x["id"] == "high_na_exe")
-    assert immersion["first_commercial_year"] == 2004
+    assert (immersion["pilot_year"], immersion["hvm_year"]) == (2004, 2007)
     assert "XT:1250i" in immersion["first_shipment_note"]
-    assert "Intel" in high_na["first_shipment_note"] and "Oregon" in high_na["first_shipment_note"]
+    assert (high_na["pilot_year"], high_na["hvm_year"]) == (2023, None)
+    krf = next(x for x in doc["tool_generations"] if x["id"] == "krf")
+    euv = next(x for x in doc["tool_generations"] if x["id"] == "euv_nxe")
+    assert (krf["pilot_year"], krf["hvm_year"]) == (1991, None)
+    assert (euv["pilot_year"], euv["hvm_year"]) == (2010, 2018)
+    assert "Intel" in high_na["first_shipment_note"] and "December 2023" in high_na["first_shipment_note"]
+    assert all("first_commercial_year" not in x for x in doc["tool_generations"])
     for supplier in doc["suppliers"]:
         assert all(x["metric"] in {"revenue", "units"} for x in supplier["share_snapshots"])
 

@@ -275,6 +275,14 @@ td.n, th.n { text-align: right }
 .tree-detail-chip { padding: 4px 7px; border: 1px solid var(--line); border-radius: 3px; font-size: 11px; background: var(--panel); }
 .tree-detail-chip.done { border-color: var(--good); }
 .tree-detail-chip.available { border-color: var(--accent); }
+.tree-hardware-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 6px; margin-top: 7px; }
+.tree-hardware-item { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; min-width: 0; padding: 7px; border: 1px solid var(--line); border-radius: 3px; background: var(--panel); }
+.tree-hardware-name { min-width: 0; flex: 1 1 120px; overflow-wrap: anywhere; font-size: 12px; }
+.tree-basis-badge { display: inline-flex; align-items: center; flex: 0 0 auto; border: 1px solid var(--line); border-radius: 999px; padding: 2px 6px; font-size: 10px; line-height: 1.3; white-space: nowrap; }
+.tree-basis-badge.verified { color: var(--good); border-color: color-mix(in srgb, var(--good) 55%, var(--line)); }
+.tree-basis-badge.game_design { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+@media (max-width: 560px) { .tree-hardware-list { grid-template-columns: minmax(0, 1fr); } .tree-hardware-item { align-items: flex-start; } }
+
 @media (max-width: 720px) {
   #dialog[data-kind="tech-detail"] { width: calc(100vw - 20px); }
   .tree-detail-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -537,10 +545,11 @@ textarea { width: 100%; min-height: 120px; font: 11px var(--f-data); background:
 <script src="https://cdn.jsdelivr.net/npm/pyodide@0.26.4/pyodide.js"></script>
 <script>
 "use strict";
-const FILES = ["__init__.py","card_data_lint.py","competitors.py","engine.py","events.py","finance.py","i18n.py","market.py","models.py","negotiation.py","save.py","techtree.py","traits.py","webapi.py","t5_data_lint.py","data/cards.json","data/clients.json","data/committee.json","data/companies.json","data/competitors.json","data/directory.json","data/config.json","data/difficulty.json","data/events_en.json","data/events.json","data/fab_history.json","data/litho.json","data/market_history.json","data/market.json","data/order_battles.json","data/suppliers.json","data/tech_nodes.json","data/tech_tree.json"];
+const FILES = ["__init__.py","card_data_lint.py","competitors.py","engine.py","events.py","finance.py","i18n.py","market.py","models.py","negotiation.py","save.py","techtree.py","traits.py","webapi.py","t5_data_lint.py","tech_hardware_lint.py","data/tech_hardware.json","data/cards.json","data/clients.json","data/committee.json","data/companies.json","data/competitors.json","data/directory.json","data/config.json","data/difficulty.json","data/events_en.json","data/events.json","data/fab_history.json","data/litho.json","data/market_history.json","data/market.json","data/order_battles.json","data/suppliers.json","data/tech_nodes.json","data/tech_tree.json"];
 const AUTOSAVE = "chipwar.autosave.v1";
 let api = null, S = null, busy = false;
 let DIRECTORY = [], DIRECTORY_FILTER = "all";
+let TECH_HARDWARE = null;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = (n, d = 1) => (n ?? 0).toLocaleString("zh-TW", { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -980,6 +989,7 @@ async function boot() {
       }
     }
     DIRECTORY = JSON.parse(files["data/directory.json"]);
+    TECH_HARDWARE = JSON.parse(files["data/tech_hardware.json"]);
     py.FS.mkdirTree("/home/pyodide/chipwar/data");
     for (const [p, text] of Object.entries(files)) py.FS.writeFile("/home/pyodide/chipwar/" + p, text);
     py.runPython("import sys\nsys.path.insert(0, '/home/pyodide')");
@@ -1453,9 +1463,23 @@ function showTechDetails(id) {
   const progress = tech.status === "available"
     ? '<div class="tree-detail-stat"><small>' + T("研發進度", "Research progress") + '</small><b>' + fmt(tech.progress, 1) + ' / ' + fmt(tech.cost, 1) + ' ' + T("億", "NT$100M") + '</b></div>' : "";
   const year = '<div class="tree-detail-stat"><small>' + T("歷史導入年代", "Historical introduction") + '</small><b>' + tech.year + '</b></div>';
-  const equipment = tech.kind === "litho"
-    ? '<p class="muted small">' + T("設備脈絡：此類技術由微影曝光設備實現；ASML 是重要供應商之一。實際設備世代依技術年代而異。",
-      "Equipment context: this technology is implemented with lithography scanners; ASML is one of the major suppliers. Specific scanner generations depend on the technology era.") + '</p>' : "";
+  const hardwareTech = (TECH_HARDWARE && TECH_HARDWARE.techs || []).find(row => row.id === tech.id);
+  const metaRows = [...(TECH_HARDWARE && TECH_HARDWARE.equipment_items || []), ...(TECH_HARDWARE && TECH_HARDWARE.software_items || []), ...(TECH_HARDWARE && TECH_HARDWARE.material_records || [])];
+  const metaById = Object.fromEntries(metaRows.map(row => [row.id, row]));
+  const basisBadge = basis => '<span class="tree-basis-badge ' + basis + '">' + (basis === "verified" ? T("歷史", "History") : T("遊戲設計", "Game design")) + '</span>';
+  const renderDependency = id => {
+    const item = metaById[id], label = item ? (S.lang === "en" ? item.name_en : item.name_zh) : id;
+    const basis = item && item.basis === "verified" ? "verified" : "game_design";
+    return '<div class="tree-hardware-item"><span class="tree-hardware-name">' + esc(label) + '</span>' + basisBadge(basis) + '</div>';
+  };
+  const dependencyGroup = (title, ids) => ids && ids.length ? '<section><b>' + title + '</b><div class="tree-hardware-list">' + ids.map(renderDependency).join("") + '</div></section>' : "";
+  const lithoGeneration = hardwareTech && hardwareTech.litho_generation ? (TECH_HARDWARE.litho_generations || []).find(row => row.id === hardwareTech.litho_generation) : null;
+  const lithoHtml = lithoGeneration
+    ? '<section><b>' + T("微影世代", "Lithography generation") + '</b><div class="tree-hardware-list"><div class="tree-hardware-item"><span class="tree-hardware-name">' +
+      esc(lithoGeneration.id) + ' · ' + esc(String(lithoGeneration.pilot_year ?? "—")) + ' / ' + esc(String(lithoGeneration.hvm_year ?? T("未確認", "Unconfirmed"))) +
+      '</span>' + basisBadge("verified") + '</div></div></section>' : "";
+  const equipment = hardwareTech ? lithoHtml + dependencyGroup(T("設備", "Equipment"), hardwareTech.tools || []) +
+    dependencyGroup(T("軟體", "Software"), hardwareTech.software || []) + dependencyGroup(T("材料", "Materials"), hardwareTech.materials || []) : "";
   openModal("tech-detail", '<h2><span class="eyebrow">' + esc(kind) + ' · ' + status + '</span>' + esc(tech.name) + '</h2>'
     + '<div class="body tree-detail-body"><p class="tree-detail-desc">' + esc(tech.desc || T("目前沒有補充說明。", "No additional description available.")) + '</p>'
     + '<div class="tree-detail-stats">' + year + cost + progress
