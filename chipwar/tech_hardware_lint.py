@@ -16,6 +16,16 @@ def lint_tech_hardware(data_dir: Path | str | None = None) -> tuple[list[str], l
             errors.append(f"{name}: cannot read valid JSON ({exc})"); return None
     doc, tree, litho = read_json("tech_hardware.json"), read_json("tech_tree.json"), read_json("litho.json")
     if not isinstance(doc, dict) or not isinstance(tree, list) or not isinstance(litho, dict): return errors, warnings
+    rule = doc.get("rule", {})
+    if not isinstance(rule, dict):
+        errors.append("rule: expected an object"); rule = {}
+    if not isinstance(rule.get("phase_b_enabled", False), bool): errors.append("rule.phase_b_enabled must be boolean")
+    parallel = rule.get("max_parallel_projects", 2)
+    if isinstance(parallel, bool) or not isinstance(parallel, int) or parallel < 1:
+        errors.append("rule.max_parallel_projects must be a positive integer")
+    fraction = rule.get("predevelopment_start_fraction", 0.6)
+    if isinstance(fraction, bool) or not isinstance(fraction, (int, float)) or not 0 < fraction <= 1:
+        errors.append("rule.predevelopment_start_fraction must be between 0 and 1")
     tree_by_id = {r.get("id"): r for r in tree if isinstance(r, dict)}
     litho_rows = litho.get("tool_generations", []); litho_by_id = {r.get("id"): r for r in litho_rows if isinstance(r, dict)}
     registries = {}

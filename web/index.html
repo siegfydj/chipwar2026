@@ -1432,14 +1432,15 @@ function rdPanel(c) {
   if (!list.some(t => t.id === RD_TARGET)) RD_TARGET = R.suggested || list[0].id;
   const t = list.find(x => x.id === RD_TARGET);
   const left = Math.max(0, t.cost - t.progress);
-  return `<div class="rdlist" role="radiogroup" aria-label="${T("研發目標", "Research target")}">${list.map(x => `
+  const investLimit = Math.max(0, Math.min(c.cash, left, t.quarter_budget ?? left));
+  return `<p class="muted small">${T("並行專案：", "Concurrent projects:")} ${R.project_count}/${R.project_limit}. ${T("每項科技每季投入受最短研發季數限制；各前置完成或達 60% 即可預研，但全部前置完成才能結案。", "Each project has a quarterly progress cap based on its minimum R&D quarters. Predevelopment starts when every prerequisite is complete or at least 60% complete; completion waits for all prerequisites.")}</p><div class="rdlist" role="radiogroup" aria-label="${T("研發目標", "Research target")}">${list.map(x => `
       <button class="rdopt ${x.id === RD_TARGET ? "sel" : ""}" data-target="${esc(x.id)}" role="radio" aria-checked="${x.id === RD_TARGET}">
-        <span class="hd"><b>${esc(x.name)}</b> <span class="pill">${KIND[x.kind] || x.kind}</span>${x.id === R.suggested ? ` <span class="pill sug">${T("建議", "Suggested")}</span>` : ""}</span>
+        <span class="hd"><b>${esc(x.name)}</b> <span class="pill">${KIND[x.kind] || x.kind}</span>${x.predevelopment ? ` <span class="pill">${T("預研", "Predevelopment")}</span>` : ""}${x.project_active ? ` <span class="pill">${T("進行中", "Active")}</span>` : ""}${x.id === R.suggested ? ` <span class="pill sug">${T("建議", "Suggested")}</span>` : ""}</span>
         <span class="mbar" title="${fmt(x.progress)} / ${fmt(x.cost)} ${T("億", "NT$100M")}"><i data-rd-tech="${esc(x.id)}" style="transform:scaleX(${Math.max(0, Math.min(1, x.progress / x.cost))})"></i></span>
-        <small class="muted">${fmt(x.cost, 0)} ${T("億", "NT$100M")} · ${T("史實", "Historical")} ${x.year}${x.year > S.year ? T("（超前，成本加成）", " (ahead of history; cost premium)") : ""}${effText(x.effect) ? " · " + effText(x.effect) : ""}</small>
+        <small class="muted">${fmt(x.cost, 0)} ${T("億", "NT$100M")} · ${T("最短", "Minimum")} ${x.min_rd_quarters} ${T("季", "quarters")} · ${T("剩餘約", "About")} ${x.remaining_quarters} ${T("季", "quarters")} · ${T("本季可投入", "Quarter cap")} ${fmt(x.quarter_budget, 1)} ${T("億", "NT$100M")} · ${T("史實", "Historical")} ${x.year}${x.year > S.year ? T("（超前，成本加成）", " (ahead of history; cost premium)") : ""}${effText(x.effect) ? " · " + effText(x.effect) : ""}</small>
       </button>`).join("")}</div>
-    <div class="row"><label for="rd-amt">${T("投入", "Invest")}</label><input type="number" id="rd-amt" min="1" step="10" value="${Math.max(1, Math.round(Math.min(c.cash, left)))}"> ${T("億", "NT$100M")}
-      <button id="btn-rd">${T("研發", "Research")} ${esc(t.name)}</button></div>
+    <div class="row"><label for="rd-amt">${T("投入", "Invest")}</label><input type="number" id="rd-amt" min="0.1" max="${investLimit}" step="0.1" value="${Math.max(0.1, Math.round(investLimit * 10) / 10)}"> ${T("億", "NT$100M")}
+      <button id="btn-rd" ${investLimit <= 1e-6 ? "disabled" : ""}>${T("研發", "Research")} ${esc(t.name)}</button></div>
     <p class="muted small">${T("下一個製程：", "Next process node:")} ${esc(R.next_node || "—")}. ${T("製程需要先完成前置技術，打開「科技樹」查看全貌。", "Complete prerequisite technologies first. Open the Technology Tree to view all dependencies.")}</p>`;
 }
 
@@ -1447,7 +1448,7 @@ function showTechDetails(id) {
   const tech = (S.techs || []).find(t => !t.hidden && t.id === id);
   if (!tech) return;
   const status = tech.status === "done" ? T("已完成", "Completed")
-    : tech.status === "available" ? T("可研發", "Researchable")
+    : tech.status === "available" ? (tech.predevelopment ? T("可預研（前置進行中）", "Predevelopment (prerequisites in progress)") : T("可研發", "Researchable"))
     : T("已揭露・前置技術未完成", "Revealed · prerequisites pending");
   const kind = ({ milestone: T("公司里程碑", "Company milestone"), node: T("製程節點", "Process node"),
     process: T("製程技術", "Process technology"), litho: T("微影技術", "Lithography"),
@@ -1461,7 +1462,7 @@ function showTechDetails(id) {
   const cost = tech.status === "available" && tech.cost != null
     ? '<div class="tree-detail-stat"><small>' + T("研發成本", "R&D cost") + '</small><b>' + fmt(tech.cost, 1) + ' ' + T("億", "NT$100M") + '</b></div>' : "";
   const progress = tech.status === "available"
-    ? '<div class="tree-detail-stat"><small>' + T("研發進度", "Research progress") + '</small><b>' + fmt(tech.progress, 1) + ' / ' + fmt(tech.cost, 1) + ' ' + T("億", "NT$100M") + '</b></div>' : "";
+    ? '<div class="tree-detail-stat"><small>' + T("研發進度／剩餘季數", "R&D progress / quarters left") + '</small><b>' + fmt(tech.progress, 1) + ' / ' + fmt(tech.cost, 1) + ' ' + T("億", "NT$100M") + ' · ' + tech.remaining_quarters + ' ' + T("季", "quarters") + '</b></div>' : "";
   const year = '<div class="tree-detail-stat"><small>' + T("歷史導入年代", "Historical introduction") + '</small><b>' + tech.year + '</b></div>';
   const hardwareTech = (TECH_HARDWARE && TECH_HARDWARE.techs || []).find(row => row.id === tech.id);
   const metaRows = [...(TECH_HARDWARE && TECH_HARDWARE.equipment_items || []), ...(TECH_HARDWARE && TECH_HARDWARE.software_items || []), ...(TECH_HARDWARE && TECH_HARDWARE.material_records || [])];
@@ -1535,7 +1536,7 @@ function showTree() {
       positions[t.id] = { x: x, y: y + 38 };
       const symbol = t.status === "done" ? "✓ " : t.status === "available" ? "◆ " : "◇ ";
       const stateText = t.status === "done" ? T("已完成", "Completed")
-        : t.status === "available" ? T("可研發", "Researchable") : T("前置未齊", "Prerequisites pending");
+        : t.status === "available" ? (t.predevelopment ? T("可預研", "Predevelopment") : T("可研發", "Researchable")) : T("前置未齊", "Prerequisites pending");
       const unmet = t.status === "locked"
         ? t.requires.filter(r => by[r] && by[r].status !== "done").map(r => by[r].name).join(S.lang === "en" ? ", " : "、")
         : "";

@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import math
 from typing import Optional
 
 from . import competitors as comp
@@ -85,12 +86,22 @@ def state() -> dict:
             techs.append({"hidden": True, "kind": t["kind"]})
             continue
         status = "done" if tid in done else "available" if tid in avail else "locked"
+        rd_cost = g.tech_cost(tid) if status == "available" else None
+        rd_progress = co.rd_progress.get(tid, 0.0)
+        rd_meta = g.rd_tech_data.get(tid, {})
+        rd_limit = g.research_progress_limit(tid) if status == "available" else 0.0
+        rd_left = max(0.0, (rd_cost or 0.0) - rd_progress)
+        predevelopment = status == "available" and any(req not in done for req in t["requires"])
         visible_requires = [req for req in t["requires"] if req in reveal]
         techs.append({"id": tid, "name": t.get("name_en", tid) if g.lang == "en" else t["name_zh"], "name_en": t.get("name_en", tid), "kind": t["kind"],
                       "year": t["year"], "requires": visible_requires, "status": status,
                       "effect": t.get("effect", {}), "desc": t.get("desc_en", t.get("desc_zh", "")) if g.lang == "en" else t.get("desc_zh", ""),
-                      "cost": _r(g.tech_cost(tid), 1) if status == "available" else None,
-                      "progress": _r(co.rd_progress.get(tid, 0.0), 1)})
+                      "cost": _r(rd_cost, 1) if rd_cost is not None else None,
+                      "progress": _r(rd_progress, 1), "predevelopment": predevelopment,
+                      "project_active": tid in co.rd_progress,
+                      "min_rd_quarters": rd_meta.get("min_rd_quarters"),
+                      "remaining_quarters": math.ceil(rd_left / rd_limit) if rd_limit > 1e-9 else 0,
+                      "quarter_budget": _r(g.research_budget_limit(tid), 2) if status == "available" else 0})
     f = g.cfg["finance"]
     recent = [h["net_income"] for h in g.history[-4:]]
     cooldown = 0
@@ -137,6 +148,8 @@ def state() -> dict:
                    for i, o in enumerate(g.offers)],
         "techs": techs,
         "research": {"suggested": sug, "next_node": g.next_research_node(),
+                     "phase_b_enabled": g.rd_phase_b_enabled,
+                     "project_count": len(co.rd_progress), "project_limit": g.research_project_limit(),
                      "targets": [t for t in techs if t.get("status") == "available"]},
         "build": {"node": best, "cost": _r(g.fab_cost(best), 1),
                   "quarters": g.tech_tree[best].build_quarters,

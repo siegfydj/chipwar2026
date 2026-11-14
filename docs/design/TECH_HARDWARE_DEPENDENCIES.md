@@ -87,3 +87,15 @@
 - The uploaded Perplexity 24-class report contains source references but no explicit row-by-row correct/wrong/not-found verdict labels. Non-lithography equipment, software and material records therefore use generic game-design names, without real vendor/model claims. Their pilot/HVM years are gameplay availability estimates derived from the earliest dependent tech-tree year (pilot 2 years before; HVM 1 year after), not historical claims.
 - 300mm wafer adoption is recorded separately in `fab_history.json`: TSMC customer 300mm wafer processing began in November 2000; Intel 300mm volume shipments began in 2002. These are wafer-size adoption milestones, not lithography or process-node tool-generation dates.
 - The technology detail modal displays bilingual History / Game design badges for dependency items. Only revealed technologies are rendered; fog-of-war information remains hidden.
+
+
+## 10. Phase B implementation contract
+
+- Phase B is controlled by `tech_hardware.json` → `rule.phase_b_enabled`; when false, the legacy instant-research path remains available.
+- The initial per-tech `min_rd_quarters` values already present in the Phase A dataset are used unchanged. Each quarter's maximum **effective progress** for a project is `current tech cost / min_rd_quarters`; the existing `rd_speed` bonus applies to effective progress but cannot exceed that cap.
+- The default concurrent-project limit is 2. The future T10 research-skill extension is not fabricated or activated before T10 exists.
+- Predevelopment may start when each prerequisite is either researched or has reached at least 60% of its current R&D cost. A project can reach 100% progress while waiting, but cannot unlock until all prerequisites are researched.
+- Quarterly per-project cap usage is saved, so saving/reloading mid-quarter cannot reset the cap. Existing save versions remain loadable; new saves use version 5.
+- The competent bot allocates its R&D budget across active projects and available slots so the second slot is exercised during balance testing.
+- No lithography procurement, equipment inventory, hardware gating, yield-maturity penalty, EDA delay, or material shortage is included; those remain later phases.
+- Phase B balance acceptance uses the targets in §6, paired seeds, ordinary difficulty, 50 runs per company. A failed target is a hard stop: preserve output and do not tune any balance values without the user's further instruction.

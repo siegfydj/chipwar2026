@@ -54,3 +54,20 @@ def test_pending_event_survives_save():
     assert g2.pending_event and g2.pending_event["id"] == eid
     g2.resolve_event(len(g2.pending_event["choices"]) - 1)
     assert g2.pending_event is None
+
+
+
+def test_phase_b_quarterly_research_cap_survives_save_load():
+    g = SemiconductorEngine(seed=19)
+    g.event_defs = []
+    g.pending_event = None
+    g.player.cash = 1000
+    g.research(1000, "twin_well_cmos")
+    g2 = from_dict(json.loads(json.dumps(to_dict(g))))
+    assert g2._q_rd_by_tech == g._q_rd_by_tech
+    from chipwar import ActionError
+    try:
+        g2.research(1000, "twin_well_cmos")
+        assert False, "saved quarterly cap should prevent a second investment"
+    except ActionError as exc:
+        assert "投入上限" in str(exc)
