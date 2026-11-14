@@ -217,15 +217,21 @@ def lint_litho(data_dir: Path = DATA) -> List[str]:
     if len(gen_ids) != len(set(gen_ids)) or not gen_ids:
         errors.append("litho.json: tool generation ids must be unique and non-empty")
     for gen in doc.get("tool_generations", []):
-        for k in ("name", "wavelength_nm", "first_shipment_note", "unit_price_usd_m_range", "confidence", "basis"):
+        for k in ("name", "wavelength_nm", "pilot_year", "hvm_year", "first_shipment_note", "unit_price_usd_m_range", "confidence", "basis"):
             if k not in gen:
                 errors.append(f"litho.json {gen.get('id')}: missing {k}")
-        if gen.get("first_commercial_year") is not None and not 1970 <= gen["first_commercial_year"] <= 2030:
-            errors.append(f"litho.json {gen.get('id')}: invalid first_commercial_year")
+        if "first_commercial_year" in gen:
+            errors.append(f"litho.json {gen.get('id')}: deprecated first_commercial_year; use pilot_year/hvm_year")
+        for year_key in ("pilot_year", "hvm_year"):
+            year_value = gen.get(year_key)
+            if year_value is not None and (not isinstance(year_value, int) or isinstance(year_value, bool) or not 1970 <= year_value <= 2030):
+                errors.append(f"litho.json {gen.get('id')}: invalid {year_key}")
+        if gen.get("pilot_year") is not None and gen.get("hvm_year") is not None and gen["hvm_year"] < gen["pilot_year"]:
+            errors.append(f"litho.json {gen.get('id')}: hvm_year cannot be earlier than pilot_year")
         price = gen.get("unit_price_usd_m_range")
         if not (isinstance(price, list) and len(price) == 2 and all(_is_number(x) for x in price) and price[0] <= price[1]):
             errors.append(f"litho.json {gen.get('id')}: invalid unit price range")
-        for key in ("first_commercial_year", "approx_units_per_year", "unit_price", "wavelength_nm", "numerical_aperture"):
+        for key in ("pilot_year", "hvm_year", "approx_units_per_year", "unit_price", "wavelength_nm", "numerical_aperture"):
             _confidence(gen.get("confidence", {}).get(key), f"litho.json {gen.get('id')}.{key}", errors)
         for observation in gen.get("observed_shipments", []):
             year = observation.get("year", "?")

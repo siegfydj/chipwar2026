@@ -258,9 +258,10 @@
         "pilot_year": "med",
         "hvm_year": "low"
       },
-      "basis": "verified",
+      "basis": "Nikon official history and Canon industrial lithography history; price/shipment volume are not publicly disclosed as a consistent series.",
       "pilot_year": 1980,
       "hvm_year": null,
+      "data_basis": "verified",
       "pilot_basis": "Nikon official history records NSR-1010G shipment in 1980.",
       "hvm_basis": "No generation-wide HVM year supplied; null."
     },
@@ -331,9 +332,10 @@
         "pilot_year": "high",
         "hvm_year": "low"
       },
-      "basis": "verified",
+      "basis": "Nikon and Canon official histories; 2024 model-level shipment compilation; pricing is an indicative range only.",
       "pilot_year": 1984,
       "hvm_year": null,
+      "data_basis": "verified",
       "pilot_basis": "Nikon official history records the first i-line stepper in 1984.",
       "hvm_basis": "No generation-wide HVM year supplied; null."
     },
@@ -404,9 +406,10 @@
         "pilot_year": "high",
         "hvm_year": "low"
       },
-      "basis": "verified",
+      "basis": "ASML official 2000 press release identifies its industry-first high-volume KrF lithography scanner and first shipment schedule.",
       "pilot_year": 1991,
       "hvm_year": null,
+      "data_basis": "verified",
       "pilot_basis": "ASML PAS 5000/70 KrF pilot in 1991; Nikon NSR-S201A scanner confirmed in 1995. PAS 5500/750E in 2000 was volume-optimised, not the first shipment.",
       "hvm_basis": "No verified KrF HVM year supplied; null with lint warning. 2000 refers to PAS 5500/750E volume optimisation, not first shipment."
     },
@@ -477,9 +480,10 @@
         "pilot_year": "high",
         "hvm_year": "low"
       },
-      "basis": "verified",
+      "basis": "Nikon official history; 2024 model-level shipment compilation; pricing is indicative only.",
       "pilot_year": 1999,
       "hvm_year": null,
+      "data_basis": "verified",
       "pilot_basis": "Nikon official history records NSR-S302A dry ArF scanner in 1999.",
       "hvm_basis": "No generation-wide HVM year supplied; null."
     },
@@ -550,9 +554,10 @@
         "pilot_year": "high",
         "hvm_year": "high"
       },
-      "basis": "verified",
+      "basis": "ASML and Nikon official histories/press releases; 2024 model-level shipments.",
       "pilot_year": 2004,
       "hvm_year": 2007,
+      "data_basis": "verified",
       "pilot_basis": "ASML first immersion system customer shipments began in 2004 (XT:1250i).",
       "hvm_basis": "ASML annual report records XT:1900i HVM shipments beginning in 2007."
     },
@@ -623,9 +628,10 @@
         "pilot_year": "high",
         "hvm_year": "high"
       },
-      "basis": "verified",
+      "basis": "ASML official EUV milestone/annual report. Price band is indicative, not an official price list.",
       "pilot_year": 2010,
       "hvm_year": 2018,
+      "data_basis": "verified",
       "pilot_basis": "NXE:3100 pilot shipment in 2010.",
       "hvm_basis": "EUV HVM milestone in 2018, per user-supplied verified timeline."
     },
@@ -696,9 +702,10 @@
         "pilot_year": "high",
         "hvm_year": "low"
       },
-      "basis": "verified",
+      "basis": "ASML official High-NA shipment history and 2024/2025 annual reports. Price band indicative only; exact contract prices are confidential.",
       "pilot_year": 2023,
       "hvm_year": null,
+      "data_basis": "verified",
       "pilot_basis": "ASML confirms first EXE:5000 modules shipped to Intel in December 2023.",
       "hvm_basis": "HVM not achieved/verified in the supplied timeline; null. 2025–2026 is forecast only."
     }
