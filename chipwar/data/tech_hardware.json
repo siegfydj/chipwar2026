@@ -1,0 +1,878 @@
+{
+  "schema_version": 1,
+  "status": "phase_a_reviewed_partial",
+  "description": "Technology-to-hardware/software/material dependency reference. Design estimates are not historical facts; lithography years are only populated where supported by the user's verified audit.",
+  "rule": {
+    "predevelopment_start_fraction": 0.6,
+    "note": "a tech may start R&D when every prerequisite is done or >= this fraction complete, but cannot complete before all prerequisites are done"
+  },
+  "equipment_classes": [
+    "amhs_foup",
+    "cmp",
+    "deposition_ald",
+    "deposition_cvd",
+    "deposition_pvd",
+    "electroplating",
+    "epitaxy",
+    "epitaxy_superlattice",
+    "etch",
+    "etch_high_aspect",
+    "etch_selective",
+    "euv_mask_inspection",
+    "facility_cleanroom",
+    "hybrid_bonding",
+    "implant_anneal",
+    "metrology_adv",
+    "metrology_basic",
+    "packaging_assembly_t1",
+    "packaging_assembly_t3",
+    "tsv_etch_fill",
+    "wafer_150mm_tools",
+    "wafer_200mm_tools",
+    "wafer_300mm_tools",
+    "wafer_bonding_thinning"
+  ],
+  "software_tiers": [
+    "eda_backside_pdn",
+    "eda_decomposition",
+    "eda_dfm_opc",
+    "eda_drc_lvs",
+    "eda_euv_opc",
+    "eda_layout_basic",
+    "eda_opc_basic",
+    "eda_package_codesign"
+  ],
+  "material_items": [
+    "cmp_slurry",
+    "cu_barrier_slurry",
+    "euv_mask_blank",
+    "euv_pellicle",
+    "euv_resist",
+    "high_k_precursor",
+    "interposer",
+    "low_k_precursor",
+    "photomask_basic",
+    "rdl_materials",
+    "resist_arf",
+    "resist_arf_immersion",
+    "resist_g_line",
+    "resist_i_line",
+    "resist_krf",
+    "ulk_precursor",
+    "wafer_150mm",
+    "wafer_200mm",
+    "wafer_300mm"
+  ],
+  "litho_generations": [
+    {
+      "id": "g_line",
+      "pilot_year": null,
+      "hvm_year": null,
+      "lead_time_quarters_design_value": 2,
+      "pilot_basis": "No g-line pilot year was included in the user's verified audit table; intentionally null pending a source-backed review.",
+      "hvm_basis": "No exact g-line HVM year was included in the user's verified audit table; intentionally null.",
+      "source_urls": []
+    },
+    {
+      "id": "i_line",
+      "pilot_year": null,
+      "hvm_year": null,
+      "lead_time_quarters_design_value": 2,
+      "pilot_basis": "No i-line pilot year was included in the user's verified audit table; intentionally null pending a source-backed review.",
+      "hvm_basis": "The 1994 Canon product milestone is not a general generation-wide HVM year; intentionally null.",
+      "source_urls": []
+    },
+    {
+      "id": "krf",
+      "pilot_year": 1991,
+      "hvm_year": null,
+      "lead_time_quarters_design_value": 3,
+      "pilot_basis": "ASML's official PAS 5500 history identifies the platform's first shipment to IBM in 1991. The user's audit identifies PAS 5000/70 as the KrF stepper, while noting that the exact model-to-platform correspondence still needs the original release; record 1991 as the platform-level pilot, not a fully verified model-specific shipment.",
+      "hvm_basis": "The user's audit only bounds KrF HVM to the late 1990s–early 2000s and does not establish one defensible year; intentionally null.",
+      "source_urls": [
+        "https://www.asml.com/en/company/stories/2021/three-decades-of-pas-5500"
+      ]
+    },
+    {
+      "id": "arf_dry",
+      "pilot_year": null,
+      "hvm_year": null,
+      "lead_time_quarters_design_value": 3,
+      "pilot_basis": "The user's verified audit did not establish an official model-specific first-shipment year for ArF dry; intentionally null.",
+      "hvm_basis": "No source-backed generation-wide HVM year was supplied; intentionally null.",
+      "source_urls": []
+    },
+    {
+      "id": "arf_immersion",
+      "pilot_year": 2004,
+      "hvm_year": 2007,
+      "lead_time_quarters_design_value": 4,
+      "pilot_basis": "ASML states that its first immersion systems shipped to customers in 2004; the corrected early model is TWINSCAN XT:1250i.",
+      "hvm_basis": "ASML's 2008 annual report documents the start of high-volume production shipments for XT:1900i in 2007; this is distinct from the first immersion shipment.",
+      "source_urls": [
+        "https://www.asml.com/en/company/stories/2021/twinscan-20-years-innovation",
+        "https://www.asml.com/en/company/about-asml/history",
+        "https://media.asml.com/asmlnetherlaaea-asmlcom-prd-5369/media/project/asmlcom/asmlcom/asml/files/investors/financial-results/a-results/2008/asml-annual-report-form-20f-2008.pdf"
+      ]
+    },
+    {
+      "id": "euv_nxe",
+      "pilot_year": null,
+      "hvm_year": null,
+      "lead_time_quarters_design_value": 8,
+      "pilot_basis": "The user's audit explicitly leaves the NXE first-system shipment for additional primary-source verification; intentionally null rather than importing an unverified year from the draft.",
+      "hvm_basis": "The user's audit does not provide a verified customer HVM year for EUV 0.33 NA; intentionally null.",
+      "source_urls": []
+    },
+    {
+      "id": "high_na_exe",
+      "pilot_year": 2023,
+      "hvm_year": null,
+      "lead_time_quarters_design_value": 10,
+      "pilot_basis": "ASML confirms the first TWINSCAN EXE:5000 High-NA EUV system modules shipped to Intel in December 2023; 2024 was customer-site installation/integration, not first shipment.",
+      "hvm_basis": "ASML's 2025–2026 HVM timing is a forecast, not an achieved milestone; hvm_year remains null.",
+      "hvm_outlook": "ASML forecast 2025–2026 HVM introduction; projection only, not a verified achieved HVM year.",
+      "source_urls": [
+        "https://www.asml.com/en/company/stories/2024/5-things-high-na-euv",
+        "https://www.asml.com/en/products/euv-lithography-systems/twinscan-exe-5000"
+      ]
+    }
+  ],
+  "review_notes": [
+    "The user's audit found that the source appendix is a generation-architecture draft, not a fully verified historical database. Do not infer dates or exact model names where the audit reports insufficient evidence.",
+    "KrF pilot_year 1991 is recorded at ASML PAS 5500 platform level; the exact PAS 5000/70 model association remains qualified in pilot_basis. KrF HVM has no single verified year and remains null.",
+    "ArF immersion separates first customer shipment (2004, XT:1250i) from HVM shipments (2007, XT:1900i).",
+    "High-NA EXE pilot_year is 2023. The 2025–2026 HVM outlook is a forecast only and is not stored as hvm_year.",
+    "The 300mm wafer-fab production start must be represented separately from 90/65nm tool generations. techs[].game_year for wafer_12inch remains the existing gameplay chronology, not a claim that 300mm HVM began in that year."
+  ],
+  "techs": [
+    {
+      "id": "cleanroom",
+      "kind": "milestone",
+      "game_year": 1987,
+      "litho_generation": null,
+      "tools": [
+        "facility_cleanroom"
+      ],
+      "software": [],
+      "materials": [],
+      "min_rd_quarters": 2
+    },
+    {
+      "id": "wafer_6inch",
+      "kind": "wafer",
+      "game_year": 1987,
+      "litho_generation": null,
+      "tools": [
+        "wafer_150mm_tools"
+      ],
+      "software": [],
+      "materials": [
+        "wafer_150mm"
+      ],
+      "min_rd_quarters": 2
+    },
+    {
+      "id": "first_tapeout",
+      "kind": "milestone",
+      "game_year": 1987,
+      "litho_generation": null,
+      "tools": [],
+      "software": [
+        "eda_layout_basic"
+      ],
+      "materials": [
+        "photomask_basic"
+      ],
+      "min_rd_quarters": 2
+    },
+    {
+      "id": "2um",
+      "kind": "node",
+      "game_year": 1987,
+      "litho_generation": "g_line",
+      "tools": [
+        "implant_anneal"
+      ],
+      "software": [
+        "eda_layout_basic"
+      ],
+      "materials": [
+        "resist_g_line"
+      ],
+      "min_rd_quarters": 4
+    },
+    {
+      "id": "twin_well_cmos",
+      "kind": "process",
+      "game_year": 1988,
+      "litho_generation": null,
+      "tools": [
+        "implant_anneal"
+      ],
+      "software": [],
+      "materials": [],
+      "min_rd_quarters": 2
+    },
+    {
+      "id": "quality_cert",
+      "kind": "milestone",
+      "game_year": 1989,
+      "litho_generation": null,
+      "tools": [
+        "metrology_basic"
+      ],
+      "software": [],
+      "materials": [],
+      "min_rd_quarters": 2
+    },
+    {
+      "id": "locos_sti",
+      "kind": "process",
+      "game_year": 1989,
+      "litho_generation": null,
+      "tools": [
+        "etch",
+        "deposition_cvd"
+      ],
+      "software": [],
+      "materials": [],
+      "min_rd_quarters": 2
+    },
+    {
+      "id": "1.5um",
+      "kind": "node",
+      "game_year": 1989,
+      "litho_generation": "i_line",
+      "tools": [
+        "etch"
+      ],
+      "software": [
+        "eda_layout_basic"
+      ],
+      "materials": [
+        "resist_i_line"
+      ],
+      "min_rd_quarters": 4
+    },
+    {
+      "id": "wafer_8inch",
+      "kind": "wafer",
+      "game_year": 1991,
+      "litho_generation": null,
+      "tools": [
+        "wafer_200mm_tools"
+      ],
+      "software": [],
+      "materials": [
+        "wafer_200mm"
+      ],
+      "min_rd_quarters": 2
+    },
+    {
+      "id": "tungsten_plug",
+      "kind": "process",
+      "game_year": 1991,
+      "litho_generation": null,
+      "tools": [
+        "deposition_cvd"
+      ],
+      "software": [],
+      "materials": [],
+      "min_rd_quarters": 2
+    },
+    {
+      "id": "1um",
+      "kind": "node",
+      "game_year": 1991,
+      "litho_generation": "i_line",
+      "tools": [
+        "etch"
+      ],
+      "software": [
+        "eda_layout_basic"
+      ],
+      "materials": [
+        "resist_i_line"
+      ],
+      "min_rd_quarters": 4
+    },
+    {
+      "id": "cmp_tech",
+      "kind": "process",
+      "game_year": 1993,
+      "litho_generation": null,
+      "tools": [
+        "cmp"
+      ],
+      "software": [],
+      "materials": [
+        "cmp_slurry"
+      ],
+      "min_rd_quarters": 2
+    },
+    {
+      "id": "0.8um",
+      "kind": "node",
+      "game_year": 1993,
+      "litho_generation": "i_line",
+      "tools": [
+        "etch",
+        "cmp"
+      ],
+      "software": [
+        "eda_layout_basic"
+      ],
+      "materials": [
+        "resist_i_line"
+      ],
+      "min_rd_quarters": 4
+    },
+    {
+      "id": "i_line_litho",
+      "kind": "litho",
+      "game_year": 1994,
+      "litho_generation": "i_line",
+      "tools": [],
+      "software": [],
+      "materials": [
+        "resist_i_line"
+      ],
+      "min_rd_quarters": 3
+    },
+    {
+      "id": "0.5um",
+      "kind": "node",
+      "game_year": 1995,
+      "litho_generation": "i_line",
+      "tools": [
+        "etch",
+        "cmp"
+      ],
+      "software": [
+        "eda_drc_lvs"
+      ],
+      "materials": [
+        "resist_i_line"
+      ],
+      "min_rd_quarters": 5
+    },
+    {
+      "id": "krf_litho",
+      "kind": "litho",
+      "game_year": 1996,
+      "litho_generation": "krf",
+      "tools": [],
+      "software": [],
+      "materials": [
+        "resist_krf"
+      ],
+      "min_rd_quarters": 4
+    },
+    {
+      "id": "0.35um",
+      "kind": "node",
+      "game_year": 1997,
+      "litho_generation": "krf",
+      "tools": [
+        "etch",
+        "cmp"
+      ],
+      "software": [
+        "eda_drc_lvs"
+      ],
+      "materials": [
+        "resist_krf"
+      ],
+      "min_rd_quarters": 5
+    },
+    {
+      "id": "salicide_tech",
+      "kind": "process",
+      "game_year": 1998,
+      "litho_generation": null,
+      "tools": [
+        "deposition_pvd",
+        "implant_anneal"
+      ],
+      "software": [],
+      "materials": [],
+      "min_rd_quarters": 3
+    },
+    {
+      "id": "0.25um",
+      "kind": "node",
+      "game_year": 1998,
+      "litho_generation": "krf",
+      "tools": [
+        "etch",
+        "cmp"
+      ],
+      "software": [
+        "eda_drc_lvs"
+      ],
+      "materials": [
+        "resist_krf"
+      ],
+      "min_rd_quarters": 5
+    },
+    {
+      "id": "copper_interconnect",
+      "kind": "process",
+      "game_year": 1999,
+      "litho_generation": null,
+      "tools": [
+        "deposition_pvd",
+        "electroplating",
+        "cmp"
+      ],
+      "software": [],
+      "materials": [
+        "cu_barrier_slurry"
+      ],
+      "min_rd_quarters": 3
+    },
+    {
+      "id": "wafer_12inch",
+      "kind": "wafer",
+      "game_year": 2000,
+      "litho_generation": null,
+      "tools": [
+        "wafer_300mm_tools",
+        "amhs_foup"
+      ],
+      "software": [],
+      "materials": [
+        "wafer_300mm"
+      ],
+      "min_rd_quarters": 4
+    },
+    {
+      "id": "0.18um",
+      "kind": "node",
+      "game_year": 2000,
+      "litho_generation": "krf",
+      "tools": [
+        "etch",
+        "cmp"
+      ],
+      "software": [
+        "eda_drc_lvs"
+      ],
+      "materials": [
+        "resist_krf"
+      ],
+      "min_rd_quarters": 6
+    },
+    {
+      "id": "low_k_dielectric",
+      "kind": "process",
+      "game_year": 2001,
+      "litho_generation": null,
+      "tools": [
+        "deposition_cvd"
+      ],
+      "software": [],
+      "materials": [
+        "low_k_precursor"
+      ],
+      "min_rd_quarters": 4
+    },
+    {
+      "id": "arf_litho",
+      "kind": "litho",
+      "game_year": 2002,
+      "litho_generation": "arf_dry",
+      "tools": [],
+      "software": [],
+      "materials": [
+        "resist_arf"
+      ],
+      "min_rd_quarters": 5
+    },
+    {
+      "id": "0.13um",
+      "kind": "node",
+      "game_year": 2002,
+      "litho_generation": "arf_dry",
+      "tools": [
+        "etch",
+        "cmp"
+      ],
+      "software": [
+        "eda_opc_basic"
+      ],
+      "materials": [
+        "resist_arf"
+      ],
+      "min_rd_quarters": 6
+    },
+    {
+      "id": "strained_silicon",
+      "kind": "process",
+      "game_year": 2004,
+      "litho_generation": null,
+      "tools": [
+        "epitaxy"
+      ],
+      "software": [],
+      "materials": [],
+      "min_rd_quarters": 4
+    },
+    {
+      "id": "immersion_litho",
+      "kind": "litho",
+      "game_year": 2004,
+      "litho_generation": "arf_immersion",
+      "tools": [],
+      "software": [],
+      "materials": [
+        "resist_arf_immersion"
+      ],
+      "min_rd_quarters": 5
+    },
+    {
+      "id": "flip_chip",
+      "kind": "packaging",
+      "game_year": 2004,
+      "litho_generation": null,
+      "tools": [
+        "packaging_assembly_t1"
+      ],
+      "software": [],
+      "materials": [],
+      "min_rd_quarters": 5
+    },
+    {
+      "id": "90nm",
+      "kind": "node",
+      "game_year": 2004,
+      "litho_generation": "arf_dry",
+      "tools": [
+        "etch",
+        "cmp",
+        "wafer_300mm_tools"
+      ],
+      "software": [
+        "eda_opc_basic"
+      ],
+      "materials": [
+        "resist_arf"
+      ],
+      "min_rd_quarters": 6
+    },
+    {
+      "id": "65nm",
+      "kind": "node",
+      "game_year": 2006,
+      "litho_generation": "arf_dry",
+      "tools": [
+        "etch",
+        "cmp",
+        "wafer_300mm_tools"
+      ],
+      "software": [
+        "eda_opc_basic"
+      ],
+      "materials": [
+        "resist_arf"
+      ],
+      "min_rd_quarters": 6
+    },
+    {
+      "id": "ultra_low_k",
+      "kind": "process",
+      "game_year": 2007,
+      "litho_generation": null,
+      "tools": [
+        "deposition_cvd"
+      ],
+      "software": [],
+      "materials": [
+        "ulk_precursor"
+      ],
+      "min_rd_quarters": 4
+    },
+    {
+      "id": "40nm",
+      "kind": "node",
+      "game_year": 2008,
+      "litho_generation": "arf_immersion",
+      "tools": [
+        "etch",
+        "metrology_adv"
+      ],
+      "software": [
+        "eda_opc_basic"
+      ],
+      "materials": [
+        "resist_arf_immersion"
+      ],
+      "min_rd_quarters": 7
+    },
+    {
+      "id": "hkmg_gate_last",
+      "kind": "process",
+      "game_year": 2010,
+      "litho_generation": null,
+      "tools": [
+        "deposition_ald",
+        "cmp"
+      ],
+      "software": [],
+      "materials": [
+        "high_k_precursor"
+      ],
+      "min_rd_quarters": 4
+    },
+    {
+      "id": "double_patterning",
+      "kind": "litho",
+      "game_year": 2010,
+      "litho_generation": "arf_immersion",
+      "tools": [],
+      "software": [
+        "eda_decomposition"
+      ],
+      "materials": [
+        "resist_arf_immersion"
+      ],
+      "min_rd_quarters": 6
+    },
+    {
+      "id": "28nm",
+      "kind": "node",
+      "game_year": 2011,
+      "litho_generation": "arf_immersion",
+      "tools": [
+        "etch",
+        "deposition_ald",
+        "metrology_adv"
+      ],
+      "software": [
+        "eda_dfm_opc"
+      ],
+      "materials": [
+        "resist_arf_immersion"
+      ],
+      "min_rd_quarters": 7
+    },
+    {
+      "id": "cowos_pkg",
+      "kind": "packaging",
+      "game_year": 2012,
+      "litho_generation": null,
+      "tools": [
+        "packaging_assembly_t3",
+        "tsv_etch_fill"
+      ],
+      "software": [
+        "eda_package_codesign"
+      ],
+      "materials": [
+        "interposer"
+      ],
+      "min_rd_quarters": 6
+    },
+    {
+      "id": "finfet_tech",
+      "kind": "process",
+      "game_year": 2014,
+      "litho_generation": null,
+      "tools": [
+        "deposition_ald",
+        "epitaxy",
+        "etch_high_aspect"
+      ],
+      "software": [
+        "eda_dfm_opc"
+      ],
+      "materials": [],
+      "min_rd_quarters": 4
+    },
+    {
+      "id": "16nm",
+      "kind": "node",
+      "game_year": 2015,
+      "litho_generation": "arf_immersion",
+      "tools": [
+        "etch_high_aspect",
+        "metrology_adv"
+      ],
+      "software": [
+        "eda_decomposition"
+      ],
+      "materials": [
+        "resist_arf_immersion"
+      ],
+      "min_rd_quarters": 7
+    },
+    {
+      "id": "info_pkg",
+      "kind": "packaging",
+      "game_year": 2016,
+      "litho_generation": null,
+      "tools": [
+        "packaging_assembly_t3"
+      ],
+      "software": [
+        "eda_package_codesign"
+      ],
+      "materials": [
+        "rdl_materials"
+      ],
+      "min_rd_quarters": 6
+    },
+    {
+      "id": "10nm",
+      "kind": "node",
+      "game_year": 2017,
+      "litho_generation": "arf_immersion",
+      "tools": [
+        "etch_high_aspect",
+        "metrology_adv"
+      ],
+      "software": [
+        "eda_decomposition"
+      ],
+      "materials": [
+        "resist_arf_immersion"
+      ],
+      "min_rd_quarters": 7
+    },
+    {
+      "id": "7nm",
+      "kind": "node",
+      "game_year": 2018,
+      "litho_generation": "arf_immersion",
+      "tools": [
+        "etch_high_aspect",
+        "metrology_adv"
+      ],
+      "software": [
+        "eda_decomposition"
+      ],
+      "materials": [
+        "resist_arf_immersion"
+      ],
+      "min_rd_quarters": 8
+    },
+    {
+      "id": "euv_litho",
+      "kind": "litho",
+      "game_year": 2019,
+      "litho_generation": "euv_nxe",
+      "tools": [
+        "euv_mask_inspection"
+      ],
+      "software": [
+        "eda_euv_opc"
+      ],
+      "materials": [
+        "euv_resist",
+        "euv_mask_blank",
+        "euv_pellicle"
+      ],
+      "min_rd_quarters": 6
+    },
+    {
+      "id": "5nm",
+      "kind": "node",
+      "game_year": 2020,
+      "litho_generation": "euv_nxe",
+      "tools": [
+        "etch_high_aspect",
+        "metrology_adv"
+      ],
+      "software": [
+        "eda_euv_opc"
+      ],
+      "materials": [
+        "euv_resist",
+        "euv_mask_blank"
+      ],
+      "min_rd_quarters": 8
+    },
+    {
+      "id": "soic_pkg",
+      "kind": "packaging",
+      "game_year": 2021,
+      "litho_generation": null,
+      "tools": [
+        "hybrid_bonding"
+      ],
+      "software": [
+        "eda_package_codesign"
+      ],
+      "materials": [],
+      "min_rd_quarters": 6
+    },
+    {
+      "id": "gaa_nanosheet",
+      "kind": "process",
+      "game_year": 2022,
+      "litho_generation": null,
+      "tools": [
+        "epitaxy_superlattice",
+        "etch_selective",
+        "deposition_ald"
+      ],
+      "software": [
+        "eda_euv_opc"
+      ],
+      "materials": [],
+      "min_rd_quarters": 5
+    },
+    {
+      "id": "3nm",
+      "kind": "node",
+      "game_year": 2022,
+      "litho_generation": "euv_nxe",
+      "tools": [
+        "etch_high_aspect",
+        "metrology_adv"
+      ],
+      "software": [
+        "eda_euv_opc"
+      ],
+      "materials": [
+        "euv_resist",
+        "euv_mask_blank"
+      ],
+      "min_rd_quarters": 8
+    },
+    {
+      "id": "backside_power",
+      "kind": "process",
+      "game_year": 2024,
+      "litho_generation": "euv_nxe",
+      "tools": [
+        "wafer_bonding_thinning",
+        "tsv_etch_fill"
+      ],
+      "software": [
+        "eda_backside_pdn"
+      ],
+      "materials": [],
+      "min_rd_quarters": 5
+    },
+    {
+      "id": "2nm",
+      "kind": "node",
+      "game_year": 2025,
+      "litho_generation": "euv_nxe",
+      "tools": [
+        "etch_selective",
+        "metrology_adv"
+      ],
+      "software": [
+        "eda_euv_opc"
+      ],
+      "materials": [
+        "euv_resist",
+        "euv_mask_blank"
+      ],
+      "min_rd_quarters": 8
+    }
+  ]
+}

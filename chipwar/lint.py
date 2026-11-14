@@ -419,6 +419,14 @@ def main(argv=None):
             print("ERROR", "[T2 directory]", e)
         print(f"T2 directory: {len(directory_errors)} errors")
         errors += directory_errors
+    from .tech_hardware_lint import lint_tech_hardware
+    hardware_errors, hardware_warnings = lint_tech_hardware(data)
+    for warning in hardware_warnings:
+        print("WARN ", "[T17 tech hardware]", warning)
+    for error in hardware_errors:
+        print("ERROR", "[T17 tech hardware]", error)
+    print(f"T17 tech hardware: {len(hardware_errors)} errors, {len(hardware_warnings)} warnings")
+    errors += hardware_errors
     return 1 if errors else 0
 
 
