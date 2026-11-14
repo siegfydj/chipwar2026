@@ -28,10 +28,10 @@
 |---|---|---|
 | 2µm | g-line | 436nm 步進機 |
 | 1.5µm～0.5µm | i-line | 365nm |
-| 0.35µm～0.18µm | KrF | 248nm；**資料有問題，見 §7** |
+| 0.35µm～0.18µm | KrF | 248nm；pilot 1991，HVM 未確認，見 §7 |
 | 0.13µm～65nm | ArF 乾式 | 193nm；90nm 起同時需要 300mm 機台 |
 | 40nm～7nm | ArF 浸潤式 | 20nm 世代起加多重曝光（需 EDA 分色）；10／7nm 為多重曝光極限 |
-| 5nm～2nm | EUV（NXE，0.33NA） | 7nm 後段起採用；需遮罩空白片、護膜、遮罩檢測、EUV 光阻與 EUV OPC |
+| 5nm～2nm | EUV（NXE，0.33NA） | pilot 2010（NXE:3100），HVM 2018；需遮罩空白片、護膜、遮罩檢測、EUV 光阻與 EUV OPC |
 | 2nm 之後 | High-NA EUV（EXE，0.55NA） | 目前科技樹沒有對應節點，留給日後擴充 |
 
 其他關鍵設備（完整 48 項對照見 JSON）：CMP（0.8µm 起）、鎢插塞 CVD、銅製程（PVD 阻障／電鍍／銅 CMP）、低 k／極低 k CVD、應變矽（磊晶）、HKMG（ALD）、FinFET（ALD＋磊晶＋高深寬比蝕刻）、GAA（超晶格磊晶＋選擇性蝕刻）、背面供電（晶圓接合與薄化＋TSV）、封裝（覆晶、CoWoS 中介層／TSV、InFO 扇出、SoIC 混合鍵合）、量測檢測（先進節點必備）。
@@ -62,7 +62,7 @@
 
 ## 7. 已知資料問題與待查證項目
 
-1. **KrF 世代年份**：`litho.json` 寫 2000 年（依據是 ASML 針對量產最佳化的機型發表），但那是「量產最佳化機型」而不是「首批商用」；現實中 KrF 步進機／掃描機在 1990 年代中期就已出貨。`first_commercial_year` 欄位的定義前後不一致，需拆成 `pilot_year` 與 `hvm_year` 兩欄分別查證。
+1. **KrF 世代年份**：pilot_year=1991（ASML PAS 5000/70）；Nikon NSR-S201A KrF scanner 於 1995 年確認。2000 年 PAS 5500/750E 是量產最佳化機型，不是首批出貨。KrF hvm_year 保持 null，直到有可支持的來源。`first_commercial_year` 已拆成 `pilot_year` 與 `hvm_year`。
 2. 各設備類別（24 類）的世代、首批出貨年、成熟年、主要供應商、交期與單價，目前草稿沒有填，需研究（見 `HANDOFF` 的 Gemini／Perplexity 指令）。
 3. 草稿中的 `min_rd_quarters`、交期是設計值，需以模擬調整，不是事實。
 4. 摘要中的設備對應（例如 GAA 需要超晶格磊晶、背面供電需要晶圓接合與薄化）是依一般產業知識推定，需查證。
@@ -74,3 +74,15 @@
 - T12 機台：本文件的曝光機取得機制即其內容，合併實作。
 - T13：出口管制與制裁影響曝光機配貨。
 - T5 `fab_history.json`／`litho.json`：作為首批出貨與採用年份的史實對照。
+
+
+## 9. Addendum — verified lithography timeline and game-design dependency classes
+
+- Every data record carries `basis: "verified"` or `basis: "game_design"`.
+- Lithography generations are verified historical timeline records. Both `litho.json` and `tech_hardware.json` use `pilot_year` and `hvm_year`; the legacy `first_commercial_year` field is disallowed.
+- KrF: pilot 1991 (ASML PAS 5000/70); Nikon NSR-S201A scanner milestone 1995. PAS 5500/750E in 2000 was volume-optimised, not the first shipment. KrF HVM remains null and must warn in lint.
+- ArF immersion: pilot 2004 (XT:1250i); HVM 2007 (XT:1900i). EUV NXE: pilot 2010 (NXE:3100); HVM 2018. High-NA EUV: pilot 2023 (EXE:5000 modules to Intel in December); HVM null, with 2025–2026 as outlook only.
+- Existing cited lithography pilot years retained: g-line 1980, i-line 1984, ArF dry 1999. Their HVM years remain null.
+- The uploaded Perplexity 24-class report contains source references but no explicit row-by-row correct/wrong/not-found verdict labels. Non-lithography equipment, software and material records therefore use generic game-design names, without real vendor/model claims. Their pilot/HVM years are gameplay availability estimates derived from the earliest dependent tech-tree year (pilot 2 years before; HVM 1 year after), not historical claims.
+- 300mm wafer adoption is recorded separately in `fab_history.json`: TSMC customer 300mm wafer processing began in November 2000; Intel 300mm volume shipments began in 2002. These are wafer-size adoption milestones, not lithography or process-node tool-generation dates.
+- The technology detail modal displays bilingual History / Game design badges for dependency items. Only revealed technologies are rendered; fog-of-war information remains hidden.
