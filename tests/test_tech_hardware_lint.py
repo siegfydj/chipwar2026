@@ -13,9 +13,11 @@ def write_doc(data_dir, doc):
 def test_shipped_data_has_verified_litho_and_game_design_dependencies():
     errors, warnings = lint_tech_hardware(DATA)
     assert errors == []
-    assert any("krf: hvm_year is null" in w for w in warnings)
+    assert not any("krf: hvm_year is null" in w or "arf_dry: hvm_year is null" in w for w in warnings)
+    assert any("g_line: hvm_year is null" in w for w in warnings) and any("high_na_exe: hvm_year is null" in w for w in warnings)
     doc = read_doc(DATA); by_id = {r["id"]: r for r in doc["litho_generations"]}
-    assert (by_id["krf"]["pilot_year"], by_id["krf"]["hvm_year"]) == (1991, None)
+    assert (by_id["krf"]["pilot_year"], by_id["krf"]["hvm_year"]) == (1991, 1996)
+    assert (by_id["arf_dry"]["pilot_year"], by_id["arf_dry"]["hvm_year"]) == (1999, 2001)
     assert (by_id["arf_immersion"]["pilot_year"], by_id["arf_immersion"]["hvm_year"]) == (2004, 2007)
     assert (by_id["euv_nxe"]["pilot_year"], by_id["euv_nxe"]["hvm_year"]) == (2010, 2018)
     assert (by_id["high_na_exe"]["pilot_year"], by_id["high_na_exe"]["hvm_year"]) == (2023, None)

@@ -35,7 +35,7 @@ def test_litho_corrections_and_share_metric_are_explicit():
     assert (high_na["pilot_year"], high_na["hvm_year"]) == (2023, None)
     krf = next(x for x in doc["tool_generations"] if x["id"] == "krf")
     euv = next(x for x in doc["tool_generations"] if x["id"] == "euv_nxe")
-    assert (krf["pilot_year"], krf["hvm_year"]) == (1991, None)
+    assert (krf["pilot_year"], krf["hvm_year"]) == (1991, 1996)
     assert (euv["pilot_year"], euv["hvm_year"]) == (2010, 2018)
     assert "Intel" in high_na["first_shipment_note"] and "December 2023" in high_na["first_shipment_note"]
     assert all("first_commercial_year" not in x for x in doc["tool_generations"])

@@ -408,10 +408,10 @@
       },
       "basis": "ASML's 2000 press release describes the PAS 5500/750E as a KrF system optimised for high-volume production; this is not the first KrF shipment. Pilot history is separately recorded as 1991.",
       "pilot_year": 1991,
-      "hvm_year": null,
+      "hvm_year": 1996,
       "data_basis": "verified",
       "pilot_basis": "ASML PAS 5000/70 KrF pilot in 1991; Nikon NSR-S201A scanner confirmed in 1995. PAS 5500/750E in 2000 was volume-optimised, not the first shipment.",
-      "hvm_basis": "No verified KrF HVM year supplied; null with lint warning. 2000 refers to PAS 5500/750E volume optimisation, not first shipment."
+      "hvm_basis": "KrF volume adoption 1996: Cymer (the excimer-light-source vendor, company investor-relations history) reports KrF light sources supplied for high-volume chip manufacturing from 1996; corroborated by the lithography history by Kato. Source is the light-source vendor rather than a stepper maker; confidence medium. PAS 5500/750E (2000) was volume-optimised, not the first shipment."
     },
     {
       "id": "arf_dry",
@@ -482,10 +482,10 @@
       },
       "basis": "Nikon official history; 2024 model-level shipment compilation; pricing is indicative only.",
       "pilot_year": 1999,
-      "hvm_year": null,
+      "hvm_year": 2001,
       "data_basis": "verified",
       "pilot_basis": "Nikon official history records NSR-S302A dry ArF scanner in 1999.",
-      "hvm_basis": "No generation-wide HVM year supplied; null."
+      "hvm_basis": "ESTIMATE, low confidence: 2001 is a game-design choice, not a sourced year. Perplexity's report defines it from the 1999 first ArF scanners and an ASML-page statement about a 2001 TSMC installation that was not confirmed against a primary document, and its other citations are market-research or forum pages. Replace with an ASML/Nikon/TSMC primary source when found."
     },
     {
       "id": "arf_immersion",
