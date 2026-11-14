@@ -49,6 +49,7 @@ def test_time_advances_and_contract_expires():
 
 def test_research_unlocks_next_node_and_build_fab():
     g = new()
+    g.rd_phase_b_enabled = False  # legacy instant-research behavior is covered separately
     g.player.cash = 1000
     import pytest as _pt
     from chipwar import ActionError as _AE
@@ -275,3 +276,12 @@ def test_lint_checks_chinese_cost_labels():
                        {"label": "不做", "effects": []}]}]
     errors, _ = lint(ev)
     assert any("label says -40億" in e for e in errors)
+
+
+
+def test_phase_b_competent_bot_uses_two_parallel_projects():
+    from tools.simulate import _research
+    g = new()
+    g.player.cash = 1000
+    _research(g, 1000)
+    assert len(g.player.rd_progress) == 2

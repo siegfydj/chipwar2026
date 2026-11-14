@@ -4,7 +4,9 @@
   "description": "Technology-to-hardware/software/material dependencies. Lithography timelines are verified historical milestones; all non-lithography dependency mappings and generic class generations are explicitly game-design estimates unless separately verified.",
   "rule": {
     "predevelopment_start_fraction": 0.6,
-    "note": "a tech may start R&D when every prerequisite is done or >= this fraction complete, but cannot complete before all prerequisites are done"
+    "note": "Phase B: each project is capped at cost/min_rd_quarters effective progress per quarter; predevelopment starts when every prerequisite is complete or >=60% complete; completion still waits for all prerequisites.",
+    "phase_b_enabled": true,
+    "max_parallel_projects": 2
   },
   "equipment_classes": [
     "amhs_foup",
