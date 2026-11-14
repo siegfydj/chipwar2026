@@ -1,0 +1,668 @@
+{
+ "schema_version": 1,
+ "basis": "game_design",
+ "status": "DRAFT — derived by formula from tech_hardware.json and tech_tree.json; every number is a game-design value, not a historical fact",
+ "domains": {
+  "litho": {
+   "zh": "微影",
+   "en": "Lithography"
+  },
+  "process": {
+   "zh": "製程與材料",
+   "en": "Process & materials"
+  },
+  "yield_ops": {
+   "zh": "良率與量產",
+   "en": "Yield & operations"
+  },
+  "design": {
+   "zh": "設計生態",
+   "en": "Design enablement"
+  },
+  "packaging": {
+   "zh": "先進封裝",
+   "en": "Advanced packaging"
+  }
+ },
+ "class_to_domain": {
+  "cmp": "process",
+  "deposition_ald": "process",
+  "deposition_cvd": "process",
+  "deposition_pvd": "process",
+  "electroplating": "process",
+  "epitaxy": "process",
+  "epitaxy_superlattice": "process",
+  "etch": "process",
+  "etch_high_aspect": "process",
+  "etch_selective": "process",
+  "implant_anneal": "process",
+  "facility_cleanroom": "yield_ops",
+  "amhs_foup": "yield_ops",
+  "wafer_150mm_tools": "yield_ops",
+  "wafer_200mm_tools": "yield_ops",
+  "wafer_300mm_tools": "yield_ops",
+  "metrology_basic": "yield_ops",
+  "metrology_adv": "yield_ops",
+  "euv_mask_inspection": "litho",
+  "photomask_basic": "litho",
+  "euv_mask_blank": "litho",
+  "euv_pellicle": "litho",
+  "euv_resist": "litho",
+  "resist_arf": "litho",
+  "resist_arf_immersion": "litho",
+  "resist_g_line": "litho",
+  "resist_i_line": "litho",
+  "resist_krf": "litho",
+  "wafer_150mm": "process",
+  "wafer_200mm": "process",
+  "wafer_300mm": "process",
+  "cmp_slurry": "process",
+  "cu_barrier_slurry": "process",
+  "high_k_precursor": "process",
+  "low_k_precursor": "process",
+  "ulk_precursor": "process",
+  "packaging_assembly_t1": "packaging",
+  "packaging_assembly_t3": "packaging",
+  "tsv_etch_fill": "packaging",
+  "hybrid_bonding": "packaging",
+  "wafer_bonding_thinning": "packaging",
+  "interposer": "packaging",
+  "rdl_materials": "packaging",
+  "eda_backside_pdn": "design",
+  "eda_decomposition": "design",
+  "eda_dfm_opc": "design",
+  "eda_drc_lvs": "design",
+  "eda_euv_opc": "design",
+  "eda_layout_basic": "design",
+  "eda_opc_basic": "design",
+  "eda_package_codesign": "design"
+ },
+ "formula": {
+  "point_unit_cash": 10.0,
+  "grant": "round(base_cost(tech) / point_unit) split across domains by the share of its litho generation (weight 2), tools, software and materials listed in tech_hardware.json",
+  "reference_curve": "R_d(year) = sum of grants of all techs with game_year <= year",
+  "required": "round(threshold_fraction * R_d(tech.game_year - 1)) for each domain the tech uses; omitted when 0",
+  "threshold_fraction": 0.7
+ },
+ "techs": [
+  {
+   "id": "cleanroom",
+   "game_year": 1987,
+   "grant": {},
+   "required": {}
+  },
+  {
+   "id": "wafer_6inch",
+   "game_year": 1987,
+   "grant": {},
+   "required": {}
+  },
+  {
+   "id": "first_tapeout",
+   "game_year": 1987,
+   "grant": {
+    "design": 2,
+    "litho": 2
+   },
+   "required": {}
+  },
+  {
+   "id": "2um",
+   "game_year": 1987,
+   "grant": {
+    "litho": 2,
+    "process": 1,
+    "design": 1
+   },
+   "required": {}
+  },
+  {
+   "id": "twin_well_cmos",
+   "game_year": 1988,
+   "grant": {
+    "process": 1
+   },
+   "required": {}
+  },
+  {
+   "id": "quality_cert",
+   "game_year": 1989,
+   "grant": {
+    "yield_ops": 5
+   },
+   "required": {}
+  },
+  {
+   "id": "locos_sti",
+   "game_year": 1989,
+   "grant": {
+    "process": 2
+   },
+   "required": {
+    "process": 1
+   }
+  },
+  {
+   "id": "1.5um",
+   "game_year": 1989,
+   "grant": {
+    "litho": 2,
+    "process": 1,
+    "design": 1
+   },
+   "required": {
+    "litho": 3,
+    "process": 1,
+    "design": 2
+   }
+  },
+  {
+   "id": "wafer_8inch",
+   "game_year": 1991,
+   "grant": {
+    "yield_ops": 6,
+    "process": 6
+   },
+   "required": {
+    "yield_ops": 4,
+    "process": 3
+   }
+  },
+  {
+   "id": "tungsten_plug",
+   "game_year": 1991,
+   "grant": {
+    "process": 2
+   },
+   "required": {
+    "process": 3
+   }
+  },
+  {
+   "id": "1um",
+   "game_year": 1991,
+   "grant": {
+    "litho": 2,
+    "process": 1,
+    "design": 1
+   },
+   "required": {
+    "litho": 4,
+    "process": 3,
+    "design": 2
+   }
+  },
+  {
+   "id": "cmp_tech",
+   "game_year": 1993,
+   "grant": {
+    "process": 3
+   },
+   "required": {
+    "process": 9
+   }
+  },
+  {
+   "id": "0.8um",
+   "game_year": 1993,
+   "grant": {
+    "litho": 3,
+    "process": 2,
+    "design": 1
+   },
+   "required": {
+    "litho": 6,
+    "process": 9,
+    "design": 3
+   }
+  },
+  {
+   "id": "i_line_litho",
+   "game_year": 1994,
+   "grant": {
+    "litho": 4
+   },
+   "required": {
+    "litho": 8
+   }
+  },
+  {
+   "id": "0.5um",
+   "game_year": 1995,
+   "grant": {
+    "litho": 4,
+    "process": 3,
+    "design": 1
+   },
+   "required": {
+    "litho": 10,
+    "process": 13,
+    "design": 4
+   }
+  },
+  {
+   "id": "krf_litho",
+   "game_year": 1996,
+   "grant": {
+    "litho": 6
+   },
+   "required": {
+    "litho": 13
+   }
+  },
+  {
+   "id": "0.35um",
+   "game_year": 1997,
+   "grant": {
+    "litho": 5,
+    "process": 3,
+    "design": 2
+   },
+   "required": {
+    "litho": 18,
+    "process": 15,
+    "design": 4
+   }
+  },
+  {
+   "id": "salicide_tech",
+   "game_year": 1998,
+   "grant": {
+    "process": 6
+   },
+   "required": {
+    "process": 17
+   }
+  },
+  {
+   "id": "0.25um",
+   "game_year": 1998,
+   "grant": {
+    "litho": 6,
+    "process": 4,
+    "design": 2
+   },
+   "required": {
+    "litho": 21,
+    "process": 17,
+    "design": 6
+   }
+  },
+  {
+   "id": "copper_interconnect",
+   "game_year": 1999,
+   "grant": {
+    "process": 12
+   },
+   "required": {
+    "process": 24
+   }
+  },
+  {
+   "id": "wafer_12inch",
+   "game_year": 2000,
+   "grant": {
+    "yield_ops": 14,
+    "process": 7
+   },
+   "required": {
+    "yield_ops": 8,
+    "process": 33
+   }
+  },
+  {
+   "id": "0.18um",
+   "game_year": 2000,
+   "grant": {
+    "litho": 8,
+    "process": 6,
+    "design": 3
+   },
+   "required": {
+    "litho": 26,
+    "process": 33,
+    "design": 7
+   }
+  },
+  {
+   "id": "low_k_dielectric",
+   "game_year": 2001,
+   "grant": {
+    "process": 13
+   },
+   "required": {
+    "process": 42
+   }
+  },
+  {
+   "id": "arf_litho",
+   "game_year": 2002,
+   "grant": {
+    "litho": 16
+   },
+   "required": {
+    "litho": 31
+   }
+  },
+  {
+   "id": "0.13um",
+   "game_year": 2002,
+   "grant": {
+    "litho": 12,
+    "process": 8,
+    "design": 4
+   },
+   "required": {
+    "litho": 31,
+    "process": 51,
+    "design": 9
+   }
+  },
+  {
+   "id": "strained_silicon",
+   "game_year": 2004,
+   "grant": {
+    "process": 17
+   },
+   "required": {
+    "process": 56
+   }
+  },
+  {
+   "id": "immersion_litho",
+   "game_year": 2004,
+   "grant": {
+    "litho": 28
+   },
+   "required": {
+    "litho": 51
+   }
+  },
+  {
+   "id": "flip_chip",
+   "game_year": 2004,
+   "grant": {
+    "packaging": 10
+   },
+   "required": {}
+  },
+  {
+   "id": "90nm",
+   "game_year": 2004,
+   "grant": {
+    "litho": 13,
+    "process": 9,
+    "yield_ops": 4,
+    "design": 4
+   },
+   "required": {
+    "litho": 51,
+    "process": 56,
+    "yield_ops": 18,
+    "design": 12
+   }
+  },
+  {
+   "id": "65nm",
+   "game_year": 2006,
+   "grant": {
+    "litho": 18,
+    "process": 12,
+    "yield_ops": 6,
+    "design": 6
+   },
+   "required": {
+    "litho": 80,
+    "process": 74,
+    "yield_ops": 21,
+    "design": 15
+   }
+  },
+  {
+   "id": "ultra_low_k",
+   "game_year": 2007,
+   "grant": {
+    "process": 27
+   },
+   "required": {
+    "process": 82
+   }
+  },
+  {
+   "id": "40nm",
+   "game_year": 2008,
+   "grant": {
+    "litho": 27,
+    "process": 9,
+    "yield_ops": 9,
+    "design": 9
+   },
+   "required": {
+    "litho": 92,
+    "process": 101,
+    "yield_ops": 25,
+    "design": 19
+   }
+  },
+  {
+   "id": "hkmg_gate_last",
+   "game_year": 2010,
+   "grant": {
+    "process": 48
+   },
+   "required": {
+    "process": 108
+   }
+  },
+  {
+   "id": "double_patterning",
+   "game_year": 2010,
+   "grant": {
+    "litho": 52,
+    "design": 18
+   },
+   "required": {
+    "litho": 111,
+    "design": 25
+   }
+  },
+  {
+   "id": "28nm",
+   "game_year": 2011,
+   "grant": {
+    "litho": 30,
+    "process": 20,
+    "yield_ops": 10,
+    "design": 10
+   },
+   "required": {
+    "litho": 148,
+    "process": 141,
+    "yield_ops": 31,
+    "design": 38
+   }
+  },
+  {
+   "id": "cowos_pkg",
+   "game_year": 2012,
+   "grant": {
+    "packaging": 32,
+    "design": 10
+   },
+   "required": {
+    "packaging": 7,
+    "design": 45
+   }
+  },
+  {
+   "id": "finfet_tech",
+   "game_year": 2014,
+   "grant": {
+    "process": 54,
+    "design": 18
+   },
+   "required": {
+    "process": 155,
+    "design": 52
+   }
+  },
+  {
+   "id": "16nm",
+   "game_year": 2015,
+   "grant": {
+    "litho": 48,
+    "process": 16,
+    "yield_ops": 16,
+    "design": 16
+   },
+   "required": {
+    "litho": 169,
+    "process": 193,
+    "yield_ops": 38,
+    "design": 65
+   }
+  },
+  {
+   "id": "info_pkg",
+   "game_year": 2016,
+   "grant": {
+    "packaging": 32,
+    "design": 16
+   },
+   "required": {
+    "packaging": 29,
+    "design": 76
+   }
+  },
+  {
+   "id": "10nm",
+   "game_year": 2017,
+   "grant": {
+    "litho": 60,
+    "process": 20,
+    "yield_ops": 20,
+    "design": 20
+   },
+   "required": {
+    "litho": 202,
+    "process": 204,
+    "yield_ops": 50,
+    "design": 87
+   }
+  },
+  {
+   "id": "7nm",
+   "game_year": 2018,
+   "grant": {
+    "litho": 71,
+    "process": 24,
+    "yield_ops": 24,
+    "design": 24
+   },
+   "required": {
+    "litho": 244,
+    "process": 218,
+    "yield_ops": 63,
+    "design": 101
+   }
+  },
+  {
+   "id": "euv_litho",
+   "game_year": 2019,
+   "grant": {
+    "litho": 134,
+    "design": 22
+   },
+   "required": {
+    "litho": 294,
+    "design": 117
+   }
+  },
+  {
+   "id": "5nm",
+   "game_year": 2020,
+   "grant": {
+    "litho": 117,
+    "process": 29,
+    "yield_ops": 29,
+    "design": 29
+   },
+   "required": {
+    "litho": 387,
+    "process": 235,
+    "yield_ops": 80,
+    "design": 133
+   }
+  },
+  {
+   "id": "soic_pkg",
+   "game_year": 2021,
+   "grant": {
+    "packaging": 60,
+    "design": 60
+   },
+   "required": {
+    "packaging": 51,
+    "design": 153
+   }
+  },
+  {
+   "id": "gaa_nanosheet",
+   "game_year": 2022,
+   "grant": {
+    "process": 190,
+    "design": 63
+   },
+   "required": {
+    "process": 255,
+    "design": 196
+   }
+  },
+  {
+   "id": "3nm",
+   "game_year": 2022,
+   "grant": {
+    "litho": 146,
+    "process": 37,
+    "yield_ops": 37,
+    "design": 37
+   },
+   "required": {
+    "litho": 469,
+    "process": 255,
+    "yield_ops": 100,
+    "design": 196
+   }
+  },
+  {
+   "id": "backside_power",
+   "game_year": 2024,
+   "grant": {
+    "litho": 69,
+    "packaging": 69,
+    "design": 35
+   },
+   "required": {
+    "litho": 572,
+    "packaging": 94,
+    "design": 266
+   }
+  },
+  {
+   "id": "2nm",
+   "game_year": 2025,
+   "grant": {
+    "litho": 190,
+    "process": 48,
+    "yield_ops": 48,
+    "design": 48
+   },
+   "required": {
+    "litho": 620,
+    "process": 414,
+    "yield_ops": 126,
+    "design": 290
+   }
+  }
+ ]
+}
