@@ -204,6 +204,15 @@ Do not turn this file into a chronological dump of every chat message. Keep dura
 
 See `docs/handoff/NEXT_TASKS.md` (Claude Lead inventory, 2026-11-10): T1 Gemini-Actions cleanup and workflow hardening; T2 company directory + in-game panel; T3/T4 card negotiation data and system; T5 suppliers/lithography; T6 tutorial.
 
+## 8b. T17 technology/hardware dependencies (2026-11-15)
+
+- **Phase A PR #37:** https://github.com/siegfydj/chipwar2026/pull/37
+- Branch: `feature/t17-phase-a-tech-hardware-data`; based on main `5c032bed4c542824d8bdc1b767034b8c719f5265`.
+- Scope: `chipwar/data/tech_hardware.json`, `chipwar/tech_hardware_lint.py`, T17 integration in `chipwar/lint.py`, and `tests/test_tech_hardware_lint.py`.
+- Historical dates without support in the user's verified audit remain null and are lint warnings. Phase A does not change engine rules, save format, or balance.
+- Phase B (research time/pre-development/parallel slots) is not started; implement only in a separate PR after Phase A is reviewed and merged.
+- At handoff update, GitHub Actions had passed data validation and the pytest step; the paired 50-seed balance job and web build were still running. Check PR #37 for the latest status; do not claim completion from an in-progress run.
+
 ## 9. Current one-line status
 
-**Cloudflare production is live at https://chipwar2026.pages.dev; PR #5 is merged, CI/deployment succeeded, and the user confirmed the English interface works in production. Broader regression review continues.**
+**Cloudflare production is live at https://chipwar2026.pages.dev. T17 Phase A is under review in PR #37; check its latest CI before reporting acceptance. Phase B has not started. The user confirmed the English interface works in production.**
