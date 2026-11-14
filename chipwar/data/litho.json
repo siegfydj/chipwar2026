@@ -406,7 +406,7 @@
         "pilot_year": "high",
         "hvm_year": "low"
       },
-      "basis": "ASML official 2000 press release identifies its industry-first high-volume KrF lithography scanner and first shipment schedule.",
+      "basis": "ASML's 2000 press release describes the PAS 5500/750E as a KrF system optimised for high-volume production; this is not the first KrF shipment. Pilot history is separately recorded as 1991.",
       "pilot_year": 1991,
       "hvm_year": null,
       "data_basis": "verified",

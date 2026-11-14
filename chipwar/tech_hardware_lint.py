@@ -79,7 +79,7 @@ def lint_tech_hardware(data_dir: Path | str | None = None) -> tuple[list[str], l
     for gid in set(litho_by_id) - seen: errors.append(f"{gid}: missing litho generation record")
     for gid, row in litho_by_id.items():
         if "first_commercial_year" in row: errors.append(f"{gid}: deprecated first_commercial_year must be split into pilot_year/hvm_year")
-        if row.get("basis") != "verified": errors.append(f"{gid}: litho.json basis must be verified")
+        if row.get("data_basis") != "verified": errors.append(f"{gid}: litho.json data_basis must be verified")
     for record_list, (registry, field) in RECORD_LISTS.items():
         rows = doc.get(record_list)
         if not isinstance(rows, list): errors.append(f"{record_list}: expected an array"); continue

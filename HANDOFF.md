@@ -215,15 +215,16 @@ See `docs/handoff/NEXT_TASKS.md` (Claude Lead inventory, 2026-11-10): T1 Gemini-
 
 ## 9. Current one-line status
 
-**Cloudflare production is live at https://chipwar2026.pages.dev. T17 Phase A addendum is on feature branch `feature/t17-phase-a-addendum`; PR and CI status pending. Phase B has not started. The user confirmed the English interface works in production.**
+**Cloudflare production is live at https://chipwar2026.pages.dev. T17 Phase A addendum is under review in PR #38; latest CI pending after T5 validator compatibility fix. Phase B has not started. The user confirmed the English interface works in production.**
 
 
 ## 8c. T17 Phase A addendum (2026-11-15)
 
 - User supplied the full Perplexity row-by-row 24-class report as a conversation attachment. It contains cited rows but no explicit correct/wrong/not-found verdict labels; therefore no non-lithography vendor/model claims are accepted as verified.
 - Active branch: `feature/t17-phase-a-addendum`, based on main `35591b1f63f9788cc8c4ca7e8b66c1412ac761b4`.
-- Latest code commit: `76225790850a98c8ec3fd75b11dc0736f83da539`.
+- Latest code commit: pending this compatibility fix; PR #38: https://github.com/siegfydj/chipwar2026/pull/38.
 - Scope: split lithography dates into pilot/HVM; correct KrF 1991 pilot and null HVM; add EUV 2010/2018; High-NA 2023/null; classify all non-lithography dependencies as generic game_design; record 300mm wafer adoption separately; add bilingual dependency basis badges to revealed tech details; include new data/linter in web build manifest.
 - Counts: 7 verified lithography generation records; 24 equipment + 8 software + 19 material metadata records (51 game_design); 48 tech dependency mapping rows are also marked game_design.
+- First CI attempt failed in the existing T5 lithography validator because it still required `first_commercial_year`; T17 lint itself reported 0 errors and 5 expected null-HVM warnings. T5 validation is being migrated to `pilot_year`/`hvm_year`; rerun all checks on the updated PR head.
 - Required validation: `python -m chipwar.lint`, `python -m pytest -q`, `python tools/build_web.py --out dist/chipwar.html`, `cp dist/chipwar.html dist/index.html`. Do not report success until the corresponding CI jobs complete.
 - Phase B remains separate and not started. Do not merge PR without user approval.
