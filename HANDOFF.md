@@ -5,7 +5,7 @@
 > **Language:** Communicate with the user in Traditional Chinese unless they request otherwise. Keep code, identifiers, and commit messages in English.
 >
 > **Last updated:** 2026-11-15 (Asia/Taipei)
-> **Active branch:** `feature/t17-phase-b-rd-time` (T17 Phase B implementation)
+> **Active branch:** `feature/handoff-phase-b-acceptance-guardrails` (docs-only handoff update)
 > **Repository:** `siegfydj/chipwar2026` (PRIVATE)
 > **Default branch:** `main`
 
@@ -215,7 +215,7 @@ See `docs/handoff/NEXT_TASKS.md` (Claude Lead inventory, 2026-11-10): T1 Gemini-
 
 ## 9. Current one-line status
 
-**Cloudflare production is live at https://chipwar2026.pages.dev. T17 Phase A addendum PR #38 is merged and its main CI passed (149 tests, T7 50-seed report, standalone web build, JavaScript syntax). The Phase B stop rule was merged via PR #40. The user explicitly authorized Phase B on 2026-11-15; implementation is in progress on `feature/t17-phase-b-rd-time` at `23234b71fc8b47f7bf4db630a54d83843ae6c47a`. Phase B balance acceptance has not yet run; no balance tuning has been performed.**
+**Cloudflare production is live at https://chipwar2026.pages.dev. T17 Phase A addendum PR #38 is merged to main at `ec0b49a9db5c78f01be13b2a15e82e3afc9724c7`; main CI run #43629895030 passed all steps, including 149 pytest tests, T7 paired 50-seed balance report, standalone web build, and JavaScript syntax check. Phase B has not started. Its balance acceptance stop-rule is defined in section 8d.**
 
 
 ## 8c. T17 Phase A addendum (2026-11-15)
@@ -235,7 +235,7 @@ See `docs/handoff/NEXT_TASKS.md` (Claude Lead inventory, 2026-11-10): T1 Gemini-
 
 This section records the user's explicit instruction. It overrides any agent's default tendency to tune parameters until a test passes.
 
-- Phase B implementation is authorized only by an explicit user direction. The user explicitly directed ChatGPT to start Phase B on 2026-11-15. This authorizes implementation of the approved Phase B design only; it does not authorize tuning unrelated balance values or modifying values after a failed acceptance.
+- **No Phase B implementation or balance tuning is authorized merely by this handoff.** Phase B remains not started unless separately directed by the user.
 - Before running Phase B acceptance, use the exact acceptance targets/thresholds already approved for Phase B. Do not invent, relax, or silently reinterpret a target. If the approved target cannot be located or is ambiguous, stop and ask the user before proceeding.
 - Run the prescribed balance acceptance against the unmodified target values.
 - **If any required balance acceptance target is not met, STOP immediately and report.**
@@ -247,17 +247,3 @@ This section records the user's explicit instruction. It overrides any agent's d
 - The existing T7 paired 50-seed report in main CI run #43629895030 is a Phase A regression baseline only; it does not itself satisfy or pre-approve Phase B acceptance.
 - This rule applies to every agent and handoff (ChatGPT, Claude, Gemini, Codex, or human contributor). Never treat a failed acceptance as permission to tune unrelated values.
 
-
-
-## 8e. T17 Phase B — R&D time and predevelopment (2026-11-15)
-
-- User explicitly authorized Phase B start on 2026-11-15.
-- Active branch: `feature/t17-phase-b-rd-time`; current implementation commit: `23234b71fc8b47f7bf4db630a54d83843ae6c47a` (rebased onto current main after PR #40 and subsequent main updates).
-- Scope: research time only. Use existing `tech_hardware.json` `min_rd_quarters` unchanged; cap each project's effective progress per quarter at current R&D cost / min_rd_quarters; preserve existing `rd_speed` bonus within that cap; permit predevelopment when each prerequisite is complete or at least 60% complete; prevent completion until all prerequisites are actually researched; allow two concurrent projects by default.
-- T10 research-skill extension is not activated because T10 is not implemented. No paid acceleration.
-- Save version 5 persists per-project quarterly cap usage; versions 1–4 remain loadable. Competent simulation bot distributes its R&D budget across active projects/available slots.
-- Browser research panel reports concurrent project slots, predevelopment, min/remaining quarters and the current-quarter budget cap. Fog-of-war behavior remains intact.
-- Phase B explicitly excludes equipment purchasing, lithography availability, yield maturity, EDA delays, and material shortages (Phases C/D).
-- New acceptance script: `tools/t17_phase_b_balance_report.py --runs 50`; compares Phase B off/on with paired seeds for all 8 companies. It checks TSMC bankruptcy 5–15%, median 28nm first-reach year 2010–2012, median 7nm first-reach year 2017–2019, and each other company bankruptcy-rate delta within ±10 pp. Existing spam-build failure test remains in `tests/test_balance.py`.
-- **Acceptance status: not yet executed.** CI must complete before reporting results. If any target fails, stop immediately, preserve the Actions log/output and do not tune any balance values without further user direction.
-- No PR has been opened yet; validation branch is ready for a draft PR to trigger CI. If acceptance passes, mark PR ready for Claude review; user retains merge authority.

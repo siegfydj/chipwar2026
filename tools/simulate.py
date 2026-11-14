@@ -74,43 +74,18 @@ def spam_turn(g: SemiconductorEngine):
 
 
 def _research(g: SemiconductorEngine, budget: float):
-    """Allocate the quarter's R&D budget across active projects and available slots."""
-    if g.player.cash <= 30 or budget <= 1e-6:
+    """Spend up to `budget` on the suggested targets (cheapest step toward the next node)."""
+    if g.player.cash <= 30:
         return
-    if not g.rd_phase_b_enabled:
-        for _ in range(6):
-            target = g.suggested_target()
-            if target is None or budget <= 1e-6:
-                return
-            before = g.player.cash
-            g.research(min(budget, g.player.cash), target)
-            budget -= before - g.player.cash
-            if target not in g.player.researched:
-                return
-        return
-
-    active = [tid for tid in g.player.rd_progress
-              if g.research_budget_limit(tid) > 1e-6]
-    new_targets = [tid for tid in g.research_targets() if tid not in g.player.rd_progress]
-    suggested = g.suggested_target()
-    if suggested in new_targets:
-        new_targets.remove(suggested)
-        new_targets.insert(0, suggested)
-    free_slots = max(0, g.research_project_limit() - len(g.player.rd_progress))
-    targets = active + new_targets[:free_slots]
-    if not targets:
-        return
-    allocation = budget / len(targets)
-    for target in targets:
-        if budget <= 1e-6:
-            break
-        amount = min(allocation, budget, g.player.cash, g.research_budget_limit(target))
-        if amount <= 1e-6:
-            continue
+    for _ in range(6):
+        target = g.suggested_target()
+        if target is None or budget <= 1e-6:
+            return
         before = g.player.cash
-        g.research(amount, target)
-        spent = before - g.player.cash
-        budget -= spent
+        g.research(min(budget, g.player.cash), target)
+        budget -= before - g.player.cash
+        if target not in g.player.researched:
+            return
 
 
 def bot_turn(g: SemiconductorEngine):
