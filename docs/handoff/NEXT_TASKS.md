@@ -78,6 +78,9 @@ T3 資料、P1 引擎與 P2 會議畫面已完成。原 §8 史實劇本戰不�
 - 間諜事件曝光後，預設 70% 機率啟動完整政府監管→正式聽證會連鎖（單次抽選，不做機率相乘）；一旦啟動就進入聽證程序，玩家選擇影響裁定與懲處，不無條件定罪；同一 incident 不得重複觸發。
 - 年曆資料需有來源、信心等級、實際／推估日期標示與 lint；事件效果可存讀檔、可重現並沿用 FX／SFX。
 
+## T17｜科技研發加入時間、硬體與軟體需求（2026-11-14 使用者試玩回報；已經五人小組：`docs/design/decisions/PR-002-tech-hardware.md`）
+規格：`docs/design/TECH_HARDWARE_DEPENDENCIES.md`；資料草稿：`docs/handoff/incoming/tech_hardware_draft.json`。分四期：A 資料（先查證，含 KrF 年份問題）→ B 研發時間 → C 曝光機取得 → D 其他設備／EDA／材料。階段 C 併入 T12。
+
 ## T4 P4／P5｜預算審議攻防戰、事件卡牌化（Claude 先補規格）
 規格大綱：同上 §3、§4。
 
