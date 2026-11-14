@@ -87,23 +87,25 @@
     {
       "id": "krf",
       "pilot_year": 1991,
-      "hvm_year": null,
+      "hvm_year": 1996,
       "lead_time_quarters_design_value": 3,
       "pilot_basis": "ASML PAS 5000/70 KrF pilot in 1991; Nikon NSR-S201A scanner confirmed in 1995. PAS 5500/750E in 2000 was volume-optimised, not the first shipment.",
-      "hvm_basis": "No verified KrF HVM year supplied; null with lint warning. 2000 refers to PAS 5500/750E volume optimisation, not first shipment.",
+      "hvm_basis": "KrF volume adoption 1996: Cymer (the excimer-light-source vendor, company investor-relations history) reports KrF light sources supplied for high-volume chip manufacturing from 1996; corroborated by the lithography history by Kato. Source is the light-source vendor rather than a stepper maker; confidence medium. PAS 5500/750E (2000) was volume-optimised, not the first shipment.",
       "source_urls": [
         "https://www.asml.com/en/company/stories/2021/three-decades-of-pas-5500",
-        "https://www.nikon.com/business/semi/history/"
+        "https://www.nikon.com/business/semi/history/",
+        "http://media.corporate-ir.net/media_files/irol/61/61073/cymer-2011-ar-/photolithography.html",
+        "https://www.lithoguru.com/scientist/litho_history/Kato_Litho_History.pdf"
       ],
       "basis": "verified"
     },
     {
       "id": "arf_dry",
       "pilot_year": 1999,
-      "hvm_year": null,
+      "hvm_year": 2001,
       "lead_time_quarters_design_value": 3,
       "pilot_basis": "Nikon official history records NSR-S302A dry ArF scanner in 1999.",
-      "hvm_basis": "No generation-wide HVM year supplied; null.",
+      "hvm_basis": "ESTIMATE, low confidence: 2001 is a game-design choice, not a sourced year. Perplexity's report defines it from the 1999 first ArF scanners and an ASML-page statement about a 2001 TSMC installation that was not confirmed against a primary document, and its other citations are market-research or forum pages. Replace with an ASML/Nikon/TSMC primary source when found.",
       "source_urls": [],
       "basis": "verified"
     },
