@@ -13,6 +13,7 @@ from . import negotiation as nego
 from . import finance
 from . import i18n
 from . import save
+from . import tech_capability as capability_calc
 from . import traits as tr
 from .engine import SemiconductorEngine
 from .finance import ActionError
@@ -72,6 +73,7 @@ def state() -> dict:
     done = set(co.researched)
     avail = set(g.research_targets())
     sug = g.suggested_target()
+    capability = capability_calc.snapshot(g)
     reveal = {
         tid for tid in g.techs.order
         if tid in done or tid in avail
@@ -86,11 +88,14 @@ def state() -> dict:
             continue
         status = "done" if tid in done else "available" if tid in avail else "locked"
         visible_requires = [req for req in t["requires"] if req in reveal]
-        techs.append({"id": tid, "name": t.get("name_en", tid) if g.lang == "en" else t["name_zh"], "name_en": t.get("name_en", tid), "kind": t["kind"],
-                      "year": t["year"], "requires": visible_requires, "status": status,
-                      "effect": t.get("effect", {}), "desc": t.get("desc_en", t.get("desc_zh", "")) if g.lang == "en" else t.get("desc_zh", ""),
-                      "cost": _r(g.tech_cost(tid), 1) if status == "available" else None,
-                      "progress": _r(co.rd_progress.get(tid, 0.0), 1)})
+        item = {"id": tid, "name": t.get("name_en", tid) if g.lang == "en" else t["name_zh"], "name_en": t.get("name_en", tid), "kind": t["kind"],
+                 "year": t["year"], "requires": visible_requires, "status": status,
+                 "effect": t.get("effect", {}), "desc": t.get("desc_en", t.get("desc_zh", "")) if g.lang == "en" else t.get("desc_zh", ""),
+                 "cost": _r(g.tech_cost(tid), 1) if status == "available" else None,
+                 "progress": _r(co.rd_progress.get(tid, 0.0), 1)}
+        if capability is not None:
+            item["capability"] = capability["techs"].get(tid, [])
+        techs.append(item)
     f = g.cfg["finance"]
     recent = [h["net_income"] for h in g.history[-4:]]
     cooldown = 0
@@ -104,7 +109,7 @@ def state() -> dict:
         pe = {"id": e["id"], "title": e["title"], "text": e.get("text", ""),
               "category": _event_category(e["id"]),
               "choices": [{"label": c.get("label", ""), "enabled": ok[i]} for i, c in enumerate(choices)]}
-    return {
+    out = {
         "date": g.date, "year": g.year, "quarter": g.quarter, "lang": g.lang,
         "end_year": g.cfg["end_year"], "start_year": g.cfg["start_year"],
         "company": {"id": g.company, "name": g.companies[g.company].get("name_en", co.name) if g.lang == "en" else co.name, "cash": _r(co.cash, 1), "debt": _r(co.debt, 1), "trust": _r(co.trust, 1),
@@ -168,6 +173,9 @@ def state() -> dict:
         "end_state_result": g.end_state_result,
         "book_equity": _r(finance.book_equity(g), 1),
     }
+    if capability is not None:
+        out["tech_capability"] = capability
+    return out
 
 
 def _wrap(fn, *args) -> str:
