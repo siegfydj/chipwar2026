@@ -44,6 +44,7 @@ class SemiconductorEngine:
         self.node_order: List[str] = list(self.tech_tree)
         self.techs = tt.TechTree(load_json("tech_tree.json"), self.node_order,
                                  {n: d.rd_cost for n, d in self.tech_tree.items()})
+        self.tech_capability_data = load_json("tech_capability.json")
         self.companies: Dict[str, dict] = {c["id"]: c for c in load_json("companies.json")}
         if company not in self.companies:
             raise ValueError(f"unknown company '{company}'")
@@ -190,6 +191,24 @@ class SemiconductorEngine:
         for c in self.player.contracts:
             out[c.tech_node] = out.get(c.tech_node, 0.0) + c.wafers_per_quarter
         return out
+
+    def _award_tech_capability_experience(self):
+        """Accumulate capped, read-only operating experience for operational fabs."""
+        settings = self.cfg.get("tech_capability", {})
+        if not settings.get("enabled", False):
+            return
+        rate = float(settings.get("experience_points_per_fab_quarter", 0.0))
+        cap = float(settings.get("experience_cap_per_domain", 0.0))
+        if rate <= 0 or cap <= 0:
+            return
+        grants = {row["id"]: row.get("grant", {}) for row in self.tech_capability_data.get("techs", [])}
+        extra = self.player.tech_capability_experience
+        for fab in self.player.fabs:
+            if not fab.operational:
+                continue
+            for domain, points in grants.get(fab.node, {}).items():
+                if points > 0:
+                    extra[domain] = min(cap, round(extra.get(domain, 0.0) + rate, 2))
 
     # ------------------------------------------------------------------ actions
     def _require_no_event(self):
@@ -414,6 +433,7 @@ class SemiconductorEngine:
         for f in co.fabs:
             if f.operational:
                 f.yield_rate = min(cfg["yield_cap"], f.yield_rate + (cfg["yield_cap"] - f.yield_rate) * learn)
+        self._award_tech_capability_experience()
 
         # 5. liquidity
         if co.cash < 0:

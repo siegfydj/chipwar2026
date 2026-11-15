@@ -98,6 +98,7 @@ class Company:
     listed: bool = False
     share_price: float = 0.0
     last_offering_t: Optional[int] = None
+    tech_capability_experience: Dict[str, float] = field(default_factory=dict)
 
     @property
     def debt(self) -> float:

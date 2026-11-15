@@ -76,8 +76,12 @@ def main():
         def med(key):
             xs = [r[key] for r in res if r.get(key)]
             return f"{statistics.median(xs):.0f}" if xs else "-"
-        bk = sum(r["bankrupt"] for r in res)
-        print(f"{label:60} bankrupt={bk:3}/{len(res)} ({bk / len(res):4.0%})  "
+        failures = sum(r.get("outcome", "term") != "term" for r in res)
+        bk = sum(r["outcome"] == "bankruptcy" for r in res)
+        dl = sum(r["outcome"] == "delisting" for r in res)
+        acq = sum(r["outcome"] == "acquisition" for r in res)
+        print(f"{label:60} failures={failures:3}/{len(res)} ({failures / len(res):4.0%}) "
+              f"bankruptcy={bk:3} delisting={dl:3} acquisition={acq:3}  "
               f"7nm={med('7nm'):>4} 28nm={med('28nm'):>4}  mcap={statistics.median(r['mcap'] for r in res):9.0f}",
               flush=True)
 

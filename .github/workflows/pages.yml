@@ -39,6 +39,9 @@ jobs:
       - name: T7 paired 50-seed balance report (all companies)
         run: python tools/t7_balance_report.py --runs 50
 
+      - name: T17 B2a 50-run capability-gap report (TSMC and UMC)
+        run: python tools/tech_capability_report.py --runs 50
+
       - name: Build standalone web game
         run: |
           python tools/build_web.py --out dist/chipwar.html

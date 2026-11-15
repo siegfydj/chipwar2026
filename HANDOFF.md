@@ -5,7 +5,7 @@
 > **Language:** Communicate with the user in Traditional Chinese unless they request otherwise. Keep code, identifiers, and commit messages in English.
 >
 > **Last updated:** 2026-11-15 (Asia/Taipei)
-> **Active branch:** `feature/handoff-phase-b-acceptance-guardrails` (docs-only handoff update)
+> **Active branch:** `feature/t17-phase-b2a-tech-capability` (T17 B2a Draft PR #50)
 > **Repository:** `siegfydj/chipwar2026` (PRIVATE)
 > **Default branch:** `main`
 
@@ -206,44 +206,36 @@ See `docs/handoff/NEXT_TASKS.md` (Claude Lead inventory, 2026-11-10): T1 Gemini-
 
 ## 8b. T17 technology/hardware dependencies (2026-11-15)
 
-- **Phase A PR #37:** https://github.com/siegfydj/chipwar2026/pull/37
-- Branch: `feature/t17-phase-a-tech-hardware-data`; based on main `5c032bed4c542824d8bdc1b767034b8c719f5265`.
-- Scope: `chipwar/data/tech_hardware.json`, `chipwar/tech_hardware_lint.py`, T17 integration in `chipwar/lint.py`, and `tests/test_tech_hardware_lint.py`.
-- Historical dates without support in the user's verified audit remain null and are lint warnings. Phase A does not change engine rules, save format, or balance.
-- Phase B (research time/pre-development/parallel slots) is not started; implement only in a separate PR after Phase A is reviewed and merged.
-- At handoff update, GitHub Actions had passed data validation and the pytest step; the paired 50-seed balance job and web build were still running. Check PR #37 for the latest status; do not claim completion from an in-progress run.
+- **Phase A PR #37** and its addendum **PR #38** are merged; hardware data/lint remain in place. Unsupported HVM dates stay null and are warnings, not invented.
+- Fixed R&D time Phase B was shelved by owner-approved PR-006 Option C. PR #47 was closed without merging; its branch is retained.
+- B2a soft capability is independent of the old fixed-time Phase B. Its implementation is tracked in section 8e and PR #50.
+- B2b hard capability, T18 licensing, and later equipment phases remain separate work. Do not implement them in PR #50.
+
 
 ## 9. Current one-line status
 
-**Cloudflare production is live at https://chipwar2026.pages.dev. T17 Phase A addendum PR #38 is merged to main at `ec0b49a9db5c78f01be13b2a15e82e3afc9724c7`; main CI run #43629895030 passed all steps, including 149 pytest tests, T7 paired 50-seed balance report, standalone web build, and JavaScript syntax check. Phase B has not started. Its balance acceptance stop-rule is defined in section 8d.**
+**Cloudflare production is live at https://chipwar2026.pages.dev. Fixed R&D time Phase B is shelved by PR-006 Option C; PR #47 is closed unmerged with its branch retained. T17 B2a is in Draft PR #50, with the feature validation run #43686549488 green; it remains unmerged and awaits Claude review.**
 
 
-## 8c. T17 Phase A addendum (2026-11-15)
+## 8e. T17 B2a soft technology capability (2026-11-15)
 
-- User supplied the full Perplexity row-by-row 24-class report as a conversation attachment. It contains cited rows but no explicit correct/wrong/not-found verdict labels; therefore no non-lithography vendor/model claims are accepted as verified.
-- Feature branch: `feature/t17-phase-a-addendum`; PR #38: https://github.com/siegfydj/chipwar2026/pull/38.
-- PR #38 merged by the user. Merge commit / current main SHA at verification: `ec0b49a9db5c78f01be13b2a15e82e3afc9724c7`.
-- Scope: split lithography dates into pilot/HVM; correct KrF 1991 pilot and null HVM; add EUV 2010/2018; High-NA 2023/null; classify all non-lithography dependencies as generic game_design; record 300mm wafer adoption separately; add bilingual dependency basis badges to revealed tech details; include new data/linter in web build manifest.
-- Counts: 7 verified lithography generation records; 24 equipment + 8 software + 19 material metadata records (51 game_design); 48 tech dependency mapping rows are also marked game_design.
-- Initial PR CI exposed a T5 validator compatibility issue with the retired `first_commercial_year` field. The validator was migrated to `pilot_year`/`hvm_year` before merge.
-- Main CI run #43629895030 on merge commit `ec0b49a9db5c78f01be13b2a15e82e3afc9724c7` completed successfully. `python -m chipwar.lint`: 0 errors, 5 expected warnings for null verified HVM years (g-line, i-line, KrF, ArF dry, High-NA); `python -m pytest -q`: 149 passed; T7 paired 50-seed report: PASS; standalone web build produced `dist/chipwar.html` (835 KB); `node --check` passed. Run: https://github.com/siegfydj/chipwar2026/actions/runs/43629895030.
-- T7 50-seed baseline output (baseline bankrupt / T7 combined end-state / delta pp): TSMC 4/50 → 4/50 (+0.0); UMC 18/50 → 18/50 (+0.0); Chartered 25/50 → 25/50 (+0.0; 1 delisted); Samsung 4/50 → 4/50 (+0.0); GlobalFoundries 8/50 → 8/50 (+0.0; 1 delisted); SMIC 14/50 → 14/50 (+0.0); Intel Foundry 0/50 → 0/50 (+0.0); Startup 34/50 → 34/50 (+0.0; 1 delisted). Script acceptance line: TSMC normal T7 combined end-state rate = 8.0% (4/50). This is a Phase A/main regression baseline, **not** Phase B acceptance.
-- Phase B remains separate and has not started. See section 8d for mandatory stop-rule and Claude review handoff.
-
-
-## 8d. Phase B balance acceptance — mandatory user rule (2026-11-15)
-
-This section records the user's explicit instruction. It overrides any agent's default tendency to tune parameters until a test passes.
-
-- **No Phase B implementation or balance tuning is authorized merely by this handoff.** Phase B remains not started unless separately directed by the user.
-- Before running Phase B acceptance, use the exact acceptance targets/thresholds already approved for Phase B. Do not invent, relax, or silently reinterpret a target. If the approved target cannot be located or is ambiguous, stop and ask the user before proceeding.
-- Run the prescribed balance acceptance against the unmodified target values.
-- **If any required balance acceptance target is not met, STOP immediately and report.**
-  - Do not change other balance values or attempt an automatic balancing pass.
-  - Do not alter parameters, weights, event probabilities, company traits, difficulty, starting resources, or any other balance-related values to force a pass.
-  - Preserve the failed run output, logs, seed/configuration, measured values, target values, and the exact gap/reproduction steps.
-  - Report the failure to the user and wait for explicit direction. No further balance changes or experiments that alter balance are allowed without that direction.
-- If the acceptance targets are met, record the complete evidence and open a feature-branch PR. **Claude is the designated reviewer after the PR is opened.** ChatGPT must not self-approve, substitute its own review for Claude's review, or merge the PR. The user retains merge authority.
-- The existing T7 paired 50-seed report in main CI run #43629895030 is a Phase A regression baseline only; it does not itself satisfy or pre-approve Phase B acceptance.
-- This rule applies to every agent and handoff (ChatGPT, Claude, Gemini, Codex, or human contributor). Never treat a failed acceptance as permission to tune unrelated values.
-
+- Owner decision PR-006 Option C: fixed R&D time is shelved; PR #47 was closed unmerged and its branch retained. B2a is independent of that work.
+- Active branch: `feature/t17-phase-b2a-tech-capability`; based on main at task start. Main's later PR #49 changes were documentation-only and are synced into this branch.
+- PR #50: https://github.com/siegfydj/chipwar2026/pull/50 — Draft, open, not merged. Keep Draft for Claude review; do not merge.
+- Scope: five domains (`litho`, `process`, `yield_ops`, `design`, `packaging`); grants from completed technologies plus capped operating experience; formula lint; read-only web API; revealed-tech capability rows; five-domain historical-reference curves; bilingual responsive UI and FX/SFX threshold-crossing feedback.
+- Config: `tech_capability.enabled=true`, `hard=false`, `threshold_fraction=0.7`, `point_unit_cash=10`, operating experience `0.25` points per operational fab per quarter, capped at `20` per domain. The experience rate/cap are new display-only parameters; no research blocking and no balance values were changed.
+- Incoming draft reconciliation: all 48 grant maps match the draft; 31 required-threshold rows were regenerated from TECH_CAPABILITY.md §4's `round(0.7 × R_d(game_year − 1))` formula so the data and linter agree. The linter recomputes from `tech_tree.json`, `tech_nodes.json`, `tech_hardware.json`, and config; it checks exact grant/requirement matches and requirements not exceeding the historical reference.
+- Save version 5. Legacy v1–v4 saves load; completed-tech points rebuild from researched technologies, and legacy operating-experience points default to zero.
+- Fog of war: the public web state contains only the five-domain aggregate and historical curve; per-tech requirements are attached only to revealed tech cards.
+- All simulation reports count every `outcome != "term"` as a failure and separately show bankruptcy, delisting, and acquisition. No fixed-time Phase B or T18 licensing behavior is implemented here.
+- Verified CI run on the feature code: [#43686549488](https://github.com/siegfydj/chipwar2026/actions/runs/43686549488), conclusion **success**:
+  - `python -m chipwar.lint`: 0 errors; 3 existing hardware HVM-year warnings (`g_line`, `i_line`, `high_na_exe`).
+  - `python -m pytest -q`: 155 passed.
+  - T7 paired 50-seed report: all eight companies had identical baseline/current failure rates (0.0pp delta); TSMC 4/50 (8%) and UMC 18/50 (36%).
+  - B2a competent-bot report (50 seeds each): TSMC failures 4/50 (8%), median first 28nm 2012 (47 reached), 7nm 2018 (46 reached); UMC failures 18/50 (36%), median first 28nm 2012 (50 reached), 7nm 2018 (17 reached).
+  - Capability-gap observations across researchable technology/domain snapshots:
+    - TSMC: litho median/p90/max 0/0/1; process 0/0/0; yield_ops 0/0/0; design 0/0/1; packaging 7/29/94; total per-tech gap 0/7/94 (n=20,397).
+    - UMC: litho 0/0/0; process 0/0/2; yield_ops 0/0/0; design 0/0/1; packaging 7/29/94; total per-tech gap 0/7/94 (n=18,111).
+  - Standalone web build: `dist/chipwar.html` written at 866 KB; `node --check` passed.
+  - Disabled-mode regression test compared a 20-quarter deterministic bot history and serialized state against a no-feature-config baseline; both were identical. The paired T7 report also showed 0.0pp change for all eight companies.
+- The final feature commit also updated `tools/sweep.py` to count all non-term outcomes. This handoff/PR branch is synced with main's latest docs; see PR #50 for the CI result on the merge commit.

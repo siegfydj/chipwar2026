@@ -177,9 +177,11 @@ def summarize(res: list) -> str:
     def med(key):
         xs = [r[key] for r in res if r.get(key) is not None]
         return f"{statistics.median(xs):.0f} (n={len(xs)})" if xs else "-"
-    alive = [r for r in res if not r["bankrupt"]]
-    lines = [f"runs={len(res)} bankrupt={sum(r['bankrupt'] for r in res)} "
-             f"({sum(r['bankrupt'] for r in res) / len(res):.0%})",
+    failures = sum(r.get("outcome", "term") != "term" for r in res)
+    alive = [r for r in res if r.get("outcome", "term") == "term"]
+    lines = [f"runs={len(res)} failures={failures}/{len(res)} ({failures / len(res):.0%}) "
+             f"bankruptcy={sum(r['bankrupt'] for r in res)} delisting={sum(r['delisted'] for r in res)} "
+             f"acquisition={sum(r['acquired'] for r in res)}",
              f"median mcap={statistics.median(r['mcap'] for r in res):.0f}  "
              f"median final cash (survivors)={statistics.median(r['cash'] for r in alive) if alive else 0:.0f}",
              "milestones (median year): " + "  ".join(f"{m}={med(m)}" for m in MILESTONES),

@@ -79,11 +79,13 @@ T3 資料、P1 引擎與 P2 會議畫面已完成。原 §8 史實劇本戰不�
 - 年曆資料需有來源、信心等級、實際／推估日期標示與 lint；事件效果可存讀檔、可重現並沿用 FX／SFX。
 
 ## T17｜科技研發加入時間、硬體與軟體需求（2026-11-14 使用者試玩回報；已經五人小組：`docs/design/decisions/PR-002-tech-hardware.md`）
-規格：`docs/design/TECH_HARDWARE_DEPENDENCIES.md`；資料草稿：`docs/handoff/incoming/tech_hardware_draft.json`。分四期：A 資料（先查證，含 KrF 年份問題）→ B 研發時間 → C 曝光機取得 → D 其他設備／EDA／材料。階段 C 併入 T12。
-**階段 B2（2026-11-14 追加，已經五人小組：`decisions/PR-003-tech-capability.md`）**：以領域技術力作為研發門檻（提督決斷式的「達成／還差 N」），規格 `docs/design/TECH_CAPABILITY.md`，資料草稿 `docs/handoff/incoming/tech_capability_draft.json`；B2a 軟門檻 → B2b 硬門檻 → B3 基礎研究，前置是階段 B。 2026-11-14 擁有者裁示（`decisions/PR-004-capability-people-and-intel.md`）：領域維持五個；人物能力（領域主管）影響技術力取得；對手技術力處於迷霧，可用情報探查（公開／供應鏈／專家／秘密四種手段，只取得資訊）查看，投入越多細節越多；新增分期 B4（對手與迷霧）、B5a（合法情報探查）、B5b（領域主管與秘密手段，依賴 T10、T13）。 2026-11-14 再裁示（`decisions/PR-005-budget-meeting-and-rival-adaptation.md`）：新增階段 **BM 部門預算會議**（年度＋季度檢討，編列才有效，B3 與 B5a 依賴它）；秘密手段只給擁有間諜型人物的公司；對手依開局難度探查玩家並適應（加速／減速／大力搶單），併入 T13，預設關閉。**階段 B 已因平衡驗收未過而還原（PR #44），需重做：先修研發與 bot 邏輯、關閉時逐位元相同、平衡驗收獨立先跑、通過後才合併。**
 
-**2026-11-15 更新（`decisions/PR-006-option-c-and-tech-licensing.md`）**：階段 B（固定研發時間）**擱置**，PR #47 不合併（以未合併方式關閉，保留分支作紀錄）。改走選項 C，順序：**B2a 軟門檻 → B2b 硬門檻＋L 技術授權 → C 曝光機取得 → D**；BM、B3、B4、B5 的前置不再依賴階段 B。**所有平衡驗收改以「任何非正常結束」計失敗。**
+規格：`docs/design/TECH_HARDWARE_DEPENDENCIES.md`；資料草稿：`docs/handoff/incoming/tech_hardware_draft.json`。階段 A（資料）已完成；階段 C 併入 T12；階段 D 仍待後續規劃。
 
+**2026-11-15 owner decision（PR-006 Option C）：** 固定研發時間 Phase B 擱置，PR #47 已關閉且未合併，保留原分支。順序改為 **B2a 軟門檻 → B2b 硬門檻＋T18 技術授權 → C 曝光機取得 → D**；B2a 不依賴舊 Phase B。
+
+**B2a 狀態：** 實作在 [PR #50](https://github.com/siegfydj/chipwar2026/pull/50)，Draft、CI 已於 run #43686549488 通過（155 tests、lint 0 errors、T7 paired 50-seed、TSMC/UMC 各 50-run gap report、web build 與 JS syntax）。PR 保持 Draft 等待 Claude review，不得合併。B2b、BM、B3、B4、B5 均未在本 PR 實作；人物與對手能力依原分期處理。所有平衡驗收以「任何非正常結束」計失敗。
+ 
 ## T18｜技術授權（對手已完成的科技可用高價立即取得；2026-11-15 擁有者提議，已經五人小組）
 規格：`docs/design/TECH_LICENSING.md`；決議 `docs/design/decisions/PR-006-option-c-and-tech-licensing.md`。與 B2b 同期。 擁有者已確認三項細節（解讀、不加持續權利金、不縮短設備交期），規格定案，可實作；前置：B2a 合併（授權給技術力點數 40%）。
 

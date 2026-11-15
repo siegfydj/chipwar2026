@@ -47,27 +47,29 @@ def main():
         cid = company["id"]
         baseline = [run_mode(cid, False, args.seed + i) for i in range(args.runs)]
         current = [run_mode(cid, True, args.seed + i) for i in range(args.runs)]
-        base_bankrupt = sum(x["bankrupt"] for x in baseline)
+        base_failures = sum(x.get("outcome", "term") != "term" for x in baseline)
+        current_failures = sum(x.get("outcome", "term") != "term" for x in current)
+        base_bankrupt = sum(x["outcome"] == "bankruptcy" for x in baseline)
         bankrupt = sum(x["outcome"] == "bankruptcy" for x in current)
         delisted = sum(x["outcome"] == "delisting" for x in current)
         acquired = sum(x["outcome"] == "acquisition" for x in current)
         combined = bankrupt + delisted + acquired
         base_rate = base_bankrupt / args.runs
         current_rate = combined / args.runs
-        rows.append((cid, base_bankrupt, bankrupt, delisted, acquired, combined,
+        rows.append((cid, base_failures, current_failures, base_bankrupt, bankrupt, delisted, acquired, combined,
                      (current_rate - base_rate) * 100))
 
-    print("| Company | Baseline bankrupt | T7 bankruptcy | Delisted | Acquired | T7 combined / runs | Delta pp |")
-    print("|---|---:|---:|---:|---:|---:|---:|")
-    for cid, base, bankrupt, delisted, acquired, combined, delta in rows:
-        print(f"| {cid} | {base}/{args.runs} | {bankrupt}/{args.runs} | {delisted}/{args.runs} | "
-              f"{acquired}/{args.runs} | {combined}/{args.runs} ({combined / args.runs:.0%}) | {delta:+.1f} |")
+    print("| Company | Baseline failures | Current failures | Bankruptcy | Delisted | Acquired | Current failures / runs | Delta pp |")
+    print("|---|---:|---:|---:|---:|---:|---:|---:|")
+    for cid, base_fail, cur_fail, base, bankrupt, delisted, acquired, combined, delta in rows:
+        print(f"| {cid} | {base_fail}/{args.runs} | {cur_fail}/{args.runs} | {bankrupt}/{args.runs} | "
+              f"{delisted}/{args.runs} | {acquired}/{args.runs} | {combined}/{args.runs} ({combined / args.runs:.0%}) | {delta:+.1f} |")
 
     tsmc = next(row for row in rows if row[0] == "tsmc")
-    rate = tsmc[5] / args.runs
+    rate = tsmc[7] / args.runs
     if not 0.05 <= rate <= 0.15:
         raise SystemExit(f"TSMC normal T7 combined end-state rate {rate:.1%} is outside the 5–15% target")
-    print(f"PASS: TSMC normal T7 combined end-state rate = {rate:.1%} ({tsmc[5]}/{args.runs})")
+    print(f"PASS: TSMC normal T7 combined end-state rate = {rate:.1%} ({tsmc[7]}/{args.runs})")
 
 
 if __name__ == "__main__":
