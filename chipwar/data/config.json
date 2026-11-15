@@ -120,5 +120,10 @@
     "acquisition_player_stake_below": 0.3,
     "rival_valuation_fx_twd": 32,
     "rival_revenue_multiple": 2
+  },
+  "tech_time": {
+    "enabled": false,
+    "predevelopment_start_fraction": 0.6,
+    "max_parallel_projects": 2
   }
 }

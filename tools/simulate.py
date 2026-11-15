@@ -74,17 +74,56 @@ def spam_turn(g: SemiconductorEngine):
 
 
 def _research(g: SemiconductorEngine, budget: float):
-    """Spend up to `budget` on the suggested targets (cheapest step toward the next node)."""
-    if g.player.cash <= 30:
+    """Allocate R&D safely; Phase B revalidates targets after every investment."""
+    if g.player.cash <= 30 or budget <= 1e-6:
         return
-    for _ in range(6):
-        target = g.suggested_target()
-        if target is None or budget <= 1e-6:
+    if not g.tech_time_enabled:
+        # Preserve the pre-Phase-B competent policy exactly when the switch is OFF.
+        for _ in range(6):
+            target = g.suggested_target()
+            if target is None or budget <= 1e-6:
+                return
+            before = g.player.cash
+            g.research(min(budget, g.player.cash), target)
+            budget -= before - g.player.cash
+            if target not in g.player.researched:
+                return
+        return
+    budget = min(float(budget), float(g.player.cash))
+    attempted = set()
+    while budget > 1e-6:
+        candidates = [tid for tid in g.research_targets()
+                      if tid not in attempted and g.research_budget_limit(tid) > 1e-6]
+        if not candidates:
             return
-        before = g.player.cash
-        g.research(min(budget, g.player.cash), target)
-        budget -= before - g.player.cash
-        if target not in g.player.researched:
+        suggested = g.suggested_target()
+        if suggested in candidates:
+            candidates.remove(suggested)
+            candidates.insert(0, suggested)
+        allocation = budget / len(candidates)
+        progressed = False
+        for target in candidates:
+            # Unlocking a prerequisite can invalidate another target from the old list.
+            if target not in g.research_targets():
+                attempted.add(target)
+                continue
+            amount = min(allocation, budget, g.player.cash, g.research_budget_limit(target))
+            if amount <= 1e-6:
+                attempted.add(target)
+                continue
+            before = g.player.cash
+            try:
+                g.research(amount, target)
+            except ActionError:
+                attempted.add(target)
+                continue
+            spent = before - g.player.cash
+            budget = max(0.0, budget - spent)
+            attempted.add(target)
+            progressed = progressed or spent > 1e-6
+            if budget <= 1e-6:
+                return
+        if not progressed:
             return
 
 

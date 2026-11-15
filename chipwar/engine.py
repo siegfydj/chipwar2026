@@ -33,6 +33,10 @@ class SemiconductorEngine:
                  difficulty: str = "normal", company: str = "tsmc"):
         self.rng = random.Random(seed)
         self.cfg: dict = load_json("config.json")
+        self.tech_hardware: dict = load_json("tech_hardware.json")
+        self.rd_tech_data: Dict[str, dict] = {row["id"]: row for row in self.tech_hardware.get("techs", [])}
+        self.tech_time_cfg: dict = self.cfg.get("tech_time", {})
+        self.tech_time_enabled = bool(self.tech_time_cfg.get("enabled", False))
         self.market_cfg: dict = load_json("market.json")
         presets = load_json("difficulty.json")
         if difficulty not in presets or difficulty.startswith("_"):
@@ -74,6 +78,8 @@ class SemiconductorEngine:
         self.messages: List[str] = []
         self.game_over: Optional[str] = None
         self._q_rd = 0.0
+        self._q_rd_by_tech: Dict[str, float] = {}
+        self._rd_cost_by_tech: Dict[str, float] = {}
         self._distress = 0
         self.market_history = {r["year"]: r for r in load_json("market_history.json")["annual"]}
         self._end_state_streaks = {"negative_equity": 0, "delisting": 0, "acquisition": 0}
@@ -171,12 +177,72 @@ class SemiconductorEngine:
 
     effective_rd_cost = tech_cost          # backwards-compatible name (node ids are tech ids)
 
+    def research_project_limit(self) -> int:
+        """Maximum concurrent projects; T10 research-skill bonuses are not active yet."""
+        return max(1, int(self.tech_time_cfg.get("max_parallel_projects", 2)))
+
+    def _rd_min_quarters(self, tid: str) -> int:
+        return max(1, int(self.rd_tech_data.get(tid, {}).get("min_rd_quarters", 1)))
+
+    def rd_project_cost(self, tid: str) -> float:
+        """Stable effective cost for an active project; otherwise the current quoted cost."""
+        return float(self._rd_cost_by_tech.get(tid, self.tech_cost(tid)))
+
+    def research_progress_limit(self, tid: str) -> float:
+        """Quarterly cap in effective progress units (億), not cash spent."""
+        if not self.tech_time_enabled:
+            return float("inf")
+        return self.rd_project_cost(tid) / self._rd_min_quarters(tid)
+
+    def research_budget_limit(self, tid: str) -> float:
+        """Remaining cash investable this quarter without exceeding the effective progress cap."""
+        remaining = max(0.0, self.rd_project_cost(tid) - self.player.rd_progress.get(tid, 0.0))
+        speed = max(1e-9, self.player.bonus("rd_speed"))
+        if not self.tech_time_enabled:
+            return remaining / speed
+        quarter_left = max(0.0, self.research_progress_limit(tid) - self._q_rd_by_tech.get(tid, 0.0))
+        return min(remaining, quarter_left) / speed
+
+    def _prerequisite_ready_for_predevelopment(self, tid: str) -> bool:
+        if tid in self.player.researched:
+            return True
+        threshold = float(self.tech_time_cfg.get("predevelopment_start_fraction", 0.6))
+        cost = self.rd_project_cost(tid)
+        return cost > 0 and self.player.rd_progress.get(tid, 0.0) / cost >= threshold - 1e-9
+
     def research_targets(self) -> List[str]:
-        """Techs whose prerequisites are all researched."""
-        return tt.available(self)
+        """Targets that may be started or continued under the configured R&D-time rules."""
+        if not self.tech_time_enabled:
+            return tt.available(self)
+        done, banned = set(self.player.researched), tr.banned_techs(self)
+        active = set(self.player.rd_progress)
+        free_slots = max(0, self.research_project_limit() - len(active))
+        targets = []
+        for tid in self.techs.order:
+            if tid in done or tid in banned:
+                continue
+            requires = self.techs.techs[tid].get("requires", [])
+            if not all(self._prerequisite_ready_for_predevelopment(req) for req in requires):
+                continue
+            if tid in active:
+                if self.player.rd_progress.get(tid, 0.0) < self.rd_project_cost(tid) - 1e-6:
+                    targets.append(tid)
+            elif free_slots > 0:
+                targets.append(tid)
+        return targets
 
     def suggested_target(self) -> Optional[str]:
-        return tt.suggested_target(self)
+        if not self.tech_time_enabled:
+            return tt.suggested_target(self)
+        investable = [tid for tid in self.research_targets() if self.research_budget_limit(tid) > 1e-9]
+        if not investable:
+            return None
+        nxt = self.next_research_node()
+        path = (self.techs.closure(nxt) | {nxt}) if nxt else set()
+        active = [tid for tid in investable if tid in self.player.rd_progress]
+        if active:
+            return min(active, key=lambda tid: (tid not in path, self.rd_project_cost(tid)))
+        return min(investable, key=lambda tid: (tid not in path, self.tech_cost(tid)))
 
     def capacity_by_node(self) -> Dict[str, float]:
         out: Dict[str, float] = {}
@@ -199,43 +265,96 @@ class SemiconductorEngine:
             raise ActionError("請先處理當前事件")
 
     def research(self, amount: float, target: Optional[str] = None) -> bool:
-        """Invest in a research target (default: suggested_target). Returns True if something unlocked.
-        Money beyond what the target still needs is not spent."""
+        """Invest in a research target. Phase B caps effective progress, not cash."""
         self._require_no_event()
         target = target or self.suggested_target()
         if target is None:
             raise ActionError("沒有可研發的技術")
-        if target not in self.research_targets():
+        if not self.tech_time_enabled:
+            if target not in self.research_targets():
+                missing = [r for r in self.techs.techs.get(target, {}).get("requires", [])
+                           if r not in self.player.researched]
+                raise ActionError(f"尚未滿足前置技術：{'、'.join(missing)}" if missing else "無法研發此技術")
+            if amount <= 0 or amount > self.player.cash + 1e-9:
+                raise ActionError("研發金額無效或現金不足")
+            prog = self.player.rd_progress
+            need = max(0.0, self.tech_cost(target) - prog.get(target, 0.0)) / self.player.bonus("rd_speed")
+            amount = min(amount, need + 1e-9)
+            self.player.cash -= amount
+            self._q_rd += amount
+            prog[target] = prog.get(target, 0.0) + amount * self.player.bonus("rd_speed")
+            return self._check_unlock()
+
+        targets = self.research_targets()
+        if target not in targets:
+            if target in self.player.rd_progress and self.player.rd_progress[target] >= self.rd_project_cost(target) - 1e-6:
+                raise ActionError("研發進度已滿，等待前置技術完成")
+            if target not in self.player.rd_progress and len(self.player.rd_progress) >= self.research_project_limit():
+                raise ActionError(f"同時研發專案已達上限（{self.research_project_limit()}）")
             missing = [r for r in self.techs.techs.get(target, {}).get("requires", [])
-                       if r not in self.player.researched]
-            raise ActionError(f"尚未滿足前置技術：{'、'.join(missing)}" if missing else "無法研發此技術")
-        if amount <= 0 or amount > self.player.cash + 1e-9:
+                       if not self._prerequisite_ready_for_predevelopment(r)]
+            if missing:
+                raise ActionError(f"前置技術尚未達預研門檻：{'、'.join(missing)}")
+            raise ActionError("無法研發此技術")
+        if amount <= 0:
             raise ActionError("研發金額無效或現金不足")
-        prog = self.player.rd_progress
-        need = max(0.0, self.tech_cost(target) - prog.get(target, 0.0)) / self.player.bonus("rd_speed")
-        amount = min(amount, need + 1e-9)
+        # Cap validation precedes cash validation so stale repeated calls get the cap message.
+        budget_left = self.research_budget_limit(target)
+        if budget_left <= 1e-9:
+            raise ActionError("本季此研發專案已達投入上限")
+        if amount > self.player.cash + 1e-9:
+            raise ActionError("研發金額無效或現金不足")
+        if target not in self.player.rd_progress:
+            self._rd_cost_by_tech[target] = self.tech_cost(target)
+        speed = max(1e-9, self.player.bonus("rd_speed"))
+        amount = min(amount, budget_left, self.player.cash)
+        progress_added = amount * speed
+        if amount <= 1e-9 or progress_added <= 1e-9:
+            raise ActionError("本季此研發專案已達投入上限")
         self.player.cash -= amount
         self._q_rd += amount
-        prog[target] = prog.get(target, 0.0) + amount * self.player.bonus("rd_speed")
+        self.player.rd_progress[target] = self.player.rd_progress.get(target, 0.0) + progress_added
+        self._q_rd_by_tech[target] = self._q_rd_by_tech.get(target, 0.0) + progress_added
         return self._check_unlock()
 
+    def _unlock_research_project(self, tid: str):
+        co = self.player
+        co.researched.append(tid)
+        co.rd_progress.pop(tid, None)
+        self._rd_cost_by_tech.pop(tid, None)
+        tt.apply_effect(self, tid)
+        tech = self.techs.techs[tid]
+        if tech["kind"] == "node":
+            co.unlocked_nodes.append(tid)
+            co.unlocked_nodes.sort(key=self.node_order.index)
+            self.log(f"研發突破！{tid} 製程開發完成，可以建廠量產")
+        else:
+            self.log(f"研發完成：{tech.get('name_en', tech['name_zh']) if self.lang == 'en' else tech['name_zh']}")
+
     def _check_unlock(self) -> bool:
-        co, done = self.player, False
-        for tid in list(co.rd_progress):
-            if tid in co.researched or tid not in self.techs.techs:
-                continue
-            if co.rd_progress[tid] >= self.tech_cost(tid) - 1e-6 and tid in self.research_targets():
-                co.researched.append(tid)
-                co.rd_progress.pop(tid)
-                tt.apply_effect(self, tid)
-                t = self.techs.techs[tid]
-                if t["kind"] == "node":
-                    co.unlocked_nodes.append(tid)
-                    co.unlocked_nodes.sort(key=self.node_order.index)
-                    self.log(f"研發突破！{tid} 製程開發完成，可以建廠量產")
-                else:
-                    self.log(f"研發完成：{t.get('name_en', t['name_zh']) if self.lang == 'en' else t['name_zh']}")
-                done = True
+        co = self.player
+        if not self.tech_time_enabled:
+            done = False
+            for tid in list(co.rd_progress):
+                if tid in co.researched or tid not in self.techs.techs:
+                    continue
+                if co.rd_progress[tid] >= self.tech_cost(tid) - 1e-6 and tid in self.research_targets():
+                    self._unlock_research_project(tid)
+                    done = True
+            return done
+        done = False
+        # Predevelopment may reach 100%; unlock only after all prerequisites are researched.
+        while True:
+            unlocked = False
+            available = set(tt.available(self))
+            for tid in list(co.rd_progress):
+                if tid in co.researched or tid not in available:
+                    continue
+                if co.rd_progress[tid] >= self.rd_project_cost(tid) - 1e-6:
+                    self._unlock_research_project(tid)
+                    done = unlocked = True
+            if not unlocked:
+                break
         return done
 
     def build_fab(self, node: Optional[str] = None) -> Fab:
@@ -581,6 +700,7 @@ class SemiconductorEngine:
             self._distress = 0
 
     def _begin_quarter(self):
+        self._q_rd_by_tech = {}
         self._check_unlock()
         comp.update(self)
         tr.quarter_start(self)
