@@ -860,6 +860,11 @@ function feedback(kind, res, prev, capture) {
   const oldTech = Object.fromEntries((prev.techs || []).filter(t => !t.hidden).map(t => [t.id, t]));
   const newTech = (S.techs || []).filter(t => !t.hidden);
   const unlocked = newTech.filter(t => t.status === "done" && oldTech[t.id] && oldTech[t.id].status !== "done");
+  const capabilityReached = newTech.flatMap(t => {
+    const oldRows = Object.fromEntries((oldTech[t.id]?.capability || []).map(row => [row.id, row]));
+    return (t.capability || []).filter(row => row.met && !(oldRows[row.id] && oldRows[row.id].met))
+      .map(row => t.name + " · " + row.name);
+  });
   const progressed = newTech.filter(t => t.status === "available" && oldTech[t.id] && t.progress > oldTech[t.id].progress + 0.01);
   progressed.forEach(t => {
     const el = [...document.querySelectorAll("[data-rd-tech]")].find(x => x.dataset.rdTech === t.id);
@@ -868,8 +873,13 @@ function feedback(kind, res, prev, capture) {
   if (unlocked.length) {
     FX.banner(T("技術解鎖！", "Technology Unlocked!"), unlocked.map(t => t.name).join(" · "), "good");
     FX.burst("#rd", "sparks"); FX.pulse("#rd", "good"); SFX.play("unlock", 120);
-  } else if (kind === "research") {
+  } else if (kind === "research" && !capabilityReached.length) {
     FX.pulse("#rd", "good"); FX.floatText("#rd", T("研發進度增加", "R&D progress added"), "info");
+  }
+  if (capabilityReached.length) {
+    FX.banner(T("領域技術力達標", "Capability Threshold Reached"), capabilityReached.join(" · "), "good");
+    FX.burst("#rd", "sparks"); FX.pulse("#rd", "good");
+    if (!unlocked.length) SFX.play("unlock", 120);
   }
 
   // Fab construction, completion, yield improvement and capacity changes.
