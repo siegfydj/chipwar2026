@@ -80,7 +80,7 @@ T3 資料、P1 引擎與 P2 會議畫面已完成。原 §8 史實劇本戰不�
 
 ## T17｜科技研發加入時間、硬體與軟體需求（2026-11-14 使用者試玩回報；已經五人小組：`docs/design/decisions/PR-002-tech-hardware.md`）
 規格：`docs/design/TECH_HARDWARE_DEPENDENCIES.md`；資料草稿：`docs/handoff/incoming/tech_hardware_draft.json`。分四期：A 資料（先查證，含 KrF 年份問題）→ B 研發時間 → C 曝光機取得 → D 其他設備／EDA／材料。階段 C 併入 T12。
-**階段 B2（2026-11-14 追加，已經五人小組：`decisions/PR-003-tech-capability.md`）**：以領域技術力作為研發門檻（提督決斷式的「達成／還差 N」），規格 `docs/design/TECH_CAPABILITY.md`，資料草稿 `docs/handoff/incoming/tech_capability_draft.json`；B2a 軟門檻 → B2b 硬門檻 → B3 基礎研究，前置是階段 B。
+**階段 B2（2026-11-14 追加，已經五人小組：`decisions/PR-003-tech-capability.md`）**：以領域技術力作為研發門檻（提督決斷式的「達成／還差 N」），規格 `docs/design/TECH_CAPABILITY.md`，資料草稿 `docs/handoff/incoming/tech_capability_draft.json`；B2a 軟門檻 → B2b 硬門檻 → B3 基礎研究，前置是階段 B。 2026-11-14 擁有者裁示（`decisions/PR-004-capability-people-and-intel.md`）：領域維持五個；人物能力（領域主管）影響技術力取得；對手技術力處於迷霧，可用情報探查（公開／供應鏈／專家／秘密四種手段，只取得資訊）查看，投入越多細節越多；新增分期 B4（對手與迷霧）、B5a（合法情報探查）、B5b（領域主管與秘密手段，依賴 T10、T13）。 2026-11-14 再裁示（`decisions/PR-005-budget-meeting-and-rival-adaptation.md`）：新增階段 **BM 部門預算會議**（年度＋季度檢討，編列才有效，B3 與 B5a 依賴它）；秘密手段只給擁有間諜型人物的公司；對手依開局難度探查玩家並適應（加速／減速／大力搶單），併入 T13，預設關閉。**階段 B 已因平衡驗收未過而還原（PR #44），需重做：先修研發與 bot 邏輯、關閉時逐位元相同、平衡驗收獨立先跑、通過後才合併。**
 
 ## T4 P4／P5｜預算審議攻防戰、事件卡牌化（Claude 先補規格）
 規格大綱：同上 §3、§4。
