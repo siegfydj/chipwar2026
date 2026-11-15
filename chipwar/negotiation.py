@@ -212,19 +212,15 @@ def _refill(eng: "SemiconductorEngine"):
 
 
 def current_member(eng: "SemiconductorEngine") -> dict:
+    from .action_checks import require_action
+    require_action(eng, "require_meeting")
     mt = eng.pending_meeting
-    if not mt:
-        raise ActionError("目前沒有進行中的會議")
     return mt["members"][mt["current"]]
 
 
 def _require_meeting(eng: "SemiconductorEngine"):
-    if eng.game_over:
-        raise ActionError(f"遊戲已結束：{eng.game_over}")
-    if eng.pending_event:
-        raise ActionError("請先處理當前事件")
-    if not eng.pending_meeting:
-        raise ActionError("目前沒有進行中的會議")
+    from .action_checks import require_action
+    require_action(eng, "require_meeting")
 
 
 # ------------------------------------------------------------------ cards (§6)
@@ -237,28 +233,11 @@ def _static_ok(eng: "SemiconductorEngine", card: dict) -> bool:
 
 
 def card_playable(eng: "SemiconductorEngine", card: dict, member: dict) -> Tuple[bool, str]:
-    """(ok, reason). Reason is a Chinese player-facing message (i18n.message translates it)."""
-    mt = eng.pending_meeting
-    if card.get("side") != "player":
-        return False, "此卡不是玩家卡"
-    if mt and card["id"] in mt["used"]:
-        return False, "本場會議已使用過此卡"
-    left = mt["ap"] if mt else 0
-    if card["ap"] > left:
-        return False, f"談判點數不足（需要 {card['ap']}，剩餘 {left}）"
-    req = card.get("requires") or {}
-    if req.get("tech") and req["tech"] not in eng.player.researched:
-        return False, f"尚未研發所需技術：{req['tech']}"
-    ct = req.get("company_type", "any")
-    if ct != "any" and ct != company_type(eng.company):
-        return False, f"公司類型不符（限 {ct}）"
-    need = req.get("min_relationship", 0) or 0
-    rel = eng.relation(member["client"])
-    if rel < need:
-        return False, f"與 {member['client']} 的關係不足（需要 {need}，目前 {rel:.0f}）"
-    cash = (card.get("cost") or {}).get("cash", 0) or 0
-    if cash > eng.player.cash + 1e-9:
-        return False, f"現金不足（需要 {cash:.1f} 億，現有 {eng.player.cash:.1f} 億）"
+    """Use exactly the same card checks as actual play_card and preflight."""
+    from .action_checks import checks, message
+    for item in checks(eng, "card_core", {"card_id": card["id"]}):
+        if not item["ok"]:
+            return False, message(item["code"], item["params"], "zh")
     return True, ""
 
 
@@ -301,13 +280,8 @@ def play_card(eng: "SemiconductorEngine", card_id: str) -> dict:
     mt = eng.pending_meeting
     member = current_member(eng)
     card = cards(eng).get(card_id)
-    if card is None:
-        raise ActionError("無此卡片")
-    if card_id not in mt["hand"]:
-        raise ActionError("此卡不在手牌中")
-    ok, why = card_playable(eng, card, member)
-    if not ok:
-        raise ActionError(why)
+    from .action_checks import require_action
+    require_action(eng, "card_core", card_id=card_id)
     cost = card.get("cost") or {}
     eng.player.cash -= cost.get("cash", 0) or 0
     member["margin_pct"] += cost.get("margin_pct", 0) or 0
