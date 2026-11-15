@@ -25,8 +25,10 @@ def run_company(company, runs, seed):
     samples = {domain: [] for domain in ("litho", "process", "yield_ops", "design", "packaging")}
     total_gaps = []
     outcomes = []
+    milestones = []
     for offset in range(runs):
         g = SemiconductorEngine(seed=seed + offset, difficulty="normal", company=company)
+        reached = {}
         while not g.game_over:
             bot_turn(g)
             if g.pending_event:
@@ -38,13 +40,19 @@ def run_company(company, runs, seed):
                     for row in rows:
                         samples[row["id"]].append(row["remaining"])
                     total_gaps.append(sum(row["remaining"] for row in rows))
-            g.step_quarter()
+            quarter_report = g.step_quarter()
+            reached.setdefault(quarter_report["node"], int(quarter_report["date"][:4]))
+        milestones.append(reached)
         outcomes.append((g.end_state_result or {}).get("kind") or
                         ("bankruptcy" if g.game_over == "公司破產" else "term"))
     failures = sum(outcome != "term" for outcome in outcomes)
     print(f"{company}: runs={runs}, failures={failures}/{runs} "
           f"(bankruptcy={outcomes.count('bankruptcy')}, delisting={outcomes.count('delisting')}, "
           f"acquisition={outcomes.count('acquisition')}, term={outcomes.count('term')})")
+    for node in ("28nm", "7nm"):
+        years = [row[node] for row in milestones if node in row]
+        median_year = statistics.median(years) if years else None
+        print(f"first {node}: median_year={median_year} (n={len(years)}/{runs})")
     print("domain gap points (researchable tech/domain observations):")
     for domain, values in samples.items():
         print(f"  {domain}: n={len(values)} median={statistics.median(values) if values else 0:.1f} "

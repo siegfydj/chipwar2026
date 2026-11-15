@@ -861,8 +861,9 @@ function feedback(kind, res, prev, capture) {
   const newTech = (S.techs || []).filter(t => !t.hidden);
   const unlocked = newTech.filter(t => t.status === "done" && oldTech[t.id] && oldTech[t.id].status !== "done");
   const capabilityReached = newTech.flatMap(t => {
-    const oldRows = Object.fromEntries((oldTech[t.id]?.capability || []).map(row => [row.id, row]));
-    return (t.capability || []).filter(row => row.met && !(oldRows[row.id] && oldRows[row.id].met))
+    if (!oldTech[t.id]) return [];
+    const oldRows = Object.fromEntries((oldTech[t.id].capability || []).map(row => [row.id, row]));
+    return (t.capability || []).filter(row => row.met && oldRows[row.id] && !oldRows[row.id].met)
       .map(row => t.name + " · " + row.name);
   });
   const progressed = newTech.filter(t => t.status === "available" && oldTech[t.id] && t.progress > oldTech[t.id].progress + 0.01);
