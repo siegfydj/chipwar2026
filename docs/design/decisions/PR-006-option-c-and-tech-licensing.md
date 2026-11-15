@@ -46,10 +46,10 @@ PR #47（階段 B 第二版）驗收失敗。擁有者裁示走選項 C：不做
 ## 驗收條件
 見 `TECH_LICENSING.md` §7 與 `TECH_CAPABILITY.md` §10。
 
-## 未決事項（需擁有者裁示）
-- 我對「delay technique … done by any rival」的解讀是否正確。
-- 授權是否加持續權利金（建議不加）。
-- 授權是否同時縮短設備交期（建議不縮短）。
+## 未決事項 — 擁有者已於 2026-11-15 裁示（三項皆同意）
+- 對「delay technique … done by any rival」的解讀正確。
+- 授權不加持續權利金（第一版）。
+- 授權不縮短設備交期，硬體獨立。
 
 ## 受影響的規格檔
 `TECH_HARDWARE_DEPENDENCIES.md`（階段表）、`TECH_CAPABILITY.md`（前置與人物效果）、`PR-002`（註記被取代的條文）、`NEXT_TASKS.md`（T17 更新、新增 T18）。

@@ -166,3 +166,4 @@ Part C：{"suppliers":[{"id":"asml","share_by_year":{"1987":..,...,"2025":..},"m
 3. 寫 T4 P4（預算審議攻防戰）與 P5（事件卡牌化）的引擎規格。
 4. 審查 T5 資料並設計供應商／曝光機機制。
 5. 更新本檔與 `NEXT_TASKS.md` 的狀態。
+6. 審查 T17 B2a [PR #50](https://github.com/siegfydj/chipwar2026/pull/50)：Draft，feature CI 已通過；核對技術力公式／資料、迷霧與手機版 UI，審查前不得合併。
