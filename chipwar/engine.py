@@ -318,7 +318,6 @@ class SemiconductorEngine:
         require_action(self, "event_core", choice=choice)
         choices = e.get("choices", [])
         if not choices:
-            if choice == -1:
             # Effects for no-choice events are applied immediately in _begin_quarter().
             # This path only clears a legacy/stale save that restored such an event as pending.
             self.pending_event = None
