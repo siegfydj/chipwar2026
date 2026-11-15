@@ -61,6 +61,15 @@ The active game engine is the root module `chipwar/engine.py`.
 - Keep the game build reproducible and testable.
 - The user prefers autonomous continuation; proceed with reversible, low-risk work. Stop and ask only when an external account authorization, payment, public exposure, irreversible action, or a genuine product decision is required.
 
+### 2a. Acceptance stop rule (owner rule, applies to every agent and every phase)
+
+- Run the prescribed balance acceptance against the approved target values. Never invent, relax or reinterpret a target.
+- **If any required acceptance target is not met, STOP immediately and report.** Do not change other balance values, company traits, difficulty, starting resources, event probabilities, weights or bot behaviour to force a pass, and do not run balancing experiments without explicit owner direction.
+- Preserve the failed output, logs, seeds, configuration, measured values, target values and the exact reproduction steps, and report them.
+- Count ANY run whose outcome is not "term" (bankruptcy, delisting, acquisition) as a failure; always show those columns.
+- Claude is the designated reviewer. A PR that is marked Draft or "validation" must not be merged before Claude has reviewed it and reported; no agent may self-approve.
+- This rule survives the shelving of the fixed R&D time Phase B (PR-006 Option C) and applies to B2b, T18 licensing and every later phase.
+
 ## 3. Required validation commands
 
 Run from the repository root using Python 3.12:

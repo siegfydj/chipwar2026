@@ -98,3 +98,19 @@ def test_disabled_capability_does_not_change_simulation_history(monkeypatch):
                 game.step_quarter()
     assert enabled_off.history == baseline.history
     assert to_dict(enabled_off) == to_dict(baseline)
+
+
+def test_public_state_keeps_fog_of_war_for_capability():
+    from chipwar import webapi
+    webapi.new_game(seed=3)
+    state = json.loads(webapi.get_state())["state"]
+    masked = [row for row in state["techs"] if "status" not in row]
+    shown = [row for row in state["techs"] if "status" in row]
+    assert masked and shown
+    assert all(row == {"hidden": True, "kind": row["kind"]} for row in masked)
+    assert all("capability" in row for row in shown)
+    public = state["tech_capability"]
+    assert "techs" not in public
+    assert set(public) <= {"enabled", "hard", "domains", "reference_curve"}
+    assert public["reference_curve"][-1]["year"] == state["year"]
+
