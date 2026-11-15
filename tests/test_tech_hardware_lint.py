@@ -48,3 +48,12 @@ def test_lint_rejects_deprecated_litho_year_field(tmp_path):
     (data_dir / "litho.json").write_text(json.dumps(litho), encoding="utf-8")
     errors, _ = lint_tech_hardware(data_dir)
     assert any("deprecated first_commercial_year" in e for e in errors)
+
+
+def test_tech_time_config_is_default_off_and_valid():
+    config = json.loads((DATA / "config.json").read_text(encoding="utf-8"))
+    assert config["tech_time"] == {
+        "enabled": False, "predevelopment_start_fraction": 0.6, "max_parallel_projects": 2
+    }
+    errors, _ = lint_tech_hardware(DATA)
+    assert not any("tech_time" in error for error in errors)

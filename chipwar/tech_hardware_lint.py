@@ -15,6 +15,25 @@ def lint_tech_hardware(data_dir: Path | str | None = None) -> tuple[list[str], l
         except (OSError, json.JSONDecodeError) as exc:
             errors.append(f"{name}: cannot read valid JSON ({exc})"); return None
     doc, tree, litho = read_json("tech_hardware.json"), read_json("tech_tree.json"), read_json("litho.json")
+    config_path = root / "config.json"
+    if config_path.exists():
+        config = read_json("config.json")
+        if isinstance(config, dict):
+            time_rule = config.get("tech_time")
+            if not isinstance(time_rule, dict):
+                errors.append("config.json: tech_time must be an object")
+            else:
+                enabled = time_rule.get("enabled")
+                if not isinstance(enabled, bool):
+                    errors.append("config.json: tech_time.enabled must be boolean")
+                elif enabled is not False:
+                    errors.append("config.json: tech_time.enabled must remain false in this PR")
+                fraction = time_rule.get("predevelopment_start_fraction")
+                if isinstance(fraction, bool) or not isinstance(fraction, (int, float)) or not 0 < fraction <= 1:
+                    errors.append("config.json: tech_time.predevelopment_start_fraction must be in (0, 1]")
+                slots = time_rule.get("max_parallel_projects")
+                if isinstance(slots, bool) or not isinstance(slots, int) or slots < 1:
+                    errors.append("config.json: tech_time.max_parallel_projects must be a positive integer")
     if not isinstance(doc, dict) or not isinstance(tree, list) or not isinstance(litho, dict): return errors, warnings
     tree_by_id = {r.get("id"): r for r in tree if isinstance(r, dict)}
     litho_rows = litho.get("tool_generations", []); litho_by_id = {r.get("id"): r for r in litho_rows if isinstance(r, dict)}

@@ -8,6 +8,8 @@ from chipwar.models import Contract
 
 def new(seed=0):
     g = SemiconductorEngine(seed=seed)
+    g.cfg["tech_time"]["enabled"] = False
+    g.tech_time_enabled = False
     g.event_defs = []          # isolate from random events
     g.pending_event = None
     return g

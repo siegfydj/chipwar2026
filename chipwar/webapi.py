@@ -84,13 +84,40 @@ def state() -> dict:
             # Do not send identifying metadata for technologies behind the fog.
             techs.append({"hidden": True, "kind": t["kind"]})
             continue
-        status = "done" if tid in done else "available" if tid in avail else "locked"
+        active_project = tid in co.rd_progress
+        status = "done" if tid in done else "available" if tid in avail or active_project else "locked"
         visible_requires = [req for req in t["requires"] if req in reveal]
+        project_cost = g.rd_project_cost(tid) if active_project else g.tech_cost(tid)
+        progress_value = co.rd_progress.get(tid, 0.0)
+        min_quarters = g.rd_tech_data.get(tid, {}).get("min_rd_quarters")
+        quarter_cap = g.research_progress_limit(tid) if g.tech_time_enabled else 0.0
+        remaining_progress = max(0.0, project_cost - progress_value)
+        remaining_quarters = (math.ceil(remaining_progress / quarter_cap)
+                              if g.tech_time_enabled and quarter_cap > 1e-9 else None)
+        start_reason = None
+        if g.tech_time_enabled and status != "done":
+            missing = [req for req in t["requires"]
+                       if not g._prerequisite_ready_for_predevelopment(req)]
+            if active_project and remaining_progress <= 1e-6 and any(req not in done for req in t["requires"]):
+                start_reason = ("研發進度已滿，等待前置技術完成"
+                                if g.lang == "zh" else "Progress is complete; waiting for prerequisites to finish")
+            elif active_project and g.research_budget_limit(tid) <= 1e-9:
+                start_reason = ("本季投入上限已達，下一季可繼續"
+                                if g.lang == "zh" else "This quarter's cap is reached; continue next quarter")
+            elif missing:
+                start_reason = ("前置技術尚未達 60% 預研門檻"
+                                if g.lang == "zh" else "Prerequisites have not reached the 60% predevelopment threshold")
+            elif not active_project and len(co.rd_progress) >= g.research_project_limit():
+                start_reason = (f"同時研發專案已達上限（{g.research_project_limit()}）"
+                                if g.lang == "zh" else f"Concurrent project limit reached ({g.research_project_limit()})")
         techs.append({"id": tid, "name": t.get("name_en", tid) if g.lang == "en" else t["name_zh"], "name_en": t.get("name_en", tid), "kind": t["kind"],
                       "year": t["year"], "requires": visible_requires, "status": status,
                       "effect": t.get("effect", {}), "desc": t.get("desc_en", t.get("desc_zh", "")) if g.lang == "en" else t.get("desc_zh", ""),
-                      "cost": _r(g.tech_cost(tid), 1) if status == "available" else None,
-                      "progress": _r(co.rd_progress.get(tid, 0.0), 1)})
+                      "cost": _r(project_cost, 1) if status == "available" else None,
+                      "progress": _r(progress_value, 1), "project_active": active_project,
+                      "min_rd_quarters": min_quarters, "remaining_quarters": remaining_quarters,
+                      "quarter_budget": _r(g.research_budget_limit(tid), 2) if status == "available" else 0,
+                      "start_reason": start_reason})
     f = g.cfg["finance"]
     recent = [h["net_income"] for h in g.history[-4:]]
     cooldown = 0
@@ -137,6 +164,8 @@ def state() -> dict:
                    for i, o in enumerate(g.offers)],
         "techs": techs,
         "research": {"suggested": sug, "next_node": g.next_research_node(),
+                     "project_count": len(co.rd_progress), "project_limit": g.research_project_limit() if g.tech_time_enabled else 0,
+                     "tech_time_enabled": g.tech_time_enabled,
                      "targets": [t for t in techs if t.get("status") == "available"]},
         "build": {"node": best, "cost": _r(g.fab_cost(best), 1),
                   "quarters": g.tech_tree[best].build_quarters,

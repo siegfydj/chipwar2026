@@ -36,6 +36,10 @@ jobs:
       - name: Run test suite
         run: python -m pytest -q
 
+      - name: T17 Phase B paired 50-seed acceptance (all companies)
+        if: always()
+        run: python tools/t17_phase_b_balance_report.py --runs 50
+
       - name: T7 paired 50-seed balance report (all companies)
         run: python tools/t7_balance_report.py --runs 50
 
