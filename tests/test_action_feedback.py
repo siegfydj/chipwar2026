@@ -67,6 +67,7 @@ def test_readonly_preflight_matches_actual_action(company, action, args, invoke)
 @pytest.mark.parametrize("language", ("zh", "en"))
 def test_success_feedback_and_preflight_contract(language):
     w.new_game(17, language)
+    w.G.pending_event = None  # isolate valid loan from generated opening event
     before = snapshot()
     pre = unpack(w.preflight("loan", {"amount": 1}))
     assert pre["ok"] and snapshot() == before
@@ -138,6 +139,7 @@ def test_linter_rejects_missing_english_and_uncoded_raise(tmp_path):
 
 def test_normal_engine_uses_shared_validation():
     g = SemiconductorEngine(seed=4)
+    g.pending_event = None  # isolate invalid loan amount from opening event
     actual = action_checks.preflight(g, "loan", {"amount": 0})
     assert not actual["ok"]
     with pytest.raises(finance.ActionError) as exc:
