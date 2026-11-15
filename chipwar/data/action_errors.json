@@ -1,0 +1,338 @@
+{
+  "game_not_started": {
+    "zh": "尚未開始遊戲",
+    "en": "No game has been started.",
+    "label_zh": "遊戲已初始化",
+    "label_en": "Game initialized",
+    "hint_zh": "請先開始新遊戲。",
+    "hint_en": "Start a new game first."
+  },
+  "game_over": {
+    "zh": "遊戲已結束：{reason}",
+    "en": "Game over: {reason}",
+    "label_zh": "遊戲尚未結束",
+    "label_en": "Game still active",
+    "hint_zh": "請開始新遊戲或讀取有效存檔。",
+    "hint_en": "Start a new game or load a valid save."
+  },
+  "pending_event": {
+    "zh": "請先處理當前事件",
+    "en": "Resolve the current event first.",
+    "label_zh": "沒有待處理事件",
+    "label_en": "No unresolved event",
+    "hint_zh": "請前往事件面板選擇處理方式。",
+    "hint_en": "Open the event panel and resolve the event."
+  },
+  "loan_amount": {
+    "zh": "借款金額必須大於 0",
+    "en": "Loan amount must be greater than zero.",
+    "label_zh": "借款金額大於零",
+    "label_en": "Loan amount above zero",
+    "hint_zh": "輸入正數金額。",
+    "hint_en": "Enter a positive amount."
+  },
+  "loan_credit": {
+    "zh": "銀行授信額度不足（剩餘 {available} 億）",
+    "en": "Insufficient bank credit ({available} hundred million available).",
+    "label_zh": "借款不超過可用授信額度",
+    "label_en": "Loan within available credit",
+    "hint_zh": "將借款金額調整至 {available} 億以下，或改善淨值。",
+    "hint_en": "Reduce the amount to {available} hundred million or improve equity."
+  },
+  "bond_not_listed": {
+    "zh": "公司需先上市（IPO）才能發行公司債",
+    "en": "Complete an IPO before issuing corporate bonds.",
+    "label_zh": "公司已上市",
+    "label_en": "Company is listed",
+    "hint_zh": "先完成 IPO。",
+    "hint_en": "Complete an IPO first."
+  },
+  "bond_min": {
+    "zh": "公司債最低發行額 {minimum} 億",
+    "en": "Minimum bond issuance is {minimum} hundred million.",
+    "label_zh": "達到最低發債額",
+    "label_en": "Meets minimum bond issue",
+    "hint_zh": "最低需 {minimum} 億。",
+    "hint_en": "Issue at least {minimum} hundred million."
+  },
+  "bond_limit": {
+    "zh": "發債額度不足（剩餘 {available} 億）",
+    "en": "Insufficient bond capacity ({available} hundred million available).",
+    "label_zh": "發債不超過剩餘額度",
+    "label_en": "Bond within remaining capacity",
+    "hint_zh": "降低發債金額，或先提升公司淨值。",
+    "hint_en": "Reduce the issue or improve equity."
+  },
+  "ipo_already_listed": {
+    "zh": "公司已上市",
+    "en": "Company is already publicly listed.",
+    "label_zh": "公司尚未上市",
+    "label_en": "Company not already listed",
+    "hint_zh": "已上市公司請使用現金增資。",
+    "hint_en": "Use a secondary offering instead."
+  },
+  "ipo_fraction": {
+    "zh": "IPO 釋股比例需介於 0 ~ {maximum}",
+    "en": "IPO offering fraction must be greater than zero and at most {maximum}.",
+    "label_zh": "IPO 釋股比例合法",
+    "label_en": "Valid IPO fraction",
+    "hint_zh": "請在 0～{maximum} 內輸入正數比例。",
+    "hint_en": "Choose a positive fraction no higher than {maximum}."
+  },
+  "ipo_profit": {
+    "zh": "上市條件：近 4 季中至少 {needed} 季獲利",
+    "en": "IPO requires profit in at least {needed} of the last four quarters.",
+    "label_zh": "近四季獲利季數達標",
+    "label_en": "Enough profitable quarters",
+    "hint_zh": "至少需 {needed} 季獲利，繼續經營改善獲利。",
+    "hint_en": "Reach {needed} profitable quarters in the last four."
+  },
+  "secondary_not_listed": {
+    "zh": "公司需先上市",
+    "en": "The company must be listed first.",
+    "label_zh": "公司已上市",
+    "label_en": "Company is listed",
+    "hint_zh": "先完成 IPO。",
+    "hint_en": "Complete an IPO first."
+  },
+  "secondary_fraction": {
+    "zh": "現金增資比例需介於 0 ~ {maximum}",
+    "en": "Secondary offering fraction must be greater than zero and at most {maximum}.",
+    "label_zh": "增資比例合法",
+    "label_en": "Valid secondary fraction",
+    "hint_zh": "請在 0～{maximum} 內輸入正數比例。",
+    "hint_en": "Choose a positive fraction no higher than {maximum}."
+  },
+  "secondary_cooldown": {
+    "zh": "距上次募資未滿 {minimum} 季",
+    "en": "The required {minimum}-quarter fundraising cooldown has not elapsed.",
+    "label_zh": "距上次募資間隔達標",
+    "label_en": "Fundraising cooldown elapsed",
+    "hint_zh": "再等 {remaining} 季。",
+    "hint_en": "Wait {remaining} more quarters."
+  },
+  "research_no_target": {
+    "zh": "沒有可研發的技術",
+    "en": "There are no technologies available for research.",
+    "label_zh": "有可研發技術",
+    "label_en": "Research target available",
+    "hint_zh": "請在科技樹查看解鎖條件。",
+    "hint_en": "Check prerequisites in the technology tree."
+  },
+  "research_prerequisites": {
+    "zh": "尚未滿足前置技術：{missing}",
+    "en": "Prerequisite technologies not completed: {missing}.",
+    "label_zh": "前置技術已解鎖",
+    "label_en": "Prerequisites completed",
+    "hint_zh": "先完成 {missing}。",
+    "hint_en": "Research {missing} first."
+  },
+  "research_unavailable": {
+    "zh": "無法研發此技術",
+    "en": "This technology cannot be researched.",
+    "label_zh": "目標可研發",
+    "label_en": "Target can be researched",
+    "hint_zh": "請選擇目前可以研發的技術。",
+    "hint_en": "Choose a currently researchable technology."
+  },
+  "research_amount": {
+    "zh": "研發金額無效或現金不足",
+    "en": "Invalid R&D investment or insufficient cash.",
+    "label_zh": "研發金額有效且不超過現金",
+    "label_en": "R&D amount valid and affordable",
+    "hint_zh": "請投入正數且不超過可用現金 {available} 億。",
+    "hint_en": "Invest a positive amount up to {available} hundred million."
+  },
+  "fab_node": {
+    "zh": "尚未掌握 {node} 製程",
+    "en": "The {node} process node has not been unlocked.",
+    "label_zh": "已掌握建廠製程",
+    "label_en": "Process node unlocked",
+    "hint_zh": "先完成該製程的研發。",
+    "hint_en": "Research the process node first."
+  },
+  "fab_cash": {
+    "zh": "建廠需 {cost} 億，現金不足（{cash} 億）",
+    "en": "Fab construction costs {cost} hundred million; only {cash} available.",
+    "label_zh": "現金足夠支付建廠成本",
+    "label_en": "Enough cash for fab construction",
+    "hint_zh": "可透過借款、發債或增資取得資金。",
+    "hint_en": "Raise funds by loan, bond or offering."
+  },
+  "offer_missing": {
+    "zh": "無此訂單",
+    "en": "Contract offer not found.",
+    "label_zh": "訂單存在",
+    "label_en": "Offer exists",
+    "hint_zh": "重新整理訂單清單。",
+    "hint_en": "Refresh the offer list."
+  },
+  "accept_all_empty": {
+    "zh": "目前沒有可交付的訂單",
+    "en": "No safely deliverable contract offers are available.",
+    "label_zh": "有可承接的訂單",
+    "label_en": "Deliverable offers available",
+    "hint_zh": "先完成建廠或等待新訂單。",
+    "hint_en": "Build capacity or wait for new offers."
+  },
+  "event_missing": {
+    "zh": "目前沒有待處理事件",
+    "en": "There is no pending event.",
+    "label_zh": "有待處理事件",
+    "label_en": "An event is pending",
+    "hint_zh": "若目前沒有事件，不需選擇。",
+    "hint_en": "There is no event to resolve."
+  },
+  "event_no_choices": {
+    "zh": "此事件沒有選項，請確認後繼續",
+    "en": "This event has no choices; acknowledge it to continue.",
+    "label_zh": "使用正確的事件確認方式",
+    "label_en": "Valid event acknowledgement",
+    "hint_zh": "請使用確認操作，而不是選擇不存在的選項。",
+    "hint_en": "Acknowledge the event instead of selecting a choice."
+  },
+  "event_invalid_choice": {
+    "zh": "無此選項",
+    "en": "Choice not found.",
+    "label_zh": "事件選項存在",
+    "label_en": "Event choice exists",
+    "hint_zh": "請選擇有效選項。",
+    "hint_en": "Select a valid choice."
+  },
+  "event_requirements": {
+    "zh": "條件不足，無法選擇此選項",
+    "en": "Requirements not met; this choice is unavailable.",
+    "label_zh": "滿足事件選項條件",
+    "label_en": "Event choice requirements met",
+    "hint_zh": "查看所需現金與條件，或選擇其他選項。",
+    "hint_en": "Meet the cash/condition requirements or choose another option."
+  },
+  "meeting_in_progress": {
+    "zh": "請先完成年度產能分配會議",
+    "en": "Finish the annual capacity-allocation meeting first.",
+    "label_zh": "沒有未完成會議",
+    "label_en": "No unfinished meeting",
+    "hint_zh": "前往會議完成出牌或委託處理。",
+    "hint_en": "Finish or delegate the current meeting."
+  },
+  "meeting_missing": {
+    "zh": "目前沒有進行中的會議",
+    "en": "There is no meeting in progress.",
+    "label_zh": "會議正在進行",
+    "label_en": "Meeting in progress",
+    "hint_zh": "請等待年度會議開始。",
+    "hint_en": "Wait until a meeting begins."
+  },
+  "card_missing": {
+    "zh": "無此卡片",
+    "en": "Card not found.",
+    "label_zh": "卡片存在",
+    "label_en": "Card exists",
+    "hint_zh": "請從目前的手牌選擇卡片。",
+    "hint_en": "Choose a card from the current hand."
+  },
+  "card_not_in_hand": {
+    "zh": "此卡不在手牌中",
+    "en": "This card is not in your hand.",
+    "label_zh": "卡片在手牌中",
+    "label_en": "Card in hand",
+    "hint_zh": "請選擇目前手牌中的卡片。",
+    "hint_en": "Select a card currently in your hand."
+  },
+  "card_player_only": {
+    "zh": "此卡不是玩家卡",
+    "en": "This is not a player card.",
+    "label_zh": "卡片可由玩家使用",
+    "label_en": "Card belongs to player",
+    "hint_zh": "只能使用玩家卡片。",
+    "hint_en": "Only player-side cards may be played."
+  },
+  "card_used": {
+    "zh": "本場會議已使用過此卡",
+    "en": "This card has already been played in this meeting.",
+    "label_zh": "卡片本場尚未使用",
+    "label_en": "Card not already used",
+    "hint_zh": "請改選其他卡片。",
+    "hint_en": "Choose another card."
+  },
+  "card_ap": {
+    "zh": "談判點數不足（需要 {required}，剩餘 {current}）",
+    "en": "Not enough negotiation points (need {required}, {current} left).",
+    "label_zh": "談判點數足夠",
+    "label_en": "Enough negotiation points",
+    "hint_zh": "等待下一輪或選擇成本更低的卡片。",
+    "hint_en": "Wait for another round or use a cheaper card."
+  },
+  "card_tech": {
+    "zh": "尚未研發所需技術：{tech}",
+    "en": "Required technology not researched: {tech}.",
+    "label_zh": "卡片所需技術已研發",
+    "label_en": "Required card technology researched",
+    "hint_zh": "先研發 {tech}。",
+    "hint_en": "Research {tech} first."
+  },
+  "card_company_type": {
+    "zh": "公司類型不符（限 {required}）",
+    "en": "Company type not allowed (requires {required}).",
+    "label_zh": "公司類型符合條件",
+    "label_en": "Company type matches",
+    "hint_zh": "此卡限制特定公司類型。",
+    "hint_en": "This card is limited to a company type."
+  },
+  "card_relation": {
+    "zh": "與 {client} 的關係不足（需要 {required}，目前 {current}）",
+    "en": "Relationship with {client} too low (need {required}, currently {current}).",
+    "label_zh": "客戶關係足夠",
+    "label_en": "Client relationship sufficient",
+    "hint_zh": "優先履約改善客戶關係。",
+    "hint_en": "Improve relations by fulfilling contracts."
+  },
+  "card_cash": {
+    "zh": "現金不足（需要 {required} 億，現有 {current} 億）",
+    "en": "Insufficient cash (need {required} hundred million; have {current}).",
+    "label_zh": "出牌現金足夠",
+    "label_en": "Enough cash to play card",
+    "hint_zh": "籌資或改用成本較低的卡牌。",
+    "hint_en": "Raise funds or use a cheaper card."
+  },
+  "save_format": {
+    "zh": "讀檔失敗：存檔格式無效",
+    "en": "Failed to load save: invalid JSON format.",
+    "label_zh": "存檔文字格式有效",
+    "label_en": "Save JSON is valid",
+    "hint_zh": "請貼上完整有效的 JSON 存檔碼。",
+    "hint_en": "Paste a complete JSON save code."
+  },
+  "save_version": {
+    "zh": "讀檔失敗：不支援的存檔版本 {version}",
+    "en": "Failed to load save: unsupported save version {version}.",
+    "label_zh": "存檔版本受支援",
+    "label_en": "Save version supported",
+    "hint_zh": "請使用支援的遊戲版本存檔。",
+    "hint_en": "Use a save from a supported game version."
+  },
+  "save_data": {
+    "zh": "讀檔失敗：{reason}",
+    "en": "Failed to load save: {reason}.",
+    "label_zh": "存檔資料可讀取",
+    "label_en": "Save data can be loaded",
+    "hint_zh": "確認存檔完整無毀損。",
+    "hint_en": "Check that the save data is intact."
+  },
+  "save_ready": {
+    "zh": "目前沒有可以儲存的遊戲",
+    "en": "No game is available to save.",
+    "label_zh": "目前遊戲可儲存",
+    "label_en": "Game can be saved",
+    "hint_zh": "請先開始遊戲。",
+    "hint_en": "Start a game first."
+  },
+  "cli_number": {
+    "zh": "請輸入數字",
+    "en": "Please enter a number.",
+    "label_zh": "輸入數字格式正確",
+    "label_en": "Valid number input",
+    "hint_zh": "請輸入有效數字。",
+    "hint_en": "Enter a valid number."
+  }
+}
