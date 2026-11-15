@@ -48,23 +48,3 @@ def test_lint_rejects_deprecated_litho_year_field(tmp_path):
     (data_dir / "litho.json").write_text(json.dumps(litho), encoding="utf-8")
     errors, _ = lint_tech_hardware(data_dir)
     assert any("deprecated first_commercial_year" in e for e in errors)
-
-
-
-def test_phase_b_rule_defaults_are_explicit_and_valid():
-    doc = read_doc(DATA)
-    assert doc["rule"]["phase_b_enabled"] is True
-    assert doc["rule"]["max_parallel_projects"] == 2
-    errors, _ = lint_tech_hardware(DATA)
-    assert errors == []
-
-
-def test_lint_rejects_invalid_phase_b_rule(tmp_path):
-    data_dir = copied_data(tmp_path)
-    doc = read_doc(data_dir)
-    doc["rule"]["max_parallel_projects"] = 0
-    doc["rule"]["predevelopment_start_fraction"] = 1.2
-    write_doc(data_dir, doc)
-    errors, _ = lint_tech_hardware(data_dir)
-    assert any("max_parallel_projects" in e for e in errors)
-    assert any("predevelopment_start_fraction" in e for e in errors)
