@@ -444,10 +444,10 @@ def test_allocation_penalty_mult_scales_shortfall_penalty():
 
 
 # ------------------------------------------------------------------ save / load
-def test_save_v4_persists_meeting_state_and_old_saves_load():
+def test_save_v5_persists_meeting_state_and_old_saves_load():
     g = meeting_game()
     d = json.loads(json.dumps(to_dict(g)))
-    assert d["version"] == VERSION == 4
+    assert d["version"] == VERSION == 5
     assert d["pending_meeting"] == g.pending_meeting
     g2 = from_dict(d)
     assert g2.pending_meeting == g.pending_meeting and g2.allocations == g.allocations
