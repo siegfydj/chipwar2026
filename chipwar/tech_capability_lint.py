@@ -128,7 +128,8 @@ def lint_tech_capability(data_dir=None):
             if prior["game_year"] <= row["game_year"] - 1:
                 for domain, value in prior["grant"].items():
                     historical[domain] = historical.get(domain, 0) + value
-        for domain, need in row["required"].items():
+        actual_required = got.get("required", {})
+        for domain, need in actual_required.items():
             if need > historical.get(domain, 0):
                 errors.append(f"{row['id']}: {domain} requirement {need} exceeds historical reference {historical.get(domain, 0)}")
     return errors

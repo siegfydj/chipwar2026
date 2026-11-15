@@ -215,7 +215,7 @@ See `docs/handoff/NEXT_TASKS.md` (Claude Lead inventory, 2026-11-10): T1 Gemini-
 
 ## 9. Current one-line status
 
-**Cloudflare production is live at https://chipwar2026.pages.dev. T17 Phase A addendum PR #38 is merged to main at `ec0b49a9db5c78f01be13b2a15e82e3afc9724c7`; main CI run #43629895030 passed all steps, including 149 pytest tests, T7 paired 50-seed balance report, standalone web build, and JavaScript syntax check. Phase B has not started. Its balance acceptance stop-rule is defined in section 8d.**
+**Cloudflare production is live at https://chipwar2026.pages.dev. T17 Phase A addendum PR #38 is merged to main at `ec0b49a9db5c78f01be13b2a15e82e3afc9724c7`. Fixed R&D time Phase B is shelved by PR-006 Option C. T17 B2a soft technology capability is in progress on `feature/t17-phase-b2a-tech-capability`; see section 8e.**
 
 
 ## 8c. T17 Phase A addendum (2026-11-15)
@@ -247,3 +247,14 @@ This section records the user's explicit instruction. It overrides any agent's d
 - The existing T7 paired 50-seed report in main CI run #43629895030 is a Phase A regression baseline only; it does not itself satisfy or pre-approve Phase B acceptance.
 - This rule applies to every agent and handoff (ChatGPT, Claude, Gemini, Codex, or human contributor). Never treat a failed acceptance as permission to tune unrelated values.
 
+
+
+## 8e. T17 B2a soft technology capability (2026-11-15)
+
+- Owner decision PR-006 Option C: fixed R&D time is shelved; PR #47 was closed unmerged and its branch retained. B2a is independent of that work.
+- Active feature branch: `feature/t17-phase-b2a-tech-capability`, based on latest main at task start.
+- Scope: five-domain capability points from completed-tech grants plus capped operating experience; formula-generated data and lint; read-only web API; bilingual technology cards and five-domain historical-reference overview; save v5 with old-save compatibility.
+- B2a remains soft only: `enabled=true`, `hard=false`; no research blocking and no balance-value changes.
+- Acceptance report counts every `outcome != "term"` as failure, with bankruptcy/delisting/acquisition broken out separately.
+- Required validation: `python -m chipwar.lint`, `python -m pytest -q`, `python tools/tech_capability_report.py --runs 50`, standalone web build, and JS syntax check. Do not claim completion until all required checks are green.
+- Current PR and CI status: pending creation / verification; do not merge. Claude review required before any merge.

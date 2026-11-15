@@ -174,7 +174,9 @@ def state() -> dict:
         "book_equity": _r(finance.book_equity(g), 1),
     }
     if capability is not None:
-        out["tech_capability"] = capability
+        public_capability = dict(capability)
+        public_capability.pop("techs", None)
+        out["tech_capability"] = public_capability
     return out
 
 
