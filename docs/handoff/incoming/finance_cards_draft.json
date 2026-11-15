@@ -1,0 +1,390 @@
+[
+ {
+  "id": "fin_card_001",
+  "name_zh": "提供擔保品",
+  "name_en": "Pledge Fab Collateral",
+  "side": "player",
+  "kind": "bank_loan",
+  "ap": 2,
+  "effects": [
+   {
+    "criterion": "collateral",
+    "value": 30
+   },
+   {
+    "criterion": "trust",
+    "value": 10
+   }
+  ],
+  "cost": {
+   "cash": 0,
+   "restriction": "指定晶圓廠房與設備設定抵押權，處分或轉讓前須經債權人同意。"
+  },
+  "real_basis_zh": "企業向銀行申請專案融資時，常以廠房不動產及高價生產設備設定抵押以降低違約風險。",
+  "flavor_zh": "把最值錢的無塵室與曝光機押上談判桌，銀行團的臉色瞬間緩和了許多。"
+ },
+ {
+  "id": "fin_card_002",
+  "name_zh": "提供財務預測",
+  "name_en": "Submit Financial Projections",
+  "side": "player",
+  "kind": "any",
+  "ap": 1,
+  "effects": [
+   {
+    "criterion": "outlook",
+    "value": 20
+   },
+   {
+    "criterion": "transparency",
+    "value": 15
+   }
+  ],
+  "cost": {
+   "cash": 0,
+   "restriction": "若未來實際營收低於預測基準，將觸發信用評等下調。"
+  },
+  "real_basis_zh": "融資機構與投資人會審閱企業編製的未來數年損益、資產負債與現金流量預測表以評估償債能力。",
+  "flavor_zh": "厚厚一疊產能爬坡與毛利率模型，試圖用未來的現金流說服眼前的金主。"
+ },
+ {
+  "id": "fin_card_003",
+  "name_zh": "聘請財務顧問",
+  "name_en": "Hire Financial Advisor",
+  "side": "player",
+  "kind": "ipo",
+  "ap": 1,
+  "effects": [
+   {
+    "criterion": "transparency",
+    "value": 25
+   },
+   {
+    "criterion": "trust",
+    "value": 15
+   },
+   {
+    "criterion": "price",
+    "value": 10
+   }
+  ],
+  "cost": {
+   "cash": 50,
+   "restriction": "無"
+  },
+  "real_basis_zh": "企業在進行首次公開募股、發債或大型聯貸前，通常會委任投資銀行或財務顧問協助架構設計與定價。",
+  "flavor_zh": "花大錢請來西裝筆挺的投行團隊，讓原本粗糙的募資簡報瞬間具備華爾街水準。"
+ },
+ {
+  "id": "fin_card_004",
+  "name_zh": "客戶訂單證明",
+  "name_en": "Present Customer Backlog",
+  "side": "player",
+  "kind": "any",
+  "ap": 2,
+  "effects": [
+   {
+    "criterion": "repayment",
+    "value": 25
+   },
+   {
+    "criterion": "outlook",
+    "value": 20
+   }
+  ],
+  "cost": {
+   "cash": 0,
+   "restriction": "無"
+  },
+  "real_basis_zh": "具備法律約束力的長期供貨合約或不可取消訂單，能有效證明企業未來的營收能見度與還款來源。",
+  "flavor_zh": "攤開大客戶簽署的產能預訂協議，沒有什麼比白紙黑字的訂單更有說服力。"
+ },
+ {
+  "id": "fin_card_005",
+  "name_zh": "引入策略投資人",
+  "name_en": "Onboard Strategic Investor",
+  "side": "player",
+  "kind": "offering",
+  "ap": 3,
+  "effects": [
+   {
+    "criterion": "trust",
+    "value": 30
+   },
+   {
+    "criterion": "outlook",
+    "value": 25
+   },
+   {
+    "criterion": "price",
+    "value": 15
+   }
+  ],
+  "cost": {
+   "cash": 0,
+   "restriction": "釋出部分股權與董事席次，並須優先保留部分產能供策略股東使用。"
+  },
+  "real_basis_zh": "重資本製造業常透過私募或現金增資引入上下游產業夥伴作為策略股東，兼具資金挹注與業務綁定效益。",
+  "flavor_zh": "讓關鍵大客戶或供應商直接入股，不僅帶來銀彈，更為市場注入一劑強心針。"
+ },
+ {
+  "id": "fin_card_006",
+  "name_zh": "接受限制條款",
+  "name_en": "Accept Financial Covenants",
+  "side": "player",
+  "kind": "bank_loan",
+  "ap": 1,
+  "effects": [
+   {
+    "criterion": "repayment",
+    "value": 20
+   },
+   {
+    "criterion": "trust",
+    "value": 20
+   }
+  ],
+  "cost": {
+   "cash": 0,
+   "restriction": "設定年度資本支出上限與最低帳上現金水位下限，違約將導致貸款提前到期。"
+  },
+  "real_basis_zh": "銀行授信合約中常訂定財務承諾條款，限制借款人的資本支出規模並要求維持最低流動性比率。",
+  "flavor_zh": "簽下緊箍咒換取資金過關，往後每一筆擴廠預算都得看債權人的臉色。"
+ },
+ {
+  "id": "fin_card_007",
+  "name_zh": "接受較高利率",
+  "name_en": "Accept Higher Yield",
+  "side": "player",
+  "kind": "bond",
+  "ap": 1,
+  "effects": [
+   {
+    "criterion": "price",
+    "value": 30
+   }
+  ],
+  "cost": {
+   "cash": 0,
+   "restriction": "融資期間每季利息支出顯著增加，壓縮淨利空間。"
+  },
+  "real_basis_zh": "當市場資金緊縮或發行人信用風險較高時，提高票面利率或借款加碼幅度是吸引資金認購的直接手段。",
+  "flavor_zh": "只要價格夠甜，市場上永遠不缺願意承擔風險的資金。"
+ },
+ {
+  "id": "fin_card_008",
+  "name_zh": "高管背書",
+  "name_en": "Executive Roadshow Endorsement",
+  "side": "player",
+  "kind": "ipo",
+  "ap": 2,
+  "effects": [
+   {
+    "criterion": "trust",
+    "value": 25
+   },
+   {
+    "criterion": "outlook",
+    "value": 15
+   }
+  ],
+  "cost": {
+   "cash": 0,
+   "restriction": "核心經營團隊承諾在閉鎖期內不得轉讓個人持股。"
+  },
+  "real_basis_zh": "企業主要負責人與高階主管親自參與法人說明會並承諾股票閉鎖期，有助於強化機構投資人的信心。",
+  "flavor_zh": "創辦人親自站上法說會舞台押上個人聲譽，向機構投資人保證技術路線絕不跳票。"
+ },
+ {
+  "id": "fin_card_009",
+  "name_zh": "延後申請",
+  "name_en": "Defer Financing Round",
+  "side": "player",
+  "kind": "any",
+  "ap": 1,
+  "effects": [
+   {
+    "criterion": "transparency",
+    "value": 10
+   },
+   {
+    "criterion": "price",
+    "value": 15
+   }
+  ],
+  "cost": {
+   "cash": 0,
+   "restriction": "延後一季取得外部資金，期間須完全仰賴自有營運現金流支應。"
+  },
+  "real_basis_zh": "當資本市場氣氛低迷或公司業績尚未顯現時，企業常選擇暫緩公開發行或募資時程以等待更佳估值窗口。",
+  "flavor_zh": "與其在逆風中被壓低估值賤賣股權，不如先咬牙撐過這一季再重新上桌。"
+ },
+ {
+  "id": "fin_card_010",
+  "name_zh": "第三方技術認證",
+  "name_en": "Third-Party Yield Audit",
+  "side": "player",
+  "kind": "any",
+  "ap": 2,
+  "effects": [
+   {
+    "criterion": "transparency",
+    "value": 25
+   },
+   {
+    "criterion": "outlook",
+    "value": 15
+   }
+  ],
+  "cost": {
+   "cash": 30,
+   "restriction": "無"
+  },
+  "real_basis_zh": "資本密集型技術企業在融資時，常委託獨立專業機構出具技術可行性或產線良率評估報告以消除資訊不對稱。",
+  "flavor_zh": "請來獨立驗證機構為先進製程良率背書，讓不懂半導體物理的金融家也能放心點頭。"
+ },
+ {
+  "id": "fin_card_011",
+  "name_zh": "要求更多擔保",
+  "name_en": "Demand Additional Collateral",
+  "side": "rival",
+  "kind": "bank_loan",
+  "ap": 2,
+  "effects": [
+   {
+    "criterion": "collateral",
+    "value": -25
+   },
+   {
+    "criterion": "trust",
+    "value": -10
+   }
+  ],
+  "cost": {
+   "cash": 0,
+   "restriction": "銀行團提高擔保品成數門檻，未補足前暫緩撥款。"
+  },
+  "real_basis_zh": "鑑於專用製造設備折舊快速且次級市場流動性有限，授信銀行常對擔保品價值採取保守估價並要求足額抵押。",
+  "flavor_zh": "「這批舊世代機台的殘值太低了，你們必須拿出更多土地或設備來抵押。」"
+ },
+ {
+  "id": "fin_card_012",
+  "name_zh": "質疑現金流",
+  "name_en": "Challenge Cash Flow Burn",
+  "side": "rival",
+  "kind": "any",
+  "ap": 2,
+  "effects": [
+   {
+    "criterion": "repayment",
+    "value": -25
+   },
+   {
+    "criterion": "trust",
+    "value": -15
+   }
+  ],
+  "cost": {
+   "cash": 0,
+   "restriction": "無"
+  },
+  "real_basis_zh": "高資本支出產業在擴產期常面臨自由現金流為負的狀況，投資人與債權人會嚴格檢視其利息保障倍數與償債來源。",
+  "flavor_zh": "「帳上折舊費用如此龐大，在晶圓廠滿載之前，你們拿什麼支付每期本息？」"
+ },
+ {
+  "id": "fin_card_013",
+  "name_zh": "同業比較",
+  "name_en": "Peer Valuation Benchmark",
+  "side": "rival",
+  "kind": "ipo",
+  "ap": 1,
+  "effects": [
+   {
+    "criterion": "price",
+    "value": -20
+   },
+   {
+    "criterion": "outlook",
+    "value": -10
+   }
+  ],
+  "cost": {
+   "cash": 0,
+   "restriction": "無"
+  },
+  "real_basis_zh": "機構投資人通常採用本益比或企業價值倍數與同業競爭者進行橫向比較，作為壓低新股發行定價的依據。",
+  "flavor_zh": "「競爭對手的毛利率與市佔率都比你們高，我們憑什麼用更高的估值倍數認購？」"
+ },
+ {
+  "id": "fin_card_014",
+  "name_zh": "市場警示",
+  "name_en": "Cyclical Downturn Warning",
+  "side": "rival",
+  "kind": "any",
+  "ap": 2,
+  "effects": [
+   {
+    "criterion": "outlook",
+    "value": -25
+   },
+   {
+    "criterion": "price",
+    "value": -15
+   }
+  ],
+  "cost": {
+   "cash": 0,
+   "restriction": "無"
+  },
+  "real_basis_zh": "半導體產業具有顯著的景氣循環特性，當終端需求轉弱或庫存偏高時，資本市場會全面調降產業風險胃納。",
+  "flavor_zh": "「研調機構剛下修明年全球晶片需求預測，現在擴產恐怕會直接撞上產能過剩。」"
+ },
+ {
+  "id": "fin_card_015",
+  "name_zh": "附加承諾",
+  "name_en": "Impose Strict Covenants",
+  "side": "rival",
+  "kind": "bond",
+  "ap": 1,
+  "effects": [
+   {
+    "criterion": "transparency",
+    "value": -15
+   },
+   {
+    "criterion": "repayment",
+    "value": -15
+   }
+  ],
+  "cost": {
+   "cash": 0,
+   "restriction": "強制要求每季揭露細部產能利用率並限制額外舉債。"
+  },
+  "real_basis_zh": "公司債與聯貸條款中常加入消極保證與舉債上限等限制性約定，以防止發行人後續稀釋既有債權人的受償順位。",
+  "flavor_zh": "「想順利發債可以，但必須在合約裡寫明不得再對外新增任何優先順位債務。」"
+ },
+ {
+  "id": "fin_card_016",
+  "name_zh": "利率加碼",
+  "name_en": "Demand Risk Spread",
+  "side": "rival",
+  "kind": "bank_loan",
+  "ap": 2,
+  "effects": [
+   {
+    "criterion": "price",
+    "value": -25
+   },
+   {
+    "criterion": "repayment",
+    "value": -10
+   }
+  ],
+  "cost": {
+   "cash": 0,
+   "restriction": "基準利率加碼幅度上調，資金成本大幅攀升。"
+  },
+  "real_basis_zh": "當基準利率走升或借款人信用評級未達門檻時，銀行會在聯貸案中要求更高的信用風險利差加碼。",
+  "flavor_zh": "「鑑於新製程良率尚未穩定，銀行團決定在基準利率之上再加碼風險貼水。」"
+ }
+]
