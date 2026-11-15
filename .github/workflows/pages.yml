@@ -11,8 +11,9 @@ permissions:
   contents: read
 
 concurrency:
-  group: chipwar-ci
-  cancel-in-progress: true
+  # One group per branch/PR; only superseded PR runs are cancelled, never a run on main.
+  group: chipwar-ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
