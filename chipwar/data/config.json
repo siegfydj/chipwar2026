@@ -120,5 +120,13 @@
     "acquisition_player_stake_below": 0.3,
     "rival_valuation_fx_twd": 32,
     "rival_revenue_multiple": 2
+  },
+  "tech_capability": {
+    "enabled": true,
+    "hard": false,
+    "threshold_fraction": 0.7,
+    "point_unit_cash": 10,
+    "experience_points_per_fab_quarter": 0.25,
+    "experience_cap_per_domain": 20
   }
 }

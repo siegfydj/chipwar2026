@@ -427,6 +427,12 @@ def main(argv=None):
         print("ERROR", "[T17 tech hardware]", error)
     print(f"T17 tech hardware: {len(hardware_errors)} errors, {len(hardware_warnings)} warnings")
     errors += hardware_errors
+    from .tech_capability_lint import lint_tech_capability
+    capability_errors = lint_tech_capability(data)
+    for error in capability_errors:
+        print("ERROR", "[T17 tech capability]", error)
+    print(f"T17 tech capability: {len(capability_errors)} errors")
+    errors += capability_errors
     return 1 if errors else 0
 
 
