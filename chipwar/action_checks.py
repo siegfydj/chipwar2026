@@ -1,0 +1,254 @@
+"""T20 read-only action checks shared by engine actions and the web bridge.
+
+The action methods call require_action on their core checks. preflight calls the
+same checks without performing an action. No RNG, game-state or balance writes.
+"""
+from __future__ import annotations
+
+import json
+from functools import lru_cache
+from pathlib import Path
+
+from . import events as ev
+from . import finance
+
+
+@lru_cache(maxsize=1)
+def catalog():
+    return json.loads((Path(__file__).parent / "data" / "action_errors.json").read_text(encoding="utf-8"))
+
+
+def message(code, params=None, lang="zh", field=None):
+    entry = catalog()[code]
+    key = field or ("en" if lang == "en" else "zh")
+    values = {k: str(v) for k, v in (params or {}).items()}
+    return entry[key].format_map(_SafeValues(values))
+
+
+class _SafeValues(dict):
+    def __missing__(self, key):
+        return "{" + key + "}"
+
+
+def check(g, code, ok, current=None, required=None, unit="", params=None, suggestions=None):
+    lang = g.lang if g is not None else "zh"
+    entry = catalog()[code]
+    values = params or {}
+    return {
+        "id": code, "ok": bool(ok), "status": "ok" if ok else "failed",
+        "label": message(code, values, lang, "label_en" if lang == "en" else "label_zh"),
+        "current": current, "required": required, "unit": unit,
+        "hint": message(code, values, lang, "hint_en" if lang == "en" else "hint_zh"),
+        "suggestions": suggestions or [],
+        "code": code, "params": values,
+    }
+
+
+def _common(g):
+    return [
+        check(g, "game_over", not bool(g.game_over), g.game_over, None, params={"reason": g.game_over or ""}),
+        check(g, "pending_event", not bool(g.pending_event), bool(g.pending_event), False,
+              suggestions=[{"kind": "navigate", "target": "event"}] if g.pending_event else []),
+    ]
+
+
+def _meeting(g):
+    return [
+        check(g, "game_over", not bool(g.game_over), g.game_over, None, params={"reason": g.game_over or ""}),
+        check(g, "pending_event", not bool(g.pending_event), bool(g.pending_event), False),
+        check(g, "meeting_missing", bool(g.pending_meeting), bool(g.pending_meeting), True),
+    ]
+
+
+def _core(g, action, args):
+    co = g.player
+    f = g.cfg["finance"]
+    if action == "loan_core":
+        amount = float(args.get("amount", 0))
+        available = finance.bank_credit_available(g)
+        return [
+            check(g, "loan_amount", amount > 0, amount, 0, "億"),
+            check(g, "loan_credit", amount <= available + 1e-9, amount, available, "億",
+                  {"available": f"{available:.1f}"},
+                  [{"kind": "set_amount", "value": available}] if available > 0 else []),
+        ]
+    if action == "bond_core":
+        amount = float(args.get("amount", 0))
+        available = finance.bond_capacity(g)
+        minimum = f["bond_min"]
+        return [
+            check(g, "bond_not_listed", co.listed, co.listed, True),
+            check(g, "bond_min", amount >= minimum, amount, minimum, "億", {"minimum": minimum}),
+            check(g, "bond_limit", amount <= available + 1e-9, amount, available, "億",
+                  {"available": f"{available:.1f}"}),
+        ]
+    if action == "ipo_core":
+        fraction = float(args.get("fraction", 0))
+        profitable = sum(1 for h in g.history[-4:] if h["net_income"] > 0)
+        needed = f["ipo_profitable_quarters"]
+        maxfraction = f["ipo_max_fraction"]
+        return [
+            check(g, "ipo_already_listed", not co.listed, co.listed, False),
+            check(g, "ipo_fraction", 0 < fraction <= maxfraction, fraction, maxfraction, "ratio",
+                  {"maximum": f"{maxfraction:.0%}"}),
+            check(g, "ipo_profit", profitable >= needed, profitable, needed, "季", {"needed": needed}),
+        ]
+    if action == "secondary_core":
+        fraction = float(args.get("fraction", 0))
+        maxfraction = f["secondary_max_fraction"]
+        elapsed = g.t - co.last_offering_t if co.last_offering_t is not None else f["secondary_cooldown"]
+        remaining = max(0, f["secondary_cooldown"] - elapsed)
+        return [
+            check(g, "secondary_not_listed", co.listed, co.listed, True),
+            check(g, "secondary_fraction", 0 < fraction <= maxfraction, fraction, maxfraction, "ratio",
+                  {"maximum": f"{maxfraction:.0%}"}),
+            check(g, "secondary_cooldown", remaining == 0, elapsed, f["secondary_cooldown"], "季",
+                  {"minimum": f["secondary_cooldown"], "remaining": remaining}),
+        ]
+    if action == "research_core":
+        target = args.get("target") or g.suggested_target()
+        amount = float(args.get("amount", 0))
+        present = target is not None
+        available = present and target in g.research_targets()
+        missing = ([r for r in g.techs.techs.get(target, {}).get("requires", [])
+                    if r not in co.researched] if target else [])
+        return [
+            check(g, "research_no_target", present, target, "available"),
+            check(g, "research_prerequisites" if missing else "research_unavailable",
+                  bool(available), target, "researchable", params={"missing": "、".join(missing)}),
+            check(g, "research_amount", 0 < amount <= co.cash + 1e-9, amount, co.cash, "億",
+                  {"available": f"{co.cash:.1f}"}),
+        ]
+    if action == "fab_core":
+        node = args.get("node") or co.best_node
+        known = node in co.unlocked_nodes
+        cost = g.fab_cost(node) if node in g.tech_tree else None
+        return [
+            check(g, "fab_node", known, node, "unlocked", params={"node": node}),
+            check(g, "fab_cash", cost is not None and cost <= co.cash + 1e-9, co.cash,
+                  cost, "億", {"cost": f"{cost:.0f}" if cost is not None else "?",
+                             "cash": f"{co.cash:.1f}"},
+                  [{"kind": "navigate", "target": "finance"}] if cost is not None and cost > co.cash else []),
+        ]
+    if action == "offer_core":
+        index = int(args.get("index", -1))
+        return [check(g, "offer_missing", 0 <= index < len(g.offers),
+                      index, len(g.offers), "index")]
+    if action == "event_core":
+        choice = int(args.get("choice", -999))
+        e = g.pending_event
+        has = e is not None
+        choices = e.get("choices", []) if e else []
+        valid = (choice == -1) if has and not choices else (0 <= choice < len(choices))
+        selectable = bool(valid and (not choices or ev.available_choices(g, e)[choice]))
+        return [
+            check(g, "event_missing", has, has, True),
+            check(g, "event_no_choices" if has and not choices else "event_invalid_choice",
+                  valid, choice, -1 if not choices else len(choices), "index"),
+            check(g, "event_requirements", selectable, choice, "available"),
+        ]
+    if action == "next_core":
+        return [check(g, "meeting_in_progress", not bool(g.pending_meeting),
+                      bool(g.pending_meeting), False, suggestions=[
+                          {"kind": "navigate", "target": "meeting"}
+                      ] if g.pending_meeting else [])]
+    if action == "card_core":
+        from . import negotiation as nego
+        card_id = str(args.get("card_id", ""))
+        mt = g.pending_meeting
+        card = nego.cards(g).get(card_id)
+        hand = bool(mt and card_id in mt["hand"])
+        out = [
+            check(g, "card_missing", card is not None, card_id, "card"),
+            check(g, "card_not_in_hand", hand, card_id, "in_hand"),
+        ]
+        if not (mt and card):
+            return out
+        member = mt["members"][mt["current"]]
+        req = card.get("requires") or {}
+        left = mt["ap"]
+        side = card.get("side") == "player"
+        used = card_id in mt["used"]
+        tech = req.get("tech")
+        ctype = req.get("company_type", "any")
+        current_type = nego.company_type(g.company)
+        rel_req = req.get("min_relationship", 0) or 0
+        rel = g.relation(member["client"])
+        cash_req = (card.get("cost") or {}).get("cash", 0) or 0
+        out.extend([
+            check(g, "card_player_only", side, card.get("side"), "player"),
+            check(g, "card_used", not used, used, False),
+            check(g, "card_ap", card["ap"] <= left, left, card["ap"], "AP",
+                  {"required": card["ap"], "current": left}),
+            check(g, "card_tech", not tech or tech in co.researched, tech, "researched",
+                  params={"tech": tech or ""}),
+            check(g, "card_company_type", ctype == "any" or ctype == current_type,
+                  current_type, ctype, params={"required": ctype}),
+            check(g, "card_relation", rel >= rel_req, rel, rel_req, "relationship",
+                  {"client": member["client"], "required": rel_req, "current": f"{rel:.0f}"}),
+            check(g, "card_cash", cash_req <= co.cash + 1e-9, co.cash, cash_req, "億",
+                  {"required": f"{cash_req:.1f}", "current": f"{co.cash:.1f}"}),
+        ])
+        return out
+    raise ValueError(f"unknown action: {action}")
+
+
+def checks(g, action, args=None):
+    """Return all checks; never mutate the engine. args are already parsed values."""
+    args = args or {}
+    if action == "save":
+        return [check(g, "save_ready", g is not None, bool(g), True)]
+    if action == "load":
+        from . import save
+        raw = args.get("text", "")
+        try:
+            data = json.loads(raw)
+        except (ValueError, TypeError):
+            return [check(g, "save_format", False, "invalid", "valid")]
+        version = data.get("version") if isinstance(data, dict) else None
+        version_ok = version in (1, 2, 3, 4, save.VERSION)
+        return [check(g, "save_format", isinstance(data, dict), type(data).__name__, "object"),
+                check(g, "save_version", version_ok, version, [1, 2, 3, 4, save.VERSION],
+                      params={"version": version}),
+                check(g, "save_data", isinstance(data, dict) and version_ok, "parsed", "loadable",
+                      params={"reason": "invalid fields"})]
+    if g is None:
+        return [check(None, "game_not_started", False, False, True)]
+    if action == "no_event":
+        return _common(g)
+    if action == "require_meeting":
+        return _meeting(g)
+    if action in ("loan", "bond", "ipo", "secondary", "offering", "research", "build_fab",
+                  "accept", "decline", "accept_all", "next_quarter"):
+        out = _common(g)
+        core = {"loan": "loan_core", "bond": "bond_core", "ipo": "ipo_core",
+                "secondary": "secondary_core", "research": "research_core",
+                "build_fab": "fab_core", "accept": "offer_core", "decline": "offer_core",
+                "next_quarter": "next_core"}
+        if action == "offering":
+            core_action = "secondary_core" if g.player.listed else "ipo_core"
+        else:
+            core_action = core.get(action)
+        return out + (_core(g, core_action, args) if core_action else [])
+    if action in ("resolve", "resolve_choice"):
+        return _core(g, "event_core", args)
+    if action in ("play_card", "end_round", "auto_meeting"):
+        return _meeting(g) + (_core(g, "card_core", args) if action == "play_card" else [])
+    if action.endswith("_core"):
+        return _core(g, action, args)
+    raise ValueError(f"unknown action: {action}")
+
+
+def require_action(g, action, **args):
+    """Raise the first failed check, preserving the original action short-circuit order."""
+    from .finance import ActionError
+    for item in checks(g, action, args):
+        if not item["ok"]:
+            raise ActionError(item["code"], item["params"])
+
+
+def preflight(g, action, args=None):
+    items = checks(g, action, args)
+    return {"action": action, "ok": all(c["ok"] for c in items),
+            "checks": items,
+            "suggestions": [s for c in items if not c["ok"] for s in c["suggestions"]]}
