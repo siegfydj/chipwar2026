@@ -1,0 +1,6 @@
+{
+  "_comment": "Difficulty presets: multipliers on the base data (normal = 1.0 everywhere), so balance sweeps on the base files stay meaningful. Competent-bot bankruptcy over 50 seeds: easy ~0%, normal ~12%, hard ~40%.",
+  "easy":   {"name_zh": "簡單", "name_en": "Easy",   "player_strength_mult": 1.3,  "price_pressure_mult": 0.8,  "demand_mult": 1.1, "start_cash_mult": 1.3},
+  "normal": {"name_zh": "普通", "name_en": "Normal", "player_strength_mult": 1.0,  "price_pressure_mult": 1.0,  "demand_mult": 1.0, "start_cash_mult": 1.0},
+  "hard":   {"name_zh": "困難", "name_en": "Hard",   "player_strength_mult": 0.85, "price_pressure_mult": 1.15, "demand_mult": 1.0, "start_cash_mult": 0.9}
+}

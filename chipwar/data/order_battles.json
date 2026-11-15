@@ -1,0 +1,288 @@
+[
+  {
+    "id": "xilinx_umc_fpga_1998",
+    "year": 1998,
+    "customer": "xilinx",
+    "product_zh": "FPGA",
+    "contenders": [
+      "umc"
+    ],
+    "winner": "umc",
+    "deciding_factors": [
+      "tech",
+      "ecosystem"
+    ],
+    "what_happened_zh": "UMC 與 Xilinx 以 FPGA 原型共同開發 0.18 微米製程，縮短設計到晶圓廠的技術落差。",
+    "lessons_zh": "客戶共同開發可加速製程成熟並形成長期合作。",
+    "confidence": "high",
+    "basis": "https://www.eetimes.com/umc-xilinx-close-design-to-fab-gap-at-0-18-micron/"
+  },
+  {
+    "id": "nvidia_tsmc_riva128zx_1998",
+    "year": 1998,
+    "customer": "nvidia",
+    "product_zh": "3D 圖形處理器",
+    "contenders": [
+      "tsmc"
+    ],
+    "winner": "tsmc",
+    "deciding_factors": [
+      "capacity",
+      "tech"
+    ],
+    "what_happened_zh": "NVIDIA 宣布與台積電建立多年策略合作，RIVA 128ZX 起由台積電協助擴充製造能力。",
+    "lessons_zh": "早期 GPU 廠需以純代工夥伴擴大供應彈性。",
+    "confidence": "high",
+    "basis": "https://www.tomshardware.com/reviews/nvidia-announces-riva-128zx,58-3.html"
+  },
+  {
+    "id": "amd_gf_wafer_supply_2016",
+    "year": 2016,
+    "customer": "amd",
+    "product_zh": "CPU／GPU 晶圓供應",
+    "contenders": [
+      "globalfoundries",
+      "tsmc"
+    ],
+    "winner": "split",
+    "deciding_factors": [
+      "capacity",
+      "trust",
+      "price"
+    ],
+    "what_happened_zh": "AMD 與格芯修訂五年晶圓供應協議（2016–2020），付出 1 億美元與後續按量付款，取得部分 14nm／7nm 產品轉向其他晶圓廠的合約彈性；7nm 實際大量移轉台積電自 2019 年 Zen 2 起。",
+    "lessons_zh": "長約可維持供應，也應保留技術與產能調整空間。",
+    "confidence": "high",
+    "basis": "https://ir.amd.com/news-events/press-releases/detail/711/amd-announces-multi-year-amendment-to-the-wafer-supply-agreement-with-globalfoundries"
+  },
+  {
+    "id": "ibm_gf_microelectronics_2014",
+    "year": 2014,
+    "customer": "ibm",
+    "product_zh": "伺服器處理器",
+    "contenders": [
+      "globalfoundries"
+    ],
+    "winner": "globalfoundries",
+    "deciding_factors": [
+      "tech",
+      "capacity",
+      "trust"
+    ],
+    "what_happened_zh": "IBM 將商用半導體技術業務出售給格芯，格芯並承諾成為 IBM 多世代伺服器處理器的獨家製造供應商。",
+    "lessons_zh": "IDM 可藉由資產移轉與長期供應合約延續產品路線。",
+    "confidence": "high",
+    "basis": "https://investors.gf.com/news-releases/news-release-details/globalfoundries-acquire-ibms-microelectronics-business"
+  },
+  {
+    "id": "amd_gf_7nm_exit_2018",
+    "year": 2018,
+    "customer": "amd",
+    "product_zh": "CPU／GPU 晶圓供應",
+    "contenders": [
+      "globalfoundries",
+      "tsmc"
+    ],
+    "winner": "tsmc",
+    "deciding_factors": [
+      "tech",
+      "capacity"
+    ],
+    "what_happened_zh": "格芯宣布暫停 7nm FinFET 計畫，AMD 申報文件指出其 7nm 產品組合轉以台積電製程為重心。",
+    "lessons_zh": "代工廠停止節點投資會迫使客戶重排產品供應。",
+    "confidence": "high",
+    "basis": "https://ir.amd.com/financial-information/sec-filings/content/0000002488-18-000189/amd0929201810q.htm"
+  },
+  {
+    "id": "apple_a8_tsmc_2014",
+    "year": 2014,
+    "customer": "apple",
+    "product_zh": "A 系列手機處理器",
+    "contenders": [
+      "tsmc",
+      "samsung"
+    ],
+    "winner": "tsmc",
+    "deciding_factors": [
+      "tech",
+      "capacity",
+      "trust"
+    ],
+    "what_happened_zh": "產業報導指出台積電取得 iPhone 6 A8 的獨家代工地位，成為 Apple 先進製程供應商。",
+    "lessons_zh": "穩定量產與保密合作有助取得高量旗艦訂單。",
+    "confidence": "med",
+    "basis": "https://www.eetimes.com/apple-seen-splitting-14-16nm-orders-among-foundries-into-2016/"
+  },
+  {
+    "id": "apple_a9_dual_source_2015",
+    "year": 2015,
+    "customer": "apple",
+    "product_zh": "A9 手機處理器",
+    "contenders": [
+      "tsmc",
+      "samsung"
+    ],
+    "winner": "split",
+    "deciding_factors": [
+      "tech",
+      "yield",
+      "capacity"
+    ],
+    "what_happened_zh": "A9 採雙來源製造，台積電與三星分別供應不同批次；當時報導指出分配比例仍屬分析師估計。",
+    "lessons_zh": "雙來源可分散供應風險，但需管理跨廠產品差異。",
+    "confidence": "med",
+    "basis": "https://www.eetimes.com/apple-seen-splitting-14-16nm-orders-among-foundries-into-2016/"
+  },
+  {
+    "id": "nvidia_rtx30_samsung_2020",
+    "year": 2020,
+    "customer": "nvidia",
+    "product_zh": "GeForce RTX GPU",
+    "contenders": [
+      "samsung",
+      "tsmc"
+    ],
+    "winner": "samsung",
+    "deciding_factors": [
+      "price",
+      "capacity"
+    ],
+    "what_happened_zh": "NVIDIA 官方產品資料標示 RTX 30 系列採用三星客製 8N 製程。",
+    "lessons_zh": "客戶會依產品定位與可用產能配置不同供應商。",
+    "confidence": "high",
+    "basis": "https://nvidianews.nvidia.com/news/nvidia-delivers-greatest-ever-generational-leap-in-performance-with-geforce-rtx-30-series-gpus"
+  },
+  {
+    "id": "huawei_tsmc_export_control_2020",
+    "year": 2020,
+    "customer": "huawei",
+    "product_zh": "手機與通訊晶片",
+    "contenders": [
+      "tsmc",
+      "smic"
+    ],
+    "winner": "none",
+    "deciding_factors": [
+      "trust",
+      "capacity"
+    ],
+    "what_happened_zh": "台積電年報記載因美國出口管制擴大，自 2020 年 9 月 15 日起停止向華為出貨。",
+    "lessons_zh": "法規限制可直接改變客戶可用的供應來源。",
+    "confidence": "high",
+    "basis": "https://investor.tsmc.com/static/annualReports/2022/english/pdf/2022_tsmc_ar_e_ch6.pdf"
+  },
+  {
+    "id": "qualcomm_8gen1_split_2021",
+    "year": 2021,
+    "customer": "qualcomm",
+    "product_zh": "Snapdragon 行動平台",
+    "contenders": [
+      "samsung"
+    ],
+    "winner": "samsung",
+    "deciding_factors": [
+      "tech",
+      "capacity"
+    ],
+    "what_happened_zh": "Snapdragon 8 Gen 1 由三星 4nm 獨家製造（Qualcomm CEO Amon 於 2021 年 12 月證實）；半年後的升級版 8+ Gen 1 轉由台積電 4nm 製造，屬不同產品世代的供應轉換。",
+    "lessons_zh": "不同世代的量產表現會影響下一代供應商選擇。",
+    "confidence": "high",
+    "basis": "https://www.thelec.net/news/articleView.html?idxno=3645"
+  },
+  {
+    "id": "qualcomm_8plus_gen1_tsmc_2022",
+    "year": 2022,
+    "customer": "qualcomm",
+    "product_zh": "Snapdragon 行動平台",
+    "contenders": [
+      "tsmc",
+      "samsung"
+    ],
+    "winner": "tsmc",
+    "deciding_factors": [
+      "yield",
+      "tech",
+      "trust"
+    ],
+    "what_happened_zh": "Snapdragon 8+ Gen 1 改由台積電 4nm 製造，與前代三星代工形成供應商轉換。",
+    "lessons_zh": "量產能效與穩定性是高階行動晶片的重要採購條件。",
+    "confidence": "high",
+    "basis": "https://www.techinsights.com/blog/qualcomm-snapdragon-8-gen1-soc"
+  },
+  {
+    "id": "intel_meteor_lake_tiles_2023",
+    "year": 2023,
+    "customer": "intel",
+    "product_zh": "Meteor Lake 模組化處理器",
+    "contenders": [
+      "tsmc",
+      "intel_foundry"
+    ],
+    "winner": "tsmc",
+    "deciding_factors": [
+      "tech",
+      "capacity",
+      "ecosystem"
+    ],
+    "what_happened_zh": "Meteor Lake 部分 I/O、SoC 與圖形 tile 由台積電製造，CPU compute tile 則由 Intel 自製。",
+    "lessons_zh": "IDM 可採 chiplet 分工，把特定模組交由外部先進代工。",
+    "confidence": "high",
+    "basis": "https://www.tomshardware.com/news/intel-details-3d-chip-packaging-tech-for-meteor-lake-arrow-lake-and-lunar-lake"
+  },
+  {
+    "id": "nvidia_hopper_cowos_2022",
+    "year": 2022,
+    "customer": "nvidia",
+    "product_zh": "HPC GPU",
+    "contenders": [
+      "tsmc"
+    ],
+    "winner": "tsmc",
+    "deciding_factors": [
+      "tech",
+      "ecosystem",
+      "capacity"
+    ],
+    "what_happened_zh": "Hopper 世代資料中心 GPU（H100）採用台積電 4N 客製製程，並以 CoWoS-S 先進封裝供應。",
+    "lessons_zh": "AI 加速器競爭不只看前段節點，也取決於封裝整合。",
+    "confidence": "high",
+    "basis": "https://nvidianews.nvidia.com/news/nvidia-announces-hopper-architecture-the-next-generation-of-accelerated-computing"
+  },
+  {
+    "id": "nvidia_blackwell_cowos_2024",
+    "year": 2024,
+    "customer": "nvidia",
+    "product_zh": "AI 加速器",
+    "contenders": [
+      "tsmc"
+    ],
+    "winner": "tsmc",
+    "deciding_factors": [
+      "ecosystem",
+      "capacity",
+      "tech"
+    ],
+    "what_happened_zh": "Blackwell 產品使用台積電 CoWoS-L 等先進封裝技術，封裝產能成為供應擴張的重要限制。",
+    "lessons_zh": "先進封裝產能與製程需共同納入訂單分配。",
+    "confidence": "high",
+    "basis": "https://www.reuters.com/technology/nvidia-ceo-says-its-advanced-packaging-technology-needs-are-changing-2025-01-16/"
+  },
+  {
+    "id": "nvidia_blackwell_capacity_2025",
+    "year": 2025,
+    "customer": "nvidia",
+    "product_zh": "AI 加速器",
+    "contenders": [
+      "tsmc"
+    ],
+    "winner": "tsmc",
+    "deciding_factors": [
+      "capacity",
+      "ecosystem"
+    ],
+    "what_happened_zh": "NVIDIA 表示 Blackwell 需求強勁，CoWoS-L 需求與產能轉換仍是供應鏈重點。",
+    "lessons_zh": "委員會應評估封裝產能爬坡與供應轉換風險。",
+    "confidence": "high",
+    "basis": "https://www.reuters.com/technology/nvidia-ceo-says-its-advanced-packaging-technology-needs-are-changing-2025-01-16/"
+  }
+]

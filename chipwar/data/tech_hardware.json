@@ -1,0 +1,1768 @@
+{
+  "schema_version": 1,
+  "status": "phase_a_addendum_classified",
+  "description": "Technology-to-hardware/software/material dependencies. Lithography timelines are verified historical milestones; all non-lithography dependency mappings and generic class generations are explicitly game-design estimates unless separately verified.",
+  "rule": {
+    "predevelopment_start_fraction": 0.6,
+    "note": "a tech may start R&D when every prerequisite is done or >= this fraction complete, but cannot complete before all prerequisites are done"
+  },
+  "equipment_classes": [
+    "amhs_foup",
+    "cmp",
+    "deposition_ald",
+    "deposition_cvd",
+    "deposition_pvd",
+    "electroplating",
+    "epitaxy",
+    "epitaxy_superlattice",
+    "etch",
+    "etch_high_aspect",
+    "etch_selective",
+    "euv_mask_inspection",
+    "facility_cleanroom",
+    "hybrid_bonding",
+    "implant_anneal",
+    "metrology_adv",
+    "metrology_basic",
+    "packaging_assembly_t1",
+    "packaging_assembly_t3",
+    "tsv_etch_fill",
+    "wafer_150mm_tools",
+    "wafer_200mm_tools",
+    "wafer_300mm_tools",
+    "wafer_bonding_thinning"
+  ],
+  "software_tiers": [
+    "eda_backside_pdn",
+    "eda_decomposition",
+    "eda_dfm_opc",
+    "eda_drc_lvs",
+    "eda_euv_opc",
+    "eda_layout_basic",
+    "eda_opc_basic",
+    "eda_package_codesign"
+  ],
+  "material_items": [
+    "cmp_slurry",
+    "cu_barrier_slurry",
+    "euv_mask_blank",
+    "euv_pellicle",
+    "euv_resist",
+    "high_k_precursor",
+    "interposer",
+    "low_k_precursor",
+    "photomask_basic",
+    "rdl_materials",
+    "resist_arf",
+    "resist_arf_immersion",
+    "resist_g_line",
+    "resist_i_line",
+    "resist_krf",
+    "ulk_precursor",
+    "wafer_150mm",
+    "wafer_200mm",
+    "wafer_300mm"
+  ],
+  "litho_generations": [
+    {
+      "id": "g_line",
+      "pilot_year": 1980,
+      "hvm_year": null,
+      "lead_time_quarters_design_value": 2,
+      "pilot_basis": "Nikon official history records NSR-1010G shipment in 1980.",
+      "hvm_basis": "No generation-wide HVM year supplied; null.",
+      "source_urls": [],
+      "basis": "verified"
+    },
+    {
+      "id": "i_line",
+      "pilot_year": 1984,
+      "hvm_year": null,
+      "lead_time_quarters_design_value": 2,
+      "pilot_basis": "Nikon official history records the first i-line stepper in 1984.",
+      "hvm_basis": "No generation-wide HVM year supplied; null.",
+      "source_urls": [],
+      "basis": "verified"
+    },
+    {
+      "id": "krf",
+      "pilot_year": 1991,
+      "hvm_year": 1996,
+      "lead_time_quarters_design_value": 3,
+      "pilot_basis": "ASML PAS 5000/70 KrF pilot in 1991; Nikon NSR-S201A scanner confirmed in 1995. PAS 5500/750E in 2000 was volume-optimised, not the first shipment.",
+      "hvm_basis": "KrF volume adoption 1996: Cymer (the excimer-light-source vendor, company investor-relations history) reports KrF light sources supplied for high-volume chip manufacturing from 1996; corroborated by the lithography history by Kato. Source is the light-source vendor rather than a stepper maker; confidence medium. PAS 5500/750E (2000) was volume-optimised, not the first shipment.",
+      "source_urls": [
+        "https://www.asml.com/en/company/stories/2021/three-decades-of-pas-5500",
+        "https://www.nikon.com/business/semi/history/",
+        "http://media.corporate-ir.net/media_files/irol/61/61073/cymer-2011-ar-/photolithography.html",
+        "https://www.lithoguru.com/scientist/litho_history/Kato_Litho_History.pdf"
+      ],
+      "basis": "verified"
+    },
+    {
+      "id": "arf_dry",
+      "pilot_year": 1999,
+      "hvm_year": 2001,
+      "lead_time_quarters_design_value": 3,
+      "pilot_basis": "Nikon official history records NSR-S302A dry ArF scanner in 1999.",
+      "hvm_basis": "Vendor primary source (read from the document itself): ASML Annual Report 2001, 2001 highlights — \"We shipped our first TWINSCAN AT:1100, a dual-stage ArF (193 nm) lithography system for 300 mm wafer processing and the industry's first high productivity tool for volume applications at 0.10 micron line width\"; and the shareholder letter — \"last year we started shipping 193 nm technology at the 0.10 micron line width for volume production\". Meaning: vendor-side availability of a volume-production-class ArF dry scanner in 2001 (the vendor's own 'industry's first' claim). It is not evidence of fab-level volume adoption, which followed in 2002-2004. Nikon's S306C press release (27 June 2001) is only an announcement: it says orders open in spring 2002, so it is not used as shipment evidence. Confidence: medium-high.",
+      "source_urls": [
+        "https://media.asml.com/asmlnetherlaaea-asmlcom-prd-5369/media/project/asmlcom/asmlcom/asml/files/investors/financial-results/a-results/2001/asml_annual_report2001cor_uk.pdf",
+        "https://www.nikonprecision.com/s306c-press-release/"
+      ],
+      "basis": "verified"
+    },
+    {
+      "id": "arf_immersion",
+      "pilot_year": 2004,
+      "hvm_year": 2007,
+      "lead_time_quarters_design_value": 4,
+      "pilot_basis": "ASML first immersion system customer shipments began in 2004 (XT:1250i).",
+      "hvm_basis": "ASML annual report records XT:1900i HVM shipments beginning in 2007.",
+      "source_urls": [
+        "https://www.asml.com/en/company/stories/2021/twinscan-20-years-innovation",
+        "https://www.asml.com/en/company/about-asml/history",
+        "https://media.asml.com/asmlnetherlaaea-asmlcom-prd-5369/media/project/asmlcom/asmlcom/asml/files/investors/financial-results/a-results/2008/asml-annual-report-form-20f-2008.pdf"
+      ],
+      "basis": "verified"
+    },
+    {
+      "id": "euv_nxe",
+      "pilot_year": 2010,
+      "hvm_year": 2018,
+      "lead_time_quarters_design_value": 8,
+      "pilot_basis": "NXE:3100 pilot shipment in 2010.",
+      "hvm_basis": "EUV HVM milestone in 2018, per user-supplied verified timeline.",
+      "source_urls": [
+        "https://www.asml.com/en/company/stories/2022/making-euv-lab-to-fab"
+      ],
+      "basis": "verified"
+    },
+    {
+      "id": "high_na_exe",
+      "pilot_year": 2023,
+      "hvm_year": null,
+      "lead_time_quarters_design_value": 10,
+      "pilot_basis": "ASML confirms first EXE:5000 modules shipped to Intel in December 2023.",
+      "hvm_basis": "HVM not achieved/verified in the supplied timeline; null. 2025–2026 is forecast only.",
+      "hvm_outlook": "Expected 2025–2026; forecast only, not an achieved HVM year.",
+      "source_urls": [
+        "https://www.asml.com/en/company/stories/2024/5-things-high-na-euv",
+        "https://www.asml.com/en/products/euv-lithography-systems/twinscan-exe-5000"
+      ],
+      "basis": "verified"
+    }
+  ],
+  "review_notes": [
+    "The user's audit found that the source appendix is a generation-architecture draft, not a fully verified historical database. Do not infer dates or exact model names where the audit reports insufficient evidence.",
+    "KrF pilot_year 1991 is recorded at ASML PAS 5500 platform level; the exact PAS 5000/70 model association remains qualified in pilot_basis. KrF HVM has no single verified year and remains null.",
+    "ArF immersion separates first customer shipment (2004, XT:1250i) from HVM shipments (2007, XT:1900i).",
+    "High-NA EXE pilot_year is 2023. The 2025–2026 HVM outlook is a forecast only and is not stored as hvm_year.",
+    "The 300mm wafer-fab production start must be represented separately from 90/65nm tool generations. techs[].game_year for wafer_12inch remains the existing gameplay chronology, not a claim that 300mm HVM began in that year.",
+    "The uploaded Perplexity row-by-row report provides a 24-class table and source references but no explicit per-row correct/wrong/not-found verdict labels. Non-lithography classes therefore use generic game-design labels with no real vendor/model.",
+    "All game_design pilot_year/hvm_year values are gameplay availability estimates derived from the earliest dependent tech-tree year (pilot 2 years before; HVM 1 year after), not historical calendar claims.",
+    "KrF pilot is 1991 (ASML PAS 5000/70); Nikon NSR-S201A scanner milestone is 1995. PAS 5500/750E in 2000 was volume-optimised, not the first shipment. KrF HVM remains null pending a source.",
+    "EUV NXE:3100 pilot is 2010 and EUV HVM is 2018. High-NA EXE:5000 pilot is 2023; 2025–2026 remains forecast only.",
+    "300mm wafer adoption is recorded separately in fab_history.json and is not a lithography generation or process-node tool-generation date."
+  ],
+  "techs": [
+    {
+      "id": "cleanroom",
+      "kind": "milestone",
+      "game_year": 1987,
+      "litho_generation": null,
+      "tools": [
+        "facility_cleanroom"
+      ],
+      "software": [],
+      "materials": [],
+      "min_rd_quarters": 2,
+      "basis": "game_design"
+    },
+    {
+      "id": "wafer_6inch",
+      "kind": "wafer",
+      "game_year": 1987,
+      "litho_generation": null,
+      "tools": [
+        "wafer_150mm_tools"
+      ],
+      "software": [],
+      "materials": [
+        "wafer_150mm"
+      ],
+      "min_rd_quarters": 2,
+      "basis": "game_design"
+    },
+    {
+      "id": "first_tapeout",
+      "kind": "milestone",
+      "game_year": 1987,
+      "litho_generation": null,
+      "tools": [],
+      "software": [
+        "eda_layout_basic"
+      ],
+      "materials": [
+        "photomask_basic"
+      ],
+      "min_rd_quarters": 2,
+      "basis": "game_design"
+    },
+    {
+      "id": "2um",
+      "kind": "node",
+      "game_year": 1987,
+      "litho_generation": "g_line",
+      "tools": [
+        "implant_anneal"
+      ],
+      "software": [
+        "eda_layout_basic"
+      ],
+      "materials": [
+        "resist_g_line"
+      ],
+      "min_rd_quarters": 4,
+      "basis": "game_design"
+    },
+    {
+      "id": "twin_well_cmos",
+      "kind": "process",
+      "game_year": 1988,
+      "litho_generation": null,
+      "tools": [
+        "implant_anneal"
+      ],
+      "software": [],
+      "materials": [],
+      "min_rd_quarters": 2,
+      "basis": "game_design"
+    },
+    {
+      "id": "quality_cert",
+      "kind": "milestone",
+      "game_year": 1989,
+      "litho_generation": null,
+      "tools": [
+        "metrology_basic"
+      ],
+      "software": [],
+      "materials": [],
+      "min_rd_quarters": 2,
+      "basis": "game_design"
+    },
+    {
+      "id": "locos_sti",
+      "kind": "process",
+      "game_year": 1989,
+      "litho_generation": null,
+      "tools": [
+        "etch",
+        "deposition_cvd"
+      ],
+      "software": [],
+      "materials": [],
+      "min_rd_quarters": 2,
+      "basis": "game_design"
+    },
+    {
+      "id": "1.5um",
+      "kind": "node",
+      "game_year": 1989,
+      "litho_generation": "i_line",
+      "tools": [
+        "etch"
+      ],
+      "software": [
+        "eda_layout_basic"
+      ],
+      "materials": [
+        "resist_i_line"
+      ],
+      "min_rd_quarters": 4,
+      "basis": "game_design"
+    },
+    {
+      "id": "wafer_8inch",
+      "kind": "wafer",
+      "game_year": 1991,
+      "litho_generation": null,
+      "tools": [
+        "wafer_200mm_tools"
+      ],
+      "software": [],
+      "materials": [
+        "wafer_200mm"
+      ],
+      "min_rd_quarters": 2,
+      "basis": "game_design"
+    },
+    {
+      "id": "tungsten_plug",
+      "kind": "process",
+      "game_year": 1991,
+      "litho_generation": null,
+      "tools": [
+        "deposition_cvd"
+      ],
+      "software": [],
+      "materials": [],
+      "min_rd_quarters": 2,
+      "basis": "game_design"
+    },
+    {
+      "id": "1um",
+      "kind": "node",
+      "game_year": 1991,
+      "litho_generation": "i_line",
+      "tools": [
+        "etch"
+      ],
+      "software": [
+        "eda_layout_basic"
+      ],
+      "materials": [
+        "resist_i_line"
+      ],
+      "min_rd_quarters": 4,
+      "basis": "game_design"
+    },
+    {
+      "id": "cmp_tech",
+      "kind": "process",
+      "game_year": 1993,
+      "litho_generation": null,
+      "tools": [
+        "cmp"
+      ],
+      "software": [],
+      "materials": [
+        "cmp_slurry"
+      ],
+      "min_rd_quarters": 2,
+      "basis": "game_design"
+    },
+    {
+      "id": "0.8um",
+      "kind": "node",
+      "game_year": 1993,
+      "litho_generation": "i_line",
+      "tools": [
+        "etch",
+        "cmp"
+      ],
+      "software": [
+        "eda_layout_basic"
+      ],
+      "materials": [
+        "resist_i_line"
+      ],
+      "min_rd_quarters": 4,
+      "basis": "game_design"
+    },
+    {
+      "id": "i_line_litho",
+      "kind": "litho",
+      "game_year": 1994,
+      "litho_generation": "i_line",
+      "tools": [],
+      "software": [],
+      "materials": [
+        "resist_i_line"
+      ],
+      "min_rd_quarters": 3,
+      "basis": "game_design"
+    },
+    {
+      "id": "0.5um",
+      "kind": "node",
+      "game_year": 1995,
+      "litho_generation": "i_line",
+      "tools": [
+        "etch",
+        "cmp"
+      ],
+      "software": [
+        "eda_drc_lvs"
+      ],
+      "materials": [
+        "resist_i_line"
+      ],
+      "min_rd_quarters": 5,
+      "basis": "game_design"
+    },
+    {
+      "id": "krf_litho",
+      "kind": "litho",
+      "game_year": 1996,
+      "litho_generation": "krf",
+      "tools": [],
+      "software": [],
+      "materials": [
+        "resist_krf"
+      ],
+      "min_rd_quarters": 4,
+      "basis": "game_design"
+    },
+    {
+      "id": "0.35um",
+      "kind": "node",
+      "game_year": 1997,
+      "litho_generation": "krf",
+      "tools": [
+        "etch",
+        "cmp"
+      ],
+      "software": [
+        "eda_drc_lvs"
+      ],
+      "materials": [
+        "resist_krf"
+      ],
+      "min_rd_quarters": 5,
+      "basis": "game_design"
+    },
+    {
+      "id": "salicide_tech",
+      "kind": "process",
+      "game_year": 1998,
+      "litho_generation": null,
+      "tools": [
+        "deposition_pvd",
+        "implant_anneal"
+      ],
+      "software": [],
+      "materials": [],
+      "min_rd_quarters": 3,
+      "basis": "game_design"
+    },
+    {
+      "id": "0.25um",
+      "kind": "node",
+      "game_year": 1998,
+      "litho_generation": "krf",
+      "tools": [
+        "etch",
+        "cmp"
+      ],
+      "software": [
+        "eda_drc_lvs"
+      ],
+      "materials": [
+        "resist_krf"
+      ],
+      "min_rd_quarters": 5,
+      "basis": "game_design"
+    },
+    {
+      "id": "copper_interconnect",
+      "kind": "process",
+      "game_year": 1999,
+      "litho_generation": null,
+      "tools": [
+        "deposition_pvd",
+        "electroplating",
+        "cmp"
+      ],
+      "software": [],
+      "materials": [
+        "cu_barrier_slurry"
+      ],
+      "min_rd_quarters": 3,
+      "basis": "game_design"
+    },
+    {
+      "id": "wafer_12inch",
+      "kind": "wafer",
+      "game_year": 2000,
+      "litho_generation": null,
+      "tools": [
+        "wafer_300mm_tools",
+        "amhs_foup"
+      ],
+      "software": [],
+      "materials": [
+        "wafer_300mm"
+      ],
+      "min_rd_quarters": 4,
+      "basis": "game_design"
+    },
+    {
+      "id": "0.18um",
+      "kind": "node",
+      "game_year": 2000,
+      "litho_generation": "krf",
+      "tools": [
+        "etch",
+        "cmp"
+      ],
+      "software": [
+        "eda_drc_lvs"
+      ],
+      "materials": [
+        "resist_krf"
+      ],
+      "min_rd_quarters": 6,
+      "basis": "game_design"
+    },
+    {
+      "id": "low_k_dielectric",
+      "kind": "process",
+      "game_year": 2001,
+      "litho_generation": null,
+      "tools": [
+        "deposition_cvd"
+      ],
+      "software": [],
+      "materials": [
+        "low_k_precursor"
+      ],
+      "min_rd_quarters": 4,
+      "basis": "game_design"
+    },
+    {
+      "id": "arf_litho",
+      "kind": "litho",
+      "game_year": 2002,
+      "litho_generation": "arf_dry",
+      "tools": [],
+      "software": [],
+      "materials": [
+        "resist_arf"
+      ],
+      "min_rd_quarters": 5,
+      "basis": "game_design"
+    },
+    {
+      "id": "0.13um",
+      "kind": "node",
+      "game_year": 2002,
+      "litho_generation": "arf_dry",
+      "tools": [
+        "etch",
+        "cmp"
+      ],
+      "software": [
+        "eda_opc_basic"
+      ],
+      "materials": [
+        "resist_arf"
+      ],
+      "min_rd_quarters": 6,
+      "basis": "game_design"
+    },
+    {
+      "id": "strained_silicon",
+      "kind": "process",
+      "game_year": 2004,
+      "litho_generation": null,
+      "tools": [
+        "epitaxy"
+      ],
+      "software": [],
+      "materials": [],
+      "min_rd_quarters": 4,
+      "basis": "game_design"
+    },
+    {
+      "id": "immersion_litho",
+      "kind": "litho",
+      "game_year": 2004,
+      "litho_generation": "arf_immersion",
+      "tools": [],
+      "software": [],
+      "materials": [
+        "resist_arf_immersion"
+      ],
+      "min_rd_quarters": 5,
+      "basis": "game_design"
+    },
+    {
+      "id": "flip_chip",
+      "kind": "packaging",
+      "game_year": 2004,
+      "litho_generation": null,
+      "tools": [
+        "packaging_assembly_t1"
+      ],
+      "software": [],
+      "materials": [],
+      "min_rd_quarters": 5,
+      "basis": "game_design"
+    },
+    {
+      "id": "90nm",
+      "kind": "node",
+      "game_year": 2004,
+      "litho_generation": "arf_dry",
+      "tools": [
+        "etch",
+        "cmp",
+        "wafer_300mm_tools"
+      ],
+      "software": [
+        "eda_opc_basic"
+      ],
+      "materials": [
+        "resist_arf"
+      ],
+      "min_rd_quarters": 6,
+      "basis": "game_design"
+    },
+    {
+      "id": "65nm",
+      "kind": "node",
+      "game_year": 2006,
+      "litho_generation": "arf_dry",
+      "tools": [
+        "etch",
+        "cmp",
+        "wafer_300mm_tools"
+      ],
+      "software": [
+        "eda_opc_basic"
+      ],
+      "materials": [
+        "resist_arf"
+      ],
+      "min_rd_quarters": 6,
+      "basis": "game_design"
+    },
+    {
+      "id": "ultra_low_k",
+      "kind": "process",
+      "game_year": 2007,
+      "litho_generation": null,
+      "tools": [
+        "deposition_cvd"
+      ],
+      "software": [],
+      "materials": [
+        "ulk_precursor"
+      ],
+      "min_rd_quarters": 4,
+      "basis": "game_design"
+    },
+    {
+      "id": "40nm",
+      "kind": "node",
+      "game_year": 2008,
+      "litho_generation": "arf_immersion",
+      "tools": [
+        "etch",
+        "metrology_adv"
+      ],
+      "software": [
+        "eda_opc_basic"
+      ],
+      "materials": [
+        "resist_arf_immersion"
+      ],
+      "min_rd_quarters": 7,
+      "basis": "game_design"
+    },
+    {
+      "id": "hkmg_gate_last",
+      "kind": "process",
+      "game_year": 2010,
+      "litho_generation": null,
+      "tools": [
+        "deposition_ald",
+        "cmp"
+      ],
+      "software": [],
+      "materials": [
+        "high_k_precursor"
+      ],
+      "min_rd_quarters": 4,
+      "basis": "game_design"
+    },
+    {
+      "id": "double_patterning",
+      "kind": "litho",
+      "game_year": 2010,
+      "litho_generation": "arf_immersion",
+      "tools": [],
+      "software": [
+        "eda_decomposition"
+      ],
+      "materials": [
+        "resist_arf_immersion"
+      ],
+      "min_rd_quarters": 6,
+      "basis": "game_design"
+    },
+    {
+      "id": "28nm",
+      "kind": "node",
+      "game_year": 2011,
+      "litho_generation": "arf_immersion",
+      "tools": [
+        "etch",
+        "deposition_ald",
+        "metrology_adv"
+      ],
+      "software": [
+        "eda_dfm_opc"
+      ],
+      "materials": [
+        "resist_arf_immersion"
+      ],
+      "min_rd_quarters": 7,
+      "basis": "game_design"
+    },
+    {
+      "id": "cowos_pkg",
+      "kind": "packaging",
+      "game_year": 2012,
+      "litho_generation": null,
+      "tools": [
+        "packaging_assembly_t3",
+        "tsv_etch_fill"
+      ],
+      "software": [
+        "eda_package_codesign"
+      ],
+      "materials": [
+        "interposer"
+      ],
+      "min_rd_quarters": 6,
+      "basis": "game_design"
+    },
+    {
+      "id": "finfet_tech",
+      "kind": "process",
+      "game_year": 2014,
+      "litho_generation": null,
+      "tools": [
+        "deposition_ald",
+        "epitaxy",
+        "etch_high_aspect"
+      ],
+      "software": [
+        "eda_dfm_opc"
+      ],
+      "materials": [],
+      "min_rd_quarters": 4,
+      "basis": "game_design"
+    },
+    {
+      "id": "16nm",
+      "kind": "node",
+      "game_year": 2015,
+      "litho_generation": "arf_immersion",
+      "tools": [
+        "etch_high_aspect",
+        "metrology_adv"
+      ],
+      "software": [
+        "eda_decomposition"
+      ],
+      "materials": [
+        "resist_arf_immersion"
+      ],
+      "min_rd_quarters": 7,
+      "basis": "game_design"
+    },
+    {
+      "id": "info_pkg",
+      "kind": "packaging",
+      "game_year": 2016,
+      "litho_generation": null,
+      "tools": [
+        "packaging_assembly_t3"
+      ],
+      "software": [
+        "eda_package_codesign"
+      ],
+      "materials": [
+        "rdl_materials"
+      ],
+      "min_rd_quarters": 6,
+      "basis": "game_design"
+    },
+    {
+      "id": "10nm",
+      "kind": "node",
+      "game_year": 2017,
+      "litho_generation": "arf_immersion",
+      "tools": [
+        "etch_high_aspect",
+        "metrology_adv"
+      ],
+      "software": [
+        "eda_decomposition"
+      ],
+      "materials": [
+        "resist_arf_immersion"
+      ],
+      "min_rd_quarters": 7,
+      "basis": "game_design"
+    },
+    {
+      "id": "7nm",
+      "kind": "node",
+      "game_year": 2018,
+      "litho_generation": "arf_immersion",
+      "tools": [
+        "etch_high_aspect",
+        "metrology_adv"
+      ],
+      "software": [
+        "eda_decomposition"
+      ],
+      "materials": [
+        "resist_arf_immersion"
+      ],
+      "min_rd_quarters": 8,
+      "basis": "game_design"
+    },
+    {
+      "id": "euv_litho",
+      "kind": "litho",
+      "game_year": 2019,
+      "litho_generation": "euv_nxe",
+      "tools": [
+        "euv_mask_inspection"
+      ],
+      "software": [
+        "eda_euv_opc"
+      ],
+      "materials": [
+        "euv_resist",
+        "euv_mask_blank",
+        "euv_pellicle"
+      ],
+      "min_rd_quarters": 6,
+      "basis": "game_design"
+    },
+    {
+      "id": "5nm",
+      "kind": "node",
+      "game_year": 2020,
+      "litho_generation": "euv_nxe",
+      "tools": [
+        "etch_high_aspect",
+        "metrology_adv"
+      ],
+      "software": [
+        "eda_euv_opc"
+      ],
+      "materials": [
+        "euv_resist",
+        "euv_mask_blank"
+      ],
+      "min_rd_quarters": 8,
+      "basis": "game_design"
+    },
+    {
+      "id": "soic_pkg",
+      "kind": "packaging",
+      "game_year": 2021,
+      "litho_generation": null,
+      "tools": [
+        "hybrid_bonding"
+      ],
+      "software": [
+        "eda_package_codesign"
+      ],
+      "materials": [],
+      "min_rd_quarters": 6,
+      "basis": "game_design"
+    },
+    {
+      "id": "gaa_nanosheet",
+      "kind": "process",
+      "game_year": 2022,
+      "litho_generation": null,
+      "tools": [
+        "epitaxy_superlattice",
+        "etch_selective",
+        "deposition_ald"
+      ],
+      "software": [
+        "eda_euv_opc"
+      ],
+      "materials": [],
+      "min_rd_quarters": 5,
+      "basis": "game_design"
+    },
+    {
+      "id": "3nm",
+      "kind": "node",
+      "game_year": 2022,
+      "litho_generation": "euv_nxe",
+      "tools": [
+        "etch_high_aspect",
+        "metrology_adv"
+      ],
+      "software": [
+        "eda_euv_opc"
+      ],
+      "materials": [
+        "euv_resist",
+        "euv_mask_blank"
+      ],
+      "min_rd_quarters": 8,
+      "basis": "game_design"
+    },
+    {
+      "id": "backside_power",
+      "kind": "process",
+      "game_year": 2024,
+      "litho_generation": "euv_nxe",
+      "tools": [
+        "wafer_bonding_thinning",
+        "tsv_etch_fill"
+      ],
+      "software": [
+        "eda_backside_pdn"
+      ],
+      "materials": [],
+      "min_rd_quarters": 5,
+      "basis": "game_design"
+    },
+    {
+      "id": "2nm",
+      "kind": "node",
+      "game_year": 2025,
+      "litho_generation": "euv_nxe",
+      "tools": [
+        "etch_selective",
+        "metrology_adv"
+      ],
+      "software": [
+        "eda_euv_opc"
+      ],
+      "materials": [
+        "euv_resist",
+        "euv_mask_blank"
+      ],
+      "min_rd_quarters": 8,
+      "basis": "game_design"
+    }
+  ],
+  "equipment_items": [
+    {
+      "id": "amhs_foup",
+      "name_zh": "自動物料搬運與 FOUP 傳輸系統",
+      "name_en": "Automated material handling and FOUP transport system",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 1998,
+      "hvm_year": 2001,
+      "first_required_tech_id": "wafer_12inch",
+      "first_required_tech_year": 2000,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "cmp",
+      "name_zh": "化學機械平坦化設備",
+      "name_en": "Chemical-mechanical planarization tool",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 1991,
+      "hvm_year": 1994,
+      "first_required_tech_id": "cmp_tech",
+      "first_required_tech_year": 1993,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "deposition_ald",
+      "name_zh": "原子層沉積設備",
+      "name_en": "Atomic layer deposition tool",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 2008,
+      "hvm_year": 2011,
+      "first_required_tech_id": "hkmg_gate_last",
+      "first_required_tech_year": 2010,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "deposition_cvd",
+      "name_zh": "化學氣相沉積設備",
+      "name_en": "Chemical vapor deposition tool",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 1987,
+      "hvm_year": 1990,
+      "first_required_tech_id": "locos_sti",
+      "first_required_tech_year": 1989,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "deposition_pvd",
+      "name_zh": "物理氣相沉積設備",
+      "name_en": "Physical vapor deposition tool",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 1996,
+      "hvm_year": 1999,
+      "first_required_tech_id": "salicide_tech",
+      "first_required_tech_year": 1998,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "electroplating",
+      "name_zh": "電化學電鍍設備",
+      "name_en": "Electrochemical plating tool",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 1997,
+      "hvm_year": 2000,
+      "first_required_tech_id": "copper_interconnect",
+      "first_required_tech_year": 1999,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "epitaxy",
+      "name_zh": "磊晶沉積反應設備",
+      "name_en": "Epitaxial deposition reactor",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 2002,
+      "hvm_year": 2005,
+      "first_required_tech_id": "strained_silicon",
+      "first_required_tech_year": 2004,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "epitaxy_superlattice",
+      "name_zh": "超晶格磊晶設備",
+      "name_en": "Superlattice epitaxy tool",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 2020,
+      "hvm_year": 2023,
+      "first_required_tech_id": "gaa_nanosheet",
+      "first_required_tech_year": 2022,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "etch",
+      "name_zh": "電漿蝕刻設備",
+      "name_en": "Plasma etch tool",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 1987,
+      "hvm_year": 1990,
+      "first_required_tech_id": "locos_sti",
+      "first_required_tech_year": 1989,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "etch_high_aspect",
+      "name_zh": "高深寬比蝕刻設備",
+      "name_en": "High-aspect-ratio etch tool",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 2012,
+      "hvm_year": 2015,
+      "first_required_tech_id": "finfet_tech",
+      "first_required_tech_year": 2014,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "etch_selective",
+      "name_zh": "選擇性蝕刻設備",
+      "name_en": "Selective etch tool",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 2020,
+      "hvm_year": 2023,
+      "first_required_tech_id": "gaa_nanosheet",
+      "first_required_tech_year": 2022,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "euv_mask_inspection",
+      "name_zh": "先進微影光罩檢測設備",
+      "name_en": "Advanced lithography mask inspection tool",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 2017,
+      "hvm_year": 2020,
+      "first_required_tech_id": "euv_litho",
+      "first_required_tech_year": 2019,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "facility_cleanroom",
+      "name_zh": "無塵室環境設施",
+      "name_en": "Controlled cleanroom infrastructure",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 1985,
+      "hvm_year": 1988,
+      "first_required_tech_id": "cleanroom",
+      "first_required_tech_year": 1987,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "hybrid_bonding",
+      "name_zh": "混合鍵合設備",
+      "name_en": "Hybrid wafer/die bonding tool",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 2019,
+      "hvm_year": 2022,
+      "first_required_tech_id": "soic_pkg",
+      "first_required_tech_year": 2021,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "implant_anneal",
+      "name_zh": "離子植入與退火設備",
+      "name_en": "Ion implantation and anneal toolset",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 1985,
+      "hvm_year": 1988,
+      "first_required_tech_id": "2um",
+      "first_required_tech_year": 1987,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "metrology_adv",
+      "name_zh": "先進尺寸量測與檢測設備",
+      "name_en": "Advanced dimensional metrology and inspection",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 2006,
+      "hvm_year": 2009,
+      "first_required_tech_id": "40nm",
+      "first_required_tech_year": 2008,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "metrology_basic",
+      "name_zh": "基礎製程量測與檢測設備",
+      "name_en": "Basic process metrology and inspection",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 1987,
+      "hvm_year": 1990,
+      "first_required_tech_id": "quality_cert",
+      "first_required_tech_year": 1989,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "packaging_assembly_t1",
+      "name_zh": "傳統封裝組裝設備",
+      "name_en": "Conventional packaging assembly toolset",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 2002,
+      "hvm_year": 2005,
+      "first_required_tech_id": "flip_chip",
+      "first_required_tech_year": 2004,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "packaging_assembly_t3",
+      "name_zh": "先進封裝組裝設備",
+      "name_en": "Advanced packaging assembly toolset",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 2010,
+      "hvm_year": 2013,
+      "first_required_tech_id": "cowos_pkg",
+      "first_required_tech_year": 2012,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "tsv_etch_fill",
+      "name_zh": "TSV 蝕刻與填充設備",
+      "name_en": "TSV etch and fill toolset",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 2010,
+      "hvm_year": 2013,
+      "first_required_tech_id": "cowos_pkg",
+      "first_required_tech_year": 2012,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "wafer_150mm_tools",
+      "name_zh": "150mm 晶圓製程設備",
+      "name_en": "150mm wafer processing toolset",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 1985,
+      "hvm_year": 1988,
+      "first_required_tech_id": "wafer_6inch",
+      "first_required_tech_year": 1987,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "wafer_200mm_tools",
+      "name_zh": "200mm 晶圓製程設備",
+      "name_en": "200mm wafer processing toolset",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 1989,
+      "hvm_year": 1992,
+      "first_required_tech_id": "wafer_8inch",
+      "first_required_tech_year": 1991,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "wafer_300mm_tools",
+      "name_zh": "300mm 晶圓製程設備",
+      "name_en": "300mm wafer processing toolset",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 1998,
+      "hvm_year": 2001,
+      "first_required_tech_id": "wafer_12inch",
+      "first_required_tech_year": 2000,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "wafer_bonding_thinning",
+      "name_zh": "晶圓鍵合與薄化設備",
+      "name_en": "Wafer bonding and thinning toolset",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 2022,
+      "hvm_year": 2025,
+      "first_required_tech_id": "backside_power",
+      "first_required_tech_year": 2024,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    }
+  ],
+  "software_items": [
+    {
+      "id": "eda_backside_pdn",
+      "name_zh": "eda backside pdn（遊戲設計世代）",
+      "name_en": "Generic eda backside pdn game-design generation",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 2022,
+      "hvm_year": 2025,
+      "first_required_tech_id": "backside_power",
+      "first_required_tech_year": 2024,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "eda_decomposition",
+      "name_zh": "eda decomposition（遊戲設計世代）",
+      "name_en": "Generic eda decomposition game-design generation",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 2008,
+      "hvm_year": 2011,
+      "first_required_tech_id": "double_patterning",
+      "first_required_tech_year": 2010,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "eda_dfm_opc",
+      "name_zh": "eda dfm opc（遊戲設計世代）",
+      "name_en": "Generic eda dfm opc game-design generation",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 2009,
+      "hvm_year": 2012,
+      "first_required_tech_id": "28nm",
+      "first_required_tech_year": 2011,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "eda_drc_lvs",
+      "name_zh": "eda drc lvs（遊戲設計世代）",
+      "name_en": "Generic eda drc lvs game-design generation",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 1993,
+      "hvm_year": 1996,
+      "first_required_tech_id": "0.5um",
+      "first_required_tech_year": 1995,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "eda_euv_opc",
+      "name_zh": "eda euv opc（遊戲設計世代）",
+      "name_en": "Generic eda euv opc game-design generation",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 2017,
+      "hvm_year": 2020,
+      "first_required_tech_id": "euv_litho",
+      "first_required_tech_year": 2019,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "eda_layout_basic",
+      "name_zh": "eda layout basic（遊戲設計世代）",
+      "name_en": "Generic eda layout basic game-design generation",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 1985,
+      "hvm_year": 1988,
+      "first_required_tech_id": "first_tapeout",
+      "first_required_tech_year": 1987,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "eda_opc_basic",
+      "name_zh": "eda opc basic（遊戲設計世代）",
+      "name_en": "Generic eda opc basic game-design generation",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 2000,
+      "hvm_year": 2003,
+      "first_required_tech_id": "0.13um",
+      "first_required_tech_year": 2002,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "eda_package_codesign",
+      "name_zh": "eda package codesign（遊戲設計世代）",
+      "name_en": "Generic eda package codesign game-design generation",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 2010,
+      "hvm_year": 2013,
+      "first_required_tech_id": "cowos_pkg",
+      "first_required_tech_year": 2012,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    }
+  ],
+  "material_records": [
+    {
+      "id": "cmp_slurry",
+      "name_zh": "cmp slurry（遊戲設計世代）",
+      "name_en": "Generic cmp slurry game-design generation",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 1991,
+      "hvm_year": 1994,
+      "first_required_tech_id": "cmp_tech",
+      "first_required_tech_year": 1993,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "cu_barrier_slurry",
+      "name_zh": "cu barrier slurry（遊戲設計世代）",
+      "name_en": "Generic cu barrier slurry game-design generation",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 1997,
+      "hvm_year": 2000,
+      "first_required_tech_id": "copper_interconnect",
+      "first_required_tech_year": 1999,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "euv_mask_blank",
+      "name_zh": "euv mask blank（遊戲設計世代）",
+      "name_en": "Generic euv mask blank game-design generation",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 2017,
+      "hvm_year": 2020,
+      "first_required_tech_id": "euv_litho",
+      "first_required_tech_year": 2019,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "euv_pellicle",
+      "name_zh": "euv pellicle（遊戲設計世代）",
+      "name_en": "Generic euv pellicle game-design generation",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 2017,
+      "hvm_year": 2020,
+      "first_required_tech_id": "euv_litho",
+      "first_required_tech_year": 2019,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "euv_resist",
+      "name_zh": "euv resist（遊戲設計世代）",
+      "name_en": "Generic euv resist game-design generation",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 2017,
+      "hvm_year": 2020,
+      "first_required_tech_id": "euv_litho",
+      "first_required_tech_year": 2019,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "high_k_precursor",
+      "name_zh": "high k precursor（遊戲設計世代）",
+      "name_en": "Generic high k precursor game-design generation",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 2008,
+      "hvm_year": 2011,
+      "first_required_tech_id": "hkmg_gate_last",
+      "first_required_tech_year": 2010,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "interposer",
+      "name_zh": "interposer（遊戲設計世代）",
+      "name_en": "Generic interposer game-design generation",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 2010,
+      "hvm_year": 2013,
+      "first_required_tech_id": "cowos_pkg",
+      "first_required_tech_year": 2012,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "low_k_precursor",
+      "name_zh": "low k precursor（遊戲設計世代）",
+      "name_en": "Generic low k precursor game-design generation",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 1999,
+      "hvm_year": 2002,
+      "first_required_tech_id": "low_k_dielectric",
+      "first_required_tech_year": 2001,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "photomask_basic",
+      "name_zh": "photomask basic（遊戲設計世代）",
+      "name_en": "Generic photomask basic game-design generation",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 1985,
+      "hvm_year": 1988,
+      "first_required_tech_id": "first_tapeout",
+      "first_required_tech_year": 1987,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "rdl_materials",
+      "name_zh": "rdl materials（遊戲設計世代）",
+      "name_en": "Generic rdl materials game-design generation",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 2014,
+      "hvm_year": 2017,
+      "first_required_tech_id": "info_pkg",
+      "first_required_tech_year": 2016,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "resist_arf",
+      "name_zh": "resist arf（遊戲設計世代）",
+      "name_en": "Generic resist arf game-design generation",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 2000,
+      "hvm_year": 2003,
+      "first_required_tech_id": "arf_litho",
+      "first_required_tech_year": 2002,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "resist_arf_immersion",
+      "name_zh": "resist arf immersion（遊戲設計世代）",
+      "name_en": "Generic resist arf immersion game-design generation",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 2002,
+      "hvm_year": 2005,
+      "first_required_tech_id": "immersion_litho",
+      "first_required_tech_year": 2004,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "resist_g_line",
+      "name_zh": "resist g line（遊戲設計世代）",
+      "name_en": "Generic resist g line game-design generation",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 1985,
+      "hvm_year": 1988,
+      "first_required_tech_id": "2um",
+      "first_required_tech_year": 1987,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "resist_i_line",
+      "name_zh": "resist i line（遊戲設計世代）",
+      "name_en": "Generic resist i line game-design generation",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 1987,
+      "hvm_year": 1990,
+      "first_required_tech_id": "1.5um",
+      "first_required_tech_year": 1989,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "resist_krf",
+      "name_zh": "resist krf（遊戲設計世代）",
+      "name_en": "Generic resist krf game-design generation",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 1994,
+      "hvm_year": 1997,
+      "first_required_tech_id": "krf_litho",
+      "first_required_tech_year": 1996,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "ulk_precursor",
+      "name_zh": "ulk precursor（遊戲設計世代）",
+      "name_en": "Generic ulk precursor game-design generation",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 2005,
+      "hvm_year": 2008,
+      "first_required_tech_id": "ultra_low_k",
+      "first_required_tech_year": 2007,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "wafer_150mm",
+      "name_zh": "wafer 150mm（遊戲設計世代）",
+      "name_en": "Generic wafer 150mm game-design generation",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 1985,
+      "hvm_year": 1988,
+      "first_required_tech_id": "wafer_6inch",
+      "first_required_tech_year": 1987,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "wafer_200mm",
+      "name_zh": "wafer 200mm（遊戲設計世代）",
+      "name_en": "Generic wafer 200mm game-design generation",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 1989,
+      "hvm_year": 1992,
+      "first_required_tech_id": "wafer_8inch",
+      "first_required_tech_year": 1991,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    },
+    {
+      "id": "wafer_300mm",
+      "name_zh": "wafer 300mm（遊戲設計世代）",
+      "name_en": "Generic wafer 300mm game-design generation",
+      "generation_name_zh": "通用遊戲設計世代",
+      "generation_name_en": "Generic game-design generation",
+      "basis": "game_design",
+      "status": "game_design",
+      "pilot_year": 1998,
+      "hvm_year": 2001,
+      "first_required_tech_id": "wafer_12inch",
+      "first_required_tech_year": 2000,
+      "vendor": null,
+      "model": null,
+      "timeline_note": "Gameplay availability estimate derived from the earliest technology dependency; not a historical date or supplier/model claim."
+    }
+  ]
+}

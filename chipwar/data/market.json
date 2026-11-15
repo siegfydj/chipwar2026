@@ -1,0 +1,15 @@
+{
+  "_comment": "Bounded foundry market (Phase 1). Demand per node, K wafers/quarter = peak_fab_equiv * growth_per_year^(node.year-1987) * (node fab_capacity*3*fab_equiv_yield) * lifecycle(age) * event demand_mult * difficulty demand. Rivals take part of it (competitors.share). Contracts cover contract_fraction of demand; the rest is bought on the spot market. Oversupply (your capacity > your addressable demand) lowers spot and offer prices.",
+  "peak_fab_equiv": 1.9,
+  "growth_per_year": 1.02,
+  "fab_equiv_yield": 0.9,
+  "lifecycle": {"early": 0.3, "ramp_years": 3, "peak_years": 6, "decline_per_year": 0.08, "tail": 0.35},
+  "contract_fraction": 0.7,
+  "offer_rate": 0.5,
+  "max_offers_per_node": 4,
+  "min_offer_fraction": 0.05,
+  "oversupply_elasticity": 0.6,
+  "oversupply_floor": 0.5,
+  "rival_ramp_years": 1.5,
+  "relation": {"start": 50, "gain": 2.0, "loss": 12.0, "cancel_after_shortfalls": 2, "ban_quarters": 8}
+}

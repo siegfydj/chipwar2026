@@ -1,0 +1,129 @@
+{
+  "_comment": "All balance numbers. Units: money 億, capacity K wafers/month, price 萬/wafer, shares 億股. See docs/DESIGN.md.",
+  "start_year": 1987,
+  "end_year": 2030,
+  "start": {
+    "cash": 125,
+    "trust": 50,
+    "shares": 10,
+    "player_stake": 0.7,
+    "staff": [
+      {
+        "name": "創辦人",
+        "role": "Founder",
+        "bonus_type": "customer_trust",
+        "value": 1.2,
+        "salary": 2.5
+      }
+    ],
+    "contracts": [
+      {
+        "client_name": "Texas Instruments",
+        "tech_node": "2um",
+        "wafers_per_quarter": 5,
+        "price_per_wafer": 8,
+        "quarters_left": 4
+      }
+    ],
+    "opening_order_share": 0.4
+  },
+  "wafers_to_yi": 0.1,
+  "price_erosion_per_quarter": 0.012,
+  "price_floor": 0.45,
+  "spot_fill": 1,
+  "spot_discount": 0.68,
+  "penalty_rate": 0.3,
+  "trust_gain_delivery": 1,
+  "trust_loss_shortfall": 6,
+  "opex_rate": 0.032,
+  "overhead": 1,
+  "depreciation_quarters": 20,
+  "yield_cap": 0.95,
+  "yield_learning": 0.08,
+  "rd_early_penalty_per_year": 0.35,
+  "rd_late_discount_per_year": 0.05,
+  "rd_late_floor": 0.5,
+  "base_rate": 0.07,
+  "distress_quarters": 2,
+  "finance": {
+    "min_credit": 50,
+    "credit_ratio": 0.8,
+    "spread_base": 0.01,
+    "spread_per_leverage": 0.03,
+    "bank_term": 12,
+    "bond_term": 20,
+    "bond_min": 50,
+    "bond_ratio": 1,
+    "bond_discount": 0.005,
+    "emergency_rate_premium": 0.05,
+    "ipo_profitable_quarters": 3,
+    "ipo_max_fraction": 0.3,
+    "ipo_sentiment_boost": 1.15,
+    "secondary_max_fraction": 0.15,
+    "secondary_cooldown": 4,
+    "secondary_sentiment_hit": 0.95,
+    "offering_discount": 0.1,
+    "pe": 15,
+    "pb": 1,
+    "min_pb": 0.5
+  },
+  "dividend_payout": 0.4,
+  "node_cost_scale": 0.95,
+  "enabler_cost_scale": 0.8,
+  "tech_price_cap": 1.1,
+  "generic_staff": {
+    "name": "經營團隊",
+    "role": "CEO",
+    "bonus_type": "none",
+    "value": 1,
+    "salary": 2.5
+  },
+  "card_battle": {
+    "enabled": true,
+    "meeting_quarter": 4,
+    "committee_size": {
+      "easy": 1,
+      "normal": 2,
+      "hard": 3
+    },
+    "rounds": 3,
+    "ap_per_round": 3,
+    "hand_size": 4,
+    "rival_ap_per_round": {
+      "easy": 2,
+      "normal": 3,
+      "hard": 4
+    },
+    "support_k": 12,
+    "support_clamp": [
+      5,
+      95
+    ],
+    "direct_support_mult": 2,
+    "penalty_mult": {
+      "none": 1,
+      "low": 1,
+      "med": 1.25,
+      "high": 1.5
+    },
+    "allocation_quarters": 2,
+    "scripted_quarter": 2
+  },
+  "end_states": {
+    "enabled": true,
+    "bankruptcy_negative_equity_quarters": 4,
+    "delisting_quarters": 4,
+    "delisting_share_price_below": 1,
+    "delisting_market_cap_below": 50,
+    "acquisition_quarters": 4,
+    "acquisition_market_cap_ratio": 0.05,
+    "acquisition_player_stake_below": 0.3,
+    "rival_valuation_fx_twd": 32,
+    "rival_revenue_multiple": 2
+  },
+  "tech_time": {
+    "enabled": false,
+    "predevelopment_start_fraction": 0.6,
+    "max_parallel_projects": 2
+  }
+}

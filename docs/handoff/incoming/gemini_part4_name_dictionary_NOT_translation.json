@@ -1,0 +1,8 @@
+{
+  "en": {
+    "competitors": {"tsmc": "TSMC", "umc": "UMC", "chartered": "Chartered Semiconductor", "samsung": "Samsung Foundry", "globalfoundries": "GlobalFoundries", "smic": "SMIC", "intel_foundry": "Intel Foundry Services", "startup": "Apex Foundry"},
+    "cards": {"card_price_war": "Price War Blitz", "card_yield_rush": "Yield Ramp Blitz", "card_poach_engineers": "Poach R&D Team", "card_chips_act_lobby": "CHIPS Act Subsidy Lobbying", "card_exclusivity_lock": "Client Exclusivity Lock", "card_co_rd_deal": "Joint R&D Co-Development", "card_under_table_rebate": "Under-the-Table Rebate", "card_euv_priority_slot": "ASML Priority EUV Slot", "card_pr_green_wash": "ESG Green Campaign", "card_ip_lawsuit": "Patent Infringement Lawsuit", "card_cowos_bundle": "CoWoS Bundle Deal", "card_debt_refinance": "Government Debt Refinancing"},
+    "suppliers": {"asml": "ASML Holding N.V.", "amat": "Applied Materials", "lam": "Lam Research", "tel": "Tokyo Electron", "nikon": "Nikon Corporation", "canon": "Canon Inc."},
+    "ui": {"order_battle_title": "Quarterly Wafer Contract Bidding", "market_share_allocation": "Contract Market Share Allocation", "sanction_notice": "Geopolitical Export Restriction Notice", "yield_rate": "Yield Rate", "wafer_price": "Wafer Price ($/wafer)", "trust_score": "Trust Score"}
+  }
+}
