@@ -85,7 +85,7 @@ T3 資料、P1 引擎與 P2 會議畫面已完成。原 §8 史實劇本戰不�
 **2026-11-15 更新（`decisions/PR-006-option-c-and-tech-licensing.md`）**：階段 B（固定研發時間）**擱置**，PR #47 不合併（以未合併方式關閉，保留分支作紀錄）。改走選項 C，順序：**B2a 軟門檻 → B2b 硬門檻＋L 技術授權 → C 曝光機取得 → D**；BM、B3、B4、B5 的前置不再依賴階段 B。**所有平衡驗收改以「任何非正常結束」計失敗。**
 
 ## T18｜技術授權（對手已完成的科技可用高價立即取得；2026-11-15 擁有者提議，已經五人小組）
-規格：`docs/design/TECH_LICENSING.md`；決議 `docs/design/decisions/PR-006-option-c-and-tech-licensing.md`。與 B2b 同期。
+規格：`docs/design/TECH_LICENSING.md`；決議 `docs/design/decisions/PR-006-option-c-and-tech-licensing.md`。與 B2b 同期。 擁有者已確認三項細節（解讀、不加持續權利金、不縮短設備交期），規格定案，可實作；前置：B2a 合併（授權給技術力點數 40%）。
 
 ## T4 P4／P5｜預算審議攻防戰、事件卡牌化（Claude 先補規格）
 規格大綱：同上 §3、§4。
