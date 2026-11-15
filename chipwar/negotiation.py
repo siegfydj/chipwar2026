@@ -235,10 +235,13 @@ def _static_ok(eng: "SemiconductorEngine", card: dict) -> bool:
 def card_playable(eng: "SemiconductorEngine", card: dict, member: dict) -> Tuple[bool, str]:
     """Use exactly the same card checks as actual play_card and preflight."""
     from .action_checks import checks, message
-    for item in checks(eng, "card_core", {"card_id": card["id"]}):
-        if not item["ok"]:
-            return False, message(item["code"], item["params"], "zh")
-    return True, ""
+    items = checks(eng, "card_core", {"card_id": card["id"]})
+    # The card preview historically shows "already used" even after play
+    # removes that card from the hand; retain that specific preview reason.
+    failures = [item for item in items if not item["ok"]]
+    reused = next((item for item in failures if item["id"] == "card_used"), None)
+    first = reused or (failures[0] if failures else None)
+    return (False, message(first["code"], first["params"], "zh")) if first else (True, "")
 
 
 def _apply_effects(eng: "SemiconductorEngine", member: dict, card: dict, side: str):
