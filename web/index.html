@@ -1448,7 +1448,7 @@ function capabilityRowsHtml(rows) {
   return '<div class="cap-tech-rows">' + rows.map(r =>
     '<div class="cap-tech-row ' + (r.met ? 'met' : 'unmet') + '"><span>' + esc(r.name)
     + '</span><span>' + (r.met ? T("達成", "Achieved")
-      : T("還差 ", " ") + fmt(r.remaining, 0) + T(" 點", " remaining")) + '</span></div>'
+      : T("還差 ", "") + fmt(r.remaining, 0) + T(" 點", " remaining")) + '</span></div>'
   ).join("") + '</div>';
 }
 function capabilityOverviewHtml() {
