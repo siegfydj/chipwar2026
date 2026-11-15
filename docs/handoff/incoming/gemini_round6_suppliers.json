@@ -1,8 +1,0 @@
-[
-  {"id": "asml", "name_zh": "艾斯摩爾 (ASML)", "name_en": "ASML Holding N.V.", "country": "Netherlands", "category": "lithography", "market_share_litho": 0.9, "lead_time_quarters": 4, "description_zh": "全球極紫外光(EUV)微影設備獨家壟斷巨頭，半導體摩爾定律延伸之命脈。"},
-  {"id": "amat", "name_zh": "應用材料 (AMAT)", "name_en": "Applied Materials, Inc.", "country": "United States", "category": "deposition_etch_cmp", "market_share_litho": 0.0, "lead_time_quarters": 2, "description_zh": "全球最大半導體前段設備商，掌握薄膜沉積、離子植入與CMP平坦化核心技術。"},
-  {"id": "lam", "name_zh": "科林研發 (Lam Research)", "name_en": "Lam Research Corporation", "country": "United States", "category": "etch_clean", "market_share_litho": 0.0, "lead_time_quarters": 2, "description_zh": "電漿蝕刻（Etch）與單片清洗設備龍頭，高縱橫比3D結構開孔之關鍵。"},
-  {"id": "tel", "name_zh": "東京威力科創 (TEL)", "name_en": "Tokyo Electron Limited", "country": "Japan", "category": "coater_developer_etch", "market_share_litho": 0.0, "lead_time_quarters": 2, "description_zh": "塗佈顯影機（Coater/Developer）全球壟斷者，與ASML微影機台緊密配對。"},
-  {"id": "nikon", "name_zh": "尼康 (Nikon)", "name_en": "Nikon Corporation", "country": "Japan", "category": "lithography_legacy", "market_share_litho": 0.08, "lead_time_quarters": 3, "description_zh": "早期微影設備霸主，於浸潤式193nm時代被ASML逆襲，現專注成熟Steppers。"},
-  {"id": "canon", "name_zh": "佳能 (Canon)", "name_en": "Canon Inc.", "country": "Japan", "category": "lithography_nil", "market_share_litho": 0.02, "lead_time_quarters": 2, "description_zh": "主導i-line/KrF曝光機，並積極研發奈米壓印（NIL）替代微影方案。"}
-]

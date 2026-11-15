@@ -1,8 +1,0 @@
-[
-  {"id": "i_line_stepper", "name": "Nikon / Canon i-line Stepper", "wavelength_nm": 365, "intro_year": 1987, "unit_price_usd_m": 3.5, "max_node_nm": 350, "sanction_tier": "none"},
-  {"id": "krf_scanner", "name": "ASML PAS 5500 KrF Scanner", "wavelength_nm": 248, "intro_year": 1995, "unit_price_usd_m": 12.0, "max_node_nm": 180, "sanction_tier": "none"},
-  {"id": "arf_dry_scanner", "name": "ASML Twinscan ArF Dry", "wavelength_nm": 193, "intro_year": 2001, "unit_price_usd_m": 22.0, "max_node_nm": 90, "sanction_tier": "none"},
-  {"id": "arf_immersion_scanner", "name": "ASML Twinscan NXT ArF Immersion", "wavelength_nm": 193, "intro_year": 2004, "unit_price_usd_m": 65.0, "max_node_nm": 7, "sanction_tier": "tier_2_restricted"},
-  {"id": "euv_scanner_0_33", "name": "ASML Twinscan NXE:3400/3600 EUV (0.33 NA)", "wavelength_nm": 13.5, "intro_year": 2017, "unit_price_usd_m": 180.0, "max_node_nm": 3, "sanction_tier": "tier_1_banned"},
-  {"id": "euv_scanner_high_na_0_55", "name": "ASML Twinscan EXE:5000 High-NA EUV (0.55 NA)", "wavelength_nm": 13.5, "intro_year": 2025, "unit_price_usd_m": 380.0, "max_node_nm": 2, "sanction_tier": "tier_1_banned"}
-]
