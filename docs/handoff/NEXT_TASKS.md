@@ -89,6 +89,9 @@ T3 資料、P1 引擎與 P2 會議畫面已完成。原 §8 史實劇本戰不�
 ## T18｜技術授權（對手已完成的科技可用高價立即取得；2026-11-15 擁有者提議，已經五人小組）
 規格：`docs/design/TECH_LICENSING.md`；決議 `docs/design/decisions/PR-006-option-c-and-tech-licensing.md`。與 B2b 同期。 擁有者已確認三項細節（解讀、不加持續權利金、不縮短設備交期），規格定案，可實作；前置：B2a 合併（授權給技術力點數 40%）。
 
+## T19｜財務說明與融資談判（2026-11-15 擁有者回饋；已經五人小組：`docs/design/decisions/PR-007-finance-negotiation.md`）
+規格：`docs/design/FINANCE_NEGOTIATION.md`。F0 先做財務面板說明（只改介面，可立刻做）；F1 起把借款與 IPO 改成談判卡牌戰（先銀行借款與 IPO，再公司債與現金增資），沿用 T4 談判引擎，預設關閉。談判不消耗遊戲時間（吸取階段 B 的教訓），驗收計入所有非正常結束。
+
 ## T4 P4／P5｜預算審議攻防戰、事件卡牌化（Claude 先補規格）
 規格大綱：同上 §3、§4。
 
