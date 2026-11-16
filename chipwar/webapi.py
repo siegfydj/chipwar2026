@@ -55,8 +55,8 @@ def _event_category(event_id: str) -> str:
         return "customer"
     return "market"
 
-def state() -> dict:
-    g = G
+def state(game=None) -> dict:
+    g = game if game is not None else G
     co = g.player
     cap, com = g.capacity_by_node(), g.committed_by_node()
     nodes = []
@@ -181,19 +181,20 @@ def state() -> dict:
     return out
 
 
-def _feedback_snapshot():
+def _feedback_snapshot(game=None):
     """Read a compact before/after projection; do not alter the game state."""
-    if G is None:
+    game = game if game is not None else G
+    if game is None:
         return None
-    co = G.player
+    co = game.player
     return {
         "cash": co.cash, "debt": co.debt, "stake": co.stake,
         "share_price": co.share_price, "trust": co.trust,
         "fabs": len(co.fabs), "contracts": len(co.contracts),
         "research": len(co.researched), "date": G.date,
         "progress": dict(co.rd_progress),
-        "meeting_support": (G.pending_meeting["members"][G.pending_meeting["current"]]["support"]
-                            if G.pending_meeting else None),
+        "meeting_support": (game.pending_meeting["members"][game.pending_meeting["current"]]["support"]
+                            if game.pending_meeting else None),
     }
 
 
@@ -478,38 +479,30 @@ def probe_engine(eng) -> None:
 
 
 def load_json(text, lang=None) -> str:
+    """Validate the complete save before committing any global state changes."""
     global G, LAST_REPORT, LAST_MEETING
-    error_lang = lang or (G.lang if G else "zh")
+    previous_game, previous_report, previous_meeting = G, LAST_REPORT, LAST_MEETING
     try:
-        d = json.loads(text)
-        if not isinstance(d, dict):
-            raise ActionError("save_format")
-        if d.get("version") not in (1, 2, 3, 4, save.VERSION):
-            raise ActionError("save_version", {"version": d.get("version")})
-        if lang:
-            d["lang"] = lang
-        try:
-            new_game = save.from_dict(d)
-            probe_engine(new_game)
-        except Exception as e:  # malformed fields: report, never crash or touch current game
-            raise ActionError("save_data", {"reason": f"{type(e).__name__}: {e}"})
-    except ValueError as e:  # includes json.JSONDecodeError
-        if not isinstance(e, ActionError):
-            e = ActionError("save_format")
-        return _load_failure(e, error_lang)
-    except ActionError as e:
-        return _load_failure(e, error_lang)
-    G = new_game
-    LAST_REPORT = None
-    LAST_MEETING = None
-    return _wrap(lambda: None, action="load")
-
-
-def _load_failure(e, lang) -> str:
-    out = {"ok": False, "error": e.localized(lang), "error_code": e.code,
-           "error_params": e.params, "state": state() if G else None}
-    return json.dumps(out, ensure_ascii=False)
-
+        candidate = action_checks.attempt_load(text, lang)
+        # Validate downstream state projection before committing the candidate.
+        _feedback_snapshot(candidate)
+        state(candidate)
+        G = candidate
+        LAST_REPORT = None
+        LAST_MEETING = None
+        return _wrap(lambda: None, action="load")
+    except (AttributeError, TypeError, KeyError, ValueError) as exc:
+        G, LAST_REPORT, LAST_MEETING = previous_game, previous_report, previous_meeting
+        if isinstance(exc, ActionError):
+            error = exc
+        else:
+            error = ActionError("save_invalid", {"reason": str(exc) or type(exc).__name__})
+        error_lang = lang or (previous_game.lang if previous_game else "zh")
+        return json.dumps({
+            "ok": False, "error_code": error.code, "error_params": error.params,
+            "error": error.localized(error_lang),
+            "state": state() if G else None,
+        }, ensure_ascii=False)
 
 def set_lang(lang) -> str:
     return load_json(save_json(), lang)
