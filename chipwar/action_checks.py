@@ -6,6 +6,7 @@ same checks without performing an action. No RNG, game-state or balance writes.
 from __future__ import annotations
 
 import copy
+import copy
 import json
 from functools import lru_cache
 from pathlib import Path
@@ -199,34 +200,45 @@ def safe_offer_count(g) -> int:
     return sum(1 for i in range(len(g.offers)) if not g.offer_risk(i)["risky"])
 
 
+def attempt_load(text, lang=None):
+    """Validate a save using the real loader, without touching any global game state."""
+    from . import save
+    from .finance import ActionError
+    try:
+        data = json.loads(text)
+    except (ValueError, TypeError) as e:
+        raise ActionError("save_format") from e
+    if not isinstance(data, dict):
+        raise ActionError("save_invalid", {"reason": "expected a JSON object"})
+    candidate_data = copy.deepcopy(data)
+    if lang:
+        candidate_data["lang"] = lang
+    try:
+        return save.from_dict(candidate_data)
+    except ActionError:
+        raise
+    except (AttributeError, TypeError, KeyError, ValueError) as e:
+        raise ActionError("save_invalid", {"reason": str(e) or type(e).__name__}) from e
+
+
 def checks(g, action, args=None):
     """Return all checks; never mutate the engine. args are already parsed values."""
     args = args or {}
     if action == "save":
         return [check(g, "save_ready", g is not None, bool(g), True)]
     if action == "load":
-        from . import save
-        raw = args.get("text", "")
+        error = None
         try:
-            data = json.loads(raw)
-        except (ValueError, TypeError):
-            return [check(g, "save_format", False, "invalid", "valid")]
-        version = data.get("version") if isinstance(data, dict) else None
-        version_ok = version in (1, 2, 3, 4, save.VERSION)
-        data_ok, reason = False, "invalid fields"
-        if isinstance(data, dict) and version_ok:
-            # Really try to load a deep copy so preflight and load_json cannot disagree.
-            try:
-                from . import webapi
-                webapi.probe_engine(save.from_dict(copy.deepcopy(data)))
-                data_ok = True
-            except Exception as e:  # any malformed field is a failed check, never a crash
-                reason = f"{type(e).__name__}: {e}"
-        return [check(g, "save_format", isinstance(data, dict), type(data).__name__, "object"),
-                check(g, "save_version", version_ok, version, [1, 2, 3, 4, save.VERSION],
-                      params={"version": version}),
-                check(g, "save_data", data_ok, "parsed" if data_ok else "invalid", "loadable",
-                      params={"reason": reason})]
+            attempt_load(args.get("text", ""), args.get("lang"))
+        except (AttributeError, TypeError, KeyError, ValueError) as exc:
+            from .finance import ActionError
+            error = exc if isinstance(exc, ActionError) else ActionError(
+                "save_invalid", {"reason": str(exc) or type(exc).__name__})
+        codes = ("save_format", "save_version", "save_invalid")
+        return [check(g, code, error is None or error.code != code,
+                      "valid" if error is None else error.code, "valid",
+                      params=(error.params if error and error.code == code else {"reason": ""}))
+                for code in codes]
     if g is None:
         return [check(None, "game_not_started", False, False, True)]
     if action == "no_event":
