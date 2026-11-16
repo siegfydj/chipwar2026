@@ -145,3 +145,71 @@ def test_normal_engine_uses_shared_validation():
     with pytest.raises(finance.ActionError) as exc:
         g.take_loan(0)
     assert exc.value.code == "loan_amount"
+
+
+# ---- review fixes: abnormal saves -------------------------------------------------
+
+def _good_save():
+    w.new_game(1, "zh", "normal", "tsmc")
+    return json.loads(json.dumps(save.to_dict(w.G), default=str))
+
+
+def _bad_saves():
+    good = _good_save()
+    cases = {"empty": "", "not_json": "{oops", "list": "[]", "null": "null", "number": "5",
+             "empty_object": "{}", "version_only": '{"version": 5}'}
+
+    def mutated(fn):
+        d = copy.deepcopy(good)
+        fn(d)
+        return json.dumps(d, default=str)
+    cases["version_999"] = mutated(lambda d: d.update(version=999))
+    cases["version_str"] = mutated(lambda d: d.update(version="x"))
+    for key in ("version", "year", "quarter", "player", "market", "modifiers", "fired_events",
+                "pending_event", "offers", "history", "messages"):
+        cases["drop_" + key] = mutated(lambda d, k=key: d.pop(k, None))
+    cases["player_str"] = mutated(lambda d: d.update(player="x"))
+    cases["cash_str"] = mutated(lambda d: d["player"].update(cash="abc"))
+    cases["year_none"] = mutated(lambda d: d.update(year=None))
+    cases["fabs_not_list"] = mutated(lambda d: d["player"].update(fabs=5))
+    return cases
+
+
+@pytest.mark.parametrize("name", sorted(_bad_saves()))
+def test_bad_save_is_structured_failure_and_preflight_agrees(name):
+    text = _bad_saves()[name]
+    w.new_game(3, "zh", "normal", "umc")
+    before = snapshot()
+    pre = unpack(w.preflight("load", {"text": text}))
+    actual = unpack(w.load_json(text))
+    assert pre["ok"] == actual["ok"] is False
+    assert actual["error_code"] in {"save_format", "save_version", "save_data"}
+    assert actual["error"]
+    assert actual["state"] is not None            # the current game is still there
+    assert snapshot() == before                    # failed load never touches the game
+
+
+def test_good_save_preflight_and_load_agree():
+    text = json.dumps(_good_save(), default=str)
+    w.new_game(3, "zh", "normal", "umc")
+    assert unpack(w.preflight("load", {"text": text}))["ok"] is True
+    assert unpack(w.load_json(text))["ok"] is True
+
+
+def test_missing_optional_fields_still_load():
+    good = _good_save()
+    for key in ("company", "lang", "difficulty", "battle"):
+        good.pop(key, None)
+    text = json.dumps(good, default=str)
+    assert unpack(w.preflight("load", {"text": text}))["ok"] is True
+    assert unpack(w.load_json(text))["ok"] is True
+
+
+def test_accept_all_without_safe_offers_is_an_error_and_preflight_agrees():
+    w.new_game(2, "zh", "normal", "tsmc")
+    w.G.pending_event = None
+    w.G.offers = []
+    pre = unpack(w.preflight("accept_all"))
+    actual = unpack(w.accept_all())
+    assert pre["ok"] is False and actual["ok"] is False
+    assert actual["error_code"] == "accept_all_empty"
