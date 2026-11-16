@@ -29,6 +29,20 @@
 - 網頁新增「企業名錄」面板（中英）：依角色篩選、每家顯示里程碑時間軸；英文模式顯示 name_en。
 - 完成標準：測試＋lint 綠燈，面板在手機寬度可用。
 
+## T2b｜BeOS-first 介面方向＋企業情報檔案（擁有者決策 2026-11-16；視覺企劃）
+
+規格：`docs/design/BEOS_VISUAL_DIRECTION.md`。這是既有 T2（PR #30 已合併）的後續改版，不重做原始企業資料。
+
+- **全遊戲視覺基準：BeOS-first。** BeOS 的工作站精神、視窗、黃色活動標籤、霧面灰階、Tracker 式資料瀏覽與 Deskbar 式快速入口為主；NeXTSTEP 不再是平行主風格。避免 SaaS 大圓角卡片、Cyberpunk、霓虹、玻璃擬態與軍事 HUD。
+- 企業名錄列表只顯示 Logo／placeholder 與公司名稱；保留「全部／客戶／競爭對手」篩選。正式 Logo 美術等公司資料與顯示名稱定稿後再做。
+- 點擊公司開啟獨立企業情報檔案；分頁呈現概況、歷史、技術、營運、關係網絡及戰略情報。
+- 企業資料依建議 T0–T4 情報等級漸進揭露；未掌握欄位不可出現在 UI、DOM、公開 state 或 API 回應。
+- 情蒐來源、成本、成功率、時間消耗及反情報規則另行設計／核准；本文件不擅自訂遊戲平衡。
+- 必須檢查 Pyodide／單檔 bundle 是否包含未揭露完整資料。離線客戶端無法保證防止玩家檢視原始 bundle；若要求真正保密，需要伺服器權威架構。
+- 目前範圍是設計規格，不改程式、不改資料、不改平衡；後續按 Phase A 資料規格 → Phase B 揭露 API → Phase C UI → Phase D 正式美術執行。
+
+**狀態：** 設計規格已建立；實作尚未開始。T2 原始面板維持既有版本，T2b 不併入 T20 PR #56。
+
 ## T3｜卡牌談判資料補齊（負責：**ChatGPT**，原 Gemini；完成後由 Perplexity 抽查事實、Claude 審查）
 設計：`docs/design/CARD_BATTLE.md`。需求規格：`docs/handoff/GEMINI_round8_order_battles_cards.md`＋`docs/handoff/GEMINI_followups_round6_8.md` 的「第 8 輪」段落（照規格做，不用管文中寫給 Gemini 的語氣）。
 - `chipwar/data/cards.json`：改寫成設計 schema，40～60 張（player 30～40、rival 10～20）。欄位：`id, name_zh, name_en, side, category, ap(1–3), effects[{criterion, value 1–5}], cost{cash, margin_pct, reserve_capacity_pct, penalty_risk}, requires{tech, company_type, min_relationship}, real_basis_zh, flavor_zh`；rival 卡加 `rivals[]`。`requires.tech` 只能用 `chipwar/data/tech_tree.json` 的 id 或 null；rival id 只能用 `competitors.json` 的 id。只收正當採購作法（不得有回扣、暗盤、漂綠）。
