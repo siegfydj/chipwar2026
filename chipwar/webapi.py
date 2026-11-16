@@ -491,7 +491,7 @@ def load_json(text, lang=None) -> str:
         LAST_REPORT = None
         LAST_MEETING = None
         return _wrap(lambda: None, action="load")
-    except (AttributeError, TypeError, KeyError, ValueError) as exc:
+    except (AttributeError, TypeError, KeyError, ValueError, ActionError) as exc:
         G, LAST_REPORT, LAST_MEETING = previous_game, previous_report, previous_meeting
         if isinstance(exc, ActionError):
             error = exc
