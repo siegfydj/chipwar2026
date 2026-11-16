@@ -214,7 +214,12 @@ def attempt_load(text, lang=None):
     if lang:
         candidate_data["lang"] = lang
     try:
-        return save.from_dict(candidate_data)
+        candidate = save.from_dict(candidate_data)
+        # Validate the same state projection that the real web API returns.
+        from . import webapi
+        webapi._feedback_snapshot(candidate)
+        json.dumps(webapi.state(candidate), ensure_ascii=False)
+        return candidate
     except ActionError:
         raise
     except (AttributeError, TypeError, KeyError, ValueError) as e:
