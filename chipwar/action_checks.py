@@ -232,11 +232,11 @@ def checks(g, action, args=None):
     if action == "save":
         return [check(g, "save_ready", g is not None, bool(g), True)]
     if action == "load":
+        from .finance import ActionError
         error = None
         try:
             attempt_load(args.get("text", ""), args.get("lang"))
-        except (AttributeError, TypeError, KeyError, ValueError) as exc:
-            from .finance import ActionError
+        except (AttributeError, TypeError, KeyError, ValueError, ActionError) as exc:
             error = exc if isinstance(exc, ActionError) else ActionError(
                 "save_invalid", {"reason": str(exc) or type(exc).__name__})
         codes = ("save_format", "save_version", "save_invalid")
