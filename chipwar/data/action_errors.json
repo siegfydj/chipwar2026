@@ -167,14 +167,6 @@
     "hint_zh": "重新整理訂單清單。",
     "hint_en": "Refresh the offer list."
   },
-  "accept_all_empty": {
-    "zh": "目前沒有可交付的訂單",
-    "en": "No safely deliverable contract offers are available.",
-    "label_zh": "有可承接的訂單",
-    "label_en": "Deliverable offers available",
-    "hint_zh": "先完成建廠或等待新訂單。",
-    "hint_en": "Build capacity or wait for new offers."
-  },
   "event_missing": {
     "zh": "目前沒有待處理事件",
     "en": "There is no pending event.",
@@ -304,20 +296,12 @@
     "hint_en": "Paste a complete JSON save code."
   },
   "save_version": {
-    "zh": "讀檔失敗：不支援的存檔版本 {version}",
-    "en": "Failed to load save: unsupported save version {version}.",
-    "label_zh": "存檔版本受支援",
-    "label_en": "Save version supported",
-    "hint_zh": "請使用支援的遊戲版本存檔。",
-    "hint_en": "Use a save from a supported game version."
-  },
-  "save_data": {
     "zh": "讀檔失敗：{reason}",
     "en": "Failed to load save: {reason}.",
-    "label_zh": "存檔資料可讀取",
-    "label_en": "Save data can be loaded",
-    "hint_zh": "確認存檔完整無毀損。",
-    "hint_en": "Check that the save data is intact."
+    "label_zh": "存檔版本受支援",
+    "label_en": "Save version supported",
+    "hint_zh": "請使用受支援版本的存檔。",
+    "hint_en": "Use a save from a supported game version."
   },
   "save_ready": {
     "zh": "目前沒有可以儲存的遊戲",
@@ -334,5 +318,13 @@
     "label_en": "Valid number input",
     "hint_zh": "請輸入有效數字。",
     "hint_en": "Enter a valid number."
+  },
+  "save_invalid": {
+    "zh": "讀檔失敗：{reason}",
+    "en": "Failed to load save: {reason}.",
+    "label_zh": "存檔內容有效",
+    "label_en": "Valid save content",
+    "hint_zh": "請確認存檔內容完整且格式正確。",
+    "hint_en": "Check that the save data is intact and correctly formatted."
   }
 }
