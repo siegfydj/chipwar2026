@@ -334,6 +334,8 @@ def accept_all() -> str:
     def run():
         # best-paying first; re-check delivery risk after each acceptance (indexes shift)
         taken = 0
+        if not action_checks.safe_offer_count(G):
+            raise ActionError("accept_all_empty")
         while True:
             safe = [i for i in range(len(G.offers)) if not G.offer_risk(i)["risky"]]
             if not safe:
@@ -460,21 +462,53 @@ def save_feedback() -> str:
     return _wrap(lambda: save.to_dict(G), action="save")
 
 
+def probe_engine(eng) -> None:
+    """Raise if a freshly loaded engine cannot be rendered/snapshotted (wrong-typed fields).
+
+    Temporarily swaps the global game and always restores it; used by load_json and preflight.
+    """
+    global G
+    old = G
+    G = eng
+    try:
+        state()
+        _feedback_snapshot()
+    finally:
+        G = old
+
+
 def load_json(text, lang=None) -> str:
     global G, LAST_REPORT, LAST_MEETING
+    error_lang = lang or (G.lang if G else "zh")
     try:
         d = json.loads(text)
+        if not isinstance(d, dict):
+            raise ActionError("save_format")
+        if d.get("version") not in (1, 2, 3, 4, save.VERSION):
+            raise ActionError("save_version", {"version": d.get("version")})
         if lang:
             d["lang"] = lang
-        G = save.from_dict(d)
-        LAST_REPORT = None
-        LAST_MEETING = None
-        return _wrap(lambda: None, action="load")
-    except (ValueError, KeyError, TypeError) as e:
-        error_lang = lang or (G.lang if G else "zh")
-        error = i18n.message(f"讀檔失敗：{e}", error_lang)
-        return json.dumps({"ok": False, "error": error, "state": state() if G else None},
-                          ensure_ascii=False)
+        try:
+            new_game = save.from_dict(d)
+            probe_engine(new_game)
+        except Exception as e:  # malformed fields: report, never crash or touch current game
+            raise ActionError("save_data", {"reason": f"{type(e).__name__}: {e}"})
+    except ValueError as e:  # includes json.JSONDecodeError
+        if not isinstance(e, ActionError):
+            e = ActionError("save_format")
+        return _load_failure(e, error_lang)
+    except ActionError as e:
+        return _load_failure(e, error_lang)
+    G = new_game
+    LAST_REPORT = None
+    LAST_MEETING = None
+    return _wrap(lambda: None, action="load")
+
+
+def _load_failure(e, lang) -> str:
+    out = {"ok": False, "error": e.localized(lang), "error_code": e.code,
+           "error_params": e.params, "state": state() if G else None}
+    return json.dumps(out, ensure_ascii=False)
 
 
 def set_lang(lang) -> str:

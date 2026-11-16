@@ -64,4 +64,19 @@ def lint_action_errors(data_dir: Path) -> list[str]:
             code = call.args[0].value
             if code not in dictionary:
                 errors.append(f"{filename}:{node.lineno}: unknown action code {code!r}")
+    errors.extend(_unreferenced_codes(data_dir, dictionary))
     return errors
+
+
+def _unreferenced_codes(data_dir: Path, dictionary: dict) -> list[str]:
+    """Every catalog code must appear as a string literal somewhere in the action code."""
+    literals = set()
+    for filename in SOURCES + ("action_checks.py",):
+        try:
+            tree = ast.parse((data_dir.parent / filename).read_text(encoding="utf-8"))
+        except (OSError, SyntaxError):
+            continue
+        literals.update(n.value for n in ast.walk(tree)
+                        if isinstance(n, ast.Constant) and isinstance(n.value, str))
+    return [f"{code}: catalog code is never referenced (dead code or missing wiring)"
+            for code in dictionary if code not in literals]

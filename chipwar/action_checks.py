@@ -5,6 +5,7 @@ same checks without performing an action. No RNG, game-state or balance writes.
 """
 from __future__ import annotations
 
+import copy
 import json
 from functools import lru_cache
 from pathlib import Path
@@ -193,6 +194,11 @@ def _core(g, action, args):
     raise ValueError(f"unknown action: {action}")
 
 
+def safe_offer_count(g) -> int:
+    """Offers that can be accepted without delivery risk (shared by accept_all and its preflight)."""
+    return sum(1 for i in range(len(g.offers)) if not g.offer_risk(i)["risky"])
+
+
 def checks(g, action, args=None):
     """Return all checks; never mutate the engine. args are already parsed values."""
     args = args or {}
@@ -207,11 +213,20 @@ def checks(g, action, args=None):
             return [check(g, "save_format", False, "invalid", "valid")]
         version = data.get("version") if isinstance(data, dict) else None
         version_ok = version in (1, 2, 3, 4, save.VERSION)
+        data_ok, reason = False, "invalid fields"
+        if isinstance(data, dict) and version_ok:
+            # Really try to load a deep copy so preflight and load_json cannot disagree.
+            try:
+                from . import webapi
+                webapi.probe_engine(save.from_dict(copy.deepcopy(data)))
+                data_ok = True
+            except Exception as e:  # any malformed field is a failed check, never a crash
+                reason = f"{type(e).__name__}: {e}"
         return [check(g, "save_format", isinstance(data, dict), type(data).__name__, "object"),
                 check(g, "save_version", version_ok, version, [1, 2, 3, 4, save.VERSION],
                       params={"version": version}),
-                check(g, "save_data", isinstance(data, dict) and version_ok, "parsed", "loadable",
-                      params={"reason": "invalid fields"})]
+                check(g, "save_data", data_ok, "parsed" if data_ok else "invalid", "loadable",
+                      params={"reason": reason})]
     if g is None:
         return [check(None, "game_not_started", False, False, True)]
     if action == "no_event":
@@ -229,6 +244,9 @@ def checks(g, action, args=None):
             core_action = "secondary_core" if g.player.listed else "ipo_core"
         else:
             core_action = core.get(action)
+        if action == "accept_all":
+            out = out + [check(g, "accept_all_empty", safe_offer_count(g) > 0,
+                               safe_offer_count(g), 1)]
         return out + (_core(g, core_action, args) if core_action else [])
     if action in ("resolve", "resolve_choice"):
         return _core(g, "event_core", args)
