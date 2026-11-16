@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Union
 
 from .engine import SemiconductorEngine
+from .finance import ActionError
 from .models import Company, Contract, Fab, KeyFigure, Loan, Market, Modifier
 
 VERSION = 5          # v5: capped technology operating-experience points
@@ -61,8 +62,21 @@ def to_dict(eng: SemiconductorEngine) -> dict:
 
 
 def from_dict(d: dict) -> SemiconductorEngine:
-    if d.get("version") not in (1, 2, 3, 4, VERSION):
-        raise ValueError(f"unsupported save version {d.get('version')}")
+    """Restore a game, rejecting malformed save shapes before using them."""
+    if not isinstance(d, dict):
+        raise ActionError("save_invalid", {"reason": "expected a JSON object"})
+    version = d.get("version")
+    # bool is not a valid version even though bool subclasses int.
+    if type(version) is not int or version not in (1, 2, 3, 4, VERSION):
+        raise ActionError("save_version", {"reason": f"unsupported save version {version!r}"})
+    if type(d.get("year")) is not int or type(d.get("quarter")) is not int:
+        raise ActionError("save_invalid", {"reason": "year and quarter must be integers"})
+    player = d.get("player")
+    if not isinstance(player, dict):
+        raise ActionError("save_invalid", {"reason": "player must be an object"})
+    cash = player.get("cash")
+    if isinstance(cash, bool) or not isinstance(cash, (int, float)):
+        raise ActionError("save_invalid", {"reason": "player.cash must be numeric"})
     eng = SemiconductorEngine(seed=0, lang=d.get("lang", "zh"), difficulty=d.get("difficulty", "normal"),
                               company=d.get("company", "tsmc"))
     eng.battle = d.get("battle", {"won": 0, "lost": {}})
