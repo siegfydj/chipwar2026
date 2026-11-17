@@ -572,18 +572,19 @@ class SemiconductorEngine:
         cfg = self.cfg.get("end_states", {})
         bankruptcy_quarters = max(1, int(cfg.get("bankruptcy_negative_equity_quarters", 4)))
         delisting_quarters = max(1, int(cfg.get("delisting_quarters", 4)))
+        acquisition_quarters = max(1, int(cfg.get("acquisition_quarters", 4)))
         acquisition_ratio_pct = float(cfg.get("acquisition_market_cap_ratio", 0.05)) * 100
         if self.lang == "en":
             if kind == "bankruptcy":
                 return f"Bankruptcy liquidation: book equity remained negative for {bankruptcy_quarters} consecutive quarters (final equity {equity:.1f})."
             if kind == "acquisition":
-                return f"Acquired by {rival['name']}: market value {market_cap:.1f} is below {acquisition_ratio_pct:g}% of the rival's estimated value {rival['market_cap']:.1f}, with owner stake at {stake:.0%}."
+                return f"Acquired by {rival['name']}: market value {market_cap:.1f} is below {acquisition_ratio_pct:g}% of the rival's estimated value {rival['market_cap']:.1f} for {acquisition_quarters} consecutive quarters, with owner stake at {stake:.0%}."
             if kind == "delisting":
                 return f"Delisted: share price {share_price:.2f} or market value {market_cap:.1f} remained below the threshold for {delisting_quarters} consecutive quarters."
         if kind == "bankruptcy":
             return f"破產清算：帳面淨值連續 {bankruptcy_quarters} 季為負（最終淨值 {equity:.1f} 億）。"
         if kind == "acquisition":
-            return f"遭{rival['name']}併購：本公司市值 {market_cap:.1f} 億低於對手估計市值 {rival['market_cap']:.1f} 億的 {acquisition_ratio_pct:g}%，經營團隊持股 {stake:.0%}。"
+            return f"遭{rival['name']}併購：本公司市值 {market_cap:.1f} 億低於對手估計市值 {rival['market_cap']:.1f} 億的 {acquisition_ratio_pct:g}%，連續 {acquisition_quarters} 季，經營團隊持股 {stake:.0%}。"
         return f"股票下市：股價 {share_price:.2f} 元或市值 {market_cap:.1f} 億連續 {delisting_quarters} 季低於門檻。"
 
     def _emergency_funding(self):
