@@ -193,6 +193,11 @@
     "_comment": "T21 C1 (docs/design/CARD_COUNTERS.md). Off by default. Stance wheel DATA>TRUST>TERMS>DATA: a card that beats the opponent's most recent card is multiplied by win_mult, one that loses by lose_mult. Applies to the T4 annual meeting and the T19 financing negotiation.",
     "enabled": false,
     "win_mult": 1.5,
-    "lose_mult": 0.5
+    "lose_mult": 0.5,
+    "max_exempt_per_meeting": 2,
+    "max_traps_face_down": 1,
+    "trap_effect_factor": -0.5,
+    "trap_rival_ap_penalty": 1,
+    "globals_enabled": true
   }
 }

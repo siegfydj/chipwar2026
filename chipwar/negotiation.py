@@ -58,7 +58,9 @@ def _data(eng: "SemiconductorEngine") -> dict:
 
 
 def cards(eng: "SemiconductorEngine") -> Dict[str, dict]:
-    return _data(eng)["cards"]
+    from . import card_rules as cr
+    base = _data(eng)["cards"]
+    return {**base, **cr.specials(eng)} if cr.enabled(eng) else base      # T21 C2 specials only when enabled
 
 
 def _by_difficulty(eng: "SemiconductorEngine", key: str) -> int:
@@ -201,6 +203,8 @@ def start_meeting(eng: "SemiconductorEngine"):
                   and _static_ok(eng, card))
     eng.rng.shuffle(deck)
     meeting["deck"] = deck
+    from . import card_rules as cr
+    meeting["global"] = cr.draw_global(eng)        # None (and no rng use) unless card_rules is enabled
     meeting["current"] = next(i for i, m in enumerate(members) if not m["done"])
     _refill(eng)
 
@@ -244,11 +248,12 @@ def card_playable(eng: "SemiconductorEngine", card: dict, member: dict) -> Tuple
     return (False, message(first["code"], first["params"], "zh")) if first else (True, "")
 
 
-def _apply_effects(eng: "SemiconductorEngine", member: dict, card: dict, side: str):
+def _apply_effects(eng: "SemiconductorEngine", member: dict, card: dict, side: str, factor: float = 1.0):
     from . import card_rules as cr
-    mult = cr.multiplier(eng, member["plays"], side, card, cards(eng))   # 1.0 unless card_rules.enabled
+    gid = (eng.pending_meeting or {}).get("global")
+    mult = cr.multiplier(eng, member["plays"], side, card, cards(eng), gid) * factor   # 1.0 unless enabled
     for e in card.get("effects", []):
-        crit, v = e["criterion"], float(e["value"]) * mult
+        crit, v = e["criterion"], float(e["value"]) * mult * cr.criterion_factor(eng, gid, e["criterion"])
         if side == "player":
             if crit in CRITERIA:
                 member["mods_player"][crit] += v
@@ -272,7 +277,7 @@ def card_value(eng: "SemiconductorEngine", member: dict, card: dict) -> float:
     tot = 0.0
     from . import card_rules as cr
     side = "player" if card.get("side") == "player" else "rival"
-    mult = cr.multiplier(eng, member["plays"], side, card, cards(eng))
+    mult = cr.multiplier(eng, member["plays"], side, card, cards(eng), (eng.pending_meeting or {}).get("global"))
     for e in card.get("effects", []):
         crit = e["criterion"]
         base = crit[6:] if crit.startswith("rival_") else crit
@@ -302,6 +307,9 @@ def play_card(eng: "SemiconductorEngine", card_id: str) -> dict:
     mt["used"].append(card_id)
     member["plays"].append({"side": "player", "card": card_id, "round": mt["round"]})
     _apply_effects(eng, member, card, "player")
+    if card.get("special_kind"):
+        from . import card_rules as cr
+        cr.apply_special(eng, member, card, mt["round"])
     return member
 
 
@@ -309,18 +317,26 @@ def rival_play(eng: "SemiconductorEngine", member: dict) -> List[str]:
     """Rival AI for one round: greedy on value/AP, ties by card id; each card once per member."""
     rid = member["rival_id"]
     deck = sorted(cid for cid, c in cards(eng).items() if c["side"] == "rival" and rid in (c.get("rivals") or []))
-    left = _by_difficulty(eng, "rival_ap_per_round")
+    from . import card_rules as cr
+    gid = eng.pending_meeting.get("global")
+    left = _by_difficulty(eng, "rival_ap_per_round") + cr.rival_ap_bonus(eng, gid)
     played = []
     while True:
         cand = [cards(eng)[cid] for cid in deck if cid not in member["rival_used"] and cards(eng)[cid]["ap"] <= left]
-        cand = [c for c in cand if card_value(eng, member, c) > 0]
+        cand = [c for c in cand if card_value(eng, member, c) > 0 and not cr.blocked(member, c.get("stance"))]
         if not cand:
             break
         best = min(cand, key=lambda c: (-card_value(eng, member, c), c["id"]))
         left -= best["ap"]
         member["rival_used"].append(best["id"])
         member["plays"].append({"side": "rival", "card": best["id"], "round": eng.pending_meeting["round"]})
-        _apply_effects(eng, member, best, "rival")
+        trap = cr.pop_trap(eng, member, best.get("stance"))            # face-down trap, if it matches
+        if trap:
+            member["plays"][-1]["trapped"] = True
+            _apply_effects(eng, member, best, "rival", factor=cr.cfg(eng)["trap_effect_factor"])
+            left = max(0, left - int(cr.cfg(eng)["trap_rival_ap_penalty"]))
+        else:
+            _apply_effects(eng, member, best, "rival")
         played.append(best["id"])
     return played
 
@@ -355,6 +371,8 @@ def end_round(eng: "SemiconductorEngine") -> Optional[dict]:
     mt = eng.pending_meeting
     member = current_member(eng)
     rival_play(eng, member)
+    from . import card_rules as cr
+    cr.end_round_cleanup(member)                    # exempt lasts for this round only
     if mt["round"] < c["rounds"]:
         mt["round"] += 1
         mt["ap"] = c["ap_per_round"]

@@ -455,7 +455,8 @@ def meeting_state() -> str:
                 "name": card.get("name_en", card_id) if G.lang == "en" else card.get("name_zh", card_id),
                 "category": card.get("category", ""),
                 "stance": card.get("stance"),
-                "rules": cr.preview(G, member.get("plays", []), "player", card, all_cards),
+                "rules": cr.preview(G, member.get("plays", []), "player", card, all_cards, mt.get("global")),
+                "special_kind": card.get("special_kind"),
                 "ap": card.get("ap", 0),
                 "effects": card.get("effects", []),
                 "cost": cost,
@@ -470,8 +471,10 @@ def meeting_state() -> str:
             plays.append({
                 "side": play["side"], "round": play["round"], "card": play["card"],
                 "name": card.get("name_en", play["card"]) if G.lang == "en" else card.get("name_zh", play["card"]),
+                "trapped": bool(play.get("trapped")),
             })
         return {
+            "specials": cr.public_view(G, member, mt.get("global")),
             "date": G.date, "round": mt["round"], "rounds": nego.cfg(G).get("rounds", 3),
             "ap": mt["ap"], "ap_per_round": nego.cfg(G).get("ap_per_round", 3),
             "current": mt["current"], "member_count": len(mt["members"]),
