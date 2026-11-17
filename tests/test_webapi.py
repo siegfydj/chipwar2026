@@ -142,3 +142,19 @@ def test_t9_declining_an_offer_removes_only_that_offer_without_economic_side_eff
     assert len(result["state"]["offers"]) == count_before - 1
     assert result["state"]["company"]["cash"] == cash_before
     assert result["state"]["company"]["trust"] == trust_before
+
+
+def test_finance_rules_exposed_from_config_for_help_text():
+    """T19 F0: the UI help text quotes these numbers; they must mirror config.json, not be hard-coded."""
+    w.new_game(1, "zh", "normal", "tsmc")
+    rules = w.state()["finance"]["rules"]
+    cfg = w.G.cfg["finance"]
+    for key in ("min_credit", "credit_ratio", "spread_base", "spread_per_leverage", "bank_term",
+                "bond_term", "bond_min", "bond_ratio", "bond_discount", "emergency_rate_premium",
+                "ipo_profitable_quarters", "ipo_max_fraction", "ipo_sentiment_boost",
+                "secondary_max_fraction", "secondary_cooldown", "secondary_sentiment_hit",
+                "offering_discount"):
+        assert rules[key] == cfg[key], key
+    assert rules["bankruptcy_negative_equity_quarters"] == w.G.cfg["end_states"]["bankruptcy_negative_equity_quarters"]
+    assert rules["base_rate"] == round(w.G.market.base_rate, 4)
+    assert "leverage" in rules
