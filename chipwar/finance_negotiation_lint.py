@@ -132,6 +132,9 @@ def _lint_card_rules(s: dict) -> list:
             out.append("special-card limits must be >= 0")
         if not -1.0 <= float(s["trap_effect_factor"]) <= 1.0:
             out.append("trap_effect_factor must be within -1..1")
-    except (KeyError, TypeError, ValueError) as e:
+        rs = s["rival_specials"]
+        if any(int(rs.get(k, -1)) not in (0, 1, 2) for k in ("easy", "normal", "hard")):
+            out.append("card_rules.rival_specials must map easy/normal/hard to 0, 1 or 2")
+    except (KeyError, TypeError, ValueError, AttributeError) as e:
         out.append(f"card_rules special config invalid: {e!r}")
     return out
