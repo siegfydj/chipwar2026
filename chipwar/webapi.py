@@ -158,6 +158,22 @@ def state() -> dict:
             "secondary_max": f["secondary_max_fraction"], "secondary_cooldown": cooldown,
             "loans": [{"kind": l.kind, "principal": _r(l.principal, 1), "rate": _r(l.rate, 4),
                        "quarters_left": l.quarters_left} for l in co.loans],
+            # T19 F0: every number the help text quotes comes from config, never hard-coded in the UI
+            "rules": {
+                "min_credit": f["min_credit"], "credit_ratio": f["credit_ratio"],
+                "spread_base": f["spread_base"], "spread_per_leverage": f["spread_per_leverage"],
+                "base_rate": _r(g.market.base_rate, 4), "leverage": _r(finance.leverage(g), 2),
+                "bank_term": f["bank_term"], "bond_term": f["bond_term"], "bond_min": f["bond_min"],
+                "bond_ratio": f["bond_ratio"], "bond_discount": f["bond_discount"],
+                "emergency_rate_premium": f["emergency_rate_premium"],
+                "ipo_profitable_quarters": f["ipo_profitable_quarters"],
+                "ipo_max_fraction": f["ipo_max_fraction"], "ipo_sentiment_boost": f["ipo_sentiment_boost"],
+                "ipo_boost_quarters": 4, "secondary_max_fraction": f["secondary_max_fraction"],
+                "secondary_cooldown": f["secondary_cooldown"], "secondary_sentiment_hit": f["secondary_sentiment_hit"],
+                "secondary_hit_quarters": 2, "offering_discount": f["offering_discount"],
+                "bankruptcy_negative_equity_quarters": int(g.cfg.get("end_states", {}).get(
+                    "bankruptcy_negative_equity_quarters", 4)),
+            },
         },
         "pending_event": pe,
         "meeting_active": bool(g.pending_meeting and not g.pending_event),

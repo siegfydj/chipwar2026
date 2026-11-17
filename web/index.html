@@ -306,6 +306,10 @@ td.n, th.n { text-align: right }
 }
 .diffs { display: grid; gap: 8px } .diffs button { text-align: left; padding: 8px 10px } .diffs small { display: block; color: var(--muted); font-weight: 400 }
 .fin { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 13px }
+.help-btn { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; padding: 0; margin-left: 4px; border-radius: 50%; font: 700 12px var(--f-data); line-height: 1; vertical-align: middle }
+.fin-help { margin-top: 6px; font-size: 13px } .fin-help summary { cursor: pointer; color: var(--muted) }
+.fin-help dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 6px 0 0 } .fin-help dt { color: var(--muted); white-space: nowrap } .fin-help dd { margin: 0 }
+#dialog[data-kind="help"] { width: min(520px, calc(100vw - 24px)); } #dialog[data-kind="help"] p { line-height: 1.5 }
 .fin dt { color: var(--muted) } .fin dd { margin: 0; font-family: var(--f-data) }
 .log { font-size: 12px; max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 2px }
 .log div { padding: 1px 0; border-bottom: 1px dotted color-mix(in srgb, var(--line) 50%, transparent) }
@@ -1205,17 +1209,19 @@ function render() {
     : `${T("近 4 季獲利", "Profitable quarters (last 4):")} ${f.profitable_quarters}/${f.ipo_need}`;
   $("finance").innerHTML = `
     <dl class="fin">
-      <dt>${T("銀行額度", "Bank credit")}</dt><dd>${fmt(f.bank_available)} ${T("億", "NT$100M")} @ ${pct(f.bank_rate, 2)}</dd>
-      <dt>${T("公司債", "Corporate bonds")}</dt><dd>${c.listed ? `${fmt(f.bond_capacity)} ${T("億", "NT$100M")} @ ${pct(f.bond_rate, 2)} (minimum ${f.bond_min})` : T("上市後開放", "Available after IPO")}</dd>
-      <dt>${T("股權募資", "Equity financing")}</dt><dd>${offerNote}</dd>
+      <dt>${T("銀行額度", "Bank credit")}${helpBtn("bank")}</dt><dd>${fmt(f.bank_available)} ${T("億", "NT$100M")} @ ${pct(f.bank_rate, 2)}</dd>
+      <dt>${T("公司債", "Corporate bonds")}${helpBtn("bond")}</dt><dd>${c.listed ? `${fmt(f.bond_capacity)} ${T("億", "NT$100M")} @ ${pct(f.bond_rate, 2)} (${T("最低", "minimum")} ${f.bond_min})` : T("上市後開放", "Available after IPO")}</dd>
+      <dt>${T("股權募資", "Equity financing")}${helpBtn("equity")}</dt><dd>${offerNote}</dd>
     </dl>
-    <div class="row"><label for="fin-amt">${T("金額", "Amount")}</label><input type="number" id="fin-amt" min="1" step="10" value="50"> ${T("億", "NT$100M")}
+    <div class="row"><label for="fin-amt">${T("金額", "Amount")}</label>${helpBtn("amount")}<input type="number" id="fin-amt" min="1" step="10" value="50"> ${T("億", "NT$100M")}
       <button id="btn-loan">${T("銀行借款", "Bank Loan")}</button><button id="btn-bond" ${c.listed ? "" : "disabled"}>${T("發行公司債", "Issue Bonds")}</button></div>
-    <div class="row"><label for="fin-pct">${T("釋股", "Equity offered")}</label><input type="number" id="fin-pct" min="1" max="30" step="1" value="${c.listed ? 10 : 20}"> %
+    <div class="row"><label for="fin-pct">${T("釋股", "Equity offered")}</label>${helpBtn("pct")}<input type="number" id="fin-pct" min="1" max="${Math.round((c.listed ? f.secondary_max : f.ipo_max) * 100)}" step="1" value="${c.listed ? 10 : 20}"> %
       <button id="btn-offer">${offerLabel}</button></div>
-    ${f.loans.length ? `<div class="scroll"><table><thead><tr><th>${T("種類", "Type")}</th><th class="n">${T("餘額", "Balance")}</th><th class="n">${T("利率", "Rate")}</th><th class="n">${T("剩餘季", "Quarters Left")}</th></tr></thead><tbody>${
+    ${f.loans.length ? `<div class="scroll"><table><thead><tr><th>${T("種類", "Type")}${helpBtn("loans")}</th><th class="n">${T("餘額", "Balance")}</th><th class="n">${T("利率", "Rate")}</th><th class="n">${T("剩餘季", "Quarters Left")}</th></tr></thead><tbody>${
       f.loans.map(l => `<tr><td>${{ bank: T("銀行", "Bank"), bond: T("公司債", "Bonds"), emergency: T("緊急融資", "Emergency Loan") }[l.kind] || l.kind}</td><td class="n">${fmt(l.principal)}</td><td class="n">${pct(l.rate, 2)}</td><td class="n">${l.quarters_left}</td></tr>`).join("")
-    }</tbody></table></div>` : ""}`;
+    }</tbody></table></div>` : ""}
+    <details class="fin-help"><summary>${T("財務說明", "How financing works")}</summary><dl>${
+      Object.values(financeHelp()).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl></details>`;
 
   const r = S.last_report;
   $("report").innerHTML = r ? pnl(r) + `<details class="pl"><summary>${T("明細", "Details")}</summary><div class="report">${[
@@ -1389,6 +1395,35 @@ function charts(h) {
     lineChart([{ values: h.map(x => x.revenue), color: "var(--accent)" }, { values: h.map(x => x.net_income), color: "var(--good)" }]) +
     legend([["var(--title-ink)", T("市值", "Market Cap")]]) +
     lineChart([{ values: h.map(x => x.market_cap), color: "var(--accent)", area: true }], 90);
+}
+
+// T19 F0: finance explanations. Every number comes from S.finance.rules (config.json), never hard-coded.
+function helpBtn(key) { return `<button type="button" class="help-btn" data-help="${key}" aria-label="${T("說明", "Help")}" title="${T("說明", "Help")}">?</button>`; }
+function financeHelp() {
+  const f = S.finance, c = S.company, r = f.rules || {};
+  const bn = T("億", "bn"), q = n => `${n} ${T("季", n === 1 ? "quarter" : "quarters")}`;
+  const bankFormula = T(`max(${fmt(r.min_credit, 0)} 億, 帳面淨值×${pct(r.credit_ratio)})`, `max(${fmt(r.min_credit, 1)}bn, ${pct(r.credit_ratio)} of book equity)`);
+  return {
+    bank: [T("銀行額度", "Bank credit"),
+      T(`銀行目前還願意借你的上限＝${bankFormula} 減去已借的銀行貸款（目前可借 ${fmt(f.bank_available)} 億，帳面淨值 ${fmt(S.book_equity)} 億）。「@」後面是現在借款的年利率＝基準利率 ${pct(r.base_rate, 2)}＋${pct(r.spread_base)}＋${pct(r.spread_per_leverage)}×槓桿（負債÷淨值，目前 ${r.leverage}）：負債越高，利率越貴。借款在 ${q(r.bank_term)}內按季攤還。`,
+        `The most banks will still lend you now: ${bankFormula} minus bank loans outstanding (currently ${fmt(f.bank_available)}bn available; book equity ${fmt(S.book_equity)}bn). The rate after "@" is today's annual rate: base rate ${pct(r.base_rate, 2)} + ${pct(r.spread_base)} + ${pct(r.spread_per_leverage)} × leverage (debt ÷ equity, now ${r.leverage}) — the more debt, the more expensive. Loans amortise over ${q(r.bank_term)}.`)],
+    bond: [T("公司債", "Corporate bonds"),
+      T(`公司上市後才能發行。額度＝帳面淨值×${pct(r.bond_ratio)} 減去已發行的公司債；最低 ${fmt(r.bond_min, 0)} 億；利率比銀行低 ${pct(r.bond_discount, 1)}；${q(r.bond_term)}後到期一次還本。${c.listed ? "" : "（你的公司尚未上市。）"}`,
+        `Available only after listing. Capacity = ${pct(r.bond_ratio)} of book equity minus bonds outstanding; minimum ${fmt(r.bond_min, 1)}bn; coupon ${pct(r.bond_discount, 1)} below the bank rate; principal repaid after ${q(r.bond_term)}.${c.listed ? "" : " (Your company is not listed yet.)"}`)],
+    equity: [T("股權募資", "Equity financing"),
+      T(`IPO 條件：近 4 季中至少 ${r.ipo_profitable_quarters} 季獲利（目前 ${f.profitable_quarters}/${r.ipo_profitable_quarters}）。IPO 最多釋出 ${pct(r.ipo_max_fraction)}，發行價比估值低 ${pct(r.offering_discount)}，上市後 ${q(r.ipo_boost_quarters)}有蜜月期（市場情緒×${r.ipo_sentiment_boost}）。上市後可現金增資：每次最多 ${pct(r.secondary_max_fraction)}、至少間隔 ${q(r.secondary_cooldown)}，會稀釋持股並壓低 ${q(r.secondary_hit_quarters)}情緒（×${r.secondary_sentiment_hit}）。`,
+        `IPO needs profit in at least ${r.ipo_profitable_quarters} of the last 4 quarters (now ${f.profitable_quarters}/${r.ipo_profitable_quarters}). An IPO sells up to ${pct(r.ipo_max_fraction)} at a ${pct(r.offering_discount)} discount to estimated value, followed by a ${q(r.ipo_boost_quarters)} honeymoon (sentiment ×${r.ipo_sentiment_boost}). After listing you may raise equity again: up to ${pct(r.secondary_max_fraction)} each time, at least ${q(r.secondary_cooldown)} apart; it dilutes you and dents sentiment for ${q(r.secondary_hit_quarters)} (×${r.secondary_sentiment_hit}).`)],
+    amount: [T("金額（億）", "Amount"), T("這次想借的金額。銀行借款不能超過銀行額度；公司債不能低於最低發行額、也不能超過公司債額度。", "The amount you want to borrow this time. A bank loan cannot exceed your bank credit; a bond issue must be at least the minimum and within bond capacity.")],
+    pct: [T("釋股（%）", "Equity offered"), T("這次要賣出的新股占增資後總股數的比例；越高募得越多，你的持股越被稀釋。", "The share of post-offering shares you sell; higher raises more but dilutes you more.")],
+    loans: [T("借款明細表", "Loan schedule"), T("種類、未還餘額、借款當時鎖定的年利率、剩餘季數。銀行貸款在剩餘季數內按季攤還，公司債到期一次還本；每季付息。", "Type, outstanding balance, the annual rate locked at signing, quarters left. Bank loans amortise over the remaining quarters; bonds are repaid at maturity; interest is paid every quarter.")],
+    risk: [T("風險提醒", "Risk notes"),
+      T(`槓桿過高會讓利率上升、信任下降；帳面淨值連續 ${q(r.bankruptcy_negative_equity_quarters)}為負會破產；現金不足時會被迫以緊急貸款（利率 +${pct(r.emergency_rate_premium)}）週轉。`,
+        `High leverage raises your rate and hurts trust; negative book equity for ${q(r.bankruptcy_negative_equity_quarters)} straight means bankruptcy; a cash shortfall forces expensive emergency loans (+${pct(r.emergency_rate_premium)}).`)],
+  };
+}
+function showHelp(key) {
+  const h = financeHelp()[key]; if (!h) return;
+  openModal("help", `<h2>${esc(h[0])}</h2><div class="body"><p>${esc(h[1])}</p><div class="row"><button data-close>${T("關閉", "Close")}</button></div></div>`);
 }
 
 function openModal(kind, html) {
@@ -1713,6 +1748,7 @@ document.addEventListener("click", async ev => {
   else if (t.id === "btn-tree") showTree();
   else if (t.dataset.co !== undefined) { NEW_CO = t.dataset.co; document.querySelectorAll(".co").forEach(b => { b.classList.toggle("sel", b.dataset.co === NEW_CO); b.setAttribute("aria-checked", b.dataset.co === NEW_CO); }); }
   else if (t.id === "btn-build") { const r = run("build", "build_fab"); if (r && r.ok) toast(T("新廠動工。", "Fab construction started.")); }
+  else if (t.dataset.help !== undefined) showHelp(t.dataset.help);
   else if (t.id === "btn-loan") { const r = run("loan", "loan", num("fin-amt")); if (r && r.ok) toast(T("已借款。", "Loan received.")); }
   else if (t.id === "btn-bond") { const r = run("bond", "bond", num("fin-amt")); if (r && r.ok) toast(T("公司債發行完成。", "Bonds issued.")); }
   else if (t.id === "btn-offer") { const r = run("offering", "offering", num("fin-pct")); if (r && r.ok) toast(T(`募得 ${fmt(r.result)} 億。`, `Raised ${fmt(r.result)} hundred million.`)); }
