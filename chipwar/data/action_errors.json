@@ -494,5 +494,13 @@
     "label_en": "Cash covers the fee",
     "hint_zh": "先增加現金，或換一張牌。",
     "hint_en": "Raise cash or pick another card."
+  },
+  "card_special_limit": {
+    "zh": "這類特殊牌本場已達上限（{kind}）",
+    "en": "You have reached this match's limit for that kind of special card ({kind}).",
+    "label_zh": "特殊牌尚未達上限",
+    "label_en": "Special-card limit not reached",
+    "hint_zh": "豁免每場最多 2 張；陷阱同時只能蓋 1 張，觸發後才能再設。",
+    "hint_en": "At most 2 exempt cards per match; only one face-down trap at a time until it triggers."
   }
 }

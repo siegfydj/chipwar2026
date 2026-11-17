@@ -53,7 +53,9 @@ def _data(eng) -> dict:
 
 
 def cards(eng) -> Dict[str, dict]:
-    return _data(eng)["cards"]
+    from . import card_rules as cr
+    base = _data(eng)["cards"]
+    return {**base, **cr.specials(eng)} if cr.enabled(eng) else base      # T21 C2 specials only when enabled
 
 
 def criteria(eng) -> tuple:
@@ -171,10 +173,11 @@ def start(eng, kind: str, amount: float) -> dict:
     baseline = overall_support(members)
     deck = sorted(cid for cid, card in cards(eng).items() if card["side"] == "player" and _static_ok(card, kind))
     eng.rng.shuffle(deck)
+    from . import card_rules as cr
     eng.finance_negotiation = {
         "kind": kind, "amount": float(amount), "t": eng.t, "members": members, "current": 0, "round": 1,
         "ap": c["ap_per_round"], "hand": [], "deck": deck, "used": [], "baseline": baseline,
-        "card_cost": 0.0, "bonus_ap": 0, "log": []}
+        "card_cost": 0.0, "bonus_ap": 0, "log": [], "global": cr.draw_global(eng)}
     eng.fin_attempt_t = eng.t
     _refill(eng)
     eng.log(f"開啟銀行融資談判：{amount:.0f} 億，對手 {len(members)} 位委員")
@@ -186,11 +189,13 @@ def _card_cost(eng, card: dict) -> float:
     return round(n["amount"] * float((card.get("cost") or {}).get("cash_pct_of_amount", 0)) / 100, 4)
 
 
-def _apply(eng, member: dict, card: dict):
+def _apply(eng, member: dict, card: dict, factor: float = 1.0):
     from . import card_rules as cr
-    mult = cr.multiplier(eng, member["plays"], card["side"], card, cards(eng))   # 1.0 unless enabled
+    gid = (eng.finance_negotiation or {}).get("global")
+    mult = cr.multiplier(eng, member["plays"], card["side"], card, cards(eng), gid) * factor   # 1.0 unless enabled
     for e in card["effects"]:
-        member["mods"][e["criterion"]] = member["mods"].get(e["criterion"], 0.0) + float(e["value"]) * mult
+        member["mods"][e["criterion"]] = (member["mods"].get(e["criterion"], 0.0)
+                                          + float(e["value"]) * mult * cr.criterion_factor(eng, gid, e["criterion"]))
 
 
 def play_card(eng, card_id: str) -> dict:
@@ -210,6 +215,9 @@ def play_card(eng, card_id: str) -> dict:
         n["ap"] = 0
         n["bonus_ap"] += 1
     _apply(eng, member, card)
+    if card.get("special_kind"):
+        from . import card_rules as cr
+        cr.apply_special(eng, member, card, n["round"])
     member["support"] = member_support(eng, member)
     return view(eng)
 
@@ -222,20 +230,27 @@ def card_value(eng, member: dict, card: dict) -> float:
 
 def rival_play(eng, member: dict) -> List[str]:
     """The skeptical banker answers: greedy on weighted damage per AP, each card once per member."""
+    from . import card_rules as cr
     n = eng.finance_negotiation
-    left = _by_difficulty(eng, "rival_ap_per_round")
+    left = _by_difficulty(eng, "rival_ap_per_round") + cr.rival_ap_bonus(eng, n.get("global"))
     deck = sorted(cid for cid, c in cards(eng).items() if c["side"] == "rival" and _static_ok(c, n["kind"]))
     played = []
     while True:
         cand = [cards(eng)[cid] for cid in deck if cid not in member["rival_used"] and cards(eng)[cid]["ap"] <= left]
-        cand = [c for c in cand if card_value(eng, member, c) < 0]
+        cand = [c for c in cand if card_value(eng, member, c) < 0 and not cr.blocked(member, c.get("stance"))]
         if not cand:
             return played
         best = min(cand, key=lambda c: (card_value(eng, member, c), c["id"]))
         left -= best["ap"]
         member["rival_used"].append(best["id"])
         member["plays"].append({"side": "rival", "card": best["id"], "round": n["round"]})
-        _apply(eng, member, best)
+        trap = cr.pop_trap(eng, member, best.get("stance"))
+        if trap:
+            member["plays"][-1]["trapped"] = True
+            _apply(eng, member, best, factor=cr.cfg(eng)["trap_effect_factor"])
+            left = max(0, left - int(cr.cfg(eng)["trap_rival_ap_penalty"]))
+        else:
+            _apply(eng, member, best)
         member["support"] = member_support(eng, member)
         played.append(best["id"])
 
@@ -248,6 +263,8 @@ def end_round(eng) -> Optional[dict]:
     n = eng.finance_negotiation
     member = n["members"][n["current"]]
     rival_play(eng, member)
+    from . import card_rules as cr
+    cr.end_round_cleanup(member)
     if n["round"] < c["rounds"]:
         n["round"] += 1
         n["ap"] = c["ap_per_round"] + n["bonus_ap"]
@@ -345,7 +362,13 @@ def _rules_on(eng) -> bool:
 
 def _preview(eng, member: dict, card: dict) -> dict:
     from . import card_rules as cr
-    return cr.preview(eng, member["plays"], card["side"], card, cards(eng))
+    return cr.preview(eng, member["plays"], card["side"], card, cards(eng),
+                      (eng.finance_negotiation or {}).get("global"))
+
+
+def _public(eng, member: dict, n: dict) -> dict:
+    from . import card_rules as cr
+    return cr.public_view(eng, member, n.get("global"))
 
 
 def view(eng) -> Optional[dict]:
@@ -361,6 +384,7 @@ def view(eng) -> Optional[dict]:
             "rules_enabled": _rules_on(eng),
             "support": overall_support(n["members"]), "terms": terms,
             "standard": standard_terms(eng, n["amount"]), "current": n["current"],
+            "specials": _public(eng, m, n),
             "members": [{"id": x["id"], "name": x["name"], "persona": x["persona"], "support": x["support"],
                          "weights": x["weights"], "mods": x["mods"], "score": x["score"], "done": x["done"],
                          "plays": x["plays"]} for x in n["members"]],

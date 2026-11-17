@@ -218,6 +218,11 @@ def _core(g, action, args):
             check(g, "card_cash", cash_req <= co.cash + 1e-9, co.cash, cash_req, "億",
                   {"required": f"{cash_req:.1f}", "current": f"{co.cash:.1f}"}),
         ])
+        if card.get("special_kind"):
+            from . import card_rules as cr
+            reason = cr.special_limit_reason(g, card, member, mt["used"], nego.cards(g))
+            out.append(check(g, "card_special_limit", reason is None, reason or "ok", "ok",
+                             params={"kind": reason or ""}))
         return out
     raise ValueError(f"unknown action: {action}")
 
@@ -253,6 +258,16 @@ def attempt_load(text, lang=None):
         raise ActionError("save_invalid", {"reason": str(e) or type(e).__name__}) from e
 
 
+def _fin_special_check(g, card, n):
+    if not card.get("special_kind"):
+        return []
+    from . import card_rules as cr
+    from . import finance_negotiation as fn
+    member = n["members"][n["current"]]
+    reason = cr.special_limit_reason(g, card, member, n["used"], fn.cards(g))
+    return [check(g, "card_special_limit", reason is None, reason or "ok", "ok", params={"kind": reason or ""})]
+
+
 def _fin_core(g, action, args):
     """T19 F1 checks shared by the negotiation functions and their preflight."""
     from . import finance_negotiation as fn
@@ -276,7 +291,7 @@ def _fin_core(g, action, args):
                   {"required": card["ap"], "current": n["ap"]}),
             check(g, "fin_card_cash", cost <= g.player.cash + 1e-9, g.player.cash, cost, "億",
                   {"cost": f"{cost:.2f}"}),
-        ]
+        ] + _fin_special_check(g, card, n)
     kind = args.get("kind", "bank_loan")
     amount = float(args.get("amount", 0))
     out.append(check(g, "fin_kind", kind in c["kinds"], kind, c["kinds"]))
