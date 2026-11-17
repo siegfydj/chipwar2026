@@ -502,5 +502,13 @@
     "label_en": "Special-card limit not reached",
     "hint_zh": "豁免每場最多 2 張；陷阱同時只能蓋 1 張，觸發後才能再設。",
     "hint_en": "At most 2 exempt cards per match; only one face-down trap at a time until it triggers."
+  },
+  "card_blocked": {
+    "zh": "對手豁免：這一回合不能出{stance}牌",
+    "en": "Rival exemption: you cannot play {stance} cards this round.",
+    "label_zh": "這張牌的姿態沒有被對手豁免",
+    "label_en": "Card stance is not exempted by the rival",
+    "hint_zh": "改出其他姿態的牌，或結束回合。",
+    "hint_en": "Play a card of another stance, or end the round."
   }
 }

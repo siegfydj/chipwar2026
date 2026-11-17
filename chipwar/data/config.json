@@ -198,6 +198,11 @@
     "max_traps_face_down": 1,
     "trap_effect_factor": -0.5,
     "trap_rival_ap_penalty": 1,
-    "globals_enabled": true
+    "globals_enabled": true,
+    "rival_specials": {
+      "easy": 0,
+      "normal": 1,
+      "hard": 2
+    }
   }
 }
