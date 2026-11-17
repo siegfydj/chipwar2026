@@ -180,8 +180,31 @@ def start(eng, kind: str, amount: float) -> dict:
         "card_cost": 0.0, "bonus_ap": 0, "log": [], "global": cr.draw_global(eng)}
     eng.fin_attempt_t = eng.t
     _refill(eng)
+    _open_member(eng, members[0])
     eng.log(f"開啟銀行融資談判：{amount:.0f} 億，對手 {len(members)} 位委員")
     return view(eng)
+
+
+def _open_member(eng, member: dict) -> None:
+    """T21 C3 hooks when a member becomes current (hard banker: hidden trap + telegraph)."""
+    from . import card_rules as cr
+    if not cr.enabled(eng):
+        return
+    n = eng.finance_negotiation
+    cr.setup_member(eng, member, n["deck"] + n["hand"], cards(eng))
+    cr.telegraph_stance(eng, member, _peek_rival_first(eng, member))
+
+
+def _peek_rival_first(eng, member: dict) -> Optional[dict]:
+    """The card the banker would lead with next (read-only twin of rival_play's greedy choice)."""
+    from . import card_rules as cr
+    n = eng.finance_negotiation
+    left = _by_difficulty(eng, "rival_ap_per_round") + cr.rival_ap_bonus(eng, n.get("global"))
+    pool = cards(eng)
+    deck = sorted(cid for cid, c in pool.items() if c["side"] == "rival" and _static_ok(c, n["kind"]))
+    cand = [pool[cid] for cid in deck if cid not in member["rival_used"] and pool[cid]["ap"] <= left]
+    cand = [c for c in cand if card_value(eng, member, c) < 0 and not cr.blocked(member, c.get("stance"))]
+    return min(cand, key=lambda c: (card_value(eng, member, c), c["id"])) if cand else None
 
 
 def _card_cost(eng, card: dict) -> float:
@@ -214,9 +237,13 @@ def play_card(eng, card_id: str) -> dict:
         # "delay the application": no more cards this round, +1 AP next round (no game time passes)
         n["ap"] = 0
         n["bonus_ap"] += 1
-    _apply(eng, member, card)
+    from . import card_rules as cr
+    factor = cr.rival_trap_factor(eng, member, card)          # hard banker's hidden trap
+    _apply(eng, member, card, 1.0 if factor is None else factor)
+    if factor is not None:
+        member["plays"][-1]["trapped"] = "rival"
+        n["ap"] = max(0, n["ap"] - int(cr.cfg(eng)["trap_rival_ap_penalty"]))
     if card.get("special_kind"):
-        from . import card_rules as cr
         cr.apply_special(eng, member, card, n["round"])
     member["support"] = member_support(eng, member)
     return view(eng)
@@ -265,10 +292,14 @@ def end_round(eng) -> Optional[dict]:
     rival_play(eng, member)
     from . import card_rules as cr
     cr.end_round_cleanup(member)
+    member["blocked"] = [b for b in member.get("blocked", []) if b["round"] > n["round"]]
     if n["round"] < c["rounds"]:
+        cr.rival_exempt_after_round(eng, member, member["plays"], cards(eng), n["round"])   # blocks next round
         n["round"] += 1
         n["ap"] = c["ap_per_round"] + n["bonus_ap"]
         n["bonus_ap"] = 0
+        if cr.enabled(eng):
+            cr.telegraph_stance(eng, member, _peek_rival_first(eng, member))
         return None
     member["done"] = True
     nxt = next((i for i, m in enumerate(n["members"]) if not m["done"]), None)
@@ -276,6 +307,7 @@ def end_round(eng) -> Optional[dict]:
         return conclude(eng)
     n["current"], n["round"], n["ap"], n["bonus_ap"] = nxt, 1, c["ap_per_round"], 0
     _refill(eng)
+    _open_member(eng, n["members"][nxt])
     return None
 
 

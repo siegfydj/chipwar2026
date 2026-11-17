@@ -135,6 +135,9 @@ def _lint_card_rules(s: dict) -> list:
         ot = s["overtime"]
         if not (0 <= int(ot["items_per_match"]) <= 3 and 5 <= int(ot["seconds"]) <= 60 and 1 <= int(ot["max_per_round"]) <= 3):
             out.append("card_rules.overtime out of range (items 0..3, seconds 5..60, max_per_round 1..3)")
-    except (KeyError, TypeError, ValueError) as e:
+        rs = s["rival_specials"]
+        if any(int(rs.get(k, -1)) not in (0, 1, 2) for k in ("easy", "normal", "hard")):
+            out.append("card_rules.rival_specials must map easy/normal/hard to 0, 1 or 2")
+    except (KeyError, TypeError, ValueError, AttributeError) as e:
         out.append(f"card_rules special config invalid: {e!r}")
     return out

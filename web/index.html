@@ -332,6 +332,7 @@ body[data-motion="reduced"] .turn-clock .hand, body[data-motion="off"] .turn-clo
 @media (prefers-reduced-motion: reduce) { .turn-timer .turn-bar i { transition: none } }
 body[data-motion="reduced"] .turn-timer .turn-bar i, body[data-motion="off"] .turn-timer .turn-bar i { transition: none }
 .specials-bar { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; font-size: 12px } .specials-bar .chip { padding: 3px 8px; border: 1px solid var(--line); border-radius: 99px; background: var(--chip) }
+.specials-bar .chip.bad-chip { border-color: var(--bad); color: var(--bad); font-weight: 600 }
 .stance.win { color: var(--good); font-weight: 700 } .stance.lose { color: var(--bad); font-weight: 700 }
 .help-btn { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; padding: 0; margin-left: 4px; border-radius: 50%; font: 700 12px var(--f-data); line-height: 1; vertical-align: middle }
 .fin-help { margin-top: 6px; font-size: 13px } .fin-help summary { cursor: pointer; color: var(--muted) }
@@ -1345,7 +1346,7 @@ function renderMeetingScreen() {
     const requirements = [req.tech ? `${T("技術","Tech")}: ${req.tech}` : "",req.company_type && req.company_type!=="any" ? req.company_type : "",req.min_relationship ? `${T("關係","Relation")} ≥ ${req.min_relationship}` : ""].filter(Boolean).join(" · ");
     return `<button class="meeting-card" data-meeting-card="${esc(card.id)}" ${card.playable?"":"disabled"} title="${esc(card.reason || card.flavor)}"><strong>${esc(card.name)}</strong><small>${T("談判點數","AP")} ${card.ap} · ${esc(card.category)}</small>${card.special_kind ? specialLabel(card.special_kind, card.stance) : stanceBadge(card.stance, card.rules)}<span>${esc(effects)}</span><small>${esc(costs || T("無額外成本","No extra cost"))}</small><small>${esc(requirements || T("無額外門檻","No extra requirements"))}</small>${card.playable?"":`<small class="reason">${esc(card.reason)}</small>`}</button>`;
   }).join("");
-  const plays = m.plays.length ? m.plays.map(p=>`<div class="meeting-log-row"><b>${p.side==="player"?T("我方","You"):T("對手","Rival")}</b> · R${p.round} · ${esc(p.name)}${p.trapped ? " · 🪤 " + T("陷阱觸發","trap sprung") : ""}</div>`).join("") : `<small class="muted">${T("尚未出牌","No cards played yet")}</small>`;
+  const plays = m.plays.length ? m.plays.map(p=>`<div class="meeting-log-row"><b>${p.side==="player"?T("我方","You"):T("對手","Rival")}</b> · R${p.round} · ${esc(p.name)}${p.trapped ? " · 🪤 " + (p.trapped === "rival" ? T("對手陷阱觸發","rival trap sprung") : T("陷阱觸發","trap sprung")) : ""}</div>`).join("") : `<small class="muted">${T("尚未出牌","No cards played yet")}</small>`;
   root.hidden = false;
   root.innerHTML = `<section class="meeting-panel"><div class="meeting-head"><div><small class="muted">${esc(m.date)} · ${T("年度產能分配會議","Annual Capacity Allocation")}</small><h2 id="meeting-title">${T("客戶委員談判","Customer Committee Negotiation")}</h2><b>${esc(m.client)} · ${esc(m.node)}</b></div><div class="num">${T("回合","Round")} ${m.round}/${m.rounds} · ${T("委員","Committee")} ${m.current+1}/${m.member_count}<br>${T("談判點數","Action Points")} <b>${m.ap}/${m.ap_per_round}</b></div></div>
   ${turnTimerHtml(m.specials)}${specialsBar(m.specials)}<div class="meeting-committee">${committee}</div><div class="meeting-columns"><div><h3>${T("客戶評估權重","Customer Evaluation Weights")}</h3>${weightRows}<div class="meeting-support"><b>${T("我方支持度","Our Support")}</b><span class="meeting-track"><i style="width:${Math.max(0,Math.min(100,m.support))}%"></i></span><b class="num">${Math.round(m.support)}%</b></div><h3>${T("手牌","Your Hand")}</h3><div class="meeting-hand">${hand || `<p class="muted">${T("手牌已用完，請結束回合。","No cards left. End the round.")}</p>`}</div></div><aside><h3>${T("談判紀錄","Negotiation Log")}</h3><div class="meeting-log" aria-live="polite">${plays}</div><p class="muted">${T("現金","Cash")}: ${fmt(m.cash,1)} ${T("億","NT$100M")} · ${T("對手","Rival")}: ${esc(m.rival_id || "—")}</p></aside></div>
@@ -1462,6 +1463,11 @@ function specialsBar(sp) {
   if (sp.global) parts.push(`<span class="chip" title="${esc(sp.global.desc)}">🌐 ${esc(sp.global.name)}：${esc(sp.global.desc)}</span>`);
   if (sp.shields && sp.shields.length) parts.push(`<span class="chip">🛡 ${T("豁免生效：對手本回合不能出", "Exempt: the rival cannot play")} ${sp.shields.map(s => esc(STANCE[s] ? T(STANCE[s][1], STANCE[s][2]) : s)).join("、")}</span>`);
   if (sp.trap_set) parts.push(`<span class="chip">🪤 ${T("已設陷阱（蓋牌）", "Trap set (face-down)")}</span>`);
+  const sn = s => esc(STANCE[s] ? T(STANCE[s][1], STANCE[s][2]) : s);
+  if (sp.blocked && sp.blocked.length) parts.push(`<span class="chip bad-chip">🚫 ${T("對手豁免：本回合你不能出", "Rival exemption: you cannot play")} ${sp.blocked.map(sn).join("、")}</span>`);
+  if (sp.rival_trap_set) parts.push(`<span class="chip">🪤 ${T("對手設有陷阱（姿態未知）", "The rival has set a trap (stance unknown)")}</span>`);
+  if (sp.rival_trap_sprung) parts.push(`<span class="chip bad-chip">💥 ${T("對手陷阱已觸發：", "Rival trap sprung: ")}${sn(sp.rival_trap_sprung)}</span>`);
+  if (sp.telegraph) parts.push(`<span class="chip">📣 ${T("對手預告：下回合將以", "Rival telegraph: leads with")} ${sn(sp.telegraph)} ${T("開局", "next round")}</span>`);
   return parts.length ? `<div class="specials-bar" role="status">${parts.join(" ")}</div>` : "";
 }
 function specialLabel(kind, stance) {
@@ -1494,7 +1500,7 @@ function renderFinScreen() {
     const can = card.ap <= n.ap;
     return `<button class="meeting-card" data-fin-card="${esc(card.id)}" ${can ? "" : "disabled"}><strong>${esc(name)}</strong>${card.special_kind ? specialLabel(card.special_kind, card.stance) : stanceBadge(card.stance, card.rules)}<small>${T("談判點數", "AP")} ${card.ap}${card.special === "defer" ? " · " + T("本回合結束、下回合 +1 點", "ends the round, +1 AP next round") : ""}</small><span>${esc(effects)}</span><small>${esc(cost)}</small>${can ? "" : `<small class="reason">${T("行動點不足", "Not enough action points")}</small>`}</button>`;
   }).join("");
-  const log = cur.plays.length ? cur.plays.map(p => { const cd = (n.hand.concat([]).find(c => c.id === p.card)); return `<div class="meeting-log-row"><b>${p.side === "player" ? T("我方", "You") : T("銀行", "Bank")}</b> · R${p.round} · ${esc(p.card.replace(/^(fin_|sp_)/, "").replace(/_/g, " "))}${p.trapped ? " · 🪤 " + T("陷阱觸發", "trap sprung") : ""}</div>`; }).join("") : `<small class="muted">${T("尚未出牌", "No cards played yet")}</small>`;
+  const log = cur.plays.length ? cur.plays.map(p => { const cd = (n.hand.concat([]).find(c => c.id === p.card)); return `<div class="meeting-log-row"><b>${p.side === "player" ? T("我方", "You") : T("銀行", "Bank")}</b> · R${p.round} · ${esc(p.card.replace(/^(fin_|sp_)/, "").replace(/_/g, " "))}${p.trapped ? " · 🪤 " + (p.trapped === "rival" ? T("對手陷阱觸發", "rival trap sprung") : T("陷阱觸發", "trap sprung")) : ""}</div>`; }).join("") : `<small class="muted">${T("尚未出牌", "No cards played yet")}</small>`;
   const t = n.terms, s = n.standard, better = t.rate < s.rate - 1e-9, worse = t.rate > s.rate + 1e-9;
   const diff = n.support - n.baseline;
   const termsHtml = `<div class="fin-terms"><table><thead><tr><th></th><th class="n">${T("委任（市場）", "Delegate (market)")}</th><th class="n">${T("目前談判", "Current negotiation")}</th></tr></thead><tbody>

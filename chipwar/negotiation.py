@@ -207,6 +207,29 @@ def start_meeting(eng: "SemiconductorEngine"):
     meeting["global"] = cr.draw_global(eng)        # None (and no rng use) unless card_rules is enabled
     meeting["current"] = next(i for i, m in enumerate(members) if not m["done"])
     _refill(eng)
+    _open_member(eng, members[meeting["current"]])
+
+
+def _open_member(eng: "SemiconductorEngine", member: dict):
+    """T21 C3 hooks when a member becomes current: hard rival sets its hidden trap, telegraphs its lead."""
+    from . import card_rules as cr
+    if not cr.enabled(eng) or member.get("rival_id") is None:
+        return
+    mt = eng.pending_meeting
+    cr.setup_member(eng, member, mt["deck"] + mt["hand"], cards(eng))
+    cr.telegraph_stance(eng, member, _peek_rival_first(eng, member))
+
+
+def _peek_rival_first(eng: "SemiconductorEngine", member: dict) -> Optional[dict]:
+    """The card the rival would play first next (read-only twin of rival_play's greedy choice)."""
+    from . import card_rules as cr
+    rid = member["rival_id"]
+    left = _by_difficulty(eng, "rival_ap_per_round") + cr.rival_ap_bonus(eng, eng.pending_meeting.get("global"))
+    pool = cards(eng)
+    deck = sorted(cid for cid, c in pool.items() if c["side"] == "rival" and rid in (c.get("rivals") or []))
+    cand = [pool[cid] for cid in deck if cid not in member["rival_used"] and pool[cid]["ap"] <= left]
+    cand = [c for c in cand if card_value(eng, member, c) > 0 and not cr.blocked(member, c.get("stance"))]
+    return min(cand, key=lambda c: (-card_value(eng, member, c), c["id"])) if cand else None
 
 
 def _refill(eng: "SemiconductorEngine"):
@@ -306,9 +329,13 @@ def play_card(eng: "SemiconductorEngine", card_id: str) -> dict:
     mt["hand"].remove(card_id)
     mt["used"].append(card_id)
     member["plays"].append({"side": "player", "card": card_id, "round": mt["round"]})
-    _apply_effects(eng, member, card, "player")
+    from . import card_rules as cr
+    factor = cr.rival_trap_factor(eng, member, card)          # hard rival's hidden trap, if this card springs it
+    _apply_effects(eng, member, card, "player", 1.0 if factor is None else factor)
+    if factor is not None:
+        member["plays"][-1]["trapped"] = "rival"
+        mt["ap"] = max(0, mt["ap"] - int(cr.cfg(eng)["trap_rival_ap_penalty"]))
     if card.get("special_kind"):
-        from . import card_rules as cr
         cr.apply_special(eng, member, card, mt["round"])
     return member
 
@@ -373,9 +400,13 @@ def end_round(eng: "SemiconductorEngine") -> Optional[dict]:
     rival_play(eng, member)
     from . import card_rules as cr
     cr.end_round_cleanup(member)                    # exempt lasts for this round only
+    member["blocked"] = [b for b in member.get("blocked", []) if b["round"] > mt["round"]]
     if mt["round"] < c["rounds"]:
+        cr.rival_exempt_after_round(eng, member, member["plays"], cards(eng), mt["round"])   # blocks next round
         mt["round"] += 1
         mt["ap"] = c["ap_per_round"]
+        if cr.enabled(eng) and member.get("rival_id") is not None:
+            cr.telegraph_stance(eng, member, _peek_rival_first(eng, member))
         return None
     member["done"] = True
     nxt = next((i for i, m in enumerate(mt["members"]) if not m["done"]), None)
@@ -383,6 +414,7 @@ def end_round(eng: "SemiconductorEngine") -> Optional[dict]:
         return finish_meeting(eng)
     mt["current"], mt["round"], mt["ap"] = nxt, 1, c["ap_per_round"]
     _refill(eng)
+    _open_member(eng, mt["members"][nxt])
     return None
 
 
