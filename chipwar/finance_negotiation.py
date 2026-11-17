@@ -186,9 +186,11 @@ def _card_cost(eng, card: dict) -> float:
     return round(n["amount"] * float((card.get("cost") or {}).get("cash_pct_of_amount", 0)) / 100, 4)
 
 
-def _apply(member: dict, card: dict):
+def _apply(eng, member: dict, card: dict):
+    from . import card_rules as cr
+    mult = cr.multiplier(eng, member["plays"], card["side"], card, cards(eng))   # 1.0 unless enabled
     for e in card["effects"]:
-        member["mods"][e["criterion"]] = member["mods"].get(e["criterion"], 0.0) + float(e["value"])
+        member["mods"][e["criterion"]] = member["mods"].get(e["criterion"], 0.0) + float(e["value"]) * mult
 
 
 def play_card(eng, card_id: str) -> dict:
@@ -207,13 +209,15 @@ def play_card(eng, card_id: str) -> dict:
         # "delay the application": no more cards this round, +1 AP next round (no game time passes)
         n["ap"] = 0
         n["bonus_ap"] += 1
-    _apply(member, card)
+    _apply(eng, member, card)
     member["support"] = member_support(eng, member)
     return view(eng)
 
 
-def card_value(member: dict, card: dict) -> float:
-    return sum(member["weights"][e["criterion"]] * e["value"] for e in card["effects"]) / card["ap"]
+def card_value(eng, member: dict, card: dict) -> float:
+    from . import card_rules as cr
+    mult = cr.multiplier(eng, member["plays"], card["side"], card, cards(eng))
+    return sum(member["weights"][e["criterion"]] * e["value"] * mult for e in card["effects"]) / card["ap"]
 
 
 def rival_play(eng, member: dict) -> List[str]:
@@ -224,14 +228,14 @@ def rival_play(eng, member: dict) -> List[str]:
     played = []
     while True:
         cand = [cards(eng)[cid] for cid in deck if cid not in member["rival_used"] and cards(eng)[cid]["ap"] <= left]
-        cand = [c for c in cand if card_value(member, c) < 0]
+        cand = [c for c in cand if card_value(eng, member, c) < 0]
         if not cand:
             return played
-        best = min(cand, key=lambda c: (card_value(member, c), c["id"]))
+        best = min(cand, key=lambda c: (card_value(eng, member, c), c["id"]))
         left -= best["ap"]
         member["rival_used"].append(best["id"])
         member["plays"].append({"side": "rival", "card": best["id"], "round": n["round"]})
-        _apply(member, best)
+        _apply(eng, member, best)
         member["support"] = member_support(eng, member)
         played.append(best["id"])
 
@@ -268,11 +272,11 @@ def auto_play(eng) -> List[str]:
         for cid in n["hand"]:
             card = cards(eng)[cid]
             from .action_checks import checks
-            if all(i["ok"] for i in checks(eng, "fin_card", {"card_id": cid})) and card_value(member, card) > 0:
+            if all(i["ok"] for i in checks(eng, "fin_card", {"card_id": cid})) and card_value(eng, member, card) > 0:
                 cand.append(card)
         if not cand:
             return played
-        best = min(cand, key=lambda c: (-card_value(member, c), c["id"]))
+        best = min(cand, key=lambda c: (-card_value(eng, member, c), c["id"]))
         play_card(eng, best["id"])
         played.append(best["id"])
 
@@ -334,6 +338,16 @@ def abandon(eng) -> dict:
     return {"ok": True, "abandoned": True}
 
 
+def _rules_on(eng) -> bool:
+    from . import card_rules as cr
+    return cr.enabled(eng)
+
+
+def _preview(eng, member: dict, card: dict) -> dict:
+    from . import card_rules as cr
+    return cr.preview(eng, member["plays"], card["side"], card, cards(eng))
+
+
 def view(eng) -> Optional[dict]:
     """UI projection of the active negotiation (read-only)."""
     n = eng.finance_negotiation
@@ -342,7 +356,9 @@ def view(eng) -> Optional[dict]:
     terms = manual_terms(eng, n)
     m = n["members"][n["current"]]
     return {"kind": n["kind"], "amount": n["amount"], "round": n["round"], "rounds": cfg(eng)["rounds"],
-            "ap": n["ap"], "hand": [cards(eng)[c] for c in n["hand"]], "baseline": n["baseline"],
+            "ap": n["ap"], "baseline": n["baseline"],
+            "hand": [dict(cards(eng)[c], rules=_preview(eng, m, cards(eng)[c])) for c in n["hand"]],
+            "rules_enabled": _rules_on(eng),
             "support": overall_support(n["members"]), "terms": terms,
             "standard": standard_terms(eng, n["amount"]), "current": n["current"],
             "members": [{"id": x["id"], "name": x["name"], "persona": x["persona"], "support": x["support"],

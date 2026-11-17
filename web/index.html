@@ -307,6 +307,7 @@ td.n, th.n { text-align: right }
 .diffs { display: grid; gap: 8px } .diffs button { text-align: left; padding: 8px 10px } .diffs small { display: block; color: var(--muted); font-weight: 400 }
 .fin { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 13px }
 .licensing { margin-top: 8px; padding: 8px; border: 1px dashed var(--line); border-radius: 4px } .licensing p { margin: 4px 0 }
+.stance.win { color: var(--good); font-weight: 700 } .stance.lose { color: var(--bad); font-weight: 700 }
 .help-btn { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; padding: 0; margin-left: 4px; border-radius: 50%; font: 700 12px var(--f-data); line-height: 1; vertical-align: middle }
 .fin-help { margin-top: 6px; font-size: 13px } .fin-help summary { cursor: pointer; color: var(--muted) }
 .fin-help dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 6px 0 0 } .fin-help dt { color: var(--muted); white-space: nowrap } .fin-help dd { margin: 0 }
@@ -558,7 +559,7 @@ textarea { width: 100%; min-height: 120px; font: 11px var(--f-data); background:
 <script src="https://cdn.jsdelivr.net/npm/pyodide@0.26.4/pyodide.js"></script>
 <script>
 "use strict";
-const FILES = ["__init__.py","action_checks.py","action_error_lint.py","data/action_errors.json","card_data_lint.py","competitors.py","engine.py","events.py","finance.py","i18n.py","market.py","models.py","negotiation.py","save.py","techtree.py","traits.py","webapi.py","t5_data_lint.py","tech_hardware_lint.py","tech_capability.py","tech_capability_lint.py","tech_licensing.py","data/tech_capability.json","data/tech_hardware.json","data/cards.json","data/clients.json","data/committee.json","data/companies.json","data/competitors.json","data/directory.json","data/config.json","data/difficulty.json","data/events_en.json","data/events.json","data/fab_history.json","data/litho.json","data/market_history.json","data/market.json","data/order_battles.json","data/suppliers.json","data/tech_nodes.json","data/tech_tree.json","finance_negotiation.py","finance_negotiation_lint.py","data/finance_cards.json"];
+const FILES = ["__init__.py","action_checks.py","action_error_lint.py","data/action_errors.json","card_data_lint.py","competitors.py","engine.py","events.py","finance.py","i18n.py","market.py","models.py","negotiation.py","save.py","techtree.py","traits.py","webapi.py","t5_data_lint.py","tech_hardware_lint.py","tech_capability.py","tech_capability_lint.py","tech_licensing.py","data/tech_capability.json","data/tech_hardware.json","data/cards.json","data/clients.json","data/committee.json","data/companies.json","data/competitors.json","data/directory.json","data/config.json","data/difficulty.json","data/events_en.json","data/events.json","data/fab_history.json","data/litho.json","data/market_history.json","data/market.json","data/order_battles.json","data/suppliers.json","data/tech_nodes.json","data/tech_tree.json","card_rules.py","finance_negotiation.py","finance_negotiation_lint.py","data/finance_cards.json"];
 const AUTOSAVE = "chipwar.autosave.v1";
 let api = null, S = null, busy = false;
 let DIRECTORY = [], DIRECTORY_FILTER = "all";
@@ -1317,13 +1318,24 @@ function renderMeetingScreen() {
     const effects = (card.effects || []).map(e => `${labels[e.criterion] || e.criterion} ${e.value>0?"+":""}${e.value}`).join(" · ");
     const costs = [cost.cash ? `${fmt(cost.cash,1)} ${T("億現金","cash")}` : "",cost.margin_pct ? `${cost.margin_pct}% ${T("折價","discount")}` : "",cost.reserve_capacity_pct ? `${cost.reserve_capacity_pct}% ${T("保證產能","reserved capacity")}` : "",cost.penalty_risk && cost.penalty_risk!=="none" ? `${T("違約風險","Penalty risk")}: ${cost.penalty_risk}` : ""].filter(Boolean).join(" · ");
     const requirements = [req.tech ? `${T("技術","Tech")}: ${req.tech}` : "",req.company_type && req.company_type!=="any" ? req.company_type : "",req.min_relationship ? `${T("關係","Relation")} ≥ ${req.min_relationship}` : ""].filter(Boolean).join(" · ");
-    return `<button class="meeting-card" data-meeting-card="${esc(card.id)}" ${card.playable?"":"disabled"} title="${esc(card.reason || card.flavor)}"><strong>${esc(card.name)}</strong><small>${T("談判點數","AP")} ${card.ap} · ${esc(card.category)}</small><span>${esc(effects)}</span><small>${esc(costs || T("無額外成本","No extra cost"))}</small><small>${esc(requirements || T("無額外門檻","No extra requirements"))}</small>${card.playable?"":`<small class="reason">${esc(card.reason)}</small>`}</button>`;
+    return `<button class="meeting-card" data-meeting-card="${esc(card.id)}" ${card.playable?"":"disabled"} title="${esc(card.reason || card.flavor)}"><strong>${esc(card.name)}</strong><small>${T("談判點數","AP")} ${card.ap} · ${esc(card.category)}</small>${stanceBadge(card.stance, card.rules)}<span>${esc(effects)}</span><small>${esc(costs || T("無額外成本","No extra cost"))}</small><small>${esc(requirements || T("無額外門檻","No extra requirements"))}</small>${card.playable?"":`<small class="reason">${esc(card.reason)}</small>`}</button>`;
   }).join("");
   const plays = m.plays.length ? m.plays.map(p=>`<div class="meeting-log-row"><b>${p.side==="player"?T("我方","You"):T("對手","Rival")}</b> · R${p.round} · ${esc(p.name)}</div>`).join("") : `<small class="muted">${T("尚未出牌","No cards played yet")}</small>`;
   root.hidden = false;
   root.innerHTML = `<section class="meeting-panel"><div class="meeting-head"><div><small class="muted">${esc(m.date)} · ${T("年度產能分配會議","Annual Capacity Allocation")}</small><h2 id="meeting-title">${T("客戶委員談判","Customer Committee Negotiation")}</h2><b>${esc(m.client)} · ${esc(m.node)}</b></div><div class="num">${T("回合","Round")} ${m.round}/${m.rounds} · ${T("委員","Committee")} ${m.current+1}/${m.member_count}<br>${T("談判點數","Action Points")} <b>${m.ap}/${m.ap_per_round}</b></div></div>
   <div class="meeting-committee">${committee}</div><div class="meeting-columns"><div><h3>${T("客戶評估權重","Customer Evaluation Weights")}</h3>${weightRows}<div class="meeting-support"><b>${T("我方支持度","Our Support")}</b><span class="meeting-track"><i style="width:${Math.max(0,Math.min(100,m.support))}%"></i></span><b class="num">${Math.round(m.support)}%</b></div><h3>${T("手牌","Your Hand")}</h3><div class="meeting-hand">${hand || `<p class="muted">${T("手牌已用完，請結束回合。","No cards left. End the round.")}</p>`}</div></div><aside><h3>${T("談判紀錄","Negotiation Log")}</h3><div class="meeting-log" aria-live="polite">${plays}</div><p class="muted">${T("現金","Cash")}: ${fmt(m.cash,1)} ${T("億","NT$100M")} · ${T("對手","Rival")}: ${esc(m.rival_id || "—")}</p></aside></div>
   <div class="meeting-actions"><button data-meeting-delegate>${T("委任幕僚 / Delegate to staff","Delegate to staff")}</button><button class="primary" data-meeting-end>${T("結束回合，對手出牌","End Round · Rival Plays")}</button></div></section>`;
+}
+
+// T21: stance badge (icon + text, never colour alone) and wheel hint for a card
+const STANCE = { DATA: ["📊", "數據", "Data"], TRUST: ["🤝", "關係", "Trust"], TERMS: ["📝", "條件", "Terms"] };
+function stanceBadge(stance, rules) {
+  if (!stance || !STANCE[stance]) return "";
+  const [icon, zh, en] = STANCE[stance];
+  const rel = rules && rules.relation !== "even" && rules.multiplier !== 1
+    ? ` · ${rules.relation === "win" ? T("剋對方上一張 ×" + rules.multiplier, "beats their last card ×" + rules.multiplier) : T("被剋 ×" + rules.multiplier, "countered ×" + rules.multiplier)}` : "";
+  const cls = rules && rules.relation === "win" ? "stance win" : rules && rules.relation === "lose" ? "stance lose" : "stance";
+  return `<small class="${cls}">${icon} ${T(zh, en)}${rel}</small>`;
 }
 
 // T19 F3: bank-loan negotiation screen (reuses the meeting overlay container and styles)
@@ -1347,7 +1359,7 @@ function renderFinScreen() {
     const effects = card.effects.map(e => `${L[e.criterion] || e.criterion} ${e.value > 0 ? "+" : ""}${e.value}`).join(" · ");
     const cost = card.cost && card.cost.cash_pct_of_amount ? `${card.cost.cash_pct_of_amount}% ${T("融資額費用", "of the amount as a fee")} (${fmt(n.amount * card.cost.cash_pct_of_amount / 100, 2)})` : T("無額外成本", "No extra cost");
     const can = card.ap <= n.ap;
-    return `<button class="meeting-card" data-fin-card="${esc(card.id)}" ${can ? "" : "disabled"}><strong>${esc(name)}</strong><small>${T("談判點數", "AP")} ${card.ap}${card.special === "defer" ? " · " + T("本回合結束、下回合 +1 點", "ends the round, +1 AP next round") : ""}</small><span>${esc(effects)}</span><small>${esc(cost)}</small>${can ? "" : `<small class="reason">${T("行動點不足", "Not enough action points")}</small>`}</button>`;
+    return `<button class="meeting-card" data-fin-card="${esc(card.id)}" ${can ? "" : "disabled"}><strong>${esc(name)}</strong>${stanceBadge(card.stance, card.rules)}<small>${T("談判點數", "AP")} ${card.ap}${card.special === "defer" ? " · " + T("本回合結束、下回合 +1 點", "ends the round, +1 AP next round") : ""}</small><span>${esc(effects)}</span><small>${esc(cost)}</small>${can ? "" : `<small class="reason">${T("行動點不足", "Not enough action points")}</small>`}</button>`;
   }).join("");
   const log = cur.plays.length ? cur.plays.map(p => { const cd = (n.hand.concat([]).find(c => c.id === p.card)); return `<div class="meeting-log-row"><b>${p.side === "player" ? T("我方", "You") : T("銀行", "Bank")}</b> · R${p.round} · ${esc(p.card.replace(/^fin_/, "").replace(/_/g, " "))}</div>`; }).join("") : `<small class="muted">${T("尚未出牌", "No cards played yet")}</small>`;
   const t = n.terms, s = n.standard, better = t.rate < s.rate - 1e-9, worse = t.rate > s.rate + 1e-9;

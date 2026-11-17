@@ -245,8 +245,10 @@ def card_playable(eng: "SemiconductorEngine", card: dict, member: dict) -> Tuple
 
 
 def _apply_effects(eng: "SemiconductorEngine", member: dict, card: dict, side: str):
+    from . import card_rules as cr
+    mult = cr.multiplier(eng, member["plays"], side, card, cards(eng))   # 1.0 unless card_rules.enabled
     for e in card.get("effects", []):
-        crit, v = e["criterion"], float(e["value"])
+        crit, v = e["criterion"], float(e["value"]) * mult
         if side == "player":
             if crit in CRITERIA:
                 member["mods_player"][crit] += v
@@ -268,13 +270,16 @@ def card_value(eng: "SemiconductorEngine", member: dict, card: dict) -> float:
     c = cfg(eng)
     w = member["weights"]
     tot = 0.0
+    from . import card_rules as cr
+    side = "player" if card.get("side") == "player" else "rival"
+    mult = cr.multiplier(eng, member["plays"], side, card, cards(eng))
     for e in card.get("effects", []):
         crit = e["criterion"]
         base = crit[6:] if crit.startswith("rival_") else crit
         if base in CRITERIA:
-            tot += w[base] * e["value"]
+            tot += w[base] * e["value"] * mult
         elif base == "support":
-            tot += e["value"] * c["direct_support_mult"] * 100.0 / c["support_k"]
+            tot += e["value"] * mult * c["direct_support_mult"] * 100.0 / c["support_k"]
     return tot / card["ap"]
 
 
