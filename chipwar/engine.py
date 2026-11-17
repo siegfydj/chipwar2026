@@ -252,6 +252,32 @@ class SemiconductorEngine:
                 done = True
         return done
 
+    def license_tech(self, tid: str) -> dict:
+        """T18: acquire `tid` instantly from a rival that has completed it, at tech_cost × multiplier.
+        Same consequences as a research breakthrough (effect, node unlock), plus a licence record."""
+        from . import tech_licensing as tl
+        from .action_checks import require_action
+        self._require_no_event()
+        require_action(self, "license_core", tech_id=tid)
+        co = self.player
+        fee = tl.price(self, tid)
+        m = tl.multiplier(self, tid)
+        source = tl.rivals_with(self, tid)[0][0]
+        co.cash -= fee
+        self._q_rd += fee                      # one-off fee shows under R&D in the quarterly P&L
+        co.researched.append(tid)
+        co.rd_progress.pop(tid, None)
+        tt.apply_effect(self, tid)
+        t = self.techs.techs[tid]
+        if t["kind"] == "node":
+            co.unlocked_nodes.append(tid)
+            co.unlocked_nodes.sort(key=self.node_order.index)
+        record = {"from": source.id, "t": self.t, "price": fee, "multiplier": m}
+        co.licensed[tid] = record
+        name = t.get("name_en", t["name_zh"]) if self.lang == "en" else t["name_zh"]
+        self.log(f"技術授權：向{source.name}取得 {name}，授權金 {fee:.0f} 億（{m:.2f}×）")
+        return {"tech_id": tid, "from": source.id, "from_name": source.name, "price": fee, "multiplier": m}
+
     def build_fab(self, node: Optional[str] = None) -> Fab:
         self._require_no_event()
         co = self.player

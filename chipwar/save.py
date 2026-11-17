@@ -15,7 +15,8 @@ from .engine import SemiconductorEngine
 from .finance import ActionError
 from .models import Company, Contract, Fab, KeyFigure, Loan, Market, Modifier
 
-VERSION = 5          # v5: capped technology operating-experience points
+VERSION = 6          # v6: T18 licensed technologies (v5: capped operating-experience points)
+SUPPORTED = (1, 2, 3, 4, 5, VERSION)
 RIVAL_STATE = ("node", "lag_offset", "strength", "price_aggr", "history")
 
 
@@ -70,7 +71,7 @@ def from_dict(d: dict) -> SemiconductorEngine:
         raise ActionError("save_invalid", {"reason": "expected a JSON object"})
     version = d.get("version")
     # bool is not a valid version even though bool subclasses int.
-    if type(version) is not int or version not in (1, 2, 3, 4, VERSION):
+    if type(version) is not int or version not in SUPPORTED:
         raise ActionError("save_version", {"reason": f"unsupported save version {version!r}"})
     if type(d.get("year")) is not int or type(d.get("quarter")) is not int:
         raise ActionError("save_invalid", {"reason": "year and quarter must be integers"})
@@ -95,6 +96,7 @@ def from_dict(d: dict) -> SemiconductorEngine:
         p["researched"] = [t for t in eng.techs.order if t in eng.techs.with_closure(p["unlocked_nodes"])]
     p.setdefault("traits", eng.player.traits)       # saves before traits existed: company defaults
     p.setdefault("tech_capability_experience", {})  # v1-v4: completed-tech grants are rebuilt
+    p.setdefault("licensed", {})                    # v1-v5: nothing was licensed
     eng.player = Company(**p)
     if d["version"] == 1:
         from . import techtree as tt
