@@ -439,6 +439,12 @@ def main(argv=None):
         print("ERROR", "[T17 tech capability]", error)
     print(f"T17 tech capability: {len(capability_errors)} errors")
     errors += capability_errors
+    from .finance_negotiation_lint import lint_finance_negotiation
+    fin_errors = lint_finance_negotiation(data)
+    for error in fin_errors:
+        print("ERROR", "[T19 finance negotiation]", error)
+    print(f"T19 finance negotiation: {len(fin_errors)} errors")
+    errors += fin_errors
     return 1 if errors else 0
 
 

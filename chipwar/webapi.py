@@ -14,6 +14,7 @@ from . import finance
 from . import i18n
 from . import save
 from . import action_checks
+from . import finance_negotiation as fn
 from . import tech_capability as capability_calc
 from . import traits as tr
 from .engine import SemiconductorEngine
@@ -159,6 +160,10 @@ def state(game=None) -> dict:
             "secondary_max": f["secondary_max_fraction"], "secondary_cooldown": cooldown,
             "loans": [{"kind": l.kind, "principal": _r(l.principal, 1), "rate": _r(l.rate, 4),
                        "quarters_left": l.quarters_left} for l in co.loans],
+            "negotiation": {"enabled": fn.enabled(g), "active": fn.view(g) if fn.enabled(g) else None,
+                            "tried_this_quarter": g.fin_attempt_t == g.t,
+                            "cooldown_quarters": max(0, g.fin_cooldown_until - g.t),
+                            "delegate_fee_pct": fn.cfg(g)["delegate_fee_pct"]},
             # T19 F0: every number the help text quotes comes from config, never hard-coded in the UI
             "rules": {
                 "min_credit": f["min_credit"], "credit_ratio": f["credit_ratio"],
@@ -247,6 +252,8 @@ def _feedback(before, after, action, result):
                "resolve": "事件處理完成", "next_quarter": "季度結算完成",
                "play_card": "談判出牌完成", "end_round": "會議回合完成",
                "auto_meeting": "會議委託完成", "load": "讀檔完成",
+               "fin_start": "融資談判開始", "fin_play": "融資談判出牌完成", "fin_end_round": "融資談判回合結束",
+               "fin_auto": "融資談判完成", "fin_delegate": "委任融資完成", "fin_abandon": "已放棄融資談判",
                "save": "存檔完成", "new_game": "新遊戲已開始"},
         "en": {"loan": "Bank loan completed", "bond": "Bond issued",
                "offering": "Share offering completed", "research": "Research action completed",
@@ -255,6 +262,8 @@ def _feedback(before, after, action, result):
                "resolve": "Event resolved", "next_quarter": "Quarter completed",
                "play_card": "Meeting card played", "end_round": "Meeting round ended",
                "auto_meeting": "Meeting delegated", "load": "Save loaded",
+               "fin_start": "Financing negotiation started", "fin_play": "Financing card played", "fin_end_round": "Financing round ended",
+               "fin_auto": "Financing negotiation finished", "fin_delegate": "Financing delegated", "fin_abandon": "Financing negotiation abandoned",
                "save": "Game saved", "new_game": "New game started"}
     }
     summary = names.get(lang, names["zh"]).get(action, "Action completed" if lang == "en" else "操作完成")
@@ -373,6 +382,31 @@ def build_fab() -> str:
 
 def loan(amount) -> str:
     return _wrap(lambda: G.take_loan(float(amount)) and None, action="loan")
+
+
+def fin_start(kind="bank_loan", amount=0) -> str:
+    """T19 F1: open a manual bank-loan negotiation (one try per quarter)."""
+    return _wrap(lambda: fn.start(G, str(kind), float(amount)), action="fin_start")
+
+
+def fin_play(card_id) -> str:
+    return _wrap(lambda: fn.play_card(G, str(card_id)), action="fin_play")
+
+
+def fin_end_round() -> str:
+    return _wrap(lambda: fn.end_round(G) or fn.view(G), action="fin_end_round")
+
+
+def fin_auto() -> str:
+    return _wrap(lambda: fn.auto_negotiation(G), action="fin_auto")
+
+
+def fin_delegate(kind="bank_loan", amount=0) -> str:
+    return _wrap(lambda: fn.delegate(G, str(kind), float(amount)), action="fin_delegate")
+
+
+def fin_abandon() -> str:
+    return _wrap(lambda: fn.abandon(G), action="fin_abandon")
 
 
 def bond(amount) -> str:

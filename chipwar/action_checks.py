@@ -121,6 +121,8 @@ def _core(g, action, args):
             check(g, "research_amount", 0 < amount <= co.cash + 1e-9, amount, co.cash, "億",
                   {"available": f"{co.cash:.1f}"}),
         ]
+    if action in ("fin_start_core", "fin_delegate_core", "fin_active_core", "fin_card_core"):
+        return _fin_core(g, action, args)
     if action == "fab_core":
         node = args.get("node") or co.best_node
         known = node in co.unlocked_nodes
@@ -226,6 +228,46 @@ def attempt_load(text, lang=None):
         raise ActionError("save_invalid", {"reason": str(e) or type(e).__name__}) from e
 
 
+def _fin_core(g, action, args):
+    """T19 F1 checks shared by the negotiation functions and their preflight."""
+    from . import finance_negotiation as fn
+    c = fn.cfg(g)
+    out = [check(g, "fin_disabled", fn.enabled(g), fn.enabled(g), True)]
+    if action == "fin_active_core":
+        return out + [check(g, "fin_active", fn.active(g), fn.active(g), True)]
+    if action == "fin_card_core":
+        card_id = str(args.get("card_id", ""))
+        n = g.finance_negotiation
+        card = fn.cards(g).get(card_id) if fn.enabled(g) else None
+        out += [check(g, "fin_active", n is not None, n is not None, True),
+                check(g, "fin_card_missing", card is not None, card_id, "card", params={"card": card_id})]
+        if n is None or card is None:
+            return out
+        cost = fn._card_cost(g, card)
+        return out + [
+            check(g, "fin_card_hand", card_id in n["hand"], card_id, "in_hand"),
+            check(g, "fin_card_side", card["side"] == "player", card["side"], "player"),
+            check(g, "fin_card_ap", card["ap"] <= n["ap"], n["ap"], card["ap"], "AP",
+                  {"required": card["ap"], "current": n["ap"]}),
+            check(g, "fin_card_cash", cost <= g.player.cash + 1e-9, g.player.cash, cost, "億",
+                  {"cost": f"{cost:.2f}"}),
+        ]
+    kind = args.get("kind", "bank_loan")
+    amount = float(args.get("amount", 0))
+    out.append(check(g, "fin_kind", kind in c["kinds"], kind, c["kinds"]))
+    out.append(check(g, "fin_busy", not fn.active(g), fn.active(g), False))
+    if action == "fin_start_core":
+        # delegating is the old one-click loan and was never blocked by the annual meeting; only a
+        # manual negotiation (which has its own UI) must wait for it
+        out.append(check(g, "fin_meeting", g.pending_meeting is None, bool(g.pending_meeting), False))
+        used = 1 if g.fin_attempt_t == g.t else 0
+        out.append(check(g, "fin_attempt", used < int(c["attempts_per_quarter"]), used,
+                         c["attempts_per_quarter"], params={"limit": c["attempts_per_quarter"]}))
+    wait = max(0, g.fin_cooldown_until - g.t)
+    out.append(check(g, "fin_cooldown", wait == 0, wait, 0, "季", {"quarters": wait}))
+    return out + _core(g, "loan_core", {"amount": amount})
+
+
 def checks(g, action, args=None):
     """Return all checks; never mutate the engine. args are already parsed values."""
     args = args or {}
@@ -265,6 +307,9 @@ def checks(g, action, args=None):
             out = out + [check(g, "accept_all_empty", safe_offer_count(g) > 0,
                                safe_offer_count(g), 1)]
         return out + (_core(g, core_action, args) if core_action else [])
+    if action in ("fin_start", "fin_delegate", "fin_active", "fin_card"):
+        base = _common(g) if action in ("fin_start", "fin_delegate") else []
+        return base + _core(g, action + "_core", args)
     if action in ("resolve", "resolve_choice"):
         return _core(g, "event_core", args)
     if action in ("play_card", "end_round", "auto_meeting"):
