@@ -1,0 +1,351 @@
+"""T19 F1: bank-loan negotiation (card battle with a fictional credit committee).
+
+Spec: docs/design/FINANCE_NEGOTIATION.md §3, rulings PR-008. Pure logic; state lives in
+``eng.finance_negotiation`` (plain JSON, saved with the game). Every number is in
+``config.json -> finance_negotiation``; cards and committees in ``data/finance_cards.json``.
+
+Design rules (lessons from Phase B, PR-006):
+* No game time passes: the money arrives in the same quarter. Only the *number of tries* is limited.
+* ``delegate`` = market-standard terms = today's rule (loan_rate, requested amount) + a small fee.
+* Manual play shifts the terms relative to the delegate baseline: ``diff = final_support - baseline``;
+  rate moves ``-rate_per_10 * diff / 10`` (capped), the granted amount moves ``+limit_per_10 * diff / 10``
+  (capped, never above the request), so a bad negotiation is worse than delegating.
+* Disabled (default) => nothing here runs and results are bit-identical to before.
+* Support below ``refuse_below`` refuses the loan: cooldown quarters and a trust penalty.
+* Randomness: one deck shuffle per negotiation with ``eng.rng`` (only when a manual negotiation starts).
+"""
+from __future__ import annotations
+
+from typing import Dict, List, Optional
+
+from .finance import ActionError, Loan, loan_rate
+
+DEFAULTS = {
+    "enabled": False, "kinds": ["bank_loan"], "delegate_fee_pct": 0.2, "manual_fee_pct": 0.3,
+    "rounds": 3, "ap_per_round": 3, "hand_size": 4,
+    "committee_size": {"easy": 1, "normal": 2, "hard": 3},
+    "rival_ap_per_round": {"easy": 2, "normal": 3, "hard": 4},
+    "support_k": 12, "bar": 5.0, "refuse_below": 30, "clamp": [5, 95],
+    "rate_per_10": 0.0025, "rate_cap": 0.01, "limit_per_10": 0.10, "limit_cap": 0.30,
+    "attempts_per_quarter": 1, "refuse_cooldown": 2, "refuse_trust_loss": 3,
+}
+
+
+def cfg(eng) -> dict:
+    c = dict(DEFAULTS)
+    c.update(eng.cfg.get("finance_negotiation", {}))
+    return c
+
+
+def enabled(eng) -> bool:
+    return bool(eng.cfg.get("finance_negotiation", {}).get("enabled", False))
+
+
+def _data(eng) -> dict:
+    d = getattr(eng, "_fin_data", None)
+    if d is None:
+        from .engine import load_json
+        raw = load_json("finance_cards.json")
+        d = {"criteria": tuple(raw["criteria"]), "cards": {c["id"]: c for c in raw["cards"]},
+             "committees": raw["committees"]}
+        eng._fin_data = d
+    return d
+
+
+def cards(eng) -> Dict[str, dict]:
+    return _data(eng)["cards"]
+
+
+def criteria(eng) -> tuple:
+    return _data(eng)["criteria"]
+
+
+def _by_difficulty(eng, key: str) -> int:
+    table = cfg(eng)[key]
+    return int(table.get(eng.difficulty, table["normal"]))
+
+
+# ------------------------------------------------------------------ scoring
+def _clamp(x: float, lo: float = 0.0, hi: float = 10.0) -> float:
+    return max(lo, min(hi, x))
+
+
+def base_scores(eng, amount: float) -> Dict[str, float]:
+    """The player's 0..10 standing on each criterion (the committee's bar is ``bar`` on each)."""
+    from . import finance
+    co = eng.player
+    last = eng.history[-1] if eng.history else None
+    interest = max(1e-6, sum(l.principal * l.rate / 4 for l in co.loans) + amount * 0.05 / 4)
+    income = (last["net_income"] + interest) if last else 0.0
+    coverage = income / interest
+    repayment = _clamp(2.5 + coverage * 1.0)
+
+    book = sum(f.book_value for f in co.fabs)
+    collateral = _clamp(book / max(1.0, amount) * 2.5)
+
+    pi = eng.node_order.index(co.best_node)
+    leading = max((eng.node_order.index(r.node) for r in eng.rivals if r.node), default=pi)
+    com = sum(eng.committed_by_node().values())
+    cap = sum(eng.capacity_by_node().values())
+    backlog = (com / cap) if cap > 0 else 0.0
+    outlook = _clamp(5.0 + 1.5 * (pi - leading) + 2.0 * (backlog - 0.5))
+
+    trust = _clamp(co.trust / 10)
+    transparency = _clamp(5.0 + (2.0 if co.listed else 0.0))
+    price = _clamp(5.0 - 3.0 * (finance.leverage(eng) - 0.5))
+    return {"repayment": round(repayment, 6), "collateral": round(collateral, 6),
+            "outlook": round(outlook, 6), "trust": round(trust, 6),
+            "transparency": round(transparency, 6), "price": round(price, 6)}
+
+
+def member_support(eng, member: dict) -> float:
+    c = cfg(eng)
+    lo, hi = c["clamp"]
+    w = member["weights"]
+    mods = member["mods"]
+    p = sum(w[k] * (member["score"][k] + mods.get(k, 0.0)) for k in criteria(eng)) / 100.0
+    b = c["bar"]
+    return round(max(lo, min(hi, 50 + c["support_k"] * (p - b))), 6)
+
+
+def overall_support(members: List[dict]) -> float:
+    return round(sum(m["support"] for m in members) / len(members), 6)
+
+
+# ------------------------------------------------------------------ terms
+def standard_terms(eng, amount: float) -> dict:
+    """Market-standard terms = the current rules (what delegating gets)."""
+    c = cfg(eng)
+    return {"amount": amount, "rate": loan_rate(eng, "bank"), "fee": round(amount * c["delegate_fee_pct"] / 100, 4),
+            "term": eng.cfg["finance"]["bank_term"], "refused": False}
+
+
+def manual_terms(eng, neg: dict, support: Optional[float] = None) -> dict:
+    c = cfg(eng)
+    support = overall_support(neg["members"]) if support is None else support
+    diff = support - neg["baseline"]
+    rate_adj = max(-c["rate_cap"], min(c["rate_cap"], -c["rate_per_10"] * diff / 10))
+    lim_adj = max(-c["limit_cap"], min(c["limit_cap"], c["limit_per_10"] * diff / 10))
+    amount = neg["amount"]
+    granted = round(amount * min(1.0, 1.0 + lim_adj), 4)
+    fee = round(granted * c["manual_fee_pct"] / 100 + neg["card_cost"], 4)
+    refused = support < c["refuse_below"]
+    return {"amount": granted, "rate": max(0.005, round(loan_rate(eng, "bank") + rate_adj, 6)), "fee": fee,
+            "term": eng.cfg["finance"]["bank_term"], "refused": refused, "support": round(support, 3),
+            "baseline": neg["baseline"], "rate_adj": round(rate_adj, 6), "limit_adj": round(lim_adj, 6)}
+
+
+# ------------------------------------------------------------------ lifecycle
+def active(eng) -> bool:
+    return eng.finance_negotiation is not None
+
+
+def _members(eng, amount: float) -> List[dict]:
+    scores = base_scores(eng, amount)
+    out = []
+    for m in _data(eng)["committees"]["bank_loan"][:_by_difficulty(eng, "committee_size")]:
+        row = {"id": m["id"], "name": m["name_en"] if eng.lang == "en" else m["name_zh"],
+               "persona": m["persona"], "weights": dict(m["weights"]), "score": dict(scores),
+               "mods": {k: 0.0 for k in criteria(eng)}, "plays": [], "rival_used": [], "done": False}
+        row["support"] = member_support(eng, row)
+        out.append(row)
+    return out
+
+
+def _static_ok(card: dict, kind: str) -> bool:
+    return card["kind"] in (kind, "any")
+
+
+def _refill(eng):
+    n = eng.finance_negotiation
+    while len(n["hand"]) < cfg(eng)["hand_size"] and n["deck"]:
+        n["hand"].append(n["deck"].pop(0))
+
+
+def start(eng, kind: str, amount: float) -> dict:
+    """Open a manual negotiation. Counts as this quarter's attempt even if abandoned."""
+    from .action_checks import require_action
+    require_action(eng, "fin_start", kind=kind, amount=amount)
+    c = cfg(eng)
+    members = _members(eng, amount)
+    baseline = overall_support(members)
+    deck = sorted(cid for cid, card in cards(eng).items() if card["side"] == "player" and _static_ok(card, kind))
+    eng.rng.shuffle(deck)
+    eng.finance_negotiation = {
+        "kind": kind, "amount": float(amount), "t": eng.t, "members": members, "current": 0, "round": 1,
+        "ap": c["ap_per_round"], "hand": [], "deck": deck, "used": [], "baseline": baseline,
+        "card_cost": 0.0, "bonus_ap": 0, "log": []}
+    eng.fin_attempt_t = eng.t
+    _refill(eng)
+    eng.log(f"開啟銀行融資談判：{amount:.0f} 億，對手 {len(members)} 位委員")
+    return view(eng)
+
+
+def _card_cost(eng, card: dict) -> float:
+    n = eng.finance_negotiation
+    return round(n["amount"] * float((card.get("cost") or {}).get("cash_pct_of_amount", 0)) / 100, 4)
+
+
+def _apply(member: dict, card: dict):
+    for e in card["effects"]:
+        member["mods"][e["criterion"]] = member["mods"].get(e["criterion"], 0.0) + float(e["value"])
+
+
+def play_card(eng, card_id: str) -> dict:
+    from .action_checks import require_action
+    require_action(eng, "fin_card", card_id=card_id)
+    n = eng.finance_negotiation
+    card = cards(eng)[card_id]
+    member = n["members"][n["current"]]
+    cost = _card_cost(eng, card)
+    n["card_cost"] = round(n["card_cost"] + cost, 4)
+    n["ap"] -= card["ap"]
+    n["hand"].remove(card_id)
+    n["used"].append(card_id)
+    member["plays"].append({"side": "player", "card": card_id, "round": n["round"]})
+    if card.get("special") == "defer":
+        # "delay the application": no more cards this round, +1 AP next round (no game time passes)
+        n["ap"] = 0
+        n["bonus_ap"] += 1
+    _apply(member, card)
+    member["support"] = member_support(eng, member)
+    return view(eng)
+
+
+def card_value(member: dict, card: dict) -> float:
+    return sum(member["weights"][e["criterion"]] * e["value"] for e in card["effects"]) / card["ap"]
+
+
+def rival_play(eng, member: dict) -> List[str]:
+    """The skeptical banker answers: greedy on weighted damage per AP, each card once per member."""
+    n = eng.finance_negotiation
+    left = _by_difficulty(eng, "rival_ap_per_round")
+    deck = sorted(cid for cid, c in cards(eng).items() if c["side"] == "rival" and _static_ok(c, n["kind"]))
+    played = []
+    while True:
+        cand = [cards(eng)[cid] for cid in deck if cid not in member["rival_used"] and cards(eng)[cid]["ap"] <= left]
+        cand = [c for c in cand if card_value(member, c) < 0]
+        if not cand:
+            return played
+        best = min(cand, key=lambda c: (card_value(member, c), c["id"]))
+        left -= best["ap"]
+        member["rival_used"].append(best["id"])
+        member["plays"].append({"side": "rival", "card": best["id"], "round": n["round"]})
+        _apply(member, best)
+        member["support"] = member_support(eng, member)
+        played.append(best["id"])
+
+
+def end_round(eng) -> Optional[dict]:
+    """Close the round; returns the result dict when the negotiation concluded, else None."""
+    from .action_checks import require_action
+    require_action(eng, "fin_active")
+    c = cfg(eng)
+    n = eng.finance_negotiation
+    member = n["members"][n["current"]]
+    rival_play(eng, member)
+    if n["round"] < c["rounds"]:
+        n["round"] += 1
+        n["ap"] = c["ap_per_round"] + n["bonus_ap"]
+        n["bonus_ap"] = 0
+        return None
+    member["done"] = True
+    nxt = next((i for i, m in enumerate(n["members"]) if not m["done"]), None)
+    if nxt is None:
+        return conclude(eng)
+    n["current"], n["round"], n["ap"], n["bonus_ap"] = nxt, 1, c["ap_per_round"], 0
+    _refill(eng)
+    return None
+
+
+def auto_play(eng) -> List[str]:
+    """Greedy play of the current round (staff / 'play it for me'): best weighted value per AP."""
+    n = eng.finance_negotiation
+    member = n["members"][n["current"]]
+    played = []
+    while True:
+        cand = []
+        for cid in n["hand"]:
+            card = cards(eng)[cid]
+            from .action_checks import checks
+            if all(i["ok"] for i in checks(eng, "fin_card", {"card_id": cid})) and card_value(member, card) > 0:
+                cand.append(card)
+        if not cand:
+            return played
+        best = min(cand, key=lambda c: (-card_value(member, c), c["id"]))
+        play_card(eng, best["id"])
+        played.append(best["id"])
+
+
+def auto_negotiation(eng) -> dict:
+    """Finish the whole negotiation with greedy play."""
+    from .action_checks import require_action
+    require_action(eng, "fin_active")
+    while True:
+        auto_play(eng)
+        res = end_round(eng)
+        if res is not None:
+            return res
+
+
+def _book(eng, terms: dict, label: str) -> dict:
+    eng.fin_attempt_t = eng.t
+    if terms["refused"]:
+        c = cfg(eng)
+        eng.fin_cooldown_until = eng.t + int(c["refuse_cooldown"])
+        eng.player.trust = max(0.0, eng.player.trust - float(c["refuse_trust_loss"]))
+        eng.log(f"銀行拒絕融資（{label}）：支持度 {terms['support']:.0f}，{c['refuse_cooldown']} 季內不再受理")
+        return {"ok": False, "refused": True, **terms}
+    loan = Loan("bank", terms["amount"], terms["rate"], terms["term"])
+    eng.player.loans.append(loan)
+    eng.player.cash += terms["amount"] - terms["fee"]
+    eng.log(f"{label}：借款 {terms['amount']:.1f} 億，年利率 {loan.rate:.2%}，手續費 {terms['fee']:.2f} 億，{loan.quarters_left} 季攤還")
+    return {"ok": True, "refused": False, **terms}
+
+
+def conclude(eng) -> dict:
+    n = eng.finance_negotiation
+    terms = manual_terms(eng, n)
+    # the granted amount must still satisfy today's credit rule; otherwise it is capped by it
+    from . import finance
+    terms["amount"] = round(min(terms["amount"], finance.bank_credit_available(eng)), 4)
+    if terms["amount"] <= 0:
+        terms["refused"] = True
+    baseline_rate = standard_terms(eng, n["amount"])["rate"]      # before the new loan changes leverage
+    res = _book(eng, terms, "融資談判")
+    res["delegate_baseline"] = baseline_rate
+    res["plays"] = [p["card"] for m in n["members"] for p in m["plays"] if p["side"] == "player"]
+    eng.finance_negotiation = None
+    return res
+
+
+def delegate(eng, kind: str, amount: float) -> dict:
+    """'Let the finance team handle it': market-standard terms, small fee, no special cards."""
+    from .action_checks import require_action
+    require_action(eng, "fin_delegate", kind=kind, amount=amount)
+    return _book(eng, standard_terms(eng, amount), "委任財務團隊")
+
+
+def abandon(eng) -> dict:
+    from .action_checks import require_action
+    require_action(eng, "fin_active")
+    eng.finance_negotiation = None
+    eng.log("放棄融資談判")
+    return {"ok": True, "abandoned": True}
+
+
+def view(eng) -> Optional[dict]:
+    """UI projection of the active negotiation (read-only)."""
+    n = eng.finance_negotiation
+    if n is None:
+        return None
+    terms = manual_terms(eng, n)
+    m = n["members"][n["current"]]
+    return {"kind": n["kind"], "amount": n["amount"], "round": n["round"], "rounds": cfg(eng)["rounds"],
+            "ap": n["ap"], "hand": [cards(eng)[c] for c in n["hand"]], "baseline": n["baseline"],
+            "support": overall_support(n["members"]), "terms": terms,
+            "standard": standard_terms(eng, n["amount"]), "current": n["current"],
+            "members": [{"id": x["id"], "name": x["name"], "persona": x["persona"], "support": x["support"],
+                         "weights": x["weights"], "mods": x["mods"], "score": x["score"], "done": x["done"],
+                         "plays": x["plays"]} for x in n["members"]],
+            "current_member": m["id"]}

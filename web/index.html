@@ -558,7 +558,7 @@ textarea { width: 100%; min-height: 120px; font: 11px var(--f-data); background:
 <script src="https://cdn.jsdelivr.net/npm/pyodide@0.26.4/pyodide.js"></script>
 <script>
 "use strict";
-const FILES = ["__init__.py","action_checks.py","action_error_lint.py","data/action_errors.json","card_data_lint.py","competitors.py","engine.py","events.py","finance.py","i18n.py","market.py","models.py","negotiation.py","save.py","techtree.py","traits.py","webapi.py","t5_data_lint.py","tech_hardware_lint.py","tech_capability.py","tech_capability_lint.py","tech_licensing.py","data/tech_capability.json","data/tech_hardware.json","data/cards.json","data/clients.json","data/committee.json","data/companies.json","data/competitors.json","data/directory.json","data/config.json","data/difficulty.json","data/events_en.json","data/events.json","data/fab_history.json","data/litho.json","data/market_history.json","data/market.json","data/order_battles.json","data/suppliers.json","data/tech_nodes.json","data/tech_tree.json"];
+const FILES = ["__init__.py","action_checks.py","action_error_lint.py","data/action_errors.json","card_data_lint.py","competitors.py","engine.py","events.py","finance.py","i18n.py","market.py","models.py","negotiation.py","save.py","techtree.py","traits.py","webapi.py","t5_data_lint.py","tech_hardware_lint.py","tech_capability.py","tech_capability_lint.py","tech_licensing.py","data/tech_capability.json","data/tech_hardware.json","data/cards.json","data/clients.json","data/committee.json","data/companies.json","data/competitors.json","data/directory.json","data/config.json","data/difficulty.json","data/events_en.json","data/events.json","data/fab_history.json","data/litho.json","data/market_history.json","data/market.json","data/order_battles.json","data/suppliers.json","data/tech_nodes.json","data/tech_tree.json","finance_negotiation.py","finance_negotiation_lint.py","data/finance_cards.json"];
 const AUTOSAVE = "chipwar.autosave.v1";
 let api = null, S = null, busy = false;
 let DIRECTORY = [], DIRECTORY_FILTER = "all";
@@ -1215,7 +1215,10 @@ function render() {
       <dt>${T("股權募資", "Equity financing")}${helpBtn("equity")}</dt><dd>${offerNote}</dd>
     </dl>
     <div class="row"><label for="fin-amt">${T("金額", "Amount")}</label>${helpBtn("amount")}<input type="number" id="fin-amt" min="1" step="10" value="50"> ${T("億", "NT$100M")}
-      <button id="btn-loan">${T("銀行借款", "Bank Loan")}</button><button id="btn-bond" ${c.listed ? "" : "disabled"}>${T("發行公司債", "Issue Bonds")}</button></div>
+      ${f.negotiation && f.negotiation.enabled
+        ? `<button id="btn-loan" title="${T("委任財務團隊：市場標準條件，手續費", "Delegate to the finance team: market terms, fee")} ${f.negotiation.delegate_fee_pct}%">${T("委任借款（市場條件）", "Delegate Loan (market terms)")}</button><button id="btn-fin-negotiate" class="primary" ${f.negotiation.tried_this_quarter || f.negotiation.cooldown_quarters ? "disabled" : ""}>${T("親自談判", "Negotiate in person")}</button>`
+        : `<button id="btn-loan">${T("銀行借款", "Bank Loan")}</button>`}<button id="btn-bond" ${c.listed ? "" : "disabled"}>${T("發行公司債", "Issue Bonds")}</button></div>
+    ${f.negotiation && f.negotiation.enabled && (f.negotiation.tried_this_quarter || f.negotiation.cooldown_quarters) ? `<p class="muted small">${f.negotiation.cooldown_quarters ? T(`銀行暫不受理，還需 ${f.negotiation.cooldown_quarters} 季。可改用「委任」？冷卻期間也不受理。`, `The bank is not taking applications for ${f.negotiation.cooldown_quarters} more quarter(s).`) : T("本季已談判過；仍可委任借款。", "Already negotiated this quarter; you can still delegate.")}</p>` : ""}
     <div class="row"><label for="fin-pct">${T("釋股", "Equity offered")}</label>${helpBtn("pct")}<input type="number" id="fin-pct" min="1" max="${Math.round((c.listed ? f.secondary_max : f.ipo_max) * 100)}" step="1" value="${c.listed ? 10 : 20}"> %
       <button id="btn-offer">${offerLabel}</button></div>
     ${f.loans.length ? `<div class="scroll"><table><thead><tr><th>${T("種類", "Type")}${helpBtn("loans")}</th><th class="n">${T("餘額", "Balance")}</th><th class="n">${T("利率", "Rate")}</th><th class="n">${T("剩餘季", "Quarters Left")}</th></tr></thead><tbody>${
@@ -1240,6 +1243,7 @@ function render() {
   else if ($("dialog").dataset.kind === "event") closeModal();
   renderDirectory();
   renderMeetingScreen();
+  renderFinScreen();
 }
 
 function gauge(label, value, frac, cls = "", title = "", valueId = "") {
@@ -1320,6 +1324,44 @@ function renderMeetingScreen() {
   root.innerHTML = `<section class="meeting-panel"><div class="meeting-head"><div><small class="muted">${esc(m.date)} · ${T("年度產能分配會議","Annual Capacity Allocation")}</small><h2 id="meeting-title">${T("客戶委員談判","Customer Committee Negotiation")}</h2><b>${esc(m.client)} · ${esc(m.node)}</b></div><div class="num">${T("回合","Round")} ${m.round}/${m.rounds} · ${T("委員","Committee")} ${m.current+1}/${m.member_count}<br>${T("談判點數","Action Points")} <b>${m.ap}/${m.ap_per_round}</b></div></div>
   <div class="meeting-committee">${committee}</div><div class="meeting-columns"><div><h3>${T("客戶評估權重","Customer Evaluation Weights")}</h3>${weightRows}<div class="meeting-support"><b>${T("我方支持度","Our Support")}</b><span class="meeting-track"><i style="width:${Math.max(0,Math.min(100,m.support))}%"></i></span><b class="num">${Math.round(m.support)}%</b></div><h3>${T("手牌","Your Hand")}</h3><div class="meeting-hand">${hand || `<p class="muted">${T("手牌已用完，請結束回合。","No cards left. End the round.")}</p>`}</div></div><aside><h3>${T("談判紀錄","Negotiation Log")}</h3><div class="meeting-log" aria-live="polite">${plays}</div><p class="muted">${T("現金","Cash")}: ${fmt(m.cash,1)} ${T("億","NT$100M")} · ${T("對手","Rival")}: ${esc(m.rival_id || "—")}</p></aside></div>
   <div class="meeting-actions"><button data-meeting-delegate>${T("委任幕僚 / Delegate to staff","Delegate to staff")}</button><button class="primary" data-meeting-end>${T("結束回合，對手出牌","End Round · Rival Plays")}</button></div></section>`;
+}
+
+// T19 F3: bank-loan negotiation screen (reuses the meeting overlay container and styles)
+function finToast(res) {
+  if (!res || res.amount === undefined) { toast(T("對手已回應，進入下一回合。", "The bank responded; next round begins.")); return; }
+  if (res.refused) { SFX.play("bad"); toast(T("銀行拒絕了貸款申請。", "The bank refused the loan."), true); return; }
+  toast(T(`借款成功：${fmt(res.amount, 1)} 億，年利率 ${pct(res.rate, 2)}，費用 ${fmt(res.fee, 2)} 億。`, `Loan granted: ${fmt(res.amount, 1)} at ${pct(res.rate, 2)}, fees ${fmt(res.fee, 2)}.`));
+}
+function renderFinScreen() {
+  const root = $("meeting-screen");
+  if (!root || S.meeting_active) return;
+  const n = S.finance && S.finance.negotiation && S.finance.negotiation.active;
+  if (!n || S.pending_event || S.game_over) { if (!S.meeting_active) { root.hidden = true; root.innerHTML = ""; } return; }
+  const L = { repayment: T("還款能力", "Repayment"), collateral: T("擔保品", "Collateral"), outlook: T("業務前景", "Outlook"),
+              trust: T("信任", "Trust"), transparency: T("資訊透明", "Transparency"), price: T("利率競爭力", "Rate competitiveness") };
+  const cur = n.members[n.current];
+  const weightRows = Object.entries(cur.weights).map(([k, v]) => `<div class="meeting-weight"><span>${L[k] || esc(k)}</span><span class="meeting-weight-track"><i style="width:${Math.max(0, Math.min(100, v))}%"></i></span><b class="num">${v}%</b></div>`).join("");
+  const committee = n.members.map((x, i) => `<div class="meeting-member ${i === n.current ? "current" : ""} ${x.done ? "done" : ""}"><b>${esc(x.name)}</b><div class="meeting-track"><i style="width:${Math.max(0, Math.min(100, x.support))}%"></i></div><small>${Math.round(x.support)}% · ${x.done ? T("完成", "Done") : i === n.current ? T("談判中", "Negotiating") : T("待談", "Waiting")} · ${x.persona === "conservative" ? T("保守", "Conservative") : T("積極", "Aggressive")}</small></div>`).join("");
+  const hand = n.hand.map(card => {
+    const name = S.lang === "en" ? card.name_en : card.name_zh;
+    const effects = card.effects.map(e => `${L[e.criterion] || e.criterion} ${e.value > 0 ? "+" : ""}${e.value}`).join(" · ");
+    const cost = card.cost && card.cost.cash_pct_of_amount ? `${card.cost.cash_pct_of_amount}% ${T("融資額費用", "of the amount as a fee")} (${fmt(n.amount * card.cost.cash_pct_of_amount / 100, 2)})` : T("無額外成本", "No extra cost");
+    const can = card.ap <= n.ap;
+    return `<button class="meeting-card" data-fin-card="${esc(card.id)}" ${can ? "" : "disabled"}><strong>${esc(name)}</strong><small>${T("談判點數", "AP")} ${card.ap}${card.special === "defer" ? " · " + T("本回合結束、下回合 +1 點", "ends the round, +1 AP next round") : ""}</small><span>${esc(effects)}</span><small>${esc(cost)}</small>${can ? "" : `<small class="reason">${T("行動點不足", "Not enough action points")}</small>`}</button>`;
+  }).join("");
+  const log = cur.plays.length ? cur.plays.map(p => { const cd = (n.hand.concat([]).find(c => c.id === p.card)); return `<div class="meeting-log-row"><b>${p.side === "player" ? T("我方", "You") : T("銀行", "Bank")}</b> · R${p.round} · ${esc(p.card.replace(/^fin_/, "").replace(/_/g, " "))}</div>`; }).join("") : `<small class="muted">${T("尚未出牌", "No cards played yet")}</small>`;
+  const t = n.terms, s = n.standard, better = t.rate < s.rate - 1e-9, worse = t.rate > s.rate + 1e-9;
+  const diff = n.support - n.baseline;
+  const termsHtml = `<div class="fin-terms"><table><thead><tr><th></th><th class="n">${T("委任（市場）", "Delegate (market)")}</th><th class="n">${T("目前談判", "Current negotiation")}</th></tr></thead><tbody>
+    <tr><td>${T("金額", "Amount")}</td><td class="n">${fmt(s.amount, 1)}</td><td class="n">${t.refused ? "—" : fmt(t.amount, 1)}</td></tr>
+    <tr><td>${T("年利率", "Annual rate")}</td><td class="n">${pct(s.rate, 2)}</td><td class="n ${better ? "good" : worse ? "bad" : ""}">${t.refused ? "—" : pct(t.rate, 2)}</td></tr>
+    <tr><td>${T("手續費與費用", "Fees")}</td><td class="n">${fmt(s.fee, 2)}</td><td class="n">${t.refused ? "—" : fmt(t.fee, 2)}</td></tr>
+    <tr><td>${T("期數", "Term")}</td><td class="n">${s.term} ${T("季", "q")}</td><td class="n">${t.refused ? "—" : t.term + " " + T("季", "q")}</td></tr></tbody></table>
+    <p class="${t.refused ? "bad" : "muted"} small" role="status">${t.refused ? T("⚠ 支持度低於門檻，銀行會拒絕貸款（冷卻 2 季、信任下降）。", "⚠ Support is below the threshold: the bank would refuse (cooldown and a trust hit).") : T(`支持度比委任基準 ${diff >= 0 ? "高" : "低"} ${Math.abs(diff).toFixed(1)} 點：${better ? "條件比市場好" : worse ? "條件比市場差" : "與市場相同"}。`, `Support is ${Math.abs(diff).toFixed(1)} points ${diff >= 0 ? "above" : "below"} the delegate baseline: ${better ? "better than market" : worse ? "worse than market" : "same as market"}.`)}</p></div>`;
+  root.hidden = false;
+  root.innerHTML = `<section class="meeting-panel"><div class="meeting-head"><div><small class="muted">${esc(S.date)} · ${T("銀行融資談判", "Bank Loan Negotiation")}</small><h2 id="meeting-title">${T("授信委員會談判", "Credit Committee Negotiation")}</h2><b>${T("申請金額", "Requested")} ${fmt(n.amount, 1)} ${T("億", "NT$100M")}</b></div><div class="num">${T("回合", "Round")} ${n.round}/${n.rounds} · ${T("委員", "Member")} ${n.current + 1}/${n.members.length}<br>${T("談判點數", "Action Points")} <b>${n.ap}</b></div></div>
+  <div class="meeting-committee">${committee}</div><div class="meeting-columns"><div><h3>${T("委員評估權重", "Committee Weights")}</h3>${weightRows}<div class="meeting-support"><b>${T("整體支持度", "Overall support")}</b><span class="meeting-track"><i style="width:${Math.max(0, Math.min(100, n.support))}%"></i></span><b class="num">${Math.round(n.support)}%</b></div><h3>${T("手牌", "Your Hand")}</h3><div class="meeting-hand">${hand || `<p class="muted">${T("手牌已用完，請結束回合。", "No cards left. End the round.")}</p>`}</div></div><aside><h3>${T("條件預覽", "Terms Preview")}</h3>${termsHtml}<h3>${T("談判紀錄", "Log")}</h3><div class="meeting-log" aria-live="polite">${log}</div><p class="muted">${T("現金", "Cash")}: ${fmt(S.company.cash, 1)} ${T("億", "NT$100M")}</p></aside></div>
+  <div class="meeting-actions"><button data-fin-delegate>${T("改為委任（市場條件）", "Switch to delegate (market terms)")}</button><button data-fin-auto>${T("幕僚代打到結束", "Staff plays it out")}</button><button class="primary" data-fin-end>${T("結束回合，銀行回應", "End Round · Bank Responds")}</button></div></section>`;
 }
 
 function battle() {
@@ -1750,7 +1792,8 @@ document.addEventListener("click", async ev => {
   if (t.id === "btn-motion") { FX.beginBatch(); const mode = FX.cycleMode(); document.body.dataset.motion = FX.effectiveMode; FX.refreshControl(); toast(mode === "on" ? T("動畫已開啟", "Animations on") : mode === "reduced" ? T("動畫已簡化", "Reduced animations") : T("動畫已關閉；音效仍獨立運作", "Animations off; sound remains independent")); SFX.play("click"); return; }
   if (t.id === "btn-mute") { SFX.toggle(); $("btn-mute").textContent = SFX.muted ? "🔇" : "🔊"; SFX.play("click"); return; }
   const isAction = ["btn-next", "btn-acceptall", "btn-rd", "btn-build", "btn-loan", "btn-bond", "btn-offer"].includes(t.id)
-    || t.dataset.accept !== undefined || t.dataset.acceptConfirm !== undefined || t.dataset.decline !== undefined || t.dataset.choice !== undefined || t.dataset.meetingCard !== undefined || t.dataset.meetingEnd !== undefined || t.dataset.meetingDelegate !== undefined;
+    || t.dataset.accept !== undefined || t.dataset.acceptConfirm !== undefined || t.dataset.decline !== undefined || t.dataset.choice !== undefined || t.dataset.meetingCard !== undefined || t.dataset.meetingEnd !== undefined || t.dataset.meetingDelegate !== undefined
+    || t.id === "btn-fin-negotiate" || t.dataset.finCard !== undefined || t.dataset.finEnd !== undefined || t.dataset.finAuto !== undefined || t.dataset.finDelegate !== undefined;
   if (!isAction) SFX.play("click");
   if (t.id === "btn-next") { const r = run("next", "next_quarter"); if (r && r.ok) toast(T(`${S.date} 開始。`, `${S.date} started.`)); }
   else if (t.id === "btn-acceptall") { const r = run("acceptall", "accept_all"); if (r && r.ok) toast(T(`接下 ${r.result} 張訂單。`, `Accepted ${r.result} contracts.`)); }
@@ -1772,6 +1815,11 @@ document.addEventListener("click", async ev => {
   else if (t.id === "btn-loan") { const r = run("loan", "loan", num("fin-amt")); if (r && r.ok) toast(T("已借款。", "Loan received.")); }
   else if (t.id === "btn-bond") { const r = run("bond", "bond", num("fin-amt")); if (r && r.ok) toast(T("公司債發行完成。", "Bonds issued.")); }
   else if (t.id === "btn-offer") { const r = run("offering", "offering", num("fin-pct")); if (r && r.ok) toast(T(`募得 ${fmt(r.result)} 億。`, `Raised ${fmt(r.result)} hundred million.`)); }
+  else if (t.id === "btn-fin-negotiate") { const r = run("fin-start", "fin_start", "bank_loan", num("fin-amt")); if (r && r.ok) toast(T("融資談判開始。", "Financing negotiation started.")); }
+  else if (t.dataset.finCard !== undefined) { const r = run("card", "fin_play", t.dataset.finCard); if (r && r.ok) toast(T("已打出談判卡。", "Card played.")); }
+  else if (t.dataset.finEnd !== undefined) { const r = run("meeting-end", "fin_end_round"); if (r && r.ok) finToast(r.result); }
+  else if (t.dataset.finAuto !== undefined) { const r = run("meeting-delegate", "fin_auto"); if (r && r.ok) finToast(r.result); }
+  else if (t.dataset.finDelegate !== undefined) { const amt = S.finance.negotiation.active.amount; const a = act("fin_abandon"); if (a && a.ok) { const r = run("loan", "fin_delegate", "bank_loan", amt); if (r && r.ok) finToast(r.result); } }
   else if (t.dataset.meetingCard !== undefined) { const r = run("card", "play_card", t.dataset.meetingCard); if (r && r.ok) toast(T("已打出談判卡。","Card played.")); }
   else if (t.dataset.meetingEnd !== undefined) { const r = run("meeting-end", "end_round"); if (r && r.ok) toast(r.result ? T("年度會議完成，配額已生效。","Meeting complete; allocations are active.") : T("對手已回應，進入下一回合。","Rival responded; next round begins.")); }
   else if (t.dataset.meetingDelegate !== undefined) { const r = run("meeting-delegate", "auto_meeting"); if (r && r.ok) toast(T("幕僚已完成年度談判。","Staff completed the annual negotiation.")); }

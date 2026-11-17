@@ -398,5 +398,101 @@
     "label_en": "Cash covers the licence fee",
     "hint_zh": "先借款、募資或等現金累積。",
     "hint_en": "Borrow, raise equity or wait for cash to build up."
+  },
+  "fin_disabled": {
+    "zh": "融資談判功能未開啟",
+    "en": "Financing negotiation is not enabled.",
+    "label_zh": "融資談判已開啟",
+    "label_en": "Negotiation enabled",
+    "hint_zh": "在設定檔開啟 finance_negotiation.enabled。",
+    "hint_en": "Enable finance_negotiation.enabled in the config."
+  },
+  "fin_kind": {
+    "zh": "目前只支援銀行借款談判",
+    "en": "Only bank-loan negotiation is available for now.",
+    "label_zh": "融資種類支援談判",
+    "label_en": "Financing kind supported",
+    "hint_zh": "公司債與 IPO 之後開放。",
+    "hint_en": "Bonds and IPO come later."
+  },
+  "fin_active": {
+    "zh": "目前沒有進行中的融資談判",
+    "en": "There is no negotiation in progress.",
+    "label_zh": "有進行中的談判",
+    "label_en": "A negotiation is in progress",
+    "hint_zh": "先開始一場融資談判。",
+    "hint_en": "Start a financing negotiation first."
+  },
+  "fin_busy": {
+    "zh": "已有一場融資談判進行中",
+    "en": "A financing negotiation is already in progress.",
+    "label_zh": "沒有進行中的談判",
+    "label_en": "No negotiation in progress",
+    "hint_zh": "先完成或放棄目前的談判。",
+    "hint_en": "Finish or abandon the current one first."
+  },
+  "fin_meeting": {
+    "zh": "請先完成產能分配會議",
+    "en": "Finish the capacity-allocation meeting first.",
+    "label_zh": "沒有進行中的會議",
+    "label_en": "No meeting in progress",
+    "hint_zh": "先處理年度會議。",
+    "hint_en": "Handle the annual meeting first."
+  },
+  "fin_attempt": {
+    "zh": "本季已經談判過了，請下季再來",
+    "en": "You already negotiated this quarter.",
+    "label_zh": "本季尚未談判",
+    "label_en": "No negotiation yet this quarter",
+    "hint_zh": "每季最多談判 {limit} 次；也可以改用「委任」。",
+    "hint_en": "At most {limit} per quarter; you can still delegate."
+  },
+  "fin_cooldown": {
+    "zh": "銀行暫不受理，還需等 {quarters} 季",
+    "en": "The bank will not take your application for {quarters} more quarter(s).",
+    "label_zh": "不在冷卻期",
+    "label_en": "Not in cooldown",
+    "hint_zh": "上次談判被拒，冷卻期結束後再來。",
+    "hint_en": "Your last attempt was refused; wait for the cooldown."
+  },
+  "fin_card_missing": {
+    "zh": "找不到卡牌：{card}",
+    "en": "Unknown card: {card}.",
+    "label_zh": "卡牌存在",
+    "label_en": "Card exists",
+    "hint_zh": "請從手牌選擇。",
+    "hint_en": "Pick a card from your hand."
+  },
+  "fin_card_hand": {
+    "zh": "這張牌不在手牌中",
+    "en": "That card is not in your hand.",
+    "label_zh": "卡牌在手牌中",
+    "label_en": "Card is in hand",
+    "hint_zh": "請選擇手牌。",
+    "hint_en": "Pick a card in hand."
+  },
+  "fin_card_side": {
+    "zh": "只能出自己的牌",
+    "en": "You can only play your own cards.",
+    "label_zh": "是玩家卡",
+    "label_en": "Player card",
+    "hint_zh": "請選擇你的手牌。",
+    "hint_en": "Pick one of your cards."
+  },
+  "fin_card_ap": {
+    "zh": "行動點不足：需要 {required}，剩 {current}",
+    "en": "Not enough action points: needs {required}, {current} left.",
+    "label_zh": "行動點足夠",
+    "label_en": "Enough action points",
+    "hint_zh": "結束回合或換一張較便宜的牌。",
+    "hint_en": "End the round or play a cheaper card."
+  },
+  "fin_card_cash": {
+    "zh": "現金不足以支付顧問費 {cost} 億",
+    "en": "Not enough cash for the fee of {cost}.",
+    "label_zh": "現金足以支付費用",
+    "label_en": "Cash covers the fee",
+    "hint_zh": "先增加現金，或換一張牌。",
+    "hint_en": "Raise cash or pick another card."
   }
 }
