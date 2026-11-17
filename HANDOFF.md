@@ -4,8 +4,8 @@
 >
 > **Language:** Communicate with the user in Traditional Chinese unless they request otherwise. Keep code, identifiers, and commit messages in English.
 >
-> **Last updated:** 2026-11-16 (Asia/Taipei)
-> **Active branch:** `design/beos-first-intelligence-dossier` (BeOS-first visual direction / T2b design PR)
+> **Last updated:** 2026-11-17 (Asia/Taipei)
+> **Active branch:** `main` (PR #57 merged; no active T2b implementation branch)
 > **Repository:** `siegfydj/chipwar2026` (PRIVATE)
 > **Default branch:** `main`
 
@@ -225,7 +225,7 @@ See `docs/handoff/NEXT_TASKS.md` (Claude Lead inventory, 2026-11-10): T1 Gemini-
 
 ## 9. Current one-line status
 
-**Cloudflare production is live at https://chipwar2026.pages.dev. Fixed R&D time Phase B is shelved by PR-006 Option C; PR #47 is closed unmerged with its branch retained. T17 B2a PR #50 has merged after review (merge commit `b45821e`). T20 Phase A PR #56 remains Open/Draft on `feature/t20-phase-a-engine-contract`, head `8bb404a`; GitHub Actions run [#43814290197](https://github.com/siegfydj/chipwar2026/actions/runs/43814290197) completed successfully. The T20 PR remains unmerged and awaits Claude's independent re-review. Current visual planning is on `design/beos-first-intelligence-dossier`; see `docs/design/BEOS_VISUAL_DIRECTION.md`.**
+**Cloudflare production is live at https://chipwar2026.pages.dev. Fixed R&D time Phase B is shelved by PR-006 Option C; PR #47 is closed unmerged with its branch retained. T17 B2a PR #50 has merged (merge commit `b45821e`). T20 Phase A PR #56 remains Open on `feature/t20-phase-a-engine-contract`, head `eb1c522`; GitHub currently reports `draft=false` although its title/body still identify it as a validation draft. Latest Actions run [#43880483627](https://github.com/siegfydj/chipwar2026/actions/runs/43880483627) completed successfully. PR #56 belongs to the other execution account; do not modify it. BeOS-first/T2b design PR #57 merged at `79b295b`; its CI run [#43821085960](https://github.com/siegfydj/chipwar2026/actions/runs/43821085960) completed successfully. T2b implementation Phase A has not started. The retrospective review and required follow-ups are recorded in `docs/handoff/reviews/PR57_REVIEW_2026-11-17.md`.**
 
 
 ## 8e. T17 B2a soft technology capability (2026-11-15)
