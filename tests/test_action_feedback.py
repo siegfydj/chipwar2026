@@ -180,10 +180,16 @@ def test_bad_save_is_structured_failure_and_preflight_agrees(name):
     text = _bad_saves()[name]
     w.new_game(3, "zh", "normal", "umc")
     before = snapshot()
+    previous_g = w.G
+    previous_report, previous_meeting = {"sentinel": 3}, {"sentinel": 4}
+    w.LAST_REPORT, w.LAST_MEETING = previous_report, previous_meeting
     pre = unpack(w.preflight("load", {"text": text}))
+    assert snapshot() == before
     actual = unpack(w.load_json(text))
     assert pre["ok"] == actual["ok"] is False
-    assert actual["error_code"] in {"save_format", "save_version", "save_data"}
+    assert w.G is previous_g
+    assert w.LAST_REPORT is previous_report and w.LAST_MEETING is previous_meeting
+    assert actual["error_code"] in {"save_format", "save_version", "save_invalid"}
     assert actual["error"]
     assert actual["state"] is not None            # the current game is still there
     assert snapshot() == before                    # failed load never touches the game
@@ -213,3 +219,29 @@ def test_accept_all_without_safe_offers_is_an_error_and_preflight_agrees():
     actual = unpack(w.accept_all())
     assert pre["ok"] is False and actual["ok"] is False
     assert actual["error_code"] == "accept_all_empty"
+
+
+@pytest.mark.parametrize("language", ("zh", "en"))
+def test_bad_load_localized_and_error_params(language):
+    w.new_game(8, language)
+    before = snapshot()
+    old_game, old_report, old_meeting = w.G, w.LAST_REPORT, w.LAST_MEETING
+    result = unpack(w.load_json('{"version":999}'))
+    assert not result["ok"]
+    assert result["error_code"] == "save_version"
+    assert "reason" in result["error_params"]
+    assert result["error"]
+    assert w.G is old_game and snapshot() == before
+    assert w.LAST_REPORT is old_report and w.LAST_MEETING is old_meeting
+
+
+@pytest.mark.parametrize("key", ("company", "lang", "difficulty", "battle"))
+def test_single_missing_optional_load_field_still_succeeds(key):
+    good = _good_save()
+    good.pop(key)
+    raw = json.dumps(good)
+    w.new_game(9, "zh")
+    initial = snapshot()
+    assert unpack(w.preflight("load", {"text": raw}))["ok"]
+    assert snapshot() == initial
+    assert unpack(w.load_json(raw))["ok"]

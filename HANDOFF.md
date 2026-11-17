@@ -4,8 +4,8 @@
 >
 > **Language:** Communicate with the user in Traditional Chinese unless they request otherwise. Keep code, identifiers, and commit messages in English.
 >
-> **Last updated:** 2026-11-15 (Asia/Taipei)
-> **Active branch:** `feature/t17-phase-b2a-tech-capability` (T17 B2a Draft PR #50)
+> **Last updated:** 2026-11-16 (Asia/Taipei)
+> **Active branch:** `design/beos-first-intelligence-dossier` (BeOS-first visual direction / T2b design PR)
 > **Repository:** `siegfydj/chipwar2026` (PRIVATE)
 > **Default branch:** `main`
 
@@ -59,6 +59,8 @@ The active game engine is the root module `chipwar/engine.py`.
 - In particular, UMC 2018 and GlobalFoundries 2018 leading-edge R&D decision branches remain pending the user's manual playtest. Do not silently choose or rebalance them.
 - Avoid unrelated refactors during deployment work.
 - Keep the game build reproducible and testable.
+- **Global UI visual direction (owner decision 2026-11-16): BeOS-first.** Use BeOS's responsive, lightweight workstation spirit: clear windows, yellow active tabs, matte grey surfaces, Tracker-like browsing and Deskbar-like navigation. NeXTSTEP is not a co-equal visual direction. Avoid generic SaaS dashboards, cyberpunk/neon, glassmorphism and militaristic HUDs. All assets must be original. See `docs/design/BEOS_VISUAL_DIRECTION.md`.
+- **Company directory follow-up (T2b):** the directory list is an identity/navigation index (logo + company name only); deeper facts belong in a company dossier and are progressively disclosed by intelligence level. Do not start final logo art until company data and display names are finalized.
 - The user prefers autonomous continuation; proceed with reversible, low-risk work. Stop and ask only when an external account authorization, payment, public exposure, irreversible action, or a genuine product decision is required.
 
 ### 2a. Acceptance stop rule (owner rule, applies to every agent and every phase)
@@ -223,14 +225,14 @@ See `docs/handoff/NEXT_TASKS.md` (Claude Lead inventory, 2026-11-10): T1 Gemini-
 
 ## 9. Current one-line status
 
-**Cloudflare production is live at https://chipwar2026.pages.dev. Fixed R&D time Phase B is shelved by PR-006 Option C; PR #47 is closed unmerged with its branch retained. T17 B2a is in Draft PR #50, with the feature validation run #43686549488 green; it remains unmerged and awaits Claude review.**
+**Cloudflare production is live at https://chipwar2026.pages.dev. Fixed R&D time Phase B is shelved by PR-006 Option C; PR #47 is closed unmerged with its branch retained. T17 B2a PR #50 has merged after review (merge commit `b45821e`). T20 Phase A PR #56 remains Open/Draft on `feature/t20-phase-a-engine-contract`, head `8bb404a`; GitHub Actions run [#43814290197](https://github.com/siegfydj/chipwar2026/actions/runs/43814290197) completed successfully. The T20 PR remains unmerged and awaits Claude's independent re-review. Current visual planning is on `design/beos-first-intelligence-dossier`; see `docs/design/BEOS_VISUAL_DIRECTION.md`.**
 
 
 ## 8e. T17 B2a soft technology capability (2026-11-15)
 
 - Owner decision PR-006 Option C: fixed R&D time is shelved; PR #47 was closed unmerged and its branch retained. B2a is independent of that work.
 - Active branch: `feature/t17-phase-b2a-tech-capability`; based on main at task start. Main's later PR #49 changes were documentation-only and are synced into this branch.
-- PR #50: https://github.com/siegfydj/chipwar2026/pull/50 — Draft, open, not merged. Keep Draft for Claude review; do not merge.
+- PR #50: https://github.com/siegfydj/chipwar2026/pull/50 — merged after Claude review; merge commit `b45821ec71d24901719e34d5293bedcd035d5e61`. T17 B2a is part of main.
 - Scope: five domains (`litho`, `process`, `yield_ops`, `design`, `packaging`); grants from completed technologies plus capped operating experience; formula lint; read-only web API; revealed-tech capability rows; five-domain historical-reference curves; bilingual responsive UI and FX/SFX threshold-crossing feedback.
 - Config: `tech_capability.enabled=true`, `hard=false`, `threshold_fraction=0.7`, `point_unit_cash=10`, operating experience `0.25` points per operational fab per quarter, capped at `20` per domain. The experience rate/cap are new display-only parameters; no research blocking and no balance values were changed.
 - Incoming draft reconciliation: all 48 grant maps match the draft; 31 required-threshold rows were regenerated from TECH_CAPABILITY.md §4's `round(0.7 × R_d(game_year − 1))` formula so the data and linter agree. The linter recomputes from `tech_tree.json`, `tech_nodes.json`, `tech_hardware.json`, and config; it checks exact grant/requirement matches and requirements not exceeding the historical reference.
