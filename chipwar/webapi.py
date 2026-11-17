@@ -14,6 +14,7 @@ from . import finance
 from . import i18n
 from . import save
 from . import action_checks
+from . import card_rules as cr
 from . import finance_negotiation as fn
 from . import tech_licensing as tl
 from . import tech_capability as capability_calc
@@ -453,6 +454,8 @@ def meeting_state() -> str:
                 "id": card_id,
                 "name": card.get("name_en", card_id) if G.lang == "en" else card.get("name_zh", card_id),
                 "category": card.get("category", ""),
+                "stance": card.get("stance"),
+                "rules": cr.preview(G, member.get("plays", []), "player", card, all_cards),
                 "ap": card.get("ap", 0),
                 "effects": card.get("effects", []),
                 "cost": cost,

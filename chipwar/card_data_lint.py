@@ -36,6 +36,8 @@ def lint_cards(cards, tech_ids, rival_ids):
             errors.append(f"card {cid}: invalid side")
         if c.get("category") not in CATEGORIES:
             errors.append(f"card {cid}: invalid category")
+        if c.get("stance") not in ("DATA", "TRUST", "TERMS"):
+            errors.append(f"card {cid}: stance must be DATA, TRUST or TERMS (T21)")
         if c.get("ap") not in (1, 2, 3):
             errors.append(f"card {cid}: ap must be 1..3")
         if c.get("confidence") not in CONFIDENCE:
