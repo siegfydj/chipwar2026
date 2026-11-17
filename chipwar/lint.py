@@ -439,7 +439,33 @@ def main(argv=None):
         print("ERROR", "[T17 tech capability]", error)
     print(f"T17 tech capability: {len(capability_errors)} errors")
     errors += capability_errors
+    licensing_errors = _lint_tech_licensing(json.loads((data / "config.json").read_text(encoding="utf-8")).get("tech_licensing", {}))
+    for error in licensing_errors:
+        print("ERROR", "[T18 tech licensing]", error)
+    print(f"T18 tech licensing: {len(licensing_errors)} errors")
+    errors += licensing_errors
     return 1 if errors else 0
+
+
+def _lint_tech_licensing(s: dict) -> list:
+    out = []
+    try:
+        if not (0 < float(s["floor"]) <= float(s["base_multiplier"]) <= float(s["cap"])):
+            out.append("need 0 < floor <= base_multiplier <= cap")
+        if float(s["floor"]) < 1.0:
+            out.append("floor below 1.0 would make licensing cheaper than research")
+        if not (0 <= float(s["capability_fraction"]) <= 1):
+            out.append("capability_fraction must be between 0 and 1")
+        if int(s["max_per_quarter"]) < 1:
+            out.append("max_per_quarter must be >= 1")
+        for key in ("per_extra_rival", "per_year_age", "bot_cash_fraction"):
+            if float(s[key]) < 0:
+                out.append(f"{key} must be >= 0")
+        if not isinstance(s.get("kinds"), list) or not s["kinds"]:
+            out.append("kinds must be a non-empty list")
+    except (KeyError, TypeError, ValueError) as e:
+        out.append(f"tech_licensing config invalid: {e!r}")
+    return out
 
 
 if __name__ == "__main__":

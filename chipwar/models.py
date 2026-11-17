@@ -99,6 +99,7 @@ class Company:
     share_price: float = 0.0
     last_offering_t: Optional[int] = None
     tech_capability_experience: Dict[str, float] = field(default_factory=dict)
+    licensed: Dict[str, dict] = field(default_factory=dict)   # T18: tech_id -> {from, t, price, multiplier}
 
     @property
     def debt(self) -> float:

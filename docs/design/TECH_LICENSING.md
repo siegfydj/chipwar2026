@@ -54,3 +54,13 @@
 - **授權不縮短設備交期**：硬體（階段 C）獨立於授權。
 
 仍留給 T13 的事：讓玩家把自己的科技授權給對手收費。
+
+## 9. 實作備註（2026-11-17，Claude）
+
+- 程式：`chipwar/tech_licensing.py`（判定、倍率、價格、狀態投影）、`SemiconductorEngine.license_tech`、`action_checks` 的 `license_core`（八個錯誤碼 `license_*`，預檢與動作共用）、`webapi.license_tech`、科技卡「技術授權」區塊、競爭型機器人 `_license`。
+- 年齡用小數年（季為單位）；授權金在當季損益歸入「研發」一行。
+- 「對手完成」沿用 `Rival.reached`（含事件造成的 `lag_offset`），且對手必須在場（`enter_year ≤ 年 ≤ exit_year`）。
+- 同盟／敵對倍率（`relation`）已寫入設定，待 T13 有關係資料後才生效。
+- 技術力：`tech_capability.snapshot` 對授權技術只計 `capability_fraction`。
+- 平衡：配對 50 局顯示規格初值（2.0／下限 1.3）讓聯電失敗率 36%→16%（−20pp，超過 ±10pp），依 §7 只調高倍率：起點 2.5、下限 2.0、上限 3.0，聯電變 30%（−6pp），其餘七家 ±0pp，台積電 8%、28nm 2012、7nm 2018。
+- 存檔 v6：`player.licensed = {tech_id: {from, t, price, multiplier}}`。

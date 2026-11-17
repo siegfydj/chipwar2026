@@ -121,6 +121,31 @@ def _core(g, action, args):
             check(g, "research_amount", 0 < amount <= co.cash + 1e-9, amount, co.cash, "億",
                   {"available": f"{co.cash:.1f}"}),
         ]
+    if action == "license_core":
+        from . import tech_licensing as tl
+        tid = args.get("tech_id")
+        s = tl.settings(g)
+        known = tid in g.techs.techs
+        kind = g.techs.techs[tid]["kind"] if known else None
+        rivals = tl.rivals_with(g, tid) if known else []
+        missing = ([r for r in g.techs.techs[tid].get("requires", []) if r not in co.researched]
+                   if known else [])
+        quota = int(s["max_per_quarter"])
+        used = tl.licensed_this_quarter(g)
+        cost = tl.price(g, tid) if known and rivals else None
+        return [
+            check(g, "license_disabled", tl.enabled(g), tl.enabled(g), True),
+            check(g, "license_unknown", known, tid, "known", params={"tech": tid}),
+            check(g, "license_kind", kind in s["kinds"], kind, s["kinds"], params={"tech": tid}),
+            check(g, "license_done", known and tid not in co.researched, tid, "not owned",
+                  params={"tech": tid}),
+            check(g, "license_no_rival", bool(rivals), len(rivals), 1, params={"tech": tid}),
+            check(g, "license_prerequisites", known and not missing, tid, "prerequisites done",
+                  params={"missing": "、".join(missing)}),
+            check(g, "license_quarter_limit", used < quota, used, quota, params={"limit": quota}),
+            check(g, "license_cash", cost is not None and cost <= co.cash + 1e-9, co.cash, cost, "億",
+                  {"price": f"{cost:.1f}" if cost is not None else "?", "cash": f"{co.cash:.1f}"}),
+        ]
     if action == "fab_core":
         node = args.get("node") or co.best_node
         known = node in co.unlocked_nodes
@@ -267,6 +292,8 @@ def checks(g, action, args=None):
         return out + (_core(g, core_action, args) if core_action else [])
     if action in ("resolve", "resolve_choice"):
         return _core(g, "event_core", args)
+    if action == "license":
+        return _common(g) + _core(g, "license_core", args)
     if action in ("play_card", "end_round", "auto_meeting"):
         return _meeting(g) + (_core(g, "card_core", args) if action == "play_card" else [])
     if action.endswith("_core"):

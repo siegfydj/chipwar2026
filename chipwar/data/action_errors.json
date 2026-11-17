@@ -334,5 +334,69 @@
     "label_en": "Deliverable offers available",
     "hint_zh": "先完成建廠或等待新訂單。",
     "hint_en": "Build capacity or wait for new offers."
+  },
+  "license_disabled": {
+    "zh": "技術授權功能未開啟",
+    "en": "Technology licensing is not enabled.",
+    "label_zh": "技術授權已開啟",
+    "label_en": "Licensing enabled",
+    "hint_zh": "在設定檔開啟 tech_licensing.enabled。",
+    "hint_en": "Enable tech_licensing.enabled in the config."
+  },
+  "license_unknown": {
+    "zh": "找不到技術：{tech}",
+    "en": "Unknown technology: {tech}.",
+    "label_zh": "技術存在",
+    "label_en": "Technology exists",
+    "hint_zh": "請從科技河道選擇技術。",
+    "hint_en": "Pick a technology from the technology river."
+  },
+  "license_kind": {
+    "zh": "{tech} 這類技術目前不開放授權",
+    "en": "{tech} is not a licensable kind of technology yet.",
+    "label_zh": "技術種類可授權",
+    "label_en": "Licensable kind",
+    "hint_zh": "目前只開放製程節點授權。",
+    "hint_en": "Only process nodes can be licensed for now."
+  },
+  "license_done": {
+    "zh": "你已經擁有 {tech}",
+    "en": "You already own {tech}.",
+    "label_zh": "尚未擁有此技術",
+    "label_en": "Not yet owned",
+    "hint_zh": "已研發或已授權的技術不需再授權。",
+    "hint_en": "A researched or licensed technology needs no licence."
+  },
+  "license_no_rival": {
+    "zh": "還沒有對手完成 {tech}，無法授權",
+    "en": "No rival has completed {tech} yet, so there is nothing to license.",
+    "label_zh": "有對手已完成",
+    "label_en": "A rival has completed it",
+    "hint_zh": "等對手完成後再回來，或自行研發。",
+    "hint_en": "Wait for a rival to finish it, or research it yourself."
+  },
+  "license_prerequisites": {
+    "zh": "尚未滿足前置技術：{missing}",
+    "en": "Prerequisite technologies not completed: {missing}.",
+    "label_zh": "前置技術已具備",
+    "label_en": "Prerequisites completed",
+    "hint_zh": "先完成 {missing}。",
+    "hint_en": "Complete {missing} first."
+  },
+  "license_quarter_limit": {
+    "zh": "本季已授權 {limit} 項技術，請下季再來",
+    "en": "You have already licensed {limit} technology this quarter.",
+    "label_zh": "本季授權額度未用完",
+    "label_en": "Quarterly licence quota available",
+    "hint_zh": "每季最多授權 {limit} 項；按「下一季」後再試。",
+    "hint_en": "At most {limit} per quarter; advance the turn and try again."
+  },
+  "license_cash": {
+    "zh": "授權金 {price} 億，現金不足（{cash} 億）",
+    "en": "The licence costs {price} but you only have {cash}.",
+    "label_zh": "現金足以支付授權金",
+    "label_en": "Cash covers the licence fee",
+    "hint_zh": "先借款、募資或等現金累積。",
+    "hint_en": "Borrow, raise equity or wait for cash to build up."
   }
 }
