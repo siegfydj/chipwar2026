@@ -14,7 +14,8 @@ from typing import Union
 from .engine import SemiconductorEngine
 from .models import Company, Contract, Fab, KeyFigure, Loan, Market, Modifier
 
-VERSION = 5          # v5: capped technology operating-experience points
+VERSION = 6          # v6: T18 licensed technologies (v5: capped operating-experience points)
+SUPPORTED = (1, 2, 3, 4, 5, VERSION)
 RIVAL_STATE = ("node", "lag_offset", "strength", "price_aggr", "history")
 
 
@@ -61,7 +62,7 @@ def to_dict(eng: SemiconductorEngine) -> dict:
 
 
 def from_dict(d: dict) -> SemiconductorEngine:
-    if d.get("version") not in (1, 2, 3, 4, VERSION):
+    if d.get("version") not in SUPPORTED:
         raise ValueError(f"unsupported save version {d.get('version')}")
     eng = SemiconductorEngine(seed=0, lang=d.get("lang", "zh"), difficulty=d.get("difficulty", "normal"),
                               company=d.get("company", "tsmc"))
@@ -78,6 +79,7 @@ def from_dict(d: dict) -> SemiconductorEngine:
         p["researched"] = [t for t in eng.techs.order if t in eng.techs.with_closure(p["unlocked_nodes"])]
     p.setdefault("traits", eng.player.traits)       # saves before traits existed: company defaults
     p.setdefault("tech_capability_experience", {})  # v1-v4: completed-tech grants are rebuilt
+    p.setdefault("licensed", {})                    # v1-v5: nothing was licensed
     eng.player = Company(**p)
     if d["version"] == 1:
         from . import techtree as tt

@@ -87,7 +87,7 @@ T3 資料、P1 引擎與 P2 會議畫面已完成。原 §8 史實劇本戰不�
 **B2a 狀態：** 實作在 [PR #50](https://github.com/siegfydj/chipwar2026/pull/50)，Draft、CI 已於 run #43686549488 通過（155 tests、lint 0 errors、T7 paired 50-seed、TSMC/UMC 各 50-run gap report、web build 與 JS syntax）。PR 保持 Draft 等待 Claude review，不得合併。B2b、BM、B3、B4、B5 均未在本 PR 實作；人物與對手能力依原分期處理。所有平衡驗收以「任何非正常結束」計失敗。
  
 ## T18｜技術授權（對手已完成的科技可用高價立即取得；2026-11-15 擁有者提議，已經五人小組）
-規格：`docs/design/TECH_LICENSING.md`；決議 `docs/design/decisions/PR-006-option-c-and-tech-licensing.md`。與 B2b 同期。 擁有者已確認三項細節（解讀、不加持續權利金、不縮短設備交期），規格定案，可實作；前置：B2a 合併（授權給技術力點數 40%）。
+規格：`docs/design/TECH_LICENSING.md`；決議 `docs/design/decisions/PR-006-option-c-and-tech-licensing.md`。與 B2b 同期。 擁有者已確認三項細節（解讀、不加持續權利金、不縮短設備交期），規格定案。✅ 已實作（Claude，PR 待合併；`chipwar/tech_licensing.py`，預設關閉 `config.tech_licensing.enabled=false`，存檔 v6；B4 之前只開放節點類；同盟／敵對倍率留待 T13）。驗收報告：`tools/t18_balance_report.py`。
 
 ## T19｜財務說明與融資談判（2026-11-15 擁有者回饋；已經五人小組：`docs/design/decisions/PR-007-finance-negotiation.md`）
 規格：`docs/design/FINANCE_NEGOTIATION.md`。F0 先做財務面板說明（只改介面，可立刻做）；F1 起把借款與 IPO 改成談判卡牌戰（先銀行借款與 IPO，再公司債與現金增資），沿用 T4 談判引擎，預設關閉。談判不消耗遊戲時間（吸取階段 B 的教訓），驗收計入所有非正常結束。 擁有者裁示已定（`decisions/PR-008-finance-rulings.md`）：先做銀行借款與 IPO；委任＝市場標準條件、手動出牌可更好也可更差；擔保品不設「不能出售」（遊戲沒有出售動作），改為質押鎖定與限制條款違反時貸款加速到期；允許架空的銀行家與委員性格。

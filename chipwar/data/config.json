@@ -128,5 +128,29 @@
     "point_unit_cash": 10,
     "experience_points_per_fab_quarter": 0.25,
     "experience_cap_per_domain": 20
+  },
+  "tech_licensing": {
+    "_comment": "T18 (docs/design/TECH_LICENSING.md). Off by default; price = tech_cost × m. 2026-11-17 paired 50-seed report: spec values (2.0/1.3) cut UMC failures 36%→16% (−20pp, beyond the ±10pp limit); floor 2.0 gives 30% (−6pp), so base/floor/cap raised to 2.5/2.0/3.0 per §7 (only tech_licensing may be tuned).",
+    "enabled": false,
+    "base_multiplier": 2.5,
+    "per_extra_rival": 0.2,
+    "per_year_age": 0.1,
+    "floor": 2.0,
+    "cap": 3.0,
+    "relation": {
+      "alliance": -0.1,
+      "hostile": 0.25
+    },
+    "difficulty": {
+      "easy": 0.9,
+      "normal": 1.0,
+      "hard": 1.15
+    },
+    "max_per_quarter": 1,
+    "capability_fraction": 0.4,
+    "bot_cash_fraction": 0.4,
+    "kinds": [
+      "node"
+    ]
   }
 }

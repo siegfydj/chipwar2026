@@ -14,6 +14,7 @@ from . import finance
 from . import i18n
 from . import save
 from . import action_checks
+from . import tech_licensing as tl
 from . import tech_capability as capability_calc
 from . import traits as tr
 from .engine import SemiconductorEngine
@@ -81,6 +82,8 @@ def state() -> dict:
         or any(req in done for req in g.techs.techs[tid]["requires"])
     }
     techs = []
+    licensing_on = tl.enabled(g)
+    licensing_kinds = tl.settings(g)["kinds"]
     for tid in g.techs.order:
         t = g.techs.techs[tid]
         if tid not in reveal:
@@ -96,6 +99,12 @@ def state() -> dict:
                  "progress": _r(co.rd_progress.get(tid, 0.0), 1)}
         if capability is not None:
             item["capability"] = capability["techs"].get(tid, [])
+        if tid in co.licensed:
+            item["licensed"] = co.licensed[tid]
+        if licensing_on and status != "done" and t["kind"] in licensing_kinds:
+            lic = tl.status(g, tid)
+            if lic["rivals"]:
+                item["licensing"] = lic
         techs.append(item)
     f = g.cfg["finance"]
     recent = [h["net_income"] for h in g.history[-4:]]
@@ -224,7 +233,7 @@ def _feedback(before, after, action, result):
                                 "before": old, "after": new, "unit": "億"})
     names = {
         "zh": {"loan": "銀行借款完成", "bond": "公司債發行完成",
-               "offering": "募資完成", "research": "研發操作完成",
+               "offering": "募資完成", "research": "研發操作完成", "license": "技術授權完成",
                "build_fab": "晶圓廠動工", "accept": "接受訂單完成",
                "decline": "婉拒訂單完成", "accept_all": "批次接受訂單完成",
                "resolve": "事件處理完成", "next_quarter": "季度結算完成",
@@ -232,7 +241,7 @@ def _feedback(before, after, action, result):
                "auto_meeting": "會議委託完成", "load": "讀檔完成",
                "save": "存檔完成", "new_game": "新遊戲已開始"},
         "en": {"loan": "Bank loan completed", "bond": "Bond issued",
-               "offering": "Share offering completed", "research": "Research action completed",
+               "offering": "Share offering completed", "research": "Research action completed", "license": "Technology licensed",
                "build_fab": "Fab construction started", "accept": "Offer accepted",
                "decline": "Offer declined", "accept_all": "Available offers accepted",
                "resolve": "Event resolved", "next_quarter": "Quarter completed",
@@ -328,6 +337,11 @@ def decline_offer(index) -> str:
         G.log(f"婉拒 {offer.client_name} {offer.tech_node} 訂單")
         return offer.client_name
     return _wrap(run, action="decline")
+
+
+def license_tech(tech_id) -> str:
+    """T18: license a rival-completed technology (structured feedback like every other action)."""
+    return _wrap(lambda: G.license_tech(str(tech_id)), action="license")
 
 
 def accept_all() -> str:
@@ -484,7 +498,7 @@ def load_json(text, lang=None) -> str:
         d = json.loads(text)
         if not isinstance(d, dict):
             raise ActionError("save_format")
-        if d.get("version") not in (1, 2, 3, 4, save.VERSION):
+        if d.get("version") not in save.SUPPORTED:
             raise ActionError("save_version", {"version": d.get("version")})
         if lang:
             d["lang"] = lang
