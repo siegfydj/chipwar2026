@@ -137,3 +137,29 @@ def test_existing_liquidity_bankruptcy_is_not_mislabelled_as_negative_equity():
     assert g.end_state_result["kind"] == "bankruptcy"
     assert "銀行拒絕緊急融資" in g.end_state_result["reason"]
     assert "連續 4 季為負" not in g.end_state_result["reason"]
+
+def test_end_state_messages_use_configured_thresholds_in_both_languages():
+    g = game()
+    cfg = g.cfg["end_states"]
+    cfg["bankruptcy_negative_equity_quarters"] = 3
+    cfg["delisting_quarters"] = 2
+    cfg["acquisition_quarters"] = 5
+    cfg["acquisition_market_cap_ratio"] = 0.10
+    rival = {"name": "Rival Foundry", "market_cap": 1000.0}
+
+    assert "連續 3 季" in g._end_state_terminal_text("bankruptcy", -1, 0, 0, 0.2, rival)
+    assert "連續 2 季" in g._end_state_terminal_text("delisting", 1, 40, 0.5, 0.8, rival)
+    acquisition_zh = g._end_state_terminal_text("acquisition", 1, 40, 0.5, 0.2, rival)
+    assert "10%" in acquisition_zh
+    assert "連續 5 季" in acquisition_zh
+    warning_zh = g._end_state_warning_text("acquisition", 1, 4, 1, 40, 0.5, 0.2, rival)
+    assert "10%" in warning_zh
+
+    g.lang = "en"
+    assert "3 consecutive quarters" in g._end_state_terminal_text("bankruptcy", -1, 0, 0, 0.2, rival)
+    assert "2 consecutive quarters" in g._end_state_terminal_text("delisting", 1, 40, 0.5, 0.8, rival)
+    acquisition_en = g._end_state_terminal_text("acquisition", 1, 40, 0.5, 0.2, rival)
+    assert "10%" in acquisition_en
+    assert "5 consecutive quarters" in acquisition_en
+    warning_en = g._end_state_warning_text("acquisition", 1, 4, 1, 40, 0.5, 0.2, rival)
+    assert "10%" in warning_en
