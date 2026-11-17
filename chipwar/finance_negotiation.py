@@ -132,6 +132,11 @@ def manual_terms(eng, neg: dict, support: Optional[float] = None) -> dict:
     granted = round(amount * min(1.0, 1.0 + lim_adj), 4)
     fee = round(granted * c["manual_fee_pct"] / 100 + neg["card_cost"], 4)
     refused = support < c["refuse_below"]
+    pledge = "fin_pledge_collateral" in neg.get("used", [])
+    if pledge:
+        from . import finance_collateral as fc
+        if fc.best_pledgeable(eng) is not None:
+            rate_adj -= float(fc.cfg(eng)["rate_discount"])
     return {"amount": granted, "rate": max(0.005, round(loan_rate(eng, "bank") + rate_adj, 6)), "fee": fee,
             "term": eng.cfg["finance"]["bank_term"], "refused": refused, "support": round(support, 3),
             "baseline": neg["baseline"], "rate_adj": round(rate_adj, 6), "limit_adj": round(lim_adj, 6)}
@@ -341,7 +346,7 @@ def auto_negotiation(eng) -> dict:
             return res
 
 
-def _book(eng, terms: dict, label: str) -> dict:
+def _book(eng, terms: dict, label: str, fab=None, covenants: Optional[dict] = None) -> dict:
     eng.fin_attempt_t = eng.t
     if terms["refused"]:
         c = cfg(eng)
@@ -350,22 +355,37 @@ def _book(eng, terms: dict, label: str) -> dict:
         eng.log(f"銀行拒絕融資（{label}）：支持度 {terms['support']:.0f}，{c['refuse_cooldown']} 季內不再受理")
         return {"ok": False, "refused": True, **terms}
     loan = Loan("bank", terms["amount"], terms["rate"], terms["term"])
+    if fab is not None:                                  # T19 F1b: pledged fab (rate discount already in terms)
+        loan.collateral_fab = fab.name
+    if covenants:
+        loan.covenants = dict(covenants)
     eng.player.loans.append(loan)
     eng.player.cash += terms["amount"] - terms["fee"]
-    eng.log(f"{label}：借款 {terms['amount']:.1f} 億，年利率 {loan.rate:.2%}，手續費 {terms['fee']:.2f} 億，{loan.quarters_left} 季攤還")
-    return {"ok": True, "refused": False, **terms}
+    extra = (f"，質押 {fab.name}" if fab is not None else "") + (
+        f"，限制條款（最低現金 {covenants['min_cash']:.0f} 億、單廠資本支出上限 {covenants['capex_cap']:.0f} 億）" if covenants else "")
+    eng.log(f"{label}：借款 {terms['amount']:.1f} 億，年利率 {loan.rate:.2%}，手續費 {terms['fee']:.2f} 億，{loan.quarters_left} 季攤還{extra}")
+    return {"ok": True, "refused": False, **terms, "collateral_fab": loan.collateral_fab, "covenants": dict(loan.covenants)}
 
 
 def conclude(eng) -> dict:
     n = eng.finance_negotiation
     terms = manual_terms(eng, n)
-    # the granted amount must still satisfy today's credit rule; otherwise it is capped by it
     from . import finance
-    terms["amount"] = round(min(terms["amount"], finance.bank_credit_available(eng)), 4)
+    from . import finance_collateral as fc
+    # T19 F1b: the pledge / covenant cards change the loan itself, not just the support score
+    fab = fc.best_pledgeable(eng) if "fin_pledge_collateral" in n["used"] else None
+    covenants = fc.make_covenants(eng, terms["amount"]) if "fin_accept_covenants" in n["used"] else None
+    if fab is not None:
+        terms["rate"] = max(0.005, round(terms["rate"] - float(fc.cfg(eng)["rate_discount"]), 6))
+    # the granted amount must still satisfy today's credit rule (plus the pledged fab's credit bonus)
+    limit = finance.bank_credit_available(eng) + fc.prospective_bonus(eng, fab)
+    terms["amount"] = round(min(terms["amount"], limit), 4)
     if terms["amount"] <= 0:
         terms["refused"] = True
+    if covenants:
+        covenants = fc.make_covenants(eng, terms["amount"])
     baseline_rate = standard_terms(eng, n["amount"])["rate"]      # before the new loan changes leverage
-    res = _book(eng, terms, "融資談判")
+    res = _book(eng, terms, "融資談判", fab=None if terms["refused"] else fab, covenants=None if terms["refused"] else covenants)
     res["delegate_baseline"] = baseline_rate
     res["plays"] = [p["card"] for m in n["members"] for p in m["plays"] if p["side"] == "player"]
     eng.finance_negotiation = None

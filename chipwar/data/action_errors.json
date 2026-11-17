@@ -510,5 +510,45 @@
     "label_en": "Card stance is not exempted by the rival",
     "hint_zh": "改出其他姿態的牌，或結束回合。",
     "hint_en": "Play a card of another stance, or end the round."
+  },
+  "fin_no_collateral": {
+    "zh": "沒有可質押的廠房",
+    "en": "You have no fab available to pledge.",
+    "label_zh": "有可質押的廠房",
+    "label_en": "A fab is available to pledge",
+    "hint_zh": "需要至少一座尚未質押、帳面價值大於 0 的晶圓廠。",
+    "hint_en": "You need a fab that is not already pledged and still has book value."
+  },
+  "repay_index": {
+    "zh": "找不到這筆貸款",
+    "en": "That loan does not exist.",
+    "label_zh": "貸款存在",
+    "label_en": "Loan exists",
+    "hint_zh": "請從借款明細選擇。",
+    "hint_en": "Pick a loan from the schedule."
+  },
+  "repay_kind": {
+    "zh": "只有銀行貸款可以提前還款（這筆是 {kind}）",
+    "en": "Only bank loans can be repaid early (this one is {kind}).",
+    "label_zh": "是銀行貸款",
+    "label_en": "It is a bank loan",
+    "hint_zh": "公司債到期一次還本，緊急融資自動攤還。",
+    "hint_en": "Bonds are repaid at maturity; emergency loans amortise automatically."
+  },
+  "repay_amount": {
+    "zh": "還款金額必須大於 0",
+    "en": "The repayment must be greater than zero.",
+    "label_zh": "金額有效",
+    "label_en": "Amount is valid",
+    "hint_zh": "輸入要還的金額。",
+    "hint_en": "Enter the amount to repay."
+  },
+  "repay_cash": {
+    "zh": "現金不足：需要 {need} 億（含手續費），目前 {cash} 億",
+    "en": "Not enough cash: {need} needed (incl. fee), you have {cash}.",
+    "label_zh": "現金足以還款並付手續費",
+    "label_en": "Cash covers repayment and fee",
+    "hint_zh": "提前還款手續費 1%；先增加現金或減少還款額。",
+    "hint_en": "The early-repayment fee is 1%; raise cash or repay less."
   }
 }

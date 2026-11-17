@@ -291,6 +291,9 @@ class SemiconductorEngine:
                   self._base_yield(n), cost, cost, n.build_quarters)
         co.fabs.append(fab)
         self.log(f"{fab.name}（{node}）動工，投資 {cost:.0f} 億，{n.build_quarters} 季後量產")
+        if any(l.covenants for l in co.loans):          # T19 F1b: capex-cap covenant
+            from . import finance_collateral as fc
+            fc.on_build(self, cost)
         return fab
 
     def fab_cost(self, node: str) -> float:
@@ -440,6 +443,9 @@ class SemiconductorEngine:
         rd = self._q_rd
         net_income = revenue - penalty - opex - payroll - interest - rd - depreciation
         co.cash += revenue - penalty - opex - payroll - interest - principal
+        if any(l.covenants for l in co.loans):          # T19 F1b: minimum-cash covenant test
+            from . import finance_collateral as fc
+            fc.quarter_end(self)
         dividend = 0.0
         if co.listed and net_income > 0:
             dividend = min(max(0.0, co.cash), net_income * cfg["dividend_payout"])
