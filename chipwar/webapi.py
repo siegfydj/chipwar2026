@@ -15,6 +15,7 @@ from . import i18n
 from . import save
 from . import action_checks
 from . import card_rules as cr
+from . import finance_collateral as fc
 from . import finance_negotiation as fn
 from . import tech_licensing as tl
 from . import tech_capability as capability_calc
@@ -169,7 +170,14 @@ def state(game=None) -> dict:
             "profitable_quarters": sum(1 for x in recent if x > 0),
             "secondary_max": f["secondary_max_fraction"], "secondary_cooldown": cooldown,
             "loans": [{"kind": l.kind, "principal": _r(l.principal, 1), "rate": _r(l.rate, 4),
-                       "quarters_left": l.quarters_left} for l in co.loans],
+                       "quarters_left": l.quarters_left, "index": i,
+                       "collateral_fab": l.collateral_fab, "covenants": dict(l.covenants or {}),
+                       "strikes": l.covenant_strikes, "accelerated": l.accelerated,
+                       "repay_fee": fc.repay_fee(g, l.principal) if l.kind == "bank" else None}
+                      for i, l in enumerate(co.loans)],
+            "covenant_warnings": [{"index": i, "strikes": l.covenant_strikes, "accelerated": l.accelerated}
+                                  for i, l in enumerate(co.loans) if l.covenants and (l.covenant_strikes or l.accelerated)],
+            "repay_fee_pct": fc.cfg(g)["repay_fee_pct"],
             "negotiation": {"enabled": fn.enabled(g), "active": fn.view(g) if fn.enabled(g) else None,
                             "tried_this_quarter": g.fin_attempt_t == g.t,
                             "cooldown_quarters": max(0, g.fin_cooldown_until - g.t),
@@ -262,7 +270,7 @@ def _feedback(before, after, action, result):
                "resolve": "事件處理完成", "next_quarter": "季度結算完成",
                "play_card": "談判出牌完成", "end_round": "會議回合完成",
                "auto_meeting": "會議委託完成", "load": "讀檔完成",
-               "fin_start": "融資談判開始", "fin_play": "融資談判出牌完成", "fin_end_round": "融資談判回合結束",
+               "repay": "提前還款完成", "fin_start": "融資談判開始", "fin_play": "融資談判出牌完成", "fin_end_round": "融資談判回合結束",
                "fin_auto": "融資談判完成", "fin_delegate": "委任融資完成", "fin_abandon": "已放棄融資談判",
                "save": "存檔完成", "new_game": "新遊戲已開始"},
         "en": {"loan": "Bank loan completed", "bond": "Bond issued",
@@ -272,7 +280,7 @@ def _feedback(before, after, action, result):
                "resolve": "Event resolved", "next_quarter": "Quarter completed",
                "play_card": "Meeting card played", "end_round": "Meeting round ended",
                "auto_meeting": "Meeting delegated", "load": "Save loaded",
-               "fin_start": "Financing negotiation started", "fin_play": "Financing card played", "fin_end_round": "Financing round ended",
+               "repay": "Early repayment completed", "fin_start": "Financing negotiation started", "fin_play": "Financing card played", "fin_end_round": "Financing round ended",
                "fin_auto": "Financing negotiation finished", "fin_delegate": "Financing delegated", "fin_abandon": "Financing negotiation abandoned",
                "save": "Game saved", "new_game": "New game started"}
     }
@@ -324,6 +332,11 @@ def preflight(action, args=None) -> str:
         args["fraction"] = float(args.get("pct", args.get("fraction", 0)))
         if "pct" in args:
             args["fraction"] /= 100.0
+    if action == "repay":
+        try:
+            args["index"] = int(args.get("index", -1))
+        except (TypeError, ValueError):
+            args["index"] = -1
     if action == "resolve choice":
         action = "resolve"
     if action == "decline_offer":
@@ -397,6 +410,11 @@ def build_fab() -> str:
 
 def loan(amount) -> str:
     return _wrap(lambda: G.take_loan(float(amount)) and None, action="loan")
+
+
+def repay_loan(index, amount) -> str:
+    """T19 F1b: repay (part of) a bank loan early for the configured fee; pledges unlock when it is cleared."""
+    return _wrap(lambda: fc.repay_loan(G, int(index), float(amount)), action="repay")
 
 
 def fin_start(kind="bank_loan", amount=0) -> str:

@@ -71,6 +71,12 @@ class Loan:
     principal: float      # outstanding, 億
     rate: float           # annual
     quarters_left: int
+    # T19 F1b (all optional, defaults keep old saves and delegated loans unchanged)
+    collateral_fab: Optional[str] = None     # name of the pledged fab
+    covenants: Dict[str, float] = field(default_factory=dict)   # {"min_cash": 億, "capex_cap": 億}
+    covenant_strikes: int = 0
+    violation_t: int = -1                    # quarter index of the last breach (one strike per quarter)
+    accelerated: bool = False
 
 
 @dataclass

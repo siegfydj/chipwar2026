@@ -187,7 +187,15 @@
     "limit_cap": 0.3,
     "attempts_per_quarter": 1,
     "refuse_cooldown": 2,
-    "refuse_trust_loss": 3
+    "refuse_trust_loss": 3,
+    "collateral": {
+      "ltv": 0.6,
+      "rate_discount": 0.005,
+      "repay_fee_pct": 1.0,
+      "min_cash_pct": 15.0,
+      "capex_cap_equity_pct": 50.0,
+      "strikes_to_accelerate": 2
+    }
   },
   "card_rules": {
     "_comment": "T21 C1 (docs/design/CARD_COUNTERS.md). Off by default. Stance wheel DATA>TRUST>TERMS>DATA: a card that beats the opponent's most recent card is multiplied by win_mult, one that loses by lose_mult. Applies to the T4 annual meeting and the T19 financing negotiation.",

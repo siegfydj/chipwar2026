@@ -50,6 +50,9 @@ def loan_rate(eng: "SemiconductorEngine", kind: str) -> float:
 def bank_credit_available(eng: "SemiconductorEngine") -> float:
     f = eng.cfg["finance"]
     limit = max(f["min_credit"], book_equity(eng) * f["credit_ratio"])
+    if any(l.collateral_fab for l in eng.player.loans):       # T19 F1b: pledged fabs raise the limit
+        from . import finance_collateral as fc
+        limit += fc.collateral_bonus(eng)
     used = sum(l.principal for l in eng.player.loans if l.kind in ("bank", "emergency"))
     return max(0.0, limit - used)
 

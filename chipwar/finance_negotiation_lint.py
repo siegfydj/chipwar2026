@@ -61,6 +61,12 @@ def lint_finance_negotiation(data_dir: Path) -> list:
             errors.append("refuse_below must be below 50")
         if int(cfg["attempts_per_quarter"]) < 1:
             errors.append("attempts_per_quarter must be >= 1")
+        col = cfg["collateral"]
+        if not 0 < float(col["ltv"]) <= 1 or not 0 <= float(col["rate_discount"]) <= 0.02:
+            errors.append("collateral ltv must be 0..1 and rate_discount 0..2%")
+        if not 0 <= float(col["repay_fee_pct"]) <= 5 or not 0 < float(col["min_cash_pct"]) <= 100 \
+                or not 0 < float(col["capex_cap_equity_pct"]) <= 500 or int(col["strikes_to_accelerate"]) < 1:
+            errors.append("collateral fees/covenant settings out of range")
     except (KeyError, TypeError, ValueError) as e:
         errors.append(f"finance_negotiation config invalid: {e!r}")
     errors.extend(_lint_card_specials(data_dir))

@@ -121,6 +121,22 @@ def _core(g, action, args):
             check(g, "research_amount", 0 < amount <= co.cash + 1e-9, amount, co.cash, "億",
                   {"available": f"{co.cash:.1f}"}),
         ]
+    if action == "repay_core":
+        from . import finance_collateral as fc
+        idx = args.get("index")
+        amount = float(args.get("amount", 0))
+        loans = co.loans
+        loan = loans[idx] if isinstance(idx, int) and 0 <= idx < len(loans) else None
+        fee = fc.repay_fee(g, min(amount, loan.principal)) if loan else 0.0
+        return [
+            check(g, "repay_index", loan is not None, idx, "loan index"),
+            check(g, "repay_kind", loan is not None and loan.kind == "bank", loan.kind if loan else None, "bank",
+                  params={"kind": loan.kind if loan else ""}),
+            check(g, "repay_amount", loan is not None and 0 < amount, amount, 0, "億"),
+            check(g, "repay_cash", loan is not None and amount > 0 and min(amount, loan.principal) + fee <= co.cash + 1e-9,
+                  co.cash, (min(amount, loan.principal) + fee) if loan else None, "億",
+                  {"need": f"{(min(amount, loan.principal) + fee):.2f}" if loan else "?", "cash": f"{co.cash:.1f}"}),
+        ]
     if action in ("fin_start_core", "fin_delegate_core", "fin_active_core", "fin_card_core"):
         return _fin_core(g, action, args)
     if action == "license_core":
@@ -258,6 +274,13 @@ def attempt_load(text, lang=None):
         raise ActionError("save_invalid", {"reason": str(e) or type(e).__name__}) from e
 
 
+def _fin_collateral_check(g, card, n):
+    if card.get("id") != "fin_pledge_collateral":
+        return []
+    from . import finance_collateral as fc
+    return [check(g, "fin_no_collateral", fc.best_pledgeable(g) is not None, len(fc.pledgeable_fabs(g)), 1)]
+
+
 def _fin_special_check(g, card, n):
     if not card.get("special_kind"):
         return []
@@ -291,7 +314,7 @@ def _fin_core(g, action, args):
                   {"required": card["ap"], "current": n["ap"]}),
             check(g, "fin_card_cash", cost <= g.player.cash + 1e-9, g.player.cash, cost, "億",
                   {"cost": f"{cost:.2f}"}),
-        ] + _fin_special_check(g, card, n)
+        ] + _fin_collateral_check(g, card, n) + _fin_special_check(g, card, n)
     kind = args.get("kind", "bank_loan")
     amount = float(args.get("amount", 0))
     out.append(check(g, "fin_kind", kind in c["kinds"], kind, c["kinds"]))
@@ -305,7 +328,17 @@ def _fin_core(g, action, args):
                          c["attempts_per_quarter"], params={"limit": c["attempts_per_quarter"]}))
     wait = max(0, g.fin_cooldown_until - g.t)
     out.append(check(g, "fin_cooldown", wait == 0, wait, 0, "季", {"quarters": wait}))
-    return out + _core(g, "loan_core", {"amount": amount})
+    check_amount = amount
+    if action == "fin_start_core":
+        # a manual negotiation may ask for more than today's credit: the pledge card can unlock the extra
+        # (conclude still caps the loan at credit + the pledged fab's bonus, so asking costs nothing)
+        from . import finance as _fin
+        from . import finance_collateral as fc
+        avail = _fin.bank_credit_available(g)
+        extra = fc.prospective_bonus(g, fc.best_pledgeable(g))
+        if amount > avail + 1e-9:
+            check_amount = max(1e-9, amount - extra)
+    return out + _core(g, "loan_core", {"amount": check_amount})
 
 
 def checks(g, action, args=None):
@@ -347,6 +380,8 @@ def checks(g, action, args=None):
             out = out + [check(g, "accept_all_empty", safe_offer_count(g) > 0,
                                safe_offer_count(g), 1)]
         return out + (_core(g, core_action, args) if core_action else [])
+    if action == "repay":
+        return _common(g) + _core(g, "repay_core", args)
     if action in ("fin_start", "fin_delegate", "fin_active", "fin_card"):
         base = _common(g) if action in ("fin_start", "fin_delegate") else []
         return base + _core(g, action + "_core", args)
