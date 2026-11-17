@@ -306,6 +306,7 @@ td.n, th.n { text-align: right }
 }
 .diffs { display: grid; gap: 8px } .diffs button { text-align: left; padding: 8px 10px } .diffs small { display: block; color: var(--muted); font-weight: 400 }
 .fin { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 13px }
+.licensing { margin-top: 8px; padding: 8px; border: 1px dashed var(--line); border-radius: 4px } .licensing p { margin: 4px 0 }
 .help-btn { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; padding: 0; margin-left: 4px; border-radius: 50%; font: 700 12px var(--f-data); line-height: 1; vertical-align: middle }
 .fin-help { margin-top: 6px; font-size: 13px } .fin-help summary { cursor: pointer; color: var(--muted) }
 .fin-help dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 6px 0 0 } .fin-help dt { color: var(--muted); white-space: nowrap } .fin-help dd { margin: 0 }
@@ -557,7 +558,7 @@ textarea { width: 100%; min-height: 120px; font: 11px var(--f-data); background:
 <script src="https://cdn.jsdelivr.net/npm/pyodide@0.26.4/pyodide.js"></script>
 <script>
 "use strict";
-const FILES = ["__init__.py","action_checks.py","action_error_lint.py","data/action_errors.json","card_data_lint.py","competitors.py","engine.py","events.py","finance.py","i18n.py","market.py","models.py","negotiation.py","save.py","techtree.py","traits.py","webapi.py","t5_data_lint.py","tech_hardware_lint.py","tech_capability.py","tech_capability_lint.py","data/tech_capability.json","data/tech_hardware.json","data/cards.json","data/clients.json","data/committee.json","data/companies.json","data/competitors.json","data/directory.json","data/config.json","data/difficulty.json","data/events_en.json","data/events.json","data/fab_history.json","data/litho.json","data/market_history.json","data/market.json","data/order_battles.json","data/suppliers.json","data/tech_nodes.json","data/tech_tree.json"];
+const FILES = ["__init__.py","action_checks.py","action_error_lint.py","data/action_errors.json","card_data_lint.py","competitors.py","engine.py","events.py","finance.py","i18n.py","market.py","models.py","negotiation.py","save.py","techtree.py","traits.py","webapi.py","t5_data_lint.py","tech_hardware_lint.py","tech_capability.py","tech_capability_lint.py","tech_licensing.py","data/tech_capability.json","data/tech_hardware.json","data/cards.json","data/clients.json","data/committee.json","data/companies.json","data/competitors.json","data/directory.json","data/config.json","data/difficulty.json","data/events_en.json","data/events.json","data/fab_history.json","data/litho.json","data/market_history.json","data/market.json","data/order_battles.json","data/suppliers.json","data/tech_nodes.json","data/tech_tree.json"];
 const AUTOSAVE = "chipwar.autosave.v1";
 let api = null, S = null, busy = false;
 let DIRECTORY = [], DIRECTORY_FILTER = "all";
@@ -1525,6 +1526,24 @@ function rdPanel(c) {
     <p class="muted small">${T("下一個製程：", "Next process node:")} ${esc(R.next_node || "—")}. ${T("製程需要先完成前置技術，打開「科技樹」查看全貌。", "Complete prerequisite technologies first. Open the Technology Tree to view all dependencies.")}</p>`;
 }
 
+// T18: licensing block on the tech card (only present when config.tech_licensing.enabled)
+function licensingHtml(tech) {
+  if (tech.licensed) {
+    return '<section class="licensing"><b>' + T("授權取得", "Licensed") + '</b><p class="small">'
+      + T(`向 ${esc(tech.licensed.from)} 授權取得，授權金 ${fmt(tech.licensed.price, 0)} 億（${Number(tech.licensed.multiplier).toFixed(2)}×）。`,
+          `Licensed from ${esc(tech.licensed.from)} for ${fmt(tech.licensed.price, 0)} (${Number(tech.licensed.multiplier).toFixed(2)}×).`) + '</p></section>';
+  }
+  const L = tech.licensing; if (!L) return "";
+  const who = L.rivals.map(esc).join(T("、", ", "));
+  return '<section class="licensing"><b>' + T("技術授權", "Technology licence") + '</b>'
+    + '<p class="small">' + T(`已完成的對手：${who}（自 ${L.first_year} 年起）`, `Completed by: ${who} (since ${L.first_year})`) + '</p>'
+    + '<div class="tree-detail-stat"><small>' + T("授權金", "Licence fee") + '</small><b>' + fmt(L.price, 1) + ' ' + T("億", "NT$100M")
+    + ' <span class="muted">(' + T("研發報價", "R&D quote") + ' ×' + Number(L.multiplier).toFixed(2) + ')</span></b></div>'
+    + '<div class="row"><button class="primary" data-license="' + esc(tech.id) + '"' + (L.ok ? "" : " disabled") + '>' + T("立即取得", "License now") + '</button>'
+    + (L.ok ? '<span class="muted small">' + T("立即生效，不耗研發時間；不含設備，技術力只計 40%。", "Immediate; no equipment included; counts 40% toward capability.") + '</span>'
+            : '<span class="muted small">' + esc(L.reason || "") + '</span>') + '</div></section>';
+}
+
 function showTechDetails(id) {
   const tech = (S.techs || []).find(t => !t.hidden && t.id === id);
   if (!tech) return;
@@ -1569,7 +1588,7 @@ function showTechDetails(id) {
     + '<div class="tree-detail-stats">' + year + cost + progress
     + (effect ? '<div class="tree-detail-stat"><small>' + T("遊戲效果", "Game effect") + '</small><b>' + esc(effect) + '</b></div>' : "") + '</div>'
     + '<section><b>' + T("前置技術", "Prerequisites") + '</b><div class="tree-detail-chips">' + prereqHtml + '</div></section>'
-    + capabilityHtml + equipment + '<div class="row"><button data-close>' + T("返回科技河道", "Back to Technology River") + '</button></div></div>');
+    + capabilityHtml + equipment + licensingHtml(tech) + '<div class="row"><button data-close>' + T("返回科技河道", "Back to Technology River") + '</button></div></div>');
 }
 
 function showTree() {
@@ -1745,6 +1764,7 @@ document.addEventListener("click", async ev => {
   else if (t.id === "btn-rd") { const r = run("research", "research", num("rd-amt"), RD_TARGET); if (r && r.ok) toast(r.result ? T("研發完成！", "Research completed!") : T("已投入研發。", "R&D investment added.")); }
   else if (t.dataset.target !== undefined) { RD_TARGET = t.dataset.target; render(); }
   else if (t.dataset.techId !== undefined) showTechDetails(t.dataset.techId);
+  else if (t.dataset.license !== undefined) { const r = run("license", "license_tech", t.dataset.license); if (r && r.ok) { SFX.play("coin"); SFX.play("unlock"); closeModal(); toast(T(`技術授權完成：${r.result.tech_id}`, `Technology licensed: ${r.result.tech_id}`)); } }
   else if (t.id === "btn-tree") showTree();
   else if (t.dataset.co !== undefined) { NEW_CO = t.dataset.co; document.querySelectorAll(".co").forEach(b => { b.classList.toggle("sel", b.dataset.co === NEW_CO); b.setAttribute("aria-checked", b.dataset.co === NEW_CO); }); }
   else if (t.id === "btn-build") { const r = run("build", "build_fab"); if (r && r.ok) toast(T("新廠動工。", "Fab construction started.")); }
