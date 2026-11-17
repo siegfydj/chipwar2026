@@ -13,6 +13,7 @@ from . import negotiation as nego
 from . import finance
 from . import i18n
 from . import save
+from . import action_checks
 from . import tech_capability as capability_calc
 from . import traits as tr
 from .engine import SemiconductorEngine
@@ -54,8 +55,8 @@ def _event_category(event_id: str) -> str:
         return "customer"
     return "market"
 
-def state() -> dict:
-    g = G
+def state(game=None) -> dict:
+    g = game if game is not None else G
     co = g.player
     cap, com = g.capacity_by_node(), g.committed_by_node()
     nodes = []
@@ -196,14 +197,120 @@ def state() -> dict:
     return out
 
 
-def _wrap(fn, *args) -> str:
+def _feedback_snapshot(game=None):
+    """Read a compact before/after projection; do not alter the game state."""
+    game = game if game is not None else G
+    if game is None:
+        return None
+    co = game.player
+    return {
+        "cash": co.cash, "debt": co.debt, "stake": co.stake,
+        "share_price": co.share_price, "trust": co.trust,
+        "fabs": len(co.fabs), "contracts": len(co.contracts),
+        "research": len(co.researched), "date": G.date,
+        "progress": dict(co.rd_progress),
+        "meeting_support": (game.pending_meeting["members"][game.pending_meeting["current"]]["support"]
+                            if game.pending_meeting else None),
+    }
+
+
+def _feedback(before, after, action, result):
+    units = {"cash": "億", "debt": "億", "stake": "ratio", "share_price": "元",
+             "trust": "points", "fabs": "座", "contracts": "筆", "research": "項",
+             "meeting_support": "points", "date": ""}
+    labels = {
+        "cash": ("現金", "Cash"), "debt": ("負債", "Debt"),
+        "stake": ("持股比例", "Ownership"), "share_price": ("股價", "Share price"),
+        "trust": ("信任度", "Trust"), "fabs": ("晶圓廠數量", "Fabs"),
+        "contracts": ("合約數量", "Contracts"), "research": ("已研發技術", "Researched technologies"),
+        "meeting_support": ("會議支持度", "Meeting support"),
+        "date": ("日期", "Date"),
+    }
+    lang = G.lang if G else "zh"
+    changes = []
+    if before and after:
+        for key in units:
+            if before[key] != after[key]:
+                label = labels[key][1 if lang == "en" else 0]
+                changes.append({"label": label, "before": before[key], "after": after[key],
+                                "unit": units[key]})
+        for tech in sorted(set(before["progress"]) | set(after["progress"])):
+            old, new = before["progress"].get(tech, 0), after["progress"].get(tech, 0)
+            if old != new:
+                changes.append({"label": ("R&D progress: " if lang == "en" else "研發進度：") + tech,
+                                "before": old, "after": new, "unit": "億"})
+    names = {
+        "zh": {"loan": "銀行借款完成", "bond": "公司債發行完成",
+               "offering": "募資完成", "research": "研發操作完成",
+               "build_fab": "晶圓廠動工", "accept": "接受訂單完成",
+               "decline": "婉拒訂單完成", "accept_all": "批次接受訂單完成",
+               "resolve": "事件處理完成", "next_quarter": "季度結算完成",
+               "play_card": "談判出牌完成", "end_round": "會議回合完成",
+               "auto_meeting": "會議委託完成", "load": "讀檔完成",
+               "save": "存檔完成", "new_game": "新遊戲已開始"},
+        "en": {"loan": "Bank loan completed", "bond": "Bond issued",
+               "offering": "Share offering completed", "research": "Research action completed",
+               "build_fab": "Fab construction started", "accept": "Offer accepted",
+               "decline": "Offer declined", "accept_all": "Available offers accepted",
+               "resolve": "Event resolved", "next_quarter": "Quarter completed",
+               "play_card": "Meeting card played", "end_round": "Meeting round ended",
+               "auto_meeting": "Meeting delegated", "load": "Save loaded",
+               "save": "Game saved", "new_game": "New game started"}
+    }
+    summary = names.get(lang, names["zh"]).get(action, "Action completed" if lang == "en" else "操作完成")
+    if action == "loan" and G and G.player.loans:
+        ln = G.player.loans[-1]
+        summary += (f"：{ln.principal:.1f} 億，年利率 {ln.rate:.2%}，{ln.quarters_left} 季"
+                    if lang != "en" else
+                    f": {ln.principal:.1f} hundred million, rate {ln.rate:.2%}, {ln.quarters_left} quarters")
+    if action == "bond" and G and G.player.loans:
+        ln = G.player.loans[-1]
+        summary += (f"：{ln.principal:.1f} 億，票面利率 {ln.rate:.2%}，{ln.quarters_left} 季"
+                    if lang != "en" else
+                    f": {ln.principal:.1f} hundred million, coupon {ln.rate:.2%}, {ln.quarters_left} quarters")
+    return changes, summary
+
+
+def _wrap(fn, *args, action=None) -> str:
+    before = _feedback_snapshot()
     try:
         res = fn(*args)
-        out = {"ok": True, "error": None, "result": res if isinstance(res, (str, int, float, bool, dict, list)) else None}
+        after = _feedback_snapshot()
+        changes, summary = _feedback(before, after, action, res)
+        out = {"ok": True, "error": None,
+               "result": res if isinstance(res, (str, int, float, bool, dict, list)) else None,
+               "changes": changes, "summary": summary}
     except (ActionError, ValueError) as e:
-        out = {"ok": False, "error": i18n.message(str(e), G.lang if G else "zh")}
-    out["state"] = state()
+        if isinstance(e, ActionError):
+            error = e.localized(G.lang if G else "zh")
+            out = {"ok": False, "error": error, "error_code": e.code, "error_params": e.params}
+        else:
+            out = {"ok": False, "error": i18n.message(str(e), G.lang if G else "zh")}
+    out["state"] = state() if G else None
     return json.dumps(out, ensure_ascii=False)
+
+
+def preflight(action, args=None) -> str:
+    """Read-only action feasibility. Complete checklist shares engine validators."""
+    if isinstance(args, str):
+        args = json.loads(args)
+    args = dict(args or {})
+    action = str(action)
+    if action == "research":
+        try:
+            args["amount"] = min(float(args.get("amount", 0)), max(0.0, G.player.cash))
+        except (TypeError, ValueError):
+            args["amount"] = 0
+    if action == "offering":
+        args["fraction"] = float(args.get("pct", args.get("fraction", 0)))
+        if "pct" in args:
+            args["fraction"] /= 100.0
+    if action == "resolve choice":
+        action = "resolve"
+    if action == "decline_offer":
+        action = "decline"
+    result = action_checks.preflight(G, action, args)
+    return json.dumps(result, ensure_ascii=False)
 
 
 def companies() -> str:
@@ -217,7 +324,7 @@ def new_game(seed=None, lang="zh", difficulty="normal", company="tsmc") -> str:
                             difficulty=difficulty or "normal", company=company or "tsmc")
     LAST_REPORT = None
     LAST_MEETING = None
-    return _wrap(lambda: None)
+    return _wrap(lambda: None, action="new_game")
 
 
 def get_state() -> str:
@@ -225,7 +332,7 @@ def get_state() -> str:
 
 
 def accept(index) -> str:
-    return _wrap(G.accept_offer, int(index))
+    return _wrap(G.accept_offer, int(index), action="accept")
 
 
 def decline_offer(index) -> str:
@@ -233,51 +340,52 @@ def decline_offer(index) -> str:
     def run():
         G._require_no_event()
         i = int(index)
-        if not 0 <= i < len(G.offers):
-            raise ActionError("無此訂單")
+        action_checks.require_action(G, "offer_core", index=i)
         offer = G.offers.pop(i)
         G.log(f"婉拒 {offer.client_name} {offer.tech_node} 訂單")
         return offer.client_name
-    return _wrap(run)
+    return _wrap(run, action="decline")
 
 
 def accept_all() -> str:
     def run():
         # best-paying first; re-check delivery risk after each acceptance (indexes shift)
         taken = 0
+        if not action_checks.safe_offer_count(G):
+            raise ActionError("accept_all_empty")
         while True:
             safe = [i for i in range(len(G.offers)) if not G.offer_risk(i)["risky"]]
             if not safe:
                 return taken
             G.accept_offer(max(safe, key=lambda i: G.offers[i].price_per_wafer))
             taken += 1
-    return _wrap(run)
+    return _wrap(run, action="accept_all")
 
 
 def research(amount, target=None) -> str:
     # the UI may ask for more than is on hand: invest what there is
-    return _wrap(lambda: G.research(min(float(amount), max(0.0, G.player.cash)), target or None))
+    return _wrap(lambda: G.research(min(float(amount), max(0.0, G.player.cash)), target or None), action="research")
 
 
 def build_fab() -> str:
-    return _wrap(lambda: G.build_fab() and None)
+    return _wrap(lambda: G.build_fab() and None, action="build_fab")
 
 
 def loan(amount) -> str:
-    return _wrap(lambda: G.take_loan(float(amount)) and None)
+    return _wrap(lambda: G.take_loan(float(amount)) and None, action="loan")
 
 
 def bond(amount) -> str:
-    return _wrap(lambda: G.issue_bond(float(amount)) and None)
+    return _wrap(lambda: G.issue_bond(float(amount)) and None, action="bond")
 
 
 def offering(pct) -> str:
     frac = float(pct) / 100
-    return _wrap(lambda: (G.secondary_offering(frac) if G.player.listed else G.ipo(frac)))
+    return _wrap(lambda: (G.secondary_offering(frac) if G.player.listed else G.ipo(frac)), action="offering")
 
 
 def resolve(choice) -> str:
-    return _wrap(G.resolve_event, int(choice))
+    return _wrap(G.resolve_event, int(choice), action="resolve")
 
 
 def meeting_state() -> str:
@@ -327,7 +435,7 @@ def meeting_state() -> str:
 
 
 def play_card(card_id) -> str:
-    return _wrap(lambda: nego.play_card(G, str(card_id)))
+    return _wrap(lambda: nego.play_card(G, str(card_id)), action="play_card")
 
 
 def end_round() -> str:
@@ -338,7 +446,7 @@ def end_round() -> str:
         if result is not None:
             LAST_MEETING = result
         return result
-    return _wrap(run)
+    return _wrap(run, action="end_round")
 
 
 def auto_meeting() -> str:
@@ -347,7 +455,7 @@ def auto_meeting() -> str:
         global LAST_MEETING
         LAST_MEETING = nego.auto_meeting(G)
         return LAST_MEETING
-    return _wrap(run)
+    return _wrap(run, action="auto_meeting")
 
 
 def next_quarter() -> str:
@@ -358,29 +466,59 @@ def next_quarter() -> str:
         LAST_MEETING = None
         r = G.step_quarter()
         LAST_REPORT = {k: _r(v, 2) for k, v in r.items()}
-    return _wrap(run)
+    return _wrap(run, action="next_quarter")
 
 
 def save_json() -> str:
+    """Legacy raw-save-code contract used by existing browser UI."""
     return json.dumps(save.to_dict(G), ensure_ascii=False)
 
 
-def load_json(text, lang=None) -> str:
-    global G, LAST_REPORT, LAST_MEETING
+def save_feedback() -> str:
+    """Structured save-action confirmation without changing the raw save-code API."""
+    return _wrap(lambda: save.to_dict(G), action="save")
+
+
+def probe_engine(eng) -> None:
+    """Raise if a freshly loaded engine cannot be rendered/snapshotted (wrong-typed fields).
+
+    Temporarily swaps the global game and always restores it; used by load_json and preflight.
+    """
+    global G
+    old = G
+    G = eng
     try:
-        d = json.loads(text)
-        if lang:
-            d["lang"] = lang
-        G = save.from_dict(d)
+        state()
+        _feedback_snapshot()
+    finally:
+        G = old
+
+
+def load_json(text, lang=None) -> str:
+    """Validate the complete save before committing any global state changes."""
+    global G, LAST_REPORT, LAST_MEETING
+    previous_game, previous_report, previous_meeting = G, LAST_REPORT, LAST_MEETING
+    try:
+        candidate = action_checks.attempt_load(text, lang)
+        # Validate downstream state projection before committing the candidate.
+        _feedback_snapshot(candidate)
+        state(candidate)
+        G = candidate
         LAST_REPORT = None
         LAST_MEETING = None
-        return _wrap(lambda: None)
-    except (ValueError, KeyError, TypeError) as e:
-        error_lang = lang or (G.lang if G else "zh")
-        error = i18n.message(f"讀檔失敗：{e}", error_lang)
-        return json.dumps({"ok": False, "error": error, "state": state() if G else None},
-                          ensure_ascii=False)
-
+        return _wrap(lambda: None, action="load")
+    except (AttributeError, TypeError, KeyError, ValueError, ActionError) as exc:
+        G, LAST_REPORT, LAST_MEETING = previous_game, previous_report, previous_meeting
+        if isinstance(exc, ActionError):
+            error = exc
+        else:
+            error = ActionError("save_invalid", {"reason": str(exc) or type(exc).__name__})
+        error_lang = lang or (previous_game.lang if previous_game else "zh")
+        return json.dumps({
+            "ok": False, "error_code": error.code, "error_params": error.params,
+            "error": error.localized(error_lang),
+            "state": state() if G else None,
+        }, ensure_ascii=False)
 
 def set_lang(lang) -> str:
     return load_json(save_json(), lang)

@@ -391,6 +391,12 @@ def main(argv=None):
                 print("ERROR", f"[{name}]", e)
             print(f"{name}: {len(e2)} errors, {len(w2)} warnings")
             errors += e2
+    from .action_error_lint import lint_action_errors
+    action_error_errors = lint_action_errors(data)
+    for error in action_error_errors:
+        print("ERROR", "[T20 action errors]", error)
+    print(f"T20 action errors: {len(action_error_errors)} errors")
+    errors += action_error_errors
     from .card_data_lint import lint_card_data_files
     card_errors = lint_card_data_files(data)
     for e in card_errors:
