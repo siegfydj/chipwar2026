@@ -132,6 +132,9 @@ def _lint_card_rules(s: dict) -> list:
             out.append("special-card limits must be >= 0")
         if not -1.0 <= float(s["trap_effect_factor"]) <= 1.0:
             out.append("trap_effect_factor must be within -1..1")
+        ot = s["overtime"]
+        if not (0 <= int(ot["items_per_match"]) <= 3 and 5 <= int(ot["seconds"]) <= 60 and 1 <= int(ot["max_per_round"]) <= 3):
+            out.append("card_rules.overtime out of range (items 0..3, seconds 5..60, max_per_round 1..3)")
         rs = s["rival_specials"]
         if any(int(rs.get(k, -1)) not in (0, 1, 2) for k in ("easy", "normal", "hard")):
             out.append("card_rules.rival_specials must map easy/normal/hard to 0, 1 or 2")

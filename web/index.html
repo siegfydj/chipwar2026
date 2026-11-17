@@ -312,6 +312,23 @@ td.n, th.n { text-align: right }
 .turn-timer .turn-bar i { display: block; height: 100%; background: var(--accent); transition: width .25s linear }
 .turn-timer[data-state="warn"] .turn-bar i { background: var(--bad) } .turn-timer[data-state="warn"] #turn-timer-text { color: var(--bad); font-weight: 700 }
 .turn-timer .turn-pref select { font-size: 12px }
+.turn-clock { width: 30px; height: 30px; flex: none; color: var(--ink) } .turn-clock .ring { fill: var(--panel); stroke: currentColor; stroke-width: 2 }
+.turn-clock .ticks line { stroke: currentColor; stroke-width: 1.5 } .turn-clock .hand { stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; transform-origin: 20px 20px; transition: transform .25s linear }
+.turn-clock .hub { fill: currentColor }
+.turn-clock[data-state="warn"] .ring { stroke: var(--bad) } .turn-clock[data-state="warn"] .hand { stroke: var(--bad); transition-duration: .1s }
+.turn-clock[data-state="warn"] { animation: clock-pulse .8s ease-in-out infinite }
+.turn-clock[data-state="ringing"] { animation: clock-ring .35s linear infinite } .turn-clock[data-state="ringing"] .ring { stroke: var(--bad); fill: color-mix(in srgb, var(--bad) 18%, var(--panel)) }
+.turn-ripple { position: absolute; width: 30px; height: 30px; border: 2px solid var(--good); border-radius: 50%; opacity: 0; pointer-events: none }
+.turn-timer { position: relative }
+.turn-timer.overtime-anim .turn-ripple { animation: clock-ripple .8s ease-out } .turn-timer.overtime-anim .turn-clock { animation: clock-shake .6s ease-in-out }
+.overtime-btn { padding: 3px 10px; font-size: 12px } .overtime-btn b { font-family: var(--f-data) } .overtime-btn:not(:disabled) { border-color: var(--good) }
+@keyframes clock-pulse { 0%,100% { transform: scale(1) } 50% { transform: scale(1.12) } }
+@keyframes clock-ring { 0%,100% { transform: rotate(0) } 25% { transform: rotate(-14deg) } 75% { transform: rotate(14deg) } }
+@keyframes clock-shake { 0%,100% { transform: rotate(0) } 20% { transform: rotate(-18deg) } 40% { transform: rotate(16deg) } 60% { transform: rotate(-10deg) } 80% { transform: rotate(6deg) } }
+@keyframes clock-ripple { 0% { transform: scale(.8); opacity: .9 } 100% { transform: scale(2.6); opacity: 0 } }
+body[data-motion="reduced"] .turn-clock, body[data-motion="off"] .turn-clock, body[data-motion="reduced"] .turn-ripple, body[data-motion="off"] .turn-ripple { animation: none !important }
+body[data-motion="reduced"] .turn-clock .hand, body[data-motion="off"] .turn-clock .hand { transition: none }
+@media (prefers-reduced-motion: reduce) { .turn-clock, .turn-timer.overtime-anim .turn-clock, .turn-timer.overtime-anim .turn-ripple { animation: none !important } .turn-clock .hand { transition: none } }
 @media (prefers-reduced-motion: reduce) { .turn-timer .turn-bar i { transition: none } }
 body[data-motion="reduced"] .turn-timer .turn-bar i, body[data-motion="off"] .turn-timer .turn-bar i { transition: none }
 .specials-bar { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; font-size: 12px } .specials-bar .chip { padding: 3px 8px; border: 1px solid var(--line); border-radius: 99px; background: var(--chip) }
@@ -1332,7 +1349,7 @@ function renderMeetingScreen() {
   const plays = m.plays.length ? m.plays.map(p=>`<div class="meeting-log-row"><b>${p.side==="player"?T("我方","You"):T("對手","Rival")}</b> · R${p.round} · ${esc(p.name)}${p.trapped ? " · 🪤 " + (p.trapped === "rival" ? T("對手陷阱觸發","rival trap sprung") : T("陷阱觸發","trap sprung")) : ""}</div>`).join("") : `<small class="muted">${T("尚未出牌","No cards played yet")}</small>`;
   root.hidden = false;
   root.innerHTML = `<section class="meeting-panel"><div class="meeting-head"><div><small class="muted">${esc(m.date)} · ${T("年度產能分配會議","Annual Capacity Allocation")}</small><h2 id="meeting-title">${T("客戶委員談判","Customer Committee Negotiation")}</h2><b>${esc(m.client)} · ${esc(m.node)}</b></div><div class="num">${T("回合","Round")} ${m.round}/${m.rounds} · ${T("委員","Committee")} ${m.current+1}/${m.member_count}<br>${T("談判點數","Action Points")} <b>${m.ap}/${m.ap_per_round}</b></div></div>
-  ${turnTimerHtml()}${specialsBar(m.specials)}<div class="meeting-committee">${committee}</div><div class="meeting-columns"><div><h3>${T("客戶評估權重","Customer Evaluation Weights")}</h3>${weightRows}<div class="meeting-support"><b>${T("我方支持度","Our Support")}</b><span class="meeting-track"><i style="width:${Math.max(0,Math.min(100,m.support))}%"></i></span><b class="num">${Math.round(m.support)}%</b></div><h3>${T("手牌","Your Hand")}</h3><div class="meeting-hand">${hand || `<p class="muted">${T("手牌已用完，請結束回合。","No cards left. End the round.")}</p>`}</div></div><aside><h3>${T("談判紀錄","Negotiation Log")}</h3><div class="meeting-log" aria-live="polite">${plays}</div><p class="muted">${T("現金","Cash")}: ${fmt(m.cash,1)} ${T("億","NT$100M")} · ${T("對手","Rival")}: ${esc(m.rival_id || "—")}</p></aside></div>
+  ${turnTimerHtml(m.specials)}${specialsBar(m.specials)}<div class="meeting-committee">${committee}</div><div class="meeting-columns"><div><h3>${T("客戶評估權重","Customer Evaluation Weights")}</h3>${weightRows}<div class="meeting-support"><b>${T("我方支持度","Our Support")}</b><span class="meeting-track"><i style="width:${Math.max(0,Math.min(100,m.support))}%"></i></span><b class="num">${Math.round(m.support)}%</b></div><h3>${T("手牌","Your Hand")}</h3><div class="meeting-hand">${hand || `<p class="muted">${T("手牌已用完，請結束回合。","No cards left. End the round.")}</p>`}</div></div><aside><h3>${T("談判紀錄","Negotiation Log")}</h3><div class="meeting-log" aria-live="polite">${plays}</div><p class="muted">${T("現金","Cash")}: ${fmt(m.cash,1)} ${T("億","NT$100M")} · ${T("對手","Rival")}: ${esc(m.rival_id || "—")}</p></aside></div>
   <div class="meeting-actions"><button data-meeting-delegate>${T("委任幕僚 / Delegate to staff","Delegate to staff")}</button><button class="primary" data-meeting-end>${T("結束回合，對手出牌","End Round · Rival Plays")}</button></div></section>`;
   turnTimerSync(`m:${m.current}:${m.round}`);
 }
@@ -1340,7 +1357,8 @@ function renderMeetingScreen() {
 // T21 C2b: per-round turn timer for the negotiation screens. Real-time UI pressure only: the engine
 // has no clock, nothing is saved, no game time passes. Timeout = forced delegation (the screens' own
 // delegate button is clicked, so feedback/sound/errors go through the normal action path).
-const TURN = { pref: null, key: null, deadline: 0, total: 0, pausedAt: 0, warned: false, fired: false, lastSec: null, handle: null };
+const TURN = { pref: null, key: null, deadline: 0, total: 0, pausedAt: 0, warned: false, fired: false, lastSec: null, handle: null,
+  items: null, usedRound: 0, ot: { items_per_match: 0, seconds: 15, max_per_round: 1 } };   // C4 overtime: browser-only, never saved
 function turnPref() {
   if (TURN.pref) return TURN.pref;
   let v = null; try { v = localStorage.getItem("chipwar.turnTimer"); } catch (e) { /* ignore */ }
@@ -1351,16 +1369,31 @@ function setTurnPref(v) {
   TURN.pref = v; try { localStorage.setItem("chipwar.turnTimer", v); } catch (e) { /* ignore */ }
   TURN.key = null; render();
 }
-function turnTimerHtml() {
-  const p = turnPref(), opt = (v, label) => `<option value="${v}" ${p === v ? "selected" : ""}>${label}</option>`;
-  return `<div class="turn-timer" id="turn-timer" data-state="ok"><span id="turn-timer-text" class="num" aria-live="off"></span><span class="turn-bar"><i id="turn-timer-fill"></i></span><label class="turn-pref">${T("限時", "Timer")} <select data-turn-pref aria-label="${T("出牌時限", "Turn time limit")}">${opt("30", T("30 秒", "30 s"))}${opt("60", T("60 秒", "60 s"))}${opt("off", T("不限時", "No limit"))}</select></label></div>`;
+function turnClockSvg() {
+  const ticks = [0, 90, 180, 270].map(a => `<line x1="20" y1="4.5" x2="20" y2="7.5" transform="rotate(${a} 20 20)"/>`).join("");
+  return `<svg class="turn-clock" id="turn-clock" viewBox="0 0 40 40" role="img" aria-hidden="true"><circle class="ring" cx="20" cy="20" r="16"/><g class="ticks">${ticks}</g><line id="turn-clock-hand" class="hand" x1="20" y1="20" x2="20" y2="9"/><circle class="hub" cx="20" cy="20" r="2"/></svg><i class="turn-ripple" id="turn-ripple" aria-hidden="true"></i>`;
 }
-function turnTimerStop() { if (TURN.handle) { clearInterval(TURN.handle); TURN.handle = null; } TURN.key = null; }
+function overtimeButtonHtml() {
+  const o = TURN.ot, left = TURN.items === null ? o.items_per_match : TURN.items;
+  if (!o.items_per_match || turnPref() === "off") return "";
+  const ok = left > 0 && TURN.usedRound < o.max_per_round && !TURN.fired;
+  const why = left <= 0 ? T("加時鬧鐘已用完", "No overtime alarms left") : TURN.usedRound >= o.max_per_round ? T("本回合已用過加時", "Already used overtime this round") : "";
+  return `<button type="button" class="overtime-btn" id="overtime-btn" data-overtime ${ok ? "" : "disabled"} title="${esc(why || T(`加時 +${o.seconds} 秒`, `+${o.seconds} s`))}" aria-label="${T(`使用加時鬧鐘，加 ${o.seconds} 秒，剩 ${left} 個`, `Use an overtime alarm: +${o.seconds} seconds, ${left} left`)}">⏰ <b>×${left}</b> <span>+${o.seconds}${T("秒", "s")}</span></button>`;
+}
+function turnTimerHtml(sp) {
+  if (sp && sp.overtime) TURN.ot = sp.overtime;
+  const p = turnPref(), opt = (v, label) => `<option value="${v}" ${p === v ? "selected" : ""}>${label}</option>`;
+  return `<div class="turn-timer" id="turn-timer" data-state="ok">${turnClockSvg()}<span id="turn-timer-text" class="num" aria-live="off"></span><span class="turn-bar"><i id="turn-timer-fill"></i></span><label class="turn-pref">${T("限時", "Timer")} <select data-turn-pref aria-label="${T("出牌時限", "Turn time limit")}">${opt("30", T("30 秒", "30 s"))}${opt("60", T("60 秒", "60 s"))}${opt("off", T("不限時", "No limit"))}</select></label>${overtimeButtonHtml()}</div>`;
+}
+function turnTimerStop() { if (TURN.handle) { clearInterval(TURN.handle); TURN.handle = null; } TURN.key = null; TURN.items = null; TURN.usedRound = 0; }
 function turnTimerPaint(remaining) {
   const text = $("turn-timer-text"), fill = $("turn-timer-fill"), box = $("turn-timer");
   if (!text || !box) return;
-  if (turnPref() === "off") { text.textContent = "⏱ " + T("不限時", "No time limit"); if (fill) fill.style.width = "100%"; box.dataset.state = "off"; return; }
+  const hand = $("turn-clock-hand"), clock = $("turn-clock");
+  if (turnPref() === "off") { text.textContent = "⏱ " + T("不限時", "No time limit"); if (fill) fill.style.width = "100%"; box.dataset.state = "off"; if (clock) clock.dataset.state = "off"; return; }
   const warn = remaining <= 10;
+  if (hand) hand.style.transform = `rotate(${Math.round((1 - Math.max(0, Math.min(1, remaining / TURN.total))) * 360)}deg)`;
+  if (clock) clock.dataset.state = remaining <= 0 ? "ringing" : warn ? "warn" : "ok";
   text.textContent = (warn ? "⚠ " : "⏱ ") + remaining + " " + T("秒", "s") + (warn ? " · " + T("最後 10 秒", "last 10 seconds") : "");
   if (fill) fill.style.width = Math.max(0, Math.min(100, remaining / TURN.total * 100)) + "%";
   box.dataset.state = warn ? "warn" : "ok";
@@ -1382,11 +1415,26 @@ function turnTimerTick() {
     if (btn) btn.click();
   }
 }
+function useOvertime() {
+  const o = TURN.ot, left = TURN.items === null ? o.items_per_match : TURN.items;
+  if (!o.items_per_match || turnPref() === "off" || left <= 0 || TURN.usedRound >= o.max_per_round || TURN.fired) return;
+  TURN.items = left - 1; TURN.usedRound += 1;
+  TURN.deadline += o.seconds * 1000; TURN.total += o.seconds; TURN.warned = false; TURN.lastSec = null;
+  SFX.play("coin"); SFX.play("tick");
+  const box = $("turn-timer");
+  if (box) { box.classList.remove("overtime-anim"); void box.offsetWidth; box.classList.add("overtime-anim"); setTimeout(() => box.classList.remove("overtime-anim"), 900); }
+  FX.floatText("#turn-timer", `+${o.seconds} ${T("秒", "s")}`, "gain");
+  const btn = $("overtime-btn");                     // refresh the count/disabled state in place (no re-render, timer keeps running)
+  if (btn) btn.outerHTML = overtimeButtonHtml();
+  turnTimerTick();
+}
 function turnTimerSync(key) {
   const p = turnPref();
   if (p === "off") { if (TURN.handle) { clearInterval(TURN.handle); TURN.handle = null; } TURN.key = key; turnTimerPaint(0); return; }
   if (key !== TURN.key) {                            // new round/member restarts; playing cards does not
     TURN.key = key; TURN.total = Number(p); TURN.deadline = Date.now() + TURN.total * 1000; TURN.warned = false; TURN.fired = false; TURN.lastSec = null;
+    TURN.usedRound = 0; if (TURN.items === null) TURN.items = TURN.ot.items_per_match;
+    const ob = $("overtime-btn"); if (ob) ob.outerHTML = overtimeButtonHtml();
   }
   if (!TURN.handle && !TURN.fired) TURN.handle = setInterval(turnTimerTick, 250);
   turnTimerTick();
@@ -1463,7 +1511,7 @@ function renderFinScreen() {
     <p class="${t.refused ? "bad" : "muted"} small" role="status">${t.refused ? T("⚠ 支持度低於門檻，銀行會拒絕貸款（冷卻 2 季、信任下降）。", "⚠ Support is below the threshold: the bank would refuse (cooldown and a trust hit).") : T(`支持度比委任基準 ${diff >= 0 ? "高" : "低"} ${Math.abs(diff).toFixed(1)} 點：${better ? "條件比市場好" : worse ? "條件比市場差" : "與市場相同"}。`, `Support is ${Math.abs(diff).toFixed(1)} points ${diff >= 0 ? "above" : "below"} the delegate baseline: ${better ? "better than market" : worse ? "worse than market" : "same as market"}.`)}</p></div>`;
   root.hidden = false;
   root.innerHTML = `<section class="meeting-panel"><div class="meeting-head"><div><small class="muted">${esc(S.date)} · ${T("銀行融資談判", "Bank Loan Negotiation")}</small><h2 id="meeting-title">${T("授信委員會談判", "Credit Committee Negotiation")}</h2><b>${T("申請金額", "Requested")} ${fmt(n.amount, 1)} ${T("億", "NT$100M")}</b></div><div class="num">${T("回合", "Round")} ${n.round}/${n.rounds} · ${T("委員", "Member")} ${n.current + 1}/${n.members.length}<br>${T("談判點數", "Action Points")} <b>${n.ap}</b></div></div>
-  ${turnTimerHtml()}${specialsBar(n.specials)}<div class="meeting-committee">${committee}</div><div class="meeting-columns"><div><h3>${T("委員評估權重", "Committee Weights")}</h3>${weightRows}<div class="meeting-support"><b>${T("整體支持度", "Overall support")}</b><span class="meeting-track"><i style="width:${Math.max(0, Math.min(100, n.support))}%"></i></span><b class="num">${Math.round(n.support)}%</b></div><h3>${T("手牌", "Your Hand")}</h3><div class="meeting-hand">${hand || `<p class="muted">${T("手牌已用完，請結束回合。", "No cards left. End the round.")}</p>`}</div></div><aside><h3>${T("條件預覽", "Terms Preview")}</h3>${termsHtml}<h3>${T("談判紀錄", "Log")}</h3><div class="meeting-log" aria-live="polite">${log}</div><p class="muted">${T("現金", "Cash")}: ${fmt(S.company.cash, 1)} ${T("億", "NT$100M")}</p></aside></div>
+  ${turnTimerHtml(n.specials)}${specialsBar(n.specials)}<div class="meeting-committee">${committee}</div><div class="meeting-columns"><div><h3>${T("委員評估權重", "Committee Weights")}</h3>${weightRows}<div class="meeting-support"><b>${T("整體支持度", "Overall support")}</b><span class="meeting-track"><i style="width:${Math.max(0, Math.min(100, n.support))}%"></i></span><b class="num">${Math.round(n.support)}%</b></div><h3>${T("手牌", "Your Hand")}</h3><div class="meeting-hand">${hand || `<p class="muted">${T("手牌已用完，請結束回合。", "No cards left. End the round.")}</p>`}</div></div><aside><h3>${T("條件預覽", "Terms Preview")}</h3>${termsHtml}<h3>${T("談判紀錄", "Log")}</h3><div class="meeting-log" aria-live="polite">${log}</div><p class="muted">${T("現金", "Cash")}: ${fmt(S.company.cash, 1)} ${T("億", "NT$100M")}</p></aside></div>
   <div class="meeting-actions"><button data-fin-delegate>${T("改為委任（市場條件）", "Switch to delegate (market terms)")}</button><button data-fin-auto>${T("幕僚代打到結束", "Staff plays it out")}</button><button class="primary" data-fin-end>${T("結束回合，銀行回應", "End Round · Bank Responds")}</button></div></section>`;
   turnTimerSync(`f:${n.current}:${n.round}`);
 }
@@ -1915,6 +1963,7 @@ document.addEventListener("click", async ev => {
   else if (t.id === "btn-tree") showTree();
   else if (t.dataset.co !== undefined) { NEW_CO = t.dataset.co; document.querySelectorAll(".co").forEach(b => { b.classList.toggle("sel", b.dataset.co === NEW_CO); b.setAttribute("aria-checked", b.dataset.co === NEW_CO); }); }
   else if (t.id === "btn-build") { const r = run("build", "build_fab"); if (r && r.ok) toast(T("新廠動工。", "Fab construction started.")); }
+  else if (t.dataset.overtime !== undefined) useOvertime();
   else if (t.dataset.help !== undefined) showHelp(t.dataset.help);
   else if (t.id === "btn-loan") { const r = run("loan", "loan", num("fin-amt")); if (r && r.ok) toast(T("已借款。", "Loan received.")); }
   else if (t.id === "btn-bond") { const r = run("bond", "bond", num("fin-amt")); if (r && r.ok) toast(T("公司債發行完成。", "Bonds issued.")); }

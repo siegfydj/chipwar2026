@@ -203,6 +203,11 @@
       "easy": 0,
       "normal": 1,
       "hard": 2
+    },
+    "overtime": {
+      "items_per_match": 1,
+      "seconds": 15,
+      "max_per_round": 1
     }
   }
 }
