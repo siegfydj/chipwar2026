@@ -77,7 +77,7 @@ T3 資料、P1 引擎與 P2 會議畫面已完成。原 §8 史實劇本戰不�
 規格：`docs/design/EXECUTIVES_FACTIONS.md`。T10 高管（五項屬性、職位、忠誠與挖角；**虛構姓名**）→ T11 廠區（廠長、資本支出等級、專利壁壘）→ T12 機台與 EDA（接 `litho.json`，供應稀缺）→ T13 商譽、外交與計略。各自有 `enabled` 開關，disabled 時行為不變。排在現有清單之後；T10 高管資料可先交 Gemini。
 
 ## T14｜人物頭像：五片組裝式像素畫（負責：ChatGPT；2026-11-13 使用者追加）
-規格：`docs/design/PORTRAITS.md`。上、眼、鼻、下、口五片零件＋服裝組合成頭像，零件以資料儲存、Canvas 繪製、全部原創；特殊人物用專屬零件。T10 資料就位後進行。
+規格：`docs/design/PORTRAITS.md`。上、眼、鼻、下、口五片零件＋服裝組合成頭像，零件以資料儲存、Canvas 繪製、全部原創；特殊人物用專屬零件。T10 資料就位後進行。**2026-11-17 工單已發**：`docs/handoff/WORKORDER_CHATGPT_ART.md`（工作包 A 零件庫＋48 位指派＋預覽頁；工作包 B 原創圖示組）；ChatGPT 只交付資料與預覽頁（`docs/handoff/incoming/`），Claude 以 `tools/check_portraits_draft.py` 驗收並負責整合進遊戲。特殊人物 exec_049～054 不在此工單。
 
 
 ## T15｜逐筆訂單戰鬥系統（使用者核准，2026-11-13）
