@@ -1,6 +1,6 @@
 """Validate a T14 portrait parts draft (docs/handoff/incoming/portraits_draft.json) and assignments.
 
-    python tools/check_portraits_draft.py portraits_draft.json [portrait_assignments_draft.json]
+    python tools/check_portraits_draft.py portraits_draft.json [portrait_assignments_draft.json] [--gender executive_portrait_gender.json]
 
 Checks the contract in docs/handoff/WORKORDER_CHATGPT_ART.md: box sizes, characters, minimum counts,
 palette/sets, the seam rules and (when given) the 48 assignments. Exit code 1 on any error.
@@ -77,6 +77,49 @@ def check_parts(doc: dict) -> list:
     return errs
 
 
+def check_distinct(doc: dict) -> list:
+    """Identical parts are errors; near-identical ones (< 1.5% of the box differs) are reported as errors too."""
+    import itertools
+    errs = []
+    for cat, lst in doc.get("parts", {}).items():
+        for p, q in itertools.combinations(lst, 2):
+            rows_p, rows_q = p.get("rows", []), q.get("rows", [])
+            if rows_p == rows_q:
+                errs.append(f"{p['id']} and {q['id']} are identical (a duplicate adds no variety)")
+                continue
+            total = sum(len(r) for r in rows_p) or 1
+            diff = sum(1 for r1, r2 in zip(rows_p, rows_q) for c1, c2 in zip(r1, r2) if c1 != c2)
+            if cat not in ("lower",) and diff / total < 0.015:
+                errs.append(f"{p['id']} and {q['id']} differ in only {diff} pixels ({diff / total:.1%}) - too similar")
+    return errs
+
+
+def check_gender(doc: dict, asg: dict, presentation: dict) -> list:
+    """Portraits must not contradict the executive's name-based presentation (executive_portrait_gender.json)."""
+    errs = []
+    tops = {p["id"]: p.get("tags", {}).get("gender_presentation", "any") for p in doc["parts"]["top"]}
+    lowers = {p["id"]: p.get("tags", {}).get("gender_presentation", "any") for p in doc["parts"]["lower"]}
+    allowed = {"f": {"f", "neutral", "any"}, "m": {"m", "neutral", "any"}, "neutral": {"f", "m", "neutral", "any"}}
+    for eid, a in asg.items():
+        want = presentation.get(eid)
+        if want is None:
+            continue
+        for label, table in (("top", tops), ("lower", lowers)):
+            have = table.get(a.get(label), "any")
+            if have not in allowed[want]:
+                errs.append(f"{eid} ({want}): {label} {a.get(label)} is tagged '{have}'")
+    need = {"f": 0, "m": 0}
+    for p in doc["parts"]["top"]:
+        t = p.get("tags", {}).get("gender_presentation")
+        if t in ("f", "neutral"):
+            need["f"] += 1
+        if t in ("m", "neutral"):
+            need["m"] += 1
+    if need["f"] < 7 or need["m"] < 7:
+        errs.append(f"top parts usable for f/m presentation: {need['f']}/{need['m']} (need >= 7 each, counting neutral)")
+    return errs
+
+
 def check_assignments(doc: dict, asg: dict) -> list:
     errs = []
     have = {c: {p["id"] for p in doc.get("parts", {}).get(c, [])} for c in MIN_COUNT}
@@ -104,9 +147,18 @@ def main(argv) -> int:
         print(__doc__)
         return 2
     doc = json.loads(Path(argv[0]).read_text(encoding="utf-8"))
-    errs = check_parts(doc)
+    gender_path = None
+    if "--gender" in argv:
+        i = argv.index("--gender")
+        gender_path = argv[i + 1]
+        argv = argv[:i] + argv[i + 2:]
+    errs = check_parts(doc) + check_distinct(doc)
     if len(argv) > 1:
-        errs += check_assignments(doc, json.loads(Path(argv[1]).read_text(encoding="utf-8")))
+        asg = json.loads(Path(argv[1]).read_text(encoding="utf-8"))
+        errs += check_assignments(doc, asg)
+        if gender_path:
+            pres = json.loads(Path(gender_path).read_text(encoding="utf-8"))["presentation"]
+            errs += check_gender(doc, asg, pres)
     for e in errs:
         print("ERROR", e)
     print(f"portraits draft: {len(errs)} errors")
