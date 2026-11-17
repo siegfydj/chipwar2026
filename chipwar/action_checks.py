@@ -234,8 +234,11 @@ def _core(g, action, args):
             check(g, "card_cash", cash_req <= co.cash + 1e-9, co.cash, cash_req, "億",
                   {"required": f"{cash_req:.1f}", "current": f"{co.cash:.1f}"}),
         ])
+        from . import card_rules as cr
+        if not card.get("special_kind"):
+            out.append(check(g, "card_blocked", not cr.blocked_for(member, card.get("stance"), mt["round"]),
+                             card.get("stance"), "not exempted", params={"stance": card.get("stance") or ""}))
         if card.get("special_kind"):
-            from . import card_rules as cr
             reason = cr.special_limit_reason(g, card, member, mt["used"], nego.cards(g))
             out.append(check(g, "card_special_limit", reason is None, reason or "ok", "ok",
                              params={"kind": reason or ""}))
@@ -281,6 +284,15 @@ def _fin_collateral_check(g, card, n):
     return [check(g, "fin_no_collateral", fc.best_pledgeable(g) is not None, len(fc.pledgeable_fabs(g)), 1)]
 
 
+def _fin_blocked_check(g, card, n):
+    if card.get("special_kind"):
+        return []
+    from . import card_rules as cr
+    member = n["members"][n["current"]]
+    return [check(g, "card_blocked", not cr.blocked_for(member, card.get("stance"), n["round"]),
+                  card.get("stance"), "not exempted", params={"stance": card.get("stance") or ""})]
+
+
 def _fin_special_check(g, card, n):
     if not card.get("special_kind"):
         return []
@@ -314,7 +326,7 @@ def _fin_core(g, action, args):
                   {"required": card["ap"], "current": n["ap"]}),
             check(g, "fin_card_cash", cost <= g.player.cash + 1e-9, g.player.cash, cost, "億",
                   {"cost": f"{cost:.2f}"}),
-        ] + _fin_collateral_check(g, card, n) + _fin_special_check(g, card, n)
+        ] + _fin_collateral_check(g, card, n) + _fin_blocked_check(g, card, n) + _fin_special_check(g, card, n)
     kind = args.get("kind", "bank_loan")
     amount = float(args.get("amount", 0))
     out.append(check(g, "fin_kind", kind in c["kinds"], kind, c["kinds"]))

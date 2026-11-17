@@ -489,7 +489,7 @@ def meeting_state() -> str:
             plays.append({
                 "side": play["side"], "round": play["round"], "card": play["card"],
                 "name": card.get("name_en", play["card"]) if G.lang == "en" else card.get("name_zh", play["card"]),
-                "trapped": bool(play.get("trapped")),
+                "trapped": play.get("trapped") or False,
             })
         return {
             "specials": cr.public_view(G, member, mt.get("global")),

@@ -159,7 +159,77 @@ def public_view(eng, member: dict, gid: Optional[str]) -> dict:
     """What the UI may show: active shields, whether a trap is set (not its stance), the global condition."""
     g = global_def(eng, gid)
     return {"enabled": enabled(eng),
+            # C4: UI-only overtime clock settings (the item count lives in the browser, never in the save)
+            "overtime": dict(cfg(eng).get("overtime", {"items_per_match": 0, "seconds": 0, "max_per_round": 0})),
             "shields": [s["stance"] for s in member.get("shields", [])],
             "trap_set": bool(member.get("trap")),
+            "rival_trap_set": bool(member.get("rival_trap")),
+            "rival_trap_sprung": member.get("rival_trap_sprung"),
+            "blocked": [b["stance"] for b in member.get("blocked", [])],
+            "telegraph": member.get("telegraph") if rival_level(eng) >= 2 else None,
             "global": ({"id": g["id"], "name": g["name_en"] if eng.lang == "en" else g["name_zh"],
                         "desc": g["desc_en"] if eng.lang == "en" else g["desc_zh"]} if g else None)}
+
+
+# ================================================================== C3: the rival uses specials, hard-mode telegraph
+def rival_level(eng) -> int:
+    """0 = the rival uses no specials (easy), 1 = exempt (normal), 2 = exempt + hidden trap + telegraph (hard)."""
+    if not enabled(eng):
+        return 0
+    table = cfg(eng).get("rival_specials", {"easy": 0, "normal": 1, "hard": 2})
+    return int(table.get(eng.difficulty, table.get("normal", 1)))
+
+
+def setup_member(eng, member: dict, player_ids: List[str], all_cards: Dict[str, dict]) -> None:
+    """Called when a member becomes current: the rival (hard) sets one hidden trap on the stance the
+    player's remaining cards contain most (pure function of the shuffled deck, so no new randomness)."""
+    if rival_level(eng) < 2 or "rival_trap" in member:
+        return
+    counts = {s: 0 for s in STANCES}
+    for cid in player_ids:
+        c = all_cards.get(cid, {})
+        if not c.get("special_kind") and c.get("stance") in counts:
+            counts[c["stance"]] += 1
+    member["rival_trap"] = {"stance": sorted(STANCES, key=lambda s: (-counts[s], s))[0]}
+    member["rival_exempt_used"] = 0
+
+
+def blocked_for(member: dict, stance: Optional[str], rnd: int) -> bool:
+    """Is the player forbidden to play this stance in round ``rnd`` (a rival exempt)?"""
+    return any(b["stance"] == stance and b["round"] == rnd for b in member.get("blocked", []))
+
+
+def rival_trap_factor(eng, member: dict, card: dict) -> Optional[float]:
+    """If the player's (non-special) card springs the rival's hidden trap: consume it, return the factor."""
+    t = member.get("rival_trap")
+    if t and not card.get("special_kind") and card.get("stance") == t["stance"] and enabled(eng):
+        member["rival_trap"] = None
+        member["rival_trap_sprung"] = t["stance"]
+        return float(cfg(eng)["trap_effect_factor"])
+    return None
+
+
+def rival_exempt_after_round(eng, member: dict, plays: List[dict], all_cards: Dict[str, dict], rnd: int) -> None:
+    """After the rival's turn: block, for the player's next round, the stance the player used most this
+    round (normal: once per member; hard: once per member too). Deterministic; announced publicly."""
+    if rival_level(eng) < 1 or member.get("rival_exempt_used", 0) >= 1:
+        return
+    counts = {s: 0 for s in STANCES}
+    for p in plays:
+        c = all_cards.get(p["card"], {})
+        if p["side"] == "player" and p["round"] == rnd and not c.get("special_kind") and c.get("stance") in counts:
+            counts[c["stance"]] += 1
+    best = sorted(STANCES, key=lambda s: (-counts[s], s))[0]
+    if counts[best] == 0:
+        return
+    member["blocked"] = [{"stance": best, "round": rnd + 1}]
+    member["rival_exempt_used"] = member.get("rival_exempt_used", 0) + 1
+
+
+def telegraph_stance(eng, member: dict, first_card: Optional[dict]) -> Optional[str]:
+    """Hard difficulty only: publicly announce the stance the rival will lead with next round."""
+    if rival_level(eng) < 2:
+        member["telegraph"] = None
+        return None
+    member["telegraph"] = first_card.get("stance") if first_card else None
+    return member["telegraph"]
