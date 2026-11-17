@@ -159,6 +159,8 @@ def public_view(eng, member: dict, gid: Optional[str]) -> dict:
     """What the UI may show: active shields, whether a trap is set (not its stance), the global condition."""
     g = global_def(eng, gid)
     return {"enabled": enabled(eng),
+            # C4: UI-only overtime clock settings (the item count lives in the browser, never in the save)
+            "overtime": dict(cfg(eng).get("overtime", {"items_per_match": 0, "seconds": 0, "max_per_round": 0})),
             "shields": [s["stance"] for s in member.get("shields", [])],
             "trap_set": bool(member.get("trap")),
             "global": ({"id": g["id"], "name": g["name_en"] if eng.lang == "en" else g["name_zh"],

@@ -208,3 +208,20 @@ def test_same_seed_same_global_and_hand():
     fn.start(a, "bank_loan", 40.0)
     fn.start(b, "bank_loan", 40.0)
     assert a.finance_negotiation == b.finance_negotiation
+
+
+def test_public_view_exposes_overtime_settings_only_as_ui_config():
+    g = fin(True)
+    fn.start(g, "bank_loan", 20.0)
+    ot = fn.view(g)["specials"]["overtime"]
+    assert ot == {"items_per_match": 1, "seconds": 15, "max_per_round": 1}
+    assert "overtime" not in json.dumps(save.to_dict(g))        # the item count is never saved
+
+
+def test_overtime_lint_range(tmp_path):
+    for name in ("config.json", "finance_cards.json", "card_specials.json"):
+        (tmp_path / name).write_text((DATA / name).read_text(encoding="utf-8"), encoding="utf-8")
+    cfg = json.loads((tmp_path / "config.json").read_text(encoding="utf-8"))
+    cfg["card_rules"]["overtime"]["seconds"] = 600
+    (tmp_path / "config.json").write_text(json.dumps(cfg), encoding="utf-8")
+    assert any("overtime" in e for e in lint_finance_negotiation(tmp_path))

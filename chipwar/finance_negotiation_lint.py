@@ -132,6 +132,9 @@ def _lint_card_rules(s: dict) -> list:
             out.append("special-card limits must be >= 0")
         if not -1.0 <= float(s["trap_effect_factor"]) <= 1.0:
             out.append("trap_effect_factor must be within -1..1")
+        ot = s["overtime"]
+        if not (0 <= int(ot["items_per_match"]) <= 3 and 5 <= int(ot["seconds"]) <= 60 and 1 <= int(ot["max_per_round"]) <= 3):
+            out.append("card_rules.overtime out of range (items 0..3, seconds 5..60, max_per_round 1..3)")
     except (KeyError, TypeError, ValueError) as e:
         out.append(f"card_rules special config invalid: {e!r}")
     return out
