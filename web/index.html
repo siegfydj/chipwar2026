@@ -632,6 +632,61 @@ body{background-color:var(--bg);background-image:
  .be-pilot h2{font-size:15px}.be-pilot p{font-size:11px}
  .be-main .grid{gap:11px}.be-main .col{gap:11px}}
 
+
+/* V2 BeOS workspace navigation: preserve the existing game DOM and handlers. */
+.be-launcher .be-launch{width:100%;cursor:pointer;transition:background .2s,transform .18s}
+.be-launcher .be-launch.is-active{background:rgba(242,201,76,.23)!important;border:1px solid #ffe39c!important}
+.be-launcher .be-launch.is-active .be-launch-icon{background:linear-gradient(#ffe493,#d9b64d);border-color:#8b6d2a;color:#273746}
+.be-launcher .be-launch:hover{background:rgba(255,255,255,.13)!important}
+.be-main .be-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:0}
+.be-main .be-grid>.col{display:contents}
+.be-main .be-grid>.col>.win{min-width:0;margin:0}
+.be-main .be-grid>.col>.win:not([hidden]){animation:be-panel-appear .2s ease both}
+body[data-be-view="fabs"] .be-grid,body[data-be-view="reports"] .be-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+body[data-be-view="fabs"] .be-grid .win[data-be-view="fabs"]:first-child,body[data-be-view="orders"] .be-grid .win[data-be-view="orders"]{grid-column:1/-1}
+@keyframes be-panel-appear{from{opacity:.5;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.be-view-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 15px;
+  margin-bottom:15px;border:2px solid #778a9b;border-left:7px solid #f2c94c;
+  background:linear-gradient(#ecf1f6,#c4d0dc);box-shadow:3px 4px 0 rgba(14,46,75,.27);color:#23394d}
+.be-view-banner h2{margin:0;font:800 19px var(--f-body)}.be-view-banner p{margin:4px 0 0;font-size:12px;color:#536575}
+.be-view-banner small{font:700 10px var(--f-data);letter-spacing:.08em;color:#5c6d7d}
+.be-dashboard{display:grid;gap:15px}.be-dashboard .be-pilot{margin:0}
+.be-dashboard-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.be-stat{padding:13px 14px;min-width:0;color:#24394c;border:2px solid #8092a4;
+ background:linear-gradient(#f2f5f8,#d2dde7);box-shadow:3px 4px 0 rgba(7,32,61,.23)}
+.be-stat>span{font-size:12px;color:#526779}.be-stat>b{display:block;margin:6px 0;font:800 clamp(21px,2.2vw,33px)/1.2 var(--f-data);
+ letter-spacing:-.04em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.be-stat>small{font-size:11px;color:#526779}
+.be-stat-meter{height:6px;background:#c0cdd7;border:1px solid #9aabb9;margin-top:11px;overflow:hidden}
+.be-stat-meter i{height:100%;display:block;background:#248e80}
+.be-stat.be-risk .be-stat-meter i{background:#dc974b}
+.be-dashboard-panels{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:15px}
+.be-dashboard-card{min-width:0;border:2px solid #7a8c9e;background:#edf1f5;color:#233a4b;box-shadow:3px 4px 0 rgba(7,32,61,.22)}
+.be-dashboard-card>h3{margin:0;border-top:5px solid #f2c94c;border-bottom:1px solid #a4b2bf;
+ padding:9px 12px;background:linear-gradient(#d3dfe9,#b9c9d7);font:800 14px var(--f-body)}
+.be-dashboard-card>.body{padding:12px}.be-dashboard-card .chart{max-width:100%}
+.be-wafer{width:100%;height:auto;max-height:195px;background:#223c52;border:1px solid #7a91a6;display:block}
+.be-wafer-spin{transform-origin:140px 96px;animation:be-wafer-spin 16s linear infinite}
+.be-wafer-scan{animation:be-wafer-scan 3.5s ease-in-out infinite alternate}
+.be-wafer-led{animation:be-wafer-led 2s ease-in-out infinite}
+@keyframes be-wafer-spin{to{transform:rotate(360deg)}}
+@keyframes be-wafer-scan{from{transform:translateX(-42px)}to{transform:translateX(42px)}}
+@keyframes be-wafer-led{0%,100%{opacity:.35}50%{opacity:1}}
+.be-fab-caption{display:flex;flex-wrap:wrap;gap:6px 13px;margin-top:8px;font-size:12px;color:#4c6074}
+.be-fab-caption b{color:#193950}
+.be-shortcuts{display:flex;flex-wrap:wrap;gap:9px}
+.be-shortcuts button{border:2px solid #aa8a35;background:linear-gradient(#fff9df,#f2d46b);color:#23394e!important;
+ font-weight:800;padding:10px 13px;cursor:pointer;box-shadow:2px 3px 0 rgba(5,30,53,.24)}
+.be-shortcuts button:hover{background:#fff0b0}
+body[data-motion="off"] .be-wafer *,body[data-motion="reduced"] .be-wafer *{animation:none!important}
+@media(prefers-reduced-motion:reduce){.be-wafer *{animation:none!important}.be-main .be-grid .win{animation:none!important}}
+@media(max-width:940px){.be-dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .be-dashboard-panels{grid-template-columns:1fr}}
+@media(max-width:720px){body[data-be-view="fabs"] .be-grid,body[data-be-view="reports"] .be-grid{grid-template-columns:1fr}
+ .be-view-banner{padding:9px 12px}}
+@media(max-width:520px){.be-dashboard-stats{gap:9px}.be-stat{padding:9px}.be-stat>b{font-size:21px}
+ .be-launcher .be-launch{min-width:54px;flex:1 1 22%}.be-dashboard-panels{gap:11px}}
+
 </style>
 
 <div class="be-deskbar" role="banner"><span class="be-logo">BeOS <span style="opacity:.5">/</span> Chipwar2026</span><span class="be-right"><span class="be-active">● 晶圓戰爭</span> <span>WORKSPACE 01</span></span></div>
@@ -644,14 +699,14 @@ body{background-color:var(--bg);background-image:
 
 <div id="app" hidden>
   <div class="be-workspace">
-  <nav class="be-launcher" aria-label="工作站模組切換">
-    <a class="be-launch" href="#be-home" aria-label="回到遊戲總覽"><span class="be-launch-icon" aria-hidden="true">▣</span>總覽</a>
-    <a class="be-launch" href="#fabs" aria-label="前往晶圓廠"><span class="be-launch-icon" aria-hidden="true">▤</span>晶圓廠</a>
-    <a class="be-launch" href="#rd" aria-label="前往研發"><span class="be-launch-icon" aria-hidden="true">⚙</span>研發</a>
-    <a class="be-launch" href="#offers" aria-label="前往訂單"><span class="be-launch-icon" aria-hidden="true">▦</span>訂單</a>
-    <a class="be-launch" href="#finance" aria-label="前往財務"><span class="be-launch-icon" aria-hidden="true">▥</span>財務</a>
-    <a class="be-launch" href="#directory-list" aria-label="前往企業名錄"><span class="be-launch-icon" aria-hidden="true">◎</span>企業</a>
-    <a class="be-launch" href="#report" aria-label="前往上季報告"><span class="be-launch-icon" aria-hidden="true">▤</span>報告</a>
+  <nav class="be-launcher" aria-label="遊戲功能切換">
+    <button type="button" class="be-launch" data-be-target="dashboard" aria-pressed="true"><span class="be-launch-icon" aria-hidden="true">▣</span><span data-be-nav-label="dashboard">總覽</span></button>
+    <button type="button" class="be-launch" data-be-target="fabs" aria-pressed="false"><span class="be-launch-icon" aria-hidden="true">▤</span><span data-be-nav-label="fabs">晶圓廠</span></button>
+    <button type="button" class="be-launch" data-be-target="orders" aria-pressed="false"><span class="be-launch-icon" aria-hidden="true">▦</span><span data-be-nav-label="orders">訂單</span></button>
+    <button type="button" class="be-launch" data-be-target="rd" aria-pressed="false"><span class="be-launch-icon" aria-hidden="true">⚙</span><span data-be-nav-label="rd">研發</span></button>
+    <button type="button" class="be-launch" data-be-target="finance" aria-pressed="false"><span class="be-launch-icon" aria-hidden="true">▥</span><span data-be-nav-label="finance">財務</span></button>
+    <button type="button" class="be-launch" data-be-target="directory" aria-pressed="false"><span class="be-launch-icon" aria-hidden="true">◎</span><span data-be-nav-label="directory">企業</span></button>
+    <button type="button" class="be-launch" data-be-target="reports" aria-pressed="false"><span class="be-launch-icon" aria-hidden="true">▤</span><span data-be-nav-label="reports">報告</span></button>
   </nav>
   <div class="be-main">
   <header class="bar" id="be-home">
@@ -675,6 +730,7 @@ body{background-color:var(--bg);background-image:
     <span id="event-recovery-name"></span>
     <button id="btn-resume-event" type="button">重新開啟事件</button>
   </div>
+  <section class="be-dashboard" id="be-dashboard" aria-label="經營儀表板">
   <aside class="be-pilot" aria-label="原創人物風格測試展示">
     <svg class="be-pilot-portrait" viewBox="0 0 160 160" role="img" aria-label="原創扁平剪紙卡通的虛構高管示意人物">
       <ellipse cx="80" cy="153" rx="62" ry="6" fill="#91a2b1"/>
@@ -702,25 +758,53 @@ body{background-color:var(--bg);background-image:
     <div class="be-status"><span>介面視覺測試</span><strong>● PREVIEW</strong><span>保留完整遊戲操作</span>
       <span class="be-note">人物為虛構示意，不代表已實裝的高管名單。</span></div>
   </aside>
-  <main class="grid">
+  <div class="be-dashboard-stats" id="be-dashboard-stats" aria-label="即時經營指標"></div>
+  <div class="be-dashboard-panels">
+    <article class="be-dashboard-card"><h3>經營績效 / PERFORMANCE</h3><div class="body" id="be-dashboard-chart"></div></article>
+    <article class="be-dashboard-card"><h3>晶圓製程監控 / LIVE PROCESS</h3><div class="body">
+      <svg viewBox="0 0 280 190" class="be-wafer" role="img" aria-label="原創晶圓曝光示意動畫">
+        <defs><radialGradient id="be-wg"><stop stop-color="#96d4c4"/><stop offset=".75" stop-color="#388c8f"/><stop offset="1" stop-color="#1b5679"/></radialGradient>
+          <pattern id="be-dies" width="19" height="19" patternUnits="userSpaceOnUse"><path d="M19 0H0V19" stroke="#d0e7df" stroke-opacity=".54" fill="none"/></pattern></defs>
+        <g class="be-wafer-spin"><circle cx="140" cy="96" r="77" fill="url(#be-wg)" stroke="#daefec" stroke-width="2"/>
+          <circle cx="140" cy="96" r="72" fill="url(#be-dies)"/>
+          <circle cx="140" cy="96" r="73" fill="none" stroke="#b9d5d7"/>
+          <path d="M127 173H153L149 181H131Z" fill="#243d53"/></g>
+        <g class="be-wafer-scan"><path d="M140 13V178" stroke="#ffe8af" stroke-width="2" stroke-dasharray="8 6"/>
+          <rect x="132" y="13" width="16" height="165" fill="#f2c94c" opacity=".1"/></g>
+        <circle class="be-wafer-led" cx="242" cy="27" r="6" fill="#f2c94c"/>
+        <text x="8" y="185" fill="#e9f2f5" font-size="9" font-family="monospace">WAFER / PRODUCTION MONITOR</text>
+      </svg>
+      <div class="be-fab-caption" id="be-fab-caption"></div>
+    </div></article>
+  </div>
+  <nav class="be-shortcuts" aria-label="快速操作">
+    <button type="button" data-be-target="orders">▦ 接單</button>
+    <button type="button" data-be-target="rd">⚙ 研發</button>
+    <button type="button" data-be-target="fabs">▤ 擴廠</button>
+    <button type="button" data-be-target="finance">▥ 財務</button>
+  </nav>
+  </section>
+  <div class="be-view-banner" id="be-view-banner" hidden><div><small>WORKSPACE / MODULE</small>
+    <h2 id="be-view-title">遊戲模組</h2><p id="be-view-description"></p></div><small>CHIPWAR / BeOS</small></div>
+  <main class="grid be-grid" id="be-module-grid" hidden>
     <div class="col">
-      <section class="win"><h2>晶圓廠 <em id="fabsum"></em></h2><div class="body scroll" id="fabs"></div></section>
-      <section class="win"><h2>各製程產能 <em>已承諾 / 可接單</em></h2><div class="body scroll" id="nodes"></div></section>
-      <section class="win"><h2>製程競賽 <em>越右越先進</em></h2><div class="body" id="rivals"></div></section>
+      <section class="win" data-be-view="fabs" hidden><h2>晶圓廠 <em id="fabsum"></em></h2><div class="body scroll" id="fabs"></div></section>
+      <section class="win" data-be-view="fabs" hidden><h2>各製程產能 <em>已承諾 / 可接單</em></h2><div class="body scroll" id="nodes"></div></section>
+      <section class="win" data-be-view="fabs" hidden><h2>製程競賽 <em>越右越先進</em></h2><div class="body" id="rivals"></div></section>
     </div>
     <div class="col">
-      <section class="win"><h2>本季訂單 <button id="btn-acceptall">接受所有可交付訂單</button></h2><div class="body" id="offers"></div></section>
-      <section class="win"><h2>研發 <button id="btn-tree">科技樹</button></h2><div class="body" id="rd"></div></section>
-      <section class="win"><h2>建廠</h2><div class="body" id="build"></div></section>
-      <section class="win"><h2>財務</h2><div class="body" id="finance"></div></section>
+      <section class="win" data-be-view="orders" hidden><h2>本季訂單 <button id="btn-acceptall">接受所有可交付訂單</button></h2><div class="body" id="offers"></div></section>
+      <section class="win" data-be-view="rd" hidden><h2>研發 <button id="btn-tree">科技樹</button></h2><div class="body" id="rd"></div></section>
+      <section class="win" data-be-view="fabs" hidden><h2>建廠</h2><div class="body" id="build"></div></section>
+      <section class="win" data-be-view="finance" hidden><h2>財務</h2><div class="body" id="finance"></div></section>
     </div>
     <div class="col col3">
-      <section class="win"><h2>上季成績 <em>億元</em></h2><div class="body" id="report"></div></section>
-      <section class="win"><h2>經營走勢 <em>億元</em></h2><div class="body" id="charts"></div></section>
-      <section class="win"><h2>訊息</h2><div class="body"><div class="log" id="log"></div></div></section>
+      <section class="win" data-be-view="reports" hidden><h2>上季成績 <em>億元</em></h2><div class="body" id="report"></div></section>
+      <section class="win" data-be-view="reports" hidden><h2>經營走勢 <em>億元</em></h2><div class="body" id="charts"></div></section>
+      <section class="win" data-be-view="reports" hidden><h2>訊息</h2><div class="body"><div class="log" id="log"></div></div></section>
     </div>
   </main>
-  <section class="win directory-panel" aria-labelledby="directory-title">
+  <section class="win directory-panel" data-be-view="directory" hidden aria-labelledby="directory-title">
     <h2><span id="directory-title">企業名錄</span><em id="directory-count"></em></h2>
     <div class="body">
       <div class="directory-toolbar" role="group" aria-label="Company directory filters">
