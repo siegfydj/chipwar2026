@@ -687,6 +687,10 @@ body[data-motion="off"] .be-wafer *,body[data-motion="reduced"] .be-wafer *{anim
 @media(max-width:520px){.be-dashboard-stats{gap:9px}.be-stat{padding:9px}.be-stat>b{font-size:21px}
  .be-launcher .be-launch{min-width:54px;flex:1 1 22%}.be-dashboard-panels{gap:11px}}
 
+.be-style-picker{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.be-style-picker button{padding:6px 10px;border:1px solid #8999a8;color:#1d3448;background:linear-gradient(#f9fbfd,#ced9e3);font:750 12px var(--f-body);cursor:pointer}
+.be-style-picker button[aria-pressed="true"]{background:#f2c94c;border-color:#988036;box-shadow:inset 0 0 0 1px #f8ebad}
+
 </style>
 
 <div class="be-deskbar" role="banner"><span class="be-logo">BeOS <span style="opacity:.5">/</span> Chipwar2026</span><span class="be-right"><span class="be-active">● 晶圓戰爭</span> <span>WORKSPACE 01</span></span></div>
@@ -732,7 +736,7 @@ body[data-motion="off"] .be-wafer *,body[data-motion="reduced"] .be-wafer *{anim
   </div>
   <section class="be-dashboard" id="be-dashboard" aria-label="經營儀表板">
   <aside class="be-pilot" aria-label="原創人物風格測試展示">
-    <svg class="be-pilot-portrait" viewBox="0 0 160 160" role="img" aria-label="原創扁平剪紙卡通的虛構高管示意人物">
+    <svg class="be-pilot-portrait" data-be-art="cutout" viewBox="0 0 160 160" role="img" aria-label="原創扁平剪紙卡通的虛構高管示意人物">
       <ellipse cx="80" cy="153" rx="62" ry="6" fill="#91a2b1"/>
       <path d="M10 155V125 Q12 108 40 101L66 97L95 97Q133 102 150 125V155Z" fill="#354958" stroke="#172735" stroke-width="3"/>
       <path d="M65 97L80 125L94 97L90 92H70Z" fill="#fff" stroke="#283540" stroke-width="2"/>
@@ -750,10 +754,34 @@ body[data-motion="off"] .be-wafer *,body[data-motion="reduced"] .be-wafer *{anim
       <circle cx="29" cy="91" r="4.7" fill="#f2c94c" stroke="#9b7a28" stroke-width="1.5"/>
       <circle cx="130" cy="91" r="4.7" fill="#f2c94c" stroke="#9b7a28" stroke-width="1.5"/>
     </svg>
+    <svg class="be-pilot-portrait" data-be-art="noir" hidden viewBox="0 0 160 160" role="img" aria-label="原創寫實墨線人物，虛構高管">
+      <defs>
+        <linearGradient id="be-noir-skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0d7be"/><stop offset=".55" stop-color="#c6a08a"/><stop offset="1" stop-color="#83635a"/></linearGradient>
+        <linearGradient id="be-noir-coat" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#657584"/><stop offset="1" stop-color="#1c2935"/></linearGradient>
+      </defs>
+      <path d="M8 159V140Q15 112 51 103L74 98L97 101Q144 111 152 140V159Z" fill="url(#be-noir-coat)" stroke="#202931" stroke-width="3"/>
+      <path d="M62 100L80 130L97 100L87 91H72Z" fill="#f2e8de" stroke="#4c4445" stroke-width="2"/>
+      <path d="M80 117L74 127L81 156L88 127Z" fill="#88363b" stroke="#4b292e" stroke-width="2"/>
+      <path d="M32 113L65 102L80 157L48 144Z M127 113L96 102L80 157L114 144Z" fill="#364a59" stroke="#192b36" stroke-width="2"/>
+      <path d="M35 55Q38 18 77 14Q121 7 128 55Q128 86 113 109Q96 132 76 124Q53 119 43 96Q30 79 35 55Z" fill="url(#be-noir-skin)" stroke="#3b3434" stroke-width="2.5"/>
+      <path d="M36 60Q28 33 54 18Q89 -3 117 23Q129 35 128 67L119 54L111 38Q80 48 51 41L42 70Z" fill="#272e35" stroke="#171c25" stroke-width="3"/>
+      <path d="M41 42Q65 18 106 22" fill="none" stroke="#879098" stroke-width="2" opacity=".6"/>
+      <path d="M48 62Q63 53 73 61M87 61Q101 53 116 63" stroke="#333034" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M51 73Q62 67 73 74L67 78Q58 79 52 76ZM87 73Q101 66 113 73L108 77Q96 79 89 76Z" fill="#eae7de" stroke="#383638" stroke-width="1.5"/>
+      <circle cx="63" cy="73" r="3.5" fill="#212831"/><circle cx="99" cy="73" r="3.5" fill="#212831"/>
+      <path d="M80 75L75 92Q77 97 87 94" fill="none" stroke="#875a4f" stroke-width="2.4"/>
+      <path d="M62 106Q80 103 99 107M68 110Q81 113 94 109" stroke="#654743" stroke-width="2" fill="none"/>
+      <path d="M47 89L54 109L68 121M116 86L108 111L95 121" stroke="#655149" opacity=".5" fill="none"/>
+      <path d="M54 87L60 95M53 91L62 100M101 100L110 92M105 103L112 97" stroke="#574b45" opacity=".5" stroke-width="1"/>
+    </svg>
     <div><span class="be-caption">VISUAL PILOT / 原創人物示意</span>
       <h2>晶圓戰爭 · 企業指揮中心</h2>
       <p>從一座晶圓廠到全球半導體版圖：接單、研發、擴廠、談判，在每一季做出選擇。</p>
-      <p class="be-caption">BeOS 工作站 UI × 扁平剪紙卡通人物 · 2026 視覺測試</p>
+      <p class="be-caption" id="be-art-caption">BeOS 工作站 × 原創扁平剪紙人物 · 2026 視覺測試</p>
+      <div class="be-style-picker" role="group" aria-label="人物畫風切換">
+        <button type="button" data-be-style="cutout" aria-pressed="true">剪紙卡通</button>
+        <button type="button" data-be-style="noir" aria-pressed="false">寫實墨線</button>
+      </div>
     </div>
     <div class="be-status"><span>介面視覺測試</span><strong>● PREVIEW</strong><span>保留完整遊戲操作</span>
       <span class="be-note">人物為虛構示意，不代表已實裝的高管名單。</span></div>
@@ -1344,6 +1372,20 @@ function beRenderDashboard() {
 window.addEventListener("popstate", () => beSwitchView(location.hash, false));
 window.addEventListener("hashchange", () => beSwitchView(location.hash, false));
 
+function beSetArtStyle(style) {
+  const next = style === "noir" ? "noir" : "cutout";
+  document.querySelectorAll(".be-pilot [data-be-art]").forEach(el => {
+    el.hidden = el.dataset.beArt !== next;
+  });
+  document.querySelectorAll(".be-pilot [data-be-style]").forEach(el => {
+    el.setAttribute("aria-pressed", String(el.dataset.beStyle === next));
+  });
+  $("be-art-caption").textContent = next === "noir"
+    ? "BeOS 工作站 × 原創寫實墨線人物 · 2026 視覺測試"
+    : "BeOS 工作站 × 原創扁平剪紙人物 · 2026 視覺測試";
+  try { localStorage.setItem("chipwar.preview.artStyle", next); } catch (_) {}
+}
+
 async function boot() {
   try {
     const py = await loadPyodide({ indexURL: window.PYODIDE_BASE });
@@ -1372,6 +1414,9 @@ async function boot() {
     $("boot").hidden = true; $("app").hidden = false;
     apply(res);
     beSwitchView(location.hash, false);
+    let preferredArt="cutout";
+    try { preferredArt=localStorage.getItem("chipwar.preview.artStyle") || "cutout"; } catch (_) {}
+    beSetArtStyle(preferredArt);
     if (saved && res.ok) toast("已載入自動存檔：" + res.state.date);
   } catch (err) {
     $("bootmsg").innerHTML = '<span class="bad">引擎載入失敗：' + esc(err.message || err) + "</span><br>請重新整理頁面再試一次。";
@@ -2283,6 +2328,11 @@ function showOverbook(i) {
 
 document.addEventListener("click", async ev => {
   const t = ev.target.closest("button"); if (!t || t.disabled) return;
+  if (t.dataset.beStyle !== undefined) {
+    beSetArtStyle(t.dataset.beStyle);
+    SFX.play("click");
+    return;
+  }
   if (t.dataset.beTarget !== undefined) {
     beSwitchView(t.dataset.beTarget);
     SFX.play("click");
