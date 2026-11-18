@@ -851,6 +851,15 @@ function localizeStatic() {
   if (ems[1]) ems[1].textContent = T("已承諾 / 可接單", "Committed / Available");
   if (ems[2]) ems[2].textContent = T("越右越先進", "More advanced → right");
   if (ems[3] || ems[4]) { if (ems[3]) ems[3].textContent = T("億元", "NT$100M"); if (ems[4]) ems[4].textContent = T("億元", "NT$100M"); }
+  document.querySelectorAll("[data-be-nav-label]").forEach(el => {
+    const labels = BE_VIEW_LABELS[el.dataset.beNavLabel];
+    if (labels) el.textContent = T(labels[0], labels[1]);
+  });
+  if (BE_VIEW_LABELS[BE_VIEW]) {
+    const labels=BE_VIEW_LABELS[BE_VIEW];
+    $("be-view-title").textContent=T(labels[0],labels[1]);
+    $("be-view-description").textContent=T(labels[2],labels[3]);
+  }
   $("btn-lang").setAttribute("aria-label", T("切換語言", "Switch language"));
 }
 
@@ -1270,6 +1279,71 @@ function feedback(kind, res, prev, capture) {
 }
 function toast(msg, bad) { const t = $("toast"); t.textContent = msg || ""; t.className = "toast " + (bad ? "bad" : "good"); }
 
+
+/* V2 functional workstation router. All original controls remain mounted. */
+const BE_VIEW_LABELS = {"dashboard":["總覽","Overview","經營指標、製程監控與財務趨勢","Key metrics, process monitor and financial trends"],"fabs":["晶圓廠與產能","Fabs & Capacity","查看工廠、製程競賽、產能與擴建","Review fabs, process competition, capacity and construction"],"orders":["本季訂單","Orders","處理報價、合約與交付風險","Manage offers, contracts and delivery risks"],"rd":["研發中心","Research & Development","投資製程與科技樹","Invest in new process technology"],"finance":["財務中心","Finance","借款、公司債、上市與股權融資","Bank loans, bonds and equity financing"],"directory":["企業情報","Company Directory","檢視競爭對手與產業夥伴","Explore rivals and industry partners"],"reports":["經營報告","Reports","查看季度損益、走勢及訊息","Quarterly performance, trends and messages"]};
+let BE_VIEW = "dashboard";
+function beNormalizeView(target) {
+  const val = String(target || "").replace(/^#/, "").toLowerCase();
+  const aliases = {"be-home":"dashboard", "home":"dashboard", "offers":"orders",
+    "report":"reports", "charts":"reports", "directory-list":"directory",
+    "build":"fabs", "nodes":"fabs", "rivals":"fabs"};
+  const view = aliases[val] || val;
+  return Object.prototype.hasOwnProperty.call(BE_VIEW_LABELS, view) ? view : "dashboard";
+}
+function beSwitchView(target, updateUrl = true) {
+  const view = beNormalizeView(target);
+  BE_VIEW = view;
+  document.body.dataset.beView = view;
+  $("be-dashboard").hidden = view !== "dashboard";
+  $("be-view-banner").hidden = view === "dashboard";
+  $("be-module-grid").hidden = view === "dashboard" || view === "directory";
+  const directory = document.querySelector(".be-main > .directory-panel");
+  if (directory) directory.hidden = view !== "directory";
+  document.querySelectorAll(".be-grid .win[data-be-view]").forEach(el => {
+    el.hidden = el.dataset.beView !== view;
+  });
+  document.querySelectorAll(".be-launcher [data-be-target]").forEach(el => {
+    const active = el.dataset.beTarget === view;
+    el.classList.toggle("is-active", active);
+    el.setAttribute("aria-pressed", String(active));
+  });
+  if (S) {
+    const label = BE_VIEW_LABELS[view];
+    $("be-view-title").textContent = T(label[0], label[1]);
+    $("be-view-description").textContent = T(label[2], label[3]);
+  }
+  if (updateUrl && location.hash !== "#" + view) history.pushState({beView:view}, "", "#" + view);
+  if (updateUrl) window.scrollTo({top:0,behavior:"instant"});
+}
+function beRenderDashboard() {
+  if (!S) return;
+  const c = S.company, fabs = S.fabs || [], active = fabs.filter(f => f.operational);
+  const stats = [
+    [T("可用現金", "Available Cash"), fmt(c.cash, 0), T("億元","NT$100M"),
+      Math.min(100, Math.max(0, c.cash / Math.max(1,S.build.cost) * 100)), false],
+    [T("負債", "Debt"), fmt(c.debt, 0), T("億元","NT$100M"),
+      Math.min(100, Math.max(0, c.debt / Math.max(1,c.debt + S.finance.bank_available) * 100)), c.debt > c.cash],
+    [T("量產工廠", "Active Fabs"), String(active.length), "/" + fabs.length,
+      Math.min(100, active.length / Math.max(1,fabs.length) * 100), false],
+    [T("客戶信任", "Customer Trust"), fmt(c.trust, 0), "/ 100",
+      Math.min(100, Math.max(0,c.trust)), c.trust < 40]
+  ];
+  $("be-dashboard-stats").innerHTML = stats.map(([label,val,unit,ratio,risk]) =>
+    '<article class="be-stat ' + (risk ? 'be-risk' : '') +
+    '"><span>'+esc(label)+'</span><b>'+esc(val)+'</b><small>'+esc(unit)+
+    '</small><div class="be-stat-meter"><i style="width:'+ratio.toFixed(1)+'%"></i></div></article>').join("");
+  $("be-dashboard-chart").innerHTML = charts(S.history || []);
+  const meanYield = active.length ? active.reduce((sum,f) => sum+(f.yield||0),0)/active.length : null;
+  $("be-fab-caption").innerHTML =
+    '<span>'+T('先進製程','Leading node')+' <b>'+esc(c.best_node)+'</b></span>' +
+    '<span>'+T('平均良率','Average yield')+' <b>'+(meanYield===null?'—':pct(meanYield))+'</b></span>' +
+    '<span>'+T('建廠中','Building')+' <b>'+(fabs.length-active.length)+'</b></span>' +
+    '<span>'+T('活躍合約','Active contracts')+' <b>'+(S.contracts||[]).length+'</b></span>';
+}
+window.addEventListener("popstate", () => beSwitchView(location.hash, false));
+window.addEventListener("hashchange", () => beSwitchView(location.hash, false));
+
 async function boot() {
   try {
     const py = await loadPyodide({ indexURL: window.PYODIDE_BASE });
@@ -1297,6 +1371,7 @@ async function boot() {
     if (!res || !res.ok) res = call("new_game", null, "zh");
     $("boot").hidden = true; $("app").hidden = false;
     apply(res);
+    beSwitchView(location.hash, false);
     if (saved && res.ok) toast("已載入自動存檔：" + res.state.date);
   } catch (err) {
     $("bootmsg").innerHTML = '<span class="bad">引擎載入失敗：' + esc(err.message || err) + "</span><br>請重新整理頁面再試一次。";
@@ -1510,6 +1585,7 @@ function render() {
     : `<p class="muted">${T("按「下一季」結算後，這裡會顯示損益。", "Quarterly results will appear here after you advance the turn.")}</p>`;
 
   $("charts").innerHTML = charts(S.history);
+  beRenderDashboard();
   $("log").innerHTML = S.messages.slice().reverse().map(m => `<div>${esc(m)}</div>`).join("");
 
   if (S.game_over) showGameOver();
@@ -2207,6 +2283,11 @@ function showOverbook(i) {
 
 document.addEventListener("click", async ev => {
   const t = ev.target.closest("button"); if (!t || t.disabled) return;
+  if (t.dataset.beTarget !== undefined) {
+    beSwitchView(t.dataset.beTarget);
+    SFX.play("click");
+    return;
+  }
   if (t.dataset.directoryFilter !== undefined) {
     DIRECTORY_FILTER = t.dataset.directoryFilter;
     renderDirectory();
