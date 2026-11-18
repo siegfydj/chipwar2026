@@ -511,8 +511,130 @@ textarea { width: 100%; min-height: 120px; font: 11px var(--f-data); background:
 .cap-tech-rows{display:grid;gap:4px;margin:6px 0}.cap-tech-row{display:flex;justify-content:space-between;gap:8px;padding:4px 6px;border-left:3px solid var(--line);background:var(--bg);font-size:12px}
 .cap-tech-row.met{border-color:var(--good)}.cap-tech-row.unmet{border-color:var(--warn)}.cap-tech-row span:last-child{font-weight:700;text-align:right}
 @media(max-width:560px){.cap-grid{grid-template-columns:1fr 1fr}.cap-tech-row{font-size:11px}}
+
+/* T14 VISUAL TEST — BeOS immutable shell + original paper-cut executive art.
+   Presentation-only: the engine, actions, saves, and gameplay data are untouched. */
+:root{
+  --bg:#1262ae;--panel:#eef0f2;--ink:#182733;--muted:#53616e;
+  --line:#8796a4;--title:#c6d0db;--title-ink:#17232d;
+  --accent:#f2c94c;--accent-ink:#1b242b;--chip:#d7dfe7;
+  --bar-strong:#192837;--overlay:rgba(12,25,40,.65);
+  --f-display:system-ui,"Noto Sans TC",sans-serif;
+  --f-body:system-ui,"Noto Sans TC",sans-serif;
+}
+:root[data-theme="dark"]{
+  --bg:#17395c;--panel:#273644;--ink:#edf1f6;--muted:#bac6d0;
+  --line:#7f919e;--title:#536b7d;--title-ink:#f5f6f8;
+  --chip:#394d5d;--bar-strong:#f0f5f8;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#17395c;--panel:#273644;--ink:#edf1f6;--muted:#bac6d0;
+  --line:#7f919e;--title:#536b7d;--title-ink:#f5f6f8;
+  --chip:#394d5d;--bar-strong:#f0f5f8;
+}}
+body{background-color:var(--bg);background-image:
+  linear-gradient(135deg,transparent 70%,rgba(255,255,255,.11) 71%,transparent 94%),
+  linear-gradient(150deg,#126fbd 0%,var(--bg) 38%,#0b4e91 100%);
+  background-attachment:fixed;padding-top:46px;min-height:100vh}
+#app{max-width:1630px;margin:auto;position:relative}
+.be-deskbar{height:38px;position:fixed;left:0;right:0;top:0;z-index:101;
+  display:flex;align-items:stretch;justify-content:space-between;
+  background:linear-gradient(#f7f9fc,#bac4d0);color:#1d2d3c;
+  border-bottom:2px solid #68798a;box-shadow:0 2px 5px rgba(0,0,0,.20);
+  font:700 13px/1.2 system-ui,sans-serif}
+.be-deskbar .be-logo{padding:0 15px;display:flex;align-items:center;gap:8px;
+  border-right:1px solid #8292a1;letter-spacing:.02em}
+.be-deskbar .be-logo::before{content:"";width:19px;height:19px;display:inline-block;
+  background:conic-gradient(#ec3e32 0 33%,#f7d543 33% 55%,#1979c4 55% 85%,#ec3e32 85%);
+  border:1px solid #223e56;border-radius:50%;transform:rotate(-22deg)}
+.be-deskbar .be-right{display:flex;align-items:center;gap:8px;padding:0 12px;
+  font:600 12px var(--f-data)}
+.be-deskbar .be-active{align-self:stretch;display:flex;align-items:center;
+  padding:0 15px;background:#f2c94c;border:1px solid #ab8b26;
+  border-top:0;border-bottom:0}
+.be-workspace{display:grid;grid-template-columns:100px minmax(0,1fr);gap:16px;
+  align-items:start}
+.be-launcher{position:sticky;top:56px;display:flex;flex-direction:column;gap:12px;
+  align-items:stretch;z-index:4;padding:4px 0}
+.be-launch{background:transparent!important;border:0!important;
+  display:flex;align-items:center;flex-direction:column;gap:5px;
+  color:#fff!important;text-shadow:0 2px 3px #082846;font:700 12px var(--f-body);
+  text-decoration:none;text-align:center;min-width:0;padding:6px 2px!important;
+  border-radius:5px}
+.be-launch:focus-visible{outline:3px solid #f2c94c}
+.be-launch:hover{background:rgba(255,255,255,.15)!important}
+.be-launch-icon{display:grid;place-items:center;width:48px;height:48px;
+  background:linear-gradient(#e9edf2,#aab8c7);border:2px solid #30465b;
+  box-shadow:2px 3px 0 #0d355f;color:#1d3e58;text-shadow:none;
+  border-radius:8px;font-size:27px;line-height:1}
+.be-main{min-width:0}
+.be-main .bar{position:relative;top:auto;border:2px solid #697a8b;
+  border-top:10px solid var(--accent);border-radius:0 3px 4px 4px;
+  background:linear-gradient(#e3e8ee,#c8d2dd);color:#1e2a36;
+  margin-bottom:14px;padding:14px 14px;box-shadow:4px 6px 0 rgba(8,37,64,.25);
+  gap:9px 18px}
+.be-main .bar h1{color:#192c3c;font-family:var(--f-body);font-size:21px;letter-spacing:.02em}
+.be-main .bar h1 small{color:#52697e}
+.be-main .bar .date{color:#273d50;font-size:20px}
+.be-main .bar .kpi span{color:#475a69;opacity:1}
+.be-main .bar .kpi b{color:#1c3446}
+.be-main .bar button:not(.primary){background:linear-gradient(#fff,#d2dbe2);
+  color:#193045;border-color:#8b99a7;text-shadow:none}
+.be-main .bar button.primary{box-shadow:2px 2px 0 #8f752a;border:2px solid #8e782e}
+.be-main .win,.be-main .directory-panel{position:relative;border:2px solid #6c7c8b;
+  border-radius:0 4px 4px 4px;
+  box-shadow:3px 4px 0 rgba(7,38,69,.27);background:var(--panel)}
+.be-main .win>h2{position:relative;min-height:36px;background:linear-gradient(#d6dfe8,#bbc8d5);
+  color:#1e3040;border-bottom:1px solid #90a0ae;font-family:var(--f-body);
+  letter-spacing:0;font-size:14px;padding:7px 10px 6px 14px}
+.be-main .win>h2::before{content:"";position:absolute;top:-5px;left:-2px;
+  height:5px;width:112px;max-width:calc(100% - 6px);
+  background:#f2c94c;border:1px solid #a18a3e;border-bottom:0;
+  border-radius:3px 3px 0 0}
+.be-main .win>h2 em{color:#526476}
+.be-main .win>h2 button{background:linear-gradient(#fff,#d5dce3);color:#183345;
+  border-color:#8999a7;text-shadow:none}
+.be-main button:not(.be-launch){border-radius:2px;box-shadow:inset 1px 1px rgba(255,255,255,.4)}
+.be-main .pill{border-radius:2px}
+.be-main .meter,.be-main .meeting-track,.be-main .meeting-weight-track{border-radius:1px}
+.be-main .directory-card,.be-main .cap-overview,.be-main .meeting-member{border-radius:2px}
+.be-main .grid{gap:15px}.be-main .col{gap:15px}
+.be-main .dialog h2{background:linear-gradient(#d6dfe8,#afbfcd);color:#1d3141}
+.be-main .dialog{border:2px solid var(--accent)}
+.be-main .boot{color:var(--ink)}
+.be-pilot{margin-bottom:14px;display:grid;grid-template-columns:170px minmax(0,1fr) 180px;
+  align-items:center;gap:16px;background:linear-gradient(115deg,#e7ecf1,#c4d0db);
+  border:2px solid #647689;box-shadow:4px 5px 0 rgba(8,37,64,.24);
+  padding:12px 18px;color:#253744}
+.be-pilot-portrait{width:140px;height:145px;display:block;object-fit:contain;margin:auto;
+  filter:drop-shadow(2px 3px 0 rgba(21,38,55,.14))}
+.be-pilot h2{font:800 20px/1.2 var(--f-body);margin:0 0 5px}
+.be-pilot p{margin:4px 0;color:#354a5b;line-height:1.55}
+.be-pilot .be-caption{font-weight:700;color:#586a78;font-size:11px}
+.be-pilot .be-status{border-left:1px solid #93a3b1;padding-left:12px;font:700 12px/1.5 var(--f-body)}
+.be-pilot .be-status strong{display:block;font:900 15px var(--f-body);color:#196653}
+.be-pilot .be-note{color:#536576;font-size:11px;font-weight:500;margin-top:7px}
+.be-nav-label{display:none}
+@media(max-width:920px){.be-workspace{grid-template-columns:1fr;gap:8px}
+ .be-launcher{position:static;display:flex;flex-direction:row;justify-content:center;
+  flex-wrap:wrap;background:rgba(4,38,73,.29);padding:5px;gap:4px}
+ .be-launch{flex:0 1 90px;font-size:10px}.be-launch-icon{width:38px;height:38px;font-size:22px}
+ .be-pilot{grid-template-columns:120px 1fr}.be-pilot-portrait{width:105px;height:112px}
+ .be-pilot .be-status{grid-column:1/-1;border-left:0;border-top:1px solid #93a3b1;
+   display:flex;flex-wrap:wrap;gap:5px 16px;padding:8px 0 0}
+ .be-pilot .be-note{width:100%}}
+@media(max-width:520px){body{padding-top:42px;padding-left:8px;padding-right:8px}
+ .be-deskbar .be-logo{padding:0 8px}.be-deskbar .be-right{font-size:10px;padding:0 7px}
+ .be-deskbar .be-active{padding:0 7px}
+ .be-launch{flex:1 1 57px;min-width:57px}.be-launch-icon{width:32px;height:32px;font-size:18px}
+ .be-main .bar{padding:10px 9px}.be-pilot{grid-template-columns:96px minmax(0,1fr);
+   gap:8px;padding:8px}.be-pilot-portrait{width:94px;height:105px}
+ .be-pilot h2{font-size:15px}.be-pilot p{font-size:11px}
+ .be-main .grid{gap:11px}.be-main .col{gap:11px}}
+
 </style>
 
+<div class="be-deskbar" role="banner"><span class="be-logo">BeOS <span style="opacity:.5">/</span> Chipwar2026</span><span class="be-right"><span class="be-active">● 晶圓戰爭</span> <span>WORKSPACE 01</span></span></div>
 <div id="boot" class="boot">
   <h1>晶圓戰爭</h1>
   <p class="muted">1987–2030 晶圓代工經營模擬</p>
@@ -521,7 +643,18 @@ textarea { width: 100%; min-height: 120px; font: 11px var(--f-data); background:
 </div>
 
 <div id="app" hidden>
-  <header class="bar">
+  <div class="be-workspace">
+  <nav class="be-launcher" aria-label="工作站模組切換">
+    <a class="be-launch" href="#be-home" aria-label="回到遊戲總覽"><span class="be-launch-icon" aria-hidden="true">▣</span>總覽</a>
+    <a class="be-launch" href="#fabs" aria-label="前往晶圓廠"><span class="be-launch-icon" aria-hidden="true">▤</span>晶圓廠</a>
+    <a class="be-launch" href="#rd" aria-label="前往研發"><span class="be-launch-icon" aria-hidden="true">⚙</span>研發</a>
+    <a class="be-launch" href="#offers" aria-label="前往訂單"><span class="be-launch-icon" aria-hidden="true">▦</span>訂單</a>
+    <a class="be-launch" href="#finance" aria-label="前往財務"><span class="be-launch-icon" aria-hidden="true">▥</span>財務</a>
+    <a class="be-launch" href="#directory-list" aria-label="前往企業名錄"><span class="be-launch-icon" aria-hidden="true">◎</span>企業</a>
+    <a class="be-launch" href="#report" aria-label="前往上季報告"><span class="be-launch-icon" aria-hidden="true">▤</span>報告</a>
+  </nav>
+  <div class="be-main">
+  <header class="bar" id="be-home">
     <h1>晶圓戰爭<small>CHIPWAR 2026</small></h1>
     <div class="date num" id="date"></div>
     <div class="gauges" id="kpis"></div>
@@ -542,6 +675,33 @@ textarea { width: 100%; min-height: 120px; font: 11px var(--f-data); background:
     <span id="event-recovery-name"></span>
     <button id="btn-resume-event" type="button">重新開啟事件</button>
   </div>
+  <aside class="be-pilot" aria-label="原創人物風格測試展示">
+    <svg class="be-pilot-portrait" viewBox="0 0 160 160" role="img" aria-label="原創扁平剪紙卡通的虛構高管示意人物">
+      <ellipse cx="80" cy="153" rx="62" ry="6" fill="#91a2b1"/>
+      <path d="M10 155V125 Q12 108 40 101L66 97L95 97Q133 102 150 125V155Z" fill="#354958" stroke="#172735" stroke-width="3"/>
+      <path d="M65 97L80 125L94 97L90 92H70Z" fill="#fff" stroke="#283540" stroke-width="2"/>
+      <path d="M80 112L72 128L80 149L88 128Z" fill="#c94c48" stroke="#5e3030" stroke-width="1.5"/>
+      <path d="M64 100L79 125L49 109L57 95Z M95 100L81 125L112 109L102 95Z" fill="#596e7d" stroke="#243b4b" stroke-width="2"/>
+      <ellipse cx="80" cy="67" rx="55" ry="57" fill="#f2c9a9" stroke="#202a31" stroke-width="3.5"/>
+      <path d="M25 60Q18 8 71 10Q111 4 131 43L132 66L123 50L116 34Q84 48 38 38L29 72Z" fill="#44332e" stroke="#202a31" stroke-width="3"/>
+      <path d="M32 41Q52 11 93 18Q71 27 47 31Z" fill="#65504a" opacity=".65"/>
+      <ellipse cx="59" cy="70" rx="20" ry="22" fill="#fff" stroke="#28333b" stroke-width="2"/>
+      <ellipse cx="99" cy="70" rx="20" ry="22" fill="#fff" stroke="#28333b" stroke-width="2"/>
+      <circle cx="65" cy="71" r="3.8" fill="#1b2932"/><circle cx="94" cy="71" r="3.8" fill="#1b2932"/>
+      <path d="M48 46Q58 41 72 47 M88 47Q102 40 113 47" fill="none" stroke="#44332e" stroke-width="3" stroke-linecap="round"/>
+      <path d="M78 81L76 88L82 90" fill="none" stroke="#bd846f" stroke-width="2"/>
+      <path d="M69 103Q79 109 91 103" fill="none" stroke="#6a4140" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="29" cy="91" r="4.7" fill="#f2c94c" stroke="#9b7a28" stroke-width="1.5"/>
+      <circle cx="130" cy="91" r="4.7" fill="#f2c94c" stroke="#9b7a28" stroke-width="1.5"/>
+    </svg>
+    <div><span class="be-caption">VISUAL PILOT / 原創人物示意</span>
+      <h2>晶圓戰爭 · 企業指揮中心</h2>
+      <p>從一座晶圓廠到全球半導體版圖：接單、研發、擴廠、談判，在每一季做出選擇。</p>
+      <p class="be-caption">BeOS 工作站 UI × 扁平剪紙卡通人物 · 2026 視覺測試</p>
+    </div>
+    <div class="be-status"><span>介面視覺測試</span><strong>● PREVIEW</strong><span>保留完整遊戲操作</span>
+      <span class="be-note">人物為虛構示意，不代表已實裝的高管名單。</span></div>
+  </aside>
   <main class="grid">
     <div class="col">
       <section class="win"><h2>晶圓廠 <em id="fabsum"></em></h2><div class="body scroll" id="fabs"></div></section>
@@ -573,6 +733,8 @@ textarea { width: 100%; min-height: 120px; font: 11px var(--f-data); background:
       <div class="directory-grid" id="directory-list" aria-live="polite"></div>
     </div>
   </section>
+  </div><!-- /be-main -->
+  </div><!-- /be-workspace -->
 </div>
 
 <div id="meeting-screen" class="meeting-screen" hidden aria-modal="true" role="dialog" aria-labelledby="meeting-title"></div>
