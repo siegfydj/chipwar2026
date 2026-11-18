@@ -450,6 +450,14 @@ def main(argv=None):
         print("ERROR", "[T18 tech licensing]", error)
     print(f"T18 tech licensing: {len(licensing_errors)} errors")
     errors += licensing_errors
+    from .fx_data_lint import lint_fx_file
+    fx_errors, fx_warnings = lint_fx_file(data)
+    for warning in fx_warnings:
+        print("WARN ", "[FX history]", warning)
+    for error in fx_errors:
+        print("ERROR", "[FX history]", error)
+    print(f"FX history: {len(fx_errors)} errors, {len(fx_warnings)} warnings")
+    errors += fx_errors
     return 1 if errors else 0
 
 

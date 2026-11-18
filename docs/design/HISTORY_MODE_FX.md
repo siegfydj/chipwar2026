@@ -86,7 +86,14 @@
 }
 ```
 
-（數字只是格式示意，實際值由資料研究填入。）
+（上面的數字只是格式示意。）
+
+**資料狀態（2026-11-18）**：`chipwar/data/fx_history.json` 已經建好。
+- 月平均值取自 Federal Reserve G.5／H.10，經由 FRED 的鏡像資料集 `github.com/datasets/exchange-rates` 取得。
+- 月底值取當月最後一個有報價的 H.10 日資料。
+- Perplexity 第 1 輪交回的 TWD、KRW、SGD、CNY、JPY 共 2,340 筆，與 FRED 數字逐筆相符；EUR 有 2 筆差異小於 0.1%，以 FRED 為準。原文存放在 `docs/handoff/incoming/fx/`。
+- **仍然缺少的資料**：NLG 與 DEM 的月底值（來源沒有日資料，引擎改用月平均）；CNY 1994 年前的調劑市場匯率。
+- lint 檢查寫在 `chipwar/fx_data_lint.py`，已接進 `python -m chipwar.lint`。
 
 - 1987-01 至 2025-12 共 468 個月 × 8 個幣別，每月存月平均（`avg`）和月底（`end`）兩個值。
 - 每一列都要附來源（`src`）和信心度（`conf`），沿用 `market_history.json` 的作法。
@@ -206,7 +213,7 @@ ChatGPT 與 Gemini 的獨立評估都選了**方案 A**（回覆存在 `docs/han
 
 | 工作 | 交給 | 交付物 |
 |---|---|---|
-| 1987–2025 年月匯率資料蒐集 | **Perplexity** | 依 `PERPLEXITY_fx_history.md` 產出 CSV；Claude 負責轉成 json 並跑 lint |
+| 1987–2025 年月匯率資料蒐集 | **Perplexity**（第 1 輪）＋ Claude 直接取用 FRED 資料 | ✓ 已完成，見 §3.1 的資料狀態 |
 | 資料交叉驗證（抽樣 10%） | **Gemini** | 與 Perplexity 的差異表 |
 | 回合制評估 | **ChatGPT＋Gemini** | ✓ 已完成，結論見 §5 |
 | 架空人物名字池、性格模板、架空事件模板 | **Gemini**（經 llm-router） | json 草稿 |
