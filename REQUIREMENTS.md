@@ -41,3 +41,9 @@
 ## 已放棄的需求（dropped）
 
 （不刪除，移到這裡，並在「原因」寫明）
+
+## 合併紀錄
+
+> 由 GitHub Actions 在 PR 合併後自動追加，供追蹤與日後審計；只記錄，不代表需求已完成。需求狀態與證據仍以上方各條為準。
+
+- 2026-11-18｜PR #81｜[Claude] ci: PR 合併後自動記錄到 REQUIREMENTS.md（標準 v2.2）｜需求: 無｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無
