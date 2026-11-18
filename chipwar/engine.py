@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Dict, List, Optional
 
 from . import competitors as comp
+from . import executives as ex
 from . import events as ev
 from . import traits as tr
 from . import i18n
@@ -60,6 +61,7 @@ class SemiconductorEngine:
             tsr = self.comp_cfg["tsmc_rival"]
             self.rivals.insert(0, comp.Rival(id="tsmc", name=tsr["name"], enter_year=self.cfg["start_year"],
                                              strength=tsr["strength"], price_aggr=tsr["price_aggr"],
+                                             poach_aggr=tsr.get("poach_aggr", 1.0),
                                              timeline={n: d.year for n, d in self.tech_tree.items()}))
 
         self.year, self.quarter = cdef["start_year"], 1
@@ -128,6 +130,8 @@ class SemiconductorEngine:
                 pool[0]["name"], node, round(n.fab_capacity * 3 * n.base_yield * s["opening_order_share"], 1),
                 round(self.wafer_price(node), 2), 4))
         finance.update_valuation(self)
+        self.execs: Optional[dict] = None         # T10 executives (executives.py); None when disabled
+        ex.init_state(self)
         self._begin_quarter()
 
     # ------------------------------------------------------------------ helpers
@@ -169,6 +173,7 @@ class SemiconductorEngine:
         base = self.techs.base_cost(tid, c)
         tyear = self.techs.techs[tid]["year"]
         base *= tr.rd_cost_mult(self, tyear)
+        base *= ex.tech_cost_mult(self, tid)        # T10 cost-cutter domain manager (1.0 when disabled)
         years = tyear - self.year
         if years > 0:
             return base * (1 + c["rd_early_penalty_per_year"] * years)
@@ -207,12 +212,20 @@ class SemiconductorEngine:
             return
         grants = {row["id"]: row.get("grant", {}) for row in self.tech_capability_data.get("techs", [])}
         extra = self.player.tech_capability_experience
+        gained: Dict[str, float] = {}
         for fab in self.player.fabs:
             if not fab.operational:
                 continue
             for domain, points in grants.get(fab.node, {}).items():
                 if points > 0:
-                    extra[domain] = min(cap, round(extra.get(domain, 0.0) + rate, 2))
+                    before = extra.get(domain, 0.0)
+                    extra[domain] = min(cap, round(before + rate, 2))
+                    gained[domain] = gained.get(domain, 0.0) + extra[domain] - before
+        if self.execs is not None:
+            ex.add_capability_points(self, gained)
+
+    def _capability_grant(self, tid: str) -> Dict[str, float]:
+        return next((r.get("grant", {}) for r in self.tech_capability_data.get("techs", []) if r["id"] == tid), {})
 
     # ------------------------------------------------------------------ actions
     def _require_no_event(self):
@@ -227,11 +240,12 @@ class SemiconductorEngine:
         from .action_checks import require_action
         require_action(self, "research_core", amount=amount, target=target)
         prog = self.player.rd_progress
-        need = max(0.0, self.tech_cost(target) - prog.get(target, 0.0)) / self.player.bonus("rd_speed")
+        speed = self.player.bonus("rd_speed") * ex.rd_mult(self)      # T10 CTO/CEO (1.0 when disabled)
+        need = max(0.0, self.tech_cost(target) - prog.get(target, 0.0)) / speed
         amount = min(amount, need + 1e-9)
         self.player.cash -= amount
         self._q_rd += amount
-        prog[target] = prog.get(target, 0.0) + amount * self.player.bonus("rd_speed")
+        prog[target] = prog.get(target, 0.0) + amount * speed
         return self._check_unlock()
 
     def _check_unlock(self) -> bool:
@@ -243,6 +257,8 @@ class SemiconductorEngine:
                 co.researched.append(tid)
                 co.rd_progress.pop(tid)
                 tt.apply_effect(self, tid)
+                if self.execs is not None:          # T10 domain managers amplify earned capability points
+                    ex.add_capability_points(self, self._capability_grant(tid))
                 t = self.techs.techs[tid]
                 if t["kind"] == "node":
                     co.unlocked_nodes.append(tid)
@@ -417,8 +433,9 @@ class SemiconductorEngine:
                 self.log(f"⚠ 對 {c.client_name} 短交 {short:.1f}K 片（{c.tech_node}），違約金 "
                          f"{pen:.1f} 億")
             else:
-                co.trust += cfg["trust_gain_delivery"] * co.bonus("customer_trust") * tr.mult(self, "trust_gain_mult")
-                co.relations[c.client_name] = min(100.0, r + rel["gain"])
+                co.trust += (cfg["trust_gain_delivery"] * co.bonus("customer_trust") * tr.mult(self, "trust_gain_mult")
+                             * ex.trust_mult(self))
+                co.relations[c.client_name] = min(100.0, r + rel["gain"] * ex.relation_mult(self))
             c.quarters_left -= 1
             if c.shortfalls >= rel["cancel_after_shortfalls"] and c.quarters_left > 0:
                 co.banned_until[c.client_name] = self.t + rel["ban_quarters"]
@@ -442,7 +459,7 @@ class SemiconductorEngine:
         # 3. costs
         opex = sum(self.tech_tree[f.node].fab_cost * cfg["opex_rate"]
                    for f in co.fabs if f.operational) * tr.mult(self, "opex_mult")
-        payroll = sum(s.salary for s in co.staff) + cfg["overhead"]
+        payroll = sum(s.salary for s in co.staff) + cfg["overhead"] + ex.payroll(self)
         depreciation = 0.0
         for f in co.fabs:
             if f.operational and f.book_value > 0:
@@ -465,8 +482,14 @@ class SemiconductorEngine:
         learn = cfg["yield_learning"] * co.bonus("yield_boost")
         for f in co.fabs:
             if f.operational:
-                f.yield_rate = min(cfg["yield_cap"], f.yield_rate + (cfg["yield_cap"] - f.yield_rate) * learn)
+                if self.execs is None:
+                    f.yield_rate = min(cfg["yield_cap"], f.yield_rate + (cfg["yield_cap"] - f.yield_rate) * learn)
+                else:                               # T10 COO / CEO / fab manager
+                    cap = min(0.99, cfg["yield_cap"] + ex.yield_cap_bonus(self, f.name))
+                    f_learn = learn * ex.learning_mult(self, f.name)
+                    f.yield_rate = min(cap, f.yield_rate + max(0.0, cap - f.yield_rate) * f_learn)
         self._award_tech_capability_experience()
+        ex.quarter_end(self, net_income, revenue)
 
         # 5. liquidity
         if co.cash < 0:
@@ -636,6 +659,7 @@ class SemiconductorEngine:
     def _begin_quarter(self):
         self._check_unlock()
         comp.update(self)
+        ex.quarter_start(self)
         tr.quarter_start(self)
         self._generate_offers()
         e = ev.roll_event(self)

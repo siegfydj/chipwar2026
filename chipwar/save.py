@@ -15,8 +15,8 @@ from .engine import SemiconductorEngine
 from .finance import ActionError
 from .models import Company, Contract, Fab, KeyFigure, Loan, Market, Modifier
 
-VERSION = 6          # v6: T18 licensed technologies (v5: capped operating-experience points)
-SUPPORTED = (1, 2, 3, 4, 5, VERSION)
+VERSION = 7          # v7: T10 executives (v6: T18 licensed technologies; v5: capped operating-experience points)
+SUPPORTED = (1, 2, 3, 4, 5, 6, VERSION)
 RIVAL_STATE = ("node", "lag_offset", "strength", "price_aggr", "history")
 
 
@@ -61,6 +61,7 @@ def to_dict(eng: SemiconductorEngine) -> dict:
         "end_state_streaks": copy.deepcopy(eng._end_state_streaks),
         "end_state_warning": copy.deepcopy(eng.end_state_warning),
         "end_state_result": copy.deepcopy(eng.end_state_result),
+        "executives": copy.deepcopy(eng.execs),   # T10; None when disabled
         "rivals": {r.id: {k: getattr(r, k) for k in RIVAL_STATE} for r in eng.rivals},
         "rng": _rng_to_json(eng.rng.getstate()),
     }
@@ -133,6 +134,14 @@ def from_dict(d: dict) -> SemiconductorEngine:
     for r in eng.rivals:
         for k, v in d["rivals"].get(r.id, {}).items():
             setattr(r, k, v)
+    if eng.execs is not None or d.get("executives") is not None:
+        from . import executives as ex
+        saved = d.get("executives")
+        if saved is not None and ex.enabled(eng):
+            eng.execs = copy.deepcopy(saved)
+        else:                           # v1-v6 save, or the switch changed: start a fresh roster for this year
+            eng.execs = None
+            ex.init_state(eng)
     eng.rng.setstate(_rng_from_json(d["rng"]))
     return eng
 
