@@ -61,6 +61,21 @@ def lint_finance_negotiation(data_dir: Path) -> list:
             errors.append("refuse_below must be below 50")
         if int(cfg["attempts_per_quarter"]) < 1:
             errors.append("attempts_per_quarter must be >= 1")
+        if not set(cfg["kinds"]) <= {"bank_loan", "ipo", "bond", "secondary"}:
+            errors.append("finance_negotiation.kinds must be a subset of bank_loan, ipo, bond, secondary")
+        for kind in ("ipo", "secondary"):
+            k = cfg[kind]
+            if not 0 <= float(k["fee_pct"]) <= 10 or not 0 < float(k["discount_per_10"]) <= 0.05 \
+                    or not 0 <= float(k["discount_cap_better"]) <= 0.1 or not 0 <= float(k["discount_cap_worse"]) <= 0.2 \
+                    or not 0 < float(k["low_support_fraction_cap"]) <= 0.3 or int(k["refuse_cooldown"]) < 1:
+                errors.append(f"finance_negotiation.{kind} settings out of range")
+        bk = cfg["bond"]
+        if not 0 <= float(bk["delegate_fee_pct"]) <= 5 or not 0 <= float(bk["manual_fee_pct"]) <= 5 \
+                or not 0 < float(bk["rate_cap"]) <= 0.05 or not 0 < float(bk["limit_cap"]) <= 0.5:
+            errors.append("finance_negotiation.bond settings out of range")
+        for kind in ("bank_loan", "ipo", "bond", "secondary"):
+            if kind not in doc.get("committees", {}):
+                errors.append(f"committees: missing {kind}")
         col = cfg["collateral"]
         if not 0 < float(col["ltv"]) <= 1 or not 0 <= float(col["rate_discount"]) <= 0.02:
             errors.append("collateral ltv must be 0..1 and rate_discount 0..2%")

@@ -335,11 +335,15 @@ def _fin_core(g, action, args):
         # delegating is the old one-click loan and was never blocked by the annual meeting; only a
         # manual negotiation (which has its own UI) must wait for it
         out.append(check(g, "fin_meeting", g.pending_meeting is None, bool(g.pending_meeting), False))
-        used = 1 if g.fin_attempt_t == g.t else 0
+        used = 1 if fn.attempt_t(g, kind) == g.t else 0
         out.append(check(g, "fin_attempt", used < int(c["attempts_per_quarter"]), used,
                          c["attempts_per_quarter"], params={"limit": c["attempts_per_quarter"]}))
-    wait = max(0, g.fin_cooldown_until - g.t)
+    wait = max(0, fn.closed_until(g, kind) - g.t)
     out.append(check(g, "fin_cooldown", wait == 0, wait, 0, "季", {"quarters": wait}))
+    if kind in fn.EQUITY:             # T19 F2: IPO / secondary: ``amount`` is the share sold (0..1)
+        return out + _core(g, "ipo_core" if kind == "ipo" else "secondary_core", {"fraction": amount})
+    if kind == "bond":
+        return out + _core(g, "bond_core", {"amount": amount})
     check_amount = amount
     if action == "fin_start_core":
         # a manual negotiation may ask for more than today's credit: the pledge card can unlock the extra

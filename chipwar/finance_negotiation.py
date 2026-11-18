@@ -67,13 +67,83 @@ def _by_difficulty(eng, key: str) -> int:
     return int(table.get(eng.difficulty, table["normal"]))
 
 
+# ------------------------------------------------------------------ kinds and per-kind tries
+EQUITY = ("ipo", "secondary")
+KINDS = ("bank_loan", "ipo", "bond", "secondary")
+CARD_KIND = {"secondary": "offering"}            # finance_cards.json calls secondary offerings "offering"
+
+
+def card_kind(kind: str) -> str:
+    return CARD_KIND.get(kind, kind)
+
+
+def kind_cfg(eng, kind: str) -> dict:
+    return dict(cfg(eng).get(kind, {}))
+
+
+def attempt_t(eng, kind: str) -> int:
+    return eng.fin_attempt_t if kind == "bank_loan" else eng.fin_kind_state.get(kind, {}).get("attempt_t", -1)
+
+
+def set_attempt(eng, kind: str) -> None:
+    if kind == "bank_loan":
+        eng.fin_attempt_t = eng.t
+    else:
+        eng.fin_kind_state.setdefault(kind, {})["attempt_t"] = eng.t
+
+
+def closed_until(eng, kind: str) -> int:
+    return eng.fin_cooldown_until if kind == "bank_loan" else eng.fin_kind_state.get(kind, {}).get("closed_until", -1)
+
+
+def set_closed(eng, kind: str, until_t: int) -> None:
+    if kind == "bank_loan":
+        eng.fin_cooldown_until = until_t
+    else:
+        eng.fin_kind_state.setdefault(kind, {})["closed_until"] = until_t
+
+
 # ------------------------------------------------------------------ scoring
 def _clamp(x: float, lo: float = 0.0, hi: float = 10.0) -> float:
     return max(lo, min(hi, x))
 
 
-def base_scores(eng, amount: float) -> Dict[str, float]:
-    """The player's 0..10 standing on each criterion (the committee's bar is ``bar`` on each)."""
+def base_scores(eng, amount: float, kind: str = "bank_loan") -> Dict[str, float]:
+    """The player's 0..10 standing on each criterion (the committee's bar is ``bar`` on each).
+
+    Bank loan / bond use the credit view; IPO / secondary use the equity view where the ``collateral``
+    slot means "market window" (pledged collateral is not applicable to equity)."""
+    if kind in EQUITY:
+        return _scores_equity(eng, kind)
+    if kind == "bond":
+        scores = _scores_bank(eng, amount)
+        scores["collateral"] = 5.0                      # term structure: neutral
+        scores["transparency"] = round(_clamp(5.0 + (2.0 if eng.player.listed else 0.0)), 6)
+        return scores
+    return _scores_bank(eng, amount)
+
+
+def _scores_equity(eng, kind: str) -> Dict[str, float]:
+    co = eng.player
+    last4 = [h["net_income"] for h in eng.history[-4:]]
+    profitable = sum(1 for x in last4 if x > 0)
+    repayment = _clamp(2.0 + 2.0 * profitable)                     # profit stability
+    pi = eng.node_order.index(co.best_node)
+    leading = max((eng.node_order.index(r.node) for r in eng.rivals if r.node), default=pi)
+    com = sum(eng.committed_by_node().values())
+    cap = sum(eng.capacity_by_node().values())
+    backlog = (com / cap) if cap > 0 else 0.0
+    outlook = _clamp(5.0 + 1.5 * (pi - leading) + 2.0 * (backlog - 0.5))      # growth story
+    trust = _clamp(co.trust / 10)                                  # ecosystem and reputation
+    transparency = _clamp(5.0 + (2.0 if co.listed else 0.0))       # governance
+    s = eng.market.sentiment
+    price = _clamp(5.0 + 4.0 * (s - 1.0))                          # pricing climate
+    window = _clamp(5.0 + 6.0 * (s - 1.0) - 40.0 * (eng.market.base_rate - 0.05))   # market window
+    return {"repayment": round(repayment, 6), "collateral": round(window, 6), "outlook": round(outlook, 6),
+            "trust": round(trust, 6), "transparency": round(transparency, 6), "price": round(price, 6)}
+
+
+def _scores_bank(eng, amount: float) -> Dict[str, float]:
     from . import finance
     co = eng.player
     last = eng.history[-1] if eng.history else None
@@ -115,17 +185,39 @@ def overall_support(members: List[dict]) -> float:
 
 
 # ------------------------------------------------------------------ terms
-def standard_terms(eng, amount: float) -> dict:
-    """Market-standard terms = the current rules (what delegating gets)."""
+def standard_terms(eng, amount: float, kind: str = "bank_loan") -> dict:
+    """Market-standard terms = the current rules (what delegating gets) plus the small service/underwriting fee.
+
+    ``amount`` is the loan amount (bank, bond) or the share of post-offering shares sold (ipo, secondary)."""
     c = cfg(eng)
-    return {"amount": amount, "rate": loan_rate(eng, "bank"), "fee": round(amount * c["delegate_fee_pct"] / 100, 4),
+    if kind in EQUITY:
+        k = kind_cfg(eng, kind)
+        q = _quote(eng, amount, None)
+        return {"kind": kind, "fraction": amount, "discount": q["discount"], "price": round(q["price"], 4),
+                "proceeds": round(q["proceeds"], 4), "fee": round(q["proceeds"] * k["fee_pct"] / 100, 4), "refused": False}
+    if kind == "bond":
+        k = kind_cfg(eng, kind)
+        return {"kind": "bond", "amount": amount, "rate": loan_rate(eng, "bond"),
+                "fee": round(amount * k["delegate_fee_pct"] / 100, 4), "term": eng.cfg["finance"]["bond_term"], "refused": False}
+    return {"kind": "bank_loan", "amount": amount, "rate": loan_rate(eng, "bank"),
+            "fee": round(amount * c["delegate_fee_pct"] / 100, 4),
             "term": eng.cfg["finance"]["bank_term"], "refused": False}
+
+
+def _quote(eng, fraction: float, discount: Optional[float]) -> dict:
+    from . import finance
+    return finance.offering_quote(eng, fraction, discount)
 
 
 def manual_terms(eng, neg: dict, support: Optional[float] = None) -> dict:
     c = cfg(eng)
+    kind = neg.get("kind", "bank_loan")
     support = overall_support(neg["members"]) if support is None else support
     diff = support - neg["baseline"]
+    if kind in EQUITY:
+        return _manual_equity(eng, neg, kind, support, diff)
+    if kind == "bond":
+        return _manual_bond(eng, neg, support, diff)
     rate_adj = max(-c["rate_cap"], min(c["rate_cap"], -c["rate_per_10"] * diff / 10))
     lim_adj = max(-c["limit_cap"], min(c["limit_cap"], c["limit_per_10"] * diff / 10))
     amount = neg["amount"]
@@ -137,9 +229,42 @@ def manual_terms(eng, neg: dict, support: Optional[float] = None) -> dict:
         from . import finance_collateral as fc
         if fc.best_pledgeable(eng) is not None:
             rate_adj -= float(fc.cfg(eng)["rate_discount"])
-    return {"amount": granted, "rate": max(0.005, round(loan_rate(eng, "bank") + rate_adj, 6)), "fee": fee,
+    return {"kind": "bank_loan", "amount": granted, "rate": max(0.005, round(loan_rate(eng, "bank") + rate_adj, 6)), "fee": fee,
             "term": eng.cfg["finance"]["bank_term"], "refused": refused, "support": round(support, 3),
             "baseline": neg["baseline"], "rate_adj": round(rate_adj, 6), "limit_adj": round(lim_adj, 6)}
+
+
+def _manual_bond(eng, neg: dict, support: float, diff: float) -> dict:
+    c = cfg(eng)
+    k = kind_cfg(eng, "bond")
+    rate_adj = max(-k["rate_cap"], min(k["rate_cap"], -k["rate_per_10"] * diff / 10))
+    lim_adj = max(-k["limit_cap"], min(k["limit_cap"], k["limit_per_10"] * diff / 10))
+    amount = neg["amount"]
+    minimum = eng.cfg["finance"]["bond_min"]
+    granted = round(max(min(amount, minimum), amount * min(1.0, 1.0 + lim_adj)), 4)     # never below the bond minimum
+    fee = round(granted * k["manual_fee_pct"] / 100 + neg["card_cost"], 4)
+    return {"kind": "bond", "amount": granted, "rate": max(0.005, round(loan_rate(eng, "bond") + rate_adj, 6)), "fee": fee,
+            "term": eng.cfg["finance"]["bond_term"], "refused": support < c["refuse_below"], "support": round(support, 3),
+            "baseline": neg["baseline"], "rate_adj": round(rate_adj, 6), "limit_adj": round(lim_adj, 6)}
+
+
+def _manual_equity(eng, neg: dict, kind: str, support: float, diff: float) -> dict:
+    """Better support -> smaller issue discount (cheaper capital); worse -> bigger discount; low support
+    also caps how much you may sell. The delegate baseline is today's discount and the requested share."""
+    c = cfg(eng)
+    k = kind_cfg(eng, kind)
+    base = eng.cfg["finance"]["offering_discount"]
+    disc = base - k["discount_per_10"] * diff / 10
+    disc = max(base - k["discount_cap_better"], min(base + k["discount_cap_worse"], disc))
+    fraction = neg["amount"]
+    capped = support < k["low_support"]
+    if capped:
+        fraction = min(fraction, k["low_support_fraction_cap"])
+    q = _quote(eng, fraction, disc)
+    fee = round(q["proceeds"] * k["fee_pct"] / 100 + neg["card_cost"], 4)
+    return {"kind": kind, "fraction": round(fraction, 6), "discount": round(disc, 6), "price": round(q["price"], 4),
+            "proceeds": round(q["proceeds"], 4), "fee": fee, "refused": support < c["refuse_below"],
+            "support": round(support, 3), "baseline": neg["baseline"], "fraction_capped": capped}
 
 
 # ------------------------------------------------------------------ lifecycle
@@ -147,10 +272,10 @@ def active(eng) -> bool:
     return eng.finance_negotiation is not None
 
 
-def _members(eng, amount: float) -> List[dict]:
-    scores = base_scores(eng, amount)
+def _members(eng, amount: float, kind: str = "bank_loan") -> List[dict]:
+    scores = base_scores(eng, amount, kind)
     out = []
-    for m in _data(eng)["committees"]["bank_loan"][:_by_difficulty(eng, "committee_size")]:
+    for m in _data(eng)["committees"][kind][:_by_difficulty(eng, "committee_size")]:
         row = {"id": m["id"], "name": m["name_en"] if eng.lang == "en" else m["name_zh"],
                "persona": m["persona"], "weights": dict(m["weights"]), "score": dict(scores),
                "mods": {k: 0.0 for k in criteria(eng)}, "plays": [], "rival_used": [], "done": False}
@@ -160,7 +285,7 @@ def _members(eng, amount: float) -> List[dict]:
 
 
 def _static_ok(card: dict, kind: str) -> bool:
-    return card["kind"] in (kind, "any")
+    return card["kind"] in (card_kind(kind), "any")
 
 
 def _refill(eng):
@@ -174,19 +299,20 @@ def start(eng, kind: str, amount: float) -> dict:
     from .action_checks import require_action
     require_action(eng, "fin_start", kind=kind, amount=amount)
     c = cfg(eng)
-    members = _members(eng, amount)
+    members = _members(eng, amount, kind)
     baseline = overall_support(members)
     deck = sorted(cid for cid, card in cards(eng).items() if card["side"] == "player" and _static_ok(card, kind))
     eng.rng.shuffle(deck)
     from . import card_rules as cr
     eng.finance_negotiation = {
-        "kind": kind, "amount": float(amount), "t": eng.t, "members": members, "current": 0, "round": 1,
+        "kind": kind, "amount": float(amount), "notional": _notional(eng, kind, float(amount)),
+        "t": eng.t, "members": members, "current": 0, "round": 1,
         "ap": c["ap_per_round"], "hand": [], "deck": deck, "used": [], "baseline": baseline,
         "card_cost": 0.0, "bonus_ap": 0, "log": [], "global": cr.draw_global(eng)}
-    eng.fin_attempt_t = eng.t
+    set_attempt(eng, kind)
     _refill(eng)
     _open_member(eng, members[0])
-    eng.log(f"開啟銀行融資談判：{amount:.0f} 億，對手 {len(members)} 位委員")
+    eng.log(f"開啟{LABEL_ZH[kind]}談判：" + (f"{amount:.0%} 新股" if kind in EQUITY else f"{amount:.0f} 億") + f"，對手 {len(members)} 位委員")
     return view(eng)
 
 
@@ -212,9 +338,17 @@ def _peek_rival_first(eng, member: dict) -> Optional[dict]:
     return min(cand, key=lambda c: (card_value(eng, member, c), c["id"])) if cand else None
 
 
+LABEL_ZH = {"bank_loan": "銀行融資", "ipo": "IPO", "bond": "公司債", "secondary": "現金增資"}
+
+
+def _notional(eng, kind: str, amount: float) -> float:
+    """The money a card's percentage cost is charged on: the loan amount, or the expected offering proceeds."""
+    return _quote(eng, amount, None)["proceeds"] if kind in EQUITY else amount
+
+
 def _card_cost(eng, card: dict) -> float:
     n = eng.finance_negotiation
-    return round(n["amount"] * float((card.get("cost") or {}).get("cash_pct_of_amount", 0)) / 100, 4)
+    return round(n.get("notional", n["amount"]) * float((card.get("cost") or {}).get("cash_pct_of_amount", 0)) / 100, 4)
 
 
 def _apply(eng, member: dict, card: dict, factor: float = 1.0):
@@ -346,14 +480,22 @@ def auto_negotiation(eng) -> dict:
             return res
 
 
+def _refuse(eng, kind: str, terms: dict, label: str) -> dict:
+    """A refused negotiation closes that financing window for a while and costs a little trust."""
+    c = cfg(eng)
+    k = kind_cfg(eng, kind) if kind != "bank_loan" else c
+    quarters = int(k.get("refuse_cooldown", c["refuse_cooldown"]))
+    set_closed(eng, kind, eng.t + quarters)
+    eng.player.trust = max(0.0, eng.player.trust - float(k.get("refuse_trust_loss", c["refuse_trust_loss"])))
+    eng.log(f"{LABEL_ZH[kind]}被拒絕（{label}）：支持度 {terms['support']:.0f}，{quarters} 季內不再受理")
+    return {"ok": False, "refused": True, **terms}
+
+
 def _book(eng, terms: dict, label: str, fab=None, covenants: Optional[dict] = None) -> dict:
-    eng.fin_attempt_t = eng.t
+    """Book a bank-loan outcome (kept as the F1/F1b entry point)."""
+    set_attempt(eng, "bank_loan")
     if terms["refused"]:
-        c = cfg(eng)
-        eng.fin_cooldown_until = eng.t + int(c["refuse_cooldown"])
-        eng.player.trust = max(0.0, eng.player.trust - float(c["refuse_trust_loss"]))
-        eng.log(f"銀行拒絕融資（{label}）：支持度 {terms['support']:.0f}，{c['refuse_cooldown']} 季內不再受理")
-        return {"ok": False, "refused": True, **terms}
+        return _refuse(eng, "bank_loan", terms, label)
     loan = Loan("bank", terms["amount"], terms["rate"], terms["term"])
     if fab is not None:                                  # T19 F1b: pledged fab (rate discount already in terms)
         loan.collateral_fab = fab.name
@@ -367,8 +509,33 @@ def _book(eng, terms: dict, label: str, fab=None, covenants: Optional[dict] = No
     return {"ok": True, "refused": False, **terms, "collateral_fab": loan.collateral_fab, "covenants": dict(loan.covenants)}
 
 
+def _book_bond(eng, terms: dict, label: str, rate_adj: float) -> dict:
+    from . import finance
+    set_attempt(eng, "bond")
+    if terms["refused"]:
+        return _refuse(eng, "bond", terms, label)
+    finance.issue_bond(eng, terms["amount"], rate_adj=rate_adj, fee=terms["fee"])
+    loan = eng.player.loans[-1]
+    eng.log(f"{label}：發行公司債 {terms['amount']:.1f} 億，票面利率 {loan.rate:.2%}，費用 {terms['fee']:.2f} 億")
+    return {"ok": True, "refused": False, **terms, "rate": loan.rate}
+
+
+def _book_equity(eng, kind: str, terms: dict, label: str) -> dict:
+    from . import finance
+    set_attempt(eng, kind)
+    if terms["refused"]:
+        return _refuse(eng, kind, terms, label)
+    fn = finance.ipo if kind == "ipo" else finance.secondary_offering
+    proceeds = fn(eng, terms["fraction"], discount=terms["discount"], fee=terms["fee"])
+    eng.log(f"{label}：{LABEL_ZH[kind]}釋出 {terms['fraction']:.0%}，折價 {terms['discount']:.0%}，募得 {proceeds:.1f} 億，費用 {terms['fee']:.2f} 億")
+    return {"ok": True, "refused": False, **terms, "proceeds": round(proceeds, 4)}
+
+
 def conclude(eng) -> dict:
     n = eng.finance_negotiation
+    kind = n.get("kind", "bank_loan")
+    if kind != "bank_loan":
+        return _conclude_other(eng, n, kind)
     terms = manual_terms(eng, n)
     from . import finance
     from . import finance_collateral as fc
@@ -392,11 +559,35 @@ def conclude(eng) -> dict:
     return res
 
 
+def _conclude_other(eng, n: dict, kind: str) -> dict:
+    """Conclude a bond / IPO / secondary negotiation: the terms are re-checked against today's limits."""
+    from . import finance
+    terms = manual_terms(eng, n)
+    baseline = standard_terms(eng, n["amount"], kind)
+    if kind == "bond":
+        terms["amount"] = round(min(terms["amount"], finance.bond_capacity(eng)), 4)
+        if terms["amount"] < eng.cfg["finance"]["bond_min"] - 1e-9:
+            terms["refused"] = True
+        res = _book_bond(eng, terms, "債券談判", terms["rate_adj"])
+        res["delegate_baseline"] = baseline["rate"]
+    else:
+        res = _book_equity(eng, kind, terms, "股權談判")
+        res["delegate_baseline"] = baseline["discount"]
+    res["plays"] = [p["card"] for m in n["members"] for p in m["plays"] if p["side"] == "player"]
+    eng.finance_negotiation = None
+    return res
+
+
 def delegate(eng, kind: str, amount: float) -> dict:
     """'Let the finance team handle it': market-standard terms, small fee, no special cards."""
     from .action_checks import require_action
     require_action(eng, "fin_delegate", kind=kind, amount=amount)
-    return _book(eng, standard_terms(eng, amount), "委任財務團隊")
+    terms = standard_terms(eng, amount, kind)
+    if kind == "bond":
+        return _book_bond(eng, terms, "委任財務團隊", 0.0)
+    if kind in EQUITY:
+        return _book_equity(eng, kind, terms, "委任承銷團隊")
+    return _book(eng, terms, "委任財務團隊")
 
 
 def abandon(eng) -> dict:
@@ -435,7 +626,7 @@ def view(eng) -> Optional[dict]:
             "hand": [dict(cards(eng)[c], rules=_preview(eng, m, cards(eng)[c])) for c in n["hand"]],
             "rules_enabled": _rules_on(eng),
             "support": overall_support(n["members"]), "terms": terms,
-            "standard": standard_terms(eng, n["amount"]), "current": n["current"],
+            "standard": standard_terms(eng, n["amount"], n.get("kind", "bank_loan")), "current": n["current"],
             "specials": _public(eng, m, n),
             "members": [{"id": x["id"], "name": x["name"], "persona": x["persona"], "support": x["support"],
                          "weights": x["weights"], "mods": x["mods"], "score": x["score"], "done": x["done"],

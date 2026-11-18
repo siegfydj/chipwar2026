@@ -125,8 +125,13 @@ def bot_turn(g: SemiconductorEngine):
                 pass
             if co.listed and co.cash < cost:
                 try:
-                    g.issue_bond(max(g.cfg["finance"]["bond_min"],
-                                     min(cost - co.cash, finance.bond_capacity(g))))
+                    # a real treasurer grosses the issue up for the underwriting fee (T19 F2, when negotiation
+                    # is enabled) so the proceeds still cover the shortfall; fee is 0 otherwise
+                    fee_pct = 0.0
+                    if g.cfg.get("finance_negotiation", {}).get("enabled") and "bond" in g.cfg["finance_negotiation"].get("kinds", []):
+                        fee_pct = g.cfg["finance_negotiation"]["bond"]["delegate_fee_pct"]
+                    gross = (cost - co.cash) / (1 - fee_pct / 100) + (1e-6 if fee_pct else 0.0)   # epsilon: float rounding
+                    g.issue_bond(max(g.cfg["finance"]["bond_min"], min(gross, finance.bond_capacity(g))))
                 except ActionError:
                     pass
         if co.cash >= cost:

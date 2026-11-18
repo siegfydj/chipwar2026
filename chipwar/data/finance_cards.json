@@ -460,6 +460,110 @@
      "price": 15
     }
    }
+  ],
+  "ipo": [
+   {
+    "id": "lead_underwriter",
+    "name_zh": "主辦券商 周怡君",
+    "name_en": "Lead underwriter Zhou Yijun",
+    "persona": "aggressive",
+    "weights": {
+     "repayment": 15,
+     "collateral": 20,
+     "outlook": 25,
+     "trust": 10,
+     "transparency": 10,
+     "price": 20
+    }
+   },
+   {
+    "id": "listing_committee",
+    "name_zh": "上市審議委員 蔡國棟",
+    "name_en": "Listing committee member Cai Guodong",
+    "persona": "conservative",
+    "weights": {
+     "repayment": 30,
+     "collateral": 10,
+     "outlook": 10,
+     "trust": 15,
+     "transparency": 30,
+     "price": 5
+    }
+   },
+   {
+    "id": "strategic_investor",
+    "name_zh": "策略投資人 Marcus Hale",
+    "name_en": "Strategic investor Marcus Hale",
+    "persona": "aggressive",
+    "weights": {
+     "repayment": 10,
+     "collateral": 15,
+     "outlook": 35,
+     "trust": 20,
+     "transparency": 5,
+     "price": 15
+    }
+   }
+  ],
+  "secondary": [
+   {
+    "id": "existing_shareholders",
+    "name_zh": "既有股東代表 許文雄",
+    "name_en": "Existing shareholder rep Xu Wenxiong",
+    "persona": "conservative",
+    "weights": {
+     "repayment": 20,
+     "collateral": 15,
+     "outlook": 15,
+     "trust": 15,
+     "transparency": 10,
+     "price": 25
+    }
+   },
+   {
+    "id": "underwriter",
+    "name_zh": "承銷商 Olivia Grant",
+    "name_en": "Underwriter Olivia Grant",
+    "persona": "aggressive",
+    "weights": {
+     "repayment": 15,
+     "collateral": 25,
+     "outlook": 25,
+     "trust": 10,
+     "transparency": 10,
+     "price": 15
+    }
+   }
+  ],
+  "bond": [
+   {
+    "id": "rating_agency",
+    "name_zh": "評等機構分析師 Kenji Mori",
+    "name_en": "Rating analyst Kenji Mori",
+    "persona": "conservative",
+    "weights": {
+     "repayment": 30,
+     "collateral": 10,
+     "outlook": 10,
+     "trust": 15,
+     "transparency": 25,
+     "price": 10
+    }
+   },
+   {
+    "id": "bond_investor",
+    "name_zh": "債券投資人 蘇靜宜",
+    "name_en": "Bond investor Su Jingyi",
+    "persona": "conservative",
+    "weights": {
+     "repayment": 25,
+     "collateral": 20,
+     "outlook": 10,
+     "trust": 10,
+     "transparency": 10,
+     "price": 25
+    }
+   }
   ]
  }
 }
