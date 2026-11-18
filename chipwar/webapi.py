@@ -181,6 +181,10 @@ def state(game=None) -> dict:
             "negotiation": {"enabled": fn.enabled(g), "active": fn.view(g) if fn.enabled(g) else None,
                             "tried_this_quarter": g.fin_attempt_t == g.t,
                             "cooldown_quarters": max(0, g.fin_cooldown_until - g.t),
+                            "kinds": {k: {"enabled": k in fn.cfg(g)["kinds"],
+                                          "tried": fn.attempt_t(g, k) == g.t,
+                                          "closed_quarters": max(0, fn.closed_until(g, k) - g.t)}
+                                      for k in fn.KINDS},
                             "delegate_fee_pct": fn.cfg(g)["delegate_fee_pct"]},
             # T19 F0: every number the help text quotes comes from config, never hard-coded in the UI
             "rules": {
@@ -337,6 +341,11 @@ def preflight(action, args=None) -> str:
             args["index"] = int(args.get("index", -1))
         except (TypeError, ValueError):
             args["index"] = -1
+    if action in ("fin_start", "fin_delegate") and str(args.get("kind", "bank_loan")) in fn.EQUITY:
+        try:
+            args["amount"] = float(args.get("amount", 0)) / 100.0
+        except (TypeError, ValueError):
+            args["amount"] = 0.0
     if action == "resolve choice":
         action = "resolve"
     if action == "decline_offer":
@@ -417,9 +426,14 @@ def repay_loan(index, amount) -> str:
     return _wrap(lambda: fc.repay_loan(G, int(index), float(amount)), action="repay")
 
 
+def _fin_amount(kind, amount) -> float:
+    """Loans take an amount in 億; IPO / secondary take a percentage of post-offering shares."""
+    return float(amount) / 100.0 if str(kind) in fn.EQUITY else float(amount)
+
+
 def fin_start(kind="bank_loan", amount=0) -> str:
-    """T19 F1: open a manual bank-loan negotiation (one try per quarter)."""
-    return _wrap(lambda: fn.start(G, str(kind), float(amount)), action="fin_start")
+    """T19 F1/F2: open a manual financing negotiation (one try per quarter and kind)."""
+    return _wrap(lambda: fn.start(G, str(kind), _fin_amount(kind, amount)), action="fin_start")
 
 
 def fin_play(card_id) -> str:
@@ -435,7 +449,7 @@ def fin_auto() -> str:
 
 
 def fin_delegate(kind="bank_loan", amount=0) -> str:
-    return _wrap(lambda: fn.delegate(G, str(kind), float(amount)), action="fin_delegate")
+    return _wrap(lambda: fn.delegate(G, str(kind), _fin_amount(kind, amount)), action="fin_delegate")
 
 
 def fin_abandon() -> str:

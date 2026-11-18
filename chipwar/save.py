@@ -51,6 +51,7 @@ def to_dict(eng: SemiconductorEngine) -> dict:
         "finance_negotiation": copy.deepcopy(eng.finance_negotiation),   # optional keys: older saves lack them
         "fin_attempt_t": eng.fin_attempt_t,
         "fin_cooldown_until": eng.fin_cooldown_until,
+        "fin_kind_state": copy.deepcopy(eng.fin_kind_state),
         "offers": [asdict(o) for o in eng.offers],
         "history": eng.history,
         "messages": eng.messages,
@@ -118,6 +119,7 @@ def from_dict(d: dict) -> SemiconductorEngine:
     eng.finance_negotiation = copy.deepcopy(d.get("finance_negotiation"))
     eng.fin_attempt_t = d.get("fin_attempt_t", -1)
     eng.fin_cooldown_until = d.get("fin_cooldown_until", -1)
+    eng.fin_kind_state = copy.deepcopy(d.get("fin_kind_state") or {})
     eng.history = d["history"]
     eng.messages = d["messages"]
     eng.game_over = d["game_over"]

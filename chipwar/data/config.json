@@ -157,7 +157,10 @@
     "_comment": "T19 F1 (docs/design/FINANCE_NEGOTIATION.md §3, PR-008). Off by default; delegate = today's rule + small fee; manual shifts terms relative to the delegate baseline.",
     "enabled": false,
     "kinds": [
-      "bank_loan"
+      "bank_loan",
+      "ipo",
+      "bond",
+      "secondary"
     ],
     "delegate_fee_pct": 0.2,
     "manual_fee_pct": 0.3,
@@ -195,6 +198,36 @@
       "min_cash_pct": 15.0,
       "capex_cap_equity_pct": 50.0,
       "strikes_to_accelerate": 2
+    },
+    "ipo": {
+      "fee_pct": 3.0,
+      "discount_per_10": 0.01,
+      "discount_cap_better": 0.05,
+      "discount_cap_worse": 0.1,
+      "low_support": 40,
+      "low_support_fraction_cap": 0.2,
+      "refuse_cooldown": 4,
+      "refuse_trust_loss": 3
+    },
+    "secondary": {
+      "fee_pct": 2.0,
+      "discount_per_10": 0.01,
+      "discount_cap_better": 0.05,
+      "discount_cap_worse": 0.1,
+      "low_support": 40,
+      "low_support_fraction_cap": 0.1,
+      "refuse_cooldown": 2,
+      "refuse_trust_loss": 2
+    },
+    "bond": {
+      "delegate_fee_pct": 0.0,
+      "manual_fee_pct": 0.4,
+      "rate_per_10": 0.0025,
+      "rate_cap": 0.01,
+      "limit_per_10": 0.1,
+      "limit_cap": 0.3,
+      "refuse_cooldown": 2,
+      "refuse_trust_loss": 3
     }
   },
   "card_rules": {

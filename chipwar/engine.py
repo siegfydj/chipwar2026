@@ -73,6 +73,7 @@ class SemiconductorEngine:
         self.finance_negotiation: Optional[dict] = None   # T19 F1: active bank-loan negotiation (finance_negotiation.py)
         self.fin_attempt_t: int = -1                  # quarter index of the last negotiation attempt
         self.fin_cooldown_until: int = -1             # no new negotiation before this quarter index (after a refusal)
+        self.fin_kind_state: Dict[str, dict] = {}     # T19 F2: per-kind {"attempt_t", "closed_until"} for ipo/bond/secondary
         self.offers: List[Contract] = []
         self.history: List[dict] = []
         self.messages: List[str] = []
@@ -321,20 +322,29 @@ class SemiconductorEngine:
     def take_loan(self, amount: float):
         self._require_no_event()
         from . import finance_negotiation as fn
-        if fn.enabled(self):               # T19 F1: the one-click loan is "delegate to the finance team"
+        if fn.enabled(self) and "bank_loan" in fn.cfg(self)["kinds"]:   # T19 F1: one-click loan = "delegate"
             return fn.delegate(self, "bank_loan", amount)
         return finance.take_bank_loan(self, amount)
 
     def issue_bond(self, amount: float):
         self._require_no_event()
+        from . import finance_negotiation as fn
+        if fn.enabled(self) and "bond" in fn.cfg(self)["kinds"]:        # T19 F2: one-click = delegate
+            return fn.delegate(self, "bond", amount)
         return finance.issue_bond(self, amount)
 
     def ipo(self, fraction: float):
         self._require_no_event()
+        from . import finance_negotiation as fn
+        if fn.enabled(self) and "ipo" in fn.cfg(self)["kinds"]:
+            return fn.delegate(self, "ipo", fraction)
         return finance.ipo(self, fraction)
 
     def secondary_offering(self, fraction: float):
         self._require_no_event()
+        from . import finance_negotiation as fn
+        if fn.enabled(self) and "secondary" in fn.cfg(self)["kinds"]:
+            return fn.delegate(self, "secondary", fraction)
         return finance.secondary_offering(self, fraction)
 
     # ------------------------------------------------------------------ card negotiation (T4)
