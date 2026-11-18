@@ -1,0 +1,247 @@
+{
+ "_comment": "T21 C2 special cards and global conditions (docs/design/CARD_COUNTERS.md §3). Only used when config.card_rules.enabled. exempt: the rival may not play cards of the blocked stance for the rest of this round; trap: face-down, triggers on the first rival card of that stance (effect x-0.5, rival loses 1 AP this round). Bankers/clients are fictional.",
+ "cards": [
+  {
+   "id": "sp_exempt_due_diligence",
+   "name_zh": "事前盡職調查",
+   "name_en": "Pre-emptive due diligence",
+   "side": "player",
+   "kind": "any",
+   "category": "special",
+   "ap": 2,
+   "special_kind": "exempt",
+   "stance": "DATA",
+   "effects": [],
+   "cost": {
+    "cash": 0,
+    "cash_pct_of_amount": 0,
+    "margin_pct": 0,
+    "reserve_capacity_pct": 0,
+    "penalty_risk": "none"
+   },
+   "requires": {
+    "tech": null,
+    "company_type": "any",
+    "min_relationship": 0
+   },
+   "real_basis_zh": "談判前先備妥完整的財務與營運資料，使對方在該議題上難以再質疑。",
+   "flavor_zh": "資料齊全，對方這一回合無從質疑。",
+   "flavor_en": "Everything is documented; they cannot challenge you on facts this round.",
+   "confidence": "low"
+  },
+  {
+   "id": "sp_exempt_long_relationship",
+   "name_zh": "長期夥伴關係",
+   "name_en": "Long-standing partnership",
+   "side": "player",
+   "kind": "any",
+   "category": "special",
+   "ap": 2,
+   "special_kind": "exempt",
+   "stance": "TRUST",
+   "effects": [],
+   "cost": {
+    "cash": 0,
+    "cash_pct_of_amount": 0,
+    "margin_pct": 0,
+    "reserve_capacity_pct": 0,
+    "penalty_risk": "none"
+   },
+   "requires": {
+    "tech": null,
+    "company_type": "any",
+    "min_relationship": 0
+   },
+   "real_basis_zh": "長年合作累積的信任，使對方在該回合不易以人情或形象為由施壓。",
+   "flavor_zh": "多年的交情，讓場面一時安靜下來。",
+   "flavor_en": "Years of goodwill silence the room for a round.",
+   "confidence": "low"
+  },
+  {
+   "id": "sp_exempt_clear_terms",
+   "name_zh": "條款透明",
+   "name_en": "Transparent terms",
+   "side": "player",
+   "kind": "any",
+   "category": "special",
+   "ap": 2,
+   "special_kind": "exempt",
+   "stance": "TERMS",
+   "effects": [],
+   "cost": {
+    "cash": 0,
+    "cash_pct_of_amount": 0,
+    "margin_pct": 0,
+    "reserve_capacity_pct": 0,
+    "penalty_risk": "none"
+   },
+   "requires": {
+    "tech": null,
+    "company_type": "any",
+    "min_relationship": 0
+   },
+   "real_basis_zh": "預先公開價格與條件，使對方難以在條件上臨時加碼。",
+   "flavor_zh": "條件白紙黑字，沒有討價還價的空間。",
+   "flavor_en": "Terms are on the table; no room for last-minute haggling.",
+   "confidence": "low"
+  },
+  {
+   "id": "sp_trap_data",
+   "name_zh": "反制：數據陷阱",
+   "name_en": "Counter: data trap",
+   "side": "player",
+   "kind": "any",
+   "category": "special",
+   "ap": 1,
+   "special_kind": "trap",
+   "stance": "DATA",
+   "effects": [],
+   "cost": {
+    "cash": 0,
+    "cash_pct_of_amount": 0,
+    "margin_pct": 0,
+    "reserve_capacity_pct": 0,
+    "penalty_risk": "none"
+   },
+   "requires": {
+    "tech": null,
+    "company_type": "any",
+    "min_relationship": 0
+   },
+   "real_basis_zh": "預先備好反駁資料，等對方拿事實質疑時一次攤出。",
+   "flavor_zh": "你悄悄把一疊資料壓在桌下。",
+   "flavor_en": "You quietly keep a stack of evidence under the table.",
+   "confidence": "low"
+  },
+  {
+   "id": "sp_trap_trust",
+   "name_zh": "反制：關係陷阱",
+   "name_en": "Counter: relationship trap",
+   "side": "player",
+   "kind": "any",
+   "category": "special",
+   "ap": 1,
+   "special_kind": "trap",
+   "stance": "TRUST",
+   "effects": [],
+   "cost": {
+    "cash": 0,
+    "cash_pct_of_amount": 0,
+    "margin_pct": 0,
+    "reserve_capacity_pct": 0,
+    "penalty_risk": "none"
+   },
+   "requires": {
+    "tech": null,
+    "company_type": "any",
+    "min_relationship": 0
+   },
+   "real_basis_zh": "預先安排關鍵人物，等對方訴諸人情或形象時請出面澄清。",
+   "flavor_zh": "一通電話，關鍵人物悄悄到場。",
+   "flavor_en": "One phone call and the key person quietly arrives.",
+   "confidence": "low"
+  },
+  {
+   "id": "sp_trap_terms",
+   "name_zh": "反制：條件陷阱",
+   "name_en": "Counter: terms trap",
+   "side": "player",
+   "kind": "any",
+   "category": "special",
+   "ap": 1,
+   "special_kind": "trap",
+   "stance": "TERMS",
+   "effects": [],
+   "cost": {
+    "cash": 0,
+    "cash_pct_of_amount": 0,
+    "margin_pct": 0,
+    "reserve_capacity_pct": 0,
+    "penalty_risk": "none"
+   },
+   "requires": {
+    "tech": null,
+    "company_type": "any",
+    "min_relationship": 0
+   },
+   "real_basis_zh": "預先準備替代方案，等對方在條件上加碼時亮出底牌。",
+   "flavor_zh": "你早已準備好另一份條件。",
+   "flavor_en": "You already have another set of terms in your pocket.",
+   "confidence": "low"
+  }
+ ],
+ "globals": [
+  {
+   "id": "gl_winter",
+   "name_zh": "景氣寒冬",
+   "name_en": "Downturn",
+   "desc_zh": "條件類出牌效果 ×1.5。",
+   "desc_en": "TERMS cards ×1.5.",
+   "stance_mult": {
+    "TERMS": 1.5
+   },
+   "criterion_mult": {},
+   "rival_ap_delta": 0
+  },
+  {
+   "id": "gl_audit",
+   "name_zh": "監管稽查",
+   "name_en": "Regulatory audit",
+   "desc_zh": "數據類出牌效果 ×1.5，對手每回合多 1 點行動點。",
+   "desc_en": "DATA cards ×1.5; the rival gets +1 AP per round.",
+   "stance_mult": {
+    "DATA": 1.5
+   },
+   "criterion_mult": {},
+   "rival_ap_delta": 1
+  },
+  {
+   "id": "gl_liquidity",
+   "name_zh": "資金寬鬆",
+   "name_en": "Easy money",
+   "desc_zh": "價格相關效果 ×0.5。",
+   "desc_en": "Price-related effects ×0.5.",
+   "stance_mult": {},
+   "criterion_mult": {
+    "price": 0.5
+   },
+   "rival_ap_delta": 0
+  },
+  {
+   "id": "gl_boom",
+   "name_zh": "產業旺季",
+   "name_en": "Industry boom",
+   "desc_zh": "關係類出牌效果 ×1.5。",
+   "desc_en": "TRUST cards ×1.5.",
+   "stance_mult": {
+    "TRUST": 1.5
+   },
+   "criterion_mult": {},
+   "rival_ap_delta": 0
+  },
+  {
+   "id": "gl_tight_capacity",
+   "name_zh": "產能吃緊",
+   "name_en": "Capacity crunch",
+   "desc_zh": "產能相關效果 ×1.5。",
+   "desc_en": "Capacity-related effects ×1.5.",
+   "stance_mult": {},
+   "criterion_mult": {
+    "capacity": 1.5
+   },
+   "rival_ap_delta": 0
+  },
+  {
+   "id": "gl_fog",
+   "name_zh": "資訊混亂",
+   "name_en": "Information fog",
+   "desc_zh": "數據類出牌效果 ×0.5。",
+   "desc_en": "DATA cards ×0.5.",
+   "stance_mult": {
+    "DATA": 0.5
+   },
+   "criterion_mult": {},
+   "rival_ap_delta": 0
+  }
+ ]
+}

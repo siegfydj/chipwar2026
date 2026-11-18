@@ -10,9 +10,11 @@ def snapshot(eng):
     domains = doc["domains"]
     by_id = {row["id"]: row for row in doc["techs"]}
     completed = {domain: 0.0 for domain in domains}
+    from . import tech_licensing as tl
     for tid in eng.player.researched:
+        factor = tl.capability_factor(eng, tid)     # T18: licensed techs count only a fraction
         for domain, value in by_id.get(tid, {}).get("grant", {}).items():
-            completed[domain] = completed.get(domain, 0.0) + value
+            completed[domain] = completed.get(domain, 0.0) + value * factor
     experience = eng.player.tech_capability_experience
     points = {domain: round(completed.get(domain, 0.0) + experience.get(domain, 0.0), 2)
               for domain in domains}

@@ -77,7 +77,7 @@ T3 資料、P1 引擎與 P2 會議畫面已完成。原 §8 史實劇本戰不�
 規格：`docs/design/EXECUTIVES_FACTIONS.md`。T10 高管（五項屬性、職位、忠誠與挖角；**虛構姓名**）→ T11 廠區（廠長、資本支出等級、專利壁壘）→ T12 機台與 EDA（接 `litho.json`，供應稀缺）→ T13 商譽、外交與計略。各自有 `enabled` 開關，disabled 時行為不變。排在現有清單之後；T10 高管資料可先交 Gemini。
 
 ## T14｜人物頭像：五片組裝式像素畫（負責：ChatGPT；2026-11-13 使用者追加）
-規格：`docs/design/PORTRAITS.md`。上、眼、鼻、下、口五片零件＋服裝組合成頭像，零件以資料儲存、Canvas 繪製、全部原創；特殊人物用專屬零件。T10 資料就位後進行。
+規格：`docs/design/PORTRAITS.md`。上、眼、鼻、下、口五片零件＋服裝組合成頭像，零件以資料儲存、Canvas 繪製、全部原創；特殊人物用專屬零件。T10 資料就位後進行。**2026-11-17 工單已發**：`docs/handoff/WORKORDER_CHATGPT_ART.md`（工作包 A 零件庫＋48 位指派＋預覽頁；工作包 B 原創圖示組）；ChatGPT 只交付資料與預覽頁（`docs/handoff/incoming/`），Claude 以 `tools/check_portraits_draft.py` 驗收並負責整合進遊戲。特殊人物 exec_049～054 不在此工單。
 
 
 ## T15｜逐筆訂單戰鬥系統（使用者核准，2026-11-13）
@@ -101,13 +101,17 @@ T3 資料、P1 引擎與 P2 會議畫面已完成。原 §8 史實劇本戰不�
 **B2a 狀態：** 實作在 [PR #50](https://github.com/siegfydj/chipwar2026/pull/50)，Draft、CI 已於 run #43686549488 通過（155 tests、lint 0 errors、T7 paired 50-seed、TSMC/UMC 各 50-run gap report、web build 與 JS syntax）。PR 保持 Draft 等待 Claude review，不得合併。B2b、BM、B3、B4、B5 均未在本 PR 實作；人物與對手能力依原分期處理。所有平衡驗收以「任何非正常結束」計失敗。
  
 ## T18｜技術授權（對手已完成的科技可用高價立即取得；2026-11-15 擁有者提議，已經五人小組）
-規格：`docs/design/TECH_LICENSING.md`；決議 `docs/design/decisions/PR-006-option-c-and-tech-licensing.md`。與 B2b 同期。 擁有者已確認三項細節（解讀、不加持續權利金、不縮短設備交期），規格定案，可實作；前置：B2a 合併（授權給技術力點數 40%）。
+規格：`docs/design/TECH_LICENSING.md`；決議 `docs/design/decisions/PR-006-option-c-and-tech-licensing.md`。與 B2b 同期。 擁有者已確認三項細節（解讀、不加持續權利金、不縮短設備交期），規格定案。✅ 已實作（Claude，PR 待合併；`chipwar/tech_licensing.py`，預設關閉 `config.tech_licensing.enabled=false`，存檔 v6；B4 之前只開放節點類；同盟／敵對倍率留待 T13）。驗收報告：`tools/t18_balance_report.py`。
 
 ## T19｜財務說明與融資談判（2026-11-15 擁有者回饋；已經五人小組：`docs/design/decisions/PR-007-finance-negotiation.md`）
-規格：`docs/design/FINANCE_NEGOTIATION.md`。F0 財務面板說明 ✅ 已實作（Claude，PR 待合併；數字全部來自 `state().finance.rules` → `config.json`）；F1 起把借款與 IPO 改成談判卡牌戰（先銀行借款與 IPO，再公司債與現金增資），沿用 T4 談判引擎，預設關閉。談判不消耗遊戲時間（吸取階段 B 的教訓），驗收計入所有非正常結束。 擁有者裁示已定（`decisions/PR-008-finance-rulings.md`）：先做銀行借款與 IPO；委任＝市場標準條件、手動出牌可更好也可更差；擔保品不設「不能出售」（遊戲沒有出售動作），改為質押鎖定與限制條款違反時貸款加速到期；允許架空的銀行家與委員性格。
+規格：`docs/design/FINANCE_NEGOTIATION.md`。F2 IPO／公司債／現金增資談判 ✅ 已實作（同一談判模組依種類運作）；F1b 擔保品質押＋限制條款（警告後加速到期）＋提前還款 ✅ 已實作（`chipwar/finance_collateral.py`）；F1 銀行借款談判後端 ✅ 已實作（Claude，PR 待合併；`chipwar/finance_negotiation.py`、`data/finance_cards.json`，預設關閉；介面 F3 ✅ 已做於同一系列 PR：融資面板「委任借款／親自談判」、談判畫面沿用 T4 會議版型、條件預覽、手機版；限時、相剋、陷阱見 T21）；F0 財務面板說明 ✅ 已實作（Claude，PR 待合併；數字全部來自 `state().finance.rules` → `config.json`）；F1 起把借款與 IPO 改成談判卡牌戰（先銀行借款與 IPO，再公司債與現金增資），沿用 T4 談判引擎，預設關閉。談判不消耗遊戲時間（吸取階段 B 的教訓），驗收計入所有非正常結束。 擁有者裁示已定（`decisions/PR-008-finance-rulings.md`）：先做銀行借款與 IPO；委任＝市場標準條件、手動出牌可更好也可更差；擔保品不設「不能出售」（遊戲沒有出售動作），改為質押鎖定與限制條款違反時貸款加速到期；允許架空的銀行家與委員性格。
 
 ## T20｜每個按鈕都要有回應：成功摘要與可理解的失敗說明（2026-11-15 擁有者回饋）
 規格：`docs/design/ACTION_FEEDBACK.md`。結構化錯誤代碼與 `preflight` 條件清單、不准無聲的灰按鈕、成功要給前後數字摘要、建議動作可一鍵執行；之後所有新增動作必須同時交付成功摘要、失敗清單、動畫、音效、雙語、手機版。與 T9（`FEEDBACK_FX.md`）互補，T19 財務說明與融資談判應最先沿用。
+
+
+## T21｜卡牌戰：限時出牌、相剋、豁免與陷阱（2026-11-17 擁有者試玩回報；已經五人小組：`docs/design/decisions/PR-009-card-counters.md`）
+規格：`docs/design/CARD_COUNTERS.md`。出牌時限 30／60 秒（介面計時，逾時強制委任，不耗遊戲時間）；三姿態相剋圈（數據 > 關係 > 條件 > 數據）；豁免、陷阱、全域條件三類特殊牌；T4 年度會議與 T19 融資共用 `card_rules` 模組，預設關閉。出牌時限預設 30 秒；加時道具（動畫必備）列 C4，後面定案再做。分期 C0～C4：C0 規格、C1 相剋圈、C2 特殊牌（豁免、陷阱、全域條件；T4＋融資共用、預設關閉）已實作；C2b 倒數計時與逾時委任（預設 30 秒，介面計時）已實作；C3 對手豁免／隱藏陷阱／預告（依難度）已實作；C4 加時鬧鐘（介面，每場 1 個 +15 秒，含時鐘與鬧鐘動畫；取得方式後面定案）已實作。
 
 
 ## T4 P4／P5｜預算審議攻防戰、事件卡牌化（Claude 先補規格）

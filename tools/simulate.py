@@ -17,6 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from chipwar import tech_licensing as tl
 from chipwar import ActionError, SemiconductorEngine  # noqa: E402
 from chipwar import events as ev  # noqa: E402
 from chipwar import finance  # noqa: E402
@@ -124,14 +125,36 @@ def bot_turn(g: SemiconductorEngine):
                 pass
             if co.listed and co.cash < cost:
                 try:
-                    g.issue_bond(max(g.cfg["finance"]["bond_min"],
-                                     min(cost - co.cash, finance.bond_capacity(g))))
+                    # a real treasurer grosses the issue up for the underwriting fee (T19 F2, when negotiation
+                    # is enabled) so the proceeds still cover the shortfall; fee is 0 otherwise
+                    fee_pct = 0.0
+                    if g.cfg.get("finance_negotiation", {}).get("enabled") and "bond" in g.cfg["finance_negotiation"].get("kinds", []):
+                        fee_pct = g.cfg["finance_negotiation"]["bond"]["delegate_fee_pct"]
+                    gross = (cost - co.cash) / (1 - fee_pct / 100) + (1e-6 if fee_pct else 0.0)   # epsilon: float rounding
+                    g.issue_bond(max(g.cfg["finance"]["bond_min"], min(gross, finance.bond_capacity(g))))
                 except ActionError:
                     pass
         if co.cash >= cost:
             g.build_fab(best)
+    # T18: license the next node from a rival when it is cheap enough (only when enabled)
+    if tl.enabled(g):
+        _license(g)
     # research with a share of spare cash
     _research(g, co.cash * 0.25)
+
+
+def _license(g: SemiconductorEngine):
+    """Buy the next node's licence when a rival has it and it costs <= bot_cash_fraction of cash."""
+    from chipwar.action_checks import checks
+    nxt = g.next_research_node()
+    if nxt is None or nxt in g.player.researched:
+        return
+    limit = g.player.cash * g.cfg["tech_licensing"]["bot_cash_fraction"]
+    need = [t for t in list(g.techs.closure(nxt)) + [nxt] if t not in g.player.researched]
+    for tid in sorted(need, key=g.techs.order.index):
+        if all(c["ok"] for c in checks(g, "license", {"tech_id": tid})) and tl.price(g, tid) <= limit:
+            g.license_tech(tid)
+            return
 
 
 MILESTONES = ("0.18um", "28nm", "7nm")

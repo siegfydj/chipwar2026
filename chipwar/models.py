@@ -71,6 +71,12 @@ class Loan:
     principal: float      # outstanding, 億
     rate: float           # annual
     quarters_left: int
+    # T19 F1b (all optional, defaults keep old saves and delegated loans unchanged)
+    collateral_fab: Optional[str] = None     # name of the pledged fab
+    covenants: Dict[str, float] = field(default_factory=dict)   # {"min_cash": 億, "capex_cap": 億}
+    covenant_strikes: int = 0
+    violation_t: int = -1                    # quarter index of the last breach (one strike per quarter)
+    accelerated: bool = False
 
 
 @dataclass
@@ -99,6 +105,7 @@ class Company:
     share_price: float = 0.0
     last_offering_t: Optional[int] = None
     tech_capability_experience: Dict[str, float] = field(default_factory=dict)
+    licensed: Dict[str, dict] = field(default_factory=dict)   # T18: tech_id -> {from, t, price, multiplier}
 
     @property
     def debt(self) -> float:

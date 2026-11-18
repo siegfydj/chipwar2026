@@ -70,6 +70,10 @@ class SemiconductorEngine:
         self.pending_meeting: Optional[dict] = None   # card negotiation (negotiation.py), JSON state
         self.allocations: Dict[str, dict] = {}        # client -> allocation from the last meeting
         self.meeting_log: List[dict] = []             # summaries of the last 8 meetings
+        self.finance_negotiation: Optional[dict] = None   # T19 F1: active bank-loan negotiation (finance_negotiation.py)
+        self.fin_attempt_t: int = -1                  # quarter index of the last negotiation attempt
+        self.fin_cooldown_until: int = -1             # no new negotiation before this quarter index (after a refusal)
+        self.fin_kind_state: Dict[str, dict] = {}     # T19 F2: per-kind {"attempt_t", "closed_until"} for ipo/bond/secondary
         self.offers: List[Contract] = []
         self.history: List[dict] = []
         self.messages: List[str] = []
@@ -212,24 +216,16 @@ class SemiconductorEngine:
 
     # ------------------------------------------------------------------ actions
     def _require_no_event(self):
-        if self.game_over:
-            raise ActionError(f"遊戲已結束：{self.game_over}")
-        if self.pending_event:
-            raise ActionError("請先處理當前事件")
+        from .action_checks import require_action
+        require_action(self, "no_event")
 
     def research(self, amount: float, target: Optional[str] = None) -> bool:
         """Invest in a research target (default: suggested_target). Returns True if something unlocked.
         Money beyond what the target still needs is not spent."""
         self._require_no_event()
         target = target or self.suggested_target()
-        if target is None:
-            raise ActionError("沒有可研發的技術")
-        if target not in self.research_targets():
-            missing = [r for r in self.techs.techs.get(target, {}).get("requires", [])
-                       if r not in self.player.researched]
-            raise ActionError(f"尚未滿足前置技術：{'、'.join(missing)}" if missing else "無法研發此技術")
-        if amount <= 0 or amount > self.player.cash + 1e-9:
-            raise ActionError("研發金額無效或現金不足")
+        from .action_checks import require_action
+        require_action(self, "research_core", amount=amount, target=target)
         prog = self.player.rd_progress
         need = max(0.0, self.tech_cost(target) - prog.get(target, 0.0)) / self.player.bonus("rd_speed")
         amount = min(amount, need + 1e-9)
@@ -257,21 +253,48 @@ class SemiconductorEngine:
                 done = True
         return done
 
+    def license_tech(self, tid: str) -> dict:
+        """T18: acquire `tid` instantly from a rival that has completed it, at tech_cost × multiplier.
+        Same consequences as a research breakthrough (effect, node unlock), plus a licence record."""
+        from . import tech_licensing as tl
+        from .action_checks import require_action
+        self._require_no_event()
+        require_action(self, "license_core", tech_id=tid)
+        co = self.player
+        fee = tl.price(self, tid)
+        m = tl.multiplier(self, tid)
+        source = tl.rivals_with(self, tid)[0][0]
+        co.cash -= fee
+        self._q_rd += fee                      # one-off fee shows under R&D in the quarterly P&L
+        co.researched.append(tid)
+        co.rd_progress.pop(tid, None)
+        tt.apply_effect(self, tid)
+        t = self.techs.techs[tid]
+        if t["kind"] == "node":
+            co.unlocked_nodes.append(tid)
+            co.unlocked_nodes.sort(key=self.node_order.index)
+        record = {"from": source.id, "t": self.t, "price": fee, "multiplier": m}
+        co.licensed[tid] = record
+        name = t.get("name_en", t["name_zh"]) if self.lang == "en" else t["name_zh"]
+        self.log(f"技術授權：向{source.name}取得 {name}，授權金 {fee:.0f} 億（{m:.2f}×）")
+        return {"tech_id": tid, "from": source.id, "from_name": source.name, "price": fee, "multiplier": m}
+
     def build_fab(self, node: Optional[str] = None) -> Fab:
         self._require_no_event()
         co = self.player
         node = node or co.best_node
-        if node not in co.unlocked_nodes:
-            raise ActionError(f"尚未掌握 {node} 製程")
+        from .action_checks import require_action
+        require_action(self, "fab_core", node=node)
         n = self.tech_tree[node]
         cost = self.fab_cost(node)
-        if cost > co.cash + 1e-9:
-            raise ActionError(f"建廠需 {cost:.0f} 億，現金不足（{co.cash:.1f} 億）")
         co.cash -= cost
         fab = Fab(f"Fab {len(co.fabs) + 1}", node, round(n.fab_capacity * co.capacity_mult),
                   self._base_yield(n), cost, cost, n.build_quarters)
         co.fabs.append(fab)
         self.log(f"{fab.name}（{node}）動工，投資 {cost:.0f} 億，{n.build_quarters} 季後量產")
+        if any(l.covenants for l in co.loans):          # T19 F1b: capex-cap covenant
+            from . import finance_collateral as fc
+            fc.on_build(self, cost)
         return fab
 
     def fab_cost(self, node: str) -> float:
@@ -279,8 +302,8 @@ class SemiconductorEngine:
 
     def accept_offer(self, index: int) -> Contract:
         self._require_no_event()
-        if not 0 <= index < len(self.offers):
-            raise ActionError("無此訂單")
+        from .action_checks import require_action
+        require_action(self, "offer_core", index=index)
         c = self.offers.pop(index)
         self.player.contracts.append(c)
         self.log(f"簽下 {c.client_name} {c.tech_node} 訂單：每季 {c.wafers_per_quarter:.1f}K 片 × "
@@ -289,8 +312,8 @@ class SemiconductorEngine:
 
     def offer_risk(self, index: int) -> dict:
         """Expected shortfall/penalty if offer `index` is accepted (see market.offer_risk)."""
-        if not 0 <= index < len(self.offers):
-            raise ActionError("無此訂單")
+        from .action_checks import require_action
+        require_action(self, "offer_core", index=index)
         return mkt.offer_risk(self, index)
 
     def relation(self, client: str) -> float:
@@ -298,18 +321,30 @@ class SemiconductorEngine:
 
     def take_loan(self, amount: float):
         self._require_no_event()
+        from . import finance_negotiation as fn
+        if fn.enabled(self) and "bank_loan" in fn.cfg(self)["kinds"]:   # T19 F1: one-click loan = "delegate"
+            return fn.delegate(self, "bank_loan", amount)
         return finance.take_bank_loan(self, amount)
 
     def issue_bond(self, amount: float):
         self._require_no_event()
+        from . import finance_negotiation as fn
+        if fn.enabled(self) and "bond" in fn.cfg(self)["kinds"]:        # T19 F2: one-click = delegate
+            return fn.delegate(self, "bond", amount)
         return finance.issue_bond(self, amount)
 
     def ipo(self, fraction: float):
         self._require_no_event()
+        from . import finance_negotiation as fn
+        if fn.enabled(self) and "ipo" in fn.cfg(self)["kinds"]:
+            return fn.delegate(self, "ipo", fraction)
         return finance.ipo(self, fraction)
 
     def secondary_offering(self, fraction: float):
         self._require_no_event()
+        from . import finance_negotiation as fn
+        if fn.enabled(self) and "secondary" in fn.cfg(self)["kinds"]:
+            return fn.delegate(self, "secondary", fraction)
         return finance.secondary_offering(self, fraction)
 
     # ------------------------------------------------------------------ card negotiation (T4)
@@ -324,21 +359,16 @@ class SemiconductorEngine:
 
     def resolve_event(self, choice: int) -> str:
         e = self.pending_event
-        if not e:
-            raise ActionError("目前沒有待處理事件")
+        from .action_checks import require_action
+        require_action(self, "event_core", choice=choice)
         choices = e.get("choices", [])
         if not choices:
-            if choice != -1:
-                raise ActionError("此事件沒有選項，請確認後繼續")
             # Effects for no-choice events are applied immediately in _begin_quarter().
             # This path only clears a legacy/stale save that restored such an event as pending.
             self.pending_event = None
             self.log(f"事件「{e['title']}」已確認")
             return e.get("result", "")
-        if not 0 <= choice < len(choices):
-            raise ActionError("無此選項")
-        if not ev.available_choices(self, e)[choice]:
-            raise ActionError("條件不足，無法選擇此選項")
+
         ch = choices[choice]
         ev.apply_effects(self, ch.get("effects", []), e["title"])
         self.pending_event = None
@@ -349,8 +379,8 @@ class SemiconductorEngine:
     # ------------------------------------------------------------------ turn
     def step_quarter(self) -> dict:
         self._require_no_event()
-        if self.pending_meeting:
-            raise ActionError("請先完成年度產能分配會議")
+        from .action_checks import require_action
+        require_action(self, "next_core")
         co, cfg = self.player, self.cfg
         k = cfg["wafers_to_yi"]
 
@@ -423,6 +453,9 @@ class SemiconductorEngine:
         rd = self._q_rd
         net_income = revenue - penalty - opex - payroll - interest - rd - depreciation
         co.cash += revenue - penalty - opex - payroll - interest - principal
+        if any(l.covenants for l in co.loans):          # T19 F1b: minimum-cash covenant test
+            from . import finance_collateral as fc
+            fc.quarter_end(self)
         dividend = 0.0
         if co.listed and net_income > 0:
             dividend = min(max(0.0, co.cash), net_income * cfg["dividend_payout"])

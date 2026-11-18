@@ -43,7 +43,7 @@ def num(prompt: str) -> float:
     try:
         return float(ask(prompt))
     except ValueError:
-        raise ActionError("請輸入數字")
+        raise ActionError("cli_number")
 
 
 def handle_event(g: SemiconductorEngine):

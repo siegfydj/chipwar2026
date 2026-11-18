@@ -128,5 +128,127 @@
     "point_unit_cash": 10,
     "experience_points_per_fab_quarter": 0.25,
     "experience_cap_per_domain": 20
+  },
+  "tech_licensing": {
+    "_comment": "T18 (docs/design/TECH_LICENSING.md). Off by default; price = tech_cost × m. 2026-11-17 paired 50-seed report: spec values (2.0/1.3) cut UMC failures 36%→16% (−20pp, beyond the ±10pp limit); floor 2.0 gives 30% (−6pp), so base/floor/cap raised to 2.5/2.0/3.0 per §7 (only tech_licensing may be tuned).",
+    "enabled": false,
+    "base_multiplier": 2.5,
+    "per_extra_rival": 0.2,
+    "per_year_age": 0.1,
+    "floor": 2.0,
+    "cap": 3.0,
+    "relation": {
+      "alliance": -0.1,
+      "hostile": 0.25
+    },
+    "difficulty": {
+      "easy": 0.9,
+      "normal": 1.0,
+      "hard": 1.15
+    },
+    "max_per_quarter": 1,
+    "capability_fraction": 0.4,
+    "bot_cash_fraction": 0.4,
+    "kinds": [
+      "node"
+    ]
+  },
+  "finance_negotiation": {
+    "_comment": "T19 F1 (docs/design/FINANCE_NEGOTIATION.md §3, PR-008). Off by default; delegate = today's rule + small fee; manual shifts terms relative to the delegate baseline.",
+    "enabled": false,
+    "kinds": [
+      "bank_loan",
+      "ipo",
+      "bond",
+      "secondary"
+    ],
+    "delegate_fee_pct": 0.2,
+    "manual_fee_pct": 0.3,
+    "rounds": 3,
+    "ap_per_round": 3,
+    "hand_size": 4,
+    "committee_size": {
+      "easy": 1,
+      "normal": 2,
+      "hard": 3
+    },
+    "rival_ap_per_round": {
+      "easy": 2,
+      "normal": 3,
+      "hard": 4
+    },
+    "support_k": 12,
+    "bar": 5.0,
+    "refuse_below": 30,
+    "clamp": [
+      5,
+      95
+    ],
+    "rate_per_10": 0.0025,
+    "rate_cap": 0.01,
+    "limit_per_10": 0.1,
+    "limit_cap": 0.3,
+    "attempts_per_quarter": 1,
+    "refuse_cooldown": 2,
+    "refuse_trust_loss": 3,
+    "collateral": {
+      "ltv": 0.6,
+      "rate_discount": 0.005,
+      "repay_fee_pct": 1.0,
+      "min_cash_pct": 15.0,
+      "capex_cap_equity_pct": 50.0,
+      "strikes_to_accelerate": 2
+    },
+    "ipo": {
+      "fee_pct": 3.0,
+      "discount_per_10": 0.01,
+      "discount_cap_better": 0.05,
+      "discount_cap_worse": 0.1,
+      "low_support": 40,
+      "low_support_fraction_cap": 0.2,
+      "refuse_cooldown": 4,
+      "refuse_trust_loss": 3
+    },
+    "secondary": {
+      "fee_pct": 2.0,
+      "discount_per_10": 0.01,
+      "discount_cap_better": 0.05,
+      "discount_cap_worse": 0.1,
+      "low_support": 40,
+      "low_support_fraction_cap": 0.1,
+      "refuse_cooldown": 2,
+      "refuse_trust_loss": 2
+    },
+    "bond": {
+      "delegate_fee_pct": 0.0,
+      "manual_fee_pct": 0.4,
+      "rate_per_10": 0.0025,
+      "rate_cap": 0.01,
+      "limit_per_10": 0.1,
+      "limit_cap": 0.3,
+      "refuse_cooldown": 2,
+      "refuse_trust_loss": 3
+    }
+  },
+  "card_rules": {
+    "_comment": "T21 C1 (docs/design/CARD_COUNTERS.md). Off by default. Stance wheel DATA>TRUST>TERMS>DATA: a card that beats the opponent's most recent card is multiplied by win_mult, one that loses by lose_mult. Applies to the T4 annual meeting and the T19 financing negotiation.",
+    "enabled": false,
+    "win_mult": 1.5,
+    "lose_mult": 0.5,
+    "max_exempt_per_meeting": 2,
+    "max_traps_face_down": 1,
+    "trap_effect_factor": -0.5,
+    "trap_rival_ap_penalty": 1,
+    "globals_enabled": true,
+    "rival_specials": {
+      "easy": 0,
+      "normal": 1,
+      "hard": 2
+    },
+    "overtime": {
+      "items_per_match": 1,
+      "seconds": 15,
+      "max_per_round": 1
+    }
   }
 }

@@ -12,9 +12,11 @@ from pathlib import Path
 from typing import Union
 
 from .engine import SemiconductorEngine
+from .finance import ActionError
 from .models import Company, Contract, Fab, KeyFigure, Loan, Market, Modifier
 
-VERSION = 5          # v5: capped technology operating-experience points
+VERSION = 6          # v6: T18 licensed technologies (v5: capped operating-experience points)
+SUPPORTED = (1, 2, 3, 4, 5, VERSION)
 RIVAL_STATE = ("node", "lag_offset", "strength", "price_aggr", "history")
 
 
@@ -46,6 +48,10 @@ def to_dict(eng: SemiconductorEngine) -> dict:
         "pending_meeting": copy.deepcopy(eng.pending_meeting),
         "allocations": copy.deepcopy(eng.allocations),
         "meeting_log": copy.deepcopy(eng.meeting_log),
+        "finance_negotiation": copy.deepcopy(eng.finance_negotiation),   # optional keys: older saves lack them
+        "fin_attempt_t": eng.fin_attempt_t,
+        "fin_cooldown_until": eng.fin_cooldown_until,
+        "fin_kind_state": copy.deepcopy(eng.fin_kind_state),
         "offers": [asdict(o) for o in eng.offers],
         "history": eng.history,
         "messages": eng.messages,
@@ -61,8 +67,21 @@ def to_dict(eng: SemiconductorEngine) -> dict:
 
 
 def from_dict(d: dict) -> SemiconductorEngine:
-    if d.get("version") not in (1, 2, 3, 4, VERSION):
-        raise ValueError(f"unsupported save version {d.get('version')}")
+    """Restore a game, rejecting malformed save shapes before using them."""
+    if not isinstance(d, dict):
+        raise ActionError("save_invalid", {"reason": "expected a JSON object"})
+    version = d.get("version")
+    # bool is not a valid version even though bool subclasses int.
+    if type(version) is not int or version not in SUPPORTED:
+        raise ActionError("save_version", {"reason": f"unsupported save version {version!r}"})
+    if type(d.get("year")) is not int or type(d.get("quarter")) is not int:
+        raise ActionError("save_invalid", {"reason": "year and quarter must be integers"})
+    player = d.get("player")
+    if not isinstance(player, dict):
+        raise ActionError("save_invalid", {"reason": "player must be an object"})
+    cash = player.get("cash")
+    if isinstance(cash, bool) or not isinstance(cash, (int, float)):
+        raise ActionError("save_invalid", {"reason": "player.cash must be numeric"})
     eng = SemiconductorEngine(seed=0, lang=d.get("lang", "zh"), difficulty=d.get("difficulty", "normal"),
                               company=d.get("company", "tsmc"))
     eng.battle = d.get("battle", {"won": 0, "lost": {}})
@@ -78,6 +97,7 @@ def from_dict(d: dict) -> SemiconductorEngine:
         p["researched"] = [t for t in eng.techs.order if t in eng.techs.with_closure(p["unlocked_nodes"])]
     p.setdefault("traits", eng.player.traits)       # saves before traits existed: company defaults
     p.setdefault("tech_capability_experience", {})  # v1-v4: completed-tech grants are rebuilt
+    p.setdefault("licensed", {})                    # v1-v5: nothing was licensed
     eng.player = Company(**p)
     if d["version"] == 1:
         from . import techtree as tt
@@ -96,6 +116,10 @@ def from_dict(d: dict) -> SemiconductorEngine:
     eng.pending_meeting = copy.deepcopy(d.get("pending_meeting"))
     eng.allocations = copy.deepcopy(d.get("allocations") or {})
     eng.meeting_log = copy.deepcopy(d.get("meeting_log") or [])
+    eng.finance_negotiation = copy.deepcopy(d.get("finance_negotiation"))
+    eng.fin_attempt_t = d.get("fin_attempt_t", -1)
+    eng.fin_cooldown_until = d.get("fin_cooldown_until", -1)
+    eng.fin_kind_state = copy.deepcopy(d.get("fin_kind_state") or {})
     eng.history = d["history"]
     eng.messages = d["messages"]
     eng.game_over = d["game_over"]

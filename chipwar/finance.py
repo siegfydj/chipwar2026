@@ -1,7 +1,7 @@
 """Capital markets: bank loans, corporate bonds, IPO / secondary offerings, valuation."""
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Tuple
+from typing import TYPE_CHECKING, Optional, Tuple
 
 from .models import Loan
 
@@ -10,7 +10,22 @@ if TYPE_CHECKING:
 
 
 class ActionError(Exception):
-    """A player action that is not allowed right now (message is player-facing)."""
+    """Structured player-facing error; plain-string callers remain compatible."""
+
+    def __init__(self, code: str, params: dict | None = None):
+        from .action_checks import catalog, message
+        self.code = code if code in catalog() else None
+        self.params = params or {}
+        if self.code:
+            super().__init__(message(self.code, self.params, "zh"))
+        else:
+            super().__init__(code)
+
+    def localized(self, lang="zh"):
+        if self.code:
+            from .action_checks import message
+            return message(self.code, self.params, lang)
+        return str(self)
 
 
 def book_equity(eng: "SemiconductorEngine") -> float:
@@ -35,6 +50,9 @@ def loan_rate(eng: "SemiconductorEngine", kind: str) -> float:
 def bank_credit_available(eng: "SemiconductorEngine") -> float:
     f = eng.cfg["finance"]
     limit = max(f["min_credit"], book_equity(eng) * f["credit_ratio"])
+    if any(l.collateral_fab for l in eng.player.loans):       # T19 F1b: pledged fabs raise the limit
+        from . import finance_collateral as fc
+        limit += fc.collateral_bonus(eng)
     used = sum(l.principal for l in eng.player.loans if l.kind in ("bank", "emergency"))
     return max(0.0, limit - used)
 
@@ -46,11 +64,8 @@ def bond_capacity(eng: "SemiconductorEngine") -> float:
 
 
 def take_bank_loan(eng: "SemiconductorEngine", amount: float) -> Loan:
-    if amount <= 0:
-        raise ActionError("借款金額必須大於 0")
-    avail = bank_credit_available(eng)
-    if amount > avail + 1e-9:
-        raise ActionError(f"銀行授信額度不足（剩餘 {avail:.1f} 億）")
+    from .action_checks import require_action
+    require_action(eng, "loan_core", amount=amount)
     loan = Loan("bank", amount, loan_rate(eng, "bank"), eng.cfg["finance"]["bank_term"])
     eng.player.loans.append(loan)
     eng.player.cash += amount
@@ -58,29 +73,24 @@ def take_bank_loan(eng: "SemiconductorEngine", amount: float) -> Loan:
     return loan
 
 
-def issue_bond(eng: "SemiconductorEngine", amount: float) -> Loan:
+def issue_bond(eng: "SemiconductorEngine", amount: float, rate_adj: float = 0.0, fee: float = 0.0) -> Loan:
     f = eng.cfg["finance"]
-    if not eng.player.listed:
-        raise ActionError("公司需先上市（IPO）才能發行公司債")
-    if amount < f["bond_min"]:
-        raise ActionError(f"公司債最低發行額 {f['bond_min']} 億")
-    cap = bond_capacity(eng)
-    if amount > cap + 1e-9:
-        raise ActionError(f"發債額度不足（剩餘 {cap:.1f} 億）")
-    loan = Loan("bond", amount, loan_rate(eng, "bond"), f["bond_term"])
+    from .action_checks import require_action
+    require_action(eng, "bond_core", amount=amount)
+    loan = Loan("bond", amount, max(0.005, loan_rate(eng, "bond") + rate_adj), f["bond_term"])
     eng.player.loans.append(loan)
-    eng.player.cash += amount
+    eng.player.cash += amount - fee
     eng.log(f"發行公司債 {amount:.1f} 億，票面利率 {loan.rate:.2%}，{loan.quarters_left} 季後到期")
     return loan
 
 
-def _offering(eng: "SemiconductorEngine", fraction: float) -> Tuple[float, float]:
+def _offering(eng: "SemiconductorEngine", fraction: float, discount: Optional[float] = None) -> Tuple[float, float]:
     """Issue new shares so that they make up `fraction` of post-offering shares."""
     f = eng.cfg["finance"]
     co = eng.player
     update_valuation(eng)
     new_shares = co.shares_total * fraction / (1 - fraction)
-    price = co.share_price * (1 - f["offering_discount"])
+    price = co.share_price * (1 - (f["offering_discount"] if discount is None else discount))
     proceeds = new_shares * price
     co.shares_total += new_shares
     co.cash += proceeds
@@ -88,34 +98,27 @@ def _offering(eng: "SemiconductorEngine", fraction: float) -> Tuple[float, float
     return new_shares, proceeds
 
 
-def ipo(eng: "SemiconductorEngine", fraction: float) -> float:
+def ipo(eng: "SemiconductorEngine", fraction: float, discount: Optional[float] = None, fee: float = 0.0) -> float:
     f = eng.cfg["finance"]
     co = eng.player
-    if co.listed:
-        raise ActionError("公司已上市")
-    if not 0 < fraction <= f["ipo_max_fraction"]:
-        raise ActionError(f"IPO 釋股比例需介於 0 ~ {f['ipo_max_fraction']:.0%}")
-    need = f["ipo_profitable_quarters"]
-    recent = [h["net_income"] for h in eng.history[-4:]]
-    if sum(1 for x in recent if x > 0) < need:
-        raise ActionError(f"上市條件：近 4 季中至少 {need} 季獲利")
-    _, proceeds = _offering(eng, fraction)
+    from .action_checks import require_action
+    require_action(eng, "ipo_core", fraction=fraction)
+    _, proceeds = _offering(eng, fraction, discount)
+    co.cash -= fee                                  # T19 F2: underwriting fee (0 on the legacy path)
     co.listed = True
     eng.add_modifier("market.sentiment", "mul", f["ipo_sentiment_boost"], 4, "IPO 蜜月期")
     eng.log(f"股票上市！釋出 {fraction:.0%} 新股，募得 {proceeds:.1f} 億")
     return proceeds
 
 
-def secondary_offering(eng: "SemiconductorEngine", fraction: float) -> float:
+def secondary_offering(eng: "SemiconductorEngine", fraction: float, discount: Optional[float] = None,
+                       fee: float = 0.0) -> float:
     f = eng.cfg["finance"]
     co = eng.player
-    if not co.listed:
-        raise ActionError("公司需先上市")
-    if not 0 < fraction <= f["secondary_max_fraction"]:
-        raise ActionError(f"現金增資比例需介於 0 ~ {f['secondary_max_fraction']:.0%}")
-    if co.last_offering_t is not None and eng.t - co.last_offering_t < f["secondary_cooldown"]:
-        raise ActionError(f"距上次募資未滿 {f['secondary_cooldown']} 季")
-    _, proceeds = _offering(eng, fraction)
+    from .action_checks import require_action
+    require_action(eng, "secondary_core", fraction=fraction)
+    _, proceeds = _offering(eng, fraction, discount)
+    co.cash -= fee
     eng.add_modifier("market.sentiment", "mul", f["secondary_sentiment_hit"], 2, "增資稀釋疑慮")
     eng.log(f"現金增資 {fraction:.0%}，募得 {proceeds:.1f} 億")
     return proceeds
@@ -139,9 +142,16 @@ def service_debt(eng: "SemiconductorEngine") -> Tuple[float, float]:
 
 
 def update_valuation(eng: "SemiconductorEngine") -> float:
-    """Market cap = (equity * P/B + trailing-4Q profit * P/E) * sentiment."""
-    f = eng.cfg["finance"]
+    """Market cap = (equity * P/B + trailing-4Q profit * P/E) * sentiment (also refreshes the share price)."""
+    mcap = market_cap_now(eng)
     co = eng.player
+    co.share_price = mcap / co.shares_total if co.shares_total > 0 else 0.0
+    return mcap
+
+
+def market_cap_now(eng: "SemiconductorEngine") -> float:
+    """Read-only market cap (what update_valuation assigns); used by offering quotes in previews."""
+    f = eng.cfg["finance"]
     eq = book_equity(eng)
     ttm = sum(h["net_income"] for h in eng.history[-4:])
     end_cfg = eng.cfg.get("end_states", {})
@@ -153,8 +163,18 @@ def update_valuation(eng: "SemiconductorEngine") -> float:
         mcap = (max(0.0, eq) * f["pb"] + max(0.0, ttm) * f["pe"]) * eng.market.sentiment
         floor = 0.0 if enabled else 1.0
         mcap = max(mcap, max(0.0, eq) * f["min_pb"], floor)
-    co.share_price = mcap / co.shares_total if co.shares_total > 0 else 0.0
     return mcap
+
+
+def offering_quote(eng: "SemiconductorEngine", fraction: float, discount: Optional[float] = None) -> dict:
+    """Read-only quote for selling ``fraction`` of post-offering shares at the given issue discount."""
+    f = eng.cfg["finance"]
+    co = eng.player
+    disc = f["offering_discount"] if discount is None else discount
+    price_now = market_cap_now(eng) / co.shares_total if co.shares_total > 0 else 0.0
+    new_shares = co.shares_total * fraction / (1 - fraction) if fraction < 1 else 0.0
+    price = price_now * (1 - disc)
+    return {"new_shares": new_shares, "price": price, "proceeds": new_shares * price, "discount": disc}
 
 
 def strongest_rival_market_value(eng: "SemiconductorEngine"):
