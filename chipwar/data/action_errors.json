@@ -550,5 +550,77 @@
     "label_en": "Cash covers repayment and fee",
     "hint_zh": "提前還款手續費 1%；先增加現金或減少還款額。",
     "hint_en": "The early-repayment fee is 1%; raise cash or repay less."
+  },
+  "exec_disabled": {
+    "zh": "高管系統未開啟",
+    "en": "The executive system is not enabled.",
+    "label_zh": "高管系統已開啟",
+    "label_en": "Executive system enabled",
+    "hint_zh": "在設定檔 executives.enabled 開啟後才能使用。",
+    "hint_en": "Turn on executives.enabled in the config first."
+  },
+  "exec_not_staff": {
+    "zh": "{name} 不是本公司高管",
+    "en": "{name} is not one of your executives.",
+    "label_zh": "本公司高管",
+    "label_en": "Your executive",
+    "hint_zh": "請從高管名單中選擇。",
+    "hint_en": "Pick someone from your executive roster."
+  },
+  "exec_on_leave": {
+    "zh": "{name} 正在請假",
+    "en": "{name} is on leave.",
+    "label_zh": "未請假",
+    "label_en": "Not on leave",
+    "hint_zh": "精力耗盡的高管休假一季後才能任命。",
+    "hint_en": "An exhausted executive can be appointed again after one quarter of leave."
+  },
+  "exec_position": {
+    "zh": "無效的職位：{position}",
+    "en": "Invalid position: {position}.",
+    "label_zh": "有效職位",
+    "label_en": "Valid position",
+    "hint_zh": "職位為執行長、研發長、營運長、業務長或現有廠區的廠長。",
+    "hint_en": "Positions are CEO, CTO, COO, CSO or manager of an existing fab."
+  },
+  "exec_headcount": {
+    "zh": "高管人數已達上限 {cap} 人",
+    "en": "Executive headcount is at the limit of {cap}.",
+    "label_zh": "人數未達上限",
+    "label_en": "Below headcount limit",
+    "hint_zh": "增加運轉中的廠區可以提高上限，或先讓一位高管離職。",
+    "hint_en": "More operating fabs raise the limit, or let an executive go first."
+  },
+  "exec_cash": {
+    "zh": "現金不足（需要 {need} 億，現有 {have} 億）",
+    "en": "Insufficient cash (need NT${need} hundred million, have NT${have} hundred million).",
+    "label_zh": "現金足夠",
+    "label_en": "Enough cash",
+    "hint_zh": "先取得資金再試一次。",
+    "hint_en": "Raise cash first, then try again."
+  },
+  "exec_cooldown": {
+    "zh": "{name} 今年已經處理過",
+    "en": "{name} has already been handled this year.",
+    "label_zh": "今年尚未處理",
+    "label_en": "Not yet this year",
+    "hint_zh": "獎金與挖角每人每年一次。",
+    "hint_en": "Bonuses and poaching offers are once per person per year."
+  },
+  "exec_not_in_market": {
+    "zh": "{name} 不在今年的人才市場",
+    "en": "{name} is not in this year's talent market.",
+    "label_zh": "人才市場候選人",
+    "label_en": "Talent-market candidate",
+    "hint_zh": "人才市場每年開放一次。",
+    "hint_en": "The talent market opens once a year."
+  },
+  "exec_not_rival": {
+    "zh": "{name} 不是對手公司的高管",
+    "en": "{name} does not work for a rival.",
+    "label_zh": "對手高管",
+    "label_en": "Rival executive",
+    "hint_zh": "只能對對手公司的高管開價挖角。",
+    "hint_en": "Only rival executives can be approached."
   }
 }

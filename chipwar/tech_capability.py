@@ -16,7 +16,9 @@ def snapshot(eng):
         for domain, value in by_id.get(tid, {}).get("grant", {}).items():
             completed[domain] = completed.get(domain, 0.0) + value * factor
     experience = eng.player.tech_capability_experience
-    points = {domain: round(completed.get(domain, 0.0) + experience.get(domain, 0.0), 2)
+    bonus = (eng.execs or {}).get("capability_bonus", {})     # T10 domain managers (empty when disabled)
+    points = {domain: round(max(0.0, completed.get(domain, 0.0) + experience.get(domain, 0.0)
+                                + bonus.get(domain, 0.0)), 2)
               for domain in domains}
     curve = []
     for year in range(eng.cfg["start_year"], eng.year + 1):

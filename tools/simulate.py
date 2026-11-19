@@ -21,6 +21,7 @@ from chipwar import tech_licensing as tl
 from chipwar import ActionError, SemiconductorEngine  # noqa: E402
 from chipwar import events as ev  # noqa: E402
 from chipwar import finance  # noqa: E402
+from chipwar import executives as ex  # noqa: E402
 
 
 def _resolve_event(g: SemiconductorEngine):
@@ -50,6 +51,7 @@ def spam_turn(g: SemiconductorEngine):
     co = g.player
     _resolve_event(g)
     _meeting(g)
+    ex.auto_manage(g)          # T10 executives (no-op when disabled)
     for i in reversed(range(len(g.offers))):
         g.accept_offer(i)
     try:
@@ -93,6 +95,7 @@ def bot_turn(g: SemiconductorEngine):
     co = g.player
     _resolve_event(g)
     _meeting(g)
+    ex.auto_manage(g)          # T10 executives (no-op when disabled)
     # take offers that fit operational capacity (fabs under construction count only
     # if they finish within 1 quarter)
     cap = g.capacity_by_node()
