@@ -63,6 +63,7 @@ T3 資料、P1 引擎與 P2 會議畫面已完成。原 §8 史實劇本戰不�
 
 ## T6｜新手教學（建議負責：ChatGPT，低優先）
 首局引導 8～10 步（接單 → 研發 → 建廠 → 借款 → 事件 → 下一季），中英雙語，可跳過、可重看，以 localStorage 記住是否看過（try/catch）。
+✅ 已實作（Claude，2026-11-18，分支 `claude/project-thread-a3zh79`）：`web/index.html` 的 `TUTORIAL` 模組，10 步沿用 Gemini 腳本（第 9 步用 `_after_t4` 文字）。對應：`rnd`→`#rd`、`fabs`→`#build`（建廠區）、`event`→`#log`（訊息區，加註事件會跳窗）；首季事件視窗會先暫收，教學結束後再開。頂部「教學」鈕可重看，卡片內可切換中英。
 
 ## T7｜公司結局機制（負責：ChatGPT；**T4 P1 合併後**）
 規格：`docs/design/PLAYTEST_2026-11-11.md` §1。破產清算（淨值為負連續 4 季）、下市、被併購三種結局，提前警告，移除市值人為下限，disabled 時行為不變。
