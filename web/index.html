@@ -1984,7 +1984,8 @@ function showOverbook(i) {
 
 
 /* T6 first-game tutorial. Script: docs/handoff/incoming/gemini_t6_tutorial_script.json (step 9 uses the
-   post-T4 meeting text). Shown once per browser ("seen" kept in localStorage, guarded), replayable from
+   post-T4 meeting text). Auto-shown once per browser and only on a new game that has not played a
+   quarter yet ("seen" kept in localStorage, guarded; mid-game autosaves never auto-show), replayable from
    the 教學 / Tutorial button, skippable at any step (Esc). UI only: it never calls the engine. */
 const TUTORIAL = (() => {
   const KEY = "chipwar.tutorial.seen.v1";
@@ -2166,7 +2167,10 @@ const TUTORIAL = (() => {
     if (active) { show(); return; }
     // A first-quarter event window may already be open; the tutorial goes first and hands it back on close.
     const otherModal = !$("modal").hidden && $("dialog").dataset.kind !== "event";
-    if (triedAuto || seen() || !S || S.meeting_active || S.game_over || otherModal) return;
+    // Auto-start only on a brand-new game (no quarter played yet), so returning players whose autosave is
+    // mid-game are not interrupted. The Tutorial button (start) is not limited by this.
+    const freshGame = !!S && (S.history || []).length === 0;
+    if (triedAuto || seen() || !S || !freshGame || S.meeting_active || S.game_over || otherModal) return;
     triedAuto = true; start(0);
   }
   document.addEventListener("click", ev => {
