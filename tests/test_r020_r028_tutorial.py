@@ -86,7 +86,7 @@ for(const item of __STEPS__){
 beSetLayout("workstation",false);
 beSwitchView("finance",false);
 assert.equal(BE_VIEW,"finance");
-`.replace("__STEPS__",JSON.stringify(steps));
+`.replaceAll("__STEPS__",JSON.stringify(steps));
 vm.runInNewContext(html.slice(routeStart,routeEnd)+"\n"+checks,ctx,{timeout:2000});
 console.log("R-020/R-028 ten-step navigation in both layouts PASS");
 """
