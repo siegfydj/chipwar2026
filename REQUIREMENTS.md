@@ -580,3 +580,4 @@
 - 2026-11-19｜PR #75｜[Claude] feat(T10): executive engine — attributes, positions, loyalty and poachi｜需求: R-021｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 待指派
 - 2026-11-19｜PR #86｜docs(R-028): 必做雙介面 — 單頁全覽與工作站分頁可切換｜需求: R-020, R-026, R-028｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: Claude（非實作者對話
 - 2026-11-19｜PR #82｜feat(R-026,R-028): 工作站分頁與單頁全覽可切換｜需求: R-020, R-026, R-027, R-028｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: Claude（非
+- 2026-11-19｜PR #87｜[Claude] docs(ai): PR #82 獨立驗證 — R-026／R-028（需修改）｜需求: R-026, R-028｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: Claude；#82
