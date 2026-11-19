@@ -551,3 +551,4 @@
 
 - 2026-11-18｜PR #81｜[Claude] ci: PR 合併後自動記錄到 REQUIREMENTS.md（標準 v2.2）｜需求: 無｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無
 - 2026-11-19｜PR #80｜[ChatGPT] docs: requirements inventory draft (2026-11-18)｜需求: R-001, R-025｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無
+- 2026-11-19｜PR #85｜[Claude] docs: 登記需求 R-001～R-027，並開 PR #74/#75/#77/#82 合併前工單｜需求: R-001, R-019, R-020, R-022, R-026, R-027｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 擁有者審閱；盤點草稿由
