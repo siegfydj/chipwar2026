@@ -31,6 +31,7 @@ const element = (id) => ({
   classList: { toggle() {}, add() {}, remove() {} },
   setAttribute(key, value) { this.attrs[key] = value; },
   scrollIntoView() { scrolls.push(this.id); },
+  getBoundingClientRect() { return { top: 500, bottom: 540 }; },
   closest() { return this.parent || this; }
 });
 const get = id => {
@@ -52,6 +53,9 @@ for (const [view,id] of Object.entries(map)) {
   target.parent = panels.find(p => p.dataset.beView === view) || target;
 }
 const directory = element("directory");
+// Fixed Deskbar (bottom 38px) and sticky status bar (top 38px, 177px tall) -> 215px of chrome.
+const deskbar = { getBoundingClientRect() { return { bottom: 38 }; } };
+const statusBar = { offsetHeight: 177, css: { position: "sticky", top: "38px" } };
 const location = { hash: "" };
 const context = {
   assert, panels, buttons, scrolls, directory,
@@ -62,6 +66,8 @@ const context = {
     body: {dataset: {}},
     querySelector(selector) {
       if (selector === ".be-main > .directory-panel") return directory;
+      if (selector === ".be-deskbar") return deskbar;
+      if (selector === ".be-main > .bar") return statusBar;
       return null;
     },
     querySelectorAll(selector) {
@@ -71,7 +77,8 @@ const context = {
       return [];
     }
   },
-  window: { scrollTo() {} },
+  window: { scrollY: 0, scrollTo(opts) { scrolls.push(opts.top); } },
+  getComputedStyle(el) { return el.css || { position: "static", top: "auto" }; },
   history: { pushState(_state,_title,hash) {location.hash = hash;} },
   beDefaultWindow() {},
   beActivateWindow() {},
@@ -105,7 +112,8 @@ assert.equal(buttons.find(b=>b.dataset.beLayout==="all").attrs["aria-pressed"], 
 assert.equal(localStorage.getItem("chipwar.ui.layout.v1"), "all");
 beSwitchView("orders", true);
 assert.equal(document.body.dataset.beLayout, "all");
-assert(scrolls.length > 0);
+// Section top 500 - (38 + 177 chrome) - 8 = 277: the jump lands below the Deskbar and sticky status bar.
+assert(scrolls.includes(277), "all-in-one jump must clear the fixed chrome: " + scrolls.join(","));
 assert.equal(BE_VIEW, "orders");
 beSetLayout("workstation");
 assert.equal(BE_VIEW, "orders");

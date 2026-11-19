@@ -514,7 +514,7 @@ textarea { width: 100%; min-height: 120px; font: 11px var(--f-data); background:
 /* T14 VISUAL TEST — BeOS immutable shell + original paper-cut executive art.
    Presentation-only: the engine, actions, saves, and gameplay data are untouched. */
 :root{
-  --bg:#28394A;--panel:#eef0f2;--ink:#182733;--muted:#53616e;
+  --bg:#e6ebf0;--panel:#eef0f2;--ink:#182733;--muted:#53616e;--good:#1d6a40;--warn:#8a5000;
   --line:#8796a4;--title:#c6d0db;--title-ink:#17232d;
   --accent:#f2c94c;--accent-ink:#1b242b;--chip:#d7dfe7;
   --bar-strong:#192837;--overlay:rgba(12,25,40,.65);
@@ -522,15 +522,16 @@ textarea { width: 100%; min-height: 120px; font: 11px var(--f-data); background:
   --f-body:system-ui,"Noto Sans TC",sans-serif;
 }
 :root[data-theme="dark"]{
-  --bg:#28394A;--panel:#273644;--ink:#edf1f6;--muted:#bac6d0;
+  --bg:#0f151c;--panel:#273644;--ink:#edf1f6;--muted:#bac6d0;--good:#7fd8a6;--bad:#ffa69d;
   --line:#7f919e;--title:#536b7d;--title-ink:#f5f6f8;
   --chip:#394d5d;--bar-strong:#f0f5f8;
 }
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#28394A;--panel:#273644;--ink:#edf1f6;--muted:#bac6d0;
+  --bg:#0f151c;--panel:#273644;--ink:#edf1f6;--muted:#bac6d0;--good:#7fd8a6;--bad:#ffa69d;
   --line:#7f919e;--title:#536b7d;--title-ink:#f5f6f8;
   --chip:#394d5d;--bar-strong:#f0f5f8;
 }}
+/* --bg stays the theme's inset colour (inputs, fab cards, save-code box); the workspace colour is set on body only. */
 body{background:#28394A;padding-top:calc(46px + env(safe-area-inset-top,0px));min-height:100vh}
 #app{max-width:1630px;margin:auto;position:relative}
 .be-deskbar{height:38px;position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:12;
@@ -734,6 +735,9 @@ body[data-motion="off"] .be-wafer *,body[data-motion="reduced"] .be-wafer *{anim
 /* R-026: supplementary 4.5:1 text contrasts on all light workstation surfaces. */
 .be-main .bar h1 small{color:#364656}
 .be-main .win>h2 em{color:#364656}
+/* R-026: the base theme fades these with opacity (.75/.8), which pulled the real contrast to 3.6–3.8:1. */
+.be-main .bar h1 small,.be-main .win>h2 em{opacity:1}
+.be-deskbar .be-sep{color:#364656}
 .be-view-banner p,.be-view-banner small{color:#364656}
 .be-pilot .be-caption,.be-pilot .be-note{color:#364656}
 .be-dashboard .be-fab-caption{color:#364656}
@@ -776,6 +780,8 @@ body[data-be-layout="all"] .be-main .be-view-banner{margin-top:15px}
   outline: 3px solid var(--accent); outline-offset: 2px; box-shadow: 0 0 0 200vmax var(--overlay);
   transition: top .25s ease, left .25s ease, width .25s ease, height .25s ease }
 body[data-motion="off"] .tut-hole, body[data-motion="reduced"] .tut-hole { transition: none }
+/* While the page scrolls the spotlight follows the target directly instead of easing behind it. */
+.tut-hole.tut-tracking { transition: none }
 .tut-card { position: fixed; z-index: 10003; width: min(380px, calc(100vw - 32px)); background: var(--panel); color: var(--ink);
   border: 3px double var(--accent); border-radius: 4px; box-shadow: 0 8px 28px rgba(0,0,0,.35) }
 .tut-card h2 { background: var(--title); color: var(--title-ink); font-size: 16px; padding: 6px 12px; display: flex; gap: 8px; align-items: baseline }
@@ -792,7 +798,7 @@ body[data-motion="off"] .tut-hole, body[data-motion="reduced"] .tut-hole { trans
 /* R-020 × R-026: tutorial stays above workstation modal/Deskbar in either layout. */
 </style>
 
-<div class="be-deskbar" role="banner"><span class="be-logo">CHIPWAR <span style="opacity:.5">/</span> WORKSTATION</span><span class="be-right"><span class="be-active" id="be-active-product">● 晶圓戰爭</span> <span>WORKSPACE 01</span></span></div>
+<div class="be-deskbar" role="banner"><span class="be-logo">CHIPWAR <span class="be-sep">/</span> WORKSTATION</span><span class="be-right"><span class="be-active" id="be-active-product">● 晶圓戰爭</span> <span>WORKSPACE 01</span></span></div>
 <div id="boot" class="boot">
   <h1>晶圓戰爭</h1>
   <p class="muted">1987–2030 晶圓代工經營模擬</p>
@@ -1485,6 +1491,17 @@ function beNormalizeView(target) {
   const view = aliases[val] || val;
   return Object.prototype.hasOwnProperty.call(BE_VIEW_LABELS, view) ? view : "dashboard";
 }
+/* Bottom edge (px from the viewport top) of the chrome that stays on screen while scrolling:
+   the fixed Deskbar and, on desktop, the sticky status bar once it is stuck. */
+function beTopChrome() {
+  const desk = document.querySelector(".be-deskbar");
+  let bottom = desk ? desk.getBoundingClientRect().bottom : 0;
+  const bar = document.querySelector(".be-main > .bar");
+  if (bar && getComputedStyle(bar).position === "sticky") {
+    bottom = Math.max(bottom, (parseFloat(getComputedStyle(bar).top) || 0) + bar.offsetHeight);
+  }
+  return Math.ceil(bottom);
+}
 function beSwitchView(target, updateUrl = true) {
   const view = beNormalizeView(target);
   const all = BE_LAYOUT === "all";
@@ -1520,7 +1537,9 @@ function beSwitchView(target, updateUrl = true) {
       const section = node && (node.closest(".win") || node);
       if (section) {
         beActivateWindow(section);
-        section.scrollIntoView({block:"start",behavior:"auto"});
+        // Land below the fixed Deskbar and the sticky status bar, not underneath them.
+        const y = section.getBoundingClientRect().top + window.scrollY - beTopChrome() - 8;
+        window.scrollTo({top: Math.max(0, y), behavior: "auto"});
       }
     } else window.scrollTo({top:0,behavior:"instant"});
   }
@@ -2654,8 +2673,13 @@ const TUTORIAL = (() => {
     const el = target();
     if (el) {
       const r = el.getBoundingClientRect(), behavior = FX.effectiveMode === "on" ? "smooth" : "auto";
-      // Phones: park the target near the top, above the docked card. Desktop: centre it (header is sticky).
-      const top = window.innerWidth <= 720 ? r.top + scrollY - 16 : r.top + scrollY - Math.max(16, (window.innerHeight - r.height) / 2);
+      // Keep targets out from under the fixed Deskbar / sticky status bar (beTopChrome).
+      // Status-bar targets: go to the page top. Phones: park just below the chrome, above the docked card.
+      // Desktop: centre the target in the uncovered part of the viewport.
+      const chrome = beTopChrome() + 8;
+      const top = el.closest(".be-main > .bar") ? 0
+        : window.innerWidth <= 720 ? r.top + scrollY - chrome
+        : r.top + scrollY - (chrome + Math.max(0, (window.innerHeight - chrome - r.height) / 2));
       window.scrollTo({ top: Math.max(0, top), behavior });
     }
     place(); setTimeout(place, 350); setTimeout(place, 900);
@@ -2711,7 +2735,14 @@ const TUTORIAL = (() => {
     else if (ev.key === "ArrowLeft" && i > 0) { i--; show(); }
   }, true);
   window.addEventListener("resize", place);
-  window.addEventListener("scroll", place, { passive: true });
+  // Track the target frame by frame while scrolling (no easing lag on long single-page scrolls).
+  let trackTimer = 0;
+  window.addEventListener("scroll", () => {
+    if (!active) return;
+    const hole = $("tut-hole"); hole.classList.add("tut-tracking");
+    clearTimeout(trackTimer); trackTimer = setTimeout(() => hole.classList.remove("tut-tracking"), 150);
+    place();
+  }, { passive: true });
   return { start, sync, get active() { return active; } };
 })();
 
