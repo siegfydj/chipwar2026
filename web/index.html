@@ -1556,8 +1556,10 @@ async function boot() {
     let res = saved ? call("load_json", saved) : null;
     if (!res || !res.ok) res = call("new_game", null, "zh");
     $("boot").hidden = true; $("app").hidden = false;
-    apply(res);
+    // Establish the saved layout before render()/TUTORIAL.sync() runs, so the
+    // first spotlight uses a visible target even when all-in-one was saved.
     beSetLayout(BE_LAYOUT, false);
+    apply(res);
     beSwitchView(location.hash, false);
     if (saved && res.ok) toast("已載入自動存檔：" + res.state.date);
   } catch (err) {
