@@ -101,6 +101,16 @@ def message(text: str, lang: str = "zh") -> str:
         (r"^與 (.+) 的關係不足（需要 ([\d.]+)，目前 ([\d.]+)）$", r"Relationship with \1 too low (need \2, now \3)."),
         (r"^現金不足（需要 ([\d.]+) 億，現有 ([-\d.]+) 億）$", r"Insufficient cash (need NT$\1 hundred million, have NT$\2 hundred million)."),
         (r"^任期結束。最終市值 ([\d.]+) 億$", r"Term ended. Final market capitalization: NT$\1 hundred million."),
+        # T10 executives
+        (r"^高管加入：(.+)$", r"Executive joined: \1"),
+        (r"^高管退休：(.+)$", r"Executive retired: \1"),
+        (r"^高管離職：(.+)$", r"Executive left: \1"),
+        (r"^人才市場開放：(\d+) 位候選高管$", r"Talent market open: \1 executive candidates."),
+        (r"^(.+) 休假結束，回到工作崗位$", r"\1 is back from leave."),
+        (r"^⚠ (.+) 精力耗盡，請假 (\d+) 季$", r"⚠ \1 is exhausted and takes \2 quarter(s) of leave."),
+        (r"^⚠ (.+) 挖走了 (.+)$", r"⚠ \1 poached \2."),
+        (r"^挖角成功：(.+) 從(.+)加入，簽約金 ([\d.]+) 億$", r"Poaching succeeded: \1 joins from \2; signing fee NT$\3 hundred million."),
+        (r"^挖角失敗：(.+) 婉拒了邀約$", r"Poaching failed: \1 declined the offer."),
     ]
     for pattern, replacement in patterns:
         if re.match(pattern, text):

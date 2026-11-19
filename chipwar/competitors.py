@@ -33,6 +33,7 @@ class Rival:
     strength: float
     timeline: Dict[str, int]
     price_aggr: float = 1.0
+    poach_aggr: float = 1.0             # T10: executive-poaching aggressiveness (executives.py)
     exit_year: int = 9999
     lag_offset: float = 0.0             # years; events push a rival behind (+) or ahead (-)
     node: Optional[str] = None            # best node currently in production

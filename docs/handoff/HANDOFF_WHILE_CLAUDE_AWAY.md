@@ -51,7 +51,7 @@
 | T4 P3 史實劇本戰 | ⬜ 未開始 |
 | T4 P4／P5 預算審議、事件卡牌化 | ⬜ 只有大綱（`docs/design/PLAYTEST_2026-11-11.md` §3、§4），**等 Claude 回來寫規格** |
 | T5 市場／晶圓廠／曝光機資料 | ❌ Gemini 第一版全是「待查」，退件，等重做 |
-| T6 新手教學 | 🟡 腳本完成（`docs/handoff/incoming/gemini_t6_tutorial_script.json`）；**遊戲內教學未做** |
+| T6 新手教學 | ✅ 遊戲內教學已由 Claude 實作（2026-11-18，`web/index.html` 的 `TUTORIAL`）；腳本 `docs/handoff/incoming/gemini_t6_tutorial_script.json` |
 | T7 公司結局（破產／下市／被併購） | ⬜ 未開始（P1 已合併，可以開始） |
 | T8 科技樹時間河道＋迷霧 | ⬜ 未開始 |
 | T9 動畫＋音效回饋（2026-11-12 追加） | ⬜ 未開始；規格 `docs/design/FEEDBACK_FX.md`。現有基礎：`SFX` 8-bit 音效 |

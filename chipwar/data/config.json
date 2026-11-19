@@ -250,5 +250,137 @@
       "seconds": 15,
       "max_per_round": 1
     }
+  },
+  "executives": {
+    "_comment": "T10 executives (docs/design/EXECUTIVES_FACTIONS.md, TECH_CAPABILITY.md §6). enabled=false keeps the engine bit-identical to pre-T10. Executive salaries in executives.json are USD million per year; salary_to_money converts to game money (億) per year and is charged 1/4 per quarter. Conservative starting coefficients; tune only this block. Balance (tools/t10_balance_report.py, 200 seeds): TSMC fail 6%, 28nm 2011, 7nm 2017; other companies within ±10pp of disabled.",
+    "enabled": false,
+    "special_characters": true,
+    "salary_to_money": 0.3,
+    "headcount": {
+      "base": 3,
+      "per_operational_fab": 1,
+      "max": 12
+    },
+    "effects": {
+      "k_research": 0.0008,
+      "k_operations_learning": 0.002,
+      "k_operations_yield_cap": 0.0003,
+      "k_business_trust": 0.002,
+      "k_business_relation": 0.002,
+      "ceo_share": 0.3333,
+      "min_mult": 0.94,
+      "max_mult": 1.06
+    },
+    "stamina": {
+      "load": {
+        "ceo": 6,
+        "cto": 5,
+        "coo": 5,
+        "cso": 4,
+        "fab_manager": 4,
+        "domain": 2
+      },
+      "idle_recovery": 12,
+      "assigned_recovery": 3,
+      "max": 100,
+      "half_effect_below": 30,
+      "leave_below": 10,
+      "leave_quarters": 1,
+      "recover_after_leave": 40
+    },
+    "loyalty": {
+      "poach_threshold": 70,
+      "market_salary_base": 1.0,
+      "market_salary_per_point": 0.03,
+      "market_salary_tolerance": 0.9,
+      "underpaid_loss": 1.0,
+      "net_loss_loss": 1.0,
+      "frozen_after_quarters": 4,
+      "frozen_loss": 1.5,
+      "growth_gain": 0.5,
+      "promotion_gain": 5,
+      "bonus_salary_quarters": 1,
+      "bonus_gain": 8,
+      "max": 100
+    },
+    "rival_poaching": {
+      "base_prob": 0.12,
+      "rival_lag_gain_years": 0.25,
+      "rival_lag_cap_years": 1.0
+    },
+    "talent_market": {
+      "quarter": 1,
+      "size_min": 3,
+      "size_max": 5,
+      "trust_for_extra": [
+        60,
+        80
+      ],
+      "signing_salary_quarters": 1
+    },
+    "player_poaching": {
+      "cost_salary_mult": 2.0,
+      "base": 0.4,
+      "k_business": 0.006,
+      "k_loyalty": 0.008,
+      "min": 0.05,
+      "max": 0.85,
+      "rival_lag_loss_years": 0.0
+    },
+    "domain_managers": {
+      "enabled": true,
+      "k": 0.4,
+      "min": 0.8,
+      "max": 1.4,
+      "archetype_bonus": 0.1,
+      "rising_star_per_year": 0.02,
+      "cost_cutter_cost_cut": 0.05,
+      "weights": {
+        "litho": {
+          "research": 1.0
+        },
+        "process": {
+          "research": 0.6,
+          "operations": 0.4
+        },
+        "yield_ops": {
+          "operations": 1.0
+        },
+        "design": {
+          "research": 0.5,
+          "business": 0.5
+        },
+        "packaging": {
+          "research": 0.5,
+          "operations": 0.5
+        }
+      },
+      "archetype_domains": {
+        "process_pioneer": [
+          "litho",
+          "process"
+        ],
+        "yield_master": [
+          "yield_ops"
+        ],
+        "fab_builder": [
+          "yield_ops",
+          "packaging"
+        ],
+        "visionary": [
+          "design",
+          "packaging"
+        ],
+        "veteran_operator": [
+          "yield_ops"
+        ]
+      }
+    },
+    "abilities": {
+      "corporate_spy": {
+        "_comment": "exec_049 (owner approved 2026-11-18 for playtest): raises the player's poaching chance. Intel-probe and covert-action effects attach when TECH_CAPABILITY §8 / T13 exist.",
+        "player_poach_bonus": 0.15
+      }
+    }
   }
 }

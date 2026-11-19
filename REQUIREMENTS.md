@@ -6,17 +6,543 @@
 
 - 專案: chipwar2026
 - 級別: A 程式類
-- 最後更新: 2026-11-18
-- 目前狀態: 第一階段骨架，尚未盤點功能與登記需求
+- 最後更新: 2026-11-19
+- 目前狀態: 已完成第一次功能盤點並登記 R-001～R-027；擁有者新增必做 R-028（雙操作介面），PR #82 已開始實作並等待整合驗證（盤點見 `docs/evidence/feature-inventory.md`）
 
 ## 下一步
 
-1. 功能盤點：列出現有所有功能，逐一對應到 R 編號，或標「不納入」並寫原因；結果放 `docs/evidence/feature-inventory.md`。
-2. 依盤點結果登記需求，每條需求都要有可檢查的驗收條件。
+1. R-001～R-019（已實作、狀態 review）：由非 Claude 的驗證者依驗收條件逐項核對，填入驗證者與日期後改 `done`。
+2. 開啟中的 PR 在說明中引用 R 編號：#74→R-020、R-012；#75→R-021；#77→R-022；#82→R-026；#83、#84→R-027。
+3. 新需求（例如 PR-012 獲利路線）先做五角色評估，再登記新的 R 編號。
 
 ## 需求清單
 
-（尚未登記任何需求；功能盤點完成後依下方格式新增）
+### R-001｜季度回合、訂單履約與市場供需
+- 狀態: review
+- 優先級: P0
+- 描述: 遊戲應依季度推進，產生客戶訂單邀約，支援接受與履約，並依市場需求、產能、供需與價格規則結算營收及短交影響。
+- 驗收:
+  - [x] 指定隨機種子可重現相同遊戲結果 ｜ 證據: 自動測試｜d5424eb:tests/test_engine.py::test_deterministic_with_seed｜2026-11-19
+  - [x] 合約收入不得超過合約約定數量 ｜ 證據: 自動測試｜d5424eb:tests/test_engine.py::test_revenue_capped_by_contract_volume｜2026-11-19
+  - [x] 短交會依規則產生違約處罰與信任下降 ｜ 證據: 自動測試｜d5424eb:tests/test_engine.py::test_shortfall_penalty_and_trust_loss｜2026-11-19
+  - [x] 市場邀約與現貨銷售受需求／供給限制 ｜ 證據: 自動測試｜d5424eb:tests/test_engine.py::test_offers_bounded_by_market_demand、d5424eb:tests/test_engine.py::test_spot_sales_capped_and_oversupply_cuts_price｜2026-11-19
+- 驗證方式: 自動測試、固定種子遊戲模擬
+- 驗證者: 無
+- 驗證日期: 無
+- Issue: 無
+- PR: #1, #8, #18
+- 階段編號: T0、T5
+- 評估報告: 無
+- 原因: 已實作；已勾選項目的證據測試在 d5424eb 存在且通過（2026-11-19 Claude 執行 pytest 324 passed、lint 0 錯誤）；待非 Claude 驗證者驗收
+- 變更紀錄: 2026-11-19 Claude 審查 ChatGPT 盤點草稿（PR #80）後登記；證據改為 d5424eb 的具體測試
+
+### R-002｜晶圓廠建設、生產與良率
+- 狀態: review
+- 優先級: P0
+- 描述: 玩家應能建設晶圓廠並管理製程產能、生產量、良率、廠房成本及季度營運結算。
+- 驗收:
+  - [x] 研發完成後可依規則建造對應製程晶圓廠 ｜ 證據: 自動測試｜d5424eb:tests/test_engine.py::test_research_unlocks_next_node_and_build_fab｜2026-11-19
+  - [ ] 晶圓廠建設及生產結果納入季度結算 ｜ 證據: 無
+  - [ ] 良率變化符合引擎設定且不超過設定上限 ｜ 證據: 無
+- 驗證方式: 自動測試、遊戲結算驗算
+- 驗證者: 無
+- 驗證日期: 無
+- Issue: 無
+- PR: #1
+- 階段編號: T0
+- 評估報告: 無
+- 原因: 已實作；已勾選項目的證據測試在 d5424eb 存在且通過（2026-11-19 Claude 執行 pytest 324 passed、lint 0 錯誤）；待非 Claude 驗證者驗收；建廠結算與良率上限兩項尚無直接測試
+- 變更紀錄: 2026-11-19 Claude 審查 ChatGPT 盤點草稿（PR #80）後登記；證據改為 d5424eb 的具體測試
+
+### R-003｜可選公司與歷史特性
+- 狀態: review
+- 優先級: P1
+- 描述: 新遊戲應能選擇資料定義的可玩晶圓代工公司，套用其起始年份、資金、技術、廠房、上市狀態及期間性歷史特性。
+- 驗收:
+  - [x] 公司特性依啟用年份與條件生效 ｜ 證據: 自動測試｜d5424eb:tests/test_traits.py::test_smic_cannot_research_euv_after_2019、d5424eb:tests/test_traits.py::test_umc_rd_cost_mult_only_for_newer_techs｜2026-11-19
+  - [x] 公司起始狀態依公司資料建立 ｜ 證據: 自動測試｜d5424eb:tests/test_engine.py::test_difficulty_presets_change_start｜2026-11-19
+  - [x] 禁止技術及客戶限制會阻止相應操作 ｜ 證據: 自動測試｜d5424eb:tests/test_traits.py::test_gf_2018_decision_event_bans_7nm、d5424eb:tests/test_traits.py::test_smic_loses_us_clients_from_2021｜2026-11-19
+- 驗證方式: 自動測試、各公司固定種子開局檢查
+- 驗證者: 無
+- 驗證日期: 無
+- Issue: 無
+- PR: #1
+- 階段編號: T0
+- 評估報告: 無
+- 原因: 已實作；已勾選項目的證據測試在 d5424eb 存在且通過（2026-11-19 Claude 執行 pytest 324 passed、lint 0 錯誤）；待非 Claude 驗證者驗收
+- 變更紀錄: 2026-11-19 Claude 審查 ChatGPT 盤點草稿（PR #80）後登記；證據改為 d5424eb 的具體測試
+
+### R-004｜競爭對手歷史進程與市場競爭
+- 狀態: review
+- 優先級: P1
+- 描述: 競爭對手應依公司資料與歷史節點進展參與市場，影響玩家搶單機率、市占與價格。
+- 驗收:
+  - [x] 競爭對手啟用年份及技術進度符合資料設定 ｜ 證據: 自動測試｜d5424eb:tests/test_competitors.py::test_rivals_follow_their_timeline、d5424eb:tests/test_competitors.py::test_exited_rival_drops_out｜2026-11-19
+  - [x] 對手市占與玩家搶單能力依競爭權重計算 ｜ 證據: 自動測試｜d5424eb:tests/test_competitors.py::test_share_drops_with_rivals_and_price_pressure、d5424eb:tests/test_competitors.py::test_strong_rivals_steal_all_offers｜2026-11-19
+  - [ ] 相同隨機種子下對手行為可重現 ｜ 證據: 無
+- 驗證方式: 自動測試、固定種子模擬
+- 驗證者: 無
+- 驗證日期: 無
+- Issue: 無
+- PR: #1, #17
+- 階段編號: T0、T4 P1
+- 評估報告: 無
+- 原因: 已實作；已勾選項目的證據測試在 d5424eb 存在且通過（2026-11-19 Claude 執行 pytest 324 passed、lint 0 錯誤）；待非 Claude 驗證者驗收；同種子對手行為重現尚無直接測試
+- 變更紀錄: 2026-11-19 Claude 審查 ChatGPT 盤點草稿（PR #80）後登記；證據改為 d5424eb 的具體測試
+
+### R-005｜歷史事件與遊戲結局
+- 狀態: review
+- 優先級: P1
+- 描述: 遊戲應依日期、條件及隨機機率觸發事件與選項，並在符合設定條件時進入破產、下市或併購結局。
+- 驗收:
+  - [x] 指定日期事件可依條件觸發並提供可用選項 ｜ 證據: 自動測試｜d5424eb:tests/test_engine.py::test_dated_event_fires_with_choices｜2026-11-19
+  - [x] 暫時效果到期後可回復 ｜ 證據: 自動測試｜d5424eb:tests/test_engine.py::test_temporary_modifier_reverts｜2026-11-19
+  - [x] 結局條件及結局訊息符合設定 ｜ 證據: 自動測試｜d5424eb:tests/test_end_states.py::test_negative_equity_has_zero_market_value_and_four_quarter_liquidation、d5424eb:tests/test_end_states.py::test_end_state_messages_use_configured_thresholds_in_both_languages｜2026-11-19
+- 驗證方式: 自動測試、固定種子及結局門檻驗算
+- 驗證者: 無
+- 驗證日期: 無
+- Issue: 無
+- PR: #21, #61
+- 階段編號: T7
+- 評估報告: 無
+- 原因: 已實作；已勾選項目的證據測試在 d5424eb 存在且通過（2026-11-19 Claude 執行 pytest 324 passed、lint 0 錯誤）；待非 Claude 驗證者驗收
+- 變更紀錄: 2026-11-19 Claude 審查 ChatGPT 盤點草稿（PR #80）後登記；證據改為 d5424eb 的具體測試
+
+### R-006｜科技樹、研發、技術能力與授權
+- 狀態: review
+- 優先級: P0
+- 描述: 玩家應依科技樹前置條件研發製程及技術，並依設定套用技術能力、硬體依賴與授權效果。
+- 驗收:
+  - [x] 科技樹前置條件與節點解鎖符合資料設定 ｜ 證據: 自動測試｜d5424eb:tests/test_techtree.py::test_only_available_techs_can_be_researched_and_effects_apply、d5424eb:tests/test_techtree.py::test_lint_catches_cycle_missing_ref_and_bad_effect｜2026-11-19
+  - [x] 技術能力點數及可見資訊符合規則 ｜ 證據: 自動測試｜d5424eb:tests/test_tech_capability.py::test_capability_data_matches_formula、d5424eb:tests/test_tech_capability.py::test_public_state_keeps_fog_of_war_for_capability｜2026-11-19
+  - [x] 技術授權資格與效果符合設定 ｜ 證據: 自動測試｜d5424eb:tests/test_tech_licensing.py::test_quota_prerequisites_duplicates_cash_and_disabled、d5424eb:tests/test_tech_licensing.py::test_license_matches_research_effects_and_records_it｜2026-11-19
+  - [x] 科技樹及硬體依賴資料可通過 lint ｜ 證據: 自動測試｜d5424eb:tests/test_tech_hardware_lint.py::test_shipped_data_has_verified_litho_and_game_design_dependencies｜2026-11-19
+- 驗證方式: 自動測試、資料 lint、科技樹平衡報告
+- 驗證者: 無
+- 驗證日期: 無
+- Issue: 無
+- PR: #22, #28, #37, #38, #50, #59, #62
+- 階段編號: T8、T17 Phase A、T17 Phase B2a、T18
+- 評估報告: 無
+- 原因: 已實作；已勾選項目的證據測試在 d5424eb 存在且通過（2026-11-19 Claude 執行 pytest 324 passed、lint 0 錯誤）；待非 Claude 驗證者驗收；預設關閉的子系統（T17、T18）正式驗收範圍待確認
+- 變更紀錄: 2026-11-19 Claude 審查 ChatGPT 盤點草稿（PR #80）後登記；證據改為 d5424eb 的具體測試
+
+### R-007｜公司融資、資本市場與財務估值
+- 狀態: review
+- 優先級: P0
+- 描述: 玩家應能依公司狀態使用銀行貸款、公司債、IPO 及現金增資，並依財務規則計算債務服務與公司估值。
+- 驗收:
+  - [x] 貸款額度、利率與還款符合財務設定 ｜ 證據: 自動測試｜d5424eb:tests/test_engine.py::test_bank_loan_amortizes、d5424eb:tests/test_engine.py::test_loan_limit_enforced｜2026-11-19
+  - [x] 公司債上市資格及額度限制有效 ｜ 證據: 自動測試｜d5424eb:tests/test_engine.py::test_bond_requires_listing、d5424eb:tests/test_finance_equity_bond.py::test_bond_negotiation_rate_limit_and_minimum｜2026-11-19
+  - [x] IPO 獲利資格與股權稀釋符合設定 ｜ 證據: 自動測試｜d5424eb:tests/test_engine.py::test_ipo_requires_profit_then_dilutes、d5424eb:tests/test_finance_equity_bond.py::test_ipo_prerequisite_still_applies_and_negotiation_lists_after_success｜2026-11-19
+- 驗證方式: 自動測試、財務公式驗算
+- 驗證者: 無
+- 驗證日期: 無
+- Issue: 無
+- PR: #58, #63, #70, #73
+- 階段編號: T19 F0、F1、F1b、F2
+- 評估報告: 無
+- 原因: 已實作；已勾選項目的證據測試在 d5424eb 存在且通過（2026-11-19 Claude 執行 pytest 324 passed、lint 0 錯誤）；待非 Claude 驗證者驗收
+- 變更紀錄: 2026-11-19 Claude 審查 ChatGPT 盤點草稿（PR #80）後登記；證據改為 d5424eb 的具體測試
+
+### R-008｜融資談判與抵押品條款
+- 狀態: review
+- 優先級: P1
+- 描述: 融資流程應支援談判卡牌、委員評分、抵押品、財務契約、違約處置及提前還款。
+- 驗收:
+  - [x] 融資談判能建立委員並計算支持度 ｜ 證據: 自動測試｜d5424eb:tests/test_finance_negotiation.py::test_manual_terms_formula_caps_and_never_exceed_request、d5424eb:tests/test_finance_negotiation.py::test_same_seed_same_negotiation｜2026-11-19
+  - [x] 抵押品及契約違反處置符合設定 ｜ 證據: 自動測試｜d5424eb:tests/test_finance_collateral.py::test_pledge_card_locks_best_fab_raises_credit_and_discounts_rate、d5424eb:tests/test_finance_collateral.py::test_min_cash_breach_warns_then_accelerates_and_compliance_resets｜2026-11-19
+  - [x] 提前還款金額與費用可正確計算 ｜ 證據: 自動測試｜d5424eb:tests/test_finance_collateral.py::test_early_repayment_fee_partial_full_and_unlock｜2026-11-19
+- 驗證方式: 自動測試、財務案例驗算
+- 驗證者: 無
+- 驗證日期: 無
+- Issue: 無
+- PR: #63, #70, #73
+- 階段編號: T19 F1、F1b、F2
+- 評估報告: 無
+- 原因: 已實作；已勾選項目的證據測試在 d5424eb 存在且通過（2026-11-19 Claude 執行 pytest 324 passed、lint 0 錯誤）；待非 Claude 驗證者驗收
+- 變更紀錄: 2026-11-19 Claude 審查 ChatGPT 盤點草稿（PR #80）後登記；證據改為 d5424eb 的具體測試
+
+### R-009｜年度訂單分配與卡牌談判
+- 狀態: review
+- 優先級: P1
+- 描述: 年度訂單分配應能建立客戶委員會，讓玩家與競爭對手透過卡牌、行動點及支持度競爭訂單。
+- 驗收:
+  - [x] 會議能建立委員會並依客戶狀態選擇成員 ｜ 證據: 自動測試｜d5424eb:tests/test_negotiation.py::test_committee_selection_order_size_and_rivals｜2026-11-19
+  - [x] 卡牌資格、消耗及效果符合規則 ｜ 證據: 自動測試｜d5424eb:tests/test_negotiation.py::test_card_playable_five_blocking_conditions_with_bilingual_messages、d5424eb:tests/test_negotiation.py::test_card_effects_costs_and_deferred_costs｜2026-11-19
+  - [x] 會議結束後訂單分配會影響後續邀約 ｜ 證據: 自動測試｜d5424eb:tests/test_negotiation.py::test_allocation_share_controls_offer_wins｜2026-11-19
+  - [x] 關閉卡牌戰鬥時維持既有遊戲結果相容性 ｜ 證據: 自動測試｜d5424eb:tests/test_negotiation.py::test_disabled_card_battle_is_bit_identical_to_pre_t4｜2026-11-19
+- 驗證方式: 自動測試、固定種子談判模擬
+- 驗證者: 無
+- 驗證日期: 無
+- Issue: 無
+- PR: #17, #25, #64, #65, #67
+- 階段編號: T4 P1、T4 P2、T21 C1、C2、C3
+- 評估報告: 無
+- 原因: 已實作；已勾選項目的證據測試在 d5424eb 存在且通過（2026-11-19 Claude 執行 pytest 324 passed、lint 0 錯誤）；待非 Claude 驗證者驗收；預設關閉的 T21 卡牌規則啟用策略待確認
+- 變更紀錄: 2026-11-19 Claude 審查 ChatGPT 盤點草稿（PR #80）後登記；證據改為 d5424eb 的具體測試
+
+### R-010｜遊戲存檔與讀檔
+- 狀態: review
+- 優先級: P1
+- 描述: 遊戲應保存及恢復必要狀態，包含遊戲進度、談判狀態及隨機數生成器狀態。
+- 驗收:
+  - [x] 存檔再讀檔後可恢復相同遊戲狀態 ｜ 證據: 自動測試｜d5424eb:tests/test_save.py::test_round_trip_mid_game、d5424eb:tests/test_save.py::test_loaded_game_continues_identically｜2026-11-19
+  - [x] 談判進行中存讀檔後能以相同狀態繼續 ｜ 證據: 自動測試｜d5424eb:tests/test_negotiation.py::test_mid_meeting_save_load_resumes_identically｜2026-11-19
+  - [x] 舊版存檔相容範圍與失敗訊息有明確規格 ｜ 證據: 自動測試｜d5424eb:tests/test_action_feedback.py::test_save_load_contract_and_invalid_version、d5424eb:tests/test_techtree.py::test_save_roundtrip_keeps_company_and_v1_loads｜2026-11-19
+- 驗證方式: 自動測試、跨版本存檔案例
+- 驗證者: 無
+- 驗證日期: 無
+- Issue: 無
+- PR: #1, #7
+- 階段編號: T0
+- 評估報告: 無
+- 原因: 已實作；已勾選項目的證據測試在 d5424eb 存在且通過（2026-11-19 Claude 執行 pytest 324 passed、lint 0 錯誤）；待非 Claude 驗證者驗收
+- 變更紀錄: 2026-11-19 Claude 審查 ChatGPT 盤點草稿（PR #80）後登記；證據改為 d5424eb 的具體測試
+
+### R-011｜CLI 文字操作介面
+- 狀態: review
+- 優先級: P2
+- 描述: 玩家應能由命令列啟動遊戲、指定種子／難度／公司／語言，並透過文字選單完成遊戲操作。
+- 驗收:
+  - [ ] README 所列 CLI 啟動參數可正常解析 ｜ 證據: 無
+  - [ ] CLI 可完成新遊戲、讀檔及至少一個季度操作 ｜ 證據: 無
+- 驗證方式: CLI 自動化測試或人工操作紀錄
+- 驗證者: 無
+- 驗證日期: 無
+- Issue: 無
+- PR: #1
+- 階段編號: T0
+- 評估報告: 無
+- 原因: 已實作；已勾選項目的證據測試在 d5424eb 存在且通過（2026-11-19 Claude 執行 pytest 324 passed、lint 0 錯誤）；待非 Claude 驗證者驗收；沒有 CLI 專屬測試
+- 變更紀錄: 2026-11-19 Claude 審查 ChatGPT 盤點草稿（PR #80）後登記；證據改為 d5424eb 的具體測試
+
+### R-012｜瀏覽器遊戲介面與 Pyodide 橋接
+- 狀態: review
+- 優先級: P0
+- 描述: 玩家應能透過瀏覽器建立遊戲、執行主要操作、推進季度及存讀檔；瀏覽器 UI 透過 Web API 操作同一遊戲引擎。
+- 驗收:
+  - [x] Web API 可建立遊戲、推進季度及保存遊戲 ｜ 證據: 自動測試｜d5424eb:tests/test_webapi.py::test_web_bridge_plays_quarters_and_saves｜2026-11-19
+  - [x] Web API 能正確回報無效操作與錯誤 ｜ 證據: 自動測試｜d5424eb:tests/test_webapi.py::test_web_bridge_reports_errors_and_lang_switch｜2026-11-19
+  - [ ] 桌面及手機瀏覽器能完成核心操作流程 ｜ 證據: 無
+  - [ ] 瀏覽器畫面能在目標瀏覽器正常載入且無阻斷性 JS 錯誤 ｜ 證據: 無
+- 驗證方式: 自動 API 測試、桌面／手機瀏覽器人工驗收、JS syntax check
+- 驗證者: 無
+- 驗證日期: 無
+- Issue: 無
+- PR: #1, #4, #5, #26, #31
+- 階段編號: T0
+- 評估報告: 無
+- 原因: 已實作；已勾選項目的證據測試在 d5424eb 存在且通過（2026-11-19 Claude 執行 pytest 324 passed、lint 0 錯誤）；待非 Claude 驗證者驗收；瀏覽器端對端與實機驗收尚缺證據
+- 變更紀錄: 2026-11-19 Claude 審查 ChatGPT 盤點草稿（PR #80）後登記；證據改為 d5424eb 的具體測試
+
+### R-013｜中文與英文介面
+- 狀態: review
+- 優先級: P1
+- 描述: 遊戲事件、公司／技術名稱及操作錯誤應依目前語言提供一致的中文或英文內容。
+- 驗收:
+  - [x] 語言切換後事件文字依語言顯示 ｜ 證據: 自動測試｜d5424eb:tests/test_i18n.py::test_english_events_are_applied_with_fallback、d5424eb:tests/test_i18n.py::test_every_shipped_event_has_an_english_translation｜2026-11-19
+  - [x] 英文 Web 狀態使用英文公司與技術文字 ｜ 證據: 自動測試｜d5424eb:tests/test_webapi.py::test_english_web_state_uses_english_company_and_technology_copy｜2026-11-19
+  - [x] 英文錯誤訊息有對應翻譯 ｜ 證據: 自動測試｜d5424eb:tests/test_webapi.py::test_english_web_errors_are_localized｜2026-11-19
+- 驗證方式: 自動測試、介面人工抽查
+- 驗證者: 無
+- 驗證日期: 無
+- Issue: 無
+- PR: #5, #6, #7
+- 階段編號: T0
+- 評估報告: 無
+- 原因: 已實作；已勾選項目的證據測試在 d5424eb 存在且通過（2026-11-19 Claude 執行 pytest 324 passed、lint 0 錯誤）；待非 Claude 驗證者驗收
+- 變更紀錄: 2026-11-19 Claude 審查 ChatGPT 盤點草稿（PR #80）後登記；證據改為 d5424eb 的具體測試
+
+### R-014｜科技樹時間河道與資訊迷霧
+- 狀態: review
+- 優先級: P1
+- 描述: 瀏覽器應以時間河道呈現科技節點，並依遊戲規則隱藏尚未揭露的技術資訊。
+- 驗收:
+  - [x] 未揭露技術的識別碼、年份及效果不出現在 Web payload ｜ 證據: 自動測試｜d5424eb:tests/test_webapi.py::test_technology_fog_hides_identifiers_years_and_effects_until_revealed｜2026-11-19
+  - [x] 英文資訊迷霧 payload 不洩漏隱藏技術文字 ｜ 證據: 自動測試｜d5424eb:tests/test_webapi.py::test_english_fog_payload_does_not_reveal_hidden_technology_copy｜2026-11-19
+  - [ ] 科技河道在桌面與手機視窗均可操作 ｜ 證據: 無
+- 驗證方式: 自動 API 測試、桌面／手機人工驗收
+- 驗證者: 無
+- 驗證日期: 無
+- Issue: 無
+- PR: #22, #28
+- 階段編號: T8
+- 評估報告: 無
+- 原因: 已實作；已勾選項目的證據測試在 d5424eb 存在且通過（2026-11-19 Claude 執行 pytest 324 passed、lint 0 錯誤）；待非 Claude 驗證者驗收；視覺與手機操作未驗證
+- 變更紀錄: 2026-11-19 Claude 審查 ChatGPT 盤點草稿（PR #80）後登記；證據改為 d5424eb 的具體測試
+
+### R-015｜客戶與競爭者企業名錄
+- 狀態: review
+- 優先級: P2
+- 描述: 遊戲應提供企業名錄資料，呈現客戶與競爭者的基本身分及分類資訊。
+- 驗收:
+  - [x] 名錄資料的必要欄位及關聯可通過 lint ｜ 證據: 自動測試｜d5424eb:tests/test_directory_lint.py::test_shipped_directory_passes_lint、d5424eb:tests/test_directory_lint.py::test_directory_lint_rejects_duplicate_ids_unknown_nodes_bad_years_and_role_mismatch｜2026-11-19
+  - [ ] 名錄介面可依企業角色呈現對應資料 ｜ 證據: 無
+- 驗證方式: 資料 lint、瀏覽器人工驗收
+- 驗證者: 無
+- 驗證日期: 無
+- Issue: 無
+- PR: #12, #14, #30
+- 階段編號: T2
+- 評估報告: 無
+- 原因: 已實作；已勾選項目的證據測試在 d5424eb 存在且通過（2026-11-19 Claude 執行 pytest 324 passed、lint 0 錯誤）；待非 Claude 驗證者驗收；名錄介面完整驗收待補
+- 變更紀錄: 2026-11-19 Claude 審查 ChatGPT 盤點草稿（PR #80）後登記；證據改為 d5424eb 的具體測試
+
+### R-016｜操作前檢查、錯誤解釋與回饋
+- 狀態: review
+- 優先級: P1
+- 描述: 遊戲操作應提供可讀的前置條件檢查、失敗原因及成功回饋，避免玩家面對無反應操作。
+- 驗收:
+  - [x] 不符合條件的操作會回報結構化錯誤 ｜ 證據: 自動測試｜d5424eb:tests/test_action_feedback.py::test_action_error_code_and_legacy_string、d5424eb:tests/test_action_feedback.py::test_all_checklist_not_just_first_failed_item｜2026-11-19
+  - [x] Preflight 可在不改變遊戲狀態下回報操作條件 ｜ 證據: 自動測試｜d5424eb:tests/test_action_feedback.py::test_readonly_preflight_matches_actual_action｜2026-11-19
+  - [x] Web API 回饋包含可供 UI 呈現的操作結果 ｜ 證據: 自動測試｜d5424eb:tests/test_webapi.py::test_t9_web_state_exposes_ephemeral_automatic_meeting_result｜2026-11-19
+  - [ ] 動畫、音效及計時器在目標瀏覽器符合視覺規格 ｜ 證據: 無
+- 驗證方式: 自動測試、瀏覽器人工驗收
+- 驗證者: 無
+- 驗證日期: 無
+- Issue: 無
+- PR: #20, #23, #53, #56, #66, #68
+- 階段編號: T9、T20 Phase A、T21 C2b、C4
+- 評估報告: 無
+- 原因: 已實作；已勾選項目的證據測試在 d5424eb 存在且通過（2026-11-19 Claude 執行 pytest 324 passed、lint 0 錯誤）；待非 Claude 驗證者驗收；動畫、音效與計時器的瀏覽器驗收待補
+- 變更紀錄: 2026-11-19 Claude 審查 ChatGPT 盤點草稿（PR #80）後登記；證據改為 d5424eb 的具體測試
+
+### R-017｜遊戲內容資料與結構驗證
+- 狀態: review
+- 優先級: P1
+- 描述: 事件、公司、科技樹、卡牌、名錄及歷史市場資料應具備可重複執行的結構與規則檢查。
+- 驗收:
+  - [x] 卡牌及委員會資料可通過資料 lint ｜ 證據: 自動測試｜d5424eb:tests/test_card_data_lint.py::test_shipped_card_negotiation_data_passes_lint、d5424eb:tests/test_card_data_lint.py::test_committee_weights_must_sum_to_100｜2026-11-19
+  - [x] 市場、晶圓廠與微影歷史資料可通過 lint ｜ 證據: 自動測試｜d5424eb:tests/test_t5_data_lint.py::test_t5_data_lints_clean｜2026-11-19
+  - [x] 專案資料整體 lint 可執行並回報錯誤 ｜ 證據: 可重跑檢查｜d5424eb:chipwar/lint.py（python -m chipwar.lint，結束碼 0）｜2026-11-19
+  - [x] 技術硬體資料可通過 lint ｜ 證據: 自動測試｜d5424eb:tests/test_tech_hardware_lint.py::test_shipped_data_has_verified_litho_and_game_design_dependencies｜2026-11-19
+- 驗證方式: 自動測試及資料 lint
+- 驗證者: 無
+- 驗證日期: 無
+- Issue: 無
+- PR: #10, #11, #18, #37, #38
+- 階段編號: T1、T3、T5、T17 Phase A
+- 評估報告: 無
+- 原因: 已實作；已勾選項目的證據測試在 d5424eb 存在且通過（2026-11-19 Claude 執行 pytest 324 passed、lint 0 錯誤）；待非 Claude 驗證者驗收
+- 變更紀錄: 2026-11-19 Claude 審查 ChatGPT 盤點草稿（PR #80）後登記；證據改為 d5424eb 的具體測試
+
+### R-018｜策略模擬與平衡驗算
+- 狀態: review
+- 優先級: P1
+- 描述: 專案應提供可重跑的 bot 策略模擬、跨種子平衡報告及指定版本成對比較，以檢查遊戲結果是否偏離核准基準。
+- 驗收:
+  - [x] 可指定 seed 與策略執行完整遊戲模擬 ｜ 證據: 可重跑檢查｜d5424eb:tools/simulate.py｜2026-11-19
+  - [x] 測試能區分單純擴廠策略與 competent 策略 ｜ 證據: 自動測試｜d5424eb:tests/test_balance.py::test_spam_building_loses_to_competent_play｜2026-11-19
+  - [x] CI 依 workflow 執行核准的平衡報告與 PR 成對比較 ｜ 證據: CI｜7e3027d:.github/workflows/pages.yml（main push 執行結果 success，run 44289925076）｜2026-11-19
+- 驗證方式: 固定種子模擬、成對平衡報告、CI
+- 驗證者: 無
+- 驗證日期: 無
+- Issue: 無
+- PR: #40, #42, #44, #45, #50, #51
+- 階段編號: T7、T17 Phase B2a、T20
+- 評估報告: 無
+- 原因: 已實作；已勾選項目的證據測試在 d5424eb 存在且通過（2026-11-19 Claude 執行 pytest 324 passed、lint 0 錯誤）；待非 Claude 驗證者驗收；平衡核准目標值須依設計文件確認
+- 變更紀錄: 2026-11-19 Claude 審查 ChatGPT 盤點草稿（PR #80）後登記；證據改為 d5424eb 的具體測試
+
+### R-019｜瀏覽器單檔建置與 CI
+- 狀態: review
+- 優先級: P1
+- 描述: 專案應能將 Python 引擎與資料打包成可部署的單檔瀏覽器遊戲，並在 CI 執行 lint、測試、平衡檢查、建置及 JavaScript 語法檢查。
+- 驗收:
+  - [x] Web build 可產生指定輸出 HTML ｜ 證據: 可重跑檢查｜d5424eb:tools/build_web.py（輸出 1063 KB）｜2026-11-19
+  - [x] CI workflow 包含 lint 與 pytest ｜ 證據: CI｜7e3027d:.github/workflows/pages.yml（run 44289925076 success）｜2026-11-19
+  - [x] CI workflow 包含平衡驗算及 JavaScript syntax check ｜ 證據: CI｜7e3027d:.github/workflows/pages.yml（run 44289925076 success）｜2026-11-19
+  - [ ] Cloudflare Production 部署版本與指定 main commit 一致 ｜ 證據: 無
+- 驗證方式: CI、單檔建置、Cloudflare 部署版本核對
+- 驗證者: 無
+- 驗證日期: 無
+- Issue: 無
+- PR: #4, #46
+- 階段編號: T0、部署流程
+- 評估報告: 無
+- 原因: 已實作；已勾選項目的證據測試在 d5424eb 存在且通過（2026-11-19 Claude 執行 pytest 324 passed、lint 0 錯誤）；待非 Claude 驗證者驗收；Cloudflare 正式站版本未核對
+- 變更紀錄: 2026-11-19 Claude 審查 ChatGPT 盤點草稿（PR #80）後登記；證據改為 d5424eb 的具體測試
+
+### R-020｜遊戲內首次遊玩教學
+- 狀態: in_progress
+- 優先級: P2
+- 描述: 首局 10 步互動教學（沿用 Gemini 腳本），用聚光框指出對應面板，中英雙語，可跳過、可重看；只對新局自動顯示一次。
+- 驗收:
+  - [ ] 新局第一季自動顯示一次；已看過、或開機時載入既有自動存檔，都不自動顯示 ｜ 證據: 無
+  - [ ] 頂部「教學」按鈕可隨時重看；按 Esc 或「跳過」可結束，結束後原本暫收的事件視窗會重新出現 ｜ 證據: 無
+  - [ ] 10 步每一步的聚光框寬與高都大於 0，包含與 R-026 分頁介面合併之後 ｜ 證據: 無
+  - [ ] 教學卡片內切換中英後，卡片文字同步切換 ｜ 證據: 無
+  - [ ] 390px 寬手機畫面沒有橫向捲動，卡片停靠在畫面底部 ｜ 證據: 無
+- 驗證方式: 瀏覽器自動化測試（Playwright）加人工試玩
+- 驗證者: 無
+- 驗證日期: 無
+- Issue: 無
+- PR: #74
+- 階段編號: T6
+- 評估報告: 無（標準實施前已列入 docs/handoff/NEXT_TASKS.md T6）
+- 原因: PR 開啟中；合併前修正見 docs/handoff/WORKORDER_PR74_PR77_PREMERGE_FIXES.md。實作者為 Claude，驗證者須為 Codex 或另一個 Claude 對話（擁有者 2026-11-19）
+- 變更紀錄: 2026-11-19 Claude 依 PR #74 審查與擁有者決定細化驗收（只對新局自動顯示、與 R-026 相容）
+
+### R-021｜高管引擎：屬性、職位、忠誠與挖角（預設關閉）
+- 狀態: in_progress
+- 優先級: P2
+- 描述: 54 位虛構高管（含 6 位特殊角色）可擔任 CEO、CTO、COO、CSO 與廠長，影響研發、良率、信任；有體力、忠誠、人才市場與雙向挖角。由 `executives.enabled` 控制，預設關閉。
+- 驗收:
+  - [ ] `executives.enabled=false` 時，T20 200 局成對比較與 main 逐位元相同 ｜ 證據: 無
+  - [ ] 開啟時各職位效果依公式計算，倍率限制在 0.94～1.06 ｜ 證據: 無
+  - [ ] 存檔版本 7 往返後狀態相同；版本 1～6 的舊存檔可讀 ｜ 證據: 無
+  - [ ] 開啟時 200 局平衡報告中，各公司失敗率的變化都在擁有者核准範圍內 ｜ 證據: 無
+  - [ ] `executives.special_characters=false` 時，exec_050～054 不出現在名單、人才市場與存檔中 ｜ 證據: 無
+- 驗證方式: 自動測試、成對平衡報告
+- 驗證者: 無
+- 驗證日期: 無
+- Issue: 無
+- PR: #75
+- 階段編號: T10
+- 評估報告: 無（設計見 docs/design/EXECUTIVES_FACTIONS.md，標準實施前已核准）
+- 原因: PR 開啟中。實作者為 Claude，驗證者須為 Codex 或另一個 Claude 對話（擁有者 2026-11-19）
+- 變更紀錄: 2026-11-19 擁有者接受 T10 平衡報告中芯失敗率 −10pp（工具判定 CHECK）；真人原型特殊角色可預設顯示，或改以 Q 版呈現
+
+### R-022｜多幣制、歷年匯率資料與史實／架空模式
+- 狀態: in_progress
+- 優先級: P2
+- 描述: 引擎改以美元記帳，支援 9 種貨幣與 1987–2025 年月匯率；玩家仍每季決策一次，引擎在季內跑 3 個月子步驟；提供史實／架空模式。PR #77 先交付規格、決策紀錄 PR-010 與匯率資料，引擎另開 PR。
+- 驗收:
+  - [ ] 匯率資料每筆都有來源、月份、平均與月底匯率、信心等級，`python -m chipwar.lint` 的匯率檢查 0 錯誤 ｜ 證據: 無
+  - [ ] 匯率資料不打包進單檔網頁；只在需要時才讀取（擁有者 2026-11-19） ｜ 證據: 無
+  - [ ] 引擎功能預設關閉時，T20 200 局成對比較與 main 逐位元相同 ｜ 證據: 無
+  - [ ] 史實／架空模式切換不造成既有存檔或財務資料錯置 ｜ 證據: 無
+- 驗證方式: 資料 lint、自動測試、存檔相容測試
+- 驗證者: 無
+- 驗證日期: 無
+- Issue: 無
+- PR: #77
+- 階段編號: PR-010
+- 評估報告: 無（擁有者裁示見 PR #77 的 docs/design/decisions/PR-010-fx-and-history-mode.md）
+- 原因: PR 開啟中；說明與打包方式的修正見 docs/handoff/WORKORDER_PR74_PR77_PREMERGE_FIXES.md。實作者為 Claude，驗證者須為 Codex 或另一個 Claude 對話
+- 變更紀錄: 2026-11-19 擁有者問「為何要包進網頁，不能即時讀？」，改為不打包、按需讀取
+
+### R-023｜廠區、設備採購與陣營商戰
+- 狀態: todo
+- 優先級: P2
+- 描述: T11–T13 規劃擴充廠區、關鍵機台／工具供應、設備稀缺分配及陣營策略；目前文件與供應商資料不代表引擎已完成。
+- 驗收:
+  - [ ] 廠區與晶圓廠的歸屬及容量關係有明確規格 ｜ 證據: 無
+  - [ ] 設備供應量與採購分配可重現 ｜ 證據: 無
+  - [ ] 出口管制與陣營狀態依歷史條件生效 ｜ 證據: 無
+- 驗證方式: 規格審查、自動測試及固定種子模擬
+- 驗證者: 無
+- 驗證日期: 無
+- Issue: 無
+- PR: 無
+- 階段編號: T11、T12、T13
+- 評估報告: 無
+- 原因: 僅見設計／交接規劃及部分資料，尚未確認完整引擎實作
+- 變更紀錄: 2026-11-19 Claude 審查 ChatGPT 盤點草稿（PR #80）後登記
+
+### R-024｜逐筆訂單戰鬥與產業特別事件
+- 狀態: todo
+- 優先級: P2
+- 描述: 評估將歷史訂單案例轉為可互動的逐筆訂單競爭，並新增具明確觸發條件的產業年曆／特別事件系統。
+- 驗收:
+  - [ ] 訂單案例可對應客戶、年份、競爭者及決策因素 ｜ 證據: 無
+  - [ ] 訂單戰鬥結果能影響合約或市場狀態 ｜ 證據: 無
+  - [ ] 特別事件能依指定日期或條件觸發並留下紀錄 ｜ 證據: 無
+- 驗證方式: 設計審查、自動測試、歷史案例人工驗收
+- 驗證者: 無
+- 驗證日期: 無
+- Issue: 無
+- PR: 無
+- 階段編號: T15、T16
+- 評估報告: 無
+- 原因: 設計文件與案例資料存在，尚未證明引擎已實作
+- 變更紀錄: 2026-11-19 Claude 審查 ChatGPT 盤點草稿（PR #80）後登記
+
+### R-025｜企業情報檔案與分級揭露
+- 狀態: todo
+- 優先級: P2
+- 描述: 在現有企業名錄與資訊迷霧基礎上，評估提供可依情報等級揭露的公司檔案；名錄索引與完整情報檔案應區分。
+- 驗收:
+  - [ ] 企業索引僅顯示核准公開的識別資訊 ｜ 證據: 無
+  - [ ] 公司檔案依情報等級揭露不同欄位 ｜ 證據: 無
+  - [ ] 未達揭露等級的資料不出現在 API payload ｜ 證據: 無
+- 驗證方式: API 自動測試及 UI 人工驗收
+- 驗證者: 無
+- 驗證日期: 無
+- Issue: 無
+- PR: #57（設計方向已合併；完整功能尚未驗證）
+- 階段編號: T2b
+- 評估報告: 無
+- 原因: 設計規範與部分資訊迷霧存在；完整企業情報檔案尚待確認
+- 變更紀錄: 2026-11-19 Claude 審查 ChatGPT 盤點草稿（PR #80）後登記
+
+### R-026｜工作站介面外殼與模組導覽（BeOS 精神致敬）
+- 狀態: in_progress
+- 優先級: P1
+- 描述: 以 BeOS 的工作方式為靈感重做主畫面外殼：頂部列、左側模組啟動器、分頁式模組視窗與總覽頁。只致敬精神，不使用 BeOS 名稱與素材；不改遊戲規則。
+- 驗收:
+  - [ ] 只改 `web/index.html`；T20 200 局成對比較與 main 逐位元相同 ｜ 證據: 無
+  - [ ] 淺色與系統深色模式下，頂部數字、總覽與圖表文字的對比度都至少 4.5:1 ｜ 證據: 無
+  - [ ] 開對話框時頂部列在遮罩之下，不擋住對話框 ｜ 證據: 無
+  - [ ] 桌面版在任一分頁捲到底時，「下一季」按鈕與主要數字仍在畫面內 ｜ 證據: 無
+  - [ ] 新增的文字與 aria-label 都有中英文 ｜ 證據: 無
+  - [ ] 介面不出現「BeOS」字樣；工作區底色為 #28394A；只有活動視窗使用黃色標籤 ｜ 證據: 無
+  - [ ] 總覽頁採 BeOS 視窗式呈現，不使用一排大型數字卡 ｜ 證據: 無
+  - [ ] 與 R-020 教學相容：10 步的聚光框寬與高都大於 0 ｜ 證據: 無
+  - [ ] 390px 寬手機與 1366×768 桌面都沒有橫向捲動，所有模組都能切換 ｜ 證據: 無
+  - [ ] 沒有畫風切換；人物區只保留一個標示預覽的位置，等 R-027 的美術 ｜ 證據: 無
+- 驗證方式: 瀏覽器自動化測試（Playwright）、對比度量測、人工試玩
+- 驗證者: 無
+- 驗證日期: 無
+- Issue: 無
+- PR: #82
+- 階段編號: 無（設計依 docs/design/BEOS_VISUAL_DIRECTION.md）
+- 評估報告: 無（擁有者 2026-11-16 決策「BeOS-first」，見 HANDOFF.md；標準實施前已核准）
+- 原因: PR 開啟中，需修改；修正工單見 ai/handoffs/2026-11-19-pr82-workstation-shell-fixes.md
+- 變更紀錄: 2026-11-19 擁有者決定：介面拿掉「BeOS」字樣（只是致敬）、總覽改 BeOS 視窗式、工作區改回 #28394A、人物只留單一輕 Q 畫風
+
+### R-027｜談判舞台 UI V3（年度訂單會議畫面重做）
+- 狀態: in_progress
+- 優先級: P1
+- 描述: 依 UI V3 工單 v2.2 與 V3.1 增補，重做年度訂單會議畫面：單一輕 Q 人物、單一拔河支持度條、卡牌、秘書與團隊角色。先做 Gate A 美術，通過後做 Gate B 實作。
+- 驗收:
+  - [ ] Gate A 美術通過擁有者審查，並寫入決策紀錄 PR-011 ｜ 證據: 無
+  - [ ] 支持度條左側數字依 V3.1 公式（S 乘 10 四捨五入後除以 10），右側＝100 減左側，右側標「流向競爭者」 ｜ 證據: 無
+  - [ ] 會議進行中只擋「下一季」，與現行引擎行為一致 ｜ 證據: 無
+  - [ ] 遊戲規則不變：T20 200 局成對比較與 main 逐位元相同 ｜ 證據: 無
+- 驗證方式: 擁有者美術審查、瀏覽器自動化測試、成對比較
+- 驗證者: 無
+- 驗證日期: 無
+- Issue: 無
+- PR: #83, #84
+- 階段編號: T4 P2（UI V3）
+- 評估報告: 無（工單與審查見 PR #83 的 docs/handoff/WORKORDER_UI_V3_NEGOTIATION.md）
+- 原因: Gate A 美術由 ChatGPT 修改中（PR #84）
+- 變更紀錄: 2026-11-19 Claude 登記
+
+### R-028｜雙操作介面：單頁全覽／工作站分頁（擁有者指定必做）
+- 狀態: in_progress
+- 優先級: P0
+- 描述: 玩家必須可以在同一局遊戲中自行選擇兩種操作介面：「單頁全覽」（同一頁連續顯示所有現有指令及模組操作，參考原有單頁遊戲布局）及「工作站分頁」（R-026 的工作站外殼與七模組分頁）。兩者是同一套遊戲引擎、資料與操作的兩種視圖，不是教學彈窗或新遊戲模式。擁有者 2026-11-19 明示「無須評估必做」，因此不得排入可選方案或等待五角色評估。此需求的實作可納入 #82 階段二，但需要與 R-020 教學整合。
+- 驗收:
+  - [ ] 介面有容易辨識且中英雙語、鍵盤與觸控可操作的「單頁全覽／工作站分頁」切換入口；兩種模式均可在開局及遊戲途中切換 ｜ 證據: 無
+  - [ ] 單頁全覽同一頁可捲動看到現有所有七類模組的資訊與實際操作（晶圓廠／產能、訂單、研發、財務、企業、報告、總覽），不以只有快捷入口、靜態圖片或教學彈窗代替；重要操作如接單、研發、建廠、借款、下一季、存讀檔正常可用 ｜ 證據: 無
+  - [ ] 工作站分頁保留已通過玩家試玩的七個模組入口、固定狀態列、焦點視窗及工作站視覺；選單與操作不因新增單頁模式而退化 ｜ 證據: 無
+  - [ ] 切換只改呈現方式，使用同一份已掛載的 DOM 操作元件與遊戲狀態；不開新局、不推進季度、不重設未提交輸入、不複製可執行控制或重複綁定事件、不影響已保存的存檔與歷史紀錄 ｜ 證據: 無
+  - [ ] 使用者的介面選擇在重新整理頁面後保留；localStorage 不可用時可正常運作並採用工作站分頁作為預設，舊存檔可載入，不變更存檔 schema ｜ 證據: 無
+  - [ ] R-020 的新局／舊存檔條件、可重看／可跳過及十步聚光框在兩種模式都能定位可見操作目標；切換及結束教學後能恢復開始前的視圖與焦點 ｜ 證據: 無
+  - [ ] 桌面 1366×768 與手機 390px 在兩種模式均無橫向捲動、可完成主要操作；新增文字及 aria-label 中英雙語、鍵盤焦點可見，深淺色可讀 ｜ 證據: 無
+  - [ ] 只修改前端顯示與必要的前端測試；lint、pytest、Web build、node --check 全部通過，T20 200 局與同一主線基準逐位元相同 ｜ 證據: 無
+- 驗證方式: 獨立 Playwright 桌面／手機雙模式端對端測試、玩家 UAT、T20 200 局逐位元比較
+- 驗證者: Claude（由非 #82/R-028 實作者的獨立對話核驗）
+- 驗證日期: 無
+- Issue: 無
+- PR: #82（預計實作於階段二；本條需求先由獨立文件 PR 登記）
+- 階段編號: R-026 延伸／UI 模式
+- 評估報告: 無（擁有者 2026-11-19 明確決議無須評估、必做）
+- 原因: R-026 分頁工作站已有玩家 UAT 通過；為照顧偏好一次看到完整操作面板的玩家，新增可切換且功能等價的單頁模式；兩種介面均需長期保留
+- 變更紀錄: 2026-11-19 擁有者追加：「加一個需求 無須評估必做 玩家可以選擇 一頁全看所有指令 (教學頁面介面)或是工作站(分頁)」。此處「教學頁面介面」解作原本連續顯示所有操作的單頁布局，**不是** R-020 的十步引導對話框
 
 <!-- 格式範本，複製後修改，編號依序 R-001、R-002，不重用：
 
@@ -47,3 +573,8 @@
 > 由 GitHub Actions 在 PR 合併後自動追加，供追蹤與日後審計；只記錄，不代表需求已完成。需求狀態與證據仍以上方各條為準。
 
 - 2026-11-18｜PR #81｜[Claude] ci: PR 合併後自動記錄到 REQUIREMENTS.md（標準 v2.2）｜需求: 無｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無
+- 2026-11-19｜PR #80｜[ChatGPT] docs: requirements inventory draft (2026-11-18)｜需求: R-001, R-025｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無
+- 2026-11-19｜PR #85｜[Claude] docs: 登記需求 R-001～R-027，並開 PR #74/#75/#77/#82 合併前工單｜需求: R-001, R-019, R-020, R-022, R-026, R-027｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 擁有者審閱；盤點草稿由
+- 2026-11-19｜PR #74｜[Claude] feat(T6): in-game first-game tutorial + mobile viewport fix｜需求: R-012, R-020｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 待指派
+- 2026-11-19｜PR #77｜[Claude] PR-010：多幣制規格、1987–2025 月匯率資料與匯率 lint（資料不打包進網頁）｜需求: R-022｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 待指派
+- 2026-11-19｜PR #75｜[Claude] feat(T10): executive engine — attributes, positions, loyalty and poachi｜需求: R-021｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 待指派
