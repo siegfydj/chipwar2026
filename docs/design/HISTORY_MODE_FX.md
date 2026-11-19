@@ -1,6 +1,7 @@
 # 多幣制・歷年匯率資料庫・史實／架空模式（規格 v0.2，2026-11-18）
 
 > 狀態：草案。擁有者已確認 §0 的決策。回合制已依 ChatGPT 與 Gemini 的評估改為「季制＋季內 3 個月子步驟」，見 §5（v0.2）。
+> 2026-11-19：新增 §3.4，匯率資料不打包進網頁、需要時才讀（擁有者決定）。
 > 相關：`PR-010`（決策記錄）、`docs/handoff/PERPLEXITY_fx_history.md`（匯率查詢）、`docs/handoff/EVAL_REQUEST_turn_cadence.md`（回合制評估請求）、`docs/handoff/incoming/turn_cadence/`（ChatGPT、Gemini 回覆）、`EXECUTIVES_FACTIONS.md`（T10 高管薪資以 USD 存檔）。
 
 ## 0. 已確認的決策
@@ -110,6 +111,38 @@
 
 - **CNY 1994 年前**：預設使用官方匯率，另存一份 `cny_swap_pre1994`（調劑市場匯率），標為低信心。SMIC 2000 年才成立，所以這段資料只影響中國本土客戶與事件。
 - **歐元前身**：1999 年以前的 EUR 不存在，ASML 的帳以 NLG 計價；1999 年以後透過固定換算率自動接到 EUR。
+
+### 3.4 網頁讀取方式：不打包，需要時才讀（擁有者 2026-11-19）
+
+`fx_history.json` 原始大小 378 KB（gzip 後約 30 KB），內嵌進單檔網頁後約 439 KB。引擎還沒用到它，所以**不打包進網頁**。
+
+**現況（PR #77）**
+- `tools/build_web.py` 的 `NOT_BUNDLED` 清單排除 `data/fx_history.json` 和 `fx_data_lint.py`。
+- `web/index.html` 的 `FILES` 清單不列這兩個檔。
+- `tests/test_web_build.py` 檢查兩件事：打包結果沒有匯率資料；`FILES` 清單與打包內容一致。
+- Python 端照常讀取：`python -m chipwar.lint` 的匯率檢查，以及 `tests/test_fx_data_lint.py`。
+
+**之後的匯率引擎 PR 照下面做**
+
+1. **建置**：`build_web.py` 把 `fx_history.json` 另存成網頁旁邊的獨立檔，例如 `dist/data/fx_history.json`。
+   - 輸出仍在 `dist/` 底下，所以 Cloudflare 的建置指令不用改。
+   - 開發時直接開 `web/index.html`（不打包），沿用其他檔案的路徑，讀 `../chipwar/data/fx_history.json`。
+2. **何時讀**：玩家開始一個需要歷史匯率的模式時才讀。
+   - 網頁先 `fetch` 這個檔，寫進 Pyodide 的檔案系統（`/home/pyodide/chipwar/data/fx_history.json`，和開機時寫入其他檔案的位置相同），**再**呼叫 Python 開新局。
+   - Python 引擎是同步執行的，開局途中不能等網路，所以必須在呼叫前讀好。
+   - 同一個頁面只需要讀一次；讀過就留在檔案系統裡。
+3. **不需要這個檔的情況**：架空模式。架空的經濟數據由模型產生（§3.2、§4.1），開局時不讀這個檔。
+4. **讀取失敗**：
+   - 顯示中英雙語錯誤，例如「無法讀取歷年匯率資料，無法開始這個模式。可以改選架空模式。」／“Could not load the historical exchange-rate data, so this mode cannot start. You can choose the fictional mode instead.”
+   - 不開局，也不覆蓋目前的遊戲與自動存檔。
+   - 提供改選架空模式的按鈕。
+5. **直接打開單檔 HTML（`file://`）**：瀏覽器不允許 `fetch` 本機檔案。
+   - 偵測到 `location.protocol === "file:"` 時不嘗試讀取。
+   - 歷史模式的選項標示「需要從網站開啟」（英文：“Open the game from its website to play this mode”），只能選架空模式。
+
+**留給引擎 PR 決定（工單沒有規定）**
+- 「需要歷史匯率」的精確條件：依 §2.3 與 §4.1，應該是 `fx.enabled=true` 且經濟軸為「史實」或「史實＋波動」。`fx.enabled=false`（預設）時用固定匯率，也不需要讀。
+- **讀檔**：讀取歷史模式的存檔（包括開機時載入自動存檔）也需要這份資料。做法二擇一：讀檔前先 `fetch`（同樣處理失敗與 `file://`），或在存檔裡另存本局用到的歷史匯率。
 
 ## 4. 史實／架空模式
 
