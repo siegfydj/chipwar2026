@@ -18,15 +18,24 @@ ROOT = Path(__file__).resolve().parents[1]
 PKG = ROOT / "chipwar"
 CDN = "https://cdn.jsdelivr.net/npm/pyodide@0.26.4/"
 
+# Files under chipwar/ that are never put in the web page (paths as in the FILES list of web/index.html).
+NOT_BUNDLED = {
+    # terminal only
+    "cli.py", "__main__.py", "lint.py",
+    # FX history (PR-010, R-022): the engine does not use it yet. When the history mode needs it, the page
+    # fetches it on demand instead (docs/design/HISTORY_MODE_FX.md §3.4). Owner decision 2026-11-19.
+    "data/fx_history.json", "fx_data_lint.py",
+}
+
 
 def collect() -> dict:
     files = {}
     for p in sorted(PKG.glob("*.py")):
-        if p.name in ("cli.py", "__main__.py", "lint.py"):
-            continue
-        files[p.name] = p.read_text(encoding="utf-8")
+        if p.name not in NOT_BUNDLED:
+            files[p.name] = p.read_text(encoding="utf-8")
     for p in sorted((PKG / "data").glob("*.json")):
-        files[f"data/{p.name}"] = p.read_text(encoding="utf-8")
+        if f"data/{p.name}" not in NOT_BUNDLED:
+            files[f"data/{p.name}"] = p.read_text(encoding="utf-8")
     return files
 
 
