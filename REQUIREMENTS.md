@@ -578,3 +578,4 @@
 - 2026-11-19｜PR #74｜[Claude] feat(T6): in-game first-game tutorial + mobile viewport fix｜需求: R-012, R-020｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 待指派
 - 2026-11-19｜PR #77｜[Claude] PR-010：多幣制規格、1987–2025 月匯率資料與匯率 lint（資料不打包進網頁）｜需求: R-022｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 待指派
 - 2026-11-19｜PR #75｜[Claude] feat(T10): executive engine — attributes, positions, loyalty and poachi｜需求: R-021｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 待指派
+- 2026-11-19｜PR #86｜docs(R-028): 必做雙介面 — 單頁全覽與工作站分頁可切換｜需求: R-020, R-026, R-028｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: Claude（非實作者對話
