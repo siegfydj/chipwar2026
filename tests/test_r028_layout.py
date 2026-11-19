@@ -54,7 +54,7 @@ for (const [view,id] of Object.entries(map)) {
 const directory = element("directory");
 const location = { hash: "" };
 const context = {
-  assert,
+  assert, panels, buttons, scrolls,
   S: {lang:"zh"},
   T: (zh,en) => zh,
   $: get, location,
