@@ -1,8 +1,6 @@
 <meta charset="utf-8">
 <title>晶圓戰爭 chipwar2026</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 /* Layout: KOEI-style framed windows on a silicon-grey desk; status bar on top, three working columns that stack on phones.
    Palette: lithography "yellow room" amber as the single accent, wafer blue-grey for frames. */
@@ -515,7 +513,7 @@ textarea { width: 100%; min-height: 120px; font: 11px var(--f-data); background:
 /* T14 VISUAL TEST — BeOS immutable shell + original paper-cut executive art.
    Presentation-only: the engine, actions, saves, and gameplay data are untouched. */
 :root{
-  --bg:#1262ae;--panel:#eef0f2;--ink:#182733;--muted:#53616e;
+  --bg:#28394A;--panel:#eef0f2;--ink:#182733;--muted:#53616e;
   --line:#8796a4;--title:#c6d0db;--title-ink:#17232d;
   --accent:#f2c94c;--accent-ink:#1b242b;--chip:#d7dfe7;
   --bar-strong:#192837;--overlay:rgba(12,25,40,.65);
@@ -523,21 +521,18 @@ textarea { width: 100%; min-height: 120px; font: 11px var(--f-data); background:
   --f-body:system-ui,"Noto Sans TC",sans-serif;
 }
 :root[data-theme="dark"]{
-  --bg:#17395c;--panel:#273644;--ink:#edf1f6;--muted:#bac6d0;
+  --bg:#28394A;--panel:#273644;--ink:#edf1f6;--muted:#bac6d0;
   --line:#7f919e;--title:#536b7d;--title-ink:#f5f6f8;
   --chip:#394d5d;--bar-strong:#f0f5f8;
 }
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#17395c;--panel:#273644;--ink:#edf1f6;--muted:#bac6d0;
+  --bg:#28394A;--panel:#273644;--ink:#edf1f6;--muted:#bac6d0;
   --line:#7f919e;--title:#536b7d;--title-ink:#f5f6f8;
   --chip:#394d5d;--bar-strong:#f0f5f8;
 }}
-body{background-color:var(--bg);background-image:
-  linear-gradient(135deg,transparent 70%,rgba(255,255,255,.11) 71%,transparent 94%),
-  linear-gradient(150deg,#126fbd 0%,var(--bg) 38%,#0b4e91 100%);
-  background-attachment:fixed;padding-top:46px;min-height:100vh}
+body{background:#28394A;padding-top:calc(46px + env(safe-area-inset-top,0px));min-height:100vh}
 #app{max-width:1630px;margin:auto;position:relative}
-.be-deskbar{height:38px;position:fixed;left:0;right:0;top:0;z-index:101;
+.be-deskbar{height:38px;position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:12;
   display:flex;align-items:stretch;justify-content:space-between;
   background:linear-gradient(#f7f9fc,#bac4d0);color:#1d2d3c;
   border-bottom:2px solid #68798a;box-shadow:0 2px 5px rgba(0,0,0,.20);
@@ -568,8 +563,10 @@ body{background-color:var(--bg);background-image:
   box-shadow:2px 3px 0 #0d355f;color:#1d3e58;text-shadow:none;
   border-radius:8px;font-size:27px;line-height:1}
 .be-main{min-width:0}
-.be-main .bar{position:relative;top:auto;border:2px solid #697a8b;
-  border-top:10px solid var(--accent);border-radius:0 3px 4px 4px;
+.be-main .bar{position:sticky;top:calc(38px + env(safe-area-inset-top,0px));z-index:11;
+  --ink:#1C2730;--muted:#536170;--bar-strong:#1C2730;--title-ink:#1C2730;
+  --panel:#EEF0F2;--chip:#D7DFE7;--line:#8796A4;
+  border:2px solid #697a8b;border-top:4px solid #AEB7C1;border-radius:0 3px 4px 4px;
   background:linear-gradient(#e3e8ee,#c8d2dd);color:#1e2a36;
   margin-bottom:14px;padding:14px 14px;box-shadow:4px 6px 0 rgba(8,37,64,.25);
   gap:9px 18px}
@@ -623,11 +620,11 @@ body{background-color:var(--bg);background-image:
  .be-pilot .be-status{grid-column:1/-1;border-left:0;border-top:1px solid #93a3b1;
    display:flex;flex-wrap:wrap;gap:5px 16px;padding:8px 0 0}
  .be-pilot .be-note{width:100%}}
-@media(max-width:520px){body{padding-top:42px;padding-left:8px;padding-right:8px}
+@media(max-width:520px){body{padding-top:calc(42px + env(safe-area-inset-top,0px));padding-left:8px;padding-right:8px}
  .be-deskbar .be-logo{padding:0 8px}.be-deskbar .be-right{font-size:10px;padding:0 7px}
  .be-deskbar .be-active{padding:0 7px}
  .be-launch{flex:1 1 57px;min-width:57px}.be-launch-icon{width:32px;height:32px;font-size:18px}
- .be-main .bar{padding:10px 9px}.be-pilot{grid-template-columns:96px minmax(0,1fr);
+ .be-main .bar{padding:10px 9px;position:static;top:auto}.be-pilot{grid-template-columns:96px minmax(0,1fr);
    gap:8px;padding:8px}.be-pilot-portrait{width:94px;height:105px}
  .be-pilot h2{font-size:15px}.be-pilot p{font-size:11px}
  .be-main .grid{gap:11px}.be-main .col{gap:11px}}
@@ -687,13 +684,17 @@ body[data-motion="off"] .be-wafer *,body[data-motion="reduced"] .be-wafer *{anim
 @media(max-width:520px){.be-dashboard-stats{gap:9px}.be-stat{padding:9px}.be-stat>b{font-size:21px}
  .be-launcher .be-launch{min-width:54px;flex:1 1 22%}.be-dashboard-panels{gap:11px}}
 
-.be-style-picker{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
-.be-style-picker button{padding:6px 10px;border:1px solid #8999a8;color:#1d3448;background:linear-gradient(#f9fbfd,#ced9e3);font:750 12px var(--f-body);cursor:pointer}
-.be-style-picker button[aria-pressed="true"]{background:#f2c94c;border-color:#988036;box-shadow:inset 0 0 0 1px #f8ebad}
 
+.be-dashboard{--ink:#1C2730;--muted:#536170;--panel:#EEF0F2;--line:#8796A4;--chip:#D7DFE7;color:var(--ink)}
+.be-placeholder-icon{width:125px;height:134px;border:2px dashed #8192A1;background:#D4DDE5;
+  position:relative;overflow:hidden;display:block;margin:auto}
+.be-placeholder-head{position:absolute;top:25px;left:41px;width:42px;height:42px;border-radius:50%;background:#8497A9;border:2px solid #67798B}
+.be-placeholder-shoulders{position:absolute;top:73px;left:18px;width:87px;height:69px;border-radius:48% 48% 8px 8px;background:#8497A9;border:2px solid #67798B}
+.be-pilot .be-status strong{color:#264D68}
+@media(max-width:720px){.be-main .bar{position:static;top:auto}}
 </style>
 
-<div class="be-deskbar" role="banner"><span class="be-logo">BeOS <span style="opacity:.5">/</span> Chipwar2026</span><span class="be-right"><span class="be-active">● 晶圓戰爭</span> <span>WORKSPACE 01</span></span></div>
+<div class="be-deskbar" role="banner"><span class="be-logo">CHIPWAR <span style="opacity:.5">/</span> WORKSTATION</span><span class="be-right"><span class="be-active" id="be-active-product">● 晶圓戰爭</span> <span>WORKSPACE 01</span></span></div>
 <div id="boot" class="boot">
   <h1>晶圓戰爭</h1>
   <p class="muted">1987–2030 晶圓代工經營模擬</p>
@@ -735,56 +736,18 @@ body[data-motion="off"] .be-wafer *,body[data-motion="reduced"] .be-wafer *{anim
     <button id="btn-resume-event" type="button">重新開啟事件</button>
   </div>
   <section class="be-dashboard" id="be-dashboard" aria-label="經營儀表板">
-  <aside class="be-pilot" aria-label="原創人物風格測試展示">
-    <svg class="be-pilot-portrait" data-be-art="cutout" viewBox="0 0 160 160" role="img" aria-label="原創扁平剪紙卡通的虛構高管示意人物">
-      <ellipse cx="80" cy="153" rx="62" ry="6" fill="#91a2b1"/>
-      <path d="M10 155V125 Q12 108 40 101L66 97L95 97Q133 102 150 125V155Z" fill="#354958" stroke="#172735" stroke-width="3"/>
-      <path d="M65 97L80 125L94 97L90 92H70Z" fill="#fff" stroke="#283540" stroke-width="2"/>
-      <path d="M80 112L72 128L80 149L88 128Z" fill="#c94c48" stroke="#5e3030" stroke-width="1.5"/>
-      <path d="M64 100L79 125L49 109L57 95Z M95 100L81 125L112 109L102 95Z" fill="#596e7d" stroke="#243b4b" stroke-width="2"/>
-      <ellipse cx="80" cy="67" rx="55" ry="57" fill="#f2c9a9" stroke="#202a31" stroke-width="3.5"/>
-      <path d="M25 60Q18 8 71 10Q111 4 131 43L132 66L123 50L116 34Q84 48 38 38L29 72Z" fill="#44332e" stroke="#202a31" stroke-width="3"/>
-      <path d="M32 41Q52 11 93 18Q71 27 47 31Z" fill="#65504a" opacity=".65"/>
-      <ellipse cx="59" cy="70" rx="20" ry="22" fill="#fff" stroke="#28333b" stroke-width="2"/>
-      <ellipse cx="99" cy="70" rx="20" ry="22" fill="#fff" stroke="#28333b" stroke-width="2"/>
-      <circle cx="65" cy="71" r="3.8" fill="#1b2932"/><circle cx="94" cy="71" r="3.8" fill="#1b2932"/>
-      <path d="M48 46Q58 41 72 47 M88 47Q102 40 113 47" fill="none" stroke="#44332e" stroke-width="3" stroke-linecap="round"/>
-      <path d="M78 81L76 88L82 90" fill="none" stroke="#bd846f" stroke-width="2"/>
-      <path d="M69 103Q79 109 91 103" fill="none" stroke="#6a4140" stroke-width="2.5" stroke-linecap="round"/>
-      <circle cx="29" cy="91" r="4.7" fill="#f2c94c" stroke="#9b7a28" stroke-width="1.5"/>
-      <circle cx="130" cy="91" r="4.7" fill="#f2c94c" stroke="#9b7a28" stroke-width="1.5"/>
-    </svg>
-    <svg class="be-pilot-portrait" data-be-art="noir" hidden viewBox="0 0 160 160" role="img" aria-label="原創寫實墨線人物，虛構高管">
-      <defs>
-        <linearGradient id="be-noir-skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0d7be"/><stop offset=".55" stop-color="#c6a08a"/><stop offset="1" stop-color="#83635a"/></linearGradient>
-        <linearGradient id="be-noir-coat" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#657584"/><stop offset="1" stop-color="#1c2935"/></linearGradient>
-      </defs>
-      <path d="M8 159V140Q15 112 51 103L74 98L97 101Q144 111 152 140V159Z" fill="url(#be-noir-coat)" stroke="#202931" stroke-width="3"/>
-      <path d="M62 100L80 130L97 100L87 91H72Z" fill="#f2e8de" stroke="#4c4445" stroke-width="2"/>
-      <path d="M80 117L74 127L81 156L88 127Z" fill="#88363b" stroke="#4b292e" stroke-width="2"/>
-      <path d="M32 113L65 102L80 157L48 144Z M127 113L96 102L80 157L114 144Z" fill="#364a59" stroke="#192b36" stroke-width="2"/>
-      <path d="M35 55Q38 18 77 14Q121 7 128 55Q128 86 113 109Q96 132 76 124Q53 119 43 96Q30 79 35 55Z" fill="url(#be-noir-skin)" stroke="#3b3434" stroke-width="2.5"/>
-      <path d="M36 60Q28 33 54 18Q89 -3 117 23Q129 35 128 67L119 54L111 38Q80 48 51 41L42 70Z" fill="#272e35" stroke="#171c25" stroke-width="3"/>
-      <path d="M41 42Q65 18 106 22" fill="none" stroke="#879098" stroke-width="2" opacity=".6"/>
-      <path d="M48 62Q63 53 73 61M87 61Q101 53 116 63" stroke="#333034" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <path d="M51 73Q62 67 73 74L67 78Q58 79 52 76ZM87 73Q101 66 113 73L108 77Q96 79 89 76Z" fill="#eae7de" stroke="#383638" stroke-width="1.5"/>
-      <circle cx="63" cy="73" r="3.5" fill="#212831"/><circle cx="99" cy="73" r="3.5" fill="#212831"/>
-      <path d="M80 75L75 92Q77 97 87 94" fill="none" stroke="#875a4f" stroke-width="2.4"/>
-      <path d="M62 106Q80 103 99 107M68 110Q81 113 94 109" stroke="#654743" stroke-width="2" fill="none"/>
-      <path d="M47 89L54 109L68 121M116 86L108 111L95 121" stroke="#655149" opacity=".5" fill="none"/>
-      <path d="M54 87L60 95M53 91L62 100M101 100L110 92M105 103L112 97" stroke="#574b45" opacity=".5" stroke-width="1"/>
-    </svg>
-    <div><span class="be-caption">VISUAL PILOT / 原創人物示意</span>
-      <h2>晶圓戰爭 · 企業指揮中心</h2>
-      <p>從一座晶圓廠到全球半導體版圖：接單、研發、擴廠、談判，在每一季做出選擇。</p>
-      <p class="be-caption" id="be-art-caption">BeOS 工作站 × 原創扁平剪紙人物 · 2026 視覺測試</p>
-      <div class="be-style-picker" role="group" aria-label="人物畫風切換">
-        <button type="button" data-be-style="cutout" aria-pressed="true">剪紙卡通</button>
-        <button type="button" data-be-style="noir" aria-pressed="false">寫實墨線</button>
-      </div>
+
+  <aside class="be-pilot" id="be-portrait-placeholder" aria-labelledby="be-portrait-title">
+    <div class="be-placeholder-icon" role="img" id="be-placeholder-image" aria-label="人物美術佔位圖">
+      <span class="be-placeholder-head"></span><span class="be-placeholder-shoulders"></span>
     </div>
-    <div class="be-status"><span>介面視覺測試</span><strong>● PREVIEW</strong><span>保留完整遊戲操作</span>
-      <span class="be-note">人物為虛構示意，不代表已實裝的高管名單。</span></div>
+    <div>
+      <span class="be-caption" id="be-pilot-caption">CHARACTER ART / RESERVED</span>
+      <h2 id="be-portrait-title">人物美術待定</h2>
+      <p id="be-portrait-note">角色素材將於美術驗收後整合，這裡只保留中性佔位。</p>
+    </div>
+    <div class="be-status"><strong id="be-portrait-status">待美術驗收</strong>
+      <span id="be-portrait-source">角色由 R-027 美術階段提供</span></div>
   </aside>
   <div class="be-dashboard-stats" id="be-dashboard-stats" aria-label="即時經營指標"></div>
   <div class="be-dashboard-panels">
@@ -813,7 +776,7 @@ body[data-motion="off"] .be-wafer *,body[data-motion="reduced"] .be-wafer *{anim
   </nav>
   </section>
   <div class="be-view-banner" id="be-view-banner" hidden><div><small>WORKSPACE / MODULE</small>
-    <h2 id="be-view-title">遊戲模組</h2><p id="be-view-description"></p></div><small>CHIPWAR / BeOS</small></div>
+    <h2 id="be-view-title">遊戲模組</h2><p id="be-view-description"></p></div><small>CHIPWAR WORKSTATION</small></div>
   <main class="grid be-grid" id="be-module-grid" hidden>
     <div class="col">
       <section class="win" data-be-view="fabs" hidden><h2>晶圓廠 <em id="fabsum"></em></h2><div class="body scroll" id="fabs"></div></section>
@@ -1372,20 +1335,6 @@ function beRenderDashboard() {
 window.addEventListener("popstate", () => beSwitchView(location.hash, false));
 window.addEventListener("hashchange", () => beSwitchView(location.hash, false));
 
-function beSetArtStyle(style) {
-  const next = style === "noir" ? "noir" : "cutout";
-  document.querySelectorAll(".be-pilot [data-be-art]").forEach(el => {
-    el.hidden = el.dataset.beArt !== next;
-  });
-  document.querySelectorAll(".be-pilot [data-be-style]").forEach(el => {
-    el.setAttribute("aria-pressed", String(el.dataset.beStyle === next));
-  });
-  $("be-art-caption").textContent = next === "noir"
-    ? "BeOS 工作站 × 原創寫實墨線人物 · 2026 視覺測試"
-    : "BeOS 工作站 × 原創扁平剪紙人物 · 2026 視覺測試";
-  try { localStorage.setItem("chipwar.preview.artStyle", next); } catch (_) {}
-}
-
 async function boot() {
   try {
     const py = await loadPyodide({ indexURL: window.PYODIDE_BASE });
@@ -1414,9 +1363,6 @@ async function boot() {
     $("boot").hidden = true; $("app").hidden = false;
     apply(res);
     beSwitchView(location.hash, false);
-    let preferredArt="cutout";
-    try { preferredArt=localStorage.getItem("chipwar.preview.artStyle") || "cutout"; } catch (_) {}
-    beSetArtStyle(preferredArt);
     if (saved && res.ok) toast("已載入自動存檔：" + res.state.date);
   } catch (err) {
     $("bootmsg").innerHTML = '<span class="bad">引擎載入失敗：' + esc(err.message || err) + "</span><br>請重新整理頁面再試一次。";
@@ -2328,11 +2274,6 @@ function showOverbook(i) {
 
 document.addEventListener("click", async ev => {
   const t = ev.target.closest("button"); if (!t || t.disabled) return;
-  if (t.dataset.beStyle !== undefined) {
-    beSetArtStyle(t.dataset.beStyle);
-    SFX.play("click");
-    return;
-  }
   if (t.dataset.beTarget !== undefined) {
     beSwitchView(t.dataset.beTarget);
     SFX.play("click");
