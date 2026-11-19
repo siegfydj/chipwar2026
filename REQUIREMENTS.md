@@ -47,3 +47,4 @@
 > 由 GitHub Actions 在 PR 合併後自動追加，供追蹤與日後審計；只記錄，不代表需求已完成。需求狀態與證據仍以上方各條為準。
 
 - 2026-11-18｜PR #81｜[Claude] ci: PR 合併後自動記錄到 REQUIREMENTS.md（標準 v2.2）｜需求: 無｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無
+- 2026-11-19｜PR #80｜[ChatGPT] docs: requirements inventory draft (2026-11-18)｜需求: R-001, R-025｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無
