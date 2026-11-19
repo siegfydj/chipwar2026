@@ -2,8 +2,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>晶圓戰爭 chipwar2026</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 /* Layout: KOEI-style framed windows on a silicon-grey desk; status bar on top, three working columns that stack on phones.
    Palette: lithography "yellow room" amber as the single accent, wafer blue-grey for frames. */
@@ -513,12 +511,277 @@ textarea { width: 100%; min-height: 120px; font: 11px var(--f-data); background:
 .cap-tech-row.met{border-color:var(--good)}.cap-tech-row.unmet{border-color:var(--warn)}.cap-tech-row span:last-child{font-weight:700;text-align:right}
 @media(max-width:560px){.cap-grid{grid-template-columns:1fr 1fr}.cap-tech-row{font-size:11px}}
 
+/* T14 VISUAL TEST — BeOS immutable shell + original paper-cut executive art.
+   Presentation-only: the engine, actions, saves, and gameplay data are untouched. */
+:root{
+  --bg:#e6ebf0;--panel:#eef0f2;--ink:#182733;--muted:#53616e;--good:#1d6a40;--warn:#8a5000;
+  --line:#8796a4;--title:#c6d0db;--title-ink:#17232d;
+  --accent:#f2c94c;--accent-ink:#1b242b;--chip:#d7dfe7;
+  --bar-strong:#192837;--overlay:rgba(12,25,40,.65);
+  --f-display:system-ui,"Noto Sans TC",sans-serif;
+  --f-body:system-ui,"Noto Sans TC",sans-serif;
+}
+:root[data-theme="dark"]{
+  --bg:#0f151c;--panel:#273644;--ink:#edf1f6;--muted:#bac6d0;--good:#7fd8a6;--bad:#ffa69d;
+  --line:#7f919e;--title:#536b7d;--title-ink:#f5f6f8;
+  --chip:#394d5d;--bar-strong:#f0f5f8;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f151c;--panel:#273644;--ink:#edf1f6;--muted:#bac6d0;--good:#7fd8a6;--bad:#ffa69d;
+  --line:#7f919e;--title:#536b7d;--title-ink:#f5f6f8;
+  --chip:#394d5d;--bar-strong:#f0f5f8;
+}}
+/* --bg stays the theme's inset colour (inputs, fab cards, save-code box); the workspace colour is set on body only. */
+body{background:#28394A;padding-top:calc(46px + env(safe-area-inset-top,0px));min-height:100vh}
+#app{max-width:1630px;margin:auto;position:relative}
+.be-deskbar{height:38px;position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:12;
+  display:flex;align-items:stretch;justify-content:space-between;
+  background:linear-gradient(#f7f9fc,#bac4d0);color:#1d2d3c;
+  border-bottom:2px solid #68798a;box-shadow:0 2px 5px rgba(0,0,0,.20);
+  font:700 13px/1.2 system-ui,sans-serif}
+.be-deskbar .be-logo{padding:0 15px;display:flex;align-items:center;gap:8px;
+  border-right:1px solid #8292a1;letter-spacing:.02em}
+.be-deskbar .be-logo::before{content:"";width:19px;height:19px;display:inline-block;
+  background:conic-gradient(#ec3e32 0 33%,#f7d543 33% 55%,#1979c4 55% 85%,#ec3e32 85%);
+  border:1px solid #223e56;border-radius:50%;transform:rotate(-22deg)}
+.be-deskbar .be-right{display:flex;align-items:center;gap:8px;padding:0 12px;
+  font:600 12px var(--f-data)}
+.be-deskbar .be-active{align-self:stretch;display:flex;align-items:center;
+  padding:0 15px;background:#f2c94c;border:1px solid #ab8b26;
+  border-top:0;border-bottom:0}
+.be-workspace{display:grid;grid-template-columns:100px minmax(0,1fr);gap:16px;
+  align-items:start}
+.be-launcher{position:sticky;top:56px;display:flex;flex-direction:column;gap:12px;
+  align-items:stretch;z-index:4;padding:4px 0}
+.be-launch{background:transparent!important;border:0!important;
+  display:flex;align-items:center;flex-direction:column;gap:5px;
+  color:#fff!important;text-shadow:0 2px 3px #082846;font:700 12px var(--f-body);
+  text-decoration:none;text-align:center;min-width:0;padding:6px 2px!important;
+  border-radius:5px}
+.be-launch:focus-visible{outline:3px solid #f2c94c}
+.be-launch:hover{background:rgba(255,255,255,.15)!important}
+.be-launch-icon{display:grid;place-items:center;width:48px;height:48px;
+  background:linear-gradient(#e9edf2,#aab8c7);border:2px solid #30465b;
+  box-shadow:2px 3px 0 #0d355f;color:#1d3e58;text-shadow:none;
+  border-radius:8px;font-size:27px;line-height:1}
+.be-main{min-width:0}
+.be-main .bar{position:sticky;top:calc(38px + env(safe-area-inset-top,0px));z-index:11;
+  --ink:#1C2730;--muted:#536170;--bar-strong:#1C2730;--title-ink:#1C2730;
+  --panel:#EEF0F2;--chip:#D7DFE7;--line:#8796A4;
+  border:2px solid #697a8b;border-top:4px solid #AEB7C1;border-radius:0 3px 4px 4px;
+  background:linear-gradient(#e3e8ee,#c8d2dd);color:#1e2a36;
+  margin-bottom:14px;padding:14px 14px;box-shadow:4px 6px 0 rgba(8,37,64,.25);
+  gap:9px 18px}
+.be-main .bar h1{color:#192c3c;font-family:var(--f-body);font-size:21px;letter-spacing:.02em}
+.be-main .bar h1 small{color:#52697e}
+.be-main .bar .date{color:#273d50;font-size:20px}
+.be-main .bar .kpi span{color:#475a69;opacity:1}
+.be-main .bar .kpi b{color:#1c3446}
+.be-main .bar button:not(.primary){background:linear-gradient(#fff,#d2dbe2);
+  color:#193045;border-color:#8b99a7;text-shadow:none}
+.be-main .bar button.primary{box-shadow:2px 2px 0 #8f752a;border:2px solid #8e782e}
+.be-main .win,.be-main .directory-panel{position:relative;border:2px solid #6c7c8b;
+  border-radius:0 4px 4px 4px;
+  box-shadow:3px 4px 0 rgba(7,38,69,.27);background:var(--panel)}
+.be-main .win>h2{position:relative;min-height:36px;background:linear-gradient(#d6dfe8,#bbc8d5);
+  color:#1e3040;border-bottom:1px solid #90a0ae;font-family:var(--f-body);
+  letter-spacing:0;font-size:14px;padding:7px 10px 6px 14px}
+.be-main .win>h2::before{content:"";position:absolute;top:-5px;left:-2px;
+  height:5px;width:112px;max-width:calc(100% - 6px);
+  background:#f2c94c;border:1px solid #a18a3e;border-bottom:0;
+  border-radius:3px 3px 0 0}
+.be-main .win>h2 em{color:#526476}
+.be-main .win>h2 button{background:linear-gradient(#fff,#d5dce3);color:#183345;
+  border-color:#8999a7;text-shadow:none}
+.be-main button:not(.be-launch){border-radius:2px;box-shadow:inset 1px 1px rgba(255,255,255,.4)}
+.be-main .pill{border-radius:2px}
+.be-main .meter,.be-main .meeting-track,.be-main .meeting-weight-track{border-radius:1px}
+.be-main .directory-card,.be-main .cap-overview,.be-main .meeting-member{border-radius:2px}
+.be-main .grid{gap:15px}.be-main .col{gap:15px}
+.be-main .dialog h2{background:linear-gradient(#d6dfe8,#afbfcd);color:#1d3141}
+.be-main .dialog{border:2px solid var(--accent)}
+.be-main .boot{color:var(--ink)}
+.be-pilot{margin-bottom:14px;display:grid;grid-template-columns:170px minmax(0,1fr) 180px;
+  align-items:center;gap:16px;background:linear-gradient(115deg,#e7ecf1,#c4d0db);
+  border:2px solid #647689;box-shadow:4px 5px 0 rgba(8,37,64,.24);
+  padding:12px 18px;color:#253744}
+.be-pilot-portrait{width:140px;height:145px;display:block;object-fit:contain;margin:auto;
+  filter:drop-shadow(2px 3px 0 rgba(21,38,55,.14))}
+.be-pilot h2{font:800 20px/1.2 var(--f-body);margin:0 0 5px}
+.be-pilot p{margin:4px 0;color:#354a5b;line-height:1.55}
+.be-pilot .be-caption{font-weight:700;color:#586a78;font-size:11px}
+.be-pilot .be-status{border-left:1px solid #93a3b1;padding-left:12px;font:700 12px/1.5 var(--f-body)}
+.be-pilot .be-status strong{display:block;font:900 15px var(--f-body);color:#196653}
+.be-pilot .be-note{color:#536576;font-size:11px;font-weight:500;margin-top:7px}
+.be-nav-label{display:none}
+@media(max-width:920px){.be-workspace{grid-template-columns:1fr;gap:8px}
+ .be-launcher{position:static;display:flex;flex-direction:row;justify-content:center;
+  flex-wrap:wrap;background:rgba(4,38,73,.29);padding:5px;gap:4px}
+ .be-launch{flex:0 1 90px;font-size:10px}.be-launch-icon{width:38px;height:38px;font-size:22px}
+ .be-pilot{grid-template-columns:120px 1fr}.be-pilot-portrait{width:105px;height:112px}
+ .be-pilot .be-status{grid-column:1/-1;border-left:0;border-top:1px solid #93a3b1;
+   display:flex;flex-wrap:wrap;gap:5px 16px;padding:8px 0 0}
+ .be-pilot .be-note{width:100%}}
+@media(max-width:520px){body{padding-top:calc(42px + env(safe-area-inset-top,0px));padding-left:8px;padding-right:8px}
+ .be-deskbar .be-logo{padding:0 8px}.be-deskbar .be-right{font-size:10px;padding:0 7px}
+ .be-deskbar .be-active{padding:0 7px}
+ .be-launch{flex:1 1 57px;min-width:57px}.be-launch-icon{width:32px;height:32px;font-size:18px}
+ .be-main .bar{padding:10px 9px;position:static;top:auto}.be-pilot{grid-template-columns:96px minmax(0,1fr);
+   gap:8px;padding:8px}.be-pilot-portrait{width:94px;height:105px}
+ .be-pilot h2{font-size:15px}.be-pilot p{font-size:11px}
+ .be-main .grid{gap:11px}.be-main .col{gap:11px}}
+
+
+/* V2 BeOS workspace navigation: preserve the existing game DOM and handlers. */
+.be-launcher .be-launch{width:100%;cursor:pointer;transition:background .2s,transform .18s}
+.be-launcher .be-launch.is-active{background:rgba(242,201,76,.23)!important;border:1px solid #ffe39c!important}
+.be-launcher .be-launch.is-active .be-launch-icon{background:linear-gradient(#ffe493,#d9b64d);border-color:#8b6d2a;color:#273746}
+.be-launcher .be-launch:hover{background:rgba(255,255,255,.13)!important}
+.be-main .be-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:0}
+.be-main .be-grid>.col{display:contents}
+.be-main .be-grid>.col>.win{min-width:0;margin:0}
+.be-main .be-grid>.col>.win:not([hidden]){animation:be-panel-appear .2s ease both}
+body[data-be-view="fabs"] .be-grid,body[data-be-view="reports"] .be-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+body[data-be-view="fabs"] .be-grid .win[data-be-view="fabs"]:first-child,body[data-be-view="orders"] .be-grid .win[data-be-view="orders"]{grid-column:1/-1}
+@keyframes be-panel-appear{from{opacity:.5;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.be-view-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 15px;
+  margin-bottom:15px;border:2px solid #778a9b;border-left:7px solid #f2c94c;
+  background:linear-gradient(#ecf1f6,#c4d0dc);box-shadow:3px 4px 0 rgba(14,46,75,.27);color:#23394d}
+.be-view-banner h2{margin:0;font:800 19px var(--f-body)}.be-view-banner p{margin:4px 0 0;font-size:12px;color:#536575}
+.be-view-banner small{font:700 10px var(--f-data);letter-spacing:.08em;color:#5c6d7d}
+.be-dashboard{display:grid;gap:15px}.be-dashboard .be-pilot{margin:0}
+.be-dashboard-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.be-stat{padding:13px 14px;min-width:0;color:#24394c;border:2px solid #8092a4;
+ background:linear-gradient(#f2f5f8,#d2dde7);box-shadow:3px 4px 0 rgba(7,32,61,.23)}
+.be-stat>span{font-size:12px;color:#526779}.be-stat>b{display:block;margin:6px 0;font:800 clamp(21px,2.2vw,33px)/1.2 var(--f-data);
+ letter-spacing:-.04em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.be-stat>small{font-size:11px;color:#526779}
+.be-stat-meter{height:6px;background:#c0cdd7;border:1px solid #9aabb9;margin-top:11px;overflow:hidden}
+.be-stat-meter i{height:100%;display:block;background:#248e80}
+.be-stat.be-risk .be-stat-meter i{background:#dc974b}
+.be-dashboard-panels{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:15px}
+.be-dashboard-card{min-width:0;border:2px solid #7a8c9e;background:#edf1f5;color:#233a4b;box-shadow:3px 4px 0 rgba(7,32,61,.22)}
+.be-dashboard-card>h3{margin:0;border-top:5px solid #f2c94c;border-bottom:1px solid #a4b2bf;
+ padding:9px 12px;background:linear-gradient(#d3dfe9,#b9c9d7);font:800 14px var(--f-body)}
+.be-dashboard-card>.body{padding:12px}.be-dashboard-card .chart{max-width:100%}
+.be-wafer{width:100%;height:auto;max-height:195px;background:#223c52;border:1px solid #7a91a6;display:block}
+.be-wafer-spin{transform-origin:140px 96px;animation:be-wafer-spin 16s linear infinite}
+.be-wafer-scan{animation:be-wafer-scan 3.5s ease-in-out infinite alternate}
+.be-wafer-led{animation:be-wafer-led 2s ease-in-out infinite}
+@keyframes be-wafer-spin{to{transform:rotate(360deg)}}
+@keyframes be-wafer-scan{from{transform:translateX(-42px)}to{transform:translateX(42px)}}
+@keyframes be-wafer-led{0%,100%{opacity:.35}50%{opacity:1}}
+.be-fab-caption{display:flex;flex-wrap:wrap;gap:6px 13px;margin-top:8px;font-size:12px;color:#4c6074}
+.be-fab-caption b{color:#193950}
+.be-shortcuts{display:flex;flex-wrap:wrap;gap:9px}
+.be-shortcuts button{border:2px solid #aa8a35;background:linear-gradient(#fff9df,#f2d46b);color:#23394e!important;
+ font-weight:800;padding:10px 13px;cursor:pointer;box-shadow:2px 3px 0 rgba(5,30,53,.24)}
+.be-shortcuts button:hover{background:#fff0b0}
+body[data-motion="off"] .be-wafer *,body[data-motion="reduced"] .be-wafer *{animation:none!important}
+@media(prefers-reduced-motion:reduce){.be-wafer *{animation:none!important}.be-main .be-grid .win{animation:none!important}}
+@media(max-width:940px){.be-dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .be-dashboard-panels{grid-template-columns:1fr}}
+@media(max-width:720px){body[data-be-view="fabs"] .be-grid,body[data-be-view="reports"] .be-grid{grid-template-columns:1fr}
+ .be-view-banner{padding:9px 12px}}
+@media(max-width:520px){.be-dashboard-stats{gap:9px}.be-stat{padding:9px}.be-stat>b{font-size:21px}
+ .be-launcher .be-launch{min-width:54px;flex:1 1 22%}.be-dashboard-panels{gap:11px}}
+
+
+.be-dashboard{--ink:#1C2730;--muted:#536170;--panel:#EEF0F2;--line:#8796A4;--chip:#D7DFE7;color:var(--ink)}
+.be-placeholder-icon{width:125px;height:134px;border:2px dashed #8192A1;background:#D4DDE5;
+  position:relative;overflow:hidden;display:block;margin:auto}
+.be-placeholder-head{position:absolute;top:25px;left:41px;width:42px;height:42px;border-radius:50%;background:#8497A9;border:2px solid #67798B}
+.be-placeholder-shoulders{position:absolute;top:73px;left:18px;width:87px;height:69px;border-radius:48% 48% 8px 8px;background:#8497A9;border:2px solid #67798B}
+.be-pilot .be-status strong{color:#264D68}
+@media(max-width:720px){.be-main .bar{position:static;top:auto}}
+
+/* R-026 tracker-like windowed overview and focus-only accent tabs. */
+.be-main .win>h2::before{background:#AEB7C1;border-color:#8594A3}
+.be-main .win.be-window-active>h2::before{background:#F2C94C;border-color:#9D8741}
+.be-dashboard .win>h2{--ink:#1C2730;--muted:#536170}
+.be-dashboard .be-pilot{margin:0;box-shadow:none;border:none;background:transparent}
+.be-dashboard .be-pilot .be-placeholder-icon{background:#d4dde5}
+.be-dashboard .be-dash-window{min-width:0;overflow:visible}
+.be-dashboard .be-dash-window>.body{padding:12px}
+.be-dashboard-stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 15px}
+.be-stat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:center;gap:5px;
+ padding:7px 5px;border:0;border-bottom:1px solid #AAB8C4;border-radius:0;background:transparent;box-shadow:none}
+.be-stat>span{font-size:12px;color:#435567}
+.be-stat>b{font:800 17px var(--f-data);margin:0;text-align:right}
+.be-stat>small{font-size:10px;color:#536170}
+.be-stat-meter{display:none}
+.be-dashboard-panels>.win{min-height:190px}
+.be-dashboard-panels .chart text{fill:#536170}
+.be-dashboard .be-shortcuts{display:block}
+.be-dashboard .be-shortcuts .be-shortcuts-body{display:flex;flex-wrap:wrap;gap:8px}
+.be-dashboard .be-shortcuts .be-shortcuts-body button{padding:8px 12px}
+.be-view-banner{border-left-color:#AEB7C1}
+.be-main .bar .gauges .g .lab,.be-main .bar .gauges .g .gbig{color:#1C2730}
+.be-main .bar .gauges .g .lab span{color:#435567;opacity:1}
+.be-main .bar .gauges .g .lab b{color:#1C2730}
+.be-main .bar .gauges .gbar{background:#D4DEE7;border-color:#91A4B6}
+.be-main .bar .gauges .gbar>i{background:#3C806B}
+.be-main .bar .gauges .g .pie{color:#24384A}
+.be-main .bar .gauges .g .up{color:#235D49}
+.be-main .bar .gauges .g .down{color:#943D39}
+.be-dashboard-card,.be-stat{color:#1C2730}
+@media(max-width:820px){.be-dashboard-stats{grid-template-columns:1fr}}
+@media(max-width:520px){.be-dashboard .be-pilot{grid-template-columns:78px minmax(0,1fr)}
+ .be-placeholder-icon{width:75px;height:88px}.be-placeholder-head{left:24px;top:13px;width:25px;height:25px}
+ .be-placeholder-shoulders{top:45px;left:9px;width:56px;height:49px}
+ .be-dashboard .be-pilot .be-status{grid-column:1/-1}
+ .be-dashboard-stats{grid-template-columns:1fr}
+ .be-stat{grid-template-columns:minmax(0,1fr) auto auto}.be-stat>b{font-size:15px}}
+/* R-026: supplementary 4.5:1 text contrasts on all light workstation surfaces. */
+.be-main .bar h1 small{color:#364656}
+.be-main .win>h2 em{color:#364656}
+/* R-026: the base theme fades these with opacity (.75/.8), which pulled the real contrast to 3.6–3.8:1. */
+.be-main .bar h1 small,.be-main .win>h2 em{opacity:1}
+.be-deskbar .be-sep{color:#364656}
+.be-view-banner p,.be-view-banner small{color:#364656}
+.be-pilot .be-caption,.be-pilot .be-note{color:#364656}
+.be-dashboard .be-fab-caption{color:#364656}
+.be-dashboard .be-stat>small{color:#364656}
+.be-main .bar .kpi span{color:#364656}
+.be-main .bar .kpi b{color:#1C2730}
+
+/* R-028: the layout selector controls presentation only, not game state. */
+.be-main .bar .be-layout-switch{display:inline-flex;align-items:stretch;gap:3px;
+  padding:3px;border:1px solid #8393A3;background:#B8C5D1;border-radius:3px;max-width:100%}
+.be-main .bar .be-layout-switch button{font:700 12px var(--f-body);
+  padding:6px 10px;min-height:36px;white-space:normal;line-height:1.25}
+.be-main .bar .be-layout-switch button[aria-pressed="true"]{
+  background:#F2C94C!important;border-color:#997D32!important;
+  color:#1C2730!important;box-shadow:inset 1px 1px #FFE8A0!important}
+.be-main .bar .be-layout-switch button:focus-visible{outline:3px solid #243F5B;outline-offset:1px}
+body[data-be-layout="all"] .be-main .be-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+body[data-be-layout="all"] .be-main .be-grid>.col{
+  display:flex;flex-direction:column;align-items:stretch;gap:15px;min-width:0}
+body[data-be-layout="all"] .be-main .be-grid>.col>.win{width:100%;min-width:0}
+body[data-be-layout="all"] .be-main .be-view-banner{margin-top:15px}
+@media(max-width:1100px){
+  body[data-be-layout="all"] .be-main .be-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body[data-be-layout="all"] .be-main .be-grid>.col.col3{grid-column:1/-1;display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+}
+@media(max-width:720px){
+  body[data-be-layout="all"] .be-main .be-grid{grid-template-columns:minmax(0,1fr)}
+  body[data-be-layout="all"] .be-main .be-grid>.col.col3{grid-column:auto;display:flex}
+}
+@media(max-width:520px){
+  .be-main .bar .acts{width:100%}
+  .be-main .bar .be-layout-switch{flex:1 1 100%;width:100%;justify-content:stretch}
+  .be-main .bar .be-layout-switch button{flex:1 1 50%;min-width:0}
+}
 /* T6 first-game tutorial: spotlight hole + step card; sits above modals and FX. */
 .tut-block { position: fixed; inset: 0; z-index: 10001; background: transparent }
 .tut-hole { position: fixed; z-index: 10002; pointer-events: none; border-radius: 6px;
   outline: 3px solid var(--accent); outline-offset: 2px; box-shadow: 0 0 0 200vmax var(--overlay);
   transition: top .25s ease, left .25s ease, width .25s ease, height .25s ease }
 body[data-motion="off"] .tut-hole, body[data-motion="reduced"] .tut-hole { transition: none }
+/* While the page scrolls the spotlight follows the target directly instead of easing behind it. */
+.tut-hole.tut-tracking { transition: none }
 .tut-card { position: fixed; z-index: 10003; width: min(380px, calc(100vw - 32px)); background: var(--panel); color: var(--ink);
   border: 3px double var(--accent); border-radius: 4px; box-shadow: 0 8px 28px rgba(0,0,0,.35) }
 .tut-card h2 { background: var(--title); color: var(--title-ink); font-size: 16px; padding: 6px 12px; display: flex; gap: 8px; align-items: baseline }
@@ -532,8 +795,10 @@ body[data-motion="off"] .tut-hole, body[data-motion="reduced"] .tut-hole { trans
 .tut-dots i { width: 8px; height: 8px; border-radius: 2px; background: var(--line) }
 .tut-dots i.on { background: var(--accent) }
 @media (max-width: 720px) { .tut-card { left: 16px !important; right: 16px; width: auto; top: auto !important; bottom: max(12px, env(safe-area-inset-bottom)) } }
+/* R-020 × R-026: tutorial stays above workstation modal/Deskbar in either layout. */
 </style>
 
+<div class="be-deskbar" role="banner"><span class="be-logo">CHIPWAR <span class="be-sep">/</span> WORKSTATION</span><span class="be-right"><span class="be-active" id="be-active-product">● 晶圓戰爭</span> <span>WORKSPACE 01</span></span></div>
 <div id="boot" class="boot">
   <h1>晶圓戰爭</h1>
   <p class="muted">1987–2030 晶圓代工經營模擬</p>
@@ -542,16 +807,31 @@ body[data-motion="off"] .tut-hole, body[data-motion="reduced"] .tut-hole { trans
 </div>
 
 <div id="app" hidden>
-  <header class="bar">
+  <div class="be-workspace">
+  <nav class="be-launcher" aria-label="遊戲功能切換">
+    <button type="button" class="be-launch" data-be-target="dashboard" aria-pressed="true"><span class="be-launch-icon" aria-hidden="true">▣</span><span data-be-nav-label="dashboard">總覽</span></button>
+    <button type="button" class="be-launch" data-be-target="fabs" aria-pressed="false"><span class="be-launch-icon" aria-hidden="true">▤</span><span data-be-nav-label="fabs">晶圓廠</span></button>
+    <button type="button" class="be-launch" data-be-target="orders" aria-pressed="false"><span class="be-launch-icon" aria-hidden="true">▦</span><span data-be-nav-label="orders">訂單</span></button>
+    <button type="button" class="be-launch" data-be-target="rd" aria-pressed="false"><span class="be-launch-icon" aria-hidden="true">⚙</span><span data-be-nav-label="rd">研發</span></button>
+    <button type="button" class="be-launch" data-be-target="finance" aria-pressed="false"><span class="be-launch-icon" aria-hidden="true">▥</span><span data-be-nav-label="finance">財務</span></button>
+    <button type="button" class="be-launch" data-be-target="directory" aria-pressed="false"><span class="be-launch-icon" aria-hidden="true">◎</span><span data-be-nav-label="directory">企業</span></button>
+    <button type="button" class="be-launch" data-be-target="reports" aria-pressed="false"><span class="be-launch-icon" aria-hidden="true">▤</span><span data-be-nav-label="reports">報告</span></button>
+  </nav>
+  <div class="be-main">
+  <header class="bar" id="be-home">
     <h1>晶圓戰爭<small>CHIPWAR 2026</small></h1>
     <div class="date num" id="date"></div>
     <div class="gauges" id="kpis"></div>
     <div class="acts">
+      <div class="be-layout-switch" role="group" id="be-layout-switch" aria-label="介面顯示模式">
+        <button type="button" data-be-layout="all" aria-pressed="false" id="be-layout-all">▤ 單頁全覽</button>
+        <button type="button" data-be-layout="workstation" aria-pressed="true" id="be-layout-workstation">▣ 工作站分頁</button>
+      </div>
       <button class="primary" id="btn-next">下一季 ▶</button>
       <button id="btn-mute" aria-label="音效開關">🔊</button>
       <button id="btn-motion" aria-label="動畫設定" title="動畫：開">動畫：開</button>
       <button id="btn-lang" aria-label="切換事件語言">EN</button>
-      <button id="btn-tutorial" aria-label="新手教學">教學</button>
+      <button type="button" id="btn-tutorial" aria-label="新手教學">教學</button>
       <button id="btn-save">存檔</button>
       <button id="btn-load">讀檔</button>
       <button id="btn-new">新遊戲</button>
@@ -564,25 +844,76 @@ body[data-motion="off"] .tut-hole, body[data-motion="reduced"] .tut-hole { trans
     <span id="event-recovery-name"></span>
     <button id="btn-resume-event" type="button">重新開啟事件</button>
   </div>
-  <main class="grid">
+  <section class="be-dashboard" id="be-dashboard" aria-label="經營儀表板">
+
+  <section class="win be-dash-window" data-be-window="portrait">
+    <h2 id="be-portrait-window-title">人物與情報</h2>
+    <div class="body">
+  <aside class="be-pilot" id="be-portrait-placeholder" aria-labelledby="be-portrait-title">
+    <div class="be-placeholder-icon" role="img" id="be-placeholder-image" aria-label="人物美術佔位圖">
+      <span class="be-placeholder-head"></span><span class="be-placeholder-shoulders"></span>
+    </div>
+    <div>
+      <span class="be-caption" id="be-pilot-caption">CHARACTER ART / RESERVED</span>
+      <h2 id="be-portrait-title">人物美術待定</h2>
+      <p id="be-portrait-note">角色素材將於美術驗收後整合，這裡只保留中性佔位。</p>
+    </div>
+    <div class="be-status"><strong id="be-portrait-status">待美術驗收</strong>
+      <span id="be-portrait-source">角色由 R-027 美術階段提供</span></div>
+  </aside></div></section>
+  <section class="win be-dash-window" data-be-window="metrics" aria-labelledby="be-metrics-title">
+    <h2 id="be-metrics-title">營運指標</h2>
+    <div class="body"><div id="be-dashboard-stats" class="be-dashboard-stats" aria-label="即時經營指標"></div></div>
+  </section>
+  <div class="be-dashboard-panels">
+    <section class="win be-dash-window" data-be-window="performance"><h2 id="be-performance-title">經營績效</h2><div class="body" id="be-dashboard-chart"></div></section>
+    <section class="win be-dash-window" data-be-window="process"><h2 id="be-process-title">晶圓製程監控</h2><div class="body">
+      <svg viewBox="0 0 280 190" class="be-wafer" role="img" aria-label="原創晶圓曝光示意動畫">
+        <defs><radialGradient id="be-wg"><stop stop-color="#96d4c4"/><stop offset=".75" stop-color="#388c8f"/><stop offset="1" stop-color="#1b5679"/></radialGradient>
+          <pattern id="be-dies" width="19" height="19" patternUnits="userSpaceOnUse"><path d="M19 0H0V19" stroke="#d0e7df" stroke-opacity=".54" fill="none"/></pattern></defs>
+        <g class="be-wafer-spin"><circle cx="140" cy="96" r="77" fill="url(#be-wg)" stroke="#daefec" stroke-width="2"/>
+          <circle cx="140" cy="96" r="72" fill="url(#be-dies)"/>
+          <circle cx="140" cy="96" r="73" fill="none" stroke="#b9d5d7"/>
+          <path d="M127 173H153L149 181H131Z" fill="#243d53"/></g>
+        <g class="be-wafer-scan"><path d="M140 13V178" stroke="#ffe8af" stroke-width="2" stroke-dasharray="8 6"/>
+          <rect x="132" y="13" width="16" height="165" fill="#f2c94c" opacity=".1"/></g>
+        <circle class="be-wafer-led" cx="242" cy="27" r="6" fill="#f2c94c"/>
+        <text x="8" y="185" fill="#e9f2f5" font-size="9" font-family="monospace">WAFER / PRODUCTION MONITOR</text>
+      </svg>
+      <div class="be-fab-caption" id="be-fab-caption"></div>
+    </div></section>
+  </div>
+  <nav class="win be-shortcuts be-dash-window" data-be-window="quick" aria-label="快速操作">
+    <h2 id="be-shortcut-title">快捷操作</h2>
+    <div class="body be-shortcuts-body">
+    <button type="button" data-be-target="orders">▦ 接單</button>
+    <button type="button" data-be-target="rd">⚙ 研發</button>
+    <button type="button" data-be-target="fabs">▤ 擴廠</button>
+    <button type="button" data-be-target="finance">▥ 財務</button>
+    </div>
+  </nav>
+  </section>
+  <div class="be-view-banner" id="be-view-banner" hidden><div><small>WORKSPACE / MODULE</small>
+    <h2 id="be-view-title">遊戲模組</h2><p id="be-view-description"></p></div><small>CHIPWAR WORKSTATION</small></div>
+  <main class="grid be-grid" id="be-module-grid" hidden>
     <div class="col">
-      <section class="win"><h2>晶圓廠 <em id="fabsum"></em></h2><div class="body scroll" id="fabs"></div></section>
-      <section class="win"><h2>各製程產能 <em>已承諾 / 可接單</em></h2><div class="body scroll" id="nodes"></div></section>
-      <section class="win"><h2>製程競賽 <em>越右越先進</em></h2><div class="body" id="rivals"></div></section>
+      <section class="win" data-be-view="fabs" hidden><h2>晶圓廠 <em id="fabsum"></em></h2><div class="body scroll" id="fabs"></div></section>
+      <section class="win" data-be-view="fabs" hidden><h2>各製程產能 <em>已承諾 / 可接單</em></h2><div class="body scroll" id="nodes"></div></section>
+      <section class="win" data-be-view="fabs" hidden><h2>製程競賽 <em>越右越先進</em></h2><div class="body" id="rivals"></div></section>
     </div>
     <div class="col">
-      <section class="win"><h2>本季訂單 <button id="btn-acceptall">接受所有可交付訂單</button></h2><div class="body" id="offers"></div></section>
-      <section class="win"><h2>研發 <button id="btn-tree">科技樹</button></h2><div class="body" id="rd"></div></section>
-      <section class="win"><h2>建廠</h2><div class="body" id="build"></div></section>
-      <section class="win"><h2>財務</h2><div class="body" id="finance"></div></section>
+      <section class="win" data-be-view="orders" hidden><h2>本季訂單 <button id="btn-acceptall">接受所有可交付訂單</button></h2><div class="body" id="offers"></div></section>
+      <section class="win" data-be-view="rd" hidden><h2>研發 <button id="btn-tree">科技樹</button></h2><div class="body" id="rd"></div></section>
+      <section class="win" data-be-view="fabs" hidden><h2>建廠</h2><div class="body" id="build"></div></section>
+      <section class="win" data-be-view="finance" hidden><h2>財務</h2><div class="body" id="finance"></div></section>
     </div>
     <div class="col col3">
-      <section class="win"><h2>上季成績 <em>億元</em></h2><div class="body" id="report"></div></section>
-      <section class="win"><h2>經營走勢 <em>億元</em></h2><div class="body" id="charts"></div></section>
-      <section class="win"><h2>訊息</h2><div class="body"><div class="log" id="log"></div></div></section>
+      <section class="win" data-be-view="reports" hidden><h2>上季成績 <em>億元</em></h2><div class="body" id="report"></div></section>
+      <section class="win" data-be-view="reports" hidden><h2>經營走勢 <em>億元</em></h2><div class="body" id="charts"></div></section>
+      <section class="win" data-be-view="reports" hidden><h2>訊息</h2><div class="body"><div class="log" id="log"></div></div></section>
     </div>
   </main>
-  <section class="win directory-panel" aria-labelledby="directory-title">
+  <section class="win directory-panel" data-be-view="directory" hidden aria-labelledby="directory-title">
     <h2><span id="directory-title">企業名錄</span><em id="directory-count"></em></h2>
     <div class="body">
       <div class="directory-toolbar" role="group" aria-label="Company directory filters">
@@ -595,6 +926,8 @@ body[data-motion="off"] .tut-hole, body[data-motion="reduced"] .tut-hole { trans
       <div class="directory-grid" id="directory-list" aria-live="polite"></div>
     </div>
   </section>
+  </div><!-- /be-main -->
+  </div><!-- /be-workspace -->
 </div>
 
 <div id="meeting-screen" class="meeting-screen" hidden aria-modal="true" role="dialog" aria-labelledby="meeting-title"></div>
@@ -622,12 +955,62 @@ function localizeStatic() {
   const headings = document.querySelectorAll(".grid .win > h2");
   const labels = S.lang === "en" ? ["Fabs", "Capacity by Process", "Technology Race", "Quarterly Orders", "R&D", "Fab Construction", "Finance", "Last Quarter", "Business Trends", "News"] : ["晶圓廠", "各製程產能", "製程競賽", "本季訂單", "研發", "建廠", "財務", "上季成績", "經營走勢", "訊息"];
   headings.forEach((h, i) => { if (labels[i]) h.childNodes[0].textContent = labels[i] + " "; });
-  const ids = { "btn-next": ["下一季 ▶", "Next Quarter ▶"], "btn-motion": ["動畫：開", "Motion: On"], "btn-acceptall": ["接受所有可交付訂單", "Accept All Deliverable Orders"], "btn-tree": ["科技樹", "Technology Tree"], "btn-tutorial": ["教學", "Tutorial"], "btn-save": ["存檔", "Save"], "btn-load": ["讀檔", "Load"], "btn-new": ["新遊戲", "New Game"], "btn-resume-event": ["重新開啟事件", "Reopen pending event"] };
+  const ids = { "btn-next": ["下一季 ▶", "Next Quarter ▶"], "btn-motion": ["動畫：開", "Motion: On"], "btn-acceptall": ["接受所有可交付訂單", "Accept All Deliverable Orders"], "btn-tree": ["科技樹", "Technology Tree"], "btn-save": ["存檔", "Save"], "btn-load": ["讀檔", "Load"], "btn-new": ["新遊戲", "New Game"], "btn-tutorial": ["教學", "Tutorial"], "btn-resume-event": ["重新開啟事件", "Reopen pending event"] };
   Object.entries(ids).forEach(([id, pair]) => { const el = $(id); if (el) el.textContent = S.lang === "en" ? pair[1] : pair[0]; });
   const ems = document.querySelectorAll(".grid .win > h2 em");
   if (ems[1]) ems[1].textContent = T("已承諾 / 可接單", "Committed / Available");
   if (ems[2]) ems[2].textContent = T("越右越先進", "More advanced → right");
   if (ems[3] || ems[4]) { if (ems[3]) ems[3].textContent = T("億元", "NT$100M"); if (ems[4]) ems[4].textContent = T("億元", "NT$100M"); }
+  document.querySelectorAll("[data-be-nav-label]").forEach(el => {
+    const labels = BE_VIEW_LABELS[el.dataset.beNavLabel];
+    if (labels) el.textContent = T(labels[0], labels[1]);
+  });
+  if (BE_VIEW_LABELS[BE_VIEW]) {
+    const labels=BE_VIEW_LABELS[BE_VIEW];
+    $("be-view-title").textContent=T(labels[0],labels[1]);
+    $("be-view-description").textContent=T(labels[2],labels[3]);
+  }
+  const locale = (id, zh, en) => { const el=$(id); if(el) el.textContent=T(zh,en); };
+  const aria = (id, zh, en) => { const el=$(id); if(el) el.setAttribute("aria-label",T(zh,en)); };
+  locale("be-active-product","● 晶圓戰爭","● Chipwar2026");
+  locale("be-pilot-caption","人物美術 / 預留位置","CHARACTER ART / RESERVED");
+  const deskWorkspace=document.querySelector(".be-deskbar .be-right > span:last-child");
+  if(deskWorkspace)deskWorkspace.textContent=T("工作區 01","WORKSPACE 01");
+  const wafer=document.querySelector(".be-wafer");
+  if(wafer)wafer.setAttribute("aria-label",T("原創晶圓與曝光掃描示意動畫","Original wafer and exposure scan animation"));
+
+  aria("be-active-product","目前工作區：晶圓戰爭","Current workspace: Chipwar2026");
+  document.querySelector(".be-launcher").setAttribute("aria-label",T("遊戲功能切換","Game module navigation"));
+  aria("be-dashboard","經營儀表板","Business overview");
+  aria("be-dashboard-stats","即時經營指標","Live business metrics");
+  aria("be-placeholder-image","人物美術佔位圖","Character art placeholder");
+  locale("be-portrait-window-title","人物與情報","Character & Intel");
+  locale("be-portrait-title","人物美術待定","Character art pending");
+  locale("be-portrait-note","角色素材將於美術驗收後整合，這裡只保留中性佔位。","Approved character artwork will be added after art review. This is a neutral placeholder.");
+  locale("be-portrait-status","待美術驗收","Art approval pending");
+  locale("be-portrait-source","角色由 R-027 美術階段提供","Characters belong to the R-027 art workstream");
+  locale("be-metrics-title","營運指標","Operating metrics");
+  locale("be-performance-title","經營績效","Business performance");
+  locale("be-process-title","晶圓製程監控","Wafer process monitor");
+  locale("be-shortcut-title","快捷操作","Quick actions");
+  document.querySelectorAll(".be-shortcuts [data-be-target]").forEach(el => {
+    const words={orders:["▦ 接單","▦ Orders"],rd:["⚙ 研發","⚙ R&D"],
+      fabs:["▤ 擴廠","▤ Construction"],finance:["▥ 財務","▥ Finance"]};
+    const pair=words[el.dataset.beTarget];if(pair)el.textContent=T(...pair);
+  });
+  document.querySelector(".be-shortcuts").setAttribute("aria-label",T("快速操作","Quick actions"));
+  document.querySelectorAll(".be-launcher .be-launch").forEach(el=>{
+    const labels=BE_VIEW_LABELS[el.dataset.beTarget];
+    if(labels)el.setAttribute("aria-label",T("切換到"+labels[0],"Open "+labels[1]));
+  });
+  aria("btn-mute","切換音效","Toggle sound");
+  aria("btn-motion","動畫設定","Motion settings");
+  aria("btn-tutorial","開啟新手教學","Open tutorial");
+  aria("be-layout-switch","介面顯示模式","Interface layout");
+  locale("be-layout-all","▤ 單頁全覽","▤ All-in-One");
+  locale("be-layout-workstation","▣ 工作站分頁","▣ Workstation Tabs");
+  aria("be-layout-all","切換成單頁全覽操作模式","Switch to all-in-one interface");
+  aria("be-layout-workstation","切換成工作站分頁操作模式","Switch to workstation tabs");
   $("btn-lang").setAttribute("aria-label", T("切換語言", "Switch language"));
 }
 
@@ -1047,6 +1430,148 @@ function feedback(kind, res, prev, capture) {
 }
 function toast(msg, bad) { const t = $("toast"); t.textContent = msg || ""; t.className = "toast " + (bad ? "bad" : "good"); }
 
+
+/* Active window focus is per module and uses the same focus color as the workstation. */
+function beActivateWindow(win) {
+  if (!win || win.hidden || !win.classList.contains("win")) return;
+  document.querySelectorAll(".be-main .win.be-window-active").forEach(el =>
+    el.classList.remove("be-window-active"));
+  win.classList.add("be-window-active");
+}
+function beDefaultWindow(view) {
+  const group = view === "dashboard" ? $("be-dashboard") :
+    view === "directory" ? document.querySelector(".be-main > .directory-panel") : $("be-module-grid");
+  if (!group) return;
+  const first = view === "directory" ? group : [...group.querySelectorAll(".win")].find(el => !el.hidden);
+  if (first && !first.hidden) beActivateWindow(first);
+}
+document.addEventListener("pointerdown", e => {
+  const win = e.target.closest(".be-main .win");
+  if (win && !win.hidden) beActivateWindow(win);
+});
+document.addEventListener("focusin", e => {
+  const win = e.target.closest(".be-main .win");
+  if (win && !win.hidden) beActivateWindow(win);
+});
+
+/* V2 functional workstation router. All original controls remain mounted. */
+const BE_VIEW_LABELS = {"dashboard":["總覽","Overview","經營指標、製程監控與財務趨勢","Key metrics, process monitor and financial trends"],"fabs":["晶圓廠與產能","Fabs & Capacity","查看工廠、製程競賽、產能與擴建","Review fabs, process competition, capacity and construction"],"orders":["本季訂單","Orders","處理報價、合約與交付風險","Manage offers, contracts and delivery risks"],"rd":["研發中心","Research & Development","投資製程與科技樹","Invest in new process technology"],"finance":["財務中心","Finance","借款、公司債、上市與股權融資","Bank loans, bonds and equity financing"],"directory":["企業情報","Company Directory","檢視競爭對手與產業夥伴","Explore rivals and industry partners"],"reports":["經營報告","Reports","查看季度損益、走勢及訊息","Quarterly performance, trends and messages"]};
+const BE_LAYOUT_KEY = "chipwar.ui.layout.v1";
+function beReadLayout() {
+  try { return localStorage.getItem(BE_LAYOUT_KEY) === "all" ? "all" : "workstation"; }
+  catch (_) { return "workstation"; }
+}
+let BE_LAYOUT = beReadLayout();
+let BE_VIEW = "dashboard";
+function beSetLayout(mode, persist = true) {
+  BE_LAYOUT = mode === "all" ? "all" : "workstation";
+  document.body.dataset.beLayout = BE_LAYOUT;
+  document.querySelectorAll("#be-layout-switch [data-be-layout]").forEach(button => {
+    button.setAttribute("aria-pressed", String(button.dataset.beLayout === BE_LAYOUT));
+  });
+  // Change visibility only. All real form elements and event listeners stay mounted.
+  beSwitchView(BE_VIEW, false);
+  if (persist) {
+    try { localStorage.setItem(BE_LAYOUT_KEY, BE_LAYOUT); } catch (_) { /* storage unavailable */ }
+  }
+}
+/* Compatibility hook for R-020: reveal the actual tutorial target in workstation mode.
+   The T6 tutorial may call this before measuring its spotlight. */
+function beRevealTutorialTarget(el) {
+  if (!el || BE_LAYOUT === "all") return;
+  const panel = el.closest("[data-be-view]");
+  if (panel) beSwitchView(panel.dataset.beView, false);
+  else if (el.closest("#be-dashboard")) beSwitchView("dashboard", false);
+}
+function beNormalizeView(target) {
+  const val = String(target || "").replace(/^#/, "").toLowerCase();
+  const aliases = {"be-home":"dashboard", "home":"dashboard", "offers":"orders",
+    "report":"reports", "charts":"reports", "directory-list":"directory",
+    "build":"fabs", "nodes":"fabs", "rivals":"fabs"};
+  const view = aliases[val] || val;
+  return Object.prototype.hasOwnProperty.call(BE_VIEW_LABELS, view) ? view : "dashboard";
+}
+/* Bottom edge (px from the viewport top) of the chrome that stays on screen while scrolling:
+   the fixed Deskbar and, on desktop, the sticky status bar once it is stuck. */
+function beTopChrome() {
+  const desk = document.querySelector(".be-deskbar");
+  let bottom = desk ? desk.getBoundingClientRect().bottom : 0;
+  const bar = document.querySelector(".be-main > .bar");
+  if (bar && getComputedStyle(bar).position === "sticky") {
+    bottom = Math.max(bottom, (parseFloat(getComputedStyle(bar).top) || 0) + bar.offsetHeight);
+  }
+  return Math.ceil(bottom);
+}
+function beSwitchView(target, updateUrl = true) {
+  const view = beNormalizeView(target);
+  const all = BE_LAYOUT === "all";
+  BE_VIEW = view;
+  document.body.dataset.beView = view;
+  $("be-dashboard").hidden = !all && view !== "dashboard";
+  $("be-view-banner").hidden = !all && view === "dashboard";
+  $("be-module-grid").hidden = !all && (view === "dashboard" || view === "directory");
+  const directory = document.querySelector(".be-main > .directory-panel");
+  if (directory) directory.hidden = !all && view !== "directory";
+  document.querySelectorAll(".be-grid .win[data-be-view]").forEach(el => {
+    el.hidden = !all && el.dataset.beView !== view;
+  });
+  document.querySelectorAll(".be-launcher [data-be-target]").forEach(el => {
+    const active = el.dataset.beTarget === view;
+    el.classList.toggle("is-active", active);
+    el.setAttribute("aria-pressed", String(active));
+  });
+  if (!all) beDefaultWindow(view);
+  if (S) {
+    const label = all
+      ? ["全部操作","All Commands","所有現有遊戲指令在同一頁中可直接操作","Every game control is available on this page"]
+      : BE_VIEW_LABELS[view];
+    $("be-view-title").textContent = T(label[0], label[1]);
+    $("be-view-description").textContent = T(label[2], label[3]);
+  }
+  if (updateUrl && location.hash !== "#" + view) history.pushState({beView:view}, "", "#" + view);
+  if (updateUrl) {
+    if (all) {
+      const targets = {dashboard:"be-dashboard",fabs:"fabs",orders:"offers",rd:"rd",
+        finance:"finance",directory:"directory-list",reports:"report"};
+      const node = $(targets[view]);
+      const section = node && (node.closest(".win") || node);
+      if (section) {
+        beActivateWindow(section);
+        // Land below the fixed Deskbar and the sticky status bar, not underneath them.
+        const y = section.getBoundingClientRect().top + window.scrollY - beTopChrome() - 8;
+        window.scrollTo({top: Math.max(0, y), behavior: "auto"});
+      }
+    } else window.scrollTo({top:0,behavior:"instant"});
+  }
+}
+function beRenderDashboard() {
+  if (!S) return;
+  const c = S.company, fabs = S.fabs || [], active = fabs.filter(f => f.operational);
+  const stats = [
+    [T("可用現金", "Available Cash"), fmt(c.cash, 0), T("億元","NT$100M"),
+      Math.min(100, Math.max(0, c.cash / Math.max(1,S.build.cost) * 100)), false],
+    [T("負債", "Debt"), fmt(c.debt, 0), T("億元","NT$100M"),
+      Math.min(100, Math.max(0, c.debt / Math.max(1,c.debt + S.finance.bank_available) * 100)), c.debt > c.cash],
+    [T("量產工廠", "Active Fabs"), String(active.length), "/" + fabs.length,
+      Math.min(100, active.length / Math.max(1,fabs.length) * 100), false],
+    [T("客戶信任", "Customer Trust"), fmt(c.trust, 0), "/ 100",
+      Math.min(100, Math.max(0,c.trust)), c.trust < 40]
+  ];
+  $("be-dashboard-stats").innerHTML = stats.map(([label,val,unit,ratio,risk]) =>
+    '<article class="be-stat ' + (risk ? 'be-risk' : '') +
+    '"><span>'+esc(label)+'</span><b>'+esc(val)+'</b><small>'+esc(unit)+
+    '</small><div class="be-stat-meter"><i style="width:'+ratio.toFixed(1)+'%"></i></div></article>').join("");
+  $("be-dashboard-chart").innerHTML = charts(S.history || []);
+  const meanYield = active.length ? active.reduce((sum,f) => sum+(f.yield||0),0)/active.length : null;
+  $("be-fab-caption").innerHTML =
+    '<span>'+T('先進製程','Leading node')+' <b>'+esc(c.best_node)+'</b></span>' +
+    '<span>'+T('平均良率','Average yield')+' <b>'+(meanYield===null?'—':pct(meanYield))+'</b></span>' +
+    '<span>'+T('建廠中','Building')+' <b>'+(fabs.length-active.length)+'</b></span>' +
+    '<span>'+T('活躍合約','Active contracts')+' <b>'+(S.contracts||[]).length+'</b></span>';
+}
+window.addEventListener("popstate", () => beSwitchView(location.hash, false));
+window.addEventListener("hashchange", () => beSwitchView(location.hash, false));
+
 async function boot() {
   try {
     const py = await loadPyodide({ indexURL: window.PYODIDE_BASE });
@@ -1073,6 +1598,11 @@ async function boot() {
     let res = saved ? call("load_json", saved) : null;
     if (!res || !res.ok) res = call("new_game", null, "zh");
     $("boot").hidden = true; $("app").hidden = false;
+    // Establish the saved layout before render()/TUTORIAL.sync() runs, so the
+    // first spotlight uses a visible target even when all-in-one was saved.
+    beSetLayout(BE_LAYOUT, false);
+    // Select route before apply() triggers the first-game tutorial.
+    beSwitchView(location.hash, false);
     apply(res);
     if (saved && res.ok) toast("已載入自動存檔：" + res.state.date);
   } catch (err) {
@@ -1287,6 +1817,7 @@ function render() {
     : `<p class="muted">${T("按「下一季」結算後，這裡會顯示損益。", "Quarterly results will appear here after you advance the turn.")}</p>`;
 
   $("charts").innerHTML = charts(S.history);
+  beRenderDashboard();
   $("log").innerHTML = S.messages.slice().reverse().map(m => `<div>${esc(m)}</div>`).join("");
 
   if (S.game_over) showGameOver();
@@ -2106,6 +2637,7 @@ const TUTORIAL = (() => {
     }
   ];
   let i = 0, active = false, triedAuto = false, seenMem = false;
+  let returnView = "dashboard", returnLayout = "workstation", returnFocus = null;
   const L = pair => (S && S.lang === "en" ? pair[1] : pair[0]);
   function seen() { try { return localStorage.getItem(KEY) === "1" || seenMem; } catch (e) { return seenMem; } }
   function markSeen() { seenMem = true; try { localStorage.setItem(KEY, "1"); } catch (e) { /* storage unavailable */ } }
@@ -2133,6 +2665,10 @@ const TUTORIAL = (() => {
   function show() {
     if ($("dialog").dataset.kind === "event") $("modal").hidden = true; // held until the tutorial closes
     const s = STEPS[i], last = i === STEPS.length - 1, card = $("tut-card");
+    // P1-2: reveal the original game window before taking spotlight measurements.
+    // In all-in-one mode every target remains mounted and visible.
+    const rawTarget = document.querySelector(s.sel);
+    if (rawTarget) beRevealTutorialTarget(rawTarget);
     card.innerHTML = `<h2><span id="tut-title">${esc(L(s.title))}</span><small>${i + 1} / ${STEPS.length}</small></h2>
       <div class="tut-body"><p>${esc(L(s.text))}</p>${s.note ? `<p class="tut-note">${esc(L(s.note))}</p>` : ""}
       <div class="tut-dots" aria-hidden="true">${STEPS.map((_, k) => `<i class="${k === i ? "on" : ""}"></i>`).join("")}</div>
@@ -2142,8 +2678,13 @@ const TUTORIAL = (() => {
     const el = target();
     if (el) {
       const r = el.getBoundingClientRect(), behavior = FX.effectiveMode === "on" ? "smooth" : "auto";
-      // Phones: park the target near the top, above the docked card. Desktop: centre it (header is sticky).
-      const top = window.innerWidth <= 720 ? r.top + scrollY - 16 : r.top + scrollY - Math.max(16, (window.innerHeight - r.height) / 2);
+      // Keep targets out from under the fixed Deskbar / sticky status bar (beTopChrome).
+      // Status-bar targets: go to the page top. Phones: park just below the chrome, above the docked card.
+      // Desktop: centre the target in the uncovered part of the viewport.
+      const chrome = beTopChrome() + 8;
+      const top = el.closest(".be-main > .bar") ? 0
+        : window.innerWidth <= 720 ? r.top + scrollY - chrome
+        : r.top + scrollY - (chrome + Math.max(0, (window.innerHeight - chrome - r.height) / 2));
       window.scrollTo({ top: Math.max(0, top), behavior });
     }
     place(); setTimeout(place, 350); setTimeout(place, 900);
@@ -2152,11 +2693,22 @@ const TUTORIAL = (() => {
   }
   function start(at = 0) {
     if (!S) return;
+    if (!active) {
+      returnView = BE_VIEW;
+      returnLayout = BE_LAYOUT;
+      returnFocus = document.activeElement;
+    }
     i = Math.max(0, Math.min(at, STEPS.length - 1)); active = true;
     $("tutorial").hidden = false; show();
   }
   function stop(finished) {
     active = false; $("tutorial").hidden = true; markSeen();
+    // Restore the view/layout the player used when the tutorial opened.
+    if (BE_LAYOUT !== returnLayout) beSetLayout(returnLayout, false);
+    beSwitchView(returnView, false);
+    if (returnFocus && typeof returnFocus.focus === "function") {
+      try { returnFocus.focus({ preventScroll: true }); } catch (_) { /* detached control */ }
+    }
     if (finished) { SFX.play("unlock", 60); toast(T("教學完成，隨時可按「教學」重看。", "Tutorial complete. Press Tutorial any time to replay it.")); }
     else toast(T("已跳過教學，可按「教學」重看。", "Tutorial skipped. Press Tutorial to replay it."));
     // Anything the tutorial held back (an event window) gets its turn now.
@@ -2188,12 +2740,29 @@ const TUTORIAL = (() => {
     else if (ev.key === "ArrowLeft" && i > 0) { i--; show(); }
   }, true);
   window.addEventListener("resize", place);
-  window.addEventListener("scroll", place, { passive: true });
+  // Track the target frame by frame while scrolling (no easing lag on long single-page scrolls).
+  let trackTimer = 0;
+  window.addEventListener("scroll", () => {
+    if (!active) return;
+    const hole = $("tut-hole"); hole.classList.add("tut-tracking");
+    clearTimeout(trackTimer); trackTimer = setTimeout(() => hole.classList.remove("tut-tracking"), 150);
+    place();
+  }, { passive: true });
   return { start, sync, get active() { return active; } };
 })();
 
 document.addEventListener("click", async ev => {
   const t = ev.target.closest("button"); if (!t || t.disabled) return;
+  if (t.dataset.beLayout !== undefined) {
+    beSetLayout(t.dataset.beLayout);
+    SFX.play("click");
+    return;
+  }
+  if (t.dataset.beTarget !== undefined) {
+    beSwitchView(t.dataset.beTarget);
+    SFX.play("click");
+    return;
+  }
   if (t.dataset.directoryFilter !== undefined) {
     DIRECTORY_FILTER = t.dataset.directoryFilter;
     renderDirectory();
