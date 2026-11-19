@@ -770,6 +770,26 @@ body[data-be-layout="all"] .be-main .be-view-banner{margin-top:15px}
   .be-main .bar .be-layout-switch{flex:1 1 100%;width:100%;justify-content:stretch}
   .be-main .bar .be-layout-switch button{flex:1 1 50%;min-width:0}
 }
+/* T6 first-game tutorial: spotlight hole + step card; sits above modals and FX. */
+.tut-block { position: fixed; inset: 0; z-index: 10001; background: transparent }
+.tut-hole { position: fixed; z-index: 10002; pointer-events: none; border-radius: 6px;
+  outline: 3px solid var(--accent); outline-offset: 2px; box-shadow: 0 0 0 200vmax var(--overlay);
+  transition: top .25s ease, left .25s ease, width .25s ease, height .25s ease }
+body[data-motion="off"] .tut-hole, body[data-motion="reduced"] .tut-hole { transition: none }
+.tut-card { position: fixed; z-index: 10003; width: min(380px, calc(100vw - 32px)); background: var(--panel); color: var(--ink);
+  border: 3px double var(--accent); border-radius: 4px; box-shadow: 0 8px 28px rgba(0,0,0,.35) }
+.tut-card h2 { background: var(--title); color: var(--title-ink); font-size: 16px; padding: 6px 12px; display: flex; gap: 8px; align-items: baseline }
+.tut-card h2 small { margin-left: auto; font: 600 12px var(--f-data); opacity: .8 }
+.tut-card .tut-body { padding: 10px 12px 12px }
+.tut-card p { margin: 0 0 8px }
+.tut-card .tut-note { color: var(--muted); font-size: 13px }
+.tut-card .tut-nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px }
+.tut-card .tut-nav .grow { flex: 1 }
+.tut-dots { display: flex; gap: 4px; margin-top: 4px }
+.tut-dots i { width: 8px; height: 8px; border-radius: 2px; background: var(--line) }
+.tut-dots i.on { background: var(--accent) }
+@media (max-width: 720px) { .tut-card { left: 16px !important; right: 16px; width: auto; top: auto !important; bottom: max(12px, env(safe-area-inset-bottom)) } }
+/* R-020 × R-026: tutorial stays above workstation modal/Deskbar in either layout. */
 </style>
 
 <div class="be-deskbar" role="banner"><span class="be-logo">CHIPWAR <span style="opacity:.5">/</span> WORKSTATION</span><span class="be-right"><span class="be-active" id="be-active-product">● 晶圓戰爭</span> <span>WORKSPACE 01</span></span></div>
@@ -805,6 +825,7 @@ body[data-be-layout="all"] .be-main .be-view-banner{margin-top:15px}
       <button id="btn-mute" aria-label="音效開關">🔊</button>
       <button id="btn-motion" aria-label="動畫設定" title="動畫：開">動畫：開</button>
       <button id="btn-lang" aria-label="切換事件語言">EN</button>
+      <button type="button" id="btn-tutorial" aria-label="新手教學">教學</button>
       <button id="btn-save">存檔</button>
       <button id="btn-load">讀檔</button>
       <button id="btn-new">新遊戲</button>
@@ -905,6 +926,7 @@ body[data-be-layout="all"] .be-main .be-view-banner{margin-top:15px}
 
 <div id="meeting-screen" class="meeting-screen" hidden aria-modal="true" role="dialog" aria-labelledby="meeting-title"></div>
 
+<div id="tutorial" hidden><div class="tut-block" data-tut-block></div><div class="tut-hole" id="tut-hole"></div><div class="tut-card" role="dialog" aria-modal="true" aria-labelledby="tut-title" id="tut-card"></div></div>
 <div class="overlay" id="modal" hidden><div class="dialog" role="dialog" aria-modal="true" id="dialog"></div></div>
 
 <!-- filled by tools/build_web.py for the single-file build; empty = fetch files next to the page -->
@@ -927,7 +949,7 @@ function localizeStatic() {
   const headings = document.querySelectorAll(".grid .win > h2");
   const labels = S.lang === "en" ? ["Fabs", "Capacity by Process", "Technology Race", "Quarterly Orders", "R&D", "Fab Construction", "Finance", "Last Quarter", "Business Trends", "News"] : ["晶圓廠", "各製程產能", "製程競賽", "本季訂單", "研發", "建廠", "財務", "上季成績", "經營走勢", "訊息"];
   headings.forEach((h, i) => { if (labels[i]) h.childNodes[0].textContent = labels[i] + " "; });
-  const ids = { "btn-next": ["下一季 ▶", "Next Quarter ▶"], "btn-motion": ["動畫：開", "Motion: On"], "btn-acceptall": ["接受所有可交付訂單", "Accept All Deliverable Orders"], "btn-tree": ["科技樹", "Technology Tree"], "btn-save": ["存檔", "Save"], "btn-load": ["讀檔", "Load"], "btn-new": ["新遊戲", "New Game"], "btn-resume-event": ["重新開啟事件", "Reopen pending event"] };
+  const ids = { "btn-next": ["下一季 ▶", "Next Quarter ▶"], "btn-motion": ["動畫：開", "Motion: On"], "btn-acceptall": ["接受所有可交付訂單", "Accept All Deliverable Orders"], "btn-tree": ["科技樹", "Technology Tree"], "btn-save": ["存檔", "Save"], "btn-load": ["讀檔", "Load"], "btn-new": ["新遊戲", "New Game"], "btn-tutorial": ["教學", "Tutorial"], "btn-resume-event": ["重新開啟事件", "Reopen pending event"] };
   Object.entries(ids).forEach(([id, pair]) => { const el = $(id); if (el) el.textContent = S.lang === "en" ? pair[1] : pair[0]; });
   const ems = document.querySelectorAll(".grid .win > h2 em");
   if (ems[1]) ems[1].textContent = T("已承諾 / 可接單", "Committed / Available");
@@ -977,6 +999,7 @@ function localizeStatic() {
   });
   aria("btn-mute","切換音效","Toggle sound");
   aria("btn-motion","動畫設定","Motion settings");
+  aria("btn-tutorial","開啟新手教學","Open tutorial");
   aria("be-layout-switch","介面顯示模式","Interface layout");
   locale("be-layout-all","▤ 單頁全覽","▤ All-in-One");
   locale("be-layout-workstation","▣ 工作站分頁","▣ Workstation Tabs");
@@ -1559,8 +1582,9 @@ async function boot() {
     // Establish the saved layout before render()/TUTORIAL.sync() runs, so the
     // first spotlight uses a visible target even when all-in-one was saved.
     beSetLayout(BE_LAYOUT, false);
-    apply(res);
+    // Select route before apply() triggers the first-game tutorial.
     beSwitchView(location.hash, false);
+    apply(res);
     if (saved && res.ok) toast("已載入自動存檔：" + res.state.date);
   } catch (err) {
     $("bootmsg").innerHTML = '<span class="bad">引擎載入失敗：' + esc(err.message || err) + "</span><br>請重新整理頁面再試一次。";
@@ -1583,7 +1607,7 @@ function act(fn, ...args) {
 function apply(res) {
   if (!res) return;
   if (!res.ok) toast(res.error, true);
-  if (res.state) { S = res.state; render(); autosave(); }
+  if (res.state) { S = res.state; render(); autosave(); TUTORIAL.sync(); }
   // If the engine blocks an action for a pending event, re-sync explicitly instead of
   // trusting a possibly stale client snapshot. This restores the event dialog after a
   // hidden/replaced modal or an out-of-sync browser state.
@@ -2469,6 +2493,227 @@ function showOverbook(i) {
       ${T("並損失客戶關係與信任度。", "and damage customer relationships and trust.")}${o.risk.cancel_risk ? T("短交兩季以上，客戶會取消剩餘合約並暫停下單。", "After two short-delivery quarters, the customer cancels the remaining contract and suspends new orders.") : ""}</p>
     <div class="row"><button class="primary" data-accept-confirm="${i}">${T("仍要接單", "Accept Anyway")}</button><button data-close>${T("取消", "Cancel")}</button></div></div>`);
 }
+
+const TUTORIAL = (() => {
+  const KEY = "chipwar.tutorial.seen.v1";
+  const STEPS = [
+    {
+      "sel": ".bar",
+      "title": [
+        "掌握全局",
+        "Master the Overview"
+      ],
+      "text": [
+        "總裁，請先確認頂部資訊。現金流、客戶信任度與市值是我們的命脈，務必隨時留意。",
+        "President, check the top bar. Cash, trust and market cap are our lifelines; watch them at all times."
+      ]
+    },
+    {
+      "sel": "#offers",
+      "title": [
+        "承接訂單",
+        "Accept Orders"
+      ],
+      "text": [
+        "審慎評估每筆訂單！若接單後產能不足，將面臨鉅額違約金，更會重創客戶信任度。",
+        "Evaluate orders carefully! Insufficient capacity leads to penalties and severely damages client trust."
+      ]
+    },
+    {
+      "sel": "#rd",
+      "title": [
+        "推進研發",
+        "Advance R&D"
+      ],
+      "text": [
+        "技術領先才能主導市場。請盡快投入研發，注意科技樹皆有前置條件，切勿急躁。",
+        "Tech leadership dominates the market. Invest in R&D promptly, but note all nodes have prerequisites."
+      ]
+    },
+    {
+      "sel": "#build",
+      "title": [
+        "擴建廠房",
+        "Expand Fabs"
+      ],
+      "text": [
+        "產能即是權力。新建晶圓廠需耗時四至八個季度，請總裁務必提早規劃建廠時程。",
+        "Capacity is power. New fabs take 4 to 8 quarters to build. Plan your expansion well in advance, President."
+      ]
+    },
+    {
+      "sel": "#finance",
+      "title": [
+        "籌措資金",
+        "Secure Funding"
+      ],
+      "text": [
+        "資金不足時可向銀行借款，但借款要付利息，連續虧損將陷入財務危機，量力而為。",
+        "Borrow from banks when cash runs short, but loans carry interest; overleveraging leads to distress."
+      ]
+    },
+    {
+      "sel": "#log",
+      "title": [
+        "歷史抉擇",
+        "Historical Choices"
+      ],
+      "text": [
+        "時局動盪，危機亦是轉機。每個歷史事件均提供無需花費現金的保守選項，請妥善定奪。",
+        "In turbulent times, every event offers a cost-free conservative option. Decide wisely, President."
+      ],
+      "note": [
+        "事件發生時會跳出視窗，結果也會記在這個「訊息」區。",
+        "When an event happens a window pops up; outcomes are also logged in News."
+      ]
+    },
+    {
+      "sel": "#btn-next",
+      "title": [
+        "推進局勢",
+        "Advance Time"
+      ],
+      "text": [
+        "若各項政令皆已下達，請按下「下一季」推進時間。商場如戰場，機遇稍縱即逝。",
+        "Once all orders are issued, press \"Next Quarter\". The battlefield of commerce waits for no one."
+      ]
+    },
+    {
+      "sel": "#report",
+      "title": [
+        "檢閱季報",
+        "Review Reports"
+      ],
+      "text": [
+        "季度結束後，請務必檢閱財報與市占率變化。數字不會說謊，這將是調整戰略的依據。",
+        "Always review financial reports and market share post-quarter. Numbers dictate our next strategic move."
+      ]
+    },
+    {
+      "sel": "#rivals",
+      "title": [
+        "敵對競爭",
+        "Fierce Rivals"
+      ],
+      "text": [
+        "競爭對手將無情搶單！每年第四季將召開產能分配會議，這是決定明年市占的關鍵戰役。",
+        "Rivals will ruthlessly steal orders! The Q4 capacity meeting is the crucial battle for next year's share."
+      ]
+    },
+    {
+      "sel": ".bar",
+      "title": [
+        "終局目標",
+        "Ultimate Goal"
+      ],
+      "text": [
+        "我們的征途直至2030年。屆時公司的總市值，將是評價您身為總裁的最佳證明。武運昌隆！",
+        "Our campaign ends in 2030; the final market cap judges your rule. May fortune favor you, President!"
+      ]
+    }
+  ];
+  let i = 0, active = false, triedAuto = false, seenMem = false;
+  let returnView = "dashboard", returnLayout = "workstation", returnFocus = null;
+  const L = pair => (S && S.lang === "en" ? pair[1] : pair[0]);
+  function seen() { try { return localStorage.getItem(KEY) === "1" || seenMem; } catch (e) { return seenMem; } }
+  function markSeen() { seenMem = true; try { localStorage.setItem(KEY, "1"); } catch (e) { /* storage unavailable */ } }
+  function target() {
+    const el = document.querySelector(STEPS[i].sel);
+    if (!el) return null;
+    return el.closest(".win") || el;
+  }
+  function place() {
+    if (!active) return;
+    const el = target(), hole = $("tut-hole"), card = $("tut-card");
+    if (!el) { hole.style.width = hole.style.height = "0px"; card.style.left = "50%"; card.style.top = "30%"; card.style.transform = "translateX(-50%)"; return; }
+    const r = el.getBoundingClientRect(), pad = 6;
+    Object.assign(hole.style, { left: (r.left - pad) + "px", top: (r.top - pad) + "px", width: (r.width + pad * 2) + "px", height: (r.height + pad * 2) + "px" });
+    if (window.innerWidth <= 720) { card.style.transform = ""; return; } // CSS docks the card at the bottom
+    const cw = card.offsetWidth, ch = card.offsetHeight, vw = window.innerWidth, vh = window.innerHeight, gap = 14;
+    let left, top;
+    if (r.right + gap + cw <= vw - 16) { left = r.right + gap; top = r.top; }
+    else if (r.left - gap - cw >= 16) { left = r.left - gap - cw; top = r.top; }
+    else if (r.bottom + gap + ch <= vh - 16) { left = r.left; top = r.bottom + gap; }
+    else { left = r.left; top = r.top - gap - ch; }
+    left = Math.max(16, Math.min(left, vw - cw - 16)); top = Math.max(16, Math.min(top, vh - ch - 16));
+    Object.assign(card.style, { left: left + "px", top: top + "px", transform: "" });
+  }
+  function show() {
+    if ($("dialog").dataset.kind === "event") $("modal").hidden = true; // held until the tutorial closes
+    const s = STEPS[i], last = i === STEPS.length - 1, card = $("tut-card");
+    // P1-2: reveal the original game window before taking spotlight measurements.
+    // In all-in-one mode every target remains mounted and visible.
+    const rawTarget = document.querySelector(s.sel);
+    if (rawTarget) beRevealTutorialTarget(rawTarget);
+    card.innerHTML = `<h2><span id="tut-title">${esc(L(s.title))}</span><small>${i + 1} / ${STEPS.length}</small></h2>
+      <div class="tut-body"><p>${esc(L(s.text))}</p>${s.note ? `<p class="tut-note">${esc(L(s.note))}</p>` : ""}
+      <div class="tut-dots" aria-hidden="true">${STEPS.map((_, k) => `<i class="${k === i ? "on" : ""}"></i>`).join("")}</div>
+      <div class="tut-nav"><button data-tut="skip">${T("跳過教學", "Skip tutorial")}</button><button data-tut="lang" aria-label="${T("切換語言", "Switch language")}">${S.lang === "zh" ? "EN" : "中文"}</button><span class="grow"></span>
+      <button data-tut="prev" ${i === 0 ? "disabled" : ""}>${T("上一步", "Back")}</button>
+      <button class="primary" data-tut="next">${last ? T("開始經營", "Start playing") : T("下一步", "Next")}</button></div></div>`;
+    const el = target();
+    if (el) {
+      const r = el.getBoundingClientRect(), behavior = FX.effectiveMode === "on" ? "smooth" : "auto";
+      // Phones: park the target near the top, above the docked card. Desktop: centre it (header is sticky).
+      const top = window.innerWidth <= 720 ? r.top + scrollY - 16 : r.top + scrollY - Math.max(16, (window.innerHeight - r.height) / 2);
+      window.scrollTo({ top: Math.max(0, top), behavior });
+    }
+    place(); setTimeout(place, 350); setTimeout(place, 900);
+    if (el) FX.pulse(el, "good");
+    const nb = card.querySelector('[data-tut="next"]'); if (nb) nb.focus();
+  }
+  function start(at = 0) {
+    if (!S) return;
+    if (!active) {
+      returnView = BE_VIEW;
+      returnLayout = BE_LAYOUT;
+      returnFocus = document.activeElement;
+    }
+    i = Math.max(0, Math.min(at, STEPS.length - 1)); active = true;
+    $("tutorial").hidden = false; show();
+  }
+  function stop(finished) {
+    active = false; $("tutorial").hidden = true; markSeen();
+    // Restore the view/layout the player used when the tutorial opened.
+    if (BE_LAYOUT !== returnLayout) beSetLayout(returnLayout, false);
+    beSwitchView(returnView, false);
+    if (returnFocus && typeof returnFocus.focus === "function") {
+      try { returnFocus.focus({ preventScroll: true }); } catch (_) { /* detached control */ }
+    }
+    if (finished) { SFX.play("unlock", 60); toast(T("教學完成，隨時可按「教學」重看。", "Tutorial complete. Press Tutorial any time to replay it.")); }
+    else toast(T("已跳過教學，可按「教學」重看。", "Tutorial skipped. Press Tutorial to replay it."));
+    // Anything the tutorial held back (an event window) gets its turn now.
+    if (S && S.pending_event && $("modal").hidden) showEvent(S.pending_event);
+  }
+  // Called after every state change: refresh text on language switch, auto-start once for new players.
+  function sync() {
+    if (active) { show(); return; }
+    // A first-quarter event window may already be open; the tutorial goes first and hands it back on close.
+    const otherModal = !$("modal").hidden && $("dialog").dataset.kind !== "event";
+    // Auto-start only on a brand-new game (no quarter played yet), so returning players whose autosave is
+    // mid-game are not interrupted. The Tutorial button (start) is not limited by this.
+    const freshGame = !!S && (S.history || []).length === 0;
+    if (triedAuto || seen() || !S || !freshGame || S.meeting_active || S.game_over || otherModal) return;
+    triedAuto = true; start(0);
+  }
+  document.addEventListener("click", ev => {
+    if (ev.target.closest("#btn-tutorial")) { start(0); return; }
+    const b = ev.target.closest("[data-tut]"); if (!b || !active) return;
+    if (b.dataset.tut === "skip") stop(false);
+    else if (b.dataset.tut === "lang") act("set_lang", S.lang === "zh" ? "en" : "zh"); // apply() → sync() redraws the card
+    else if (b.dataset.tut === "prev" && i > 0) { i--; show(); }
+    else if (b.dataset.tut === "next") { if (i < STEPS.length - 1) { i++; show(); } else stop(true); }
+  });
+  document.addEventListener("keydown", ev => {
+    if (!active) return;
+    if (ev.key === "Escape") { ev.stopPropagation(); stop(false); }
+    else if (ev.key === "ArrowRight" && i < STEPS.length - 1) { i++; show(); }
+    else if (ev.key === "ArrowLeft" && i > 0) { i--; show(); }
+  }, true);
+  window.addEventListener("resize", place);
+  window.addEventListener("scroll", place, { passive: true });
+  return { start, sync, get active() { return active; } };
+})();
 
 document.addEventListener("click", async ev => {
   const t = ev.target.closest("button"); if (!t || t.disabled) return;
