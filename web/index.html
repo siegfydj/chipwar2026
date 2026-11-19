@@ -910,6 +910,12 @@ function localizeStatic() {
   const locale = (id, zh, en) => { const el=$(id); if(el) el.textContent=T(zh,en); };
   const aria = (id, zh, en) => { const el=$(id); if(el) el.setAttribute("aria-label",T(zh,en)); };
   locale("be-active-product","● 晶圓戰爭","● Chipwar2026");
+  locale("be-pilot-caption","人物美術 / 預留位置","CHARACTER ART / RESERVED");
+  const deskWorkspace=document.querySelector(".be-deskbar .be-right > span:last-child");
+  if(deskWorkspace)deskWorkspace.textContent=T("工作區 01","WORKSPACE 01");
+  const wafer=document.querySelector(".be-wafer");
+  if(wafer)wafer.setAttribute("aria-label",T("原創晶圓與曝光掃描示意動畫","Original wafer and exposure scan animation"));
+
   aria("be-active-product","目前工作區：晶圓戰爭","Current workspace: Chipwar2026");
   document.querySelector(".be-launcher").setAttribute("aria-label",T("遊戲功能切換","Game module navigation"));
   aria("be-dashboard","經營儀表板","Business overview");
