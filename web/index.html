@@ -692,6 +692,44 @@ body[data-motion="off"] .be-wafer *,body[data-motion="reduced"] .be-wafer *{anim
 .be-placeholder-shoulders{position:absolute;top:73px;left:18px;width:87px;height:69px;border-radius:48% 48% 8px 8px;background:#8497A9;border:2px solid #67798B}
 .be-pilot .be-status strong{color:#264D68}
 @media(max-width:720px){.be-main .bar{position:static;top:auto}}
+
+/* R-026 tracker-like windowed overview and focus-only accent tabs. */
+.be-main .win>h2::before{background:#AEB7C1;border-color:#8594A3}
+.be-main .win.be-window-active>h2::before{background:#F2C94C;border-color:#9D8741}
+.be-dashboard .win>h2{--ink:#1C2730;--muted:#536170}
+.be-dashboard .be-pilot{margin:0;box-shadow:none;border:none;background:transparent}
+.be-dashboard .be-pilot .be-placeholder-icon{background:#d4dde5}
+.be-dashboard .be-dash-window{min-width:0;overflow:visible}
+.be-dashboard .be-dash-window>.body{padding:12px}
+.be-dashboard-stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 15px}
+.be-stat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:center;gap:5px;
+ padding:7px 5px;border:0;border-bottom:1px solid #AAB8C4;border-radius:0;background:transparent;box-shadow:none}
+.be-stat>span{font-size:12px;color:#435567}
+.be-stat>b{font:800 17px var(--f-data);margin:0;text-align:right}
+.be-stat>small{font-size:10px;color:#536170}
+.be-stat-meter{display:none}
+.be-dashboard-panels>.win{min-height:190px}
+.be-dashboard-panels .chart text{fill:#536170}
+.be-dashboard .be-shortcuts{display:block}
+.be-dashboard .be-shortcuts .be-shortcuts-body{display:flex;flex-wrap:wrap;gap:8px}
+.be-dashboard .be-shortcuts .be-shortcuts-body button{padding:8px 12px}
+.be-view-banner{border-left-color:#AEB7C1}
+.be-main .bar .gauges .g .lab,.be-main .bar .gauges .g .gbig{color:#1C2730}
+.be-main .bar .gauges .g .lab span{color:#435567;opacity:1}
+.be-main .bar .gauges .g .lab b{color:#1C2730}
+.be-main .bar .gauges .gbar{background:#D4DEE7;border-color:#91A4B6}
+.be-main .bar .gauges .gbar>i{background:#3C806B}
+.be-main .bar .gauges .g .pie{color:#24384A}
+.be-main .bar .gauges .g .up{color:#235D49}
+.be-main .bar .gauges .g .down{color:#943D39}
+.be-dashboard-card,.be-stat{color:#1C2730}
+@media(max-width:820px){.be-dashboard-stats{grid-template-columns:1fr}}
+@media(max-width:520px){.be-dashboard .be-pilot{grid-template-columns:78px minmax(0,1fr)}
+ .be-placeholder-icon{width:75px;height:88px}.be-placeholder-head{left:24px;top:13px;width:25px;height:25px}
+ .be-placeholder-shoulders{top:45px;left:9px;width:56px;height:49px}
+ .be-dashboard .be-pilot .be-status{grid-column:1/-1}
+ .be-dashboard-stats{grid-template-columns:1fr}
+ .be-stat{grid-template-columns:minmax(0,1fr) auto auto}.be-stat>b{font-size:15px}}
 </style>
 
 <div class="be-deskbar" role="banner"><span class="be-logo">CHIPWAR <span style="opacity:.5">/</span> WORKSTATION</span><span class="be-right"><span class="be-active" id="be-active-product">● 晶圓戰爭</span> <span>WORKSPACE 01</span></span></div>
@@ -737,6 +775,9 @@ body[data-motion="off"] .be-wafer *,body[data-motion="reduced"] .be-wafer *{anim
   </div>
   <section class="be-dashboard" id="be-dashboard" aria-label="經營儀表板">
 
+  <section class="win be-dash-window" data-be-window="portrait">
+    <h2 id="be-portrait-window-title">人物與情報</h2>
+    <div class="body">
   <aside class="be-pilot" id="be-portrait-placeholder" aria-labelledby="be-portrait-title">
     <div class="be-placeholder-icon" role="img" id="be-placeholder-image" aria-label="人物美術佔位圖">
       <span class="be-placeholder-head"></span><span class="be-placeholder-shoulders"></span>
@@ -748,11 +789,14 @@ body[data-motion="off"] .be-wafer *,body[data-motion="reduced"] .be-wafer *{anim
     </div>
     <div class="be-status"><strong id="be-portrait-status">待美術驗收</strong>
       <span id="be-portrait-source">角色由 R-027 美術階段提供</span></div>
-  </aside>
-  <div class="be-dashboard-stats" id="be-dashboard-stats" aria-label="即時經營指標"></div>
+  </aside></div></section>
+  <section class="win be-dash-window" data-be-window="metrics" aria-labelledby="be-metrics-title">
+    <h2 id="be-metrics-title">營運指標</h2>
+    <div class="body"><div id="be-dashboard-stats" class="be-dashboard-stats" aria-label="即時經營指標"></div></div>
+  </section>
   <div class="be-dashboard-panels">
-    <article class="be-dashboard-card"><h3>經營績效 / PERFORMANCE</h3><div class="body" id="be-dashboard-chart"></div></article>
-    <article class="be-dashboard-card"><h3>晶圓製程監控 / LIVE PROCESS</h3><div class="body">
+    <section class="win be-dash-window" data-be-window="performance"><h2 id="be-performance-title">經營績效</h2><div class="body" id="be-dashboard-chart"></div></section>
+    <section class="win be-dash-window" data-be-window="process"><h2 id="be-process-title">晶圓製程監控</h2><div class="body">
       <svg viewBox="0 0 280 190" class="be-wafer" role="img" aria-label="原創晶圓曝光示意動畫">
         <defs><radialGradient id="be-wg"><stop stop-color="#96d4c4"/><stop offset=".75" stop-color="#388c8f"/><stop offset="1" stop-color="#1b5679"/></radialGradient>
           <pattern id="be-dies" width="19" height="19" patternUnits="userSpaceOnUse"><path d="M19 0H0V19" stroke="#d0e7df" stroke-opacity=".54" fill="none"/></pattern></defs>
@@ -766,13 +810,16 @@ body[data-motion="off"] .be-wafer *,body[data-motion="reduced"] .be-wafer *{anim
         <text x="8" y="185" fill="#e9f2f5" font-size="9" font-family="monospace">WAFER / PRODUCTION MONITOR</text>
       </svg>
       <div class="be-fab-caption" id="be-fab-caption"></div>
-    </div></article>
+    </div></section>
   </div>
-  <nav class="be-shortcuts" aria-label="快速操作">
+  <nav class="win be-shortcuts be-dash-window" data-be-window="quick" aria-label="快速操作">
+    <h2 id="be-shortcut-title">快捷操作</h2>
+    <div class="body be-shortcuts-body">
     <button type="button" data-be-target="orders">▦ 接單</button>
     <button type="button" data-be-target="rd">⚙ 研發</button>
     <button type="button" data-be-target="fabs">▤ 擴廠</button>
     <button type="button" data-be-target="finance">▥ 財務</button>
+    </div>
   </nav>
   </section>
   <div class="be-view-banner" id="be-view-banner" hidden><div><small>WORKSPACE / MODULE</small>
@@ -851,6 +898,35 @@ function localizeStatic() {
     $("be-view-title").textContent=T(labels[0],labels[1]);
     $("be-view-description").textContent=T(labels[2],labels[3]);
   }
+  const locale = (id, zh, en) => { const el=$(id); if(el) el.textContent=T(zh,en); };
+  const aria = (id, zh, en) => { const el=$(id); if(el) el.setAttribute("aria-label",T(zh,en)); };
+  locale("be-active-product","● 晶圓戰爭","● Chipwar2026");
+  aria("be-active-product","目前工作區：晶圓戰爭","Current workspace: Chipwar2026");
+  document.querySelector(".be-launcher").setAttribute("aria-label",T("遊戲功能切換","Game module navigation"));
+  aria("be-dashboard","經營儀表板","Business overview");
+  aria("be-dashboard-stats","即時經營指標","Live business metrics");
+  aria("be-placeholder-image","人物美術佔位圖","Character art placeholder");
+  locale("be-portrait-window-title","人物與情報","Character & Intel");
+  locale("be-portrait-title","人物美術待定","Character art pending");
+  locale("be-portrait-note","角色素材將於美術驗收後整合，這裡只保留中性佔位。","Approved character artwork will be added after art review. This is a neutral placeholder.");
+  locale("be-portrait-status","待美術驗收","Art approval pending");
+  locale("be-portrait-source","角色由 R-027 美術階段提供","Characters belong to the R-027 art workstream");
+  locale("be-metrics-title","營運指標","Operating metrics");
+  locale("be-performance-title","經營績效","Business performance");
+  locale("be-process-title","晶圓製程監控","Wafer process monitor");
+  locale("be-shortcut-title","快捷操作","Quick actions");
+  document.querySelectorAll(".be-shortcuts [data-be-target]").forEach(el => {
+    const words={orders:["▦ 接單","▦ Orders"],rd:["⚙ 研發","⚙ R&D"],
+      fabs:["▤ 擴廠","▤ Construction"],finance:["▥ 財務","▥ Finance"]};
+    const pair=words[el.dataset.beTarget];if(pair)el.textContent=T(...pair);
+  });
+  document.querySelector(".be-shortcuts").setAttribute("aria-label",T("快速操作","Quick actions"));
+  document.querySelectorAll(".be-launcher .be-launch").forEach(el=>{
+    const labels=BE_VIEW_LABELS[el.dataset.beTarget];
+    if(labels)el.setAttribute("aria-label",T("切換到"+labels[0],"Open "+labels[1]));
+  });
+  aria("btn-mute","切換音效","Toggle sound");
+  aria("btn-motion","動畫設定","Motion settings");
   $("btn-lang").setAttribute("aria-label", T("切換語言", "Switch language"));
 }
 
@@ -1271,6 +1347,29 @@ function feedback(kind, res, prev, capture) {
 function toast(msg, bad) { const t = $("toast"); t.textContent = msg || ""; t.className = "toast " + (bad ? "bad" : "good"); }
 
 
+/* Active window focus is per module and uses the same focus color as the workstation. */
+function beActivateWindow(win) {
+  if (!win || win.hidden || !win.classList.contains("win")) return;
+  document.querySelectorAll(".be-main .win.be-window-active").forEach(el =>
+    el.classList.remove("be-window-active"));
+  win.classList.add("be-window-active");
+}
+function beDefaultWindow(view) {
+  const group = view === "dashboard" ? $("be-dashboard") :
+    view === "directory" ? document.querySelector(".be-main > .directory-panel") : $("be-module-grid");
+  if (!group) return;
+  const first = view === "directory" ? group : [...group.querySelectorAll(".win")].find(el => !el.hidden);
+  if (first && !first.hidden) beActivateWindow(first);
+}
+document.addEventListener("pointerdown", e => {
+  const win = e.target.closest(".be-main .win");
+  if (win && !win.hidden) beActivateWindow(win);
+});
+document.addEventListener("focusin", e => {
+  const win = e.target.closest(".be-main .win");
+  if (win && !win.hidden) beActivateWindow(win);
+});
+
 /* V2 functional workstation router. All original controls remain mounted. */
 const BE_VIEW_LABELS = {"dashboard":["總覽","Overview","經營指標、製程監控與財務趨勢","Key metrics, process monitor and financial trends"],"fabs":["晶圓廠與產能","Fabs & Capacity","查看工廠、製程競賽、產能與擴建","Review fabs, process competition, capacity and construction"],"orders":["本季訂單","Orders","處理報價、合約與交付風險","Manage offers, contracts and delivery risks"],"rd":["研發中心","Research & Development","投資製程與科技樹","Invest in new process technology"],"finance":["財務中心","Finance","借款、公司債、上市與股權融資","Bank loans, bonds and equity financing"],"directory":["企業情報","Company Directory","檢視競爭對手與產業夥伴","Explore rivals and industry partners"],"reports":["經營報告","Reports","查看季度損益、走勢及訊息","Quarterly performance, trends and messages"]};
 let BE_VIEW = "dashboard";
@@ -1299,6 +1398,7 @@ function beSwitchView(target, updateUrl = true) {
     el.classList.toggle("is-active", active);
     el.setAttribute("aria-pressed", String(active));
   });
+  beDefaultWindow(view);
   if (S) {
     const label = BE_VIEW_LABELS[view];
     $("be-view-title").textContent = T(label[0], label[1]);
