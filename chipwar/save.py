@@ -139,6 +139,7 @@ def from_dict(d: dict) -> SemiconductorEngine:
         saved = d.get("executives")
         if saved is not None and ex.enabled(eng):
             eng.execs = copy.deepcopy(saved)
+            ex.sanitize(eng)            # honour special_characters and the current roster (R-021)
         else:                           # v1-v6 save, or the switch changed: start a fresh roster for this year
             eng.execs = None
             ex.init_state(eng)

@@ -94,6 +94,23 @@ def init_state(eng) -> Optional[dict]:
     return st
 
 
+def sanitize(eng) -> list:
+    """Drop every executive id the current roster does not define (for example the special
+    characters after `special_characters` was switched off, or rows removed from the data) from
+    the saved staff, talent market, rival rosters and poaching history. Returns the dropped ids."""
+    st, defs = eng.execs, definitions(eng)
+    if not st:
+        return []
+    dropped = sorted({e for e in list(st["staff"]) + list(st["market"]) + list(st["rivals"])
+                      + list(st["poach_tried"]) if e not in defs})
+    for eid in dropped:
+        st["staff"].pop(eid, None)
+        st["rivals"].pop(eid, None)
+        st["poach_tried"].pop(eid, None)
+    st["market"] = [e for e in st["market"] if e in defs]
+    return dropped
+
+
 def _join(eng, eid: str, loyalty: Optional[float] = None, announce: bool = True):
     d = definitions(eng)[eid]
     eng.execs["staff"][eid] = {

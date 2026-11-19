@@ -433,3 +433,85 @@ def test_corporate_spy_raises_poaching_chance(exec_cfg):
     exec_cfg["special_characters"] = False
     g2 = _game("umc")
     assert "exec_049" not in ex.definitions(g2)
+
+
+# ------------------------------------------------------------------ R-021 review follow-ups
+SPECIAL = ["exec_049", "exec_050", "exec_051", "exec_052", "exec_053", "exec_054"]
+
+
+def test_special_characters_off_strips_them_from_a_saved_game(exec_cfg):
+    """A v7 save made with special characters on must not bring them back when the switch is off:
+    not in staff, talent market, rival rosters or poaching history, and the snapshot still works."""
+    g = _game("umc")
+    _put(g, "exec_050", position="cso")
+    _put(g, "exec_051")
+    g.execs["market"] = ["exec_052"] + [e for e in g.execs["market"] if e not in SPECIAL]
+    g.execs["rivals"]["exec_053"] = g.rivals[0].id
+    g.execs["poach_tried"]["exec_054"] = g.year
+    d = json.loads(json.dumps(to_dict(g)))
+    exec_cfg["special_characters"] = False
+    g2 = from_dict(d)
+    held = (set(g2.execs["staff"]) | set(g2.execs["market"]) | set(g2.execs["rivals"])
+            | set(g2.execs["poach_tried"]))
+    assert not held & set(SPECIAL)
+    assert ex.holder(g2, "cso") is None
+    snap = ex.snapshot(g2)
+    assert not {row["id"] for row in snap["staff"] + snap["market"] + snap["rivals"]} & set(SPECIAL)
+    assert not set(SPECIAL) & set(json.dumps(to_dict(g2)["executives"]).split('"'))
+    g2.pending_event = None
+    g2.pending_meeting = None
+    g2.step_quarter()                       # keeps running without KeyError
+
+
+def test_special_characters_off_never_enter_a_new_game(exec_cfg):
+    exec_cfg["special_characters"] = False
+    for company in ("tsmc", "smic", "intel_foundry"):
+        g = _game(company)
+        for _ in range(8):
+            ex.auto_manage(g)
+            g.pending_event = None
+            g.pending_meeting = None
+            g.step_quarter()
+        held = set(g.execs["staff"]) | set(g.execs["market"]) | set(g.execs["rivals"])
+        assert not held & set(SPECIAL)
+
+
+def _legacy(d: dict, version: int) -> dict:
+    """Strip the keys each save version added after `version` (see save.py VERSION history)."""
+    d = json.loads(json.dumps(d))
+    d["version"] = version
+    d.pop("executives", None)                                   # v7
+    if version <= 5:
+        d["player"].pop("licensed", None)                       # v6
+    if version <= 4:
+        d["player"].pop("tech_capability_experience", None)     # v5
+    if version <= 2:
+        for k in ("pending_meeting", "allocations", "meeting_log"):
+            d.pop(k, None)
+    if version == 1:
+        d.pop("company", None)
+        for k in ("company_id", "researched", "traits"):
+            d["player"].pop(k, None)
+    for k in ("finance_negotiation", "fin_attempt_t", "fin_cooldown_until", "fin_kind_state",
+              "end_state_streaks", "end_state_warning", "end_state_result"):
+        if version <= 5:
+            d.pop(k, None)
+    return d
+
+
+@pytest.mark.parametrize("version", [1, 2, 3, 4, 5, 6])
+@pytest.mark.parametrize("enabled", [False, True])
+def test_old_saves_v1_to_v6_load(version, enabled, exec_cfg):
+    exec_cfg["enabled"] = enabled
+    g = _game("tsmc")
+    for _ in range(3):
+        g.pending_event = None
+        g.pending_meeting = None
+        g.step_quarter()
+    g2 = from_dict(_legacy(to_dict(g), version))
+    assert (g2.execs is not None) == enabled
+    assert (g2.year, g2.quarter) == (g.year, g.quarter)
+    g2.pending_event = None
+    g2.pending_meeting = None
+    g2.step_quarter()
+    assert to_dict(g2)["version"] == 7
