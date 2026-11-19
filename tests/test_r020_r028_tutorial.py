@@ -52,7 +52,7 @@ const targets = Object.fromEntries(Object.entries(views).map(([sel,v])=>{
 }));
 const buttons=["all","workstation"].map(k=>({dataset:{beLayout:k},setAttribute(){}}));
 const ctx={
- assert, $, S:{lang:"zh"}, T:(zh,en)=>zh, localStorage:{getItem(){return null},setItem(){}},
+ assert, $, panels, S:{lang:"zh"}, T:(zh,en)=>zh, localStorage:{getItem(){return null},setItem(){}},
  document:{body:{dataset:{}},querySelector(q){if(q===".be-main > .directory-panel")return directory;
    if(targets[q])return targets[q];return null},
  querySelectorAll(q){if(q===".be-grid .win[data-be-view]")return panels;
