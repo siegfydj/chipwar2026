@@ -1,0 +1,606 @@
+{
+  "schema_version": 1,
+  "purpose": "Chipwar2026 UI V3 Gate A original visual art assets",
+  "creator": "ChatGPT (procedural SVG, not AI image generation)",
+  "source": "original vector paths written for this preview; no third-party images",
+  "assets": [
+    {
+      "id": "player_cutout_neutral",
+      "purpose": "character",
+      "role": "player",
+      "style": "cutout",
+      "state": "neutral",
+      "format": "WebP",
+      "size": {
+        "width": 480,
+        "height": 560
+      },
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "bytes": {
+        "quality_80": 24600,
+        "quality_60": 19634
+      },
+      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
+      "generation_date": "2026-11-19",
+      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+    },
+    {
+      "id": "player_cutout_offer",
+      "purpose": "character",
+      "role": "player",
+      "style": "cutout",
+      "state": "offer",
+      "format": "WebP",
+      "size": {
+        "width": 480,
+        "height": 560
+      },
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "bytes": {
+        "quality_80": 26106,
+        "quality_60": 20976
+      },
+      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
+      "generation_date": "2026-11-19",
+      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+    },
+    {
+      "id": "player_noir_neutral",
+      "purpose": "character",
+      "role": "player",
+      "style": "noir",
+      "state": "neutral",
+      "format": "WebP",
+      "size": {
+        "width": 480,
+        "height": 560
+      },
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "bytes": {
+        "quality_80": 23024,
+        "quality_60": 18248
+      },
+      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
+      "generation_date": "2026-11-19",
+      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+    },
+    {
+      "id": "player_noir_offer",
+      "purpose": "character",
+      "role": "player",
+      "style": "noir",
+      "state": "offer",
+      "format": "WebP",
+      "size": {
+        "width": 480,
+        "height": 560
+      },
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "bytes": {
+        "quality_80": 24704,
+        "quality_60": 19622
+      },
+      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
+      "generation_date": "2026-11-19",
+      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+    },
+    {
+      "id": "client_cutout_neutral",
+      "purpose": "character",
+      "role": "client",
+      "style": "cutout",
+      "state": "neutral",
+      "format": "WebP",
+      "size": {
+        "width": 480,
+        "height": 560
+      },
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "bytes": {
+        "quality_80": 23698,
+        "quality_60": 18832
+      },
+      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
+      "generation_date": "2026-11-19",
+      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+    },
+    {
+      "id": "client_cutout_positive",
+      "purpose": "character",
+      "role": "client",
+      "style": "cutout",
+      "state": "positive",
+      "format": "WebP",
+      "size": {
+        "width": 480,
+        "height": 560
+      },
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "bytes": {
+        "quality_80": 23846,
+        "quality_60": 18978
+      },
+      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
+      "generation_date": "2026-11-19",
+      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+    },
+    {
+      "id": "client_cutout_skeptical",
+      "purpose": "character",
+      "role": "client",
+      "style": "cutout",
+      "state": "skeptical",
+      "format": "WebP",
+      "size": {
+        "width": 480,
+        "height": 560
+      },
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "bytes": {
+        "quality_80": 23594,
+        "quality_60": 18764
+      },
+      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
+      "generation_date": "2026-11-19",
+      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+    },
+    {
+      "id": "client_noir_neutral",
+      "purpose": "character",
+      "role": "client",
+      "style": "noir",
+      "state": "neutral",
+      "format": "WebP",
+      "size": {
+        "width": 480,
+        "height": 560
+      },
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "bytes": {
+        "quality_80": 21640,
+        "quality_60": 17184
+      },
+      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
+      "generation_date": "2026-11-19",
+      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+    },
+    {
+      "id": "client_noir_positive",
+      "purpose": "character",
+      "role": "client",
+      "style": "noir",
+      "state": "positive",
+      "format": "WebP",
+      "size": {
+        "width": 480,
+        "height": 560
+      },
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "bytes": {
+        "quality_80": 21382,
+        "quality_60": 17230
+      },
+      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
+      "generation_date": "2026-11-19",
+      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+    },
+    {
+      "id": "client_noir_skeptical",
+      "purpose": "character",
+      "role": "client",
+      "style": "noir",
+      "state": "skeptical",
+      "format": "WebP",
+      "size": {
+        "width": 480,
+        "height": 560
+      },
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "bytes": {
+        "quality_80": 21598,
+        "quality_60": 17160
+      },
+      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
+      "generation_date": "2026-11-19",
+      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+    },
+    {
+      "id": "rival_cutout_neutral",
+      "purpose": "character",
+      "role": "rival",
+      "style": "cutout",
+      "state": "neutral",
+      "format": "WebP",
+      "size": {
+        "width": 480,
+        "height": 560
+      },
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "bytes": {
+        "quality_80": 24032,
+        "quality_60": 18804
+      },
+      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
+      "generation_date": "2026-11-19",
+      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+    },
+    {
+      "id": "rival_cutout_counter",
+      "purpose": "character",
+      "role": "rival",
+      "style": "cutout",
+      "state": "counter",
+      "format": "WebP",
+      "size": {
+        "width": 480,
+        "height": 560
+      },
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "bytes": {
+        "quality_80": 25338,
+        "quality_60": 19820
+      },
+      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
+      "generation_date": "2026-11-19",
+      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+    },
+    {
+      "id": "rival_noir_neutral",
+      "purpose": "character",
+      "role": "rival",
+      "style": "noir",
+      "state": "neutral",
+      "format": "WebP",
+      "size": {
+        "width": 480,
+        "height": 560
+      },
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "bytes": {
+        "quality_80": 22172,
+        "quality_60": 17610
+      },
+      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
+      "generation_date": "2026-11-19",
+      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+    },
+    {
+      "id": "rival_noir_counter",
+      "purpose": "character",
+      "role": "rival",
+      "style": "noir",
+      "state": "counter",
+      "format": "WebP",
+      "size": {
+        "width": 480,
+        "height": 560
+      },
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "bytes": {
+        "quality_80": 23782,
+        "quality_60": 18638
+      },
+      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
+      "generation_date": "2026-11-19",
+      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+    },
+    {
+      "id": "card_back",
+      "purpose": "card-back",
+      "role": "back",
+      "style": "schematic",
+      "state": "art",
+      "format": "WebP",
+      "size": {
+        "width": 480,
+        "height": 348
+      },
+      "dimensions_px": {
+        "width": 960,
+        "height": 696
+      },
+      "bytes": {
+        "quality_80": 17722,
+        "quality_60": 14054
+      },
+      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
+      "generation_date": "2026-11-19",
+      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+    },
+    {
+      "id": "card_price_quote",
+      "purpose": "card",
+      "role": "price_quote",
+      "style": "schematic",
+      "state": "art",
+      "format": "WebP",
+      "size": {
+        "width": 480,
+        "height": 348
+      },
+      "dimensions_px": {
+        "width": 480,
+        "height": 348
+      },
+      "bytes": {
+        "quality_80": 5718,
+        "quality_60": 4094
+      },
+      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
+      "generation_date": "2026-11-19",
+      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+    },
+    {
+      "id": "card_yield_dashboard",
+      "purpose": "card",
+      "role": "yield_dashboard",
+      "style": "schematic",
+      "state": "art",
+      "format": "WebP",
+      "size": {
+        "width": 480,
+        "height": 348
+      },
+      "dimensions_px": {
+        "width": 480,
+        "height": 348
+      },
+      "bytes": {
+        "quality_80": 12556,
+        "quality_60": 9516
+      },
+      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
+      "generation_date": "2026-11-19",
+      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+    },
+    {
+      "id": "card_quality_containment",
+      "purpose": "card",
+      "role": "quality_containment",
+      "style": "schematic",
+      "state": "art",
+      "format": "WebP",
+      "size": {
+        "width": 480,
+        "height": 348
+      },
+      "dimensions_px": {
+        "width": 480,
+        "height": 348
+      },
+      "bytes": {
+        "quality_80": 10006,
+        "quality_60": 7192
+      },
+      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
+      "generation_date": "2026-11-19",
+      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+    },
+    {
+      "id": "card_dtco_workshop",
+      "purpose": "card",
+      "role": "dtco_workshop",
+      "style": "schematic",
+      "state": "art",
+      "format": "WebP",
+      "size": {
+        "width": 480,
+        "height": 348
+      },
+      "dimensions_px": {
+        "width": 480,
+        "height": 348
+      },
+      "bytes": {
+        "quality_80": 4738,
+        "quality_60": 3460
+      },
+      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
+      "generation_date": "2026-11-19",
+      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+    },
+    {
+      "id": "card_priority_slots",
+      "purpose": "card",
+      "role": "priority_slots",
+      "style": "schematic",
+      "state": "art",
+      "format": "WebP",
+      "size": {
+        "width": 480,
+        "height": 348
+      },
+      "dimensions_px": {
+        "width": 480,
+        "height": 348
+      },
+      "bytes": {
+        "quality_80": 4270,
+        "quality_60": 3132
+      },
+      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
+      "generation_date": "2026-11-19",
+      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+    },
+    {
+      "id": "card_business_continuity",
+      "purpose": "card",
+      "role": "business_continuity",
+      "style": "schematic",
+      "state": "art",
+      "format": "WebP",
+      "size": {
+        "width": 480,
+        "height": 348
+      },
+      "dimensions_px": {
+        "width": 480,
+        "height": 348
+      },
+      "bytes": {
+        "quality_80": 6902,
+        "quality_60": 4848
+      },
+      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
+      "generation_date": "2026-11-19",
+      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+    },
+    {
+      "id": "card_early_pdk",
+      "purpose": "card",
+      "role": "early_pdk",
+      "style": "schematic",
+      "state": "art",
+      "format": "WebP",
+      "size": {
+        "width": 480,
+        "height": 348
+      },
+      "dimensions_px": {
+        "width": 480,
+        "height": 348
+      },
+      "bytes": {
+        "quality_80": 5106,
+        "quality_60": 3650
+      },
+      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
+      "generation_date": "2026-11-19",
+      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+    },
+    {
+      "id": "card_dual_site_supply",
+      "purpose": "card",
+      "role": "dual_site_supply",
+      "style": "schematic",
+      "state": "art",
+      "format": "WebP",
+      "size": {
+        "width": 480,
+        "height": 348
+      },
+      "dimensions_px": {
+        "width": 480,
+        "height": 348
+      },
+      "bytes": {
+        "quality_80": 5922,
+        "quality_60": 4186
+      },
+      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
+      "generation_date": "2026-11-19",
+      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+    },
+    {
+      "id": "card_rival_yield_record",
+      "purpose": "card",
+      "role": "rival_yield_record",
+      "style": "schematic",
+      "state": "art",
+      "format": "WebP",
+      "size": {
+        "width": 480,
+        "height": 348
+      },
+      "dimensions_px": {
+        "width": 480,
+        "height": 348
+      },
+      "bytes": {
+        "quality_80": 10668,
+        "quality_60": 7986
+      },
+      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
+      "generation_date": "2026-11-19",
+      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+    },
+    {
+      "id": "card_rival_trusted_supply",
+      "purpose": "card",
+      "role": "rival_trusted_supply",
+      "style": "schematic",
+      "state": "art",
+      "format": "WebP",
+      "size": {
+        "width": 480,
+        "height": 348
+      },
+      "dimensions_px": {
+        "width": 480,
+        "height": 348
+      },
+      "bytes": {
+        "quality_80": 5538,
+        "quality_60": 3936
+      },
+      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
+      "generation_date": "2026-11-19",
+      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+    },
+    {
+      "id": "room",
+      "purpose": "background",
+      "role": "room",
+      "style": "industrial",
+      "state": "scene",
+      "format": "WebP",
+      "size": {
+        "width": 1600,
+        "height": 700
+      },
+      "dimensions_px": {
+        "width": 1600,
+        "height": 700
+      },
+      "bytes": {
+        "quality_80": 25154,
+        "quality_60": 17886
+      },
+      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
+      "generation_date": "2026-11-19",
+      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+    }
+  ]
+}
