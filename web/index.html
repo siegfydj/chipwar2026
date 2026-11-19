@@ -1,4 +1,5 @@
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>晶圓戰爭 chipwar2026</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -739,6 +740,36 @@ body[data-motion="off"] .be-wafer *,body[data-motion="reduced"] .be-wafer *{anim
 .be-dashboard .be-stat>small{color:#364656}
 .be-main .bar .kpi span{color:#364656}
 .be-main .bar .kpi b{color:#1C2730}
+
+/* R-028: the layout selector controls presentation only, not game state. */
+.be-main .bar .be-layout-switch{display:inline-flex;align-items:stretch;gap:3px;
+  padding:3px;border:1px solid #8393A3;background:#B8C5D1;border-radius:3px;max-width:100%}
+.be-main .bar .be-layout-switch button{font:700 12px var(--f-body);
+  padding:6px 10px;min-height:36px;white-space:normal;line-height:1.25}
+.be-main .bar .be-layout-switch button[aria-pressed="true"]{
+  background:#F2C94C!important;border-color:#997D32!important;
+  color:#1C2730!important;box-shadow:inset 1px 1px #FFE8A0!important}
+.be-main .bar .be-layout-switch button:focus-visible{outline:3px solid #243F5B;outline-offset:1px}
+body[data-be-layout="all"] .be-main .be-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+body[data-be-layout="all"] .be-main .be-grid>.col{
+  display:flex;flex-direction:column;align-items:stretch;gap:15px;min-width:0}
+body[data-be-layout="all"] .be-main .be-grid>.col>.win{width:100%;min-width:0}
+body[data-be-layout="all"] .be-main .be-view-banner{margin-top:15px}
+@media(max-width:1100px){
+  body[data-be-layout="all"] .be-main .be-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body[data-be-layout="all"] .be-main .be-grid>.col.col3{grid-column:1/-1;display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+}
+@media(max-width:720px){
+  body[data-be-layout="all"] .be-main .be-grid{grid-template-columns:minmax(0,1fr)}
+  body[data-be-layout="all"] .be-main .be-grid>.col.col3{grid-column:auto;display:flex}
+}
+@media(max-width:520px){
+  .be-main .bar .acts{width:100%}
+  .be-main .bar .be-layout-switch{flex:1 1 100%;width:100%;justify-content:stretch}
+  .be-main .bar .be-layout-switch button{flex:1 1 50%;min-width:0}
+}
 </style>
 
 <div class="be-deskbar" role="banner"><span class="be-logo">CHIPWAR <span style="opacity:.5">/</span> WORKSTATION</span><span class="be-right"><span class="be-active" id="be-active-product">● 晶圓戰爭</span> <span>WORKSPACE 01</span></span></div>
@@ -766,6 +797,10 @@ body[data-motion="off"] .be-wafer *,body[data-motion="reduced"] .be-wafer *{anim
     <div class="date num" id="date"></div>
     <div class="gauges" id="kpis"></div>
     <div class="acts">
+      <div class="be-layout-switch" role="group" id="be-layout-switch" aria-label="介面顯示模式">
+        <button type="button" data-be-layout="all" aria-pressed="false" id="be-layout-all">▤ 單頁全覽</button>
+        <button type="button" data-be-layout="workstation" aria-pressed="true" id="be-layout-workstation">▣ 工作站分頁</button>
+      </div>
       <button class="primary" id="btn-next">下一季 ▶</button>
       <button id="btn-mute" aria-label="音效開關">🔊</button>
       <button id="btn-motion" aria-label="動畫設定" title="動畫：開">動畫：開</button>
@@ -942,6 +977,11 @@ function localizeStatic() {
   });
   aria("btn-mute","切換音效","Toggle sound");
   aria("btn-motion","動畫設定","Motion settings");
+  aria("be-layout-switch","介面顯示模式","Interface layout");
+  locale("be-layout-all","▤ 單頁全覽","▤ All-in-One");
+  locale("be-layout-workstation","▣ 工作站分頁","▣ Workstation Tabs");
+  aria("be-layout-all","切換成單頁全覽操作模式","Switch to all-in-one interface");
+  aria("be-layout-workstation","切換成工作站分頁操作模式","Switch to workstation tabs");
   $("btn-lang").setAttribute("aria-label", T("切換語言", "Switch language"));
 }
 
@@ -1387,7 +1427,33 @@ document.addEventListener("focusin", e => {
 
 /* V2 functional workstation router. All original controls remain mounted. */
 const BE_VIEW_LABELS = {"dashboard":["總覽","Overview","經營指標、製程監控與財務趨勢","Key metrics, process monitor and financial trends"],"fabs":["晶圓廠與產能","Fabs & Capacity","查看工廠、製程競賽、產能與擴建","Review fabs, process competition, capacity and construction"],"orders":["本季訂單","Orders","處理報價、合約與交付風險","Manage offers, contracts and delivery risks"],"rd":["研發中心","Research & Development","投資製程與科技樹","Invest in new process technology"],"finance":["財務中心","Finance","借款、公司債、上市與股權融資","Bank loans, bonds and equity financing"],"directory":["企業情報","Company Directory","檢視競爭對手與產業夥伴","Explore rivals and industry partners"],"reports":["經營報告","Reports","查看季度損益、走勢及訊息","Quarterly performance, trends and messages"]};
+const BE_LAYOUT_KEY = "chipwar.ui.layout.v1";
+function beReadLayout() {
+  try { return localStorage.getItem(BE_LAYOUT_KEY) === "all" ? "all" : "workstation"; }
+  catch (_) { return "workstation"; }
+}
+let BE_LAYOUT = beReadLayout();
 let BE_VIEW = "dashboard";
+function beSetLayout(mode, persist = true) {
+  BE_LAYOUT = mode === "all" ? "all" : "workstation";
+  document.body.dataset.beLayout = BE_LAYOUT;
+  document.querySelectorAll("#be-layout-switch [data-be-layout]").forEach(button => {
+    button.setAttribute("aria-pressed", String(button.dataset.beLayout === BE_LAYOUT));
+  });
+  // Change visibility only. All real form elements and event listeners stay mounted.
+  beSwitchView(BE_VIEW, false);
+  if (persist) {
+    try { localStorage.setItem(BE_LAYOUT_KEY, BE_LAYOUT); } catch (_) { /* storage unavailable */ }
+  }
+}
+/* Compatibility hook for R-020: reveal the actual tutorial target in workstation mode.
+   The T6 tutorial may call this before measuring its spotlight. */
+function beRevealTutorialTarget(el) {
+  if (!el || BE_LAYOUT === "all") return;
+  const panel = el.closest("[data-be-view]");
+  if (panel) beSwitchView(panel.dataset.beView, false);
+  else if (el.closest("#be-dashboard")) beSwitchView("dashboard", false);
+}
 function beNormalizeView(target) {
   const val = String(target || "").replace(/^#/, "").toLowerCase();
   const aliases = {"be-home":"dashboard", "home":"dashboard", "offers":"orders",
@@ -1398,29 +1464,43 @@ function beNormalizeView(target) {
 }
 function beSwitchView(target, updateUrl = true) {
   const view = beNormalizeView(target);
+  const all = BE_LAYOUT === "all";
   BE_VIEW = view;
   document.body.dataset.beView = view;
-  $("be-dashboard").hidden = view !== "dashboard";
-  $("be-view-banner").hidden = view === "dashboard";
-  $("be-module-grid").hidden = view === "dashboard" || view === "directory";
+  $("be-dashboard").hidden = !all && view !== "dashboard";
+  $("be-view-banner").hidden = !all && view === "dashboard";
+  $("be-module-grid").hidden = !all && (view === "dashboard" || view === "directory");
   const directory = document.querySelector(".be-main > .directory-panel");
-  if (directory) directory.hidden = view !== "directory";
+  if (directory) directory.hidden = !all && view !== "directory";
   document.querySelectorAll(".be-grid .win[data-be-view]").forEach(el => {
-    el.hidden = el.dataset.beView !== view;
+    el.hidden = !all && el.dataset.beView !== view;
   });
   document.querySelectorAll(".be-launcher [data-be-target]").forEach(el => {
     const active = el.dataset.beTarget === view;
     el.classList.toggle("is-active", active);
     el.setAttribute("aria-pressed", String(active));
   });
-  beDefaultWindow(view);
+  if (!all) beDefaultWindow(view);
   if (S) {
-    const label = BE_VIEW_LABELS[view];
+    const label = all
+      ? ["全部操作","All Commands","所有現有遊戲指令在同一頁中可直接操作","Every game control is available on this page"]
+      : BE_VIEW_LABELS[view];
     $("be-view-title").textContent = T(label[0], label[1]);
     $("be-view-description").textContent = T(label[2], label[3]);
   }
   if (updateUrl && location.hash !== "#" + view) history.pushState({beView:view}, "", "#" + view);
-  if (updateUrl) window.scrollTo({top:0,behavior:"instant"});
+  if (updateUrl) {
+    if (all) {
+      const targets = {dashboard:"be-dashboard",fabs:"fabs",orders:"offers",rd:"rd",
+        finance:"finance",directory:"directory-list",reports:"report"};
+      const node = $(targets[view]);
+      const section = node && (node.closest(".win") || node);
+      if (section) {
+        beActivateWindow(section);
+        section.scrollIntoView({block:"start",behavior:"auto"});
+      }
+    } else window.scrollTo({top:0,behavior:"instant"});
+  }
 }
 function beRenderDashboard() {
   if (!S) return;
@@ -1477,6 +1557,7 @@ async function boot() {
     if (!res || !res.ok) res = call("new_game", null, "zh");
     $("boot").hidden = true; $("app").hidden = false;
     apply(res);
+    beSetLayout(BE_LAYOUT, false);
     beSwitchView(location.hash, false);
     if (saved && res.ok) toast("已載入自動存檔：" + res.state.date);
   } catch (err) {
@@ -2389,6 +2470,11 @@ function showOverbook(i) {
 
 document.addEventListener("click", async ev => {
   const t = ev.target.closest("button"); if (!t || t.disabled) return;
+  if (t.dataset.beLayout !== undefined) {
+    beSetLayout(t.dataset.beLayout);
+    SFX.play("click");
+    return;
+  }
   if (t.dataset.beTarget !== undefined) {
     beSwitchView(t.dataset.beTarget);
     SFX.play("click");
