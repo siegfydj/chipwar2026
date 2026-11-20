@@ -221,3 +221,28 @@ def test_webapi_state_has_no_fx_when_off():
     from chipwar import webapi
     webapi.G = _game("tsmc")
     assert "fx" not in webapi.state()
+
+
+def test_auto_treasury_sells_excess_and_keeps_capex_reserve(fx_on):
+    g = _game("tsmc")
+    for _ in range(4):
+        _step(g)
+    g.fx["cash_usd"] = 1000.0
+    cost = g.fab_cost(g.player.best_node)
+    d = fxe.auto_treasury(g, cost)
+    if d["runway"] >= 2:
+        assert g.fx["cash_usd"] == pytest.approx(cost / fxe.ratio_now(g))
+    assert d["hedge"] in fxe.HEDGE_STEPS
+    fxe.auto_treasury(g, 0.0)
+    assert g.fx["cash_usd"] == pytest.approx(0.0) and g.fx["retention"] == 0.0
+
+
+def test_usd_opex_share_identity(fx_on):
+    fx_on["usd_opex_share"] = 0.5
+    g = _game("tsmc")
+    fxe.set_policy(g, 0.0, 0.0)
+    before = g.player.cash
+    r = _step(g)
+    f = r["fx"]
+    assert r["net_income"] == pytest.approx(f["operating_income"] + f["fx_realized"] + f["fx_unrealized"])
+    assert g.player.cash != before

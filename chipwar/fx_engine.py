@@ -180,12 +180,21 @@ def convert_usd(eng, amount_usd: float) -> float:
     return got
 
 
-def settle_quarter(eng, usd_revenue: float, home_costs: float, op_costs_pnl: float) -> dict:
+def usd_opex_share(eng) -> float:
+    """Share of operating cost priced in USD (materials, gases, spare parts): a natural hedge."""
+    if eng.fx is None or eng.fx["home"] == "USD":
+        return 0.0
+    return float(settings(eng).get("usd_opex_share", 0.0))
+
+
+def settle_quarter(eng, usd_revenue: float, home_costs: float, op_costs_pnl: float,
+                   usd_costs: float = 0.0) -> dict:
     """Run the three monthly sub-steps and the quarter-end revaluation.
 
     usd_revenue: revenue - penalty (USD-priced, game units at e_ref)
     home_costs:  opex + payroll + interest + principal (cash out, home currency)
     op_costs_pnl: opex + payroll + interest + rd + depreciation (P&L costs, home currency)
+    usd_costs:   USD-priced operating costs (game units at e_ref), bought each month at the month rate
     Updates co.cash and the USD account; returns the figures for the quarterly report.
     """
     st, co, s = eng.fx, eng.player, settings(eng)
@@ -197,16 +206,16 @@ def settle_quarter(eng, usd_revenue: float, home_costs: float, op_costs_pnl: flo
     if st["home"] == "USD":
         a = b = 0.0
     fwd = e0 * (1 - phi)
-    r_m, c_m = usd_revenue / 3.0, home_costs / 3.0
+    r_m, c_m, u_m = usd_revenue / 3.0, home_costs / 3.0, usd_costs / 3.0
     realized = emergency = 0.0
     months = []
     for em in q["monthly"]:
         hedged = a * r_m
         spot = (1 - a) * (1 - b) * r_m
         kept = (1 - a) * b * r_m
-        co.cash += hedged * fwd / eref + spot * em / eref - c_m
+        co.cash += hedged * fwd / eref + spot * em / eref - c_m - u_m * em / eref
         st["cash_usd"] += kept
-        realized += hedged * (fwd - e0) / eref + spot * (em - e0) / eref
+        realized += hedged * (fwd - e0) / eref + spot * (em - e0) / eref - u_m * (em - e0) / eref
         sold = 0.0
         if co.cash < 0 and st["cash_usd"] > 0:
             rate = em * (1 - spread)
@@ -217,7 +226,7 @@ def settle_quarter(eng, usd_revenue: float, home_costs: float, op_costs_pnl: flo
             emergency += sold
         months.append({"rate": em, "hedged": hedged, "spot": spot, "kept": kept, "sold": sold})
     unrealized = st["cash_usd"] * (e3 - e0) / eref
-    operating = usd_revenue * e0 / eref - op_costs_pnl
+    operating = (usd_revenue - usd_costs) * e0 / eref - op_costs_pnl
     out = {"home": st["home"], "rate_open": e0, "rate_close": e3, "rate_months": q["monthly"],
            "hedge": a, "retention": b, "operating_income": operating, "fx_realized": realized,
            "fx_unrealized": unrealized, "net_income": operating + realized + unrealized,
@@ -225,3 +234,83 @@ def settle_quarter(eng, usd_revenue: float, home_costs: float, op_costs_pnl: flo
            "emergency_usd_sold": emergency, "months": months}
     st["last"] = {k: v for k, v in out.items() if k != "months"}
     return out
+
+
+# ---------- bot treasury (adaptive, uses only rates already known at the start of the quarter) ----------
+
+def _known_avgs(eng, months: int) -> list:
+    """Monthly averages of the `months` months before this quarter (nothing from the future)."""
+    t, ccy = table(eng), eng.fx["home"]
+    y, m = fxdata.quarter_months(eng.year, eng.quarter)[0]
+    out = []
+    for _ in range(months):
+        y, m = fxdata.prev_month(y, m)
+        try:
+            out.append(t.rate(ccy, y, m))
+        except KeyError:
+            break
+    return out
+
+
+def treasury_view(eng) -> dict:
+    """What a treasurer sees: cash runway, where the rate sits against its known history, and trend."""
+    co = eng.player
+    last = eng.history[-4:]
+    burn = (sum(h["opex"] + h["payroll"] + h["interest"] + h["principal"] for h in last) / len(last)
+            if last else 0.0)
+    runway = co.cash / burn if burn > 1e-9 else float("inf")
+    e0 = rates(eng)["opening"]
+    long_ = _known_avgs(eng, 60)
+    short = _known_avgs(eng, 6)
+    if eng.fx["home"] == "USD" or len(long_) < 6:
+        value = trend = 0.0
+    else:
+        mean = math.exp(sum(math.log(x) for x in long_) / len(long_))
+        value = math.log(e0 / mean)              # > 0: USD dear vs the last 5 years (good time to sell USD)
+        trend = math.log(e0 / short[-1])         # > 0: USD has been strengthening over the last 6 months
+    return {"burn": burn, "runway": runway, "value": value, "trend": trend, "e0": e0}
+
+
+def auto_treasury(eng, capex_plan: float = 0.0) -> dict:
+    """Bot / auto-pilot treasury, run once at the start of a quarter. Decides:
+
+    * USD to keep: enough to pay `capex_plan` (a USD-priced fab the bot means to build soon, in home
+      units at today's rate); nothing extra when the home cash runway is short.
+    * Conversion: sell any USD above that reserve now; sell into the reserve too when runway < 2 quarters.
+    * Retention: 0 when cash is tight or USD is dear (sell, don't hoard); up to the cap when a fab is
+      planned and USD is cheap or weakening (buy the capex currency while it is cheap).
+    * Hedge: 100% when USD is dear or strengthening is likely to reverse (lock a good rate) or cash is
+      tight; 0% when USD is cheap and already recovering (let the conversion float up); 50% otherwise.
+    Returns the decision for logging and tests. No-op (empty dict) when fx is off or home is USD.
+    """
+    if eng.fx is None or eng.fx["home"] == "USD":
+        return {}
+    st, co = eng.fx, eng.player
+    v = treasury_view(eng)
+    r = ratio_now(eng)
+    tight = v["runway"] < 2.0
+    reserve_usd = 0.0 if tight else max(0.0, capex_plan) / r
+    sold = 0.0
+    excess = st["cash_usd"] - reserve_usd
+    if excess > 1e-9:
+        sold = excess
+        convert_usd(eng, excess)
+    if co.cash < 0 and st["cash_usd"] > 1e-9:
+        sold += st["cash_usd"]
+        convert_usd(eng, st["cash_usd"])
+    if tight or v["value"] > 0.03:
+        hedge = 1.0
+    elif v["value"] < -0.03 and v["trend"] > 0:
+        hedge = 0.0
+    else:
+        hedge = 0.5
+    cap = float(settings(eng).get("max_usd_retention_ratio", 0.8))
+    if tight or capex_plan <= 0 or st["cash_usd"] >= reserve_usd - 1e-9 or v["value"] > 0.03:
+        ret = 0.0
+    else:
+        need = reserve_usd - st["cash_usd"]
+        last = eng.history[-1]["revenue"] if eng.history else 0.0
+        frac = need / max(last * (1 - hedge), 1e-9)       # share of next quarter's unhedged revenue to keep
+        ret = min(cap, RETENTION_STEP * math.ceil(min(frac, cap) / RETENTION_STEP - 1e-9))
+    set_policy(eng, hedge, ret)
+    return {"hedge": hedge, "retention": st["retention"], "sold_usd": sold, **v}

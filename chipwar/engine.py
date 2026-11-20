@@ -480,8 +480,9 @@ class SemiconductorEngine:
             net_income = revenue - penalty - opex - payroll - interest - rd - depreciation
             co.cash += revenue - penalty - opex - payroll - interest - principal
         else:                                       # PR-010: three monthly sub-steps, hedge, revaluation
-            fxq = fxe.settle_quarter(self, revenue - penalty, opex + payroll + interest + principal,
-                                     opex + payroll + interest + rd + depreciation)
+            usd_opex = opex * fxe.usd_opex_share(self)       # materials / parts priced in USD
+            fxq = fxe.settle_quarter(self, revenue - penalty, opex - usd_opex + payroll + interest + principal,
+                                     opex - usd_opex + payroll + interest + rd + depreciation, usd_opex)
             net_income = fxq["net_income"]
             self.log(f"匯率 {fxq['home']} {fxq['rate_open']:.2f}→{fxq['rate_close']:.2f}："
                      f"已實現匯兌損益 {fxq['fx_realized']:+.1f} 億，未實現 {fxq['fx_unrealized']:+.1f} 億")
