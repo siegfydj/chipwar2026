@@ -13,6 +13,7 @@ from pathlib import Path
 
 from . import events as ev
 from . import finance
+from . import fx_engine as fxe
 
 
 @lru_cache(maxsize=1)
@@ -168,12 +169,13 @@ def _core(g, action, args):
         node = args.get("node") or co.best_node
         known = node in co.unlocked_nodes
         cost = g.fab_cost(node) if node in g.tech_tree else None
+        avail = co.cash if getattr(g, "fx", None) is None else fxe.available_cash(g)   # PR-010: + USD account
         return [
             check(g, "fab_node", known, node, "unlocked", params={"node": node}),
-            check(g, "fab_cash", cost is not None and cost <= co.cash + 1e-9, co.cash,
+            check(g, "fab_cash", cost is not None and cost <= avail + 1e-9, avail,
                   cost, "億", {"cost": f"{cost:.0f}" if cost is not None else "?",
-                             "cash": f"{co.cash:.1f}"},
-                  [{"kind": "navigate", "target": "finance"}] if cost is not None and cost > co.cash else []),
+                             "cash": f"{avail:.1f}"},
+                  [{"kind": "navigate", "target": "finance"}] if cost is not None and cost > avail else []),
         ]
     if action == "offer_core":
         index = int(args.get("index", -1))

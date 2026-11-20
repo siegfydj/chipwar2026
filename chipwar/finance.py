@@ -30,7 +30,11 @@ class ActionError(Exception):
 
 def book_equity(eng: "SemiconductorEngine") -> float:
     co = eng.player
-    return co.cash + sum(f.book_value for f in co.fabs) - co.debt
+    equity = co.cash + sum(f.book_value for f in co.fabs) - co.debt
+    if getattr(eng, "fx", None) is not None:        # PR-010: home value of the USD account
+        from . import fx_engine as fxe
+        equity += fxe.usd_home_value(eng)
+    return equity
 
 
 def leverage(eng: "SemiconductorEngine") -> float:

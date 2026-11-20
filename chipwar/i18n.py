@@ -71,6 +71,8 @@ def message(text: str, lang: str = "zh") -> str:
         return "Annual capacity-allocation meeting: " + ", ".join(f"won {p}% ({c})" for p, c in parts)
 
     patterns = [
+        (r"^匯率 ([A-Z]{3}) ([\d.]+)→([\d.]+)：已實現匯兌損益 ([+-][\d.]+) 億，未實現 ([+-][\d.]+) 億$",
+         r"FX \1 \2→\3: realized FX gain/loss \4 hundred million, unrealized \5 hundred million."),
         (r"^借款金額必須大於 0$", r"Loan amount must be greater than zero."),
         (r"^銀行授信額度不足（剩餘 ([\d.]+) 億）$", r"Insufficient bank credit (\1 hundred million remaining)."),
         (r"^公司需先上市（IPO）才能發行公司債$", r"The company must complete an IPO before issuing bonds."),

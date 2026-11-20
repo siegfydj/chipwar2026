@@ -622,5 +622,45 @@
     "label_en": "Rival executive",
     "hint_zh": "只能對對手公司的高管開價挖角。",
     "hint_en": "Only rival executives can be approached."
+  },
+  "fx_disabled": {
+    "zh": "匯率系統未開啟",
+    "en": "The FX system is off.",
+    "label_zh": "匯率系統已開啟",
+    "label_en": "FX system on",
+    "hint_zh": "在設定中開啟 fx.enabled 後才能使用匯率功能。",
+    "hint_en": "Turn on fx.enabled in the config to use FX actions."
+  },
+  "fx_usd_home": {
+    "zh": "本國貨幣為美元，不需要避險",
+    "en": "Your home currency is USD; no hedging is needed.",
+    "label_zh": "本國貨幣不是美元",
+    "label_en": "Home currency is not USD",
+    "hint_zh": "美元本位公司不受匯率影響。",
+    "hint_en": "USD-home companies are not exposed to FX."
+  },
+  "fx_hedge_ratio": {
+    "zh": "避險比例 {value} 無效",
+    "en": "Invalid hedge ratio {value}.",
+    "label_zh": "避險比例為 0、50% 或 100%",
+    "label_en": "Hedge ratio is 0, 50% or 100%",
+    "hint_zh": "請選擇 0、0.5 或 1。",
+    "hint_en": "Choose 0, 0.5 or 1."
+  },
+  "fx_retention_ratio": {
+    "zh": "美元留存比例 {value} 無效（上限 {max}）",
+    "en": "Invalid USD retention ratio {value} (max {max}).",
+    "label_zh": "留存比例以 20% 為級距",
+    "label_en": "Retention in 20% steps",
+    "hint_zh": "請選擇 0 到上限之間、以 0.2 為級距的數值。",
+    "hint_en": "Choose a value from 0 to the maximum in steps of 0.2."
+  },
+  "fx_convert_amount": {
+    "zh": "換匯金額 {value} 無效（美元帳戶餘額 {available}）",
+    "en": "Invalid conversion amount {value} (USD balance {available}).",
+    "label_zh": "金額在美元帳戶餘額內",
+    "label_en": "Amount within USD balance",
+    "hint_zh": "請輸入大於 0 且不超過美元帳戶餘額的金額。",
+    "hint_en": "Enter an amount above 0 and no more than the USD balance."
   }
 }

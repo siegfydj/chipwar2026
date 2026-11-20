@@ -12,6 +12,7 @@ from typing import Dict, List, Optional
 
 from . import competitors as comp
 from . import executives as ex
+from . import fx_engine as fxe
 from . import events as ev
 from . import traits as tr
 from . import i18n
@@ -132,6 +133,8 @@ class SemiconductorEngine:
         finance.update_valuation(self)
         self.execs: Optional[dict] = None         # T10 executives (executives.py); None when disabled
         ex.init_state(self)
+        self.fx: Optional[dict] = None            # PR-010 multi-currency ledger (fx_engine.py); None when disabled
+        fxe.init_state(self, seed)
         self._begin_quarter()
 
     # ------------------------------------------------------------------ helpers
@@ -303,7 +306,10 @@ class SemiconductorEngine:
         require_action(self, "fab_core", node=node)
         n = self.tech_tree[node]
         cost = self.fab_cost(node)
-        co.cash -= cost
+        if self.fx is None:
+            co.cash -= cost
+        else:                                       # PR-010: USD-priced equipment, USD account first
+            fxe.pay_capex(self, cost)
         fab = Fab(f"Fab {len(co.fabs) + 1}", node, round(n.fab_capacity * co.capacity_mult),
                   self._base_yield(n), cost, cost, n.build_quarters)
         co.fabs.append(fab)
@@ -314,7 +320,8 @@ class SemiconductorEngine:
         return fab
 
     def fab_cost(self, node: str) -> float:
-        return self.tech_tree[node].fab_cost * self.player.fab_cost_mult
+        cost = self.tech_tree[node].fab_cost * self.player.fab_cost_mult
+        return cost if getattr(self, "fx", None) is None else fxe.fab_cost(self, cost)
 
     def accept_offer(self, index: int) -> Contract:
         self._require_no_event()
@@ -468,8 +475,16 @@ class SemiconductorEngine:
                 depreciation += d
         interest, principal = finance.service_debt(self)
         rd = self._q_rd
-        net_income = revenue - penalty - opex - payroll - interest - rd - depreciation
-        co.cash += revenue - penalty - opex - payroll - interest - principal
+        fxq = None
+        if self.fx is None:
+            net_income = revenue - penalty - opex - payroll - interest - rd - depreciation
+            co.cash += revenue - penalty - opex - payroll - interest - principal
+        else:                                       # PR-010: three monthly sub-steps, hedge, revaluation
+            fxq = fxe.settle_quarter(self, revenue - penalty, opex + payroll + interest + principal,
+                                     opex + payroll + interest + rd + depreciation)
+            net_income = fxq["net_income"]
+            self.log(f"匯率 {fxq['home']} {fxq['rate_open']:.2f}→{fxq['rate_close']:.2f}："
+                     f"已實現匯兌損益 {fxq['fx_realized']:+.1f} 億，未實現 {fxq['fx_unrealized']:+.1f} 億")
         if any(l.covenants for l in co.loans):          # T19 F1b: minimum-cash covenant test
             from . import finance_collateral as fc
             fc.quarter_end(self)
@@ -502,6 +517,8 @@ class SemiconductorEngine:
             trust=co.trust, utilization=utilization, node=co.best_node,
             orders_won=self.battle["won"], orders_lost=sum(self.battle["lost"].values()),
         )
+        if fxq is not None:
+            report["fx"] = {k: v for k, v in fxq.items() if k != "months"}
         self.history.append(report)
         report["market_cap"] = finance.update_valuation(self)
         report["share_price"] = co.share_price

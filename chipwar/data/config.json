@@ -382,5 +382,22 @@
         "player_poach_bonus": 0.15
       }
     }
+  },
+  "fx": {
+    "_comment": "PR-010 multi-currency ledger (docs/design/HISTORY_MODE_FX.md, chipwar/fx_engine.py). enabled=false keeps the engine bit-identical to the single-currency game. Parameters from the Gemini final spec (owner decision 2026-11-20). Monthly rates: data/fx_history.json 1987-2025, then a seeded log Ornstein-Uhlenbeck path.",
+    "enabled": false,
+    "hedge_cost_per_quarter": 0.004,
+    "emergency_spread": 0.002,
+    "max_usd_retention_ratio": 0.8,
+    "monthly_cap": 0.045,
+    "ou_theta": 0.03,
+    "anchor_years": [
+      2015,
+      2025
+    ],
+    "sigma_years": [
+      1987,
+      2025
+    ]
   }
 }

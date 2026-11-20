@@ -398,7 +398,7 @@ def test_save_roundtrip_and_old_save(exec_cfg):
     _put(g, eid, loyalty=42.0)
     ex.assign(g, eid, "coo")
     d = json.loads(json.dumps(to_dict(g)))
-    assert d["version"] == 7
+    assert d["version"] >= 7          # v8 (PR-010) keeps the T10 executives block
     g2 = from_dict(d)
     assert g2.execs == g.execs
     d.pop("executives")
@@ -514,4 +514,4 @@ def test_old_saves_v1_to_v6_load(version, enabled, exec_cfg):
     g2.pending_event = None
     g2.pending_meeting = None
     g2.step_quarter()
-    assert to_dict(g2)["version"] == 7
+    assert to_dict(g2)["version"] >= 7
