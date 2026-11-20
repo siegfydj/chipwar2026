@@ -20,6 +20,7 @@ def fx_on(monkeypatch):
         d = orig(name)
         if name == "config.json":
             d["fx"]["enabled"] = True
+            d["fx"]["pass_through"] = 1.0       # tests check the raw mechanics; balance uses config
             d["fx"].update(overrides)
         return d
 

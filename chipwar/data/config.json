@@ -390,7 +390,7 @@
     "emergency_spread": 0.002,
     "max_usd_retention_ratio": 0.8,
     "usd_opex_share": 0.0,
-    "pass_through": 1.0,
+    "pass_through": 0.2,
     "monthly_cap": 0.045,
     "ou_theta": 0.03,
     "anchor_years": [
