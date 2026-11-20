@@ -246,3 +246,13 @@ def test_usd_opex_share_identity(fx_on):
     f = r["fx"]
     assert r["net_income"] == pytest.approx(f["operating_income"] + f["fx_realized"] + f["fx_unrealized"])
     assert g.player.cash != before
+
+
+def test_pass_through_damps_rates(fx_on):
+    g = _game("tsmc")
+    full = fxe.rates(g)["opening"]
+    fx_on["pass_through"] = 0.5
+    g2 = _game("tsmc")
+    half = fxe.rates(g2)["opening"]
+    e = g2.fx["e_ref"]
+    assert half == pytest.approx(e * (full / e) ** 0.5)

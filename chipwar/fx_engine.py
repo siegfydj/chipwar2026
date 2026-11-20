@@ -116,7 +116,15 @@ def rates(eng, year: Optional[int] = None, quarter: Optional[int] = None) -> dic
     ccy = eng.fx["home"]
     if ccy == "USD":
         return {"opening": 1.0, "monthly": [1.0, 1.0, 1.0], "closing": 1.0}
-    return table(eng).quarter(ccy, year or eng.year, quarter or eng.quarter)
+    q = table(eng).quarter(ccy, year or eng.year, quarter or eng.quarter)
+    k = float(settings(eng).get("pass_through", 1.0))
+    if k == 1.0:
+        return q
+    eref = eng.fx["e_ref"]
+
+    def damp(r):                    # game rate: only a share k of the move away from e_ref (log scale)
+        return eref * (r / eref) ** k
+    return {"opening": damp(q["opening"]), "monthly": [damp(x) for x in q["monthly"]], "closing": damp(q["closing"])}
 
 
 def ratio_now(eng) -> float:
