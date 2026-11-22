@@ -127,9 +127,11 @@
       "founder_no_poach": false,
       "history_verified": true,
       "portrait_asset": null,
-      "portrait_status": "awaiting_identity_specific_art",
+      "portrait_status": "owner_approved_asset_not_uploaded",
       "style": "approved_chibi_v1",
-      "identity_art_approved": false
+      "identity_art_approved": true,
+      "portrait_approval_date": "2026-11-22",
+      "review_package": "chipwar_historical_chibi_batch3_review.zip"
     },
     {
       "character_id": "exec_062",
@@ -157,9 +159,11 @@
       "founder_no_poach": false,
       "history_verified": true,
       "portrait_asset": null,
-      "portrait_status": "awaiting_identity_specific_art",
+      "portrait_status": "owner_approved_asset_not_uploaded",
       "style": "approved_chibi_v1",
-      "identity_art_approved": false
+      "identity_art_approved": true,
+      "portrait_approval_date": "2026-11-22",
+      "review_package": "chipwar_historical_chibi_batch3_review.zip"
     },
     {
       "character_id": "exec_064",
@@ -171,9 +175,11 @@
       "founder_no_poach": false,
       "history_verified": true,
       "portrait_asset": null,
-      "portrait_status": "awaiting_identity_specific_art",
+      "portrait_status": "owner_approved_asset_not_uploaded",
       "style": "approved_chibi_v1",
-      "identity_art_approved": false
+      "identity_art_approved": true,
+      "portrait_approval_date": "2026-11-22",
+      "review_package": "chipwar_historical_chibi_batch3_review.zip"
     },
     {
       "character_id": "exec_065",
@@ -185,9 +191,11 @@
       "founder_no_poach": false,
       "history_verified": true,
       "portrait_asset": null,
-      "portrait_status": "awaiting_identity_specific_art",
+      "portrait_status": "owner_approved_asset_not_uploaded",
       "style": "approved_chibi_v1",
-      "identity_art_approved": false
+      "identity_art_approved": true,
+      "portrait_approval_date": "2026-11-22",
+      "review_package": "chipwar_historical_chibi_batch3_review.zip"
     },
     {
       "character_id": "exec_067",
