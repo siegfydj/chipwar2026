@@ -31,8 +31,11 @@
       "founder_no_poach": true,
       "history_verified": true,
       "portrait_asset": null,
-      "portrait_status": "awaiting_identity_specific_art",
-      "style": "approved_chibi_v1"
+      "portrait_status": "owner_approved_asset_not_uploaded",
+      "style": "approved_chibi_v1",
+      "identity_art_approved": true,
+      "portrait_approval_date": "2026-11-22",
+      "review_package": "chipwar_historical_chibi_four_review_v1.zip"
     },
     {
       "character_id": "exec_056",
@@ -45,7 +48,8 @@
       "history_verified": true,
       "portrait_asset": null,
       "portrait_status": "awaiting_identity_specific_art",
-      "style": "approved_chibi_v1"
+      "style": "approved_chibi_v1",
+      "identity_art_approved": false
     },
     {
       "character_id": "exec_057",
@@ -57,8 +61,11 @@
       "founder_no_poach": true,
       "history_verified": true,
       "portrait_asset": null,
-      "portrait_status": "awaiting_identity_specific_art",
-      "style": "approved_chibi_v1"
+      "portrait_status": "owner_approved_asset_not_uploaded",
+      "style": "approved_chibi_v1",
+      "identity_art_approved": true,
+      "portrait_approval_date": "2026-11-22",
+      "review_package": "chipwar_historical_chibi_four_review_v1.zip"
     },
     {
       "character_id": "exec_058",
@@ -71,7 +78,8 @@
       "history_verified": true,
       "portrait_asset": null,
       "portrait_status": "awaiting_identity_specific_art",
-      "style": "approved_chibi_v1"
+      "style": "approved_chibi_v1",
+      "identity_art_approved": false
     },
     {
       "character_id": "exec_059",
@@ -84,7 +92,8 @@
       "history_verified": true,
       "portrait_asset": null,
       "portrait_status": "awaiting_identity_specific_art",
-      "style": "approved_chibi_v1"
+      "style": "approved_chibi_v1",
+      "identity_art_approved": false
     },
     {
       "character_id": "exec_060",
@@ -97,7 +106,8 @@
       "history_verified": true,
       "portrait_asset": null,
       "portrait_status": "awaiting_identity_specific_art",
-      "style": "approved_chibi_v1"
+      "style": "approved_chibi_v1",
+      "identity_art_approved": false
     },
     {
       "character_id": "exec_061",
@@ -110,7 +120,8 @@
       "history_verified": true,
       "portrait_asset": null,
       "portrait_status": "awaiting_identity_specific_art",
-      "style": "approved_chibi_v1"
+      "style": "approved_chibi_v1",
+      "identity_art_approved": false
     },
     {
       "character_id": "exec_062",
@@ -122,8 +133,11 @@
       "founder_no_poach": true,
       "history_verified": true,
       "portrait_asset": null,
-      "portrait_status": "awaiting_identity_specific_art",
-      "style": "approved_chibi_v1"
+      "portrait_status": "owner_approved_asset_not_uploaded",
+      "style": "approved_chibi_v1",
+      "identity_art_approved": true,
+      "portrait_approval_date": "2026-11-22",
+      "review_package": "chipwar_historical_chibi_four_review_v1.zip"
     },
     {
       "character_id": "exec_063",
@@ -136,7 +150,8 @@
       "history_verified": true,
       "portrait_asset": null,
       "portrait_status": "awaiting_identity_specific_art",
-      "style": "approved_chibi_v1"
+      "style": "approved_chibi_v1",
+      "identity_art_approved": false
     },
     {
       "character_id": "exec_064",
@@ -149,7 +164,8 @@
       "history_verified": true,
       "portrait_asset": null,
       "portrait_status": "awaiting_identity_specific_art",
-      "style": "approved_chibi_v1"
+      "style": "approved_chibi_v1",
+      "identity_art_approved": false
     },
     {
       "character_id": "exec_065",
@@ -162,7 +178,8 @@
       "history_verified": true,
       "portrait_asset": null,
       "portrait_status": "awaiting_identity_specific_art",
-      "style": "approved_chibi_v1"
+      "style": "approved_chibi_v1",
+      "identity_art_approved": false
     },
     {
       "character_id": "exec_067",
@@ -175,7 +192,8 @@
       "history_verified": false,
       "portrait_asset": null,
       "portrait_status": "awaiting_identity_specific_art",
-      "style": "approved_chibi_v1"
+      "style": "approved_chibi_v1",
+      "identity_art_approved": false
     },
     {
       "character_id": "exec_068",
@@ -188,7 +206,8 @@
       "history_verified": false,
       "portrait_asset": null,
       "portrait_status": "awaiting_identity_specific_art",
-      "style": "approved_chibi_v1"
+      "style": "approved_chibi_v1",
+      "identity_art_approved": false
     },
     {
       "character_id": "exec_069",
@@ -201,7 +220,8 @@
       "history_verified": true,
       "portrait_asset": null,
       "portrait_status": "awaiting_identity_specific_art",
-      "style": "approved_chibi_v1"
+      "style": "approved_chibi_v1",
+      "identity_art_approved": false
     },
     {
       "character_id": "exec_070",
@@ -214,7 +234,8 @@
       "history_verified": true,
       "portrait_asset": null,
       "portrait_status": "awaiting_identity_specific_art",
-      "style": "approved_chibi_v1"
+      "style": "approved_chibi_v1",
+      "identity_art_approved": false
     },
     {
       "character_id": "exec_071",
@@ -227,7 +248,8 @@
       "history_verified": false,
       "portrait_asset": null,
       "portrait_status": "awaiting_identity_specific_art",
-      "style": "approved_chibi_v1"
+      "style": "approved_chibi_v1",
+      "identity_art_approved": false
     },
     {
       "character_id": "exec_072",
@@ -240,7 +262,8 @@
       "history_verified": true,
       "portrait_asset": null,
       "portrait_status": "awaiting_identity_specific_art",
-      "style": "approved_chibi_v1"
+      "style": "approved_chibi_v1",
+      "identity_art_approved": false
     },
     {
       "character_id": "exec_073",
@@ -253,7 +276,8 @@
       "history_verified": true,
       "portrait_asset": null,
       "portrait_status": "awaiting_identity_specific_art",
-      "style": "approved_chibi_v1"
+      "style": "approved_chibi_v1",
+      "identity_art_approved": false
     },
     {
       "character_id": "exec_074",
@@ -266,7 +290,8 @@
       "history_verified": true,
       "portrait_asset": null,
       "portrait_status": "awaiting_identity_specific_art",
-      "style": "approved_chibi_v1"
+      "style": "approved_chibi_v1",
+      "identity_art_approved": false
     },
     {
       "character_id": "exec_075",
@@ -279,7 +304,8 @@
       "history_verified": true,
       "portrait_asset": null,
       "portrait_status": "awaiting_identity_specific_art",
-      "style": "approved_chibi_v1"
+      "style": "approved_chibi_v1",
+      "identity_art_approved": false
     },
     {
       "character_id": "exec_076",
@@ -292,7 +318,8 @@
       "history_verified": true,
       "portrait_asset": null,
       "portrait_status": "awaiting_identity_specific_art",
-      "style": "approved_chibi_v1"
+      "style": "approved_chibi_v1",
+      "identity_art_approved": false
     },
     {
       "character_id": "exec_077",
@@ -304,8 +331,11 @@
       "founder_no_poach": false,
       "history_verified": true,
       "portrait_asset": null,
-      "portrait_status": "awaiting_identity_specific_art",
-      "style": "approved_chibi_v1"
+      "portrait_status": "owner_approved_asset_not_uploaded",
+      "style": "approved_chibi_v1",
+      "identity_art_approved": true,
+      "portrait_approval_date": "2026-11-22",
+      "review_package": "chipwar_historical_chibi_four_review_v1.zip"
     },
     {
       "character_id": "exec_078",
@@ -318,7 +348,8 @@
       "history_verified": true,
       "portrait_asset": null,
       "portrait_status": "awaiting_identity_specific_art",
-      "style": "approved_chibi_v1"
+      "style": "approved_chibi_v1",
+      "identity_art_approved": false
     }
   ]
 }
