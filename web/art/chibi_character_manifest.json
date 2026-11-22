@@ -30,12 +30,14 @@
       "history_end_year": 2018,
       "founder_no_poach": true,
       "history_verified": true,
-      "portrait_asset": null,
-      "portrait_status": "owner_approved_asset_not_uploaded",
+      "portrait_asset": "art/portraits/exec_055.webp",
+      "portrait_status": "owner_approved_asset_committed",
       "style": "approved_chibi_v1",
       "identity_art_approved": true,
       "portrait_approval_date": "2026-11-22",
-      "review_package": "chipwar_historical_chibi_four_review_v1.zip"
+      "review_package": "chipwar_historical_chibi_four_review_v1.zip",
+      "portrait_sha256": "6f1fa04735ff3aae1f5b860b84df2567379836cb5cd3ea52fce0438e5b995d8f",
+      "portrait_source_archive": "chipwar_historical_chibi_four_review_v1.zip"
     },
     {
       "character_id": "exec_056",
@@ -46,12 +48,14 @@
       "history_end_year": 2018,
       "founder_no_poach": false,
       "history_verified": true,
-      "portrait_asset": null,
-      "portrait_status": "owner_approved_asset_not_uploaded",
+      "portrait_asset": "art/portraits/exec_056.webp",
+      "portrait_status": "owner_approved_asset_committed",
       "style": "approved_chibi_v1",
       "identity_art_approved": true,
       "portrait_approval_date": "2026-11-22",
-      "review_package": "chipwar_historical_chibi_batch2_review.zip"
+      "review_package": "chipwar_historical_chibi_batch2_review.zip",
+      "portrait_sha256": "3001e607c7ce9f464947c327a1274c0d82a58b1c7f7948a23f243ded16be2f97",
+      "portrait_source_archive": "chipwar_historical_chibi_batch2_review.zip"
     },
     {
       "character_id": "exec_057",
@@ -62,12 +66,14 @@
       "history_end_year": 2006,
       "founder_no_poach": true,
       "history_verified": true,
-      "portrait_asset": null,
-      "portrait_status": "owner_approved_asset_not_uploaded",
+      "portrait_asset": "art/portraits/exec_057.webp",
+      "portrait_status": "owner_approved_asset_committed",
       "style": "approved_chibi_v1",
       "identity_art_approved": true,
       "portrait_approval_date": "2026-11-22",
-      "review_package": "chipwar_historical_chibi_four_review_v1.zip"
+      "review_package": "chipwar_historical_chibi_four_review_v1.zip",
+      "portrait_sha256": "967737a462e35087c0f8e7e12710298b541135b07b518c1b68e1254ec3c80e97",
+      "portrait_source_archive": "chipwar_historical_chibi_four_review_v1.zip"
     },
     {
       "character_id": "exec_058",
@@ -78,12 +84,14 @@
       "history_end_year": 2008,
       "founder_no_poach": false,
       "history_verified": true,
-      "portrait_asset": null,
-      "portrait_status": "owner_approved_asset_not_uploaded",
+      "portrait_asset": "art/portraits/exec_058.webp",
+      "portrait_status": "owner_approved_asset_committed",
       "style": "approved_chibi_v1",
       "identity_art_approved": true,
       "portrait_approval_date": "2026-11-22",
-      "review_package": "chipwar_historical_chibi_batch2_review.zip"
+      "review_package": "chipwar_historical_chibi_batch2_review.zip",
+      "portrait_sha256": "7d18a5e16dfbbed719ed4c58a53c3d4430ce5500ffef2a30703270037eebd35d",
+      "portrait_source_archive": "chipwar_historical_chibi_batch2_review.zip"
     },
     {
       "character_id": "exec_059",
@@ -94,12 +102,14 @@
       "history_end_year": 2018,
       "founder_no_poach": false,
       "history_verified": true,
-      "portrait_asset": null,
-      "portrait_status": "owner_approved_asset_not_uploaded",
+      "portrait_asset": "art/portraits/exec_059.webp",
+      "portrait_status": "owner_approved_asset_committed",
       "style": "approved_chibi_v1",
       "identity_art_approved": true,
       "portrait_approval_date": "2026-11-22",
-      "review_package": "chipwar_historical_chibi_batch2_review.zip"
+      "review_package": "chipwar_historical_chibi_batch2_review.zip",
+      "portrait_sha256": "46ccd64871723825a6c3f317c34d30e51da87e28a9f21451c0155b23dff82024",
+      "portrait_source_archive": "chipwar_historical_chibi_batch2_review.zip"
     },
     {
       "character_id": "exec_060",
@@ -110,12 +120,14 @@
       "history_end_year": 2008,
       "founder_no_poach": false,
       "history_verified": true,
-      "portrait_asset": null,
-      "portrait_status": "owner_approved_asset_not_uploaded",
+      "portrait_asset": "art/portraits/exec_060.webp",
+      "portrait_status": "owner_approved_asset_committed",
       "style": "approved_chibi_v1",
       "identity_art_approved": true,
       "portrait_approval_date": "2026-11-22",
-      "review_package": "chipwar_historical_chibi_batch2_review.zip"
+      "review_package": "chipwar_historical_chibi_batch2_review.zip",
+      "portrait_sha256": "92cf30f53d9abad9f74598a93b4af97b6b07c7e088d2041b4f5a512aaa5b3dde",
+      "portrait_source_archive": "chipwar_historical_chibi_batch2_review.zip"
     },
     {
       "character_id": "exec_061",
@@ -126,12 +138,14 @@
       "history_end_year": 2011,
       "founder_no_poach": false,
       "history_verified": true,
-      "portrait_asset": null,
-      "portrait_status": "owner_approved_asset_not_uploaded",
+      "portrait_asset": "art/portraits/exec_061.webp",
+      "portrait_status": "owner_approved_asset_committed",
       "style": "approved_chibi_v1",
       "identity_art_approved": true,
       "portrait_approval_date": "2026-11-22",
-      "review_package": "chipwar_historical_chibi_batch3_review.zip"
+      "review_package": "chipwar_historical_chibi_batch3_review.zip",
+      "portrait_sha256": "9ae4822a5dca1fb15a58874fdd1bbc950330c19c95df05d068413cf2452da850",
+      "portrait_source_archive": "chipwar_historical_chibi_batch3_review.zip"
     },
     {
       "character_id": "exec_062",
@@ -142,12 +156,14 @@
       "history_end_year": 2009,
       "founder_no_poach": true,
       "history_verified": true,
-      "portrait_asset": null,
-      "portrait_status": "owner_approved_asset_not_uploaded",
+      "portrait_asset": "art/portraits/exec_062.webp",
+      "portrait_status": "owner_approved_asset_committed",
       "style": "approved_chibi_v1",
       "identity_art_approved": true,
       "portrait_approval_date": "2026-11-22",
-      "review_package": "chipwar_historical_chibi_four_review_v1.zip"
+      "review_package": "chipwar_historical_chibi_four_review_v1.zip",
+      "portrait_sha256": "9623cfa4add886bdd5964bfd12b42070c9a552fce3e89e2ce191c335853c0518",
+      "portrait_source_archive": "chipwar_historical_chibi_four_review_v1.zip"
     },
     {
       "character_id": "exec_063",
@@ -158,12 +174,14 @@
       "history_end_year": 2024,
       "founder_no_poach": false,
       "history_verified": true,
-      "portrait_asset": null,
-      "portrait_status": "owner_approved_asset_not_uploaded",
+      "portrait_asset": "art/portraits/exec_063.webp",
+      "portrait_status": "owner_approved_asset_committed",
       "style": "approved_chibi_v1",
       "identity_art_approved": true,
       "portrait_approval_date": "2026-11-22",
-      "review_package": "chipwar_historical_chibi_batch3_review.zip"
+      "review_package": "chipwar_historical_chibi_batch3_review.zip",
+      "portrait_sha256": "fd1378f3a64d0cb1e1873ff31cf1808322bea320b20ebe84e016a81f5a95d4c4",
+      "portrait_source_archive": "chipwar_historical_chibi_batch3_review.zip"
     },
     {
       "character_id": "exec_064",
@@ -174,12 +192,14 @@
       "history_end_year": 2023,
       "founder_no_poach": false,
       "history_verified": true,
-      "portrait_asset": null,
-      "portrait_status": "owner_approved_asset_not_uploaded",
+      "portrait_asset": "art/portraits/exec_064.webp",
+      "portrait_status": "owner_approved_asset_committed",
       "style": "approved_chibi_v1",
       "identity_art_approved": true,
       "portrait_approval_date": "2026-11-22",
-      "review_package": "chipwar_historical_chibi_batch3_review.zip"
+      "review_package": "chipwar_historical_chibi_batch3_review.zip",
+      "portrait_sha256": "2d8e57291c977cb52b835163d0422b5aaf7e01b331c1e5f475109fbbd60dc5db",
+      "portrait_source_archive": "chipwar_historical_chibi_batch3_review.zip"
     },
     {
       "character_id": "exec_065",
@@ -190,12 +210,14 @@
       "history_end_year": 2013,
       "founder_no_poach": false,
       "history_verified": true,
-      "portrait_asset": null,
-      "portrait_status": "owner_approved_asset_not_uploaded",
+      "portrait_asset": "art/portraits/exec_065.webp",
+      "portrait_status": "owner_approved_asset_committed",
       "style": "approved_chibi_v1",
       "identity_art_approved": true,
       "portrait_approval_date": "2026-11-22",
-      "review_package": "chipwar_historical_chibi_batch3_review.zip"
+      "review_package": "chipwar_historical_chibi_batch3_review.zip",
+      "portrait_sha256": "66f0bd2acef642e3c2407824d57cef73ef2a92a1763e3ec590fc849f370a2881",
+      "portrait_source_archive": "chipwar_historical_chibi_batch3_review.zip"
     },
     {
       "character_id": "exec_067",
@@ -206,12 +228,14 @@
       "history_end_year": 2002,
       "founder_no_poach": false,
       "history_verified": true,
-      "portrait_asset": null,
-      "portrait_status": "owner_approved_asset_not_uploaded",
+      "portrait_asset": "art/portraits/exec_067.webp",
+      "portrait_status": "owner_approved_asset_committed",
       "style": "approved_chibi_v1",
       "identity_art_approved": true,
       "portrait_approval_date": "2026-11-22",
-      "review_package": "chipwar_historical_chibi_batch6_review.zip"
+      "review_package": "chipwar_historical_chibi_batch6_review.zip",
+      "portrait_sha256": "adb9c466ee8b6a346eb75f62d898d3d8eda5df2e425d37d7a9ddc10fddc1dd50",
+      "portrait_source_archive": "chipwar_historical_chibi_batch6_review.zip"
     },
     {
       "character_id": "exec_068",
@@ -222,12 +246,14 @@
       "history_end_year": 2006,
       "founder_no_poach": false,
       "history_verified": true,
-      "portrait_asset": null,
-      "portrait_status": "owner_approved_asset_not_uploaded",
+      "portrait_asset": "art/portraits/exec_068.webp",
+      "portrait_status": "owner_approved_asset_committed",
       "style": "approved_chibi_v1",
       "identity_art_approved": true,
       "portrait_approval_date": "2026-11-22",
-      "review_package": "chipwar_historical_chibi_batch6_review.zip"
+      "review_package": "chipwar_historical_chibi_batch6_review.zip",
+      "portrait_sha256": "6cc6142ff15ae522fd1d1ef53bcad18f8c6decb6a2ff0b4294a05b1b3e0fca19",
+      "portrait_source_archive": "chipwar_historical_chibi_batch6_review.zip"
     },
     {
       "character_id": "exec_069",
@@ -238,12 +264,14 @@
       "history_end_year": 2009,
       "founder_no_poach": false,
       "history_verified": true,
-      "portrait_asset": null,
-      "portrait_status": "owner_approved_asset_not_uploaded",
+      "portrait_asset": "art/portraits/exec_069.webp",
+      "portrait_status": "owner_approved_asset_committed",
       "style": "approved_chibi_v1",
       "identity_art_approved": true,
       "portrait_approval_date": "2026-11-22",
-      "review_package": "chipwar_historical_chibi_batch4_review.zip"
+      "review_package": "chipwar_historical_chibi_batch4_review.zip",
+      "portrait_sha256": "46d63b069f57d2916684182bb773ec42df2a1c57595c63d7502edd51cf09d9e0",
+      "portrait_source_archive": "chipwar_historical_chibi_batch4_review.zip"
     },
     {
       "character_id": "exec_070",
@@ -254,12 +282,14 @@
       "history_end_year": 2002,
       "founder_no_poach": false,
       "history_verified": true,
-      "portrait_asset": null,
-      "portrait_status": "owner_approved_asset_not_uploaded",
+      "portrait_asset": "art/portraits/exec_070.webp",
+      "portrait_status": "owner_approved_asset_committed",
       "style": "approved_chibi_v1",
       "identity_art_approved": true,
       "portrait_approval_date": "2026-11-22",
-      "review_package": "chipwar_historical_chibi_batch4_review.zip"
+      "review_package": "chipwar_historical_chibi_batch4_review.zip",
+      "portrait_sha256": "0a5be94ddbb9fd89d5172918e6b43df41c4f2587dfc98e5a5c3371fa497f8af2",
+      "portrait_source_archive": "chipwar_historical_chibi_batch4_review.zip"
     },
     {
       "character_id": "exec_071",
@@ -270,15 +300,17 @@
       "history_end_year": 2009,
       "founder_no_poach": false,
       "history_verified": true,
-      "portrait_asset": null,
-      "portrait_status": "owner_approved_asset_not_uploaded",
+      "portrait_asset": "art/portraits/exec_071.webp",
+      "portrait_status": "owner_approved_asset_committed",
       "style": "approved_chibi_v1",
       "identity_art_approved": true,
       "portrait_approval_date": "2026-11-22",
       "review_package": "chipwar_historical_chibi_batch6_review.zip",
       "history_end_year_verified": false,
       "last_documented_year": 2004,
-      "history_end_year_note": "2009 is the configured game horizon, NOT an independently verified departure date."
+      "history_end_year_note": "2009 is the configured game horizon, NOT an independently verified departure date.",
+      "portrait_sha256": "f17427f0c2926058507eb71b49ed39152bf34eede6810f7d05573f38f4eb6827",
+      "portrait_source_archive": "chipwar_historical_chibi_batch6_review.zip"
     },
     {
       "character_id": "exec_072",
@@ -289,12 +321,14 @@
       "history_end_year": 2009,
       "founder_no_poach": false,
       "history_verified": true,
-      "portrait_asset": null,
-      "portrait_status": "owner_approved_asset_not_uploaded",
+      "portrait_asset": "art/portraits/exec_072.webp",
+      "portrait_status": "owner_approved_asset_committed",
       "style": "approved_chibi_v1",
       "identity_art_approved": true,
       "portrait_approval_date": "2026-11-22",
-      "review_package": "chipwar_historical_chibi_batch4_review.zip"
+      "review_package": "chipwar_historical_chibi_batch4_review.zip",
+      "portrait_sha256": "a5aededec564d2c354c1b87dedad3efa81e896b8a23d47885b48a862c6117017",
+      "portrait_source_archive": "chipwar_historical_chibi_batch4_review.zip"
     },
     {
       "character_id": "exec_073",
@@ -305,12 +339,14 @@
       "history_end_year": 2009,
       "founder_no_poach": false,
       "history_verified": true,
-      "portrait_asset": null,
-      "portrait_status": "owner_approved_asset_not_uploaded",
+      "portrait_asset": "art/portraits/exec_073.webp",
+      "portrait_status": "owner_approved_asset_committed",
       "style": "approved_chibi_v1",
       "identity_art_approved": true,
       "portrait_approval_date": "2026-11-22",
-      "review_package": "chipwar_historical_chibi_batch4_review.zip"
+      "review_package": "chipwar_historical_chibi_batch4_review.zip",
+      "portrait_sha256": "e5e4c8a6c49f27fd7aca1c9add688d1f88b7ca076ea9af026584c08b0ff8209d",
+      "portrait_source_archive": "chipwar_historical_chibi_batch4_review.zip"
     },
     {
       "character_id": "exec_074",
@@ -321,12 +357,14 @@
       "history_end_year": 2011,
       "founder_no_poach": false,
       "history_verified": true,
-      "portrait_asset": null,
-      "portrait_status": "owner_approved_asset_not_uploaded",
+      "portrait_asset": "art/portraits/exec_074.webp",
+      "portrait_status": "owner_approved_asset_committed",
       "style": "approved_chibi_v1",
       "identity_art_approved": true,
       "portrait_approval_date": "2026-11-22",
-      "review_package": "chipwar_historical_chibi_batch5_review.zip"
+      "review_package": "chipwar_historical_chibi_batch5_review.zip",
+      "portrait_sha256": "a025003b0f31c5c40cc0d3296e3f3982eb4e31049f8c79c1785539c355ee52dc",
+      "portrait_source_archive": "chipwar_historical_chibi_batch5_review.zip"
     },
     {
       "character_id": "exec_075",
@@ -337,12 +375,14 @@
       "history_end_year": 2011,
       "founder_no_poach": false,
       "history_verified": true,
-      "portrait_asset": null,
-      "portrait_status": "owner_approved_asset_not_uploaded",
+      "portrait_asset": "art/portraits/exec_075.webp",
+      "portrait_status": "owner_approved_asset_committed",
       "style": "approved_chibi_v1",
       "identity_art_approved": true,
       "portrait_approval_date": "2026-11-22",
-      "review_package": "chipwar_historical_chibi_batch5_review.zip"
+      "review_package": "chipwar_historical_chibi_batch5_review.zip",
+      "portrait_sha256": "cd09174e7da47a1924f27d177677eaaedc413cc8f56aaa38d8dc63c51b99ed5e",
+      "portrait_source_archive": "chipwar_historical_chibi_batch5_review.zip"
     },
     {
       "character_id": "exec_076",
@@ -353,12 +393,14 @@
       "history_end_year": 2011,
       "founder_no_poach": false,
       "history_verified": true,
-      "portrait_asset": null,
-      "portrait_status": "owner_approved_asset_not_uploaded",
+      "portrait_asset": "art/portraits/exec_076.webp",
+      "portrait_status": "owner_approved_asset_committed",
       "style": "approved_chibi_v1",
       "identity_art_approved": true,
       "portrait_approval_date": "2026-11-22",
-      "review_package": "chipwar_historical_chibi_batch5_review.zip"
+      "review_package": "chipwar_historical_chibi_batch5_review.zip",
+      "portrait_sha256": "6b0651809d4f38940923c0b0d4b43c20abf94eb109dc3f13332668d5d09c66ac",
+      "portrait_source_archive": "chipwar_historical_chibi_batch5_review.zip"
     },
     {
       "character_id": "exec_077",
@@ -369,12 +411,14 @@
       "history_end_year": 2030,
       "founder_no_poach": false,
       "history_verified": true,
-      "portrait_asset": null,
-      "portrait_status": "owner_approved_asset_not_uploaded",
+      "portrait_asset": "art/portraits/exec_077.webp",
+      "portrait_status": "owner_approved_asset_committed",
       "style": "approved_chibi_v1",
       "identity_art_approved": true,
       "portrait_approval_date": "2026-11-22",
-      "review_package": "chipwar_historical_chibi_four_review_v1.zip"
+      "review_package": "chipwar_historical_chibi_four_review_v1.zip",
+      "portrait_sha256": "fc6d890a060f248365f22c4def39b45cfae8e1ff6d5a7ff345723b0536b60cd4",
+      "portrait_source_archive": "chipwar_historical_chibi_four_review_v1.zip"
     },
     {
       "character_id": "exec_078",
@@ -385,12 +429,14 @@
       "history_end_year": 2024,
       "founder_no_poach": false,
       "history_verified": true,
-      "portrait_asset": null,
-      "portrait_status": "owner_approved_asset_not_uploaded",
+      "portrait_asset": "art/portraits/exec_078.webp",
+      "portrait_status": "owner_approved_asset_committed",
       "style": "approved_chibi_v1",
       "identity_art_approved": true,
       "portrait_approval_date": "2026-11-22",
-      "review_package": "chipwar_historical_chibi_batch5_review.zip"
+      "review_package": "chipwar_historical_chibi_batch5_review.zip",
+      "portrait_sha256": "080ef5f34d63c991b4497588804834b4f93d2f458b8cbfea54fea361988fa57b",
+      "portrait_source_archive": "chipwar_historical_chibi_batch5_review.zip"
     }
   ],
   "extra_approved_unmapped_portraits": [
