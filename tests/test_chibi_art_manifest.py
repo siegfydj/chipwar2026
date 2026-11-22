@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT / "web" / "art" / "chibi_character_manifest.json"
 ROSTER = ROOT / "chipwar" / "data" / "executives.json"
-APPROVED_IDS = {"exec_055", "exec_056", "exec_057", "exec_058", "exec_059", "exec_060", "exec_062", "exec_077"}
+APPROVED_IDS = {"exec_055", "exec_056", "exec_057", "exec_058", "exec_059", "exec_060", "exec_061", "exec_062", "exec_063", "exec_064", "exec_065", "exec_077"}
 
 def test_historical_chibi_manifest_ids_and_flags():
     manifest = json.loads(ART.read_text(encoding="utf-8"))
@@ -31,7 +31,7 @@ def test_historical_chibi_manifest_ids_and_flags():
         if cid in APPROVED_IDS:
             assert mapped["portrait_status"] == "owner_approved_asset_not_uploaded"
             assert mapped["portrait_approval_date"] == "2026-11-22"
-            assert mapped["review_package"] == ("chipwar_historical_chibi_batch2_review.zip" if cid in {"exec_056", "exec_058", "exec_059", "exec_060"} else "chipwar_historical_chibi_four_review_v1.zip")
+            assert mapped["review_package"] == ("chipwar_historical_chibi_batch3_review.zip" if cid in {"exec_061", "exec_063", "exec_064", "exec_065"} else "chipwar_historical_chibi_batch2_review.zip" if cid in {"exec_056", "exec_058", "exec_059", "exec_060"} else "chipwar_historical_chibi_four_review_v1.zip")
         else:
             assert mapped["portrait_status"] == "awaiting_identity_specific_art"
 
