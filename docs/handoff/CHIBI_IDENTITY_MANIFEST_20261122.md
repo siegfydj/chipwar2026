@@ -1,6 +1,6 @@
 # Q 版正式角色 ID 與美術資產契約
 
-狀態：第一階段已實作（manifest + 自動測試）；**四位真實高管候選已獲擁有者 2026-11-22 核准，圖片尚未上傳 GitHub 或接入遊戲**。其餘人物仍待個別驗收。
+狀態：第一階段已實作（manifest + 自動測試）；**共 12 位真實高管個別肖像已獲擁有者 2026-11-22 核准，圖片尚未上傳 GitHub 或接入遊戲**。其餘人物仍待個別驗收。
 
 ## 已完成
 - `web/art/chibi_character_manifest.json`：從 `chipwar/data/executives.json` 中的 23 位 `historical` 高管建立固定 ID 與來源年份、所屬公司、不可挖角標記、史實查證狀態。
@@ -34,8 +34,15 @@
 - **驗收結果：PASS。** 擁有者回覆「四位真人高管 Q 版肖像驗收通過，依照目前的美術與身份映射繼續製作。」已核准的是人物造型，不是每一項歷史或生物特徵都經獨立考證。ZIP 存於本次對話附件環境，未上傳 GitHub。
 - 已將 `exec_056`、`exec_058`、`exec_059`、`exec_060` 標記為 `owner_approved_asset_not_uploaded`，並更新回歸測試；`portrait_asset` 仍是 null。
 
-## 第三批四位肖像候選（2026-11-22，待個別驗收）
+## 第三批四位肖像（2026-11-22 已獲擁有者核准）
 
 - 依同一已核准 Q 版畫風製作候選：左上 `exec_061` Doug Grose、右上 `exec_063` Pat Gelsinger、左下 `exec_064` Randhir Thakur、右下 `exec_065` 蔣尚義。
 - 可離線開啟的審查包：`chipwar_historical_chibi_batch3_review.zip`（`review.html`、四張 WebP、`candidates.json` 及原始候選合圖）。
-- **目前只是候選**：沒有取得這四位的個別外觀核准，也尚未入庫／接入遊戲；`chibi_character_manifest.json` 的對應 `identity_art_approved` 保持 false。非所有人物特徵都已獲真實照片核實。
+- **驗收結果：PASS**。擁有者明確回覆第三批四位 Q 版肖像驗收通過、要求記錄到 GitHub。`exec_061`、`exec_063`、`exec_064`、`exec_065` 已記錄 `owner_approved_asset_not_uploaded`、審查包與驗收日期；`portrait_asset` 仍為 null。人物特徵未宣稱經獨立史實查證。
+
+## 第四批四位候選（2026-11-22，待個別人物驗收）
+
+- 左上 `exec_069` 何晶、右上 `exec_070` Barry Waite、左下 `exec_072` 謝松輝、右下 `exec_073` Hector Ruiz。
+- 已製作離線檢視包 `chipwar_historical_chibi_batch4_review.zip`，包含 4 張 WebP、候選合圖、`candidates.json`、`review.html` 與 README。
+- **僅候選，並非通過驗收**；本批人物的 `portrait_status` 與 `portrait_asset` 維持待驗收／null，尚未進 GitHub 靜態二進位資產。需要擁有者核准後才能標記。
+- 使用者先前提出將「郭台銘那張改老改醜」之美術調整，其指涉可能和目前正規 `exec_055`～`exec_078` 名冊不同，未查明確對應前不得錯綁成任何史實人物 ID。
