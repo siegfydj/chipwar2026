@@ -1,5 +1,5 @@
 {
-  "_comment": "T10 executives (docs/design/EXECUTIVES_FACTIONS.md). Fictional names except the special characters (special=true; exec_050-054 masked tribute names, based_on_real_person=true, owner-approved exception 2026-11-13) which appear only when config executives.special_characters is true. Attributes 0-100; salary = USD million per year (converted to game money by config executives.salary_to_money). Source: Gemini draft reviewed in docs/handoff/incoming/executives_draft_notes.md. bio_is_placeholder=true bios are archetype templates.",
+  "_comment": "T10 executives (docs/design/EXECUTIVES_FACTIONS.md). Fictional names except the special characters (special=true; exec_050-054 masked tribute names, based_on_real_person=true, owner-approved exception 2026-11-13) which appear only when config executives.special_characters is true. Attributes 0-100; salary = USD million per year (converted to game money by config executives.salary_to_money). Source: Gemini draft reviewed in docs/handoff/incoming/executives_draft_notes.md. bio_is_placeholder=true bios are archetype templates. exec_055-078 (2026-11-22): historical founder/start teams from Perplexity research (docs in /mnt/project-files/chipwar/t10), owner policy: real names by default, hidden with special_characters=false; attributes and salaries are game settings. start_position = post held when the company starts the game; no_poach = founders cannot be poached. historical.verified=false marks entries whose facts conflict with commonly reported history (see review_note); the owner chose to keep them for gameplay. 2026-11-22 corrections: historical mode uses corrected years/posts (historical.researched_years keeps the original research); exec_066 'Chung-Mou Chan' was removed as a duplicate of Morris Chang (Chang Chung-mou, UMC chairman until 1991).",
   "archetypes": {
     "yield_master": {
       "zh": "良率大師",
@@ -1191,6 +1191,966 @@
       "special": true,
       "abilities": [],
       "based_on_real_person": true
+    },
+    {
+      "id": "exec_055",
+      "name_zh": "張忠謀",
+      "name_en": "Morris Chang",
+      "archetype": "visionary",
+      "available": [
+        1987,
+        2018
+      ],
+      "home": "tsmc",
+      "stamina": 85,
+      "operations": 70,
+      "research": 75,
+      "business": 95,
+      "loyalty": 100,
+      "salary": 3.0,
+      "bio_zh": "台積電創辦人，1987 年創立公司並任董事長至 2018 年，開創專業晶圓代工模式。曾任德州儀器高階主管。",
+      "bio_en": "Founded TSMC in 1987 and chaired it until 2018, creating the dedicated-foundry business model; formerly a senior Texas Instruments executive.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "Founder & Chairman",
+        "relationship_to_start": "founder",
+        "years_at_company": [
+          1987,
+          2018
+        ],
+        "confidence": "high",
+        "sources": [
+          "https://www.tsmc.com/english/aboutTSMC",
+          "https://www.tsmc.com/english/investorRelations/annual_reports"
+        ],
+        "verified": true
+      },
+      "start_position": "ceo",
+      "no_poach": true
+    },
+    {
+      "id": "exec_056",
+      "name_zh": "曾繁城",
+      "name_en": "F.C. Tseng",
+      "archetype": "process_pioneer",
+      "available": [
+        1987,
+        2018
+      ],
+      "home": "tsmc",
+      "stamina": 80,
+      "operations": 75,
+      "research": 88,
+      "business": 45,
+      "loyalty": 95,
+      "salary": 2.0,
+      "bio_zh": "台積電創始團隊成員，主導早期技術開發，後任副董事長。",
+      "bio_en": "Member of TSMC's founding team who led its early technology development and later served as vice chairman.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "Executive Vice President, R&D",
+        "relationship_to_start": "at_start",
+        "years_at_company": [
+          1987,
+          2018
+        ],
+        "confidence": "medium",
+        "sources": [
+          "https://www.tsmc.com/english/investorRelations/annual_reports",
+          "https://www.tsmc.com/english/newsCenter/news/2018/20180605"
+        ],
+        "verified": true
+      },
+      "start_position": "cto",
+      "no_poach": false
+    },
+    {
+      "id": "exec_057",
+      "name_zh": "曹興誠",
+      "name_en": "Robert H. C. Tsao",
+      "archetype": "deal_maker",
+      "available": [
+        1987,
+        2006
+      ],
+      "home": "umc",
+      "stamina": 85,
+      "operations": 65,
+      "research": 60,
+      "business": 92,
+      "loyalty": 100,
+      "salary": 2.5,
+      "bio_zh": "聯電創辦人之一，1980 年起領導公司，1990 年任總經理，帶領聯電早期成長與轉型晶圓代工。曾任職工研院。",
+      "bio_en": "A UMC founder who led the company from 1980 and was its president in 1990, driving early growth and the shift to foundry; formerly at ITRI.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "President",
+        "relationship_to_start": "founder",
+        "years_at_company": [
+          1980,
+          2006
+        ],
+        "confidence": "high",
+        "sources": [
+          "https://www.umc.com/en/Milestone/UMC_milestone",
+          "http://archive.computerhistory.org/resources/access/text/2013/04/102723447-05-01-acc.pdf"
+        ],
+        "verified": true
+      },
+      "start_position": "ceo",
+      "no_poach": true
+    },
+    {
+      "id": "exec_058",
+      "name_zh": "尹鍾龍",
+      "name_en": "Jong-yong Yun",
+      "archetype": "turnaround",
+      "available": [
+        1996,
+        2008
+      ],
+      "home": "samsung",
+      "stamina": 75,
+      "operations": 85,
+      "research": 60,
+      "business": 85,
+      "loyalty": 95,
+      "salary": 4.0,
+      "bio_zh": "1996～2008 年任三星電子執行長，任內三星晶圓代工開始承接外部客戶。",
+      "bio_en": "CEO of Samsung Electronics from 1996 to 2008, the period in which its foundry business began serving external customers.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "CEO of Samsung Electronics",
+        "relationship_to_start": "at_start",
+        "years_at_company": [
+          1996,
+          2008
+        ],
+        "confidence": "high",
+        "sources": [
+          "https://images.samsung.com/is/content/samsung/p5/co/aboutsamsung/2005_E.pdf",
+          "https://images.samsung.com/is/content/samsung/p5/global/ir/docs/SE2008_eng_final.pdf"
+        ],
+        "verified": true
+      },
+      "start_position": "ceo",
+      "no_poach": false
+    },
+    {
+      "id": "exec_059",
+      "name_zh": "權五鉉",
+      "name_en": "Oh-Hyun Kwon",
+      "archetype": "veteran_operator",
+      "available": [
+        2000,
+        2018
+      ],
+      "home": "samsung",
+      "stamina": 85,
+      "operations": 88,
+      "research": 80,
+      "business": 55,
+      "loyalty": 90,
+      "salary": 3.0,
+      "bio_zh": "2005 年任三星 System LSI 事業部總裁，任內擴大對外晶圓代工並與高通簽下代工合作。",
+      "bio_en": "President of Samsung's System LSI business in 2005, when it expanded external foundry services and signed a foundry agreement with Qualcomm.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "President, System LSI Business",
+        "relationship_to_start": "at_start",
+        "years_at_company": [
+          2000,
+          2018
+        ],
+        "confidence": "high",
+        "sources": [
+          "https://www.qualcomm.com/news/releases/2005/11/qualcomm-selects-samsung-electronics-co-ltd-new-supply-partnership",
+          "https://images.samsung.com/is/content/samsung/p5/co/aboutsamsung/2005_E.pdf"
+        ],
+        "verified": true
+      },
+      "start_position": "coo",
+      "no_poach": false
+    },
+    {
+      "id": "exec_060",
+      "name_zh": "李潤雨",
+      "name_en": "Yoon-Woo Lee",
+      "archetype": "process_pioneer",
+      "available": [
+        2005,
+        2008
+      ],
+      "home": "samsung",
+      "stamina": 70,
+      "operations": 70,
+      "research": 85,
+      "business": 50,
+      "loyalty": 90,
+      "salary": 3.0,
+      "bio_zh": "三星電子副會長兼技術長，任期正值三星晶圓代工開始服務外部客戶。",
+      "bio_en": "Vice chairman and corporate CTO of Samsung Electronics while its foundry business began serving external customers.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "Vice Chairman, Corporate CTO and Global Collaboration",
+        "relationship_to_start": "at_start",
+        "years_at_company": [
+          2005,
+          2008
+        ],
+        "confidence": "high",
+        "sources": [
+          "https://images.samsung.com/is/content/samsung/p5/global/ir/docs/SE2008_eng_final.pdf",
+          "https://images.samsung.com/is/content/samsung/p5/in/aboutsamsung/2007_E.pdf"
+        ],
+        "verified": true
+      },
+      "start_position": "cto",
+      "no_poach": false
+    },
+    {
+      "id": "exec_061",
+      "name_zh": "Doug Grose",
+      "name_en": "Doug Grose",
+      "archetype": "fab_builder",
+      "available": [
+        2009,
+        2011
+      ],
+      "home": "globalfoundries",
+      "stamina": 80,
+      "operations": 88,
+      "research": 60,
+      "business": 55,
+      "loyalty": 85,
+      "salary": 2.5,
+      "bio_zh": "格羅方德 2009 年自 AMD 分拆後的首任執行長，原任 AMD 製造營運資深副總裁。",
+      "bio_en": "GlobalFoundries' first CEO after its 2009 spin-off from AMD; previously AMD's senior vice president of manufacturing operations.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "Chief Executive Officer",
+        "relationship_to_start": "at_start",
+        "years_at_company": [
+          2009,
+          2011
+        ],
+        "confidence": "high",
+        "sources": [
+          "https://www.sec.gov/Archives/edgar/data/2488/000119312509083507/dex991.htm",
+          "https://www.informationweek.com/it-infrastructure/amd-spins-off-globalfoundries-chip-making-unit"
+        ],
+        "verified": true
+      },
+      "start_position": "ceo",
+      "no_poach": false
+    },
+    {
+      "id": "exec_062",
+      "name_zh": "張汝京",
+      "name_en": "Richard Chang",
+      "archetype": "fab_builder",
+      "available": [
+        2000,
+        2009
+      ],
+      "home": "smic",
+      "stamina": 90,
+      "operations": 90,
+      "research": 70,
+      "business": 65,
+      "loyalty": 100,
+      "salary": 1.5,
+      "bio_zh": "中芯國際創辦人，2000 年創立公司並任總裁兼執行長至 2009 年。曾任職德州儀器與世大半導體。",
+      "bio_en": "Founded SMIC in 2000 and led it as president and CEO until 2009; formerly at Texas Instruments and Worldwide Semiconductor.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "Founder, President and CEO",
+        "relationship_to_start": "founder",
+        "years_at_company": [
+          2000,
+          2009
+        ],
+        "confidence": "high",
+        "sources": [
+          "https://www.smics.com/en/site/news_read/4321",
+          "https://www.eetimes.com/update-smic-founder-chang-quits-post/"
+        ],
+        "verified": true
+      },
+      "start_position": "ceo",
+      "no_poach": true
+    },
+    {
+      "id": "exec_063",
+      "name_zh": "Pat Gelsinger",
+      "name_en": "Pat Gelsinger",
+      "archetype": "visionary",
+      "available": [
+        2021,
+        2024
+      ],
+      "home": "intel_foundry",
+      "stamina": 85,
+      "operations": 65,
+      "research": 85,
+      "business": 80,
+      "loyalty": 90,
+      "salary": 8.0,
+      "bio_zh": "2021 年回任英特爾執行長，任內推出英特爾晶圓代工服務（IFS）。曾任 VMware 執行長。",
+      "bio_en": "Returned to Intel as CEO in 2021 and launched Intel Foundry Services; previously CEO of VMware.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "CEO of Intel",
+        "relationship_to_start": "at_start",
+        "years_at_company": [
+          2021,
+          2024
+        ],
+        "confidence": "high",
+        "sources": [
+          "https://www.intel.com/content/www/us/en/newsroom/news/pat-gelsinger-returns-to-intel-as-ceo.html",
+          "https://www.intc.com/investor-relations/financial-information/annual-reports"
+        ],
+        "verified": true
+      },
+      "start_position": "ceo",
+      "no_poach": false
+    },
+    {
+      "id": "exec_064",
+      "name_zh": "Randhir Thakur",
+      "name_en": "Randhir Thakur",
+      "archetype": "deal_maker",
+      "available": [
+        2021,
+        2023
+      ],
+      "home": "intel_foundry",
+      "stamina": 80,
+      "operations": 70,
+      "research": 65,
+      "business": 85,
+      "loyalty": 85,
+      "salary": 3.0,
+      "bio_zh": "2021 年英特爾晶圓代工服務（IFS）成立時的總裁，負責對外代工業務。",
+      "bio_en": "President of Intel Foundry Services at its 2021 launch, leading the external foundry business.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "President, Intel Foundry Services",
+        "relationship_to_start": "at_start",
+        "years_at_company": [
+          2021,
+          2023
+        ],
+        "confidence": "high",
+        "sources": [
+          "https://www.intel.com/content/www/us/en/newsroom/news/pat-gelsinger-returns-to-intel-as-ceo.html",
+          "https://www.intc.com/investor-relations/financial-information/annual-reports"
+        ],
+        "verified": true
+      },
+      "start_position": "cso",
+      "no_poach": false
+    },
+    {
+      "id": "exec_065",
+      "name_zh": "蔣尚義",
+      "name_en": "Chiang Shang-yi",
+      "archetype": "process_pioneer",
+      "available": [
+        1997,
+        2013
+      ],
+      "home": "tsmc",
+      "stamina": 80,
+      "operations": 70,
+      "research": 92,
+      "business": 40,
+      "loyalty": 90,
+      "salary": 2.0,
+      "bio_zh": "1997 年自 HP 加入台積電主持研發，2006 年退休，2009～2013 年回任，帶領先進製程開發。",
+      "bio_en": "Joined TSMC from HP in 1997 to lead R&D, retired in 2006 and returned 2009-2013 to drive advanced-process development.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "Director of R&D",
+        "relationship_to_start": "at_start",
+        "years_at_company": [
+          1997,
+          2013
+        ],
+        "confidence": "medium",
+        "sources": [
+          "https://www.tsmc.com/english/investorRelations/annual_reports",
+          "https://www.tsmc.com/english/newsCenter/news/2018/20180605"
+        ],
+        "verified": true,
+        "review_note": "Corrected: joined TSMC in 1997 (from HP) as R&D head, retired 2006, returned 2009-2013.",
+        "researched_years": [
+          1987,
+          1997
+        ]
+      },
+      "no_poach": false
+    },
+    {
+      "id": "exec_067",
+      "name_zh": "劉英達",
+      "name_en": "I. D. Liu",
+      "archetype": "yield_master",
+      "available": [
+        1987,
+        1991
+      ],
+      "home": "umc",
+      "stamina": 85,
+      "operations": 90,
+      "research": 65,
+      "business": 40,
+      "loyalty": 80,
+      "salary": 1.5,
+      "bio_zh": "約 1990 年領導聯電營運，負責製造與生產執行。",
+      "bio_en": "Led UMC's operations organization around 1990, overseeing manufacturing and production execution.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "Executive Vice President, Operations",
+        "relationship_to_start": "at_start",
+        "years_at_company": [
+          1980,
+          1991
+        ],
+        "confidence": "medium",
+        "sources": [
+          "http://archive.computerhistory.org/resources/access/text/2013/04/102723447-05-01-acc.pdf",
+          "https://www.umc.com/en/Milestone/UMC_milestone"
+        ],
+        "verified": false,
+        "review_note": "Kept as researched; no independent source found for title and years.",
+        "researched_years": [
+          1980,
+          1991
+        ]
+      },
+      "no_poach": false,
+      "start_position": "coo"
+    },
+    {
+      "id": "exec_068",
+      "name_zh": "宣明智",
+      "name_en": "John Hsuan",
+      "archetype": "deal_maker",
+      "available": [
+        1987,
+        2006
+      ],
+      "home": "umc",
+      "stamina": 85,
+      "operations": 55,
+      "research": 60,
+      "business": 90,
+      "loyalty": 80,
+      "salary": 1.5,
+      "bio_zh": "聯電創始團隊成員，1990 年前後主管行銷業務，日後任總經理與副董事長。",
+      "bio_en": "Led UMC's marketing and sales organization around 1990, supporting customer development and commercial expansion.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "Executive Vice President, Marketing",
+        "relationship_to_start": "at_start",
+        "years_at_company": [
+          1987,
+          2006
+        ],
+        "confidence": "medium",
+        "sources": [
+          "http://archive.computerhistory.org/resources/access/text/2013/04/102723447-05-01-acc.pdf",
+          "https://www.umc.com/en/Milestone/UMC_milestone"
+        ],
+        "verified": false,
+        "review_note": "Corrected: founding-team member who stayed in UMC senior roles (later president and vice chairman) until about 2006.",
+        "researched_years": [
+          1980,
+          1991
+        ]
+      },
+      "no_poach": false,
+      "start_position": "cso"
+    },
+    {
+      "id": "exec_069",
+      "name_zh": "何晶",
+      "name_en": "Ho Ching",
+      "archetype": "visionary",
+      "available": [
+        1987,
+        2009
+      ],
+      "home": "chartered",
+      "stamina": 80,
+      "operations": 70,
+      "research": 70,
+      "business": 90,
+      "loyalty": 90,
+      "salary": 2.0,
+      "bio_zh": "1987 年進入特許半導體董事會，後於 1995～2009 年任董事長。",
+      "bio_en": "Joined Chartered's board in 1987 and later served as chairman from 1995 to 2009.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "Director",
+        "relationship_to_start": "at_start",
+        "years_at_company": [
+          1987,
+          2009
+        ],
+        "confidence": "high",
+        "sources": [
+          "https://www.sec.gov/Archives/edgar/data/1095270/000095014402002166/u91890e20-f.txt",
+          "https://www.nas.gov.sg/archivesonline/data/pdfdoc/19940225_0001.pdf",
+          "https://en.wikipedia.org/wiki/Chartered_Semiconductor_Manufacturing"
+        ],
+        "verified": true,
+        "review_note": "Chairman of Chartered (Wikipedia infobox); kept as start-team leader.",
+        "researched_years": [
+          1987,
+          2009
+        ]
+      },
+      "no_poach": false,
+      "start_position": "ceo"
+    },
+    {
+      "id": "exec_070",
+      "name_zh": "Barry Waite",
+      "name_en": "Barry Waite",
+      "archetype": "turnaround",
+      "available": [
+        1998,
+        2002
+      ],
+      "home": "chartered",
+      "stamina": 75,
+      "operations": 75,
+      "research": 55,
+      "business": 85,
+      "loyalty": 70,
+      "salary": 3.0,
+      "bio_zh": "約 1998～2002 年任特許半導體總裁兼執行長，帶領公司擴張與上市。",
+      "bio_en": "Led Chartered Semiconductor as president and CEO during its foundry expansion and public-listing period.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "President and Chief Executive Officer",
+        "relationship_to_start": "later_appointment",
+        "years_at_company": [
+          1998,
+          2002
+        ],
+        "confidence": "high",
+        "sources": [
+          "https://www.sec.gov/Archives/edgar/data/1095270/000095014402002166/u91890e20-f.txt",
+          "https://media.corporate-ir.net/media_files/irol/93/93866/reports/CHRT_1999_AR.pdf"
+        ],
+        "verified": true,
+        "review_note": "Corrected: Chartered president and CEO about 1998-2002, not a 1987 founder.",
+        "researched_years": [
+          1999,
+          2009
+        ]
+      },
+      "no_poach": false
+    },
+    {
+      "id": "exec_071",
+      "name_zh": "John Martin",
+      "name_en": "John Martin",
+      "archetype": "process_pioneer",
+      "available": [
+        1999,
+        2009
+      ],
+      "home": "chartered",
+      "stamina": 75,
+      "operations": 60,
+      "research": 85,
+      "business": 45,
+      "loyalty": 70,
+      "salary": 1.5,
+      "bio_zh": "在特許半導體擴張期間領導技術開發部門。",
+      "bio_en": "Led Chartered's technology development organization during its foundry expansion period.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "Vice President, Technology Development",
+        "relationship_to_start": "later_appointment",
+        "years_at_company": [
+          1999,
+          2009
+        ],
+        "confidence": "high",
+        "sources": [
+          "https://www.sec.gov/Archives/edgar/data/1095270/000095014402002166/u91890e20-f.txt",
+          "https://media.corporate-ir.net/media_files/irol/93/93866/reports/CHRT_1999_AR.pdf"
+        ],
+        "verified": false,
+        "review_note": "Kept as researched; no independent source found.",
+        "researched_years": [
+          1999,
+          2009
+        ]
+      },
+      "no_poach": false
+    },
+    {
+      "id": "exec_072",
+      "name_zh": "謝松輝",
+      "name_en": "Chia Song Hwee",
+      "archetype": "cost_cutter",
+      "available": [
+        1999,
+        2009
+      ],
+      "home": "chartered",
+      "stamina": 80,
+      "operations": 85,
+      "research": 45,
+      "business": 70,
+      "loyalty": 75,
+      "salary": 1.8,
+      "bio_zh": "2002 年起任特許半導體執行長，直到 2009 年併入格羅方德。",
+      "bio_en": "CEO of Chartered Semiconductor from 2002 until its 2009 merger into GlobalFoundries.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "Senior Vice President, Chief Financial Officer and Chief Administrative Officer",
+        "relationship_to_start": "later_appointment",
+        "years_at_company": [
+          1999,
+          2009
+        ],
+        "confidence": "high",
+        "sources": [
+          "https://www.sec.gov/Archives/edgar/data/1095270/000095014402002166/u91890e20-f.txt",
+          "https://media.corporate-ir.net/media_files/irol/93/93866/reports/CHRT_1999_AR.pdf",
+          "https://en.wikipedia.org/wiki/Chartered_Semiconductor_Manufacturing"
+        ],
+        "verified": true,
+        "review_note": "Corrected: Chartered CEO from 2002 until the 2009 merger into GlobalFoundries; not a 1987 founder.",
+        "researched_years": [
+          1999,
+          2009
+        ]
+      },
+      "no_poach": false
+    },
+    {
+      "id": "exec_073",
+      "name_zh": "Hector Ruiz",
+      "name_en": "Hector Ruiz",
+      "archetype": "visionary",
+      "available": [
+        2009,
+        2009
+      ],
+      "home": "globalfoundries",
+      "stamina": 70,
+      "operations": 65,
+      "research": 70,
+      "business": 85,
+      "loyalty": 75,
+      "salary": 3.0,
+      "bio_zh": "2009 年 3 月格羅方德自 AMD 分拆時任首任董事長，同年 11 月卸任。",
+      "bio_en": "Served as GlobalFoundries' first chairman when the company was spun off from AMD in March 2009.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "Chairman of the Board",
+        "relationship_to_start": "at_start",
+        "years_at_company": [
+          2009,
+          2009
+        ],
+        "confidence": "high",
+        "sources": [
+          "https://www.sec.gov/Archives/edgar/data/2488/000119312509083507/dex991.htm",
+          "https://www.informationweek.com/it-infrastructure/amd-spins-off-globalfoundries-chip-making-unit",
+          "https://www.hpcwire.com/2009/11/02/ruiz_resigns_as_globalfoundries_chairman/"
+        ],
+        "verified": true,
+        "review_note": "Corrected: GlobalFoundries chairman from the March 2009 spin-off until stepping down in November 2009.",
+        "researched_years": [
+          2009,
+          2011
+        ]
+      },
+      "no_poach": false
+    },
+    {
+      "id": "exec_074",
+      "name_zh": "Jim Doran",
+      "name_en": "Jim Doran",
+      "archetype": "fab_builder",
+      "available": [
+        2009,
+        2011
+      ],
+      "home": "globalfoundries",
+      "stamina": 80,
+      "operations": 88,
+      "research": 60,
+      "business": 45,
+      "loyalty": 80,
+      "salary": 2.0,
+      "bio_zh": "分拆後領導格羅方德德勒斯登主力廠 Fab 1。",
+      "bio_en": "Led GlobalFoundries' primary Dresden manufacturing facility, Fab 1, after the 2009 spin-off.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "Senior Vice President and General Manager, Fab 1",
+        "relationship_to_start": "at_start",
+        "years_at_company": [
+          2009,
+          2011
+        ],
+        "confidence": "high",
+        "sources": [
+          "https://www.businesswirechina.com/en/news/106.html",
+          "https://www.informationweek.com/it-infrastructure/amd-spins-off-globalfoundries-chip-making-unit",
+          "https://techpowerup.com/87174/globalfoundries-announces-key-leadership-additions"
+        ],
+        "verified": true,
+        "review_note": "Confirmed: SVP and general manager of Fab 1 (Dresden) in 2009, formerly COO of Spansion.",
+        "researched_years": [
+          2009,
+          2011
+        ]
+      },
+      "no_poach": false,
+      "start_position": "coo"
+    },
+    {
+      "id": "exec_075",
+      "name_zh": "Bruce McDougall",
+      "name_en": "Bruce McDougall",
+      "archetype": "cost_cutter",
+      "available": [
+        2009,
+        2011
+      ],
+      "home": "globalfoundries",
+      "stamina": 75,
+      "operations": 80,
+      "research": 40,
+      "business": 75,
+      "loyalty": 80,
+      "salary": 1.8,
+      "bio_zh": "格羅方德 2009 年分拆後的首任財務長。",
+      "bio_en": "Served as GlobalFoundries' first chief financial officer after its 2009 spin-off from AMD.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "Chief Financial Officer",
+        "relationship_to_start": "at_start",
+        "years_at_company": [
+          2009,
+          2011
+        ],
+        "confidence": "high",
+        "sources": [
+          "https://www.businesswirechina.com/en/news/106.html",
+          "https://www.informationweek.com/it-infrastructure/amd-spins-off-globalfoundries-chip-making-unit",
+          "https://techpowerup.com/87174/globalfoundries-announces-key-leadership-additions"
+        ],
+        "verified": true,
+        "review_note": "Corrected: chief financial officer, not sales head; has no game post at the start.",
+        "researched_years": [
+          2009,
+          2011
+        ]
+      },
+      "no_poach": false
+    },
+    {
+      "id": "exec_076",
+      "name_zh": "王寧國",
+      "name_en": "David N. K. Wang",
+      "archetype": "veteran_operator",
+      "available": [
+        2009,
+        2011
+      ],
+      "home": "smic",
+      "stamina": 80,
+      "operations": 88,
+      "research": 70,
+      "business": 60,
+      "loyalty": 80,
+      "salary": 2.0,
+      "bio_zh": "2009～2011 年任中芯國際總裁兼執行長，曾任應用材料高階主管。",
+      "bio_en": "President and CEO of SMIC from 2009 to 2011; previously a senior Applied Materials executive.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "Executive Vice President, Operations",
+        "relationship_to_start": "at_start",
+        "years_at_company": [
+          2009,
+          2011
+        ],
+        "confidence": "medium",
+        "sources": [
+          "https://www.eetimes.com/update-smic-founder-chang-quits-post/",
+          "https://www.smics.com/en/site/news_read/4321"
+        ],
+        "verified": true,
+        "review_note": "Corrected: joined SMIC as president and CEO in 2009 (left 2011); not at SMIC in 2000-2005.",
+        "researched_years": [
+          2000,
+          2005
+        ]
+      },
+      "no_poach": false
+    },
+    {
+      "id": "exec_077",
+      "name_zh": "梁孟松",
+      "name_en": "Liang Mong-song",
+      "archetype": "process_pioneer",
+      "available": [
+        2017,
+        2030
+      ],
+      "home": "smic",
+      "stamina": 90,
+      "operations": 70,
+      "research": 98,
+      "business": 35,
+      "loyalty": 75,
+      "salary": 2.5,
+      "bio_zh": "台積電研發要角，2017 年加入中芯國際任聯合執行長，推動先進製程開發。",
+      "bio_en": "A leading TSMC R&D figure who joined SMIC as co-CEO in 2017 to drive advanced-process development.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "Senior Director, Technology Development",
+        "relationship_to_start": "within_2_years",
+        "years_at_company": [
+          2017,
+          2030
+        ],
+        "confidence": "medium",
+        "sources": [
+          "https://www.economictimes.indiatimes.com/tech/technology/the-chinese-chipmaker-at-the-heart-of-the-us-china-tech-war/articleshow/113418484.cms",
+          "https://www.smics.com/en/site/news_read/4321"
+        ],
+        "verified": true,
+        "review_note": "Corrected: TSMC R&D until 2009; joined SMIC as co-CEO in 2017.",
+        "researched_years": [
+          2001,
+          2009
+        ]
+      },
+      "no_poach": false
+    },
+    {
+      "id": "exec_078",
+      "name_zh": "Keyvan Esfarjani",
+      "name_en": "Keyvan Esfarjani",
+      "archetype": "yield_master",
+      "available": [
+        2021,
+        2024
+      ],
+      "home": "intel_foundry",
+      "stamina": 80,
+      "operations": 90,
+      "research": 65,
+      "business": 55,
+      "loyalty": 85,
+      "salary": 3.0,
+      "bio_zh": "2021 年任英特爾製造、供應鏈與營運資深副總裁兼總經理，支援晶圓代工擴張。",
+      "bio_en": "Intel SVP and GM of Manufacturing, Supply Chain and Operations in 2021, supporting the foundry expansion.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "Chief Operating Officer, Intel Foundry Services",
+        "relationship_to_start": "at_start",
+        "years_at_company": [
+          2021,
+          2024
+        ],
+        "confidence": "medium",
+        "sources": [
+          "https://www.intel.com/content/www/us/en/newsroom/news/pat-gelsinger-returns-to-intel-as-ceo.html",
+          "https://www.intc.com/investor-relations/financial-information/annual-reports",
+          "https://www.semi.org/en/expositions-events/itpc/speaker-bio/keyvan-esfarjani"
+        ],
+        "verified": true,
+        "review_note": "Corrected title: Intel SVP and GM of Manufacturing, Supply Chain and Operations in 2021; left in 2024.",
+        "researched_years": [
+          2021,
+          2023
+        ]
+      },
+      "no_poach": false,
+      "start_position": "coo"
     }
   ]
 }

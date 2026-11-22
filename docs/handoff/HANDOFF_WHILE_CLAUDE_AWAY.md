@@ -40,6 +40,13 @@
 - 目前先完成視覺與資訊架構規格；不提早製作正式 Logo，不改現有企業資料或平衡。實作依資料揭露、API、UI、美術定稿四階段進行。
 - T2b 設計規格 PR 與 T20 PR #56 分離；PR #56 由另一執行帳號處理，本工作不改動該分支。
 
+## 2026-11-17 狀態更新（依 GitHub 即時資料）
+
+- PR #57 已於 2026-11-16 合併，merge commit：`79b295bd`。其 CI run #212 成功；job 步驟包含資料檢查、test suite、T7 50-seed、T17 capability-gap、standalone web build 與 JavaScript syntax check。
+- PR #57 的回溯審查發現 T0 角色篩選可能洩漏完整主資料關係；修正原則是「全部」顯示名錄全體，客戶／競爭對手篩選只使用玩家已知關係。詳見 `docs/handoff/reviews/PR57_REVIEW_2026-11-17.md`。
+- T2b 目前仍是設計規格，Phase A 尚未開始；不應把它誤報為已實作。
+- PR #56 仍為 Open，分支 `feature/t20-phase-a-engine-contract`，目前 head `eb1c522`；GitHub draft flag 為 false，最新 Actions run #222 成功。此 PR 由另一執行帳戶處理，本工作不得改動。
+
 ---|---|
 | 部署 | Cloudflare Pages：https://chipwar2026.pages.dev（main 合併即自動部署） |
 | 測試 | 114 passed；`python -m chipwar.lint` 0 errors |

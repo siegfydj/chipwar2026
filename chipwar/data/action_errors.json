@@ -662,5 +662,13 @@
     "label_en": "Amount within USD balance",
     "hint_zh": "請輸入大於 0 且不超過美元帳戶餘額的金額。",
     "hint_en": "Enter an amount above 0 and no more than the USD balance."
+  },
+  "exec_no_poach": {
+    "zh": "{name} 是創辦人，無法挖角",
+    "en": "{name} is a founder and cannot be poached.",
+    "label_zh": "可挖角對象",
+    "label_en": "Poachable executive",
+    "hint_zh": "創辦人不會離開自己的公司。",
+    "hint_en": "Founders do not leave their own company."
   }
 }

@@ -36,10 +36,13 @@ def exec_cfg(monkeypatch):
     return overrides
 
 
-def _game(company="tsmc", seed=1):
+def _game(company="tsmc", seed=1, start_team=False):
+    """A fresh game; by default without the historical start team so formulas see only `_put` staff."""
     g = SemiconductorEngine(seed=seed, company=company)
     g.pending_event = None
     g.pending_meeting = None
+    if g.execs is not None and not start_team:
+        g.execs["staff"].clear()
     return g
 
 
@@ -80,7 +83,8 @@ def test_roster_lints_clean_and_special_switch(exec_cfg):
     from chipwar.executives_lint import lint_executives
     assert lint_executives(ROOT / "chipwar" / "data") == []
     g = _game()
-    assert len(ex.definitions(g)) == 54
+    n_special = sum(1 for d in ex.definitions(g).values() if d.get("special"))
+    assert len(ex.definitions(g)) == 48 + n_special and n_special == 29
     exec_cfg["special_characters"] = False
     g2 = _game()
     assert len(ex.definitions(g2)) == 48
@@ -436,7 +440,7 @@ def test_corporate_spy_raises_poaching_chance(exec_cfg):
 
 
 # ------------------------------------------------------------------ R-021 review follow-ups
-SPECIAL = ["exec_049", "exec_050", "exec_051", "exec_052", "exec_053", "exec_054"]
+SPECIAL = ["exec_049", "exec_050", "exec_051", "exec_052", "exec_053", "exec_054"] + [f"exec_{i:03d}" for i in range(55, 79) if i != 66]
 
 
 def test_special_characters_off_strips_them_from_a_saved_game(exec_cfg):
@@ -515,3 +519,68 @@ def test_old_saves_v1_to_v6_load(version, enabled, exec_cfg):
     g2.pending_meeting = None
     g2.step_quarter()
     assert to_dict(g2)["version"] >= 7
+
+
+# ------------------------------------------------------------------ historical start teams (exec_055-064)
+START_TEAMS = {"tsmc": {"exec_055": "ceo", "exec_056": "cto"},
+               "umc": {"exec_057": "ceo", "exec_067": "coo", "exec_068": "cso"},
+               "chartered": {"exec_069": "ceo"},
+               "samsung": {"exec_058": "ceo", "exec_059": "coo", "exec_060": "cto"},
+               "globalfoundries": {"exec_061": "ceo", "exec_073": None, "exec_074": "coo", "exec_075": None},
+               "smic": {"exec_062": "ceo"},
+               "intel_foundry": {"exec_063": "ceo", "exec_064": "cso", "exec_078": "coo"}, "startup": {}}
+
+
+@pytest.mark.parametrize("company", sorted(START_TEAMS))
+def test_start_team_holds_its_historical_posts(company, exec_cfg):
+    g = _game(company, start_team=True)
+    team = {e: s["position"] for e, s in g.execs["staff"].items()
+            if ex.definitions(g)[e].get("historical")}
+    assert team == START_TEAMS[company]
+    assert all(s["loyalty"] == ex.definitions(g)[e]["loyalty"] for e, s in g.execs["staff"].items())
+
+
+def test_start_team_hidden_without_special_characters(exec_cfg):
+    exec_cfg["special_characters"] = False
+    g = _game("tsmc", start_team=True)
+    assert not any(ex.definitions(g)[e].get("special") for e in g.execs["staff"])
+
+
+def test_founders_cannot_be_poached(exec_cfg):
+    exec_cfg["rival_poaching.base_prob"] = 1e9
+    g = _game("tsmc", start_team=True)
+    g.execs["staff"]["exec_055"]["loyalty"] = 0.0
+    assert ex.poach_risk(g, "exec_055") == 0.0
+    ex._rival_poaching(g)
+    assert "exec_055" in g.execs["staff"]
+    g2 = _game("umc")                          # TSMC is a rival here and holds its founder
+    assert g2.execs["rivals"].get("exec_055") == "tsmc"
+    with pytest.raises(ActionError) as e:
+        ex.poach(g2, "exec_055")
+    assert e.value.code == "exec_no_poach"
+    assert not next(r for r in ex.snapshot(g2)["rivals"] if r["id"] == "exec_055")["poach_available"]
+
+
+def test_unverified_entries_are_marked(exec_cfg):
+    g = _game()
+    hist = {e: d["historical"] for e, d in ex.definitions(g).items() if d.get("historical")}
+    assert len(hist) == 23
+    assert sum(1 for h in hist.values() if not h["verified"]) == 3
+    assert all(h.get("review_note") for h in hist.values() if not h["verified"])
+
+
+def test_fictional_mode_puts_historical_people_on_the_open_market(exec_cfg):
+    exec_cfg["people_mode"] = "fictional"
+    g = _game("tsmc", start_team=True)
+    assert not any(ex.definitions(g)[e].get("historical") for e in g.execs["staff"])
+    hist = [d for d in ex.definitions(g).values() if d.get("historical")]
+    assert hist and all(d["home"] == "any" and not d.get("start_position") for d in hist)
+    assert not any(ex.definitions(g)[e].get("historical") for e in g.execs["rivals"])
+
+
+def test_historical_mode_uses_corrected_dates(exec_cfg):
+    g = _game("smic", start_team=True)
+    defs = ex.definitions(g)
+    assert defs["exec_077"]["available"][0] == 2017 and "exec_077" not in g.execs["staff"]
+    assert defs["exec_076"]["available"] == [2009, 2011] and "exec_076" not in g.execs["staff"]
+    assert "exec_066" not in defs                 # duplicate of Morris Chang removed

@@ -252,9 +252,10 @@
     }
   },
   "executives": {
-    "_comment": "T10 executives (docs/design/EXECUTIVES_FACTIONS.md, TECH_CAPABILITY.md §6). enabled=false keeps the engine bit-identical to pre-T10. Executive salaries in executives.json are USD million per year; salary_to_money converts to game money (億) per year and is charged 1/4 per quarter. Conservative starting coefficients; tune only this block. Balance (tools/t10_balance_report.py, 200 seeds): TSMC fail 6%, 28nm 2011, 7nm 2017; other companies within ±10pp of disabled.",
+    "_comment": "T10 executives (docs/design/EXECUTIVES_FACTIONS.md, TECH_CAPABILITY.md §6). enabled=false keeps the engine bit-identical to pre-T10. Executive salaries in executives.json are USD million per year; salary_to_money converts to game money (億) per year and is charged 1/4 per quarter. Conservative starting coefficients; tune only this block. Balance (tools/t10_balance_report.py, 200 seeds): TSMC fail 6%, 28nm 2011, 7nm 2017; other companies within ±10pp of disabled. people_mode: historical (史實登場, real people start at their real company and post) | fictional (架空登場, they enter the open talent market instead); to be folded into the HISTORY_MODE_FX people axis.",
     "enabled": false,
     "special_characters": true,
+    "people_mode": "historical",
     "salary_to_money": 0.3,
     "headcount": {
       "base": 3,
