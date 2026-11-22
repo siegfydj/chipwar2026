@@ -1,5 +1,6 @@
 """Importer regression tests use generated miniature WebP fixtures; no copyrighted assets bundled."""
 import json
+import hashlib
 import zipfile
 from pathlib import Path
 
@@ -21,6 +22,11 @@ def _setup(tmp_path, monkeypatch, n=23):
     manifest.write_text(json.dumps({"characters":rows}), encoding="utf-8")
     monkeypatch.setattr(importer,"MANIFEST",manifest)
     monkeypatch.setattr(importer,"ASSET_ROOT",art / "portraits")
+    lock = art / "APPROVED_PORTRAIT_SHA256.txt"
+    raw = b"RIFF" + b"\x08\x00\x00\x00" + b"WEBP" + b"VP8Xdummy-image"
+    digest = hashlib.sha256(raw).hexdigest()
+    lock.write_text("".join(row["character_id"] + " " + digest + "\n" for row in rows), encoding="utf-8")
+    monkeypatch.setattr(importer,"SHA_LOCK",lock)
     return rows,manifest
 
 
@@ -56,6 +62,14 @@ def test_importer_refuses_missing_identity_and_wrong_archive(tmp_path,monkeypatc
     manifest.write_text(json.dumps({"characters":rows}),encoding="utf-8")
     with pytest.raises(ValueError,match="expected archive"):
         importer.import_art([_zip(tmp_path,[x["character_id"] for x in rows])])
+
+
+def test_importer_rejects_modified_approved_digest(tmp_path, monkeypatch):
+    rows, _ = _setup(tmp_path, monkeypatch)
+    archive = _zip(tmp_path,[r["character_id"] for r in rows])
+    importer.SHA_LOCK.write_text("".join(r["character_id"] + " " + "0"*64 + "\n" for r in rows), encoding="utf-8")
+    with pytest.raises(ValueError, match="differs from owner-approved"):
+        importer.import_art([archive])
 
 
 def test_importer_rejects_invalid_webp(tmp_path):
