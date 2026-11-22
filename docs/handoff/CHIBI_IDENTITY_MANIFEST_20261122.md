@@ -67,3 +67,10 @@
 - manifest 現為 **16/23 已核准史實高管**。另郭台銘獨立美術候選已核准，但 **不在 23 位名冊中**，`character_id=null`，不得捏造 ID 或取代 Doug Grose；不等於新增可玩角色。
 - 所有核准素材目前仍在對話交付包，未經 GitHub 實際圖片入庫與遊戲驗收；`portrait_asset=null` 正確保留。
 - 後續美術仍遵守已驗收 Q 版，不使用無關的扁平企業簡報圖。
+
+## 第五批四位 Q 版候選（2026-11-22，待擁有者核准）
+
+- 左上 `exec_074` Jim Doran（GlobalFoundries）、右上 `exec_075` Bruce McDougall（GlobalFoundries）、左下 `exec_076` 王寧國／David N. K. Wang（SMIC）、右下 `exec_078` Keyvan Esfarjani（Intel Foundry）。
+- 已產出：`chipwar_historical_chibi_batch5_review.zip`，內含原始四格 PNG、4 張 WebP、`candidates.json`、可離線開啟的 `review.html` 和 README。套用已核准 Q 版造型；圖片本身不含姓名，人物對照由 JSON/HTML 提供。
+- **此批只完成候選美術，不代表四位的真人外觀已核准或獨立照片核實**。`portrait_asset` / `identity_art_approved` 仍保持未入庫／未核准狀態，須等使用者明確驗收。
+- 資產 ZIP 在當前對話工作區，不可宣稱已存入 GitHub 或已串到遊戲。這次只提交驗收紀錄。
