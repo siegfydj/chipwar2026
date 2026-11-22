@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT / "web" / "art" / "chibi_character_manifest.json"
 ROSTER = ROOT / "chipwar" / "data" / "executives.json"
-APPROVED_IDS = {"exec_055", "exec_056", "exec_057", "exec_058", "exec_059", "exec_060", "exec_061", "exec_062", "exec_063", "exec_064", "exec_065", "exec_077"}
+APPROVED_IDS = {"exec_055", "exec_056", "exec_057", "exec_058", "exec_059", "exec_060", "exec_061", "exec_062", "exec_063", "exec_064", "exec_065", "exec_069", "exec_070", "exec_072", "exec_073", "exec_077"}
 
 def test_historical_chibi_manifest_ids_and_flags():
     manifest = json.loads(ART.read_text(encoding="utf-8"))
@@ -31,7 +31,7 @@ def test_historical_chibi_manifest_ids_and_flags():
         if cid in APPROVED_IDS:
             assert mapped["portrait_status"] == "owner_approved_asset_not_uploaded"
             assert mapped["portrait_approval_date"] == "2026-11-22"
-            assert mapped["review_package"] == ("chipwar_historical_chibi_batch3_review.zip" if cid in {"exec_061", "exec_063", "exec_064", "exec_065"} else "chipwar_historical_chibi_batch2_review.zip" if cid in {"exec_056", "exec_058", "exec_059", "exec_060"} else "chipwar_historical_chibi_four_review_v1.zip")
+            assert mapped["review_package"] == ("chipwar_historical_chibi_batch4_review.zip" if cid in {"exec_069", "exec_070", "exec_072", "exec_073"} else "chipwar_historical_chibi_batch3_review.zip" if cid in {"exec_061", "exec_063", "exec_064", "exec_065"} else "chipwar_historical_chibi_batch2_review.zip" if cid in {"exec_056", "exec_058", "exec_059", "exec_060"} else "chipwar_historical_chibi_four_review_v1.zip")
         else:
             assert mapped["portrait_status"] == "awaiting_identity_specific_art"
 
@@ -50,3 +50,17 @@ def test_prototypes_are_not_assigned_to_historical_people():
     assert prototypes["count"] == len(prototypes["ids"]) == 6
     assert len(set(prototypes["ids"])) == 6
     assert all(x.startswith("prototype_") for x in prototypes["ids"])
+
+
+def test_terry_gou_independent_approved_art_is_unmapped():
+    manifest = json.loads(ART.read_text(encoding="utf-8"))
+    entries = manifest["extra_approved_unmapped_portraits"]
+    assert len(entries) == 1
+    terry = entries[0]
+    assert terry["name_en"] == "Terry Gou"
+    assert terry["name_zh"] == "郭台銘"
+    assert terry["character_id"] is None
+    assert terry["identity_art_approved"] is True
+    assert terry["portrait_status"] == "owner_approved_unmapped_asset_not_uploaded"
+    assert terry["review_package"] == "chipwar_terry_gou_chibi_review_v1.zip"
+    assert terry["name_en"] not in [x["name_en"] for x in manifest["characters"]]
