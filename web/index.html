@@ -1572,6 +1572,21 @@ function beRenderDashboard() {
 window.addEventListener("popstate", () => beSwitchView(location.hash, false));
 window.addEventListener("hashchange", () => beSwitchView(location.hash, false));
 
+let FX_MISSING = false;
+
+async function loadFxHistory(py, url) {
+  if (location.protocol === "file:") return false;   // browsers block fetch() of local files
+  try {
+    const r = await fetch(url);
+    if (!r.ok) return false;
+    py.FS.writeFile("/home/pyodide/chipwar/data/fx_history.json", await r.text());
+    return true;
+  } catch (e) {
+    console.warn("fx_history.json not loaded", e);
+    return false;
+  }
+}
+
 async function boot() {
   try {
     const py = await loadPyodide({ indexURL: window.PYODIDE_BASE });
@@ -1591,6 +1606,9 @@ async function boot() {
     TECH_HARDWARE = JSON.parse(files["data/tech_hardware.json"]);
     py.FS.mkdirTree("/home/pyodide/chipwar/data");
     for (const [p, text] of Object.entries(files)) py.FS.writeFile("/home/pyodide/chipwar/" + p, text);
+    // PR-010: monthly FX history is not inlined; fetch it before the engine starts (spec §3.4).
+    // Without it (file:// or a failed fetch) the engine falls back to fixed exchange rates.
+    FX_MISSING = !(await loadFxHistory(py, bundled ? "data/fx_history.json" : "../chipwar/data/fx_history.json"));
     py.runPython("import sys\nsys.path.insert(0, '/home/pyodide')");
     api = py.pyimport("chipwar.webapi");
     let saved = null;
@@ -1605,6 +1623,7 @@ async function boot() {
     beSwitchView(location.hash, false);
     apply(res);
     if (saved && res.ok) toast("已載入自動存檔：" + res.state.date);
+    if (FX_MISSING) toast("無法讀取歷年匯率資料，本局使用固定匯率。從遊戲網站開啟即可使用匯率。 / Could not load the exchange-rate history, so this game uses fixed rates. Open the game from its website to use exchange rates.", true);
   } catch (err) {
     $("bootmsg").innerHTML = '<span class="bad">引擎載入失敗：' + esc(err.message || err) + "</span><br>請重新整理頁面再試一次。";
     console.error(err);

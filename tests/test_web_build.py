@@ -51,3 +51,18 @@ class WebBuildTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FxSideFileTest(unittest.TestCase):
+    def test_build_writes_fx_history_next_to_page(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            out = build_web.write_fx_history(Path(d))
+            self.assertEqual(out, Path(d) / "data" / "fx_history.json")
+            self.assertEqual(out.read_bytes(), (ROOT / "chipwar" / "data" / "fx_history.json").read_bytes())
+
+    def test_page_fetches_fx_history_before_engine_start(self):
+        html = (ROOT / "web" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("async function loadFxHistory", html)
+        self.assertLess(html.index("await loadFxHistory("), html.index('py.pyimport("chipwar.webapi")'))
+        self.assertIn('location.protocol === "file:"', html)

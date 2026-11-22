@@ -53,7 +53,12 @@ def settings(eng) -> dict:
 
 
 def enabled(eng) -> bool:
-    return bool(settings(eng).get("enabled", False))
+    """On when the config says so and the rate history is present (the web page may not have it)."""
+    return bool(settings(eng).get("enabled", False)) and data_available()
+
+
+def data_available() -> bool:
+    return fxdata.DATA.is_file()
 
 
 def home_ccy(eng) -> str:
@@ -117,14 +122,20 @@ def rates(eng, year: Optional[int] = None, quarter: Optional[int] = None) -> dic
     if ccy == "USD":
         return {"opening": 1.0, "monthly": [1.0, 1.0, 1.0], "closing": 1.0}
     q = table(eng).quarter(ccy, year or eng.year, quarter or eng.quarter)
-    k = float(settings(eng).get("pass_through", 1.0))
-    if k == 1.0:
+    if pass_through(eng) == 1.0:
         return q
-    eref = eng.fx["e_ref"]
-
-    def damp(r):                    # game rate: only a share k of the move away from e_ref (log scale)
-        return eref * (r / eref) ** k
+    damp = lambda r: game_rate(eng, r)   # noqa: E731
     return {"opening": damp(q["opening"]), "monthly": [damp(x) for x in q["monthly"]], "closing": damp(q["closing"])}
+
+
+def pass_through(eng) -> float:
+    return float(settings(eng).get("pass_through", 1.0))
+
+
+def game_rate(eng, market_rate: float) -> float:
+    """The rate the game uses: only a share k (pass_through) of the market's move away from e_ref (log scale)."""
+    k, eref = pass_through(eng), eng.fx["e_ref"]
+    return market_rate if k == 1.0 else eref * (market_rate / eref) ** k
 
 
 def ratio_now(eng) -> float:
@@ -254,7 +265,7 @@ def _known_avgs(eng, months: int) -> list:
     for _ in range(months):
         y, m = fxdata.prev_month(y, m)
         try:
-            out.append(t.rate(ccy, y, m))
+            out.append(game_rate(eng, t.rate(ccy, y, m)))
         except KeyError:
             break
     return out
@@ -276,7 +287,10 @@ def treasury_view(eng) -> dict:
         mean = math.exp(sum(math.log(x) for x in long_) / len(long_))
         value = math.log(e0 / mean)              # > 0: USD dear vs the last 5 years (good time to sell USD)
         trend = math.log(e0 / short[-1])         # > 0: USD has been strengthening over the last 6 months
-    return {"burn": burn, "runway": runway, "value": value, "trend": trend, "e0": e0}
+    # quarterly rate risk the company actually carries (game rates), vs the price of hedging it
+    sigma = 0.0 if eng.fx["home"] == "USD" else table(eng)._params(eng.fx["home"])[1]
+    risk = pass_through(eng) * sigma * math.sqrt(3)
+    return {"burn": burn, "runway": runway, "value": value, "trend": trend, "e0": e0, "risk": risk}
 
 
 def auto_treasury(eng, capex_plan: float = 0.0) -> dict:
@@ -285,10 +299,12 @@ def auto_treasury(eng, capex_plan: float = 0.0) -> dict:
     * USD to keep: enough to pay `capex_plan` (a USD-priced fab the bot means to build soon, in home
       units at today's rate); nothing extra when the home cash runway is short.
     * Conversion: sell any USD above that reserve now; sell into the reserve too when runway < 2 quarters.
-    * Retention: 0 when cash is tight or USD is dear (sell, don't hoard); up to the cap when a fab is
-      planned and USD is cheap or weakening (buy the capex currency while it is cheap).
-    * Hedge: 100% when USD is dear or strengthening is likely to reverse (lock a good rate) or cash is
-      tight; 0% when USD is cheap and already recovering (let the conversion float up); 50% otherwise.
+    * Retention: only when a fab is planned, cash is not tight and USD is cheap (more than one quarter's
+      rate risk below its 5-year mean): then buy the capex currency while it is cheap. Otherwise 0, since
+      parking revenue in USD starves the home cash that pays wages and interest.
+    * Hedge: 100% when USD is dear (lock a good rate) or cash is tight; 0% when USD is cheap and already
+      recovering (let the conversion float up); otherwise 50% only if the quarter's rate risk is more
+      than twice the hedge cost, else 0% (with a small pass_through the risk is not worth paying for).
     Returns the decision for logging and tests. No-op (empty dict) when fx is off or home is USD.
     """
     if eng.fx is None or eng.fx["home"] == "USD":
@@ -306,14 +322,16 @@ def auto_treasury(eng, capex_plan: float = 0.0) -> dict:
     if co.cash < 0 and st["cash_usd"] > 1e-9:
         sold += st["cash_usd"]
         convert_usd(eng, st["cash_usd"])
-    if tight or v["value"] > 0.03:
-        hedge = 1.0
-    elif v["value"] < -0.03 and v["trend"] > 0:
-        hedge = 0.0
+    phi = float(settings(eng).get("hedge_cost_per_quarter", 0.004))
+    band = max(0.01, v["risk"])                      # what counts as "dear" / "cheap" scales with the risk
+    if tight or v["value"] > band:
+        hedge = 1.0                                  # lock a good rate, or protect thin cash
+    elif v["value"] < -band and v["trend"] > 0:
+        hedge = 0.0                                  # USD cheap and recovering: let it float up
     else:
-        hedge = 0.5
+        hedge = 0.5 if v["risk"] > 2 * phi else 0.0  # neutral: hedge only when the risk outweighs the cost
     cap = float(settings(eng).get("max_usd_retention_ratio", 0.8))
-    if tight or capex_plan <= 0 or st["cash_usd"] >= reserve_usd - 1e-9 or v["value"] > 0.03:
+    if tight or capex_plan <= 0 or st["cash_usd"] >= reserve_usd - 1e-9 or v["value"] > -band:
         ret = 0.0
     else:
         need = reserve_usd - st["cash_usd"]

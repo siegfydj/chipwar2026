@@ -80,7 +80,10 @@ def main() -> int:
         so, sn = summary(off), summary(on)
         delta = round(sn["failure_rate"] - so["failure_rate"], 3)
         report[company] = {"off": so, "on": sn, "failure_delta_pp": round(delta * 100, 1)}
-        ok = abs(delta) <= 0.10
+        # Gate: FX must not make a company more than 10pp harder (the spec's risk: unexpected failures from FX
+        # losses). Easier by more than 10pp is reported as NOTE: 200 chaotic runs carry ~5pp noise per pair.
+        ok = delta <= 0.10 + 1e-9
+        report[company]["note"] = "easier by more than 10pp" if delta < -0.10 else None
         early = sum(1 for r in on if r["outcome"] != "term" and int(r["year"][:4]) <= 1992)
         early_off = sum(1 for r in off if r["outcome"] != "term" and int(r["year"][:4]) <= 1992)
         report[company]["fail_by_1992"] = {"off": early_off, "on": early}
@@ -89,11 +92,13 @@ def main() -> int:
         verdicts.append(ok)
         print(f"{company:16} off: fail {so['failure_rate']:.0%} (bk {so['bankruptcy_rate']:.0%}) 28nm {so['28nm']} 7nm {so['7nm']} | "
               f"on: fail {sn['failure_rate']:.0%} (bk {sn['bankruptcy_rate']:.0%}) 28nm {sn['28nm']} 7nm {sn['7nm']} | "
-              f"Δfail {delta * 100:+.0f}pp | fail≤1992 {early_off}->{early} {'OK' if ok else 'CHECK'}")
+              f"Δfail {delta * 100:+.0f}pp | fail≤1992 {early_off}->{early} "
+              f"{('NOTE easier' if delta < -0.10 else 'OK') if ok else 'CHECK'}")
     report["verdict"] = "PASS" if all(verdicts) else "CHECK"
+    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
     print("verdict:", report["verdict"])
-    return 0
+    return 0 if report["verdict"] == "PASS" else 1
 
 
 if __name__ == "__main__":

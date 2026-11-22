@@ -42,12 +42,30 @@ def _step(g):
     return g.step_quarter()
 
 
-def test_disabled_by_default():
+def test_on_by_default_and_off_switch(monkeypatch):
+    g = _game()
+    assert g.fx is not None and g.fx["home"] == "TWD"
+    orig = engine_mod.load_json
+
+    def off(name):
+        d = orig(name)
+        if name == "config.json":
+            d["fx"]["enabled"] = False
+        return d
+    monkeypatch.setattr(engine_mod, "load_json", off)
     g = _game()
     assert g.fx is None
     r = _step(g)
     assert "fx" not in r
     assert "fx" in to_dict(g) and to_dict(g)["fx"] is None
+
+
+def test_missing_rate_history_falls_back_to_fixed_rates(monkeypatch, tmp_path):
+    from chipwar import fx as fxdata
+    monkeypatch.setattr(fxdata, "DATA", tmp_path / "missing.json")
+    g = _game()
+    assert g.fx is None
+    assert "fx" not in _step(g)
 
 
 def test_home_currency_and_reference_rate(fx_on):
@@ -218,8 +236,10 @@ def test_webapi_actions(fx_on):
     assert c["ok"] and c["state"]["fx"]["cash_usd"] == 3.0
 
 
-def test_webapi_state_has_no_fx_when_off():
+def test_webapi_state_has_no_fx_when_off(monkeypatch, tmp_path):
+    from chipwar import fx as fxdata
     from chipwar import webapi
+    monkeypatch.setattr(fxdata, "DATA", tmp_path / "missing.json")
     webapi.G = _game("tsmc")
     assert "fx" not in webapi.state()
 
