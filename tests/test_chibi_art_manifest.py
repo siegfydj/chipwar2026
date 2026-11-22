@@ -45,9 +45,9 @@ def test_historical_chibi_manifest_ids_and_flags():
     assert {cid for cid, row in characters.items() if row["founder_no_poach"]} == {
         "exec_055", "exec_057", "exec_062"
     }
-    assert {cid for cid, row in characters.items() if not row["history_verified"]} == {
-        "exec_067", "exec_068", "exec_071"
-    }
+    assert all(row["history_verified"] for row in characters.values())
+    assert characters["exec_071"]["history_end_year_verified"] is False
+    assert characters["exec_071"]["last_documented_year"] == 2004
 
 def test_prototypes_are_not_assigned_to_historical_people():
     manifest = json.loads(ART.read_text(encoding="utf-8"))
