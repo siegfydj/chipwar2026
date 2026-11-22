@@ -122,3 +122,4 @@ def test_portrait_ui_labels_and_gallery_do_not_claim_missing_art():
     assert 'role="img" id="be-placeholder-image"' not in html
     assert "PORTRAIT_ROLES" in html
     assert ".be-pilot-portrait{width:100%;height:100%;" in html
+    assert ".be-pilot a{color:#154b9b;" in html  # dark-mode default link colour was 2.09:1 on the light panel
