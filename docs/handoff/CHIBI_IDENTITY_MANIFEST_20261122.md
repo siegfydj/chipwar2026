@@ -106,3 +106,18 @@
 - `exec_071` John Martin：遊戲起年修至 1998；1998–至少 2004 的任職紀錄核實，但 2009 年末仍為遊戲上限，**不是已查實的離職年份**。另有 `end_year_verified=false` 明確註記。
 - 以上三人均已將 `historical.verified=true` 用於已核實之**身分與關鍵任職事實**，不是用來證明人物資料中的每一個推定年；詳見該查證包的 `verified_scope` 欄位。
 - 本節為較新的查證結論，優先於本文前段「三筆仍待查證」的舊交接敘述。美術 23/23 PASS 不受影響。
+
+## 2026-11-22 已核准圖片鎖定與一次性匯入（PR #92）
+
+- `web/art/APPROVED_PORTRAIT_SHA256.txt` 已提交 23 張核准 WebP 的精確 SHA-256，不只檢查圖片檔名：任何換臉、錯裁切、重新生成或其他位元組不同的圖片都拒絕匯入。
+- `tools/import_approved_chibi.py` 增加 `--bundle`：直接讀取本次對話交付的 `chipwar_23_approved_portraits_repo_assets.zip`，從 `ASSET_PROVENANCE.json` 驗證 23 張檔案大小、來源 ZIP、實際 SHA-256 與核准清單；重建六批來源關係後執行嚴格匯入。
+- 在有完整 Git 工作目錄且已取得核准 ZIP 的環境，先執行：
+
+  ```bash
+  python tools/import_approved_chibi.py --bundle chipwar_23_approved_portraits_repo_assets.zip --dry-run
+  python tools/import_approved_chibi.py --bundle chipwar_23_approved_portraits_repo_assets.zip
+  python -m pytest -q tests/test_chibi_art_manifest.py tests/test_import_approved_chibi.py
+  ```
+
+- 第二條命令會實際寫入 `web/art/portraits/exec_*.webp` 並更新 manifest 的 `portrait_asset`、`portrait_sha256` 與來源；**務必再將這些變更提交 PR #92** 才算真正 GitHub 入庫。
+- 目前 GitHub 連接器只收到 repo 文字更新，不能直接讀取這個對話沙盒中的 WebP 原始位元組。因此 **`portrait_asset` 仍維持 null**，CI 的文字檢查 PASS 不等於正式圖片已部署。
