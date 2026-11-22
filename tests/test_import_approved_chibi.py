@@ -89,3 +89,25 @@ def test_build_keeps_gallery_as_external_asset(tmp_path):
     assert (art_dir / "preview.html").exists()
     assert (art_dir / "chibi_character_manifest.json").exists()
     assert "art/preview.html" in output.read_text(encoding="utf-8")
+
+
+def test_single_bundle_import_checks_approval_and_provenance(tmp_path, monkeypatch):
+    rows, manifest = _setup(tmp_path, monkeypatch)
+    raw = b"RIFF" + b"\x08\x00\x00\x00" + b"WEBP" + b"VP8Xdummy-image"
+    digest = hashlib.sha256(raw).hexdigest()
+    provenance = {
+        row["character_id"] + ".webp": {
+            "source_archive": "approved_review.zip",
+            "sha256": digest,
+            "bytes": len(raw)
+        } for row in rows
+    }
+    bundle = tmp_path / "approved_bundle.zip"
+    with zipfile.ZipFile(bundle, "w") as out:
+        out.writestr("ASSET_PROVENANCE.json", json.dumps({"files": provenance}))
+        for filename in provenance:
+            out.writestr("web/art/portraits/" + filename, raw)
+    assert importer.import_bundle(bundle, dry_run=True)["images"] == 23
+    assert not importer.ASSET_ROOT.exists()
+    assert importer.import_bundle(bundle)["images"] == 23
+    assert sum(1 for _ in importer.ASSET_ROOT.glob("exec_*.webp")) == 23
