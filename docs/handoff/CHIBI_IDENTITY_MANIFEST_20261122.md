@@ -1,6 +1,6 @@
 # Q 版正式角色 ID 與美術資產契約
 
-狀態：第一階段已實作（manifest + 自動測試）；**共 16 位真實高管個別肖像已獲擁有者 2026-11-22 核准，圖片尚未上傳 GitHub 或接入遊戲**。其餘人物仍待個別驗收。
+狀態：第一階段已實作（manifest + 自動測試）；**共 20 位真實高管個別肖像已獲擁有者 2026-11-22 核准，圖片尚未上傳 GitHub 或接入遊戲**。其餘人物仍待個別驗收。
 
 ## 已完成
 - `web/art/chibi_character_manifest.json`：從 `chipwar/data/executives.json` 中的 23 位 `historical` 高管建立固定 ID 與來源年份、所屬公司、不可挖角標記、史實查證狀態。
@@ -68,9 +68,15 @@
 - 所有核准素材目前仍在對話交付包，未經 GitHub 實際圖片入庫與遊戲驗收；`portrait_asset=null` 正確保留。
 - 後續美術仍遵守已驗收 Q 版，不使用無關的扁平企業簡報圖。
 
-## 第五批四位 Q 版候選（2026-11-22，待擁有者核准）
+## 第五批四位 Q 版肖像（2026-11-22 擁有者已核准）
 
 - 左上 `exec_074` Jim Doran（GlobalFoundries）、右上 `exec_075` Bruce McDougall（GlobalFoundries）、左下 `exec_076` 王寧國／David N. K. Wang（SMIC）、右下 `exec_078` Keyvan Esfarjani（Intel Foundry）。
 - 已產出：`chipwar_historical_chibi_batch5_review.zip`，內含原始四格 PNG、4 張 WebP、`candidates.json`、可離線開啟的 `review.html` 和 README。套用已核准 Q 版造型；圖片本身不含姓名，人物對照由 JSON/HTML 提供。
-- **此批只完成候選美術，不代表四位的真人外觀已核准或獨立照片核實**。`portrait_asset` / `identity_art_approved` 仍保持未入庫／未核准狀態，須等使用者明確驗收。
+- **已驗收 PASS**。擁有者已明確核准四位肖像；對應的 `identity_art_approved` 已設為 true，`portrait_status` 設為 `owner_approved_asset_not_uploaded`。未宣稱獨立史實照片核實；`portrait_asset` 仍為 null。
 - 資產 ZIP 在當前對話工作區，不可宣稱已存入 GitHub 或已串到遊戲。這次只提交驗收紀錄。
+
+## 第五批正式驗收裁示與未完成項目
+
+- 2026-11-22：擁有者明確核准 Jim Doran、Bruce McDougall、王寧國、Keyvan Esfarjani 四人的 Q 版肖像，manifest 進度 **20/23**。
+- **尚未驗收的 3 位：** `exec_067` 劉英達（I. D. Liu）、`exec_068` 宣明智（John Hsuan）、`exec_071` John Martin。這三筆名冊中的 `historical.verified=false` 是履歷史實查證狀態，跟人物美術核准是兩種不同的維度，不可混用。
+- GitHub API 支援 Git blob 的 base64 上傳，但現有工作階段的 connector 與本機素材跨環境傳遞未完成，因此二進位圖像仍未進 repo；不得把 manifest 的 `portrait_asset` 指向不存在的檔案。下一個整合 PR 應以原圖檔實際上傳並以瀏覽器驗證載入為準。
