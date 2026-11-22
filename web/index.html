@@ -952,6 +952,45 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "
 const fmt = (n, d = 1) => (n ?? 0).toLocaleString("zh-TW", { minimumFractionDigits: d, maximumFractionDigits: d });
 const pct = (n, d = 0) => (n * 100).toFixed(d) + "%";
 const T = (zh, en) => S && S.lang === "en" ? en : zh;
+
+let PORTRAIT_BY_ID = null;
+fetch("art/chibi_character_manifest.json").then(response => {
+  if (!response.ok) throw new Error("portrait registry unavailable");
+  return response.json();
+}).then(data => {
+  PORTRAIT_BY_ID = Object.fromEntries((data.characters || []).map(x => [x.character_id, x]));
+  if (S) refreshPortraitPanel();
+}).catch(() => { PORTRAIT_BY_ID = null; });
+
+function refreshPortraitPanel() {
+  const visual = $("be-placeholder-image");
+  if (!visual || !S) return;
+  const roster = S.executives?.staff || [];
+  const person = roster.find(x => PORTRAIT_BY_ID?.[x.id]?.portrait_asset);
+  const asset = person && PORTRAIT_BY_ID[person.id].portrait_asset;
+  const approvedPath = typeof asset === "string" && /^art\/portraits\/exec_\d{3}\.webp$/.test(asset);
+  if (!approvedPath) {
+    const head = document.createElement("span"), shoulders = document.createElement("span");
+    head.className = "be-placeholder-head"; shoulders.className = "be-placeholder-shoulders";
+    visual.replaceChildren(head, shoulders);
+    $("be-portrait-title").textContent = T("高管肖像待載入", "Executive portraits pending");
+    $("be-portrait-status").textContent = T("圖片未入庫", "Portrait file not committed");
+    return;
+  }
+  const img = document.createElement("img");
+  img.className = "be-pilot-portrait";
+  img.alt = person.name + T("的 Q 版肖像", " chibi portrait");
+  img.src = asset;
+  img.onerror = () => {
+    img.remove();
+    $("be-portrait-status").textContent = T("肖像載入失敗", "Portrait failed to load");
+  };
+  visual.replaceChildren(img);
+  $("be-portrait-title").textContent = person.name;
+  $("be-portrait-status").textContent = T("已核准高管肖像", "Approved executive portrait");
+  $("be-portrait-note").textContent = T("職位：", "Role: ") + (person.position || T("尚未指派", "Unassigned"));
+}
+
 function localizeStatic() {
   const headings = document.querySelectorAll(".grid .win > h2");
   const labels = S.lang === "en" ? ["Fabs", "Capacity by Process", "Technology Race", "Quarterly Orders", "R&D", "Fab Construction", "Finance", "Last Quarter", "Business Trends", "News"] : ["晶圓廠", "各製程產能", "製程競賽", "本季訂單", "研發", "建廠", "財務", "上季成績", "經營走勢", "訊息"];
@@ -1732,6 +1771,7 @@ function render() {
   document.body.dataset.motion = FX.effectiveMode;
   document.body.dataset.ending = S.game_over ? (S.end_state_result ? "failure" : "victory") : "";
   localizeStatic();
+  refreshPortraitPanel();
   const act = (S.traits || []).filter(t => t.active);
   $("date").innerHTML = esc(S.date + " · " + ({ easy: T("簡單", "Easy"), normal: T("普通", "Normal"), hard: T("困難", "Hard") }[S.difficulty] || ""))
     + (act.length ? `<small class="traitflag">⚠ ${act.length} ${T("項公司特性（滑過查看）", "active company traits (hover for details)")}</small>` : "");
