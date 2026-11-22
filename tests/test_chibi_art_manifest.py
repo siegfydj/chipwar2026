@@ -26,14 +26,21 @@ def test_historical_chibi_manifest_ids_and_flags():
         assert [mapped["history_start_year"], mapped["history_end_year"]] == record["available"]
         assert mapped["founder_no_poach"] is bool(record.get("no_poach"))
         assert mapped["history_verified"] is bool(record["historical"]["verified"])
-        assert mapped["portrait_asset"] is None
         assert mapped.get("identity_art_approved", False) is (cid in APPROVED_IDS)
-        if cid in APPROVED_IDS:
+        assert mapped["portrait_approval_date"] == "2026-11-22"
+        source = ("chipwar_historical_chibi_batch6_review.zip" if cid in {"exec_067", "exec_068", "exec_071"} else "chipwar_historical_chibi_batch5_review.zip" if cid in {"exec_074", "exec_075", "exec_076", "exec_078"} else "chipwar_historical_chibi_batch4_review.zip" if cid in {"exec_069", "exec_070", "exec_072", "exec_073"} else "chipwar_historical_chibi_batch3_review.zip" if cid in {"exec_061", "exec_063", "exec_064", "exec_065"} else "chipwar_historical_chibi_batch2_review.zip" if cid in {"exec_056", "exec_058", "exec_059", "exec_060"} else "chipwar_historical_chibi_four_review_v1.zip")
+        assert mapped["review_package"] == source
+        if mapped["portrait_asset"] is None:
             assert mapped["portrait_status"] == "owner_approved_asset_not_uploaded"
-            assert mapped["portrait_approval_date"] == "2026-11-22"
-            assert mapped["review_package"] == ("chipwar_historical_chibi_batch6_review.zip" if cid in {"exec_067", "exec_068", "exec_071"} else "chipwar_historical_chibi_batch5_review.zip" if cid in {"exec_074", "exec_075", "exec_076", "exec_078"} else "chipwar_historical_chibi_batch4_review.zip" if cid in {"exec_069", "exec_070", "exec_072", "exec_073"} else "chipwar_historical_chibi_batch3_review.zip" if cid in {"exec_061", "exec_063", "exec_064", "exec_065"} else "chipwar_historical_chibi_batch2_review.zip" if cid in {"exec_056", "exec_058", "exec_059", "exec_060"} else "chipwar_historical_chibi_four_review_v1.zip")
         else:
-            assert mapped["portrait_status"] == "awaiting_identity_specific_art"
+            from hashlib import sha256
+            image = ROOT / "web" / mapped["portrait_asset"]
+            assert image.is_file()
+            raw = image.read_bytes()
+            assert raw[:4] == b"RIFF" and raw[8:12] == b"WEBP"
+            assert sha256(raw).hexdigest() == mapped["portrait_sha256"]
+            assert mapped["portrait_status"] == "owner_approved_asset_committed"
+            assert mapped["portrait_source_archive"] == source
 
     assert {cid for cid, row in characters.items() if row["founder_no_poach"]} == {
         "exec_055", "exec_057", "exec_062"
