@@ -64,3 +64,16 @@ def test_terry_gou_independent_approved_art_is_unmapped():
     assert terry["portrait_status"] == "owner_approved_unmapped_asset_not_uploaded"
     assert terry["review_package"] == "chipwar_terry_gou_chibi_review_v1.zip"
     assert terry["name_en"] not in [x["name_en"] for x in manifest["characters"]]
+
+
+def test_manifest_preview_page_is_read_only_and_reports_missing_assets():
+    page = (ROOT / "web" / "art" / "preview.html").read_text(encoding="utf-8")
+    assert 'chibi_character_manifest.json' in page
+    assert 'portrait_asset' in page
+    assert 'identity_art_approved' in page
+    assert '圖片未入庫' in page
+    assert '圖片載入失敗' in page
+    assert 'fetch(' in page
+    assert 'replaceChildren()' in page
+    assert 'play_card(' not in page
+    assert 'new_game(' not in page
