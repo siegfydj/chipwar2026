@@ -80,3 +80,10 @@
 - 2026-11-22：擁有者明確核准 Jim Doran、Bruce McDougall、王寧國、Keyvan Esfarjani 四人的 Q 版肖像，manifest 進度 **20/23**。
 - **尚未驗收的 3 位：** `exec_067` 劉英達（I. D. Liu）、`exec_068` 宣明智（John Hsuan）、`exec_071` John Martin。這三筆名冊中的 `historical.verified=false` 是履歷史實查證狀態，跟人物美術核准是兩種不同的維度，不可混用。
 - GitHub API 支援 Git blob 的 base64 上傳，但現有工作階段的 connector 與本機素材跨環境傳遞未完成，因此二進位圖像仍未進 repo；不得把 manifest 的 `portrait_asset` 指向不存在的檔案。下一個整合 PR 應以原圖檔實際上傳並以瀏覽器驗證載入為準。
+
+## 第六批：剩餘三位人物候選與頭像預覽入口（2026-11-22）
+
+- 已製作最後三名史實名冊人物候選，依三格圖左至右：`exec_067` 劉英達（I. D. Liu）、`exec_068` 宣明智（John Hsuan）、`exec_071` John Martin。離線驗收包 `chipwar_historical_chibi_batch6_review.zip`，包含三張 WebP、原始 PNG、名冊 JSON 與 `review.html`。
+- **三位均未獲個別肖像驗收**；同時三筆史實資料均標記 `historical.verified=false`，美術驗收與史實驗證是兩條獨立流程。不能因為畫出候選就當成史實核實。
+- 新增 `web/art/preview.html`：以相鄰 `chibi_character_manifest.json` 為來源，顯示 23 位角色、篩選已核准／待核准／缺少圖片，沒有正式圖片時展示清楚占位與核准狀態。讀取失敗要顯示明確錯誤，對話中的離線 ZIP `review.html` 仍可獨立查看。
+- **遊戲接入未完成**：目前 20 位已核准肖像的圖片二進位尚未入 GitHub；`portrait_asset=null`，`preview.html` 只能展示 ID 與狀態占位，不可宣稱已有完整角色畫面。下一步需提交真實圖片、測試檔案載入後，再整合到遊戲人物元件。
