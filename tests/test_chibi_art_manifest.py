@@ -101,3 +101,24 @@ def test_owner_approved_image_digests_are_locked_to_roster():
     for row in rows:
         if row["portrait_asset"]:
             assert row["portrait_sha256"] == hashes[row["character_id"]]
+            # Read actual committed bytes; comparing two JSON/lock strings is insufficient.
+            from hashlib import sha256
+            source = ROOT / "web" / row["portrait_asset"]
+            assert source.is_file(), f"Missing committed art for {row['character_id']}"
+            raw = source.read_bytes()
+            assert raw[:4] == b"RIFF" and raw[8:12] == b"WEBP"
+            assert sha256(raw).hexdigest() == hashes[row["character_id"]]
+
+
+def test_portrait_ui_labels_and_gallery_do_not_claim_missing_art():
+    html = (ROOT / "web" / "index.html").read_text(encoding="utf-8")
+    preview = (ROOT / "web" / "art" / "preview.html").read_text(encoding="utf-8")
+    assert "高管系統未啟用" in html
+    assert "尚未指派高管" in html
+    assert "圖片未入庫" not in html
+    assert "CHARACTER ART / RESERVED" not in html
+    assert "角色由 R-027 美術階段提供" not in html
+    assert "BeOS Workstation" not in preview
+    assert 'role="img" id="be-placeholder-image"' not in html
+    assert "PORTRAIT_ROLES" in html
+    assert ".be-pilot-portrait{width:100%;height:100%;" in html
