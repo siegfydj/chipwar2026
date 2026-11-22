@@ -235,9 +235,11 @@
       "founder_no_poach": false,
       "history_verified": true,
       "portrait_asset": null,
-      "portrait_status": "awaiting_identity_specific_art",
+      "portrait_status": "owner_approved_asset_not_uploaded",
       "style": "approved_chibi_v1",
-      "identity_art_approved": false
+      "identity_art_approved": true,
+      "portrait_approval_date": "2026-11-22",
+      "review_package": "chipwar_historical_chibi_batch4_review.zip"
     },
     {
       "character_id": "exec_070",
@@ -249,9 +251,11 @@
       "founder_no_poach": false,
       "history_verified": true,
       "portrait_asset": null,
-      "portrait_status": "awaiting_identity_specific_art",
+      "portrait_status": "owner_approved_asset_not_uploaded",
       "style": "approved_chibi_v1",
-      "identity_art_approved": false
+      "identity_art_approved": true,
+      "portrait_approval_date": "2026-11-22",
+      "review_package": "chipwar_historical_chibi_batch4_review.zip"
     },
     {
       "character_id": "exec_071",
@@ -277,9 +281,11 @@
       "founder_no_poach": false,
       "history_verified": true,
       "portrait_asset": null,
-      "portrait_status": "awaiting_identity_specific_art",
+      "portrait_status": "owner_approved_asset_not_uploaded",
       "style": "approved_chibi_v1",
-      "identity_art_approved": false
+      "identity_art_approved": true,
+      "portrait_approval_date": "2026-11-22",
+      "review_package": "chipwar_historical_chibi_batch4_review.zip"
     },
     {
       "character_id": "exec_073",
@@ -291,9 +297,11 @@
       "founder_no_poach": false,
       "history_verified": true,
       "portrait_asset": null,
-      "portrait_status": "awaiting_identity_specific_art",
+      "portrait_status": "owner_approved_asset_not_uploaded",
       "style": "approved_chibi_v1",
-      "identity_art_approved": false
+      "identity_art_approved": true,
+      "portrait_approval_date": "2026-11-22",
+      "review_package": "chipwar_historical_chibi_batch4_review.zip"
     },
     {
       "character_id": "exec_074",
@@ -366,6 +374,18 @@
       "portrait_status": "awaiting_identity_specific_art",
       "style": "approved_chibi_v1",
       "identity_art_approved": false
+    }
+  ],
+  "extra_approved_unmapped_portraits": [
+    {
+      "name_zh": "郭台銘",
+      "name_en": "Terry Gou",
+      "character_id": null,
+      "identity_art_approved": true,
+      "portrait_status": "owner_approved_unmapped_asset_not_uploaded",
+      "portrait_approval_date": "2026-11-22",
+      "review_package": "chipwar_terry_gou_chibi_review_v1.zip",
+      "note": "Independent art concept; no entry in executives.json. Do not assign an existing exec ID."
     }
   ]
 }
