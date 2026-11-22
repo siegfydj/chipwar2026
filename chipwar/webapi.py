@@ -19,6 +19,7 @@ from . import finance_collateral as fc
 from . import finance_negotiation as fn
 from . import tech_licensing as tl
 from . import tech_capability as capability_calc
+from . import executives as exec_calc
 from . import traits as tr
 from .engine import SemiconductorEngine
 from .finance import ActionError
@@ -217,6 +218,8 @@ def state(game=None) -> dict:
         "end_state_result": g.end_state_result,
         "book_equity": _r(finance.book_equity(g), 1),
     }
+    if exec_calc.enabled(g):
+        out["executives"] = exec_calc.snapshot(g)
     if capability is not None:
         public_capability = dict(capability)
         public_capability.pop("techs", None)
