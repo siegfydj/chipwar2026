@@ -1,0 +1,45 @@
+"""Read-only contract checks for the approved unified chibi art identity manifest."""
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+ART = ROOT / "web" / "art" / "chibi_character_manifest.json"
+ROSTER = ROOT / "chipwar" / "data" / "executives.json"
+
+def test_historical_chibi_manifest_ids_and_flags():
+    manifest = json.loads(ART.read_text(encoding="utf-8"))
+    executives = json.loads(ROSTER.read_text(encoding="utf-8"))["executives"]
+    historic = {row["id"]: row for row in executives if row.get("historical")}
+    characters = {row["character_id"]: row for row in manifest["characters"]}
+
+    assert len(characters) == len(manifest["characters"]) == len(historic) == 23
+    assert set(characters) == set(historic)
+    assert manifest["owner_approved_style"] is True
+    assert manifest["owner_approved_identity_portraits"] is False
+
+    for cid, mapped in characters.items():
+        record = historic[cid]
+        assert mapped["name_zh"] == record["name_zh"]
+        assert mapped["name_en"] == record["name_en"]
+        assert mapped["company_id"] == record["home"]
+        assert [mapped["history_start_year"], mapped["history_end_year"]] == record["available"]
+        assert mapped["founder_no_poach"] is bool(record.get("no_poach"))
+        assert mapped["history_verified"] is bool(record["historical"]["verified"])
+        assert mapped["portrait_asset"] is None
+        assert mapped["portrait_status"] == "awaiting_identity_specific_art"
+
+    assert {cid for cid, row in characters.items() if row["founder_no_poach"]} == {
+        "exec_055", "exec_057", "exec_062"
+    }
+    assert {cid for cid, row in characters.items() if not row["history_verified"]} == {
+        "exec_067", "exec_068", "exec_071"
+    }
+
+def test_prototypes_are_not_assigned_to_historical_people():
+    manifest = json.loads(ART.read_text(encoding="utf-8"))
+    prototypes = manifest["prototypes"]
+    assert prototypes["in_github"] is False
+    assert prototypes["identity_mapped"] is False
+    assert prototypes["count"] == len(prototypes["ids"]) == 6
+    assert len(set(prototypes["ids"])) == 6
+    assert all(x.startswith("prototype_") for x in prototypes["ids"])
