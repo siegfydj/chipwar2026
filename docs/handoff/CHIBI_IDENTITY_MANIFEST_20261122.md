@@ -128,3 +128,11 @@
 - `web/index.html` 的「人物與情報」面板依現有 staff ID 搜尋高管 manifest 中的**實際圖片路徑**。符合 `art/portraits/exec_NNN.webp` 格式且檔案可讀時才顯示人物肖像、姓名與職位；缺檔／失敗則顯示占位，不借用錯誤人物圖像。
 - 本工作屬於**顯示讀取層**，並非完整員工管理畫面、人才市場或 Q 版動畫功能已驗收。二進位圖片仍未提交 GitHub；圖像預覽目前維持缺檔狀態，不宣稱已完成上線。
 - 新增 regression 檢查：高管啟用時 webapi 可取得 staff ID、停用時無此欄位；其他 CI 必須使用最新 HEAD 重新驗證。
+
+## 2026-11-22 Claude 審查更正與現行驗收口徑
+
+- 權威名冊為 `chipwar/data/executives.json` 的 **23 位** `historical` 人物，`exec_066` 為刻意保留空號。#91 文件中先前曾有 24 人說法，已在其合併前更正為 23 人。
+- 正式頭像總覽入口採 **`art/preview.html`**，不是早期 T14 文件的 `?portraits=1`。該 query-string 只屬舊像素組裝構想，不應用來判定本次 Q 版交付失敗；待下一次規格整理將舊條文標為 superseded。
+- Claude 2026-11-22 對 HEAD `563ffa5` 提出 `CHANGES_REQUIRED`：P1 圖片遭裁切、預設狀態錯稱「未入庫」。本次修正使人物圖採 `100% × 100%` 且 `object-fit:contain`；缺少員工名冊時區分高管系統未啟用、尚未指派、高管圖片無法載入等狀態。
+- P2 同步修正職位本地化、過時的藝術階段提示、ARIA 包裹標籤、讀圖失敗剪影恢復、每張原始 WebP 位元組 Hash 回歸測試、匯入器解壓上限與 staged rollback、預覽頁禁用「BeOS Workstation」文字、PR 內文虛假舊狀態，以及薪資數字非必要格式差異。
+- 現有 23 張肖像**已入庫並且 owner-approved**，但瀏覽器桌機/手機的裁切 P1 是否已真正消除，仍必須由 Claude 按最新 HEAD 在真實畫面再次獨立驗收。PR 繼續維持 Draft。
