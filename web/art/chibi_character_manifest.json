@@ -4,7 +4,7 @@
   "art_reference": "docs/design/PORTRAITS.md#6-全角色統一美術定稿擁有者-2026-11-22-核定",
   "character_source": "chipwar/data/executives.json",
   "owner_approved_style": true,
-  "owner_approved_identity_portraits": false,
+  "owner_approved_identity_portraits": true,
   "prototypes": {
     "source": "chipwar_chibi_approved_six_v1.zip",
     "in_github": false,
@@ -207,9 +207,11 @@
       "founder_no_poach": false,
       "history_verified": false,
       "portrait_asset": null,
-      "portrait_status": "awaiting_identity_specific_art",
+      "portrait_status": "owner_approved_asset_not_uploaded",
       "style": "approved_chibi_v1",
-      "identity_art_approved": false
+      "identity_art_approved": true,
+      "portrait_approval_date": "2026-11-22",
+      "review_package": "chipwar_historical_chibi_batch6_review.zip"
     },
     {
       "character_id": "exec_068",
@@ -221,9 +223,11 @@
       "founder_no_poach": false,
       "history_verified": false,
       "portrait_asset": null,
-      "portrait_status": "awaiting_identity_specific_art",
+      "portrait_status": "owner_approved_asset_not_uploaded",
       "style": "approved_chibi_v1",
-      "identity_art_approved": false
+      "identity_art_approved": true,
+      "portrait_approval_date": "2026-11-22",
+      "review_package": "chipwar_historical_chibi_batch6_review.zip"
     },
     {
       "character_id": "exec_069",
@@ -267,9 +271,11 @@
       "founder_no_poach": false,
       "history_verified": false,
       "portrait_asset": null,
-      "portrait_status": "awaiting_identity_specific_art",
+      "portrait_status": "owner_approved_asset_not_uploaded",
       "style": "approved_chibi_v1",
-      "identity_art_approved": false
+      "identity_art_approved": true,
+      "portrait_approval_date": "2026-11-22",
+      "review_package": "chipwar_historical_chibi_batch6_review.zip"
     },
     {
       "character_id": "exec_072",
