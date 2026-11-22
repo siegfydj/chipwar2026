@@ -54,3 +54,9 @@
 - **身分查核：** `chipwar/data/executives.json` 現有 77 位名冊中尚未找到郭台銘／Terry Gou 條目，也沒有可確認的正式 `exec_*` ID。未經人物資料規格及 ID 核定，不能把郭台銘綁定其他人物或宣稱已進遊戲。
 - **第四批保持候選：** `exec_069`、`exec_070`、`exec_072`、`exec_073` 尚未獲個別肖像通過；不能借用任何無關四人商業插畫代替。
 - **安全開發順序：** 將郭台銘製作為獨立、未綁定遊戲 ID 的 Q 版候選並核對人物特徵；其他高管依 manifest 既有 ID 製作，不變更引擎、史實／架空規則及創辦人不能挖角名單。
+
+## 郭台銘獨立 Q 版候選 v1（2026-11-22）
+
+- 已依擁有者要求建立年長、臉部線條更粗獷的郭台銘 Q 版候選，**未再更動 Doug Grose 的第三批已核准原圖**。
+- 對話交付包：`chipwar_terry_gou_chibi_review_v1.zip`（內含單獨 WebP、`candidate.json`、離線 `review.html`）；GitHub 尚未存入 WebP。
+- **角色 ID：未分配。肖像：待擁有者驗收。** `chipwar/data/executives.json` 名冊未列郭台銘，不得虛構 `exec_` ID 或擅自擴寫史實人才規則。
