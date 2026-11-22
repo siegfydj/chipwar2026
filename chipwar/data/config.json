@@ -135,15 +135,15 @@
     "base_multiplier": 2.5,
     "per_extra_rival": 0.2,
     "per_year_age": 0.1,
-    "floor": 2.0,
-    "cap": 3.0,
+    "floor": 2,
+    "cap": 3,
     "relation": {
       "alliance": -0.1,
       "hostile": 0.25
     },
     "difficulty": {
       "easy": 0.9,
-      "normal": 1.0,
+      "normal": 1,
       "hard": 1.15
     },
     "max_per_quarter": 1,
@@ -178,7 +178,7 @@
       "hard": 4
     },
     "support_k": 12,
-    "bar": 5.0,
+    "bar": 5,
     "refuse_below": 30,
     "clamp": [
       5,
@@ -194,13 +194,13 @@
     "collateral": {
       "ltv": 0.6,
       "rate_discount": 0.005,
-      "repay_fee_pct": 1.0,
-      "min_cash_pct": 15.0,
-      "capex_cap_equity_pct": 50.0,
+      "repay_fee_pct": 1,
+      "min_cash_pct": 15,
+      "capex_cap_equity_pct": 50,
       "strikes_to_accelerate": 2
     },
     "ipo": {
-      "fee_pct": 3.0,
+      "fee_pct": 3,
       "discount_per_10": 0.01,
       "discount_cap_better": 0.05,
       "discount_cap_worse": 0.1,
@@ -210,7 +210,7 @@
       "refuse_trust_loss": 3
     },
     "secondary": {
-      "fee_pct": 2.0,
+      "fee_pct": 2,
       "discount_per_10": 0.01,
       "discount_cap_better": 0.05,
       "discount_cap_worse": 0.1,
@@ -220,7 +220,7 @@
       "refuse_trust_loss": 2
     },
     "bond": {
-      "delegate_fee_pct": 0.0,
+      "delegate_fee_pct": 0,
       "manual_fee_pct": 0.4,
       "rate_per_10": 0.0025,
       "rate_cap": 0.01,
@@ -290,11 +290,11 @@
     },
     "loyalty": {
       "poach_threshold": 70,
-      "market_salary_base": 1.0,
+      "market_salary_base": 1,
       "market_salary_per_point": 0.03,
       "market_salary_tolerance": 0.9,
-      "underpaid_loss": 1.0,
-      "net_loss_loss": 1.0,
+      "underpaid_loss": 1,
+      "net_loss_loss": 1,
       "frozen_after_quarters": 4,
       "frozen_loss": 1.5,
       "growth_gain": 0.5,
@@ -306,7 +306,7 @@
     "rival_poaching": {
       "base_prob": 0.12,
       "rival_lag_gain_years": 0.25,
-      "rival_lag_cap_years": 1.0
+      "rival_lag_cap_years": 1
     },
     "talent_market": {
       "quarter": 1,
@@ -319,13 +319,13 @@
       "signing_salary_quarters": 1
     },
     "player_poaching": {
-      "cost_salary_mult": 2.0,
+      "cost_salary_mult": 2,
       "base": 0.4,
       "k_business": 0.006,
       "k_loyalty": 0.008,
       "min": 0.05,
       "max": 0.85,
-      "rival_lag_loss_years": 0.0
+      "rival_lag_loss_years": 0
     },
     "domain_managers": {
       "enabled": true,
@@ -337,14 +337,14 @@
       "cost_cutter_cost_cut": 0.05,
       "weights": {
         "litho": {
-          "research": 1.0
+          "research": 1
         },
         "process": {
           "research": 0.6,
           "operations": 0.4
         },
         "yield_ops": {
-          "operations": 1.0
+          "operations": 1
         },
         "design": {
           "research": 0.5,
@@ -384,12 +384,12 @@
     }
   },
   "fx": {
-    "_comment": "PR-010 multi-currency ledger (docs/design/HISTORY_MODE_FX.md, chipwar/fx_engine.py). enabled=false keeps the engine bit-identical to the single-currency game. Parameters from the Gemini final spec (owner decision 2026-11-20). Monthly rates: data/fx_history.json 1987-2025, then a seeded log Ornstein-Uhlenbeck path.",
-    "enabled": false,
+    "_comment": "PR-010 multi-currency ledger (docs/design/HISTORY_MODE_FX.md, chipwar/fx_engine.py). enabled=true by owner decision 2026-11-22; disabling it preserves the single-currency game. Parameters from the Gemini final spec (owner decision 2026-11-20). Monthly rates: data/fx_history.json 1987-2025, then a seeded log Ornstein-Uhlenbeck path.",
+    "enabled": true,
     "hedge_cost_per_quarter": 0.004,
     "emergency_spread": 0.002,
     "max_usd_retention_ratio": 0.8,
-    "usd_opex_share": 0.0,
+    "usd_opex_share": 0,
     "pass_through": 0.2,
     "monthly_cap": 0.045,
     "ou_theta": 0.03,
