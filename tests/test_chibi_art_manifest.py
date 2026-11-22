@@ -5,6 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT / "web" / "art" / "chibi_character_manifest.json"
 ROSTER = ROOT / "chipwar" / "data" / "executives.json"
+APPROVED_IDS = {"exec_055", "exec_057", "exec_062", "exec_077"}
 
 def test_historical_chibi_manifest_ids_and_flags():
     manifest = json.loads(ART.read_text(encoding="utf-8"))
@@ -15,7 +16,7 @@ def test_historical_chibi_manifest_ids_and_flags():
     assert len(characters) == len(manifest["characters"]) == len(historic) == 23
     assert set(characters) == set(historic)
     assert manifest["owner_approved_style"] is True
-    assert manifest["owner_approved_identity_portraits"] is False
+    assert manifest["owner_approved_identity_portraits"] is False  # Not all 23 approved
 
     for cid, mapped in characters.items():
         record = historic[cid]
@@ -26,7 +27,13 @@ def test_historical_chibi_manifest_ids_and_flags():
         assert mapped["founder_no_poach"] is bool(record.get("no_poach"))
         assert mapped["history_verified"] is bool(record["historical"]["verified"])
         assert mapped["portrait_asset"] is None
-        assert mapped["portrait_status"] == "awaiting_identity_specific_art"
+        assert mapped["identity_art_approved"] is (cid in APPROVED_IDS)
+        if cid in APPROVED_IDS:
+            assert mapped["portrait_status"] == "owner_approved_asset_not_uploaded"
+            assert mapped["portrait_approval_date"] == "2026-11-22"
+            assert mapped["review_package"] == "chipwar_historical_chibi_four_review_v1.zip"
+        else:
+            assert mapped["portrait_status"] == "awaiting_identity_specific_art"
 
     assert {cid for cid, row in characters.items() if row["founder_no_poach"]} == {
         "exec_055", "exec_057", "exec_062"
