@@ -1,6 +1,6 @@
 # Q 版正式角色 ID 與美術資產契約
 
-狀態：第一階段已實作（manifest + 自動測試）；**共 12 位真實高管個別肖像已獲擁有者 2026-11-22 核准，圖片尚未上傳 GitHub 或接入遊戲**。其餘人物仍待個別驗收。
+狀態：第一階段已實作（manifest + 自動測試）；**共 16 位真實高管個別肖像已獲擁有者 2026-11-22 核准，圖片尚未上傳 GitHub 或接入遊戲**。其餘人物仍待個別驗收。
 
 ## 已完成
 - `web/art/chibi_character_manifest.json`：從 `chipwar/data/executives.json` 中的 23 位 `historical` 高管建立固定 ID 與來源年份、所屬公司、不可挖角標記、史實查證狀態。
@@ -40,11 +40,11 @@
 - 可離線開啟的審查包：`chipwar_historical_chibi_batch3_review.zip`（`review.html`、四張 WebP、`candidates.json` 及原始候選合圖）。
 - **驗收結果：PASS**。擁有者明確回覆第三批四位 Q 版肖像驗收通過、要求記錄到 GitHub。`exec_061`、`exec_063`、`exec_064`、`exec_065` 已記錄 `owner_approved_asset_not_uploaded`、審查包與驗收日期；`portrait_asset` 仍為 null。人物特徵未宣稱經獨立史實查證。
 
-## 第四批四位候選（2026-11-22，待個別人物驗收）
+## 第四批四位肖像（2026-11-22 擁有者驗收通過）
 
 - 左上 `exec_069` 何晶、右上 `exec_070` Barry Waite、左下 `exec_072` 謝松輝、右下 `exec_073` Hector Ruiz。
 - 已製作離線檢視包 `chipwar_historical_chibi_batch4_review.zip`，包含 4 張 WebP、候選合圖、`candidates.json`、`review.html` 與 README。
-- **僅候選，並非通過驗收**；本批人物的 `portrait_status` 與 `portrait_asset` 維持待驗收／null，尚未進 GitHub 靜態二進位資產。需要擁有者核准後才能標記。
+- **結果：PASS**。擁有者回覆「第四批四位高管：驗收通過」，已於 manifest 標記四人 `owner_approved_asset_not_uploaded`；二進位圖片尚未上傳，所以 `portrait_asset` 仍為 null。
 - 使用者先前提出將「郭台銘那張改老改醜」之美術調整，其指涉可能和目前正規 `exec_055`～`exec_078` 名冊不同，未查明確對應前不得錯綁成任何史實人物 ID。
 
 ## 2026-11-22 美術偏差修正與郭台銘需求
@@ -52,11 +52,18 @@
 - **唯一核准畫風：** 使用者先前驗收的精緻 Q 版大頭小身、深色粗輪廓、柔和漸層與生動表情；後續任何扁平企業簡報風示意圖不得視為角色設計或交付。
 - **改錯對象糾正：** 使用者原意是調整**郭台銘（Terry Gou）**的年齡感及較粗獷的臉部造型，不是 Doug Grose（`exec_061`）。曾經把第三批左上角 Doug Grose 畫老的變體一律作廢，不取代第三批原始已核准版。
 - **身分查核：** `chipwar/data/executives.json` 現有 77 位名冊中尚未找到郭台銘／Terry Gou 條目，也沒有可確認的正式 `exec_*` ID。未經人物資料規格及 ID 核定，不能把郭台銘綁定其他人物或宣稱已進遊戲。
-- **第四批保持候選：** `exec_069`、`exec_070`、`exec_072`、`exec_073` 尚未獲個別肖像通過；不能借用任何無關四人商業插畫代替。
+- **第四批已核准：** `exec_069`、`exec_070`、`exec_072`、`exec_073` 已獲個別肖像通過；仍不得借用無關四人商業插畫代替。
 - **安全開發順序：** 將郭台銘製作為獨立、未綁定遊戲 ID 的 Q 版候選並核對人物特徵；其他高管依 manifest 既有 ID 製作，不變更引擎、史實／架空規則及創辦人不能挖角名單。
 
 ## 郭台銘獨立 Q 版候選 v1（2026-11-22）
 
 - 已依擁有者要求建立年長、臉部線條更粗獷的郭台銘 Q 版候選，**未再更動 Doug Grose 的第三批已核准原圖**。
 - 對話交付包：`chipwar_terry_gou_chibi_review_v1.zip`（內含單獨 WebP、`candidate.json`、離線 `review.html`）；GitHub 尚未存入 WebP。
-- **角色 ID：未分配。肖像：待擁有者驗收。** `chipwar/data/executives.json` 名冊未列郭台銘，不得虛構 `exec_` ID 或擅自擴寫史實人才規則。
+- **角色 ID：未分配。肖像：擁有者已驗收通過。** `chipwar/data/executives.json` 名冊未列郭台銘，不得虛構 `exec_` ID 或擅自擴寫史實人才規則。
+
+## 2026-11-22 第四批與郭台銘驗收裁示
+
+- 擁有者明確核准郭台銘年長 Q 版修訂稿，以及第四批 `exec_069` 何晶、`exec_070` Barry Waite、`exec_072` 謝松輝、`exec_073` Hector Ruiz 四張肖像。
+- manifest 現為 **16/23 已核准史實高管**。另郭台銘獨立美術候選已核准，但 **不在 23 位名冊中**，`character_id=null`，不得捏造 ID 或取代 Doug Grose；不等於新增可玩角色。
+- 所有核准素材目前仍在對話交付包，未經 GitHub 實際圖片入庫與遊戲驗收；`portrait_asset=null` 正確保留。
+- 後續美術仍遵守已驗收 Q 版，不使用無關的扁平企業簡報圖。
