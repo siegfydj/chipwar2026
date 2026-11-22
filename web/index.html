@@ -1036,7 +1036,7 @@ function localizeStatic() {
   const locale = (id, zh, en) => { const el=$(id); if(el) el.textContent=T(zh,en); };
   const aria = (id, zh, en) => { const el=$(id); if(el) el.setAttribute("aria-label",T(zh,en)); };
   locale("be-active-product","● 晶圓戰爭","● Chipwar2026");
-  locale("be-pilot-caption","人物美術 / 預留位置","CHARACTER ART / RESERVED");
+  locale("be-pilot-caption","人物美術 / 已核准","CHARACTER ART / APPROVED");
   const deskWorkspace=document.querySelector(".be-deskbar .be-right > span:last-child");
   if(deskWorkspace)deskWorkspace.textContent=T("工作區 01","WORKSPACE 01");
   const wafer=document.querySelector(".be-wafer");
@@ -1047,11 +1047,11 @@ function localizeStatic() {
   aria("be-dashboard","經營儀表板","Business overview");
   aria("be-dashboard-stats","即時經營指標","Live business metrics");
   locale("be-portrait-window-title","人物與情報","Character & Intel");
-  locale("be-portrait-title","人物美術待定","Character art pending");
-  locale("be-portrait-note","23 位高管 Q 版肖像已通過美術驗收，遊戲內圖片整合尚待完成。","All 23 executive portraits are approved; in-game asset integration is still pending.");
+  locale("be-portrait-title","高管人物","Executive profiles");
+  locale("be-portrait-note","23 位史實高管肖像已入庫，可在人物總覽檢視。","All 23 portraits are available in the gallery.");
   locale("be-portrait-preview-link","開啟高管肖像總覽","Open executive portrait gallery");
   locale("be-portrait-status","尚未指派高管","No executive assigned");
-  locale("be-portrait-source","角色由 R-027 美術階段提供","Characters belong to the R-027 art workstream");
+  locale("be-portrait-source","23 位史實高管 Q 版肖像已核准","23 historical executive portraits approved");
   locale("be-metrics-title","營運指標","Operating metrics");
   locale("be-performance-title","經營績效","Business performance");
   locale("be-process-title","晶圓製程監控","Wafer process monitor");
