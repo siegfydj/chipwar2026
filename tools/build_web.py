@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -88,4 +89,9 @@ if __name__ == "__main__":
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(build(a.pyodide_base, a.inline_stdlib), encoding="utf-8")
+    # Portrait art is intentionally external to the single-file Pyodide bundle.
+    # Keep the relative web/art path working in deployed builds.
+    art_src = ROOT / "web" / "art"
+    if art_src.is_dir():
+        shutil.copytree(art_src, out.parent / "art", dirs_exist_ok=True)
     print(f"wrote {out} ({out.stat().st_size / 1024:.0f} KB)")
