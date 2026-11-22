@@ -605,7 +605,7 @@ body{background:#28394A;padding-top:calc(46px + env(safe-area-inset-top,0px));mi
   align-items:center;gap:16px;background:linear-gradient(115deg,#e7ecf1,#c4d0db);
   border:2px solid #647689;box-shadow:4px 5px 0 rgba(8,37,64,.24);
   padding:12px 18px;color:#253744}
-.be-pilot-portrait{width:140px;height:145px;display:block;object-fit:contain;margin:auto;
+.be-pilot-portrait{width:100%;height:100%;display:block;object-fit:contain;margin:auto;
   filter:drop-shadow(2px 3px 0 rgba(21,38,55,.14))}
 .be-pilot h2{font:800 20px/1.2 var(--f-body);margin:0 0 5px}
 .be-pilot p{margin:4px 0;color:#354a5b;line-height:1.55}
@@ -618,7 +618,7 @@ body{background:#28394A;padding-top:calc(46px + env(safe-area-inset-top,0px));mi
  .be-launcher{position:static;display:flex;flex-direction:row;justify-content:center;
   flex-wrap:wrap;background:rgba(4,38,73,.29);padding:5px;gap:4px}
  .be-launch{flex:0 1 90px;font-size:10px}.be-launch-icon{width:38px;height:38px;font-size:22px}
- .be-pilot{grid-template-columns:120px 1fr}.be-pilot-portrait{width:105px;height:112px}
+ .be-pilot{grid-template-columns:120px 1fr}
  .be-pilot .be-status{grid-column:1/-1;border-left:0;border-top:1px solid #93a3b1;
    display:flex;flex-wrap:wrap;gap:5px 16px;padding:8px 0 0}
  .be-pilot .be-note{width:100%}}
@@ -627,7 +627,7 @@ body{background:#28394A;padding-top:calc(46px + env(safe-area-inset-top,0px));mi
  .be-deskbar .be-active{padding:0 7px}
  .be-launch{flex:1 1 57px;min-width:57px}.be-launch-icon{width:32px;height:32px;font-size:18px}
  .be-main .bar{padding:10px 9px;position:static;top:auto}.be-pilot{grid-template-columns:96px minmax(0,1fr);
-   gap:8px;padding:8px}.be-pilot-portrait{width:94px;height:105px}
+   gap:8px;padding:8px}
  .be-pilot h2{font-size:15px}.be-pilot p{font-size:11px}
  .be-main .grid{gap:11px}.be-main .col{gap:11px}}
 
@@ -850,17 +850,17 @@ body[data-motion="off"] .tut-hole, body[data-motion="reduced"] .tut-hole { trans
     <h2 id="be-portrait-window-title">人物與情報</h2>
     <div class="body">
   <aside class="be-pilot" id="be-portrait-placeholder" aria-labelledby="be-portrait-title">
-    <div class="be-placeholder-icon" role="img" id="be-placeholder-image" aria-label="人物美術佔位圖">
-      <span class="be-placeholder-head"></span><span class="be-placeholder-shoulders"></span>
+    <div class="be-placeholder-icon" id="be-placeholder-image">
+      <span class="be-placeholder-head" aria-hidden="true"></span><span class="be-placeholder-shoulders" aria-hidden="true"></span>
     </div>
     <div>
-      <span class="be-caption" id="be-pilot-caption">CHARACTER ART / RESERVED</span>
-      <h2 id="be-portrait-title">人物美術待定</h2>
-      <p id="be-portrait-note">23 位高管 Q 版肖像已通過美術驗收，遊戲內圖片整合尚待完成。</p>
+      <span class="be-caption" id="be-pilot-caption">CHARACTER ART / APPROVED</span>
+      <h2 id="be-portrait-title">高管人物</h2>
+      <p id="be-portrait-note">23 位史實高管肖像已入庫，可在人物總覽檢視。</p>
       <p><a id="be-portrait-preview-link" href="art/preview.html" target="_blank" rel="noopener">開啟高管肖像總覽</a></p>
     </div>
-    <div class="be-status"><strong id="be-portrait-status">待美術驗收</strong>
-      <span id="be-portrait-source">角色由 R-027 美術階段提供</span></div>
+    <div class="be-status"><strong id="be-portrait-status">尚未指派高管</strong>
+      <span id="be-portrait-source">23 位史實高管 Q 版肖像已核准</span></div>
   </aside></div></section>
   <section class="win be-dash-window" data-be-window="metrics" aria-labelledby="be-metrics-title">
     <h2 id="be-metrics-title">營運指標</h2>
@@ -962,6 +962,7 @@ fetch("art/chibi_character_manifest.json").then(response => {
   if (S) refreshPortraitPanel();
 }).catch(() => { PORTRAIT_BY_ID = null; });
 
+const PORTRAIT_ROLES = {ceo:["執行長","CEO"],coo:["營運長","COO"],cto:["技術長","CTO"],cso:["策略長","CSO"],cfo:["財務長","CFO"],president:["總經理","President"]};
 function refreshPortraitPanel() {
   const visual = $("be-placeholder-image");
   if (!visual || !S) return;
@@ -969,26 +970,48 @@ function refreshPortraitPanel() {
   const person = roster.find(x => PORTRAIT_BY_ID?.[x.id]?.portrait_asset);
   const asset = person && PORTRAIT_BY_ID[person.id].portrait_asset;
   const approvedPath = typeof asset === "string" && /^art\/portraits\/exec_\d{3}\.webp$/.test(asset);
+  function fallback() {
+    if (visual.dataset.portraitId || visual.querySelector("img")) {
+      const head = document.createElement("span"), shoulders = document.createElement("span");
+      head.className = "be-placeholder-head"; shoulders.className = "be-placeholder-shoulders";
+      head.setAttribute("aria-hidden", "true"); shoulders.setAttribute("aria-hidden", "true");
+      visual.replaceChildren(head, shoulders);
+      delete visual.dataset.portraitId;
+    }
+  }
   if (!approvedPath) {
-    const head = document.createElement("span"), shoulders = document.createElement("span");
-    head.className = "be-placeholder-head"; shoulders.className = "be-placeholder-shoulders";
-    visual.replaceChildren(head, shoulders);
-    $("be-portrait-title").textContent = T("高管肖像待載入", "Executive portraits pending");
-    $("be-portrait-status").textContent = T("圖片未入庫", "Portrait file not committed");
+    fallback();
+    $("be-portrait-title").textContent = T("高管人物", "Executive profiles");
+    $("be-portrait-status").textContent = !S.executives
+      ? T("高管系統未啟用", "Executive system disabled")
+      : roster.length ? T("尚無可顯示的高管肖像", "No matching staff portrait")
+                      : T("尚未指派高管", "No executive assigned");
+    $("be-portrait-note").textContent = T("23 位史實高管肖像已入庫，可在人物總覽檢視。", "All 23 portraits are available in the gallery.");
     return;
   }
-  const img = document.createElement("img");
-  img.className = "be-pilot-portrait";
+  // Reuse the same image between renders, but refresh translated alt/labels.
+  let img = visual.querySelector("img");
+  if (visual.dataset.portraitId !== person.id || !img) {
+    img = document.createElement("img");
+    img.className = "be-pilot-portrait";
+    img.onerror = () => {
+      if (visual.dataset.portraitId !== person.id) return;
+      fallback();
+      $("be-portrait-status").textContent = T("肖像暫時無法載入", "Portrait temporarily unavailable");
+    };
+    visual.dataset.portraitId = person.id;
+    visual.replaceChildren(img);
+    img.src = asset;
+  }
   img.alt = person.name + T("的 Q 版肖像", " chibi portrait");
-  img.src = asset;
-  img.onerror = () => {
-    img.remove();
-    $("be-portrait-status").textContent = T("肖像載入失敗", "Portrait failed to load");
-  };
-  visual.replaceChildren(img);
   $("be-portrait-title").textContent = person.name;
   $("be-portrait-status").textContent = T("已核准高管肖像", "Approved executive portrait");
-  $("be-portrait-note").textContent = T("職位：", "Role: ") + (person.position || T("尚未指派", "Unassigned"));
+  const code = person.position || "";
+  const translated = PORTRAIT_ROLES[code];
+  const role = translated ? T(...translated)
+    : code.startsWith("fab_manager:") ? T("晶圓廠主管", "Fab manager")
+    : code ? T("其他職務", "Other role") : T("尚未指派", "Unassigned");
+  $("be-portrait-note").textContent = T("職位：", "Role: ") + role;
 }
 
 function localizeStatic() {
@@ -1023,12 +1046,11 @@ function localizeStatic() {
   document.querySelector(".be-launcher").setAttribute("aria-label",T("遊戲功能切換","Game module navigation"));
   aria("be-dashboard","經營儀表板","Business overview");
   aria("be-dashboard-stats","即時經營指標","Live business metrics");
-  aria("be-placeholder-image","人物美術佔位圖","Character art placeholder");
   locale("be-portrait-window-title","人物與情報","Character & Intel");
   locale("be-portrait-title","人物美術待定","Character art pending");
   locale("be-portrait-note","23 位高管 Q 版肖像已通過美術驗收，遊戲內圖片整合尚待完成。","All 23 executive portraits are approved; in-game asset integration is still pending.");
   locale("be-portrait-preview-link","開啟高管肖像總覽","Open executive portrait gallery");
-  locale("be-portrait-status","待遊戲整合","Game integration pending");
+  locale("be-portrait-status","尚未指派高管","No executive assigned");
   locale("be-portrait-source","角色由 R-027 美術階段提供","Characters belong to the R-027 art workstream");
   locale("be-metrics-title","營運指標","Operating metrics");
   locale("be-performance-title","經營績效","Business performance");
