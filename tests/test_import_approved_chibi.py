@@ -1,0 +1,66 @@
+"""Importer regression tests use generated miniature WebP fixtures; no copyrighted assets bundled."""
+import json
+import zipfile
+from pathlib import Path
+
+import pytest
+from tools import import_approved_chibi as importer
+
+
+def _setup(tmp_path, monkeypatch, n=23):
+    rows = []
+    for i in range(n):
+        cid = f"exec_{i+55:03d}"
+        rows.append({"character_id":cid,"identity_art_approved":True,
+                     "review_package":"approved_review.zip",
+                     "portrait_asset":None,
+                     "portrait_status":"owner_approved_asset_not_uploaded"})
+    art = tmp_path / "web" / "art"
+    art.mkdir(parents=True)
+    manifest = art / "chibi_character_manifest.json"
+    manifest.write_text(json.dumps({"characters":rows}), encoding="utf-8")
+    monkeypatch.setattr(importer,"MANIFEST",manifest)
+    monkeypatch.setattr(importer,"ASSET_ROOT",art / "portraits")
+    return rows,manifest
+
+
+def _zip(tmp_path, ids):
+    path = tmp_path / "approved_review.zip"
+    with zipfile.ZipFile(path,"w") as z:
+        for cid in ids:
+            z.writestr("someprefix/assets/" + cid + ".webp", b"RIFF" + b"\x08\x00\x00\x00" + b"WEBP" + b"VP8Xdummy-image")
+    return path
+
+
+def test_importer_dry_run_and_full_import(tmp_path,monkeypatch):
+    rows,manifest = _setup(tmp_path,monkeypatch)
+    source = _zip(tmp_path,[x["character_id"] for x in rows])
+    before = manifest.read_bytes()
+    result = importer.import_art([source],dry_run=True)
+    assert result["images"] == 23 and manifest.read_bytes() == before
+    assert not importer.ASSET_ROOT.exists()
+    done = importer.import_art([source])
+    assert done["images"] == 23
+    stored = json.loads(manifest.read_text(encoding="utf-8"))["characters"]
+    assert all(row["portrait_status"] == "owner_approved_asset_committed" for row in stored)
+    assert all((tmp_path / "web" / row["portrait_asset"]).is_file() for row in stored)
+    assert all(len(row["portrait_sha256"]) == 64 for row in stored)
+
+
+def test_importer_refuses_missing_identity_and_wrong_archive(tmp_path,monkeypatch):
+    rows,manifest = _setup(tmp_path,monkeypatch)
+    with pytest.raises(ValueError,match="Missing approved images"):
+        importer.import_art([_zip(tmp_path,["exec_055"])])
+    assert not importer.ASSET_ROOT.exists()
+    rows[0]["review_package"] = "some_other_review.zip"
+    manifest.write_text(json.dumps({"characters":rows}),encoding="utf-8")
+    with pytest.raises(ValueError,match="expected archive"):
+        importer.import_art([_zip(tmp_path,[x["character_id"] for x in rows])])
+
+
+def test_importer_rejects_invalid_webp(tmp_path):
+    f=tmp_path/"invalid.zip"
+    with zipfile.ZipFile(f,"w") as z:
+        z.writestr("assets/exec_055.webp",b"not really a webp file")
+    with pytest.raises(ValueError,match="invalid WebP"):
+        importer.read_webps(f)
