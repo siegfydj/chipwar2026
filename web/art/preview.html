@@ -36,7 +36,7 @@ function render(){
   const card=document.createElement("article"); card.className="person";
   if(c.portrait_asset){
    const image=document.createElement("img");
-   image.src=c.portrait_asset;image.alt=c.name_zh+" Q 版肖像";
+   image.src='../'+c.portrait_asset;image.alt=c.name_zh+" Q 版肖像";
    image.onerror=()=>{image.replaceWith(makePlaceholder("圖片載入失敗"));};
    card.append(image);
   }else{card.append(makePlaceholder("圖片未入庫"));}
