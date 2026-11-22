@@ -235,8 +235,17 @@ def test_webapi_actions(fx_on):
     assert c["ok"] and c["state"]["fx"]["cash_usd"] == 3.0
 
 
-def test_webapi_state_has_no_fx_when_off():
+def test_webapi_state_has_no_fx_when_off(monkeypatch):
     from chipwar import webapi
+    orig = engine_mod.load_json
+
+    def patched(name):
+        d = orig(name)
+        if name == "config.json":
+            d["fx"]["enabled"] = False
+        return d
+
+    monkeypatch.setattr(engine_mod, "load_json", patched)
     webapi.G = _game("tsmc")
     assert "fx" not in webapi.state()
 
