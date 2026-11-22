@@ -561,12 +561,17 @@ def test_founders_cannot_be_poached(exec_cfg):
     assert not next(r for r in ex.snapshot(g2)["rivals"] if r["id"] == "exec_055")["poach_available"]
 
 
-def test_unverified_entries_are_marked(exec_cfg):
+def test_historical_entries_researched_and_end_year_caveat_retained(exec_cfg):
     g = _game()
     hist = {e: d["historical"] for e, d in ex.definitions(g).items() if d.get("historical")}
     assert len(hist) == 23
-    assert sum(1 for h in hist.values() if not h["verified"]) == 3
-    assert all(h.get("review_note") for h in hist.values() if not h["verified"])
+    assert all(h["verified"] for h in hist.values())
+    assert hist["exec_067"]["years_at_company"] == [1980, 2002]
+    assert hist["exec_068"]["years_at_company"] == [1982, 2006]
+    assert hist["exec_071"]["years_at_company"] == [1998, 2004]
+    assert hist["exec_071"]["end_year_verified"] is False
+    assert hist["exec_071"]["last_documented_year"] == 2004
+    assert "2009" in hist["exec_071"]["gameplay_window_note"]
 
 
 def test_fictional_mode_puts_historical_people_on_the_open_market(exec_cfg):
