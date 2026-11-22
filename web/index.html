@@ -981,6 +981,7 @@ function refreshPortraitPanel() {
   }
   if (!approvedPath) {
     fallback();
+    delete visual.dataset.failedPortraitId;
     $("be-portrait-title").textContent = T("高管人物", "Executive profiles");
     $("be-portrait-status").textContent = !S.executives
       ? T("高管系統未啟用", "Executive system disabled")
@@ -989,6 +990,14 @@ function refreshPortraitPanel() {
     $("be-portrait-note").textContent = T("23 位史實高管肖像已入庫，可在人物總覽檢視。", "All 23 portraits are available in the gallery.");
     return;
   }
+  // Avoid re-requesting an image that already failed on every game render.
+  if (visual.dataset.failedPortraitId === person.id) {
+    $("be-portrait-title").textContent = person.name;
+    $("be-portrait-status").textContent = T("肖像暫時無法載入", "Portrait temporarily unavailable");
+    $("be-portrait-note").textContent = T("請在人物總覽檢查此張圖片。", "Check this image in the portrait gallery.");
+    return;
+  }
+  if (visual.dataset.failedPortraitId !== person.id) delete visual.dataset.failedPortraitId;
   // Reuse the same image between renders, but refresh translated alt/labels.
   let img = visual.querySelector("img");
   if (visual.dataset.portraitId !== person.id || !img) {
@@ -997,6 +1006,7 @@ function refreshPortraitPanel() {
     img.onerror = () => {
       if (visual.dataset.portraitId !== person.id) return;
       fallback();
+      visual.dataset.failedPortraitId = person.id;
       $("be-portrait-status").textContent = T("肖像暫時無法載入", "Portrait temporarily unavailable");
     };
     visual.dataset.portraitId = person.id;
