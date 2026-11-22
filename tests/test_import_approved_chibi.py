@@ -111,3 +111,46 @@ def test_single_bundle_import_checks_approval_and_provenance(tmp_path, monkeypat
     assert not importer.ASSET_ROOT.exists()
     assert importer.import_bundle(bundle)["images"] == 23
     assert sum(1 for _ in importer.ASSET_ROOT.glob("exec_*.webp")) == 23
+
+
+def test_importer_staging_write_failure_preserves_existing_files(tmp_path, monkeypatch):
+    rows, manifest = _setup(tmp_path, monkeypatch)
+    archive = _zip(tmp_path, [r["character_id"] for r in rows])
+    importer.ASSET_ROOT.mkdir()
+    previous = importer.ASSET_ROOT / "exec_055.webp"
+    previous.write_bytes(b"prior approved image")
+    old_manifest = manifest.read_bytes()
+    old_image = previous.read_bytes()
+    original_write = Path.write_bytes
+    writes = {"count": 0}
+
+    def injected_failure(self, data):
+        if self.parent.name == "portraits_new":
+            writes["count"] += 1
+            if writes["count"] == 6:
+                raise OSError("simulated staging disk write error")
+        return original_write(self, data)
+
+    monkeypatch.setattr(Path, "write_bytes", injected_failure)
+    with pytest.raises(OSError, match="simulated staging"):
+        importer.import_art([archive])
+    assert manifest.read_bytes() == old_manifest
+    assert previous.read_bytes() == old_image
+    assert list(importer.ASSET_ROOT.iterdir()) == [previous]
+
+
+def test_bundle_rejects_large_member_before_decompression(tmp_path, monkeypatch):
+    rows, _ = _setup(tmp_path, monkeypatch)
+    raw = b"RIFF" + b"\x08\x00\x00\x00" + b"WEBP" + b"VP8Xdummy-image"
+    digest = hashlib.sha256(raw).hexdigest()
+    entries = {r["character_id"] + ".webp": {
+        "source_archive": "approved_review.zip", "sha256": digest, "bytes": len(raw)
+    } for r in rows}
+    path = tmp_path / "large.zip"
+    with zipfile.ZipFile(path, "w") as z:
+        z.writestr("ASSET_PROVENANCE.json", json.dumps({"files": entries}))
+        for name in entries:
+            z.writestr("web/art/portraits/" + name, raw)
+    monkeypatch.setattr(importer, "MAX_WEBP_BYTES", 20)
+    with pytest.raises(ValueError, match="too large"):
+        importer.import_bundle(path)
