@@ -589,3 +589,28 @@ def test_historical_mode_uses_corrected_dates(exec_cfg):
     assert defs["exec_077"]["available"][0] == 2017 and "exec_077" not in g.execs["staff"]
     assert defs["exec_076"]["available"] == [2009, 2011] and "exec_076" not in g.execs["staff"]
     assert "exec_066" not in defs                 # duplicate of Morris Chang removed
+
+
+def test_executive_snapshot_available_for_portrait_ui_only_when_enabled(exec_cfg):
+    from chipwar import webapi
+    g = _game("umc", start_team=True)
+    data = webapi.state(g)
+    assert "executives" in data
+    staff = data["executives"]["staff"]
+    assert any(row["id"] == "exec_057" for row in staff)
+    assert all("id" in row and "name" in row for row in staff)
+
+
+def test_executive_portraits_not_exposed_when_system_disabled(monkeypatch):
+    from chipwar import webapi
+    original = engine_mod.load_json
+
+    def patched(name):
+        result = original(name)
+        if name == "config.json":
+            result["executives"]["enabled"] = False
+        return result
+
+    monkeypatch.setattr(engine_mod, "load_json", patched)
+    g = SemiconductorEngine(seed=3, company="tsmc")
+    assert "executives" not in webapi.state(g)
