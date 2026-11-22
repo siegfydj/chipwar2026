@@ -64,3 +64,14 @@ def test_importer_rejects_invalid_webp(tmp_path):
         z.writestr("assets/exec_055.webp",b"not really a webp file")
     with pytest.raises(ValueError,match="invalid WebP"):
         importer.read_webps(f)
+
+def test_build_keeps_gallery_as_external_asset(tmp_path):
+    import subprocess
+    import sys
+    output = tmp_path / "chipwar.html"
+    subprocess.run([sys.executable, str(ROOT := Path(__file__).resolve().parents[1] / "tools" / "build_web.py"),
+                    "--out", str(output)], check=True)
+    art_dir = output.parent / "art"
+    assert (art_dir / "preview.html").exists()
+    assert (art_dir / "chibi_character_manifest.json").exists()
+    assert "art/preview.html" in output.read_text(encoding="utf-8")
