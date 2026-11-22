@@ -42,7 +42,24 @@ def _step(g):
     return g.step_quarter()
 
 
-def test_disabled_by_default():
+def test_fx_enabled_by_default():
+    g = _game()
+    assert g.fx is not None
+    r = _step(g)
+    assert "fx" in r
+    assert to_dict(g)["fx"] is not None
+
+
+def test_explicitly_disabled_preserves_legacy(monkeypatch):
+    orig = engine_mod.load_json
+
+    def patched(name):
+        d = orig(name)
+        if name == "config.json":
+            d["fx"]["enabled"] = False
+        return d
+
+    monkeypatch.setattr(engine_mod, "load_json", patched)
     g = _game()
     assert g.fx is None
     r = _step(g)
