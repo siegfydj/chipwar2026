@@ -84,3 +84,20 @@ def test_manifest_preview_page_is_read_only_and_reports_missing_assets():
     assert 'replaceChildren()' in page
     assert 'play_card(' not in page
     assert 'new_game(' not in page
+
+
+def test_owner_approved_image_digests_are_locked_to_roster():
+    """Fingerprint record is a second independent guard against swapped portrait IDs."""
+    rows = json.loads(ART.read_text(encoding="utf-8"))["characters"]
+    text = (ROOT / "web" / "art" / "APPROVED_PORTRAIT_SHA256.txt").read_text(encoding="utf-8")
+    entries = [line.split() for line in text.splitlines()
+               if line.strip() and not line.lstrip().startswith("#")]
+    assert len(entries) == 23
+    hashes = {cid: digest for cid, digest in entries}
+    assert len(hashes) == len(entries)
+    assert set(hashes) == {row["character_id"] for row in rows}
+    assert all(len(digest) == 64 and all(c in "0123456789abcdef" for c in digest)
+               for digest in hashes.values())
+    for row in rows:
+        if row["portrait_asset"]:
+            assert row["portrait_sha256"] == hashes[row["character_id"]]
