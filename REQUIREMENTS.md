@@ -585,3 +585,4 @@
 - 2026-11-22｜PR #60｜docs: resolve PR57 review follow-ups and T0 role disclosure｜需求: 無｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無
 - 2026-11-22｜PR #89｜docs: R-020/21/22/26/28 改回 review，新增擁有者驗收清單｜需求: R-020, R-021, R-022, R-026, R-028｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 擁有者（尚未簽核
 - 2026-11-22｜PR #90｜[Claude] feat(T10): historical founder teams + historical/fictional appearance m｜需求: R-021｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無。擁有者
+- 2026-11-22｜PR #91｜docs(art): 全角色 Q 版美術定稿與史實高管外觀規則｜需求: 無｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無
