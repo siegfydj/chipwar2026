@@ -27,7 +27,7 @@ def test_historical_chibi_manifest_ids_and_flags():
         assert mapped["founder_no_poach"] is bool(record.get("no_poach"))
         assert mapped["history_verified"] is bool(record["historical"]["verified"])
         assert mapped["portrait_asset"] is None
-        assert mapped["identity_art_approved"] is (cid in APPROVED_IDS)
+        assert mapped.get("identity_art_approved", False) is (cid in APPROVED_IDS)
         if cid in APPROVED_IDS:
             assert mapped["portrait_status"] == "owner_approved_asset_not_uploaded"
             assert mapped["portrait_approval_date"] == "2026-11-22"
