@@ -121,3 +121,10 @@
 
 - 第二條命令會實際寫入 `web/art/portraits/exec_*.webp` 並更新 manifest 的 `portrait_asset`、`portrait_sha256` 與來源；**務必再將這些變更提交 PR #92** 才算真正 GitHub 入庫。
 - 目前 GitHub 連接器只收到 repo 文字更新，不能直接讀取這個對話沙盒中的 WebP 原始位元組。因此 **`portrait_asset` 仍維持 null**，CI 的文字檢查 PASS 不等於正式圖片已部署。
+
+## 2026-11-22 遊戲內頭像面板銜接（讀取層）
+
+- `chipwar/webapi.py` 在高管系統實際啟用時輸出 `executives.snapshot()` 內的 `staff`，未啟用時不增加 `executives` 欄位。此變更只讀，不改招募、職位、存檔格式、史實／架空規則。
+- `web/index.html` 的「人物與情報」面板依現有 staff ID 搜尋高管 manifest 中的**實際圖片路徑**。符合 `art/portraits/exec_NNN.webp` 格式且檔案可讀時才顯示人物肖像、姓名與職位；缺檔／失敗則顯示占位，不借用錯誤人物圖像。
+- 本工作屬於**顯示讀取層**，並非完整員工管理畫面、人才市場或 Q 版動畫功能已驗收。二進位圖片仍未提交 GitHub；圖像預覽目前維持缺檔狀態，不宣稱已完成上線。
+- 新增 regression 檢查：高管啟用時 webapi 可取得 staff ID、停用時無此欄位；其他 CI 必須使用最新 HEAD 重新驗證。
