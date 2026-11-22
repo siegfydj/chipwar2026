@@ -1,6 +1,6 @@
 # Q 版正式角色 ID 與美術資產契約
 
-狀態：第一階段已實作（manifest + 自動測試），**正式人物素材尚未驗收／上傳**。
+狀態：第一階段已實作（manifest + 自動測試）；**四位真實高管候選已獲擁有者 2026-11-22 核准，圖片尚未上傳 GitHub 或接入遊戲**。其餘人物仍待個別驗收。
 
 ## 已完成
 - `web/art/chibi_character_manifest.json`：從 `chipwar/data/executives.json` 中的 23 位 `historical` 高管建立固定 ID 與來源年份、所屬公司、不可挖角標記、史實查證狀態。
@@ -21,8 +21,15 @@
 4. 本 PR **不修改**遊戲邏輯、數值、存檔或原始人物年表，也不合併 #71。
 
 
-## 本次新增個別肖像候選（仍需擁有者核准）
+## 第一批四位個別肖像候選（2026-11-22 已核准）
 - 已製作四人 Q 版候選：`exec_055` 張忠謀、`exec_057` 曹興誠、`exec_062` 張汝京、`exec_077` 梁孟松。
 - 離線驗收包：`chipwar_historical_chibi_four_review_v1.zip`，內含 `review.html`、4 張 `assets/exec_*.webp`、候選資料與原始四格概念圖；該 ZIP 僅在本次對話的交付環境，**沒有**上傳 GitHub。
-- **核准關卡：** 擁有者已核准統一畫風，但未核准這四位人物各自的外觀辨識度。不要把候選資產當成已完成、不要設定 `portrait_asset`、不要宣稱前端完成。
+- **驗收紀錄：** 擁有者明確回覆「四位真人高管 Q 版肖像驗收通過，依照目前的美術與身份映射繼續製作。」四個 ID（055、057、062、077）的 `identity_art_approved=true`。因圖片尚未入 GitHub，`portrait_asset` 繼續保持 null，**不得宣稱前端整合完成**。
 - 相關獨立的歷史真人照片僅作人物外觀研究參考；候選 Q 版素材不直接描摹既有照片。
+
+## 第二批四位候選（2026-11-22，待個別人物驗收）
+
+- 已依統一 Q 版畫風產出：`exec_056` 曾繁城、`exec_058` 尹鍾龍、`exec_059` 權五鉉、`exec_060` 李潤雨（依四格圖左上、右上、左下、右下）。
+- 交付離線 ZIP：`chipwar_historical_chibi_batch2_review.zip`，包含四張 WebP、候選圖、ID JSON、離線 `review.html`。
+- **狀態：候選，不代表真人五官已核實，也不代表擁有者已核准肖像。** 整體 Q 版風格不用重新核准。ZIP 存於本次對話附件環境，未上傳 GitHub。
+- 第二批沒有修改 `chibi_character_manifest.json` 的 `portrait_status`；須等擁有者確認人物外觀後才標記個別肖像通過。
