@@ -27,9 +27,15 @@
 - **驗收紀錄：** 擁有者明確回覆「四位真人高管 Q 版肖像驗收通過，依照目前的美術與身份映射繼續製作。」四個 ID（055、057、062、077）的 `identity_art_approved=true`。因圖片尚未入 GitHub，`portrait_asset` 繼續保持 null，**不得宣稱前端整合完成**。
 - 相關獨立的歷史真人照片僅作人物外觀研究參考；候選 Q 版素材不直接描摹既有照片。
 
-## 第二批四位候選（2026-11-22，待個別人物驗收）
+## 第二批四位肖像（2026-11-22 已獲擁有者核准）
 
 - 已依統一 Q 版畫風產出：`exec_056` 曾繁城、`exec_058` 尹鍾龍、`exec_059` 權五鉉、`exec_060` 李潤雨（依四格圖左上、右上、左下、右下）。
 - 交付離線 ZIP：`chipwar_historical_chibi_batch2_review.zip`，包含四張 WebP、候選圖、ID JSON、離線 `review.html`。
-- **狀態：候選，不代表真人五官已核實，也不代表擁有者已核准肖像。** 整體 Q 版風格不用重新核准。ZIP 存於本次對話附件環境，未上傳 GitHub。
-- 第二批沒有修改 `chibi_character_manifest.json` 的 `portrait_status`；須等擁有者確認人物外觀後才標記個別肖像通過。
+- **驗收結果：PASS。** 擁有者回覆「四位真人高管 Q 版肖像驗收通過，依照目前的美術與身份映射繼續製作。」已核准的是人物造型，不是每一項歷史或生物特徵都經獨立考證。ZIP 存於本次對話附件環境，未上傳 GitHub。
+- 已將 `exec_056`、`exec_058`、`exec_059`、`exec_060` 標記為 `owner_approved_asset_not_uploaded`，並更新回歸測試；`portrait_asset` 仍是 null。
+
+## 第三批四位肖像候選（2026-11-22，待個別驗收）
+
+- 依同一已核准 Q 版畫風製作候選：左上 `exec_061` Doug Grose、右上 `exec_063` Pat Gelsinger、左下 `exec_064` Randhir Thakur、右下 `exec_065` 蔣尚義。
+- 可離線開啟的審查包：`chipwar_historical_chibi_batch3_review.zip`（`review.html`、四張 WebP、`candidates.json` 及原始候選合圖）。
+- **目前只是候選**：沒有取得這四位的個別外觀核准，也尚未入庫／接入遊戲；`chibi_character_manifest.json` 的對應 `identity_art_approved` 保持 false。非所有人物特徵都已獲真實照片核實。
