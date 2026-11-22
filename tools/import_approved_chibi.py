@@ -11,6 +11,7 @@ import argparse
 import hashlib
 import json
 import re
+import tempfile
 import zipfile
 from pathlib import Path
 
@@ -103,12 +104,49 @@ def import_art(archives: list[Path], dry_run: bool = False) -> dict:
             "sha256": {cid: hashlib.sha256(data).hexdigest() for cid, data in sorted(content.items())}}
 
 
+def import_bundle(bundle: Path, dry_run: bool = False) -> dict:
+    """Import a single vetted deliverable ZIP, preserving original review-package provenance."""
+    with zipfile.ZipFile(bundle) as z:
+        index = json.loads(z.read("ASSET_PROVENANCE.json").decode("utf-8"))["files"]
+        expected_ids = set(load_approval_hashes())
+        found = {n.removesuffix(".webp") for n in index}
+        if len(index) != 23 or found != expected_ids:
+            raise ValueError(f"Bundle must have exactly 23 known IDs: {sorted(expected_ids - found)}")
+        with tempfile.TemporaryDirectory() as temp:
+            directory = Path(temp)
+            groups: dict[str, list[tuple[str, bytes]]] = {}
+            for name, entry in sorted(index.items()):
+                if not NAME_RE.fullmatch(name):
+                    raise ValueError(f"Unexpected bundle filename {name}")
+                archive_name = entry["source_archive"]
+                if Path(archive_name).name != archive_name or not archive_name.endswith(".zip"):
+                    raise ValueError(f"Unsafe source archive: {archive_name}")
+                data = z.read(f"web/art/portraits/{name}")
+                digest = hashlib.sha256(data).hexdigest()
+                if digest != entry["sha256"] or digest != load_approval_hashes()[name[:-5]]:
+                    raise ValueError(f"Bundle differs from approved bytes: {name}")
+                if len(data) != entry["bytes"]:
+                    raise ValueError(f"Bundle size mismatch: {name}")
+                groups.setdefault(archive_name, []).append((name, data))
+            paths = []
+            for archive_name, files in sorted(groups.items()):
+                dest = directory / archive_name
+                with zipfile.ZipFile(dest, "w") as out:
+                    for name, data in files:
+                        out.writestr("assets/" + name, data)
+                paths.append(dest)
+            return import_art(paths, dry_run=dry_run)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--archives", nargs="+", type=Path, required=True)
+    group = p.add_mutually_exclusive_group(required=True)
+    group.add_argument("--archives", nargs="+", type=Path)
+    group.add_argument("--bundle", type=Path, help="single approved 23-WebP package ZIP")
     p.add_argument("--dry-run", action="store_true")
     args = p.parse_args()
-    print(json.dumps(import_art(args.archives, dry_run=args.dry_run), indent=2))
+    result = import_bundle(args.bundle, dry_run=args.dry_run) if args.bundle else import_art(args.archives, dry_run=args.dry_run)
+    print(json.dumps(result, indent=2))
 
 
 if __name__ == "__main__":
