@@ -17,6 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "web" / "art" / "chibi_character_manifest.json"
 ASSET_ROOT = ROOT / "web" / "art" / "portraits"
+SHA_LOCK = ROOT / "web" / "art" / "APPROVED_PORTRAIT_SHA256.txt"
 NAME_RE = re.compile(r"^exec_\d{3}\.webp$")
 
 
@@ -38,11 +39,33 @@ def read_webps(archive: Path) -> dict[str, bytes]:
     return files
 
 
+def load_approval_hashes() -> dict[str, str]:
+    """Read exact bytes approved by the owner; fail closed if the lock is missing."""
+    locked: dict[str, str] = {}
+    for raw in SHA_LOCK.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        parts = line.split()
+        if len(parts) != 2 or not re.fullmatch(r"exec_\d{3}", parts[0]) or not re.fullmatch(r"[0-9a-f]{64}", parts[1]):
+            raise ValueError(f"Invalid approved digest entry: {line!r}")
+        cid, digest = parts
+        if cid in locked:
+            raise ValueError(f"Duplicate approved digest: {cid}")
+        locked[cid] = digest
+    if len(locked) != 23:
+        raise ValueError(f"Expected 23 approved hashes, got {len(locked)}")
+    return locked
+
+
 def import_art(archives: list[Path], dry_run: bool = False) -> dict:
     m = json.loads(MANIFEST.read_text(encoding="utf-8"))
     characters = {row["character_id"]: row for row in m["characters"]}
     if len(characters) != 23 or not all(row.get("identity_art_approved") for row in characters.values()):
         raise ValueError("Expected 23 individually approved historical executives")
+    locked = load_approval_hashes()
+    if set(locked) != set(characters):
+        raise ValueError("Digest lock and character roster IDs differ")
     content: dict[str, bytes] = {}
     sources: dict[str, str] = {}
     for archive in archives:
@@ -57,6 +80,9 @@ def import_art(archives: list[Path], dry_run: bool = False) -> dict:
                 raise ValueError(f"{cid}: expected archive {expected}, got {archive.name}")
             if cid in content:
                 raise ValueError(f"Duplicate character across archives: {cid}")
+            actual = hashlib.sha256(data).hexdigest()
+            if actual != locked[cid]:
+                raise ValueError(f"{cid}: image differs from owner-approved SHA256")
             content[cid], sources[cid] = data, archive.name
     missing = sorted(set(characters) - set(content))
     if missing or len(content) != 23:
