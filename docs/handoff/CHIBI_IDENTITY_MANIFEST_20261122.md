@@ -1,6 +1,6 @@
 # Q 版正式角色 ID 與美術資產契約
 
-狀態：第一階段已實作（manifest + 自動測試）；**共 20 位真實高管個別肖像已獲擁有者 2026-11-22 核准，圖片尚未上傳 GitHub 或接入遊戲**。其餘人物仍待個別驗收。
+狀態：第一階段已實作（manifest + 自動測試）；**共 23 位真實高管個別肖像已獲擁有者 2026-11-22 核准，圖片尚未上傳 GitHub 或接入遊戲**。其餘人物仍待個別驗收。
 
 ## 已完成
 - `web/art/chibi_character_manifest.json`：從 `chipwar/data/executives.json` 中的 23 位 `historical` 高管建立固定 ID 與來源年份、所屬公司、不可挖角標記、史實查證狀態。
@@ -87,3 +87,13 @@
 - **三位均未獲個別肖像驗收**；同時三筆史實資料均標記 `historical.verified=false`，美術驗收與史實驗證是兩條獨立流程。不能因為畫出候選就當成史實核實。
 - 新增 `web/art/preview.html`：以相鄰 `chibi_character_manifest.json` 為來源，顯示 23 位角色、篩選已核准／待核准／缺少圖片，沒有正式圖片時展示清楚占位與核准狀態。讀取失敗要顯示明確錯誤，對話中的離線 ZIP `review.html` 仍可獨立查看。
 - **遊戲接入未完成**：目前 20 位已核准肖像的圖片二進位尚未入 GitHub；`portrait_asset=null`，`preview.html` 只能展示 ID 與狀態占位，不可宣稱已有完整角色畫面。下一步需提交真實圖片、測試檔案載入後，再整合到遊戲人物元件。
+
+## 第六批正式核准與入庫／遊戲預覽實作（2026-11-22）
+
+- **人物美術 23/23 PASS**。使用者明確核准 `exec_067` 劉英達、`exec_068` 宣明智、`exec_071` John Martin，最後三位已寫入 manifest 並標 `owner_approved_asset_not_uploaded`。這三人的歷史履歷 `historical.verified=false` 不變，不能用美術核准取代史實查證。
+- 提供嚴格匯入工具 `tools/import_approved_chibi.py`：使用六批**原始核准 ZIP**，逐個驗證 WebP header、精確角色 ID 與對應審查包，缺檔、重複、錯誤來源一律拒絕；成功後才寫入 `web/art/portraits/exec_*.webp`，更新 manifest 的路徑、SHA256、來源與 committed 狀態。
+- 輸出專案可使用的 **23 張原始核准 WebP 資產包** `chipwar_23_approved_portraits_repo_assets.zip`（含 `web/art/portraits/`、`ASSET_PROVENANCE.json`、`README.md`，共 23 張；生成與檔案完整性在本次對話環境驗證通過）。注意：此 ZIP 尚在對話檔案，不在 GitHub repo。所有圖片都由核准 ZIP 原樣複製，沒有重新生成。
+- `web/art/preview.html` 已增加讀取與篩選；`web/index.html` 角色面板加「開啟高管肖像總覽」入口；`tools/build_web.py` 將 `web/art` 作為外部靜態檔複製至輸出 `dist/art`，不把圖片內嵌進 Pyodide 單檔 bundle。
+- 新增嚴格匯入與預覽部署測試；工作區利用原始六批 ZIP 做了 23 張 WebP 的匯入 dry-run 與完整匯入驗證，均通過。GitHub Actions 新 HEAD 的 CI 尚需另看結果，不能以本地工具檢查取代 CI。
+- **未完成事項**：GitHub PR #92 目前仍未提交二進位 WebP；manifest 的 `portrait_asset` 保持 null，遊戲中的實際高管個別卡片尚未顯示人像。將核准圖片入庫後須在正式部署連結檢查並確保 23 張均可載入，之後再完成個別人物卡片元件。
+- 郭台銘新版仍為核准但未進人物名冊的獨立素材，不能擅自造 ID 或混入 23 張。
