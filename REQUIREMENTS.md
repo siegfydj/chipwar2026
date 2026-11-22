@@ -582,3 +582,4 @@
 - 2026-11-19｜PR #82｜feat(R-026,R-028): 工作站分頁與單頁全覽可切換｜需求: R-020, R-026, R-027, R-028｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: Claude（非
 - 2026-11-19｜PR #87｜[Claude] docs(ai): PR #82 獨立驗證 — R-026／R-028（需修改）｜需求: R-026, R-028｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: Claude；#82
 - 2026-11-22｜PR #78｜docs: 給 AndyC 的一週交接清單｜需求: 無｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無
+- 2026-11-22｜PR #60｜docs: resolve PR57 review follow-ups and T0 role disclosure｜需求: 無｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無
