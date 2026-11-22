@@ -51,3 +51,11 @@
 - 已更新 `chipwar/data/executives.json` 的三個條目、`web/art/chibi_character_manifest.json` 的年份及驗證狀態，以及兩支相關測試。
 - John Martin 的 `years_at_company=[1998,2004]` 是 **已證實的最低任職區間**，不是離職年；使用 `last_documented_year=2004`、`end_year_verified=false`、`verified_scope` 明示。
 - **史實／架空模式的邏輯、創辦人不可挖角規則與全部 23 張已核准 Q 版肖像均未改動。** 遊戲最終平衡與舊版存檔須由 CI 驗證。
+
+### 2026-11-22 補充：劉英達 1980 年第一位員工的文字佐證
+
+Claude 審查指出先前只有 YouTube 影像來源。現補充兩份可直接閱讀的文字來源，均明確記載劉英達是聯電創立時的第一位員工：
+- 國立陽明交通大學官方校友人物介紹（《培英啟山林 竹科先行者─劉英達》）：https://www.nycu.edu.tw/nycu/ch/app/data/view?id=4249&module=nycu0023&serno=09842ab4-f6f9-4e62-bc7b-39112f2d755f
+- 自由財經，2024-02-10，劉英達人物專訪〈晶圓廠4班2輪 聯電1號員工全球首創〉：https://ec.ltn.com.tw/amp/article/paper/1630441
+
+此補充僅加強文字史料出處，不變更遊戲能力、任職年份或美術核准。
