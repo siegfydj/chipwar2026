@@ -46,6 +46,10 @@ def definitions(eng) -> Dict[str, dict]:
         rows = load_json("executives.json")["executives"]
         if not cfg(eng).get("special_characters", True):
             rows = [r for r in rows if not r.get("special")]
+        if cfg(eng).get("people_mode", "historical") == "fictional":
+            # 架空登場: historical people are no longer tied to their real company and start post;
+            # they join the open talent market in their years like any free executive.
+            rows = [dict(r, home="any", start_position=None) if r.get("historical") else r for r in rows]
         cache = {r["id"]: r for r in rows}
         eng._exec_defs = cache
     return cache
@@ -90,8 +94,16 @@ def init_state(eng) -> Optional[dict]:
     for eid, d in sorted(definitions(eng).items()):
         if d["home"] == eng.company and _available(d, eng.year):
             _join(eng, eid, announce=False)
+            pos = d.get("start_position")       # historical start team: the post they held (no promotion bonus)
+            if pos and _valid_position(eng, pos) and holder(eng, pos) is None:
+                st["staff"][eid]["position"] = pos
     _rival_arrivals(eng)
     return st
+
+
+def no_poach(eng, eid: str) -> bool:
+    """Founders (data flag no_poach) are never poached by rivals or by the player."""
+    return bool(definitions(eng)[eid].get("no_poach"))
 
 
 def sanitize(eng) -> list:
@@ -380,7 +392,7 @@ def poach_risk(eng, eid: str) -> float:
     """Per-quarter probability that a rival poaches `eid` (0 at or above the threshold)."""
     s, thr = eng.execs["staff"][eid], cfg(eng)["loyalty"]["poach_threshold"]
     rivals = [r for r in eng.rivals if r.active(eng.year)]
-    if s["loyalty"] >= thr or not rivals:
+    if s["loyalty"] >= thr or not rivals or no_poach(eng, eid):
         return 0.0
     aggr = sum(r.poach_aggr for r in rivals) / len(rivals)
     return min(1.0, cfg(eng)["rival_poaching"]["base_prob"] * (thr - s["loyalty"]) / thr * aggr)
@@ -555,6 +567,8 @@ def poach(eng, eid: str) -> dict:
     st = eng.execs
     if eid not in st["rivals"]:
         raise ActionError("exec_not_rival", {"name": eid})
+    if no_poach(eng, eid):
+        raise ActionError("exec_no_poach", {"name": name(eng, eid)})
     if st["poach_tried"].get(eid) == eng.year:
         raise ActionError("exec_cooldown", {"name": name(eng, eid)})
     _check_headcount(eng)
@@ -660,7 +674,7 @@ def snapshot(eng) -> Optional[dict]:
         rivals.append(dict(card(eid), rival=rid, rival_name=r.name if r else rid,
                            poach_cost=round(poach_cost(eng, eid), 2),
                            poach_chance=round(poach_chance(eng, eid), 3),
-                           poach_available=st["poach_tried"].get(eid) != eng.year))
+                           poach_available=st["poach_tried"].get(eid) != eng.year and not no_poach(eng, eid)))
     domains = {d: {"holder": domain_holder(eng, d), "mult": round(domain_mult(eng, d), 3),
                    "bonus_points": round(st["capability_bonus"].get(d, 0.0), 2)}
                for d in eng.tech_capability_data["domains"]} if _dm(eng).get("enabled", False) else {}

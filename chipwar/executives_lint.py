@@ -48,6 +48,19 @@ def lint_executives(data_dir) -> list:
         for key in ("name_zh", "name_en", "bio_zh", "bio_en"):
             if not isinstance(r.get(key), str) or not r.get(key).strip():
                 errors.append(f"{where} {key} must be a non-empty string")
+        sp = r.get("start_position")
+        if sp is not None and sp not in ("ceo", "cto", "coo", "cso"):
+            errors.append(f"{where} start_position must be ceo, cto, coo or cso")
+        if sp is not None and r.get("home") in ("any", None):
+            errors.append(f"{where} start_position needs a home company")
+        if "no_poach" in r and type(r["no_poach"]) is not bool:
+            errors.append(f"{where} no_poach must be true or false")
+        hist = r.get("historical")
+        if hist is not None:
+            if not r.get("special") or not r.get("based_on_real_person"):
+                errors.append(f"{where} historical people must be special and based_on_real_person")
+            if len(hist.get("sources") or []) < 2:
+                errors.append(f"{where} historical people need at least 2 sources")
         if r.get("based_on_real_person") and not r.get("special"):
             errors.append(f"{where} based_on_real_person is only allowed on special characters")
         if not r.get("special") and all(type(r.get(a)) is int for a in ATTRS):
@@ -64,6 +77,8 @@ def lint_executives(data_dir) -> list:
                 "loyalty", "rival_poaching", "talent_market", "player_poaching", "domain_managers"):
         if key not in cfg:
             errors.append(f"config executives.{key} is missing")
+    if cfg.get("people_mode", "historical") not in ("historical", "fictional"):
+        errors.append("config executives.people_mode must be historical or fictional")
     if cfg.get("salary_to_money", 0) <= 0:
         errors.append("config executives.salary_to_money must be positive")
     dm = cfg.get("domain_managers", {})
