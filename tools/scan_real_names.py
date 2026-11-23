@@ -29,8 +29,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "chipwar" / "data"
 
-# Files that describe the inventory itself must not count as hits.
-SELF_EXCLUDE_PREFIXES = ("tools/scan_real_names.py", "docs/handoff/R029_REAL_NAME_INVENTORY_")
+# The inventory, its CSV and the legal checklist describe the names themselves; they must not count as hits.
+SELF_EXCLUDE_PREFIXES = ("tools/scan_real_names.py", "docs/handoff/R029_")
 
 # Currency series: 378 KB of numbers, checked once to contain 0 alias hits, skipped for speed.
 SCAN_SKIP = ("chipwar/data/fx_history.json",)
