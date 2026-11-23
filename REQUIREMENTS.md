@@ -612,3 +612,4 @@
 - 2026-11-23｜PR #96｜docs: PR #88 匯率引擎擁有者驗收清單（含 Claude 實測結果與三項待裁示）｜需求: R-022｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無
 - 2026-11-23｜PR #97｜[Claude] docs: R-023～R-025 五人小組評估提案（PR-013～015）並補記 R-029 既有決定｜需求: R-023, R-024, R-025, R-029｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: ＿＿＿（文件提案，需擁有者裁示後評估才算完成；Claude
 - 2026-11-23｜PR #98｜[Claude] docs: 記錄 Alice Huang 非對應真人，更正 PR-014 的誤問｜需求: R-024, R-029｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: ＿＿＿（文件記錄，依擁有者
+- 2026-11-23｜PR #99｜[Claude] docs/tools: R-021 決定入帳；R-020／R-026／R-028 量測證據與腳本入庫｜需求: R-020, R-021, R-026, R-028｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: ＿＿＿（Claude
