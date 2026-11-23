@@ -70,12 +70,12 @@ Claude 2026-11-23 在 main 03095e9 用 Chromium 量測（腳本在 `tools/browse
 - [ ] 開預覽網址，正常開機**不出現**「無法讀取歷年匯率資料」提示；開發者工具 Network 看到 `data/fx_history.json` 狀態 200。
 - [ ] 台積電、聯電各玩 8 季（遇到事件就處理）：沒有錯誤訊息，現金數字看起來合理。
 - [ ] 用開發者工具封鎖 `fx_history.json` 後重新整理：出現中英提示，仍然可以開新局並玩幾季。
-- [ ] 存檔後再讀檔；手上若有舊版存檔也試讀一次。
+- [ ] 存檔後再讀檔（舊版存檔不用試，你 2026-11-23 決定不要求相容）。
 - [ ] 手機實機開一次，提示沒有被截斷。
 
 ### 需要擁有者裁示（Claude 不猜）
 1. **看不到匯率：** 預設開啟的機制會影響玩家財務，但畫面上沒有任何地方顯示或調整避險與美元留存。這是預期的（之後另開 PR 補介面），還是這個 PR 要先補？
-2. **R-022 第 4 項（史實／架空模式切換）：** 這一項對應 `HISTORY_MODE_FX.md` §4 的三軸三級模式（`chipwar/scenario.py`、`WorldSpec`），main 和 #88 都還沒有這段程式；#88 只有 `fx.enabled` 一個開關。Claude 對照到的存檔測試是 `tests/test_fx_engine.py::test_save_round_trip_and_old_save`、`test_fx_off_ignores_saved_ledger`，只證明匯率開關與舊存檔相容，**不等於**模式切換。所以這一項不能靠 #88 勾選。請裁示：第 4 項留在 R-022 等模式系統實作，還是拆成新需求？
+2. **R-022 第 4 項（史實／架空模式切換）：** 這一項對應 `HISTORY_MODE_FX.md` §4 的三軸三級模式（`chipwar/scenario.py`、`WorldSpec`），main 和 #88 都還沒有這段程式；#88 只有 `fx.enabled` 一個開關。Claude 對照到的存檔測試是 `tests/test_fx_engine.py::test_save_round_trip_and_old_save`、`test_fx_off_ignores_saved_ledger`，只證明匯率開關與（已不再需要的）舊存檔相容，**不等於**模式系統。所以這一項不能靠 #88 勾選。請裁示：第 4 項留在 R-022 等模式系統實作，還是拆成新需求？
 3. **預設開啟的平衡影響：** PR 內文的匯率平衡關卡數字（關閉→開啟，每家 200 局）：台積電 8→12%、UMC 32→30%、特許 54→43%、Samsung 14→12%、GF 24→24%、SMIC 36→26%、Intel 0→0%、Apex 76→80%。是否接受？
 
 ### 合併後
