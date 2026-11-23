@@ -81,7 +81,7 @@
 
 ### 需要擁有者裁示（Claude 不猜）
 1. **看不到匯率：** 預設開啟的機制會影響玩家財務，但畫面上沒有任何地方顯示或調整避險與美元留存。這是預期的（之後另開 PR 補介面），還是這個 PR 要先補？
-2. **R-022 第 4 項：** 驗收寫「史實／架空模式切換不造成既有存檔或財務資料錯置」。#88 的匯率引擎只有 `enabled` 開關，沒有「史實／架空」切換。Claude 對照到的測試是 `tests/test_fx_engine.py::test_save_round_trip_and_old_save`、`test_fx_off_ignores_saved_ledger`，但這是否就是你要的那一項，請你確認。
+2. **R-022 第 4 項（史實／架空模式切換）：** 這一項對應 `HISTORY_MODE_FX.md` §4 的三軸三級模式（`chipwar/scenario.py`、`WorldSpec`），main 和 #88 都還沒有這段程式；#88 只有 `fx.enabled` 一個開關。Claude 對照到的存檔測試是 `tests/test_fx_engine.py::test_save_round_trip_and_old_save`、`test_fx_off_ignores_saved_ledger`，只證明匯率開關與舊存檔相容，**不等於**模式切換。所以這一項不能靠 #88 勾選。請裁示：第 4 項留在 R-022 等模式系統實作，還是拆成新需求？
 3. **預設開啟的平衡影響：** PR 內文的匯率平衡關卡數字（關閉→開啟，每家 200 局）：台積電 8→12%、UMC 32→30%、特許 54→43%、Samsung 14→12%、GF 24→24%、SMIC 36→26%、Intel 0→0%、Apex 76→80%。是否接受？
 
 ### 合併後
