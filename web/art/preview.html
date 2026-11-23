@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chipwar2026 — 高管肖像總覽（美術檢查）</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#202a39;background:#8998b8}*{box-sizing:border-box}body{margin:0;padding:14px}
+.window{max-width:1200px;margin:auto;background:#d5dae7;border:2px solid #29324a;box-shadow:4px 4px #4b5672}
+.bar{padding:9px;background:linear-gradient(#c2cbe3,#9baacc);border-bottom:2px solid #536482;font-weight:700}
+.tab{display:inline-block;margin:9px 10px 0;background:#ffd75b;border:2px solid #7a5f0a;border-radius:5px 5px 0 0;padding:7px 15px;font-weight:700}
+main{padding:14px}button,select{font:inherit;background:#eff0f6;border:2px solid #8991a5;border-radius:4px;padding:6px 9px}
+button:focus-visible,select:focus-visible{outline:3px solid #154b9b}
+.summary{margin:8px 0 14px}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.person{background:#fafbff;border:2px solid #8b93a9;border-radius:5px;padding:8px;min-width:0}.person img{display:block;width:100%;aspect-ratio:4 / 5;object-fit:contain;border:1px solid #b0b9ce;background:#ebeef6}
+.placeholder{width:100%;aspect-ratio:4 / 5;border:1px dashed #8b93a9;background:linear-gradient(#eceef5,#dfe5f4);display:grid;place-items:center;color:#4c5970;text-align:center;padding:12px}
+h2{font-size:16px;margin:9px 0 3px}.metadata{font-size:12px;color:#515c70;overflow-wrap:anywhere}.status{font-size:12px;font-weight:700;margin:7px 0}.approved{color:#21643e}.pending{color:#894d09}.warning{color:#873b1b}
+@media(max-width:500px){body{padding:4px}#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}main{padding:9px}.person{padding:5px}}
+</style>
+</head>
+<body><div class="window"><div class="bar">Chipwar2026 — 人物資料庫</div><div class="tab">人物與情報 ／ Q 版高管總覽</div>
+<main><p>23 位史實高管的 Q 版肖像已核准並入庫。本頁只讀取角色 manifest，不更動遊戲狀態。</p>
+<div class="summary" id="summary" aria-live="polite">正在讀取角色名冊……</div>
+<label for="filter">顯示：</label><select id="filter"><option value="all">全部</option><option value="approved">肖像已驗收</option><option value="pending">尚未驗收</option><option value="missing">圖片未入庫</option></select>
+<section id="grid" aria-label="高管列表"></section>
+<p class="metadata" id="notice">如果以 file:// 開啟，瀏覽器可能禁止讀取 JSON；請用本機 HTTP 伺服器或網站預覽。</p>
+</main></div>
+<script>
+"use strict";
+const grid=document.getElementById("grid"), summary=document.getElementById("summary");
+let roster=[];
+function render(){
+ const mode=document.getElementById("filter").value;
+ const rows=roster.filter(c=>mode==="all"||(mode==="approved"&&c.identity_art_approved)||(mode==="pending"&&!c.identity_art_approved)||(mode==="missing"&&!c.portrait_asset));
+ grid.replaceChildren();
+ for(const c of rows){
+  const card=document.createElement("article"); card.className="person";
+  if(c.portrait_asset){
+   const image=document.createElement("img");
+   image.src='../'+c.portrait_asset;image.alt=c.name_zh+" Q 版肖像";
+   image.onerror=()=>{image.replaceWith(makePlaceholder("圖片載入失敗"));};
+   card.append(image);
+  }else{card.append(makePlaceholder("圖片未入庫"));}
+  const name=document.createElement("h2");name.textContent=c.name_zh;
+  const desc=document.createElement("div");desc.className="metadata";desc.textContent=[c.character_id,c.name_en,c.company_id].join(" · ");
+  const status=document.createElement("div");status.className="status "+(c.identity_art_approved?"approved":"pending");
+  status.textContent=c.identity_art_approved?"人物肖像已核准":"人物肖像待核准";
+  const asset=document.createElement("div");asset.className="metadata";asset.textContent=c.portrait_asset?"已綁定圖片檔":"正式圖片尚未入庫";
+  card.append(name,desc,status,asset);
+  grid.append(card);
+ }
+}
+function makePlaceholder(value){const div=document.createElement("div");div.className="placeholder";div.textContent=value;return div;}
+document.getElementById("filter").addEventListener("change",render);
+fetch("./chibi_character_manifest.json").then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(m=>{
+ roster=m.characters||[];
+ const approved=roster.filter(c=>c.identity_art_approved).length;
+ const uploaded=roster.filter(c=>c.portrait_asset).length;
+ summary.textContent="史實高管："+roster.length+" 位 ／ 肖像已核准："+approved+" 位 ／ 圖片已入庫："+uploaded+" 位";
+ if(m.extra_approved_unmapped_portraits?.length){
+  document.getElementById("notice").textContent="另有 "+m.extra_approved_unmapped_portraits.length+" 位已核准但無正式角色 ID 的獨立素材（例如郭台銘），不列入 23 位遊戲名冊。";
+ }
+ render();
+}).catch(e=>{summary.textContent="無法讀取角色 manifest："+e.message;});
+</script></body></html>

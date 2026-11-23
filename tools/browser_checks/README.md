@@ -1,0 +1,32 @@
+# 瀏覽器量測腳本（R-020／R-026／R-028）
+
+這些腳本在 Chromium 裡量測介面的客觀項目（橫向溢出、聚光框尺寸、對比度、焦點外框、字串是否殘留中文等），結果作為 `REQUIREMENTS.md` 驗收項的證據。**只量測，不代替驗證者簽核**；「看起來像不像、順不順手」仍由人判斷。
+
+## 限制
+
+- 用 CPython 的 `chipwar.webapi` 取代 Pyodide（`serve_stub.py`），所以**沒有**驗證真正的 Pyodide 執行環境、CDN 載入、`file://` 行為。
+- 只跑 Chromium；沒有 Safari、Firefox，也沒有真機。
+- 對比度掃描只算文字與背景，不涵蓋圖片與裝飾。
+
+## 執行
+
+需要 Python 的 `playwright` 套件與已安裝的 Chromium。
+
+```bash
+python tools/build_web.py                       # 產生 dist/chipwar.html
+python tools/browser_checks/serve_stub.py . dist/chipwar.html 8765 &
+mkdir -p /tmp/shots
+python tools/browser_checks/check_layout_r026_r028.py http://127.0.0.1:8765/ /tmp/shots > layout.json
+python tools/browser_checks/check_tutorial_r020.py   http://127.0.0.1:8765/ /tmp/shots > tutorial.json
+```
+
+兩支腳本把 JSON 結果印到標準輸出，截圖放在第二個參數指定的資料夾。腳本不修改任何檔案。
+
+## 各腳本量什麼
+
+| 腳本 | 量測項目 |
+|---|---|
+| `check_layout_r026_r028.py` | 外部請求、「BeOS」字樣、底色、黃色標籤數、七個分頁與單頁全覽的橫向溢出與「下一季」位置、淺深色對比度、切換入口（鍵盤、觸控、不呼叫引擎、開局與遊戲中）、單頁全覽的實際操作、重整後保留、英文模式殘留中文、對話框與頂部列、鍵盤焦點外框、localStorage 被擋時的行為 |
+| `check_tutorial_r020.py` | 開局自動出現、已有存檔或跳過後不再出現、十步聚光框尺寸、Esc／跳過／跑完後的視圖與焦點恢復、暫收視窗回來、卡片內中英切換、390px 貼底與無橫向溢出 |
+
+已知結果：`check_layout_r026_r028.py` 的 `en_cjk_all_banner` 會列出遊戲名與語言鈕（預期內）；停用的「發行公司債」對比度低於 4.5:1（擁有者 2026-11-22 接受）。

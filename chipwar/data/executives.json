@@ -1632,7 +1632,7 @@
       "archetype": "yield_master",
       "available": [
         1987,
-        1991
+        2002
       ],
       "home": "umc",
       "stamina": 85,
@@ -1641,30 +1641,31 @@
       "business": 40,
       "loyalty": 80,
       "salary": 1.5,
-      "bio_zh": "約 1990 年領導聯電營運，負責製造與生產執行。",
-      "bio_en": "Led UMC's operations organization around 1990, overseeing manufacturing and production execution.",
+      "bio_zh": "1980 年起為聯電創始成員，早期主管生產與營運，約 1990 年為營運副總裁；2001 年任聯電副董事長，2002 年退休。",
+      "bio_en": "A UMC founding-team member from 1980, VP Operations around 1990, and vice chairman in 2001; retired in 2002.",
       "bio_is_placeholder": false,
       "special": true,
       "abilities": [],
       "based_on_real_person": true,
       "historical": {
-        "role_at_start": "Executive Vice President, Operations",
+        "role_at_start": "VP Operations (documented circa 1990)",
         "relationship_to_start": "at_start",
         "years_at_company": [
           1980,
-          1991
+          2002
         ],
-        "confidence": "medium",
+        "confidence": "high",
         "sources": [
-          "http://archive.computerhistory.org/resources/access/text/2013/04/102723447-05-01-acc.pdf",
-          "https://www.umc.com/en/Milestone/UMC_milestone"
+          "https://archive.computerhistory.org/resources/access/text/2013/04/102723216-05-01-acc.pdf",
+          "https://www.umc.com/zh-TW/News/press_release/Content/corporate/20010606",
+          "https://www.businesstoday.com.tw/article/category/183037/post/200206060049/",
+          "https://www.youtube.com/watch?v=hm2BRl9rDck",
+          "https://www.nycu.edu.tw/nycu/ch/app/data/view?id=4249&module=nycu0023&serno=09842ab4-f6f9-4e62-bc7b-39112f2d755f",
+          "https://ec.ltn.com.tw/amp/article/paper/1630441"
         ],
-        "verified": false,
-        "review_note": "Kept as researched; no independent source found for title and years.",
-        "researched_years": [
-          1980,
-          1991
-        ]
+        "verified": true,
+        "verified_scope": "Joined UMC 1980; VP Operations circa 1990; vice chairman 2001; retired 2002.",
+        "gameplay_window_note": "Player-start availability begins in 1987 even though real UMC start was 1980."
       },
       "no_poach": false,
       "start_position": "coo"
@@ -1685,30 +1686,30 @@
       "business": 90,
       "loyalty": 80,
       "salary": 1.5,
-      "bio_zh": "聯電創始團隊成員，1990 年前後主管行銷業務，日後任總經理與副董事長。",
-      "bio_en": "Led UMC's marketing and sales organization around 1990, supporting customer development and commercial expansion.",
+      "bio_zh": "1982 年加入聯電並參與早期行銷業務，1990 年前後任行銷副總裁，1991 年任總經理；2000 年任董事長、2002 年任執行長，2006 年退出董事會並轉任榮譽副董事長與顧問。",
+      "bio_en": "Joined UMC in 1982, VP Marketing circa 1990 and president in 1991; chairman in 2000, CEO in 2002, and retired from its board in 2006 as vice chairman emeritus/advisor.",
       "bio_is_placeholder": false,
       "special": true,
       "abilities": [],
       "based_on_real_person": true,
       "historical": {
-        "role_at_start": "Executive Vice President, Marketing",
+        "role_at_start": "VP Marketing (documented circa 1990)",
         "relationship_to_start": "at_start",
         "years_at_company": [
-          1987,
+          1982,
           2006
         ],
-        "confidence": "medium",
+        "confidence": "high",
         "sources": [
-          "http://archive.computerhistory.org/resources/access/text/2013/04/102723447-05-01-acc.pdf",
-          "https://www.umc.com/en/Milestone/UMC_milestone"
+          "https://archive.computerhistory.org/resources/access/text/2013/04/102723216-05-01-acc.pdf",
+          "https://www.umc.com/zh-TW/News/press_release/Content/corporate/20000503",
+          "https://www.umc.com/en/News/press_release/Content/corporate/20020401",
+          "https://www.umc.com/en/News/press_release/Content/corporate/20060109",
+          "https://www.sec.gov/Archives/edgar/data/1033767/000102140803009106/d20f.htm"
         ],
-        "verified": false,
-        "review_note": "Corrected: founding-team member who stayed in UMC senior roles (later president and vice chairman) until about 2006.",
-        "researched_years": [
-          1980,
-          1991
-        ]
+        "verified": true,
+        "verified_scope": "Joined 1982; VP Marketing circa 1990; later president/CEO/chairman; board retirement 2006.",
+        "gameplay_window_note": "Player-start availability begins in 1987; 2006 reflects board retirement, not cessation of all advisory ties."
       },
       "no_poach": false,
       "start_position": "cso"
@@ -1807,7 +1808,7 @@
       "name_en": "John Martin",
       "archetype": "process_pioneer",
       "available": [
-        1999,
+        1998,
         2009
       ],
       "home": "chartered",
@@ -1817,30 +1818,31 @@
       "business": 45,
       "loyalty": 70,
       "salary": 1.5,
-      "bio_zh": "在特許半導體擴張期間領導技術開發部門。",
-      "bio_en": "Led Chartered's technology development organization during its foundry expansion period.",
+      "bio_zh": "1998 年 1 月起任特許半導體技術開發副總裁，2000 年 5 月起任副總裁兼技術長；2004 年另有策略聯盟副總裁相關紀錄。實際離職年份尚未查明，遊戲暫以 2009 年為人才可用上限。",
+      "bio_en": "Vice President, Technology Development at Chartered from January 1998 and VP/CTO from May 2000; documented as VP Strategic Alliances in 2004. Departure date unknown; 2009 is a gameplay availability cap.",
       "bio_is_placeholder": false,
       "special": true,
       "abilities": [],
       "based_on_real_person": true,
       "historical": {
-        "role_at_start": "Vice President, Technology Development",
+        "role_at_start": "VP Technology Development (Jan 1998); VP/CTO (May 2000)",
         "relationship_to_start": "later_appointment",
         "years_at_company": [
-          1999,
-          2009
+          1998,
+          2004
         ],
         "confidence": "high",
         "sources": [
-          "https://www.sec.gov/Archives/edgar/data/1095270/000095014402002166/u91890e20-f.txt",
-          "https://media.corporate-ir.net/media_files/irol/93/93866/reports/CHRT_1999_AR.pdf"
+          "https://www.sec.gov/Archives/edgar/data/1095270/000095014401003752/u91714e20-f.txt",
+          "https://www.sec.gov/Archives/edgar/data/1095270/000095014401502462/u91747ex10-3.txt",
+          "https://www.edn.com/chartered-ibm-extend-second-source-deal-to-soi/",
+          "https://www.brecorder.com/news/amp/3099479"
         ],
-        "verified": false,
-        "review_note": "Kept as researched; no independent source found.",
-        "researched_years": [
-          1999,
-          2009
-        ]
+        "verified": true,
+        "verified_scope": "Documented employment and title changes from Jan 1998 through at least Nov 2004 only; years_at_company records minimum documented window, not end date.",
+        "last_documented_year": 2004,
+        "end_year_verified": false,
+        "gameplay_window_note": "2009 is an unverified gameplay bound, not a documented departure."
       },
       "no_poach": false
     },

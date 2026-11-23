@@ -561,12 +561,17 @@ def test_founders_cannot_be_poached(exec_cfg):
     assert not next(r for r in ex.snapshot(g2)["rivals"] if r["id"] == "exec_055")["poach_available"]
 
 
-def test_unverified_entries_are_marked(exec_cfg):
+def test_historical_entries_researched_and_end_year_caveat_retained(exec_cfg):
     g = _game()
     hist = {e: d["historical"] for e, d in ex.definitions(g).items() if d.get("historical")}
     assert len(hist) == 23
-    assert sum(1 for h in hist.values() if not h["verified"]) == 3
-    assert all(h.get("review_note") for h in hist.values() if not h["verified"])
+    assert all(h["verified"] for h in hist.values())
+    assert hist["exec_067"]["years_at_company"] == [1980, 2002]
+    assert hist["exec_068"]["years_at_company"] == [1982, 2006]
+    assert hist["exec_071"]["years_at_company"] == [1998, 2004]
+    assert hist["exec_071"]["end_year_verified"] is False
+    assert hist["exec_071"]["last_documented_year"] == 2004
+    assert "2009" in hist["exec_071"]["gameplay_window_note"]
 
 
 def test_fictional_mode_puts_historical_people_on_the_open_market(exec_cfg):
@@ -584,3 +589,28 @@ def test_historical_mode_uses_corrected_dates(exec_cfg):
     assert defs["exec_077"]["available"][0] == 2017 and "exec_077" not in g.execs["staff"]
     assert defs["exec_076"]["available"] == [2009, 2011] and "exec_076" not in g.execs["staff"]
     assert "exec_066" not in defs                 # duplicate of Morris Chang removed
+
+
+def test_executive_snapshot_available_for_portrait_ui_only_when_enabled(exec_cfg):
+    from chipwar import webapi
+    g = _game("umc", start_team=True)
+    data = webapi.state(g)
+    assert "executives" in data
+    staff = data["executives"]["staff"]
+    assert any(row["id"] == "exec_057" for row in staff)
+    assert all("id" in row and "name" in row for row in staff)
+
+
+def test_executive_portraits_not_exposed_when_system_disabled(monkeypatch):
+    from chipwar import webapi
+    original = engine_mod.load_json
+
+    def patched(name):
+        result = original(name)
+        if name == "config.json":
+            result["executives"]["enabled"] = False
+        return result
+
+    monkeypatch.setattr(engine_mod, "load_json", patched)
+    g = SemiconductorEngine(seed=3, company="tsmc")
+    assert "executives" not in webapi.state(g)
