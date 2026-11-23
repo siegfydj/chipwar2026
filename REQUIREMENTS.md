@@ -617,3 +617,4 @@
 - 2026-11-23｜PR #98｜[Claude] docs: 記錄 Alice Huang 非對應真人，更正 PR-014 的誤問｜需求: R-024, R-029｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: ＿＿＿（文件記錄，依擁有者
 - 2026-11-23｜PR #99｜[Claude] docs/tools: R-021 決定入帳；R-020／R-026／R-028 量測證據與腳本入庫｜需求: R-020, R-021, R-026, R-028｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: ＿＿＿（Claude
 - 2026-11-23｜PR #100｜[Claude] docs: 舊版存檔不要求相容（擁有者 2026-11-23）｜需求: R-010, R-021, R-022｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: ＿＿＿（文件記錄，依擁有者
+- 2026-11-23｜PR #101｜[Claude] docs: 史實模式不把時間寫死，玩家可選偏移程度｜需求: R-022｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: ＿＿＿（文件記錄，依擁有者
