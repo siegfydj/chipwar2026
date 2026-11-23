@@ -17,7 +17,7 @@ from pathlib import Path
 
 COMPANIES = ("tsmc", "umc", "samsung", "globalfoundries")
 SEEDS = range(1, 51)
-# Both sides run with the PR-010 FX ledger off (on by default since 2026-11-22, owner decision), so this
+# Both sides run with the PR-010 FX ledger forced off (it is also off by default, owner decision 2026-11-23), so this
 # stays an exact regression check of everything else; FX on is gated by tools/fx_balance_report.py.
 COLLECT = """
 import json

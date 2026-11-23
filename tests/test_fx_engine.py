@@ -42,22 +42,23 @@ def _step(g):
     return g.step_quarter()
 
 
-def test_on_by_default_and_off_switch(monkeypatch):
-    g = _game()
-    assert g.fx is not None and g.fx["home"] == "TWD"
-    orig = engine_mod.load_json
-
-    def off(name):
-        d = orig(name)
-        if name == "config.json":
-            d["fx"]["enabled"] = False
-        return d
-    monkeypatch.setattr(engine_mod, "load_json", off)
+def test_off_by_default_and_on_switch(monkeypatch):
+    # Owner decision 2026-11-23: off until the hedge / USD-retention UI exists (replaces default-on of 2026-11-22).
     g = _game()
     assert g.fx is None
     r = _step(g)
     assert "fx" not in r
     assert "fx" in to_dict(g) and to_dict(g)["fx"] is None
+    orig = engine_mod.load_json
+
+    def on(name):
+        d = orig(name)
+        if name == "config.json":
+            d["fx"]["enabled"] = True
+        return d
+    monkeypatch.setattr(engine_mod, "load_json", on)
+    g = _game()
+    assert g.fx is not None and g.fx["home"] == "TWD"
 
 
 def test_missing_rate_history_falls_back_to_fixed_rates(monkeypatch, tmp_path):

@@ -385,8 +385,8 @@
     }
   },
   "fx": {
-    "_comment": "PR-010 multi-currency ledger (docs/design/HISTORY_MODE_FX.md, chipwar/fx_engine.py). On by default (owner decision 2026-11-22); enabled=false keeps the engine bit-identical to the single-currency game. If data/fx_history.json is missing (web page opened from file:// or the fetch failed) the game falls back to fixed rates. Parameters from the Gemini final spec (owner decision 2026-11-20). Monthly rates: data/fx_history.json 1987-2025, then a seeded log Ornstein-Uhlenbeck path.",
-    "enabled": true,
+    "_comment": "PR-010 multi-currency ledger (docs/design/HISTORY_MODE_FX.md, chipwar/fx_engine.py). Off by default until the hedge / USD-retention UI exists (owner decision 2026-11-23, replacing the default-on of 2026-11-22); enabled=false keeps the engine bit-identical to the single-currency game. If data/fx_history.json is missing (web page opened from file:// or the fetch failed) the game falls back to fixed rates. Parameters from the Gemini final spec (owner decision 2026-11-20). Monthly rates: data/fx_history.json 1987-2025, then a seeded log Ornstein-Uhlenbeck path.",
+    "enabled": false,
     "hedge_cost_per_quarter": 0.004,
     "emergency_spread": 0.002,
     "max_usd_retention_ratio": 0.8,
