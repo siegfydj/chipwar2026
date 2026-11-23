@@ -607,3 +607,4 @@
 - 2026-11-22｜PR #91｜docs(art): 全角色 Q 版美術定稿與史實高管外觀規則｜需求: 無｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無
 - 2026-11-22｜PR #92｜feat(art): 23 位史實高管 Q 版角色 ID 契約與回歸驗證｜需求: 無｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無
 - 2026-11-22｜PR #93｜docs: 登記 R-029（beta 前處理真實公司與人名、確認法律風險），記錄 #92 擁有者驗證｜需求: R-029｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無
+- 2026-11-23｜PR #94｜docs(R-029): 真實公司與人名盤點（報告、CSV 決策欄、可重跑掃描腳本）｜需求: R-029｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 擁有者（R-029
