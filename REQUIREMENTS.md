@@ -561,7 +561,7 @@
 - 階段編號: 無
 - 評估報告: 無（尚未評估，是否評估由擁有者決定）
 - 原因: 現行資料政策為「真實姓名預設顯示」（executives.json 說明；special_characters=false 時隱藏），beta 前需改寫或收斂此政策
-- 變更紀錄: 2026-11-22 Claude 依擁有者訊息登記。優先級 P0 與驗收第 2～4 項為 Claude 依擁有者一句話說明草擬，待擁有者確認或修改；2026-11-23 Claude 完成資料盤點（只盤點、未處理任何名稱），見 docs/handoff/R029_REAL_NAME_INVENTORY_20261123.md，同名 .csv 有 owner_decision 欄供擁有者填寫；2026-11-23 記錄擁有者三項決定（見描述），Claude 建立法務確認清單 docs/handoff/R029_LEGAL_CHECKLIST_20261123.md，狀態改為 in_progress（只做了盤點與清單，尚未動任何資料，驗收項均未勾）；2026-11-23 補記專案既有決定（ORDER_COMBAT_SYSTEM.md §8、HISTORY_MODE_FX.md §4.2：內部 id 不變，只改顯示層）與擁有者的人名政策沿革，並把 R-023～R-025 評估中涉及真實公司與在世真人的未決事項併入 docs/handoff/R029_LEGAL_CHECKLIST_20261123.md（含 exec_049「Alice Huang」是否對應真實人物，待擁有者確認）
+- 變更紀錄: 2026-11-22 Claude 依擁有者訊息登記。優先級 P0 與驗收第 2～4 項為 Claude 依擁有者一句話說明草擬，待擁有者確認或修改；2026-11-23 Claude 完成資料盤點（只盤點、未處理任何名稱），見 docs/handoff/R029_REAL_NAME_INVENTORY_20261123.md，同名 .csv 有 owner_decision 欄供擁有者填寫；2026-11-23 記錄擁有者三項決定（見描述），Claude 建立法務確認清單 docs/handoff/R029_LEGAL_CHECKLIST_20261123.md，狀態改為 in_progress（只做了盤點與清單，尚未動任何資料，驗收項均未勾）；2026-11-23 補記專案既有決定（ORDER_COMBAT_SYSTEM.md §8、HISTORY_MODE_FX.md §4.2：內部 id 不變，只改顯示層）與擁有者的人名政策沿革，並把 R-023～R-025 評估中涉及真實公司與在世真人的未決事項併入 docs/handoff/R029_LEGAL_CHECKLIST_20261123.md；2026-11-23 擁有者回覆 exec_049「Alice Huang」非對應真人、同名巧合、不遮字（專案規格早有此記載，Claude 先前誤問，已更正）
 
 <!-- 格式範本，複製後修改，編號依序 R-001、R-002，不重用：
 
