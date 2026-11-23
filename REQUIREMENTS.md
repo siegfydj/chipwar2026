@@ -369,11 +369,11 @@
 - 優先級: P2
 - 描述: 首局 10 步互動教學（沿用 Gemini 腳本），用聚光框指出對應面板，中英雙語，可跳過、可重看；只對新局自動顯示一次。
 - 驗收:
-  - [ ] 新局第一季自動顯示一次；已看過、或開機時載入既有自動存檔，都不自動顯示 ｜ 證據: 無
-  - [ ] 頂部「教學」按鈕可隨時重看；按 Esc 或「跳過」可結束，結束後原本暫收的事件視窗會重新出現 ｜ 證據: 無
-  - [x] 10 步每一步的聚光框寬與高都大於 0，包含與 R-026 分頁介面合併之後 ｜ 證據: 自動測試｜3dcd173:tests/test_r020_r028_tutorial.py::test_tutorial_spotlight_targets_reveal_in_both_layouts（目標可見；寬高>0 另由 Claude 本機 Playwright 2026-11-20 量測，尚無入庫腳本）｜2026-11-22
-  - [ ] 教學卡片內切換中英後，卡片文字同步切換 ｜ 證據: 無
-  - [ ] 390px 寬手機畫面沒有橫向捲動，卡片停靠在畫面底部 ｜ 證據: 無
+  - [x] 新局第一季自動顯示一次；已看過、或開機時載入既有自動存檔，都不自動顯示 ｜ 證據: 瀏覽器量測｜tools/browser_checks/check_tutorial_r020.py：工作站／單頁全覽 × 桌面／手機四種組合開局皆自動出現；已有自動存檔時重載不自動出現；跳過後重載不再出現｜main 03095e9 建置｜2026-11-23｜CPython 替身伺服器、僅 Chromium，未涵蓋真 Pyodide、Safari、Firefox；非擁有者簽核
+  - [x] 頂部「教學」按鈕可隨時重看；按 Esc 或「跳過」可結束，結束後原本暫收的事件視窗會重新出現 ｜ 證據: 瀏覽器量測｜tools/browser_checks/check_tutorial_r020.py：按「教學」重看、Esc、跳過、跑完十步後，視圖與焦點都恢復；教學期間原本的對話視窗暫收（不可見），結束後重新出現（Esc 與跳過都測）｜main 03095e9 建置｜2026-11-23｜CPython 替身伺服器、僅 Chromium，未涵蓋真 Pyodide、Safari、Firefox；非擁有者簽核
+  - [x] 10 步每一步的聚光框寬與高都大於 0，包含與 R-026 分頁介面合併之後 ｜ 證據: 自動測試｜3dcd173:tests/test_r020_r028_tutorial.py::test_tutorial_spotlight_targets_reveal_in_both_layouts；瀏覽器量測｜tools/browser_checks/check_tutorial_r020.py：四種組合 10 步聚光框寬高皆大於 0、目標不被頂部列遮住、卡片在畫面內｜main 03095e9 建置｜2026-11-23｜CPython 替身伺服器、僅 Chromium，未涵蓋真 Pyodide、Safari、Firefox；非擁有者簽核
+  - [x] 教學卡片內切換中英後，卡片文字同步切換 ｜ 證據: 瀏覽器量測｜tools/browser_checks/check_tutorial_r020.py：卡片內「EN」切換後標題與內文改為英文，切回後恢復中文（桌面、手機工作站、手機單頁全覽）｜main 03095e9 建置｜2026-11-23｜CPython 替身伺服器、僅 Chromium，未涵蓋真 Pyodide、Safari、Firefox；非擁有者簽核
+  - [x] 390px 寬手機畫面沒有橫向捲動，卡片停靠在畫面底部 ｜ 證據: 瀏覽器量測｜tools/browser_checks/check_tutorial_r020.py：390px 教學開啟時橫向溢出 0，卡片底部距畫面底 12px（兩種介面）｜main 03095e9 建置｜2026-11-23｜CPython 替身伺服器、僅 Chromium，未涵蓋真 Pyodide、Safari、Firefox；非擁有者簽核
 - 驗證方式: 瀏覽器自動化測試（Playwright）加人工試玩
 - 驗證者: 無
 - 驗證日期: 無
@@ -387,13 +387,13 @@
 ### R-021｜高管引擎：屬性、職位、忠誠與挖角（預設關閉）
 - 狀態: review
 - 優先級: P2
-- 描述: 54 位虛構高管（含 6 位特殊角色）可擔任 CEO、CTO、COO、CSO 與廠長，影響研發、良率、信任；有體力、忠誠、人才市場與雙向挖角。由 `executives.enabled` 控制，預設關閉。
+- 描述: 77 位高管（48 位虛構、23 位史實高管、5 位遮字致敬、1 位原創特殊角色 Alice Huang；其中 29 位為特殊角色，擁有者 2026-11-23 決定全部使用）可擔任 CEO、CTO、COO、CSO 與廠長，影響研發、良率、信任；有體力、忠誠、人才市場與雙向挖角。由 `executives.enabled` 控制，預設關閉。
 - 驗收:
   - [x] `executives.enabled=false` 時，T20 200 局成對比較與 main 逐位元相同 ｜ 證據: 自動測試｜3dcd173:tests/test_executives.py::test_disabled_bot_runs_are_unchanged_by_the_hook；CI T20 200/200｜2026-11-22
   - [x] 開啟時各職位效果依公式計算，倍率限制在 0.94～1.06 ｜ 證據: 自動測試｜3dcd173:tests/test_executives.py::test_multiplier_is_clamped、test_cto_research_formula_and_ceo_third｜2026-11-22
   - [x] 存檔版本 7 往返後狀態相同；版本 1～6 的舊存檔可讀 ｜ 證據: 自動測試｜3dcd173:tests/test_executives.py::test_save_roundtrip_and_old_save、test_old_saves_v1_to_v6_load｜2026-11-22
   - [x] 開啟時 200 局平衡報告中，各公司失敗率的變化都在擁有者核准範圍內 ｜ 證據: 擁有者決定｜docs/handoff/PR_REVIEW_74_75_77_82_2026-11-19.md §7（接受中芯 −10pp）｜2026-11-19
-  - [x] `executives.special_characters=false` 時，exec_050～054 不出現在名單、人才市場與存檔中 ｜ 證據: 自動測試｜3dcd173:tests/test_executives.py::test_special_characters_off_strips_them_from_a_saved_game、test_special_characters_off_never_enter_a_new_game｜2026-11-22
+  - [x] `executives.special_characters=false` 時，全部 29 位特殊角色（含 exec_050～054）不出現在名單、人才市場與存檔中 ｜ 證據: 自動測試｜3dcd173:tests/test_executives.py::test_special_characters_off_strips_them_from_a_saved_game、test_special_characters_off_never_enter_a_new_game、test_roster_lints_clean_and_special_switch（斷言 48＋29＝77）｜2026-11-22
 - 驗證方式: 自動測試、成對平衡報告
 - 驗證者: 無
 - 驗證日期: 無
@@ -402,7 +402,7 @@
 - 階段編號: T10
 - 評估報告: 無（設計見 docs/design/EXECUTIVES_FACTIONS.md，標準實施前已核准）
 - 原因: PR 已合併進 main；證據待補或待驗證者簽核（擁有者 2026-11-22 擔任驗證者，清單見 docs/handoff/OWNER_VERIFICATION_CHECKLIST.md）。實作者為 Claude
-- 變更紀錄: 2026-11-19 擁有者接受 T10 平衡報告中芯失敗率 −10pp（工具判定 CHECK）；真人原型特殊角色可預設顯示，或改以 Q 版呈現；2026-11-22 Claude 更正：先前誤標 done／in_progress，依規格『完成的定義』改為 review，已填證據者見各項
+- 變更紀錄: 2026-11-19 擁有者接受 T10 平衡報告中芯失敗率 −10pp（工具判定 CHECK）；真人原型特殊角色可預設顯示，或改以 Q 版呈現；2026-11-22 Claude 更正：先前誤標 done／in_progress，依規格『完成的定義』改為 review，已填證據者見各項；2026-11-23 擁有者決定：高管全部使用（描述由 54 位改為現況 77 位）；網頁不需要加隱藏開關，高管系統只做示範測試，R-021 以自動測試證據加擁有者確認平衡結果為準
 
 ### R-022｜多幣制、歷年匯率資料與史實／架空模式
 - 狀態: review
@@ -483,15 +483,15 @@
 - 描述: 以 BeOS 的工作方式為靈感重做主畫面外殼：頂部列、左側模組啟動器、分頁式模組視窗與總覽頁。只致敬精神，不使用 BeOS 名稱與素材；不改遊戲規則。
 - 驗收:
   - [x] 只改 `web/index.html`（擁有者 2026-11-22 接受 #82 另加測試檔）；T20 200 局成對比較與 main 逐位元相同 ｜ 證據: CI T20 200/200｜#82 head f991b7e｜2026-11-20；擁有者決定｜2026-11-22
-  - [ ] 淺色與系統深色模式下，頂部數字、總覽與圖表文字的對比度都至少 4.5:1 ｜ 證據: Claude 本機 Playwright 掃描 2026-11-20（僅停用的「發行公司債」低於 4.5:1，擁有者 2026-11-22 接受此例外）；待擁有者目視驗收
-  - [ ] 開對話框時頂部列在遮罩之下，不擋住對話框 ｜ 證據: 無
-  - [ ] 桌面版在任一分頁捲到底時，「下一季」按鈕與主要數字仍在畫面內 ｜ 證據: 無
-  - [ ] 新增的文字與 aria-label 都有中英文 ｜ 證據: 無
-  - [ ] 介面不出現「BeOS」字樣；工作區底色為 #28394A；只有活動視窗使用黃色標籤 ｜ 證據: 無
-  - [ ] 總覽頁採 BeOS 視窗式呈現，不使用一排大型數字卡 ｜ 證據: 無
-  - [ ] 與 R-020 教學相容：10 步的聚光框寬與高都大於 0 ｜ 證據: 無
-  - [ ] 390px 寬手機與 1366×768 桌面都沒有橫向捲動，所有模組都能切換 ｜ 證據: 無
-  - [ ] 沒有畫風切換；人物區只保留一個標示預覽的位置，等 R-027 的美術 ｜ 證據: 無
+  - [ ] 淺色與系統深色模式下，頂部數字、總覽與圖表文字的對比度都至少 4.5:1 ｜ 證據: Claude 本機 Playwright 掃描 2026-11-20 與 2026-11-23 重掃（main 03095e9，工作站與單頁、淺色與深色，最低 5.02:1；僅停用的「發行公司債」低於 4.5:1，淺色 2.53、深色 3.29，擁有者 2026-11-22 接受此例外）；待擁有者目視驗收
+  - [x] 開對話框時頂部列在遮罩之下，不擋住對話框 ｜ 證據: 瀏覽器量測｜tools/browser_checks/check_layout_r026_r028.py：1280×620 開對話框後，頂部列位置的點擊落在遮罩與對話框上，不是頂部列｜main 03095e9 建置｜2026-11-23｜CPython 替身伺服器、僅 Chromium，未涵蓋真 Pyodide、Safari、Firefox；非擁有者簽核
+  - [x] 桌面版在任一分頁捲到底時，「下一季」按鈕與主要數字仍在畫面內 ｜ 證據: 瀏覽器量測｜tools/browser_checks/check_layout_r026_r028.py：1366×768 七個分頁與單頁全覽捲到底，「下一季」皆在畫面內｜main 03095e9 建置｜2026-11-23｜CPython 替身伺服器、僅 Chromium，未涵蓋真 Pyodide、Safari、Firefox；非擁有者簽核
+  - [ ] 新增的文字與 aria-label 都有中英文 ｜ 證據: 部分證據｜tools/browser_checks/check_layout_r026_r028.py：英文模式下頂部列、啟動器、介面切換、總覽、橫幅的文字與 aria-label／title 無中文（橫幅只剩遊戲名「晶圓戰爭」與語言鈕「中文」）。尚未全過：英文模式晶圓廠卡的單位「K/月」（web/index.html:1948）、報告頁事件紀錄、名錄的里程碑與國名仍是中文（名錄與事件紀錄屬遊戲資料，單位是介面字串）；2026-11-23 main 03095e9；待擁有者決定要不要在本條處理
+  - [x] 介面不出現「BeOS」字樣；工作區底色為 #28394A；只有活動視窗使用黃色標籤 ｜ 證據: 瀏覽器量測｜tools/browser_checks/check_layout_r026_r028.py：標題、可見文字、aria-label／title／alt／placeholder 都沒有「BeOS」；body 底色 rgb(40,57,74)＝#28394A；七個分頁每頁只有 1 個黃色標籤｜main 03095e9 建置｜2026-11-23｜CPython 替身伺服器、僅 Chromium，未涵蓋真 Pyodide、Safari、Firefox；非擁有者簽核
+  - [ ] 總覽頁採 BeOS 視窗式呈現，不使用一排大型數字卡 ｜ 證據: 部分證據｜tools/browser_checks/check_layout_r026_r028.py：總覽有 5 個視窗；「看起來是視窗式、不是一排大數字卡」是目視判斷，待擁有者驗收；2026-11-23 main 03095e9
+  - [x] 與 R-020 教學相容：10 步的聚光框寬與高都大於 0 ｜ 證據: 瀏覽器量測｜tools/browser_checks/check_tutorial_r020.py：工作站與單頁全覽 10 步聚光框寬高皆大於 0（桌面與手機）｜main 03095e9 建置｜2026-11-23｜CPython 替身伺服器、僅 Chromium，未涵蓋真 Pyodide、Safari、Firefox；非擁有者簽核
+  - [x] 390px 寬手機與 1366×768 桌面都沒有橫向捲動，所有模組都能切換 ｜ 證據: 瀏覽器量測｜tools/browser_checks/check_layout_r026_r028.py：1366×768 七個分頁、390px 七個模組 × 兩種介面，橫向溢出皆為 0，皆可切換｜main 03095e9 建置｜2026-11-23｜CPython 替身伺服器、僅 Chromium，未涵蓋真 Pyodide、Safari、Firefox；非擁有者簽核
+  - [ ] 沒有畫風切換；人物區只保留一個標示預覽的位置，等 R-027 的美術 ｜ 證據: 部分證據｜tools/browser_checks/check_layout_r026_r028.py：畫面上沒有畫風切換鈕，也沒有殘留的畫風設定；人物區「只留一個預覽位置」是目視判斷，待擁有者驗收；2026-11-23 main 03095e9
 - 驗證方式: 瀏覽器自動化測試（Playwright）、對比度量測、人工試玩
 - 驗證者: 無
 - 驗證日期: 無
@@ -526,13 +526,13 @@
 - 優先級: P0
 - 描述: 玩家必須可以在同一局遊戲中自行選擇兩種操作介面：「單頁全覽」（同一頁連續顯示所有現有指令及模組操作，參考原有單頁遊戲布局）及「工作站分頁」（R-026 的工作站外殼與七模組分頁）。兩者是同一套遊戲引擎、資料與操作的兩種視圖，不是教學彈窗或新遊戲模式。擁有者 2026-11-19 明示「無須評估必做」，因此不得排入可選方案或等待五角色評估。此需求的實作可納入 #82 階段二，但需要與 R-020 教學整合。
 - 驗收:
-  - [ ] 介面有容易辨識且中英雙語、鍵盤與觸控可操作的「單頁全覽／工作站分頁」切換入口；兩種模式均可在開局及遊戲途中切換 ｜ 證據: 無
-  - [ ] 單頁全覽同一頁可捲動看到現有所有七類模組的資訊與實際操作（晶圓廠／產能、訂單、研發、財務、企業、報告、總覽），不以只有快捷入口、靜態圖片或教學彈窗代替；重要操作如接單、研發、建廠、借款、下一季、存讀檔正常可用 ｜ 證據: 無
-  - [ ] 工作站分頁保留已通過玩家試玩的七個模組入口、固定狀態列、焦點視窗及工作站視覺；選單與操作不因新增單頁模式而退化 ｜ 證據: 無
+  - [x] 介面有容易辨識且中英雙語、鍵盤與觸控可操作的「單頁全覽／工作站分頁」切換入口；兩種模式均可在開局及遊戲途中切換 ｜ 證據: 瀏覽器量測｜tools/browser_checks/check_layout_r026_r028.py：鍵盤 Enter／Space 可切換、觸控點擊可切換（390px）、開局與打完一季後切換都不推進季度、不呼叫引擎；英文模式切換入口文字與 aria-label 無中文｜main 03095e9 建置｜2026-11-23｜CPython 替身伺服器、僅 Chromium，未涵蓋真 Pyodide、Safari、Firefox；非擁有者簽核
+  - [x] 單頁全覽同一頁可捲動看到現有所有七類模組的資訊與實際操作（晶圓廠／產能、訂單、研發、財務、企業、報告、總覽），不以只有快捷入口、靜態圖片或教學彈窗代替；重要操作如接單、研發、建廠、借款、下一季、存讀檔正常可用 ｜ 證據: 瀏覽器量測｜tools/browser_checks/check_layout_r026_r028.py：單頁全覽七類模組區塊皆可見，接單、研發、建廠、借款、下一季、存檔、讀檔控制項皆可操作；實際執行接單、研發、建廠、借款、下一季、存讀檔後狀態正確｜main 03095e9 建置｜2026-11-23｜CPython 替身伺服器、僅 Chromium，未涵蓋真 Pyodide、Safari、Firefox；非擁有者簽核
+  - [ ] 工作站分頁保留已通過玩家試玩的七個模組入口、固定狀態列、焦點視窗及工作站視覺；選單與操作不因新增單頁模式而退化 ｜ 證據: 部分證據｜tools/browser_checks/check_layout_r026_r028.py：七個模組入口皆可切換、每頁一個黃色焦點視窗、狀態列固定；「與先前玩家試玩過的樣子一致」是目視判斷，待擁有者驗收；2026-11-23 main 03095e9
   - [x] 切換只改呈現方式，使用同一份已掛載的 DOM 操作元件與遊戲狀態；不開新局、不推進季度、不重設未提交輸入、不複製可執行控制或重複綁定事件、不影響已保存的存檔與歷史紀錄 ｜ 證據: 自動測試｜3dcd173:tests/test_r028_layout.py::test_layout_router_shared_dom_and_storage｜2026-11-22
   - [x] 使用者的介面選擇在重新整理頁面後保留；localStorage 不可用時可正常運作並採用工作站分頁作為預設，舊存檔可載入，不變更存檔 schema ｜ 證據: 自動測試｜3dcd173:tests/test_r028_layout.py::test_layout_router_shared_dom_and_storage｜2026-11-22
-  - [ ] R-020 的新局／舊存檔條件、可重看／可跳過及十步聚光框在兩種模式都能定位可見操作目標；切換及結束教學後能恢復開始前的視圖與焦點 ｜ 證據: 無
-  - [ ] 桌面 1366×768 與手機 390px 在兩種模式均無橫向捲動、可完成主要操作；新增文字及 aria-label 中英雙語、鍵盤焦點可見，深淺色可讀 ｜ 證據: 無
+  - [x] R-020 的新局／舊存檔條件、可重看／可跳過及十步聚光框在兩種模式都能定位可見操作目標；切換及結束教學後能恢復開始前的視圖與焦點 ｜ 證據: 瀏覽器量測｜tools/browser_checks/check_tutorial_r020.py：兩種介面都能定位聚光框目標；Esc、跳過、跑完後，介面、視圖與焦點恢復到開始前｜main 03095e9 建置｜2026-11-23｜CPython 替身伺服器、僅 Chromium，未涵蓋真 Pyodide、Safari、Firefox；非擁有者簽核
+  - [ ] 桌面 1366×768 與手機 390px 在兩種模式均無橫向捲動、可完成主要操作；新增文字及 aria-label 中英雙語、鍵盤焦點可見，深淺色可讀 ｜ 證據: 部分證據｜tools/browser_checks/check_layout_r026_r028.py：兩種介面在 1366×768、390px 皆無橫向溢出；鍵盤焦點在兩種介面各約 38～39 個控制項都有可見外框；淺色與深色對比度同 R-026（僅停用按鈕例外）；尚未量測「手機上完成接單、研發、建廠等主要操作」；2026-11-23 main 03095e9
   - [x] 只修改前端顯示與必要的前端測試；lint、pytest、Web build、node --check 全部通過，T20 200 局與同一主線基準逐位元相同 ｜ 證據: CI：lint、pytest 379、build、node --check、T20 200/200｜#82 head f991b7e｜2026-11-20
 - 驗證方式: 獨立 Playwright 桌面／手機雙模式端對端測試、玩家 UAT、T20 200 局逐位元比較
 - 驗證者: Claude（由非 #82/R-028 實作者的獨立對話核驗）
