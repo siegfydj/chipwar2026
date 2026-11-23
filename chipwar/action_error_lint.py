@@ -7,7 +7,7 @@ from pathlib import Path
 from string import Formatter
 
 REQUIRED = ("zh", "en", "hint_zh", "hint_en", "label_zh", "label_en")
-SOURCES = ("engine.py", "finance.py", "negotiation.py", "webapi.py", "cli.py", "executives.py")
+SOURCES = ("engine.py", "finance.py", "negotiation.py", "webapi.py", "cli.py", "executives.py", "fx_engine.py")
 PLACEHOLDERS = set(Formatter().parse("x"))
 
 

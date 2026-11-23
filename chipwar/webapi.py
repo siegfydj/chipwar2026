@@ -17,6 +17,7 @@ from . import action_checks
 from . import card_rules as cr
 from . import finance_collateral as fc
 from . import finance_negotiation as fn
+from . import fx_engine as fxe
 from . import tech_licensing as tl
 from . import tech_capability as capability_calc
 from . import executives as exec_calc
@@ -224,6 +225,14 @@ def state(game=None) -> dict:
         public_capability = dict(capability)
         public_capability.pop("techs", None)
         out["tech_capability"] = public_capability
+    if getattr(g, "fx", None) is not None:
+        st = g.fx
+        q = fxe.rates(g)
+        out["fx"] = {"home": st["home"], "hedge": st["hedge"], "retention": st["retention"],
+                     "cash_usd": _r(st["cash_usd"], 1), "cash_usd_home": _r(fxe.usd_home_value(g), 1),
+                     "rate_open": _r(q["opening"], 4), "e_ref": _r(st["e_ref"], 4),
+                     "max_retention": float(fxe.settings(g).get("max_usd_retention_ratio", 0.8)),
+                     "last": st.get("last")}
     return out
 
 
@@ -418,6 +427,16 @@ def research(amount, target=None) -> str:
 
 def build_fab() -> str:
     return _wrap(lambda: G.build_fab() and None, action="build_fab")
+
+
+def set_fx_policy(hedge, retention) -> str:
+    """PR-010: quarterly hedge ratio (0 / 0.5 / 1) and USD retention ratio (0..max in 0.2 steps)."""
+    return _wrap(lambda: fxe.set_policy(G, float(hedge), float(retention)), action="set_fx_policy")
+
+
+def convert_usd(amount) -> str:
+    """PR-010: sell part of the USD account at this quarter's opening rate."""
+    return _wrap(lambda: fxe.convert_usd(G, float(amount)), action="convert_usd")
 
 
 def loan(amount) -> str:

@@ -17,8 +17,18 @@ from pathlib import Path
 
 COMPANIES = ("tsmc", "umc", "samsung", "globalfoundries")
 SEEDS = range(1, 51)
+# Both sides run with the PR-010 FX ledger forced off (it is also off by default, owner decision 2026-11-23), so this
+# stays an exact regression check of everything else; FX on is gated by tools/fx_balance_report.py.
 COLLECT = """
 import json
+import chipwar.engine as _engine
+_load = _engine.load_json
+def _no_fx(name):
+    data = _load(name)
+    if name == "config.json" and isinstance(data.get("fx"), dict):
+        data["fx"]["enabled"] = False
+    return data
+_engine.load_json = _no_fx
 from tools.simulate import run
 companies = ("tsmc", "umc", "samsung", "globalfoundries")
 rows = {}

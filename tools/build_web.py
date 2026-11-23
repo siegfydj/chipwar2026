@@ -23,8 +23,8 @@ CDN = "https://cdn.jsdelivr.net/npm/pyodide@0.26.4/"
 NOT_BUNDLED = {
     # terminal only
     "cli.py", "__main__.py", "lint.py",
-    # FX history (PR-010, R-022): the engine does not use it yet. When the history mode needs it, the page
-    # fetches it on demand instead (docs/design/HISTORY_MODE_FX.md §3.4). Owner decision 2026-11-19.
+    # FX history (PR-010, R-022): not inlined. The build writes it next to the page (data/fx_history.json) and
+    # the page fetches it at boot (docs/design/HISTORY_MODE_FX.md §3.4). Owner decision 2026-11-19.
     "data/fx_history.json", "fx_data_lint.py",
 }
 
@@ -80,6 +80,17 @@ def build(pyodide_base: str = CDN, inline_stdlib: str = None) -> str:
     return html
 
 
+FX_HISTORY = "data/fx_history.json"
+
+
+def write_fx_history(out_dir: Path) -> Path:
+    """Copy the FX history next to the page; the page fetches it at boot (spec §3.4)."""
+    dest = Path(out_dir) / FX_HISTORY
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes((PKG / FX_HISTORY).read_bytes())
+    return dest
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--pyodide-base", default=CDN)
@@ -95,3 +106,5 @@ if __name__ == "__main__":
     if art_src.is_dir():
         shutil.copytree(art_src, out.parent / "art", dirs_exist_ok=True)
     print(f"wrote {out} ({out.stat().st_size / 1024:.0f} KB)")
+    side = write_fx_history(out.parent)
+    print(f"wrote {side} ({side.stat().st_size / 1024:.0f} KB, fetched by the page at boot)")

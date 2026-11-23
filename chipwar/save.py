@@ -15,8 +15,8 @@ from .engine import SemiconductorEngine
 from .finance import ActionError
 from .models import Company, Contract, Fab, KeyFigure, Loan, Market, Modifier
 
-VERSION = 7          # v7: T10 executives (v6: T18 licensed technologies; v5: capped operating-experience points)
-SUPPORTED = (1, 2, 3, 4, 5, 6, VERSION)
+VERSION = 8          # v8: PR-010 fx ledger (v7: T10 executives; v6: T18 licensed technologies; v5: capped operating-experience points)
+SUPPORTED = (1, 2, 3, 4, 5, 6, 7, VERSION)
 RIVAL_STATE = ("node", "lag_offset", "strength", "price_aggr", "history")
 
 
@@ -62,6 +62,7 @@ def to_dict(eng: SemiconductorEngine) -> dict:
         "end_state_warning": copy.deepcopy(eng.end_state_warning),
         "end_state_result": copy.deepcopy(eng.end_state_result),
         "executives": copy.deepcopy(eng.execs),   # T10; None when disabled
+        "fx": copy.deepcopy(eng.fx),              # PR-010; None when disabled
         "rivals": {r.id: {k: getattr(r, k) for k in RIVAL_STATE} for r in eng.rivals},
         "rng": _rng_to_json(eng.rng.getstate()),
     }
@@ -143,6 +144,9 @@ def from_dict(d: dict) -> SemiconductorEngine:
         else:                           # v1-v6 save, or the switch changed: start a fresh roster for this year
             eng.execs = None
             ex.init_state(eng)
+    if eng.fx is not None or d.get("fx") is not None:
+        from . import fx_engine as fxe
+        fxe.restore(eng, copy.deepcopy(d.get("fx")))
     eng.rng.setstate(_rng_from_json(d["rng"]))
     return eng
 

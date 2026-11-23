@@ -494,6 +494,7 @@ def _disabled_fingerprints():
         d = orig(name)
         if name == "config.json":
             d["card_battle"]["enabled"] = False
+            d["fx"]["enabled"] = False      # PR-010 postdates the golden run (also off by default since 2026-11-23)
         return d
     engine_mod.load_json = patched
     try:

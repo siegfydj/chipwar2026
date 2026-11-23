@@ -48,6 +48,9 @@ jobs:
         if: github.event_name == 'pull_request'
         run: python tools/t20_compare.py --base-ref "${{ github.event.pull_request.base.sha }}"
 
+      - name: PR-010 FX balance gate (8 companies x 200 seeds, FX off vs on)
+        run: python tools/fx_balance_report.py --runs 200 --jobs 4 --out t20_artifacts/fx_balance.json
+
       - name: Preserve T20 paired logs and configuration
         if: always() && github.event_name == 'pull_request'
         uses: actions/upload-artifact@v4
