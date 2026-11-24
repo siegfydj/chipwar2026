@@ -45,9 +45,10 @@ def test_engine_default_is_history_with_offset_none_and_no_shifts():
     g = SemiconductorEngine(seed=3)
     assert (g.world.mode, g.world.offset) == ("history", "none")
     assert g.world.axes == {} and g.world.time_quarters == 0 and g.world.value_pct == 0.0
-    # step 1 only records the level: no axis is filled yet (update this when the first axis lands)
+    # offset "none" carries no shifts; every other level fills the events axis (R-030 step 2) and no other axis yet
     for lv in scenario.LEVELS:
-        assert SemiconductorEngine(seed=3, offset=lv).world.axes == {}
+        axes = SemiconductorEngine(seed=3, offset=lv).world.axes
+        assert set(axes) == (set() if lv == "none" else {"events"})
 
 
 def test_same_seed_and_level_give_the_same_spec_and_other_seeds_differ():
@@ -105,8 +106,10 @@ def test_save_carries_the_world_and_loads_it_back_whole():
         _step(g)
     d = json.loads(json.dumps(to_dict(g)))
     assert d["version"] == VERSION >= 9
-    assert d["world"] == {"mode": "history", "offset": "big", "seed": 9, "time_quarters": 8,
-                          "value_pct": 0.2, "axes": {}}
+    world = dict(d["world"])
+    axes = world.pop("axes")
+    assert world == {"mode": "history", "offset": "big", "seed": 9, "time_quarters": 8, "value_pct": 0.2}
+    assert set(axes) == {"events"}                           # the moved dates are saved whole, not recomputed on load
     g2 = from_dict(d)
     assert g2.world == g.world and to_dict(g2) == to_dict(g)
 

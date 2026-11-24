@@ -3,6 +3,10 @@
     {"<event id>": {"title": "...", "text": "...", "choices": [{"label": "...", "result": "..."}]}}
 
 Chinese (zh) is the source language inside events.json. Missing ids fall back to Chinese.
+
+A title or text may contain the token ``{date}`` where the event names its own date; the original wording
+of that phrase lives in the event's ``date_text`` ({"title": ..., "text": ...}) and a translation brings its
+own ``date_text``. chipwar/scenario.py ``apply_events`` fills the token (R-030).
 """
 from __future__ import annotations
 
@@ -33,6 +37,7 @@ def localize(events: List[dict], tr: Dict[str, dict]) -> List[dict]:
             for k in ("title", "text"):
                 if t.get(k):
                     e[k] = t[k]
+            e["date_text"] = copy.deepcopy(t.get("date_text", {}))      # the Chinese phrases do not fit a translation
             tch = t.get("choices", [])
             if tch and len(tch) == len(e.get("choices", [])):
                 for ch, c in zip(e.get("choices", []), tch):

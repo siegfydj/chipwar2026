@@ -58,7 +58,12 @@ class SemiconductorEngine:
         cdef = self.companies[company]
         self.clients: List[dict] = load_json("clients.json")
         self.lang = lang
-        self.event_defs: List[dict] = i18n.localize(load_json("events.json"), i18n.load(lang))
+        raw_events = load_json("events.json")
+        # titles/texts keep their {date} tokens here; event_defs is the version with this game's dates filled in
+        self._event_base: List[dict] = i18n.localize(raw_events, i18n.load(lang))
+        self.world = scenario.with_events(self.world, raw_events, scenario.load_event_links(), company,
+                                          cdef["start_year"], self.cfg["start_year"], self.cfg["end_year"])
+        self.event_defs: List[dict] = scenario.apply_events(self._event_base, self.world, lang, self.cfg["start_year"])
         comp_data = load_json("competitors.json")
         self.comp_cfg: dict = comp_data["settings"]
         self.rivals: List[comp.Rival] = [r for r in comp.load_rivals(comp_data) if r.id != company]
@@ -145,6 +150,11 @@ class SemiconductorEngine:
     @property
     def t(self) -> int:
         return (self.year - self.cfg["start_year"]) * 4 + self.quarter - 1
+
+    def set_world(self, world: "scenario.WorldSpec") -> None:
+        """Adopt a saved world (save.from_dict): the events follow its moved dates."""
+        self.world = world
+        self.event_defs = scenario.apply_events(self._event_base, world, self.lang, self.cfg["start_year"])
 
     @property
     def date(self) -> str:

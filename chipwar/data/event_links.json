@@ -1,0 +1,27 @@
+{
+  "_comment": "R-030 事件先後關係與節點綁定（擁有者 2026-11-24 確認採用，清單來源 docs/design/decisions/PR-016-appendix-event-dependencies-draft.md「確認後的採用清單」）。只在偏移不為「無」時使用。order：[先, 後]，偏移後「先」必須在「後」之前的季度（不可同季）；「先」必須是固定日期事件，「後」可以是固定日期或年份窗口事件；任一方不適用於目前公司或發生在公司起始年之前時，該組略過。node_bound：偏移量要與所綁節點相同的事件；步驟 2（事件時間軸）尚未偏移節點，所以這些事件目前不動，步驟 3 才接上節點偏移。kind=numeric 表示事件效果直接依賴節點或對手時程（gf_drop_7nm、gf_7nm_decision 要與格芯的 7 奈米時程同步），kind=narrative 只是標題或文字點名該節點。euv_mass_production 的文字介於 7nm（2018）與 5nm（2020）之間，兩個節點都列；多個節點時怎麼合併偏移量，留到步驟 3 向擁有者確認。",
+  "order": [
+    ["tsmc_founded", "intel_audit"],
+    ["intel_audit", "first_fab_prod"],
+    ["founder_retirement", "founder_returns"],
+    ["dotcom_boom_2000", "dotcom_bust"],
+    ["ai_cowos_boom", "spec_ai_capex_bust"],
+    ["7nm_race", "euv_mass_production"],
+    ["immersion_litho", "65nm_competition"],
+    ["umc_foundry_pivot", "foundry_price_war_1998"],
+    ["pandemic_shortage_2020", "inventory_correction"],
+    ["7nm_race", "gf_drop_7nm"]
+  ],
+  "node_bound": {
+    "0.25um_node": {"nodes": ["0.25um"], "kind": "narrative"},
+    "65nm_competition": {"nodes": ["65nm"], "kind": "narrative"},
+    "40nm_ramp": {"nodes": ["40nm"], "kind": "narrative"},
+    "28nm_battle": {"nodes": ["28nm"], "kind": "narrative"},
+    "finfet_transition": {"nodes": ["16nm"], "kind": "narrative"},
+    "7nm_race": {"nodes": ["7nm"], "kind": "narrative"},
+    "euv_mass_production": {"nodes": ["7nm", "5nm"], "kind": "narrative"},
+    "2nm_mass_production": {"nodes": ["2nm"], "kind": "narrative"},
+    "gf_drop_7nm": {"nodes": ["7nm"], "kind": "numeric"},
+    "gf_7nm_decision": {"nodes": ["7nm"], "kind": "numeric"}
+  }
+}

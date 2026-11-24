@@ -1,0 +1,558 @@
+{
+ "zh": {
+  "tsmc_founded": [
+   "台積電創立",
+   "1987年由工研院衍生成立，開創專業晶圓代工商業模式。"
+  ],
+  "intel_audit": [
+   "英特爾稽核",
+   "1988年英特爾派員來台稽核廠房品質與良率管理系統。"
+  ],
+  "first_fab_prod": [
+   "二廠完工量產",
+   "首座自建晶圓廠完工投產（一廠承接自工研院）。"
+  ],
+  "rand_customer_bankruptcy": [
+   "主要客戶倒閉",
+   "一位長期合作的無廠晶片客戶驚傳財務危機，帳款恐將呆帳。"
+  ],
+  "rand_power_outage": [
+   "科學園區跳電",
+   "園區突發大型輸電線路故障，廠區無預警跳電，部分晶圓報廢。"
+  ],
+  "rand_subsidy_offer": [
+   "地方政府補助邀約",
+   "地方政府為振興高科技產業，主動提供設廠土地與研發補助金。"
+  ],
+  "rand_tax_incentive": [
+   "研發投資抵減通過",
+   "政府通過促進產業升級條例，針對企業前瞻研發費用給予高額稅額抵減。"
+  ],
+  "dram_slump": [
+   "DRAM市況慘跌",
+   "1990年代初期全球記憶體價格崩盤，同業陷入惡性競爭。"
+  ],
+  "rand_quality_escape": [
+   "品管出貨瑕疵事件",
+   "批次晶圓在客戶端組裝時被檢測出微小瑕疵，面臨退貨與客訴壓力。"
+  ],
+  "tech_transfer": [
+   "技術移轉抉擇",
+   "評估是否向國外大廠取得次微米製程授權。"
+  ],
+  "rand_equipment_delay": [
+   "設備交貨延遲",
+   "美商設備大廠因產能吃緊，原定本季交機的微影機台將延期半年。"
+  ],
+  "rand_union_dispute": [
+   "廠區工會爭議協商",
+   "輪班工程師對於夜班津貼與加班制度不滿，醞釀集體抗議。"
+  ],
+  "rand_wafer_spike": [
+   "矽晶圓現貨價飆漲",
+   "上游矽晶圓（Silicon Wafer）基板供給吃緊，現貨價格大幅暴漲。"
+  ],
+  "taiex_boom_1994": [
+   "台股資金狂潮",
+   "台灣股市資金充沛，科技股本益比高漲——這是公開上市（IPO）的好時機。"
+  ],
+  "rand_engineer_poaching": [
+   "人才遭到挖角",
+   "海外競爭對手祭出三倍高薪，企圖挖走我方多位資深製程工程師。"
+  ],
+  "rand_raise_request": [
+   "明星研發主管加薪",
+   "帶領製程突破的明星研發主管提出加薪與股票選擇權要求。"
+  ],
+  "rand_rival_price_cut": [
+   "對手發動價格割喉",
+   "主要競爭對手因產能過剩，宣佈對成熟製程全面調降代工報價。"
+  ],
+  "umc_foundry_pivot": [
+   "同業轉型競爭",
+   "1995年國內主要競爭對手宣佈轉型為純晶圓代工廠。"
+  ],
+  "rand_double_booking": [
+   "客戶重複下單幻影",
+   "下游客戶因恐慌缺貨而瘋狂重複下單（Double Booking），市場需求看似暴增。"
+  ],
+  "capacity_expansion": [
+   "竹科三廠擴建",
+   "1996年市場需求強勁，面臨產能嚴重供不應求。"
+  ],
+  "asian_financial_crisis": [
+   "亞洲金融風暴",
+   "1997年區域金融危機爆發，資本市場與匯率劇烈波動。"
+  ],
+  "rand_chemical_shortage": [
+   "特用化學品短缺",
+   "全球高純度化學氣體與光阻液供應商發生事故，原料面臨斷鏈。"
+  ],
+  "foundry_price_war_1998": [
+   "晶圓代工價格戰",
+   "競爭對手大舉轉型純代工並擴產，以低價搶單。"
+  ],
+  "0.25um_node": [
+   "0.25微米量產",
+   "1998年推進至0.25微米世代，邏輯製程面臨微縮挑戰。"
+  ],
+  "921_earthquake": [
+   "921大地震衝擊",
+   "1999年台灣發生規模7.3強震，竹科廠房全面斷電停機。"
+  ],
+  "rand_patent_lawsuit": [
+   "跨國專利訴訟侵擾",
+   "外國競爭同業突然發動專利侵權指控，要求法院禁售部分產品。"
+  ],
+  "umc_five_in_one": [
+   "同業五合一重組",
+   "2000年初國內主要對手推動五合一大型企業合併整併。"
+  ],
+  "dotcom_boom_2000": [
+   "網路泡沫高峰",
+   "網路與通訊晶片需求爆發，產能供不應求。"
+  ],
+  "dotcom_bust": [
+   "網路泡沫破裂",
+   "2001年全球科技網路泡沫破滅，半導體需求雪崩下滑。"
+  ],
+  "copper_lowk": [
+   "銅製程與低介電",
+   "2002年業界面臨由鋁導線轉向銅製程與低介電常數材料的典範轉移。"
+  ],
+  "sars_outbreak": [
+   "SARS疫情危機",
+   "2003年春季SARS疫情擴散，供應鏈與廠房防疫面臨嚴峻考驗。"
+  ],
+  "immersion_litho": [
+   "浸潤式微影技術",
+   "2004年微影技術面臨物理極限，浸潤式微影方案成為產業豪賭。"
+  ],
+  "founder_retirement": [
+   "創辦人卸任執行長",
+   "2005年中創辦人卸任執行長職務，交由專業經理人共同接班。"
+  ],
+  "65nm_competition": [
+   "65奈米量產競爭",
+   "2005年65奈米製程進入白熱化量產階段，客戶對良率要求極高。"
+  ],
+  "global_financial_crisis": [
+   "全球金融海嘯",
+   "2008年雷曼兄弟倒閉引發全球金融海嘯，半導體訂單急凍。"
+  ],
+  "founder_returns": [
+   "創辦人重回執行長",
+   "2009年面對產業巨變，創辦人重返第一線擔任執行長。"
+  ],
+  "40nm_ramp": [
+   "40奈米良率陣痛",
+   "40奈米量產初期良率不佳，繪圖晶片客戶出貨受阻。"
+  ],
+  "rand_green_mandate": [
+   "環保法規與碳費開徵",
+   "環保主管機關正式開徵碳費與廢棄物處理新規，廠區面臨環保升級壓力。"
+  ],
+  "28nm_battle": [
+   "28奈米閘極之爭",
+   "2010年28奈米世代來臨，面臨後閘極與前閘極技術路線抉擇。"
+  ],
+  "tohoku_quake": [
+   "東日本大地震影響",
+   "2011年日本東北大地震，半導體關鍵化學品與矽晶圓供應鏈出現斷鏈危機。"
+  ],
+  "euv_consortium": [
+   "EUV聯合開發投資",
+   "2012年極紫外光（EUV）微影設備研發經費龐大，需決定是否加入設備商研發聯盟。"
+  ],
+  "finfet_transition": [
+   "FinFET電晶體過渡",
+   "2013年平面電晶體面臨物理極限，16/14奈米全面轉向FinFET架構。"
+  ],
+  "apple_a8_order": [
+   "獨家拿下巨頭訂單",
+   "2014年面臨爭奪年度旗艦智慧型手機處理器獨家代工權的關鍵時刻。"
+  ],
+  "info_packaging": [
+   "InFO先進封裝突破",
+   "2016年為了滿足行動裝置輕薄短小需求，推出扇出型晶圓級封裝。"
+  ],
+  "7nm_race": [
+   "7奈米製程殊死戰",
+   "2017年7奈米製程進入關鍵決戰期，是否提早導入EUV成為勝負關鍵。"
+  ],
+  "umc_sub12_decision": [
+   "先進製程投資檢討",
+   "新任經營團隊檢討投資報酬，考慮停止12奈米以下先進製程研發。"
+  ],
+  "gf_drop_7nm": [
+   "競爭對手退出7奈米",
+   "2018年第三季，格羅方德宣佈無限期暫停7奈米製程研發。"
+  ],
+  "gf_7nm_decision": [
+   "7奈米去留抉擇",
+   "7奈米研發與建廠資金需求龐大，董事會要求決定是否繼續追趕先進製程。"
+  ],
+  "cryptomining_bust": [
+   "虛擬貨幣礦難衝擊",
+   "2018年底加密貨幣泡沫破裂，高階繪圖與挖礦晶片訂單瞬間急凍。"
+  ],
+  "huawei_export_ban": [
+   "地緣政治出口管制",
+   "2019年中美貿易摩擦升溫，美國針對特定大客戶實施嚴格出口管制。"
+  ],
+  "euv_mass_production": [
+   "EUV量產元年突破",
+   "2019年極紫外光微影技術正式進入大規模商業化量產。"
+  ],
+  "arizona_fab_plan": [
+   "赴美亞利桑那建廠",
+   "2020年受地緣政治壓力驅使，宣佈赴美國亞利桑那州投資興建先進晶圓廠。"
+  ],
+  "pandemic_shortage_2020": [
+   "疫情晶片荒",
+   "遠距工作與車用需求同時爆發，全球晶片嚴重短缺。"
+  ],
+  "drought_crisis": [
+   "世紀大旱與限水危機",
+   "2021年上半年台灣遭逢半世紀大旱，竹科與中科面臨限水考驗。"
+  ],
+  "chips_act_subsidies": [
+   "晶片法案與全球擴廠",
+   "2022年第三季美歐日紛紛推出鉅額晶片補助法案，邀請前往當地設廠。"
+  ],
+  "inventory_correction": [
+   "供應鏈庫存大修正",
+   "2022年底至2023年初全球消費性電子需求崩盤，客戶展開歷史級庫存調整。"
+  ],
+  "japan_germany_fabs": [
+   "日歐海外合資建廠",
+   "2023至2024年間，配合客戶需求前往日本熊本與德國德勒斯登建廠。"
+  ],
+  "ai_cowos_boom": [
+   "AI與CoWoS狂潮爆發",
+   "2023年第二季生成式AI橫空出世，高階AI晶片與CoWoS先進封裝需求暴增。"
+  ],
+  "taiwan_quake_2024": [
+   "花蓮強震產線考驗",
+   "2024年第二季台灣發生規模7.2強震，竹中南科廠房緊急疏散。"
+  ],
+  "us_tariffs_2025": [
+   "美方關稅與232條款",
+   "2025年4月美國啟動半導體232條款調查，進口晶片面臨關稅壓力。"
+  ],
+  "2nm_mass_production": [
+   "2奈米GAA量產衝刺",
+   "2025年第四季2奈米GAA製程進入量產前夕，良率爬坡面臨關鍵決戰。"
+  ],
+  "spec_high_na_euv": [
+   "高數值孔徑EUV導入",
+   "次世代High-NA EUV微影設備成熟，是否斥巨資引進以維持微縮優勢。"
+  ],
+  "spec_backside_power": [
+   "背面供電技術突破",
+   "BSPDN背面電網與奈米片架構結合，成為功耗與效能的新戰場。"
+  ],
+  "spec_china_mature_war": [
+   "成熟製程價格戰衝擊",
+   "競爭對手在成熟製程展開大規模擴產與流血殺價競爭。"
+  ],
+  "spec_taiwan_strait": [
+   "台海地緣政治緊張",
+   "區域地緣政治局勢緊繃，供應鏈安全與客戶避險情緒升溫。"
+  ],
+  "spec_ai_capex_bust": [
+   "AI基礎建設修正期",
+   "雲端巨頭AI資本支出放緩，高階運算晶片與封裝需求面臨短期修正。"
+  ],
+  "spec_cpo_photonics": [
+   "矽光子與CPO封裝崛起",
+   "傳統電氣互連面臨頻寬瓶頸，共同封裝光學（CPO）與矽光子技術商業化。"
+  ],
+  "fab_contamination": [
+   "產線污染事故",
+   "化學品污染導致一批晶圓報廢。"
+  ],
+  "trust_crisis": [
+   "客戶信任危機",
+   "多家客戶抱怨交期與品質，考慮轉單。"
+  ]
+ },
+ "en": {
+  "tsmc_founded": [
+   "Foundry Pioneered",
+   "ITRI spin-off established in 1987, creating the pure-play foundry model."
+  ],
+  "intel_audit": [
+   "Intel Quality Audit",
+   "Intel dispatches inspectors to audit fab quality and yield control systems in 1988."
+  ],
+  "first_fab_prod": [
+   "Fab 2 Mass Production",
+   "First dedicated commercial wafer fab installed and initiated in Hsinchu."
+  ],
+  "rand_customer_bankruptcy": [
+   "Major Customer Bankruptcy",
+   "A long-term fabless customer faces a sudden financial crisis, putting outstanding invoices at risk."
+  ],
+  "rand_power_outage": [
+   "Science Park Power Outage",
+   "A major transmission-line failure causes an unexpected power outage, scrapping part of the wafer lot."
+  ],
+  "rand_subsidy_offer": [
+   "Local Government Subsidy Offer",
+   "A local government offers industrial land and R&D grants to stimulate the high-tech sector."
+  ],
+  "rand_tax_incentive": [
+   "R&D Tax Credit Approved",
+   "The government passes an industrial-upgrading measure that provides substantial tax credits for forward-looking corporate R&D."
+  ],
+  "dram_slump": [
+   "DRAM Market Slump",
+   "Early 1990s global memory price crash drags competitors into price wars."
+  ],
+  "rand_quality_escape": [
+   "Customer Quality Escape",
+   "A wafer batch is found to have minor defects during customer assembly, creating return and complaint risks."
+  ],
+  "tech_transfer": [
+   "Submicron Licensing",
+   "Evaluate licensing submicron process technology from foreign firms."
+  ],
+  "rand_equipment_delay": [
+   "Equipment Delivery Delay",
+   "A US equipment maker faces capacity constraints and delays a lithography-tool delivery by six months."
+  ],
+  "rand_union_dispute": [
+   "Fab Labor Dispute",
+   "Shift engineers protest night-shift allowances and overtime policies, threatening collective action."
+  ],
+  "rand_wafer_spike": [
+   "Silicon Wafer Spot-Price Spike",
+   "Tight supply of upstream silicon wafer substrates drives spot prices sharply higher."
+  ],
+  "taiex_boom_1994": [
+   "Taiwan Stock Market Liquidity Boom",
+   "Abundant liquidity drives technology-stock valuations sharply higher, creating a favorable window for an IPO."
+  ],
+  "rand_engineer_poaching": [
+   "Key Engineers Poached",
+   "An overseas competitor offers triple salaries to lure several senior process engineers away."
+  ],
+  "rand_raise_request": [
+   "Star R&D Executive Requests a Raise",
+   "A leading R&D executive behind a major process breakthrough requests higher pay and stock options."
+  ],
+  "rand_rival_price_cut": [
+   "Rival Launches a Price War",
+   "A major competitor cuts mature-node foundry prices across the board to clear excess capacity."
+  ],
+  "umc_foundry_pivot": [
+   "Rival Pivots to Foundry",
+   "Main domestic competitor announces complete transition to pure-play foundry."
+  ],
+  "rand_double_booking": [
+   "Phantom Orders from Double Booking",
+   "Customers panic over shortages and place duplicate orders, making market demand appear to surge."
+  ],
+  "capacity_expansion": [
+   "Fab 3 Expansion",
+   "Surging market demand in 1996 leads to severe capacity shortages."
+  ],
+  "asian_financial_crisis": [
+   "Asian Financial Crisis",
+   "1997 regional financial crisis causes severe capital and FX volatility."
+  ],
+  "rand_chemical_shortage": [
+   "Specialty Chemical Shortage",
+   "An accident at a supplier disrupts global high-purity gases and photoresist supplies."
+  ],
+  "foundry_price_war_1998": [
+   "Foundry Price War",
+   "Competitors aggressively convert to pure-play foundry operations and expand capacity to win orders with low prices."
+  ],
+  "0.25um_node": [
+   "0.25µm Mass Production",
+   "Scaling logic processes to 0.25µm node presents severe scaling hurdles."
+  ],
+  "921_earthquake": [
+   "921 Earthquake Impact",
+   "1999 M7.3 earthquake strikes Taiwan, causing Hsinchu blackouts."
+  ],
+  "rand_patent_lawsuit": [
+   "Cross-Border Patent Litigation",
+   "A foreign competitor files a patent-infringement claim and seeks an injunction against some products."
+  ],
+  "umc_five_in_one": [
+   "Rival 5-in-1 Merger",
+   "Main competitor consolidates into a massive merged enterprise."
+  ],
+  "dotcom_boom_2000": [
+   "Dot-com Boom Peaks",
+   "Demand for internet and communications chips surges, pushing foundry capacity into shortage."
+  ],
+  "dotcom_bust": [
+   "Dot-Com Bubble Bust",
+   "2001 tech bubble bursts, causing semiconductor demand collapse."
+  ],
+  "copper_lowk": [
+   "Copper & Low-K Shift",
+   "Industry paradigm shifts from aluminum to copper interconnects and low-k."
+  ],
+  "sars_outbreak": [
+   "SARS Epidemic Crisis",
+   "2003 spring SARS outbreak tests supply chain and fab biosecurity."
+  ],
+  "immersion_litho": [
+   "Immersion Litho Gamble",
+   "Dry litho hits physics limits; immersion lithography becomes a high-stakes bet."
+  ],
+  "founder_retirement": [
+   "Founder Steps Down",
+   "Founder steps down as CEO, handing over to co-CEOs."
+  ],
+  "65nm_competition": [
+   "65nm Production Battle",
+   "65nm enters fierce mass production with extreme client yield demands."
+  ],
+  "global_financial_crisis": [
+   "Global Financial Crisis",
+   "2008 Lehman collapse freezes semiconductor orders worldwide."
+  ],
+  "founder_returns": [
+   "Founder Returns as CEO",
+   "Facing industry shifts, founder returns to frontlines as CEO."
+  ],
+  "40nm_ramp": [
+   "40nm Yield Pain",
+   "Initial yield ramp for 40nm process faces severe roadblocks."
+  ],
+  "rand_green_mandate": [
+   "New Environmental Rules and Carbon Fees",
+   "Regulators introduce carbon fees and stricter waste rules, forcing fabs to consider environmental upgrades."
+  ],
+  "28nm_battle": [
+   "28nm Gate Battle",
+   "28nm generation arrives; choice between Gate-Last and Gate-First."
+  ],
+  "tohoku_quake": [
+   "Tōhoku Quake Supply Shock",
+   "2011 Japan earthquake threatens key chemical and silicon wafer supply."
+  ],
+  "euv_consortium": [
+   "EUV Consortium Investment",
+   "Massive EUV R&D costs prompt decision to join equipment vendor consortium."
+  ],
+  "finfet_transition": [
+   "FinFET Transition",
+   "Planar transistors hit limits; 16/14nm shifts entirely to FinFET."
+  ],
+  "apple_a8_order": [
+   "Flagship Monopoly Order",
+   "Critical battle to secure exclusive foundry supply for flagship APs."
+  ],
+  "info_packaging": [
+   "InFO Packaging Breakthrough",
+   "Launching InFO wafer-level packaging to meet mobile thinning demands."
+  ],
+  "7nm_race": [
+   "7nm Deathmatch",
+   "7nm enters decisive battle; early EUV adoption is the pivot."
+  ],
+  "umc_sub12_decision": [
+   "Review of Advanced-Node Investment",
+   "The new management team reviews returns and considers stopping R&D on advanced processes below 12 nm."
+  ],
+  "gf_drop_7nm": [
+   "Rival Drops 7nm",
+   "GlobalFoundries indefinitely pauses 7nm FinFET process development."
+  ],
+  "gf_7nm_decision": [
+   "The 7 nm Decision",
+   "The cost of 7 nm R&D and fab construction is enormous. The board must decide whether to continue pursuing leading-edge technology."
+  ],
+  "cryptomining_bust": [
+   "Crypto Mining Crash",
+   "2018 crypto bubble bursts; high-end GPU and mining IC orders freeze."
+  ],
+  "huawei_export_ban": [
+   "Geopolitical Export Ban",
+   "US imposes strict export controls on key clients amid trade tensions."
+  ],
+  "euv_mass_production": [
+   "EUV Mass Production Year",
+   "EUV lithography officially enters large-scale commercial volume production."
+  ],
+  "arizona_fab_plan": [
+   "Arizona Fab Investment",
+   "Geopolitical pressures prompt decision to build advanced fab in Arizona."
+  ],
+  "pandemic_shortage_2020": [
+   "Pandemic Chip Shortage",
+   "Remote-work and automotive demand surge simultaneously, creating a severe global semiconductor shortage."
+  ],
+  "drought_crisis": [
+   "Historic Drought & Water Crisis",
+   "Taiwan faces severe drought; science parks face strict industrial water rationing."
+  ],
+  "chips_act_subsidies": [
+   "CHIPS Act & Global Fabs",
+   "US, EU, and Japan launch massive subsidy acts inviting local foundry builds."
+  ],
+  "inventory_correction": [
+   "Inventory Correction",
+   "Consumer electronics demand collapses; clients launch massive inventory correction."
+  ],
+  "japan_germany_fabs": [
+   "Japan & Germany JV Fabs",
+   "Building overseas joint-venture fabs in Kumamoto and Dresden (2023-2024)."
+  ],
+  "ai_cowos_boom": [
+   "AI & CoWoS Boom",
+   "Generative AI explosion drives extreme shortages in advanced CoWoS packaging."
+  ],
+  "taiwan_quake_2024": [
+   "Hualien Quake Resilience",
+   "M7.2 earthquake hits Taiwan in Q2 2024, forcing fab evacuations."
+  ],
+  "us_tariffs_2025": [
+   "US Tariffs & Section 232",
+   "In April 2025 the US opens a Section 232 probe into chip imports."
+  ],
+  "2nm_mass_production": [
+   "2nm GAA Ramp",
+   "2nm GAA nanosheet process approaches volume production yield battle."
+  ],
+  "spec_high_na_euv": [
+   "High-NA EUV Adoption",
+   "Next-gen High-NA EUV tools mature; decide whether to acquire them."
+  ],
+  "spec_backside_power": [
+   "Backside Power Breakthrough",
+   "BSPDN backside power network combines with nanosheets for new gains."
+  ],
+  "spec_china_mature_war": [
+   "Mature Node Price War",
+   "Rivals launch massive expansion and brutal price cuts in mature nodes."
+  ],
+  "spec_taiwan_strait": [
+   "Taiwan Strait Tension",
+   "Regional geopolitical tensions spike client anxiety over supply security."
+  ],
+  "spec_ai_capex_bust": [
+   "AI Infrastructure Correction",
+   "Cloud giants slow AI CapEx; advanced compute and packaging face correction."
+  ],
+  "spec_cpo_photonics": [
+   "Silicon Photonics & CPO",
+   "Electrical interconnect bottlenecks drive commercial CPO and photonics."
+  ],
+  "fab_contamination": [
+   "Fab Contamination Incident",
+   "Chemical contamination causes a batch of wafers to be scrapped."
+  ],
+  "trust_crisis": [
+   "Customer Trust Crisis",
+   "Several customers complain about delivery schedules and quality, and consider moving their orders."
+  ]
+ }
+}
