@@ -41,7 +41,8 @@ def fab_equiv(eng: "SemiconductorEngine", node: str) -> float:
 def node_demand(eng: "SemiconductorEngine", node: str) -> float:
     m, n = eng.market_cfg, eng.tech_tree[node]
     now = eng.year + (eng.quarter - 1) / 4
-    peak = m["peak_fab_equiv"] * m["growth_per_year"] ** (n.year - eng.cfg["start_year"])
+    # the size of a node's market is its historical era's (R-030: a moved node keeps its size, only its timing moves)
+    peak = m["peak_fab_equiv"] * m["growth_per_year"] ** (eng._node_year0[node] - eng.cfg["start_year"])
     return (peak * fab_equiv(eng, node) * lifecycle(eng, now - n.year)
             * eng.market.demand_mult * eng.diff["demand_mult"])
 

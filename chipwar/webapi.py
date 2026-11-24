@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import math
 from typing import Optional
 
 from . import competitors as comp
@@ -98,7 +99,7 @@ def state(game=None) -> dict:
         status = "done" if tid in done else "available" if tid in avail else "locked"
         visible_requires = [req for req in t["requires"] if req in reveal]
         item = {"id": tid, "name": t.get("name_en", tid) if g.lang == "en" else t["name_zh"], "name_en": t.get("name_en", tid), "kind": t["kind"],
-                 "year": t["year"], "requires": visible_requires, "status": status,
+                 "year": math.floor(t["year"]), "requires": visible_requires, "status": status,
                  "effect": t.get("effect", {}), "desc": t.get("desc_en", t.get("desc_zh", "")) if g.lang == "en" else t.get("desc_zh", ""),
                  "cost": _r(g.tech_cost(tid), 1) if status == "available" else None,
                  "progress": _r(co.rd_progress.get(tid, 0.0), 1)}
