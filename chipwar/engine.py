@@ -58,6 +58,12 @@ class SemiconductorEngine:
         cdef = self.companies[company]
         self.clients: List[dict] = load_json("clients.json")
         self.lang = lang
+        # R-030: process-node and tech years move first (the node-bound events and the tsmc rival follow them)
+        self._node_year0: Dict[str, int] = {n: d.year for n, d in self.tech_tree.items()}
+        self._tech_year0: Dict[str, int] = {tid: t["year"] for tid, t in self.techs.techs.items()}
+        self.world = scenario.with_nodes(self.world, self._node_year0, self._tech_year0, self.techs.anchor,
+                                         cdef["start_year"], self.cfg["start_year"], self.cfg["end_year"])
+        scenario.apply_node_years(self.world, self.tech_tree, self._node_year0, self.techs.techs, self._tech_year0)
         raw_events = load_json("events.json")
         # titles/texts keep their {date} tokens here; event_defs is the version with this game's dates filled in
         self._event_base: List[dict] = i18n.localize(raw_events, i18n.load(lang))
@@ -152,8 +158,12 @@ class SemiconductorEngine:
         return (self.year - self.cfg["start_year"]) * 4 + self.quarter - 1
 
     def set_world(self, world: "scenario.WorldSpec") -> None:
-        """Adopt a saved world (save.from_dict): the events follow its moved dates."""
+        """Adopt a saved world (save.from_dict): node and tech years and the events follow its moved dates."""
         self.world = world
+        scenario.apply_node_years(world, self.tech_tree, self._node_year0, self.techs.techs, self._tech_year0)
+        for r in self.rivals:
+            if r.id == "tsmc" and self.company != "tsmc":       # the tsmc rival runs on the engine's node years
+                r.timeline = {n: d.year for n, d in self.tech_tree.items()}
         self.event_defs = scenario.apply_events(self._event_base, world, self.lang, self.cfg["start_year"])
 
     @property
@@ -188,7 +198,7 @@ class SemiconductorEngine:
         """R&D cost of a tech now. Researching ahead of history costs more; following later is cheaper."""
         c = self.cfg
         base = self.techs.base_cost(tid, c)
-        tyear = self.techs.techs[tid]["year"]
+        tyear = self.techs.techs[tid]["year"]          # R-030: the moved year (owner 2026-11-24), so a later node costs more to reach early
         base *= tr.rd_cost_mult(self, tyear)
         base *= ex.tech_cost_mult(self, tid)        # T10 cost-cutter domain manager (1.0 when disabled)
         years = tyear - self.year

@@ -8,7 +8,7 @@
 - 專案: chipwar2026
 - 級別: A 程式類
 - 最後更新: 2026-11-24
-- 目前狀態: R-001～R-026、R-028 程式已實作（#74、#75、#77、#82 已合併），均為 review，待驗證者簽核後才能改 done；R-027 進行中；R-029（beta 前處理真實公司與人名、確認法律風險）進行中，目前在法務確認，資料修正排在最後；R-030（史實偏移模式，從 R-022 拆出；步驟 1 管線、步驟 2 事件時間軸已實作、進行中）與 R-031（全架空，從 R-030 拆出）已登記為 todo，五人小組評估見 PR-016、PR-017；PR-016 已全部裁示（事件先後清單已確認）、PR-017 已回覆虛構公司規則、其餘待擁有者裁示。驗證者：擁有者（清單見 docs/handoff/OWNER_VERIFICATION_CHECKLIST.md）
+- 目前狀態: R-001～R-026、R-028 程式已實作（#74、#75、#77、#82 已合併），均為 review，待驗證者簽核後才能改 done；R-027 進行中；R-029（beta 前處理真實公司與人名、確認法律風險）進行中，目前在法務確認，資料修正排在最後；R-030（史實偏移模式，從 R-022 拆出；步驟 1 管線、步驟 2 事件時間軸、步驟 3a 節點軸已實作、進行中）與 R-031（全架空，從 R-030 拆出）已登記為 todo，五人小組評估見 PR-016、PR-017；PR-016 已全部裁示（事件先後清單已確認）、PR-017 已回覆虛構公司規則、其餘待擁有者裁示。驗證者：擁有者（清單見 docs/handoff/OWNER_VERIFICATION_CHECKLIST.md）
 
 ## 下一步
 
@@ -573,24 +573,24 @@
 - 驗收:
   - [x] 偏移「無」：既有測試全過，T20 200 局與 main 逐位元相同（步驟 1；之後每個步驟都要重驗） ｜ 證據: 自動測試｜87b92bc:既有 445 項＋tests/test_scenario.py（27 項）全數通過；本機 `tools/t20_compare.py --base-ref origin/main`：PASS 200/200，差異 0｜2026-11-24
   - [x] 同 seed、同程度的 `WorldSpec` 相同，存檔讀回後相同；不同 seed 至少一筆事件年季不同 ｜ 證據: 自動測試｜5f58242:tests/test_scenario.py::test_same_seed_and_level_give_the_same_spec_and_other_seeds_differ、5f58242:tests/test_scenario.py::test_save_carries_the_world_and_loads_it_back_whole、5f58242:tests/test_event_axis.py::test_same_seed_and_level_give_the_same_dates_and_other_seeds_differ、5f58242:tests/test_event_axis.py::test_a_saved_game_keeps_its_dates_and_does_not_recompute_them（目前只有事件軸；之後每加一軸要補同樣的測試）｜2026-11-24
-  - [ ] 偏移量不超過各級上限，且在 1000 個 seed 上正負兩側都出現 ｜ 證據: 事件軸已有測試（5f58242:tests/test_event_axis.py::test_draws_cover_both_directions_and_stay_inside_the_level、test_schedule_obeys_every_rule：8 家公司×3 級×60 個 seed 偏移都在上限內）；對手與節點、人物、經濟各軸尚未做，做完才能勾
-  - [x] 相依事件順序保持；開局事件不動；時點在遊戲年限內且不早於公司起始年 ｜ 證據: 自動測試｜5f58242:tests/test_event_axis.py::test_schedule_obeys_every_rule（8 家公司×小／中／大×60 個 seed：10 組先後約束成立、開局事件與節點綁定事件不動、時點在公司起始年～2030 內）、test_the_opening_event_does_not_move、test_events_before_the_company_starts_are_history_and_not_scheduled（節點綁定事件目前固定不動，步驟 3 讓節點偏移後要重驗）｜2026-11-24
+  - [ ] 偏移量不超過各級上限，且在 1000 個 seed 上正負兩側都出現 ｜ 證據: 事件軸已有測試（5f58242:tests/test_event_axis.py::test_draws_cover_both_directions_and_stay_inside_the_level、test_schedule_obeys_every_rule：8 家公司×3 級×60 個 seed 偏移都在上限內）；節點軸（3a）已有測試（8de001d:tests/test_node_axis.py::test_nodes_stay_in_order_apart_inside_the_level_and_the_game：8 家公司×3 級×50 個 seed 偏移在上限內、節點先後與最小間隔成立；test_node_shifts_cover_both_directions_and_have_no_drift：正負兩側都出現且平均不漂移）；對手時程、人物、經濟各軸尚未做，做完才能勾
+  - [x] 相依事件順序保持；開局事件不動；時點在遊戲年限內且不早於公司起始年 ｜ 證據: 自動測試｜5f58242:tests/test_event_axis.py::test_schedule_obeys_every_rule（8 家公司×小／中／大×60 個 seed：10 組先後約束成立、開局事件與節點綁定事件不動、時點在公司起始年～2030 內）、test_the_opening_event_does_not_move、test_events_before_the_company_starts_are_history_and_not_scheduled；節點綁定事件在步驟 3a 起跟著節點偏移，8de001d:tests/test_node_axis.py::test_node_bound_events_move_with_their_nodes_and_keep_every_rule、test_the_7nm_events_share_the_7nm_shift、test_bound_events_that_would_clash_are_kept_apart_and_in_order、test_a_node_bound_event_keeps_its_place_at_the_company_start_quarter（對手時程在 3b 接上後要再重驗）｜2026-11-24
   - [x] 沒有固定日期事件因碰撞而永遠不發生 ｜ 證據: 自動測試｜5f58242:tests/test_event_axis.py::test_every_scheduled_event_fires_once_at_its_moved_quarter（台積電、聯電、中芯×中／大×3 個 seed，逐季呼叫 `roll_event`：每個排程事件剛好在存檔裡的那一季觸發一次）、test_schedule_obeys_every_rule（同一季沒有兩個固定日期事件、順延不超過上限、後備路徑 0 次）｜2026-11-24
   - [ ] 偏移不為「無」時，事件標題與內文、目錄里程碑裡的固定日期都顯示偏移後的日期，沒有原始年份；日期代號標題（如「921」）改為以偏移後年季組成的名稱（lint 掃描年份數字與日期代號；目錄里程碑已由擁有者 2026-11-24 確認納入） ｜ 證據: 事件部分已做（5f58242:tests/test_event_axis.py::test_moved_events_show_the_moved_date_and_no_other_year、test_the_921_title_is_named_after_the_moved_year_and_quarter、test_shipped_event_dates_and_links_pass_the_lint；偏移「無」逐字相同：test_offset_none_reads_exactly_as_before_and_keeps_every_date）；目錄里程碑尚未做，做完才能勾
-  - [x] 事件先後關係清單（10 組先後約束、10 筆節點綁定）進資料檔並有測試；沒列入的事件視為獨立。清單已由擁有者 2026-11-24 確認採用 ｜ 證據: 自動測試｜5f58242:chipwar/data/event_links.json＋tests/test_event_axis.py::test_shipped_event_dates_and_links_pass_the_lint、test_the_lint_catches_broken_dates_and_links、test_schedule_obeys_every_rule（先後約束已生效；節點綁定目前只讓事件不動，要等步驟 3 才跟著節點偏移）｜2026-11-24
+  - [x] 事件先後關係清單（10 組先後約束、10 筆節點綁定）進資料檔並有測試；沒列入的事件視為獨立。清單已由擁有者 2026-11-24 確認採用 ｜ 證據: 自動測試｜5f58242:chipwar/data/event_links.json＋tests/test_event_axis.py::test_shipped_event_dates_and_links_pass_the_lint、test_the_lint_catches_broken_dates_and_links、test_schedule_obeys_every_rule（先後約束已生效；節點綁定事件在步驟 3a 起跟著節點偏移；`gf_drop_7nm`、`gf_7nm_decision` 與格芯 7nm 時程同步留到 3b）｜2026-11-24
   - [ ] 匯率偏移為逐月獨立雜訊（振幅＝歷史月波動 σ×係數，累積偏離夾在上限內）；偏移「無」或 `fx.enabled=false` 時不套用；重做歷史危機回測（1987–92、1997–98、2008 Q4）與 #88 匯率平衡關卡後通過 ｜ 證據: 無
   - [x] `WorldSpec` 生成不改變 `eng.rng` 狀態 ｜ 證據: 自動測試｜87b92bc:tests/test_scenario.py::test_the_level_never_touches_the_engine_rng（四個級別開局與逐季亂數狀態皆與基準相同）｜2026-11-24
   - [ ] 新局可選模式與偏移程度，選定後鎖定、存讀檔一致；手機 390px 不溢出、中英文都完整 ｜ 證據: 無
-  - [ ] 機器人 200 局×各程度不當機不卡季；偏移「中」下台積電 50 局失敗率 5～15%、其餘公司與「無」相差 ±10pp、擺爛機器人仍失敗（跨多組 seed） ｜ 證據: 無
+  - [ ] 機器人 200 局×各程度不當機不卡季；偏移「中」下台積電 50 局失敗率 5～15%、其餘公司與「無」相差 ±10pp、擺爛機器人仍失敗（跨多組 seed） ｜ 證據: 尚未達標。3a 實測（競爭型機器人，seed 1～50）：偏移「無」失敗 4/50；偏移「中」節點軸＋事件軸 21/50（42%，關卡 5～15%）；只開節點軸小 17/50、中 18/50、大 19/50；只開事件軸「中」14/50（主因 `intel_audit` 提早到 1987 年，見 HISTORY_MODE_FX §4.1a 步驟 3a 紀錄）；擺爛機器人在「無」與「中」都 50/50 失敗。擁有者 2026-11-24 裁示研發成本跟著偏移後年份、開局事件先不處理，平衡等對手、人物、經濟軸接上後整體調；之後要重量
 - 驗證方式: 自動測試、固定種子模擬、瀏覽器量測、擁有者人工確認
 - 驗證者: 無
 - 驗證日期: 無
 - Issue: 無
-- PR: #107、#109
+- PR: #107、#109、#110
 - 階段編號: PR-010（規格 §4、§4.1a）
 - 評估報告: docs/design/decisions/PR-016-history-mode-and-offset.md（2026-11-23 五人小組提案；2026-11-24 擁有者裁示全部 7 題；事件先後清單已確認採用，見附錄第二版）
 - 原因: 擁有者 2026-11-23 裁示從 R-022 拆出，並要求先做五人小組評估再登記
-- 變更紀錄: 2026-11-23 Claude 登記；驗收條件為 PR-016 提案內容，取代 R-022 原第 4～6 項，待擁有者確認；狀態 todo 不代表已開工；2026-11-24 擁有者裁示：全架空另開 R-031、固定日期文字依偏移日期顯示、真實日期事件一樣偏移、小／大幅度由 Claude 先訂、事件先後清單由 Claude 提出擁有者確認、匯率用逐月雜訊；驗收新增相依清單與匯率雜訊兩條，日期條改寫（Claude 依裁示改寫，待擁有者確認措辭）；2026-11-24 擁有者回覆「ABC都同意採用」，清單確認（Claude 理解為照建議：A 類 7 組、B 類 3 組、C 類 10 筆），並確認第 2 題與目錄里程碑；2026-11-24 擁有者同意開工，Claude 完成步驟 1（`scenario.py`、`new_game(offset=)`、存檔 v9；尚不偏移任何東西），狀態改 in_progress，其餘驗收未勾選；2026-11-24 步驟 2：事件時間軸（偏移不為「無」時固定日期事件與年份窗口事件前後移動，撞季順延、10 組先後約束、開局事件與節點綁定事件不動；事件文字的日期改為 `{date}` 佔位符，偏移「無」逐字還原；目錄里程碑、對手與節點、人物、經濟、新局畫面尚未做），勾選 4 項
+- 變更紀錄: 2026-11-23 Claude 登記；驗收條件為 PR-016 提案內容，取代 R-022 原第 4～6 項，待擁有者確認；狀態 todo 不代表已開工；2026-11-24 擁有者裁示：全架空另開 R-031、固定日期文字依偏移日期顯示、真實日期事件一樣偏移、小／大幅度由 Claude 先訂、事件先後清單由 Claude 提出擁有者確認、匯率用逐月雜訊；驗收新增相依清單與匯率雜訊兩條，日期條改寫（Claude 依裁示改寫，待擁有者確認措辭）；2026-11-24 擁有者回覆「ABC都同意採用」，清單確認（Claude 理解為照建議：A 類 7 組、B 類 3 組、C 類 10 筆），並確認第 2 題與目錄里程碑；2026-11-24 擁有者同意開工，Claude 完成步驟 1（`scenario.py`、`new_game(offset=)`、存檔 v9；尚不偏移任何東西），狀態改 in_progress，其餘驗收未勾選；2026-11-24 步驟 2：事件時間軸（偏移不為「無」時固定日期事件與年份窗口事件前後移動，撞季順延、10 組先後約束、開局事件與節點綁定事件不動；事件文字的日期改為 `{date}` 佔位符，偏移「無」逐字還原；目錄里程碑、對手與節點、人物、經濟、新局畫面尚未做），勾選 4 項；2026-11-24 步驟 3a（節點軸）實作；擁有者裁示：研發成本跟著偏移後年份、`euv_mass_production` 偏移量取兩節點平均、開局事件（`intel_audit`）造成的失敗率先不處理，平衡等其餘軸接上後整體調；目前偏移「中」機器人失敗率 42%，高於關卡 5～15%
 
 ### R-031｜全架空世界模式
 - 狀態: todo

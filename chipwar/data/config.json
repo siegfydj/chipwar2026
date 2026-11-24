@@ -404,10 +404,11 @@
     ]
   },
   "history_offset": {
-    "_comment": "R-030 history-mode offset levels (docs/design/HISTORY_MODE_FX.md 4.1a, decisions/PR-016). time_quarters = largest shift of any dated item (events, rival entry, tech nodes, tenure); value_pct = largest relative swing of values (market, FX, ability). 'mid' (+-1 year, +-10%) was set by the owner 2026-11-23; 'small' and 'big' by Claude under the owner's delegation 2026-11-24. Initial values, to be balanced. 'none' keeps the game bit-identical to the unshifted history. Step 1 only records the level; nothing is shifted yet.",
+    "_comment": "R-030 history-mode offset levels (docs/design/HISTORY_MODE_FX.md 4.1a, decisions/PR-016). time_quarters = largest shift of any dated item (events, rival entry, tech nodes, tenure); value_pct = largest relative swing of values (market, FX, ability). 'mid' (+-1 year, +-10%) was set by the owner 2026-11-23; 'small' and 'big' by Claude under the owner's delegation 2026-11-24. Initial values, to be balanced. 'none' keeps the game bit-identical to the unshifted history. node_min_gap_quarters: shifted process nodes stay at least this many quarters apart and in the same order (R-030 step 3, Claude initial value).",
     "none": {"time_quarters": 0, "value_pct": 0.0},
     "small": {"time_quarters": 2, "value_pct": 0.05},
     "mid": {"time_quarters": 4, "value_pct": 0.10},
-    "big": {"time_quarters": 8, "value_pct": 0.20}
+    "big": {"time_quarters": 8, "value_pct": 0.20},
+    "node_min_gap_quarters": 2
   }
 }
