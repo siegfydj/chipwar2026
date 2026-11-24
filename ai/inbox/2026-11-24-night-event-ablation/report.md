@@ -37,7 +37,7 @@
 bash ai/inbox/2026-11-24-night-event-ablation/run.sh
 ```
 
-`run.sh` 先執行原要求的 pytest，之後三家公司依序各跑 `tools/night_event_ablation.py run ... --offset mid --company <company> --seeds 1-100 --workers 0`，再產生原生 `summary_*.md` 及完整 `report.md`。原始資料一律置於本任務路徑 `files/`；報告生成程式在完整性檢查失敗時拒絕輸出，避免把部分執行誤報為完成。
+`run.sh` 先執行原要求的 pytest，之後三家公司依序各跑 `tools/night_event_ablation.py run ... --offset mid --company <company> --seeds 1-100 --workers 0`，再產生原生 `summary_*.md` 及獨立的實測 `report_generated.md`，不覆寫本份部分完成回報。原始資料一律置於本任務路徑 `files/`；報告生成程式在完整性檢查失敗時拒絕輸出，避免把部分執行誤報為完成。
 
 **統計說明**：實測報告將依相對 `__none__` 的失敗率增加百分點降序排列；≥10 pp 是標記門檻。n=100 時單一失敗率標準誤約 5 pp，10 pp 約兩個標準誤。此處沒有據此推定任何事件通過門檻。
 
