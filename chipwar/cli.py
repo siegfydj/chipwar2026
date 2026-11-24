@@ -84,6 +84,8 @@ def main():
     ap.add_argument("--lang", default="zh", help="event text language: zh (default) or en")
     ap.add_argument("--load", metavar="FILE", help="continue a saved game")
     ap.add_argument("--difficulty", default="normal", choices=["easy", "normal", "hard"])
+    ap.add_argument("--offset", default="none", choices=["none", "small", "mid", "big"],
+                    help="history offset level (R-030; step 1 only records it)")
     ap.add_argument("--company", default=None,
                     help="tsmc, umc, chartered, samsung, globalfoundries, smic, intel_foundry, startup")
     a = ap.parse_args()
@@ -98,7 +100,7 @@ def main():
         pick = ask("編號（Enter = 台積電）：")
         company = cs[int(pick) - 1]["id"] if pick.isdigit() and 0 < int(pick) <= len(cs) else "tsmc"
     g = save.load_game(a.load) if a.load else SemiconductorEngine(seed=a.seed, lang=a.lang, difficulty=a.difficulty,
-                                                                  company=company)
+                                                                  company=company, offset=a.offset)
     while not g.game_over:
         if g.pending_event:
             handle_event(g)

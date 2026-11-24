@@ -149,6 +149,7 @@ def state(game=None) -> dict:
         "battle": {"won": g.battle["won"], "lost": g.battle["lost"],
                    "lost_total": sum(g.battle["lost"].values())},
         "difficulty": g.difficulty,
+        "world": {"mode": g.world.mode, "offset": g.world.offset},   # R-030; locked for the whole game
         "best_index": g.node_order.index(best),
         "offers": [{"index": i, "client": o.client_name, "node": o.tech_node, "wafers": o.wafers_per_quarter,
                     "price": o.price_per_wafer, "quarters": o.quarters_left,
@@ -371,10 +372,11 @@ def companies() -> str:
     return json.dumps(_lj("companies.json"), ensure_ascii=False)
 
 
-def new_game(seed=None, lang="zh", difficulty="normal", company="tsmc") -> str:
+def new_game(seed=None, lang="zh", difficulty="normal", company="tsmc", offset="none") -> str:
     global G, LAST_REPORT, LAST_MEETING
     G = SemiconductorEngine(seed=None if seed in (None, "") else int(seed), lang=lang,
-                            difficulty=difficulty or "normal", company=company or "tsmc")
+                            difficulty=difficulty or "normal", company=company or "tsmc",
+                            offset=offset or "none")
     LAST_REPORT = None
     LAST_MEETING = None
     return _wrap(lambda: None, action="new_game")
