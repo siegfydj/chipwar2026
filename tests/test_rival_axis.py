@@ -1,0 +1,251 @@
+"""R-030 step 3b: the rivals axis (rival timelines, entry and exit move with the offset; GF events follow GF)."""
+import dataclasses
+import statistics
+
+import pytest
+
+from chipwar import competitors as comp, scenario, techtree as tt
+from chipwar.engine import SemiconductorEngine, load_json
+from chipwar.finance import ActionError
+from chipwar.save import from_dict, to_dict
+
+CFG = load_json("config.json")
+BASE, END = CFG["start_year"], CFG["end_year"]
+LEVEL = CFG["history_offset"]
+LIMIT = {"small": 2, "mid": 4, "big": 8}
+EXTRA = LEVEL["rival_extra_quarters"]
+STAY = LEVEL["rival_min_presence_quarters"]
+NODES = {n["name"]: n["year"] for n in sorted(load_json("tech_nodes.json"), key=lambda d: d["year"])}
+TECHS = load_json("tech_tree.json")
+TECH_YEARS = {t["id"]: t["year"] for t in TECHS}
+ANCHOR = tt.TechTree(TECHS, list(NODES), {n: 1.0 for n in NODES}).anchor
+COMPANIES = load_json("companies.json")
+COMP = load_json("competitors.json")
+
+
+def _world(seed, level, start=BASE):
+    w = scenario.make_world(seed, level)
+    w = dataclasses.replace(w, axes={"nodes": scenario.make_node_axis(w, NODES, TECH_YEARS, ANCHOR, start, BASE, END)})
+    return scenario.with_rivals(w, COMP["rivals"], start, BASE, END)
+
+
+def _applied(world, start=BASE):
+    rivals = comp.load_rivals(COMP)
+    rival0 = {r.id: {"enter_year": r.enter_year, "exit_year": r.exit_year, "timeline": dict(r.timeline)} for r in rivals}
+    scenario.apply_rival_years(world, rivals, rival0, start, BASE, END)
+    return rivals, rival0
+
+
+# --- Rival.active ------------------------------------------------------------------------------------------------------
+
+def test_active_with_whole_years_is_the_old_rule_for_every_quarter():
+    for enter, exit_ in [(1990, 9999), (1989, 2009), (2005, 2005)]:
+        r = comp.Rival(id="x", name="x", enter_year=enter, strength=1, timeline={}, exit_year=exit_)
+        for year in range(1985, 2032):
+            for q in range(1, 5):
+                assert r.active(year + (q - 1) / 4) == (enter <= year <= exit_), (enter, exit_, year, q)
+
+
+def test_active_follows_a_moved_entry_and_exit_by_the_quarter():
+    r = comp.Rival(id="x", name="x", enter_year=1990.5, strength=1, timeline={}, exit_year=2009.25)
+    assert not r.active(1990.25) and r.active(1990.5)               # enters in 1990 Q3
+    assert r.active(2010.0) and not r.active(2010.25)               # 2009.25 + a year: the last quarter is 2010 Q1
+
+
+# --- the draw ----------------------------------------------------------------------------------------------------------
+
+@pytest.mark.parametrize("level", ["small", "mid", "big"])
+@pytest.mark.parametrize("company", [c["id"] for c in COMPANIES])
+def test_rivals_stay_inside_the_level_and_the_game(company, level):
+    start = next(c["start_year"] for c in COMPANIES if c["id"] == company)
+    T = LIMIT[level]
+    for seed in range(30):
+        w = _world(seed, level, start)
+        ax = w.axes["rivals"]
+        assert all(abs(v) <= EXTRA[level] for v in ax["offset"].values())
+        assert all(abs(v) <= T for v in ax["enter"].values()) and all(abs(v) <= T for v in ax["exit"].values())
+        rivals, rival0 = _applied(w, start)
+        for r in rivals:
+            o = rival0[r.id]
+            if o["enter_year"] <= start:                             # already in the market: not moved
+                assert r.enter_year == o["enter_year"] and r.id not in ax["enter"]
+            else:
+                assert abs(r.enter_year - o["enter_year"]) * 4 <= T and (r.enter_year - start) * 4 >= 1
+            if o["exit_year"] != 9999:
+                assert abs(r.exit_year - o["exit_year"]) * 4 <= T
+                if o["exit_year"] + 1 > start + 0.25 and r.id in ax["exit"]:
+                    assert (r.exit_year + 1 - r.enter_year) * 4 >= STAY
+            prev = None
+            for name, year in o["timeline"].items():
+                new = r.timeline[name]
+                if year <= start:
+                    assert new == year                               # reached before the company starts: history
+                else:
+                    assert abs(new - year) * 4 <= T                  # shared shift + its own, never past the level
+                    assert (new - start) * 4 >= 1 and new <= END + 0.75
+                if prev is not None:
+                    assert new >= prev                               # a rival never reaches a node before its last one
+                prev = new
+
+
+def test_the_draw_covers_both_directions_and_has_no_drift():
+    offs, enters = [], []
+    for seed in range(400):
+        ax = _world(seed, "mid")
+        offs += [ax.axes["rivals"]["offset"].get(r["id"], 0) for r in COMP["rivals"]]
+        enters += [ax.axes["rivals"]["enter"].get(r["id"], 0) for r in COMP["rivals"] if r["enter_year"] > BASE]
+    for xs, bound in ((offs, EXTRA["mid"]), (enters, LIMIT["mid"])):
+        assert min(xs) == -bound and max(xs) == bound
+        assert abs(statistics.mean(xs)) < 0.15
+
+
+def test_same_seed_same_rivals_other_seeds_differ_and_none_moves_nothing():
+    a, b, c = _world(5, "mid"), _world(5, "mid"), _world(6, "mid")
+    assert a.axes["rivals"] == b.axes["rivals"] != c.axes["rivals"]
+    none = SemiconductorEngine(seed=5)
+    assert "rivals" not in none.world.axes
+    for r in none.rivals:
+        if r.id == "tsmc":
+            continue
+        row = next(x for x in COMP["rivals"] if x["id"] == r.id)
+        assert (r.enter_year, r.timeline) == (row["enter_year"], row["timeline"]) and type(r.enter_year) is int
+        assert r.exit_year == row.get("exit_year", 9999)
+
+
+def test_one_rival_does_not_change_when_another_one_is_added_or_removed():
+    full = scenario.make_rival_axis(scenario.make_world(7, "mid"), COMP["rivals"], BASE, BASE, END)
+    some = scenario.make_rival_axis(scenario.make_world(7, "mid"), COMP["rivals"][:3], BASE, BASE, END)
+    for key in ("offset", "enter", "exit"):
+        for rid, v in some[key].items():
+            assert full[key][rid] == v
+
+
+# --- the timelines -----------------------------------------------------------------------------------------------------
+
+def test_a_rival_moves_with_the_nodes_it_shares_with_the_player():
+    """Without its own shift, a rival reaches a node as long after (or before) the engine's node as before -- except
+    where the game's first quarter or its own previous node stops it."""
+    exact = stopped = 0
+    for seed in range(60):
+        w = _world(seed, "mid")
+        rivals, rival0 = _applied(w)
+        node = w.axes["nodes"]["node"]
+        for r in rivals:
+            if w.axes["rivals"]["offset"].get(r.id, 0):
+                continue
+            prev = None
+            for name, year in rival0[r.id]["timeline"].items():
+                new = r.timeline[name]
+                if name in node and year > BASE:
+                    if new - year == pytest.approx(node[name] / 4):
+                        exact += 1
+                    else:
+                        assert new == pytest.approx(BASE + 0.25) or new == prev    # clamped, never anything else
+                        stopped += 1
+                prev = new
+    assert exact > 200 and stopped < exact / 5
+
+
+def test_the_tsmc_rival_runs_on_the_engines_node_years_and_does_not_move_on_its_own():
+    g = SemiconductorEngine(seed=2, company="umc", offset="big")
+    ts = next(r for r in g.rivals if r.id == "tsmc")
+    assert ts.timeline == {n: d.year for n, d in g.tech_tree.items()} and ts.enter_year == BASE
+    assert "tsmc" not in g.world.axes["rivals"]["offset"]
+
+
+# --- the engine --------------------------------------------------------------------------------------------------------
+
+@pytest.mark.parametrize("seed", [1, 2, 3, 4])
+def test_a_rival_is_in_the_market_exactly_between_its_moved_entry_and_exit(seed):
+    g = SemiconductorEngine(seed=seed, offset="big")
+    first, last = {}, {}
+    for year in range(BASE, END + 1):
+        for q in range(1, 5):
+            g.year, g.quarter = year, q
+            comp.update(g)
+            for r in g.rivals:
+                assert r.node is None or r.active(g.now)
+                if r.node is not None:
+                    first.setdefault(r.id, g.now)
+                    last[r.id] = g.now
+    for r in g.rivals:
+        if r.id in first:
+            assert first[r.id] >= r.enter_year
+            assert last[r.id] < r.exit_year + 1
+    moved = [r for r in g.rivals if r.id in g.world.axes["rivals"]["enter"]]
+    assert moved and all(first[r.id] == pytest.approx(r.enter_year, abs=0.25 + 1e-9) or first[r.id] > r.enter_year
+                         for r in moved if r.id in first)
+
+
+def test_a_saved_game_keeps_its_rivals_and_does_not_recompute_them():
+    g = SemiconductorEngine(seed=11, offset="mid")
+    before = {r.id: (r.enter_year, r.exit_year, dict(r.timeline)) for r in g.rivals}
+    h = from_dict(to_dict(g))
+    assert h.world.axes["rivals"] == g.world.axes["rivals"]
+    assert {r.id: (r.enter_year, r.exit_year, dict(r.timeline)) for r in h.rivals} == before
+
+
+def test_a_world_without_a_rivals_axis_has_only_the_shared_node_shift():
+    """No individual offset, entry or exit; the rivals still follow the nodes they share with the player."""
+    g = SemiconductorEngine(seed=11, offset="mid")
+    axes = {k: v for k, v in g.world.axes.items() if k != "rivals"}
+    g.set_world(dataclasses.replace(g.world, axes=axes))
+    node = axes["nodes"]["node"]
+    shifted = 0
+    for r in g.rivals:
+        if r.id == "tsmc":
+            continue
+        row = next(x for x in COMP["rivals"] if x["id"] == r.id)
+        assert r.enter_year == row["enter_year"] and r.exit_year == row.get("exit_year", 9999)
+        for name, year in row["timeline"].items():
+            if year <= BASE or not node.get(name):
+                continue
+            assert abs(r.timeline[name] - year) * 4 <= abs(node[name])          # at most the shared shift (or a clamp)
+            shifted += r.timeline[name] != year
+    assert shifted > 0
+
+
+@pytest.mark.parametrize("bad", [
+    [], {"offset": []}, {"offset": {"umc": 1.5}}, {"enter": {"umc": True}}, {"exit": {3: 1}}, {"extra": {}},
+])
+def test_a_malformed_rivals_axis_is_rejected_on_load(bad):
+    d = to_dict(SemiconductorEngine(seed=3, offset="mid"))
+    d = {**d, "world": {**d["world"], "axes": {**d["world"]["axes"], "rivals": bad}}}
+    with pytest.raises(ActionError):
+        from_dict(d)
+
+
+# --- the GF events -----------------------------------------------------------------------------------------------------
+
+def test_the_gf_7nm_events_are_bound_to_gf_and_the_7nm_node():
+    links = scenario.load_event_links()["node_bound"]
+    for eid in ("gf_drop_7nm", "gf_7nm_decision"):
+        assert links[eid]["rival"] == "globalfoundries" and links[eid]["nodes"] == ["7nm"]
+
+
+def test_a_bound_event_adds_its_rivals_own_shift_to_the_node_shift():
+    b = {"nodes": ["7nm"], "kind": "numeric", "rival": "globalfoundries"}
+    assert scenario.bound_delta(b, {"7nm": 3}, {"globalfoundries": -2}) == 1
+    assert scenario.bound_delta(b, {"7nm": 3}) == 3                 # no rivals axis: the node shift alone
+    assert scenario.bound_delta({"nodes": ["7nm"], "kind": "narrative"}, {"7nm": 3}, {"globalfoundries": -2}) == 3
+
+
+@pytest.mark.parametrize("level", ["small", "mid", "big"])
+def test_the_gf_events_follow_the_7nm_shift_and_gf_shift_and_stay_inside_the_level(level):
+    T, exact, n = LIMIT[level], 0, 0
+    events = {e["id"]: e["trigger"] for e in load_json("events.json") if e["id"] in ("gf_drop_7nm", "gf_7nm_decision")}
+    for seed in range(60):
+        for company in ("tsmc", "globalfoundries"):
+            g = SemiconductorEngine(seed=seed, company=company, offset=level)
+            fixed = g.world.axes["events"]["fixed"]
+            eid = "gf_7nm_decision" if company == "globalfoundries" else "gf_drop_7nm"
+            if eid not in fixed:
+                continue
+            t0 = (events[eid]["year"] - BASE) * 4 + events[eid]["quarter"] - 1
+            t1 = (fixed[eid][0] - BASE) * 4 + fixed[eid][1] - 1
+            assert abs(t1 - t0) <= T
+            want = max(-T, min(T, g.world.axes["nodes"]["node"].get("7nm", 0)
+                               + g.world.axes["rivals"]["offset"].get("globalfoundries", 0)))
+            exact += t1 - t0 == want
+            n += 1
+    assert n >= 100 and exact / n > 0.7           # the rest were pushed by a clash or by the order with 7nm_race

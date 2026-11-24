@@ -49,7 +49,7 @@ def test_engine_default_is_history_with_offset_none_and_no_shifts():
     # and no other axis yet
     for lv in scenario.LEVELS:
         axes = SemiconductorEngine(seed=3, offset=lv).world.axes
-        assert set(axes) == (set() if lv == "none" else {"events", "nodes"})
+        assert set(axes) == (set() if lv == "none" else {"events", "nodes", "rivals"})
 
 
 def test_same_seed_and_level_give_the_same_spec_and_other_seeds_differ():
@@ -110,7 +110,7 @@ def test_save_carries_the_world_and_loads_it_back_whole():
     world = dict(d["world"])
     axes = world.pop("axes")
     assert world == {"mode": "history", "offset": "big", "seed": 9, "time_quarters": 8, "value_pct": 0.2}
-    assert set(axes) == {"events", "nodes"}                  # the moved dates are saved whole, not recomputed on load
+    assert set(axes) == {"events", "nodes", "rivals"}                  # the moved dates are saved whole, not recomputed on load
     g2 = from_dict(d)
     assert g2.world == g.world and to_dict(g2) == to_dict(g)
 

@@ -154,7 +154,7 @@ def _rival_arrivals(eng):
         if eid in held or d["home"] in ("any", eng.company) or not _available(d, eng.year):
             continue
         r = _rival(eng, d["home"])
-        if r is not None and r.active(eng.year):
+        if r is not None and r.active(eng.now):
             st["rivals"][eid] = r.id
 
 
@@ -166,7 +166,7 @@ def _retirements(eng):
             eng.log(f"高管退休：{name(eng, eid)}")
     for eid in sorted(st["rivals"]):
         r = _rival(eng, st["rivals"][eid])
-        if eng.year > definitions(eng)[eid]["available"][1] or r is None or not r.active(eng.year):
+        if eng.year > definitions(eng)[eid]["available"][1] or r is None or not r.active(eng.now):
             del st["rivals"][eid]
 
 
@@ -391,7 +391,7 @@ def quarter_end(eng, net_income: float, revenue: float):
 def poach_risk(eng, eid: str) -> float:
     """Per-quarter probability that a rival poaches `eid` (0 at or above the threshold)."""
     s, thr = eng.execs["staff"][eid], cfg(eng)["loyalty"]["poach_threshold"]
-    rivals = [r for r in eng.rivals if r.active(eng.year)]
+    rivals = [r for r in eng.rivals if r.active(eng.now)]
     if s["loyalty"] >= thr or not rivals or no_poach(eng, eid):
         return 0.0
     aggr = sum(r.poach_aggr for r in rivals) / len(rivals)
@@ -404,7 +404,7 @@ def _rival_poaching(eng):
         p = poach_risk(eng, eid)
         if p <= 0 or eng.rng.random() >= p:
             continue
-        rivals = [r for r in eng.rivals if r.active(eng.year)]
+        rivals = [r for r in eng.rivals if r.active(eng.now)]
         r = eng.rng.choices(rivals, [x.poach_aggr for x in rivals])[0]
         del st["staff"][eid]
         st["rivals"][eid] = r.id
