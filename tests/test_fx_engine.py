@@ -196,7 +196,7 @@ def test_save_round_trip_and_old_save(fx_on):
     fxe.set_policy(g, 1.0, 0.4)
     _step(g)
     d = json.loads(json.dumps(to_dict(g)))
-    assert d["version"] == 8
+    assert d["version"] >= 8             # v8 introduced the ledger; later versions only add keys
     g2 = from_dict(d)
     assert g2.fx == g.fx
     assert fxe.table(g2).rate("TWD", 2029, 3) == fxe.table(g).rate("TWD", 2029, 3)

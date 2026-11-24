@@ -11,12 +11,13 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Union
 
+from . import scenario
 from .engine import SemiconductorEngine
 from .finance import ActionError
 from .models import Company, Contract, Fab, KeyFigure, Loan, Market, Modifier
 
-VERSION = 8          # v8: PR-010 fx ledger (v7: T10 executives; v6: T18 licensed technologies; v5: capped operating-experience points)
-SUPPORTED = (1, 2, 3, 4, 5, 6, 7, VERSION)
+VERSION = 9          # v9: R-030 world spec (v8: PR-010 fx ledger; v7: T10 executives; v6: T18 licensed technologies; v5: capped operating-experience points)
+SUPPORTED = (1, 2, 3, 4, 5, 6, 7, 8, VERSION)
 RIVAL_STATE = ("node", "lag_offset", "strength", "price_aggr", "history")
 
 
@@ -63,6 +64,7 @@ def to_dict(eng: SemiconductorEngine) -> dict:
         "end_state_result": copy.deepcopy(eng.end_state_result),
         "executives": copy.deepcopy(eng.execs),   # T10; None when disabled
         "fx": copy.deepcopy(eng.fx),              # PR-010; None when disabled
+        "world": eng.world.to_dict(),             # R-030; saves before v9 lack it and load as offset "none"
         "rivals": {r.id: {k: getattr(r, k) for k in RIVAL_STATE} for r in eng.rivals},
         "rng": _rng_to_json(eng.rng.getstate()),
     }
@@ -86,6 +88,11 @@ def from_dict(d: dict) -> SemiconductorEngine:
         raise ActionError("save_invalid", {"reason": "player.cash must be numeric"})
     eng = SemiconductorEngine(seed=0, lang=d.get("lang", "zh"), difficulty=d.get("difficulty", "normal"),
                               company=d.get("company", "tsmc"))
+    if d.get("world") is not None:        # the saved spec replaces the default "none" world; older saves keep the default
+        try:
+            eng.world = scenario.WorldSpec.from_dict(d["world"])
+        except ValueError as e:
+            raise ActionError("save_invalid", {"reason": f"world: {e}"})
     eng.battle = d.get("battle", {"won": 0, "lost": {}})
     eng.year, eng.quarter = d["year"], d["quarter"]
 

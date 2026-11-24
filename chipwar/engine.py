@@ -13,6 +13,7 @@ from typing import Dict, List, Optional
 from . import competitors as comp
 from . import executives as ex
 from . import fx_engine as fxe
+from . import scenario
 from . import events as ev
 from . import traits as tr
 from . import i18n
@@ -32,9 +33,12 @@ def load_json(name: str):
 
 class SemiconductorEngine:
     def __init__(self, player_name: Optional[str] = None, seed: Optional[int] = None, lang: str = "zh",
-                 difficulty: str = "normal", company: str = "tsmc"):
+                 difficulty: str = "normal", company: str = "tsmc", offset: str = "none"):
         self.rng = random.Random(seed)
         self.cfg: dict = load_json("config.json")
+        # R-030: which version of history this game runs on (frozen for the whole game, saved whole).
+        # Own RNG: never draws from self.rng, so the level cannot change any other random stream.
+        self.world: scenario.WorldSpec = scenario.make_world(seed, offset)
         self.market_cfg: dict = load_json("market.json")
         presets = load_json("difficulty.json")
         if difficulty not in presets or difficulty.startswith("_"):
