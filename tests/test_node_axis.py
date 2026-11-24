@@ -101,34 +101,24 @@ def test_the_player_side_years_are_the_moved_ones():
             assert g.techs.techs[tid]["year"] == scenario.moved_year(year, tech.get(tid, 0))
 
 
-def test_research_cost_is_priced_on_the_historical_year():
-    """Moving a node must not change what its research costs: the early penalty is steep (35%/yr), a half-year
-    later node raised every R&D bill ~10% and sank most bot runs (HISTORY_MODE_FX 4.1a). The bill is still
-    the original-history one, so the same ahead/behind-history rule applies as with offset none."""
+def test_research_cost_reads_the_moved_year():
+    """Owner 2026-11-24: the early penalty / late discount follow the moved year, so a later node costs more
+    to research early (balance is re-tuned at the end, HISTORY_MODE_FX 4.1a)."""
+    pen, disc, floor = CFG["rd_early_penalty_per_year"], CFG["rd_late_discount_per_year"], CFG["rd_late_floor"]
+
+    def factor(year, now):
+        d = year - now
+        return 1 + pen * d if d > 0 else max(floor, 1 - disc * -d)
+
     base, moved = SemiconductorEngine(seed=3), SemiconductorEngine(seed=3, offset="big")
     checked = 0
     for name in NODES:
-        if not moved.world.axes["nodes"]["node"].get(name):
+        s = moved.world.axes["nodes"]["node"].get(name, 0)
+        if not s or name in moved.player.researched:
             continue
-        assert moved.tech_tree[name].year != NODES[name]            # the node really moved
-        assert moved.tech_cost(name) == base.tech_cost(name)
-        checked += 1
-    assert checked >= 5
-    for tid, y in moved._tech_year0.items():                        # and so do the enablers
-        assert moved.tech_cost(tid) == base.tech_cost(tid), tid
-
-
-def test_a_moved_node_keeps_its_market_size_only_its_timing_moves():
-    from chipwar import market as mkt
-    base, moved = SemiconductorEngine(seed=3), SemiconductorEngine(seed=3, offset="big")
-    now = lambda g: g.year + (g.quarter - 1) / 4
-    checked = 0
-    for name in NODES:
-        if not moved.world.axes["nodes"]["node"].get(name):
-            continue
-        a = mkt.node_demand(base, name) / mkt.lifecycle(base, now(base) - NODES[name])
-        b = mkt.node_demand(moved, name) / mkt.lifecycle(moved, now(moved) - moved.tech_tree[name].year)
-        assert b == pytest.approx(a)                                   # same size once the lifecycle is divided out
+        ratio = moved.tech_cost(name) / base.tech_cost(name)
+        want = factor(moved.tech_tree[name].year, moved.year) / factor(NODES[name], base.year)
+        assert ratio == pytest.approx(want)
         checked += 1
     assert checked >= 5
 

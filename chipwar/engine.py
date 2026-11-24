@@ -198,10 +198,7 @@ class SemiconductorEngine:
         """R&D cost of a tech now. Researching ahead of history costs more; following later is cheaper."""
         c = self.cfg
         base = self.techs.base_cost(tid, c)
-        # R-030: priced on the tech's historical year, not its moved one. The early penalty is steep (35%/yr)
-        # and a bot/player that always researches ahead of history pays it on every tech, so a half-year
-        # later node raised every R&D bill ~10% and sank 2/3 of the bot runs (measured; see HISTORY_MODE_FX 4.1a).
-        tyear = self._tech_year0[tid]
+        tyear = self.techs.techs[tid]["year"]          # R-030: the moved year (owner 2026-11-24), so a later node costs more to reach early
         base *= tr.rd_cost_mult(self, tyear)
         base *= ex.tech_cost_mult(self, tid)        # T10 cost-cutter domain manager (1.0 when disabled)
         years = tyear - self.year
