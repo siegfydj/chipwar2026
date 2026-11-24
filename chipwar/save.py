@@ -6,6 +6,7 @@ competitor definitions) is reloaded from chipwar/data on load.
 from __future__ import annotations
 
 import copy
+import dataclasses
 import json
 from dataclasses import asdict
 from pathlib import Path
@@ -90,7 +91,10 @@ def from_dict(d: dict) -> SemiconductorEngine:
                               company=d.get("company", "tsmc"))
     if d.get("world") is not None:        # the saved spec replaces the default "none" world; older saves keep the default
         try:
-            eng.set_world(scenario.WorldSpec.from_dict(d["world"]))
+            spec = scenario.WorldSpec.from_dict(d["world"])
+            if spec.time_quarters > 0 and "rivals" not in spec.axes:     # saved before the rivals axis: rivals did not move
+                spec = dataclasses.replace(spec, axes={**spec.axes, "rivals": {"frozen": True}})
+            eng.set_world(spec)
         except ValueError as e:
             raise ActionError("save_invalid", {"reason": f"world: {e}"})
     eng.battle = d.get("battle", {"won": 0, "lost": {}})

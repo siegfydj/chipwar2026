@@ -525,10 +525,15 @@ def with_rivals(world: WorldSpec, rivals: List[dict], start_year: int, base_year
                                                                                       base_year, end_year)})
 
 
+RIVAL_SHIFT_CAP = 200          # quarters (50 years): larger than the whole game, so never a real shift
+
+
 def _check_rival_axis(axis: object) -> None:
     """Shape check for a saved rivals axis; ValueError when malformed."""
-    if not isinstance(axis, dict) or set(axis) - {"offset", "enter", "exit"}:
+    if not isinstance(axis, dict) or set(axis) - {"offset", "enter", "exit", "frozen"}:
         raise ValueError("world.axes.rivals must be an object with 'offset', 'enter' and 'exit'")
+    if "frozen" in axis and axis["frozen"] is not True:
+        raise ValueError("world.axes.rivals.frozen can only be true")
     for key in ("offset", "enter", "exit"):
         part = axis.get(key, {})
         if not isinstance(part, dict):
@@ -536,6 +541,8 @@ def _check_rival_axis(axis: object) -> None:
         for rid, v in part.items():
             if not isinstance(rid, str) or type(v) is not int:
                 raise ValueError(f"world.axes.rivals.{key}.{rid}: expected an integer number of quarters")
+            if abs(v) > RIVAL_SHIFT_CAP:      # far beyond any game span; also keeps the arithmetic finite
+                raise ValueError(f"world.axes.rivals.{key}.{rid}: {v} quarters is out of range")
 
 
 def apply_rival_years(world: WorldSpec, rivals: list, rival0: Dict[str, dict], start_year: int, base_year: int,
@@ -544,6 +551,12 @@ def apply_rival_years(world: WorldSpec, rivals: list, rival0: Dict[str, dict], s
     ({id: {enter_year, exit_year, timeline}}), so it can be applied again after loading a save. The tsmc rival
     (not in ``rival0``) follows the engine's node years instead."""
     axis = world.axes.get("rivals") or {}
+    if axis.get("frozen"):                      # a save made before the rivals axis existed: rivals stay as they were
+        for r in rivals:
+            orig = rival0.get(r.id)
+            if orig is not None:
+                r.enter_year, r.exit_year, r.timeline = orig["enter_year"], orig["exit_year"], dict(orig["timeline"])
+        return
     node = (world.axes.get("nodes") or {}).get("node", {})
     off, enter, leave = axis.get("offset", {}), axis.get("enter", {}), axis.get("exit", {})
     T = world.time_quarters

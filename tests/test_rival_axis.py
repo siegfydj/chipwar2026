@@ -249,3 +249,37 @@ def test_the_gf_events_follow_the_7nm_shift_and_gf_shift_and_stay_inside_the_lev
             exact += t1 - t0 == want
             n += 1
     assert n >= 100 and exact / n > 0.7           # the rest were pushed by a clash or by the order with 7nm_race
+
+
+def _saved(rivals):
+    d = to_dict(SemiconductorEngine(seed=3, offset="mid"))
+    return {**d, "world": {**d["world"], "axes": {**d["world"]["axes"], "rivals": rivals}}}
+
+
+@pytest.mark.parametrize("bad", [
+    {"enter": {"umc": 10 ** 500}},          # used to escape as an OverflowError
+    {"exit": {"chartered": -10 ** 6}},      # used to load with a rival that is never there
+    {"offset": {"umc": 201}},               # beyond any game span
+    {"offset": {"no_such_rival": 1}},       # unknown id
+    {"frozen": False},
+])
+def test_an_out_of_range_or_unknown_rivals_axis_is_rejected_on_load(bad):
+    good = to_dict(SemiconductorEngine(seed=3, offset="mid"))["world"]["axes"]["rivals"]
+    with pytest.raises(ActionError):
+        from_dict(_saved({**good, **bad}))
+
+
+def test_a_save_made_before_the_rivals_axis_keeps_its_rivals_unmoved():
+    d = to_dict(SemiconductorEngine(seed=3, offset="mid"))
+    axes = {k: v for k, v in d["world"]["axes"].items() if k != "rivals"}       # what the node-axis build wrote
+    old = from_dict({**d, "world": {**d["world"], "axes": axes}})
+    plain = SemiconductorEngine(seed=3, offset="none")
+    assert old.world.axes["rivals"] == {"frozen": True}
+    for r, p in zip(old.rivals, plain.rivals):
+        if r.id == "tsmc":
+            continue                                                            # follows the engine's node years
+        assert (r.enter_year, r.exit_year, r.timeline) == (p.enter_year, p.exit_year, p.timeline)
+    again = from_dict(to_dict(old))                                             # and it stays that way
+    assert again.world.axes["rivals"] == {"frozen": True}
+    assert [(r.id, r.enter_year, r.exit_year, r.timeline) for r in again.rivals] == \
+           [(r.id, r.enter_year, r.exit_year, r.timeline) for r in old.rivals]
