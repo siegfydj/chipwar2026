@@ -677,3 +677,4 @@
 - 2026-11-24｜PR #106｜[Claude] docs: 記錄事件先後清單已確認採用，整理成實作依據｜需求: R-030｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 待擁有者指派；本
 - 2026-11-24｜PR #107｜[Claude] R-030 步驟 1：WorldSpec 管線（偏移「無」逐位元相同，不改玩法）｜需求: R-030｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 待擁有者指派
 - 2026-11-24｜PR #108｜[Claude] docs: 記錄虛構公司規則的回覆（只用在全架空、每年檢查）｜需求: R-031｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 待擁有者指派；本
+- 2026-11-24｜PR #109｜[Claude] R-030 步驟 2：事件時間軸（偏移不為「無」時事件日期前後移動，文字跟著改日期）｜需求: R-030｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無
