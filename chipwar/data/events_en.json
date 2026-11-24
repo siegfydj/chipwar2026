@@ -1,7 +1,8 @@
 {
   "tsmc_founded": {
     "title": "Foundry Pioneered",
-    "text": "ITRI spin-off established in 1987, creating the pure-play foundry model.",
+    "text": "ITRI spin-off established in {date}, creating the pure-play foundry model.",
+    "date_text": {"text": "1987"},
     "choices": [
       {
         "label": "Commit to pure-play (-NT$1.0B)",
@@ -15,7 +16,8 @@
   },
   "intel_audit": {
     "title": "Intel Quality Audit",
-    "text": "Intel dispatches inspectors to audit fab quality and yield control systems in 1988.",
+    "text": "Intel dispatches inspectors to audit fab quality and yield control systems in {date}.",
+    "date_text": {"text": "1988"},
     "choices": [
       {
         "label": "Heavy QA upgrade (-NT$1.5B)",
@@ -43,7 +45,8 @@
   },
   "dram_slump": {
     "title": "DRAM Market Slump",
-    "text": "Early 1990s global memory price crash drags competitors into price wars.",
+    "text": "{date} global memory price crash drags competitors into price wars.",
+    "date_text": {"text": "Early 1990s"},
     "choices": [
       {
         "label": "Focus logic, avoid DRAM war",
@@ -85,7 +88,8 @@
   },
   "capacity_expansion": {
     "title": "Fab 3 Expansion",
-    "text": "Surging market demand in 1996 leads to severe capacity shortages.",
+    "text": "Surging market demand in {date} leads to severe capacity shortages.",
+    "date_text": {"text": "1996"},
     "choices": [
       {
         "label": "Debt-financed expansion (-NT$8.0B)",
@@ -99,7 +103,8 @@
   },
   "asian_financial_crisis": {
     "title": "Asian Financial Crisis",
-    "text": "1997 regional financial crisis causes severe capital and FX volatility.",
+    "text": "{date} regional financial crisis causes severe capital and FX volatility.",
+    "date_text": {"text": "1997"},
     "choices": [
       {
         "label": "Maintain CapEx spending (-NT$6.0B)",
@@ -126,8 +131,9 @@
     ]
   },
   "921_earthquake": {
-    "title": "921 Earthquake Impact",
-    "text": "1999 M7.3 earthquake strikes Taiwan, causing Hsinchu blackouts.",
+    "title": "{date} Earthquake Impact",
+    "text": "{date} M7.3 earthquake strikes Taiwan, causing Hsinchu blackouts.",
+    "date_text": {"title": "921", "text": "1999"},
     "choices": [
       {
         "label": "Emergency repair & backup (-NT$4.0B)",
@@ -155,7 +161,8 @@
   },
   "dotcom_bust": {
     "title": "Dot-Com Bubble Bust",
-    "text": "2001 tech bubble bursts, causing semiconductor demand collapse.",
+    "text": "{date} tech bubble bursts, causing semiconductor demand collapse.",
+    "date_text": {"text": "2001"},
     "choices": [
       {
         "label": "Cut utilization & freeze hiring",
@@ -183,7 +190,8 @@
   },
   "sars_outbreak": {
     "title": "SARS Epidemic Crisis",
-    "text": "2003 spring SARS outbreak tests supply chain and fab biosecurity.",
+    "text": "{date} SARS outbreak tests supply chain and fab biosecurity.",
+    "date_text": {"text": "2003 spring"},
     "choices": [
       {
         "label": "Strict split-site quarantine (-NT$1.0B)",
@@ -253,7 +261,8 @@
   },
   "global_financial_crisis": {
     "title": "Global Financial Crisis",
-    "text": "2008 Lehman collapse freezes semiconductor orders worldwide.",
+    "text": "{date} Lehman collapse freezes semiconductor orders worldwide.",
+    "date_text": {"text": "2008"},
     "choices": [
       {
         "label": "Protect R&D and CapEx (-NT$20.0B)",
@@ -295,7 +304,8 @@
   },
   "tohoku_quake": {
     "title": "Tōhoku Quake Supply Shock",
-    "text": "2011 Japan earthquake threatens key chemical and silicon wafer supply.",
+    "text": "{date} Japan earthquake threatens key chemical and silicon wafer supply.",
+    "date_text": {"text": "2011"},
     "choices": [
       {
         "label": "Dual-source backup procurement (-NT$5.0B)",
@@ -393,7 +403,8 @@
   },
   "cryptomining_bust": {
     "title": "Crypto Mining Crash",
-    "text": "2018 crypto bubble bursts; high-end GPU and mining IC orders freeze.",
+    "text": "{date} crypto bubble bursts; high-end GPU and mining IC orders freeze.",
+    "date_text": {"text": "2018"},
     "choices": [
       {
         "label": "Pivot capacity to 5G & HPC (-NT$20.0B)",
@@ -491,7 +502,8 @@
   },
   "japan_germany_fabs": {
     "title": "Japan & Germany JV Fabs",
-    "text": "Building overseas joint-venture fabs in Kumamoto and Dresden (2023-2024).",
+    "text": "Building overseas joint-venture fabs in Kumamoto and Dresden ({date}).",
+    "date_text": {"text": "2023-2024"},
     "choices": [
       {
         "label": "Heavy overseas JV push (-NT$80.0B)",
@@ -505,7 +517,8 @@
   },
   "taiwan_quake_2024": {
     "title": "Hualien Quake Resilience",
-    "text": "M7.2 earthquake hits Taiwan in Q2 2024, forcing fab evacuations.",
+    "text": "M7.2 earthquake hits Taiwan in {date}, forcing fab evacuations.",
+    "date_text": {"text": "Q2 2024"},
     "choices": [
       {
         "label": "Emergency recovery dispatch (-NT$20.0B)",
@@ -519,7 +532,8 @@
   },
   "us_tariffs_2025": {
     "title": "US Tariffs & Section 232",
-    "text": "In April 2025 the US opens a Section 232 probe into chip imports.",
+    "text": "In {date} the US opens a Section 232 probe into chip imports.",
+    "date_text": {"text": "April 2025"},
     "choices": [
       {
         "label": "Speed up US fab production (-NT$90.0B)",

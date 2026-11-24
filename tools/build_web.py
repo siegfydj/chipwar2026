@@ -22,7 +22,7 @@ CDN = "https://cdn.jsdelivr.net/npm/pyodide@0.26.4/"
 # Files under chipwar/ that are never put in the web page (paths as in the FILES list of web/index.html).
 NOT_BUNDLED = {
     # terminal only
-    "cli.py", "__main__.py", "lint.py",
+    "cli.py", "__main__.py", "lint.py", "event_links_lint.py",
     # FX history (PR-010, R-022): not inlined. The build writes it next to the page (data/fx_history.json) and
     # the page fetches it at boot (docs/design/HISTORY_MODE_FX.md §3.4). Owner decision 2026-11-19.
     "data/fx_history.json", "fx_data_lint.py",

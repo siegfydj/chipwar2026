@@ -10,6 +10,7 @@ Event schema
   "trigger": {
      "year": 1997, "quarter": 3,        exact date (either may be omitted)
      "year_min": 1995, "year_max": 2000, window
+     "t_min": 32, "t_max": 55,          quarter-level window (quarter index = eng.t); set by R-030 when a window is moved
      "chance": 0.3,                     per-quarter probability once eligible (default 1)
      "conditions": [ {"path": "company.cash", "op": "<", "value": 50} ]
   },
@@ -143,6 +144,8 @@ def is_eligible(eng: "SemiconductorEngine", ev: dict) -> bool:
     if "quarter" in t and t["quarter"] != eng.quarter:
         return False
     if eng.year < t.get("year_min", -10**9) or eng.year > t.get("year_max", 10**9):
+        return False
+    if eng.t < t.get("t_min", -10**9) or eng.t > t.get("t_max", 10**9):
         return False
     return conditions_met(eng, t.get("conditions"))
 

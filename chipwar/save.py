@@ -90,7 +90,7 @@ def from_dict(d: dict) -> SemiconductorEngine:
                               company=d.get("company", "tsmc"))
     if d.get("world") is not None:        # the saved spec replaces the default "none" world; older saves keep the default
         try:
-            eng.world = scenario.WorldSpec.from_dict(d["world"])
+            eng.set_world(scenario.WorldSpec.from_dict(d["world"]))
         except ValueError as e:
             raise ActionError("save_invalid", {"reason": f"world: {e}"})
     eng.battle = d.get("battle", {"won": 0, "lost": {}})

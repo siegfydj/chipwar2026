@@ -185,6 +185,7 @@
 - **預設值**：引擎與 `new_game` 的偏移預設為「無」（讓既有測試與 T20 不變）；新局畫面預設為「中」（擁有者 2026-11-24 確認）。
 - 玩家介面看不到各時點的原始史實日期，避免反推。
 - 實作進度（R-030 步驟 1）：`chipwar/scenario.py`（凍結的 `WorldSpec`、各軸自己的亂數 `axis_rng`）、`config.json` 的 `history_offset` 幅度表、`new_game(offset=)`／CLI `--offset`、存檔 v9 帶 `world`（舊存檔讀回為偏移「無」）已實作；**尚不偏移任何東西**，事件、對手與節點、人物、經濟各軸依 PR-016 的順序在後續步驟填入 `axes`。
+- 實作進度（R-030 步驟 2，事件軸）：偏移不為「無」時，開局依 seed 與公司產生 `axes.events`（`{fixed: {事件: [年, 季]}, window: {事件: [t_min, t_max]}}`）並整份存檔；每個事件用自己的亂數（`world:<seed>:events:<id>`）抽 0～±上限季，只排該公司看得到、且不早於公司起始年的事件；開局季事件與節點綁定事件不動（節點偏移要到步驟 3）；撞季時後者順延到下一個空季；`data/event_links.json` 的 10 組先後約束保持順序（動沒有被釘住的那一筆）。事件標題與內文的日期寫成 `{date}`，原文存在 `date_text`；偏移「無」逐字還原，偏移後改成「YYYY年第N季」（英文「QN YYYY」、窗口「YYYY至YYYY年間」），「921」標題因此變成「YYYY年第N季大地震衝擊」。`chipwar/event_links_lint.py` 掃描資料裡殘留的年份與日期代號。尚未處理：目錄里程碑、對手與節點年份、人物、經濟與新局畫面。
 - 實作需求為 R-030；全架空另開 R-031（擁有者 2026-11-24）。五人小組評估與擁有者裁示見 `docs/design/decisions/PR-016-history-mode-and-offset.md`、`PR-017-fictional-world-mode.md`。
 
 ### 4.2 規則

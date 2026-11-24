@@ -171,8 +171,8 @@ POLICIES = {"competent": bot_turn, "spam": spam_turn}
 
 
 def run(seed: int, verbose: bool, policy: str = "competent", difficulty: str = "normal",
-        company: str = "tsmc") -> dict:
-    g = SemiconductorEngine(seed=seed, difficulty=difficulty, company=company)
+        company: str = "tsmc", offset: str = "none") -> dict:
+    g = SemiconductorEngine(seed=seed, difficulty=difficulty, company=company, offset=offset)
     turn = POLICIES[policy]
     reached = {}
     first_profit = None
