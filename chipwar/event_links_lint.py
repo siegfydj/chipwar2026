@@ -26,6 +26,7 @@ def lint_event_links(data: Path) -> List[str]:
     errors: List[str] = []
     events = {e["id"]: e for e in _load(data, "events.json")}
     nodes = {n["name"] for n in _load(data, "tech_nodes.json")}
+    rival_ids = {r["id"] for r in _load(data, "competitors.json")["rivals"]}
     links = _load(data, LINKS_FILE)
 
     def q(eid):                                            # original quarter index of a dated event
@@ -78,6 +79,8 @@ def lint_event_links(data: Path) -> List[str]:
                     errors.append(f"{LINKS_FILE}: node_bound {eid}: unknown node {n!r}")
         if not isinstance(b, dict) or b.get("kind") not in KINDS:
             errors.append(f"{LINKS_FILE}: node_bound {eid}: 'kind' must be one of {KINDS}")
+        if isinstance(b, dict) and b.get("rival") is not None and b["rival"] not in rival_ids:
+            errors.append(f"{LINKS_FILE}: node_bound {eid}: unknown rival {b['rival']!r}")
 
     errors += _lint_date_tokens(data, "events.json", _load(data, "events.json"), as_list=True)
     for path in sorted(data.glob("events_*.json")):

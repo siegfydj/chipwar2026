@@ -75,6 +75,8 @@ class WorldSpec:
             _check_event_axis(axes["events"])
         if "nodes" in axes:
             _check_node_axis(axes["nodes"])
+        if "rivals" in axes:
+            _check_rival_axis(axes["rivals"])
         return cls(mode=mode, offset=offset, seed=seed, time_quarters=tq, value_pct=float(vp),
                    axes=copy.deepcopy(axes))
 
@@ -166,14 +168,19 @@ def _toposort(nodes: List[str], edges: List[Tuple[str, str]]) -> List[str]:
     return order
 
 
-def bound_delta(binding: dict, node_shift: Dict[str, int]) -> int:
-    """How far a node-bound event moves: the (rounded) mean shift of the nodes it is bound to."""
+def bound_delta(binding: dict, node_shift: Dict[str, int], rival_shift: Optional[Dict[str, int]] = None) -> int:
+    """How far a node-bound event moves: the (rounded) mean shift of the nodes it is bound to, plus the
+    individual shift of the rival it is tied to (``"rival"``: the event tells that rival's timeline)."""
     nodes = binding["nodes"]
-    return round(sum(node_shift.get(n, 0) for n in nodes) / len(nodes))
+    delta = round(sum(node_shift.get(n, 0) for n in nodes) / len(nodes))
+    if binding.get("rival"):
+        delta += (rival_shift or {}).get(binding["rival"], 0)
+    return delta
 
 
 def schedule_events(world: WorldSpec, events: List[dict], links: dict, company: str, start_year: int,
                     base_year: int, end_year: int, node_shift: Optional[Dict[str, int]] = None,
+                    rival_shift: Optional[Dict[str, int]] = None,
                     ) -> Tuple[Dict[str, int], Dict[str, Tuple[int, int]], int]:
     """The moved quarter of every dated event and the moved window of every year-window event.
 
@@ -181,8 +188,9 @@ def schedule_events(world: WorldSpec, events: List[dict], links: dict, company: 
     (t_min, t_max), ``fallbacks`` counts events that could not be placed by the rules and were put on the
     nearest free quarter instead (a test keeps this at 0 for every seed, level and company).
 
-    ``node_shift`` ({node: quarters}, from the nodes axis) moves each node-bound event with its node(s); the
-    opening event never moves. Pinned events are placed first (in time order, keeping the order pairs and
+    ``node_shift`` ({node: quarters}, from the nodes axis) moves each node-bound event with its node(s), and
+    ``rival_shift`` ({rival id: quarters}, from the rivals axis) adds the individual shift of the rival a
+    bound event is tied to (the GF 7nm events); the total stays within the level. The opening event never moves. Pinned events are placed first (in time order, keeping the order pairs and
     never sharing a quarter), then the free ones are drawn and placed around them.
     """
     node_shift = node_shift or {}
@@ -206,7 +214,7 @@ def schedule_events(world: WorldSpec, events: List[dict], links: dict, company: 
                              (tr.get("year_max", end_year) - base_year) * 4 + 3)
 
     pinned = {i for i, t in t0.items() if t == t_start or i in bound}        # opening event, node-bound events
-    want = {i: (t0[i] if t0[i] == t_start else min(max(t0[i] + bound_delta(bound[i], node_shift), t_start), t_end))
+    want = {i: (t0[i] if t0[i] == t_start else min(max(t0[i] + max(-T, min(T, bound_delta(bound[i], node_shift, rival_shift))), t_start), t_end))
             for i in pinned}                                                 # where each pinned event would like to be
     pairs = [(a, b) for a, b in links.get("order", []) if a in t0 and (b in t0 or b in win0)]
     fx_pairs = [(a, b) for a, b in pairs if b in t0]
@@ -280,23 +288,26 @@ def schedule_events(world: WorldSpec, events: List[dict], links: dict, company: 
 
 
 def make_event_axis(world: WorldSpec, events: List[dict], links: dict, company: str, start_year: int,
-                    base_year: int, end_year: int, node_shift: Optional[Dict[str, int]] = None) -> dict:
+                    base_year: int, end_year: int, node_shift: Optional[Dict[str, int]] = None,
+                    rival_shift: Optional[Dict[str, int]] = None) -> dict:
     """The saved form of ``schedule_events`` (empty at offset "none")."""
     if world.time_quarters <= 0:
         return {}
-    placed, windows, _ = schedule_events(world, events, links, company, start_year, base_year, end_year, node_shift)
+    placed, windows, _ = schedule_events(world, events, links, company, start_year, base_year, end_year,
+                                         node_shift, rival_shift)
     return {"fixed": {i: [base_year + t // 4, t % 4 + 1] for i, t in sorted(placed.items())},
             "window": {i: [lo, hi] for i, (lo, hi) in sorted(windows.items())}}
 
 
 def with_events(world: WorldSpec, events: List[dict], links: dict, company: str, start_year: int,
                 base_year: int, end_year: int) -> WorldSpec:
-    """The world with its events axis filled in (the same object at offset "none"). Needs the nodes axis first
-    when the events are node-bound."""
+    """The world with its events axis filled in (the same object at offset "none"). Needs the nodes and rivals
+    axes first when the events are node-bound."""
     if world.time_quarters <= 0:
         return world
     node_shift = (world.axes.get("nodes") or {}).get("node", {})
-    axis = make_event_axis(world, events, links, company, start_year, base_year, end_year, node_shift)
+    rival_shift = (world.axes.get("rivals") or {}).get("offset", {})
+    axis = make_event_axis(world, events, links, company, start_year, base_year, end_year, node_shift, rival_shift)
     return dataclasses.replace(world, axes={**world.axes, "events": axis})
 
 
@@ -457,3 +468,125 @@ def apply_node_years(world: WorldSpec, node_objs: dict, node_year0: Dict[str, in
     for tid, d in tech_defs.items():
         shift = node.get(tid, 0) if d.get("kind") == "node" else tech.get(tid, 0)
         d["year"] = moved_year(tech_year0[tid], shift)
+
+
+# ---------------------------------------------------------------------------------------------------
+# Rivals axis (R-030 step 3b)
+#
+#   axes["rivals"] = {"offset": {rival id: quarters},   # one extra shift for the rival's whole timeline
+#                     "enter":  {rival id: quarters},   # market entry
+#                     "exit":   {rival id: quarters}}   # market exit
+# (non-zero values only). A rival reaches a node at its original year + the node's shared shift (nodes axis, so the
+# player and every rival move together) + its own small ``offset`` (config rival_extra_quarters), the total never
+# beyond the level and the rival's nodes never out of order. Entry and exit are drawn on their own, each within the
+# level, for rivals that enter / leave after the company starts; a moved rival stays in the market at least
+# rival_min_presence_quarters. One RNG per rival and item (``world:<seed>:rivals:<id>:<item>``), drawn for every rival in
+# the data whatever company is played, so a GF-bound event moves the same way for everyone who sees it.
+# ---------------------------------------------------------------------------------------------------
+
+def make_rival_axis(world: WorldSpec, rivals: List[dict], start_year: int, base_year: int, end_year: int) -> dict:
+    """``rivals`` is the competitors.json list ({id, enter_year, exit_year?, timeline})."""
+    T = world.time_quarters
+    if T <= 0:
+        return {}
+    table = _level_table()
+    extra = table["rival_extra_quarters"][world.offset]
+    stay = table.get("rival_min_presence_quarters", 4)
+    t_start, t_end = (start_year - base_year) * 4, (end_year - base_year) * 4 + 3
+
+    def draw(rid: str, item: str, lo: int, hi: int) -> int:
+        return _span(random.Random(f"world:{world.seed}:rivals:{rid}:{item}").random(), min(lo, hi), hi)
+
+    offset: Dict[str, int] = {}
+    enter: Dict[str, int] = {}
+    leave: Dict[str, int] = {}
+    for r in rivals:
+        rid = r["id"]
+        offset[rid] = draw(rid, "offset", -extra, extra)
+        e0 = (r["enter_year"] - base_year) * 4
+        e1 = e0
+        # The exit can move only when it falls inside the game (after its first quarter, by its first quarter past the
+        # end). Entry and exit are bounded together so the rival stays at least ``need`` quarters: the minimum presence,
+        # or its historical presence when that is shorter, so a short-lived rival is never stretched past its data.
+        x0 = None if r.get("exit_year") is None else (r["exit_year"] + 1 - base_year) * 4   # first quarter without it
+        movable_exit = x0 is not None and t_start + 1 < x0 <= t_end + 1
+        need = stay if x0 is None else max(0, min(stay, x0 - e0))
+        if e0 > t_start:                                # enters after the company starts: it can move
+            hi = min(T, t_end - e0)
+            if movable_exit:                            # leave room for the latest possible exit to keep ``need``
+                hi = min(hi, x0 + min(T, t_end + 1 - x0) - need - e0)
+            enter[rid] = draw(rid, "enter", max(-T, t_start + 1 - e0), hi)
+            e1 = e0 + enter[rid]
+        if movable_exit:
+            lo = max(-T, t_start + 1 - x0, e1 + need - x0)
+            leave[rid] = draw(rid, "exit", lo, min(T, t_end + 1 - x0))
+    return {"offset": {k: v for k, v in offset.items() if v}, "enter": {k: v for k, v in enter.items() if v},
+            "exit": {k: v for k, v in leave.items() if v}}
+
+
+def with_rivals(world: WorldSpec, rivals: List[dict], start_year: int, base_year: int, end_year: int) -> WorldSpec:
+    """The world with its rivals axis filled in (the same object at offset "none")."""
+    if world.time_quarters <= 0:
+        return world
+    return dataclasses.replace(world, axes={**world.axes, "rivals": make_rival_axis(world, rivals, start_year,
+                                                                                      base_year, end_year)})
+
+
+RIVAL_SHIFT_CAP = 200          # quarters (50 years): larger than the whole game, so never a real shift
+
+
+def _check_rival_axis(axis: object) -> None:
+    """Shape check for a saved rivals axis; ValueError when malformed."""
+    if not isinstance(axis, dict) or set(axis) - {"offset", "enter", "exit", "frozen"}:
+        raise ValueError("world.axes.rivals must be an object with 'offset', 'enter' and 'exit'")
+    if "frozen" in axis and axis["frozen"] is not True:
+        raise ValueError("world.axes.rivals.frozen can only be true")
+    for key in ("offset", "enter", "exit"):
+        part = axis.get(key, {})
+        if not isinstance(part, dict):
+            raise ValueError(f"world.axes.rivals.{key} must be an object")
+        for rid, v in part.items():
+            if not isinstance(rid, str) or type(v) is not int:
+                raise ValueError(f"world.axes.rivals.{key}.{rid}: expected an integer number of quarters")
+            if abs(v) > RIVAL_SHIFT_CAP:      # far beyond any game span; also keeps the arithmetic finite
+                raise ValueError(f"world.axes.rivals.{key}.{rid}: {v} quarters is out of range")
+
+
+def apply_rival_years(world: WorldSpec, rivals: list, rival0: Dict[str, dict], start_year: int, base_year: int,
+                      end_year: int) -> None:
+    """Set the moved timeline, entry and exit on the engine's rivals from their originals in ``rival0``
+    ({id: {enter_year, exit_year, timeline}}), so it can be applied again after loading a save. The tsmc rival
+    (not in ``rival0``) follows the engine's node years instead."""
+    axis = world.axes.get("rivals") or {}
+    if axis.get("frozen"):                      # a save made before the rivals axis existed: rivals stay as they were
+        for r in rivals:
+            orig = rival0.get(r.id)
+            if orig is not None:
+                r.enter_year, r.exit_year, r.timeline = orig["enter_year"], orig["exit_year"], dict(orig["timeline"])
+        return
+    node = (world.axes.get("nodes") or {}).get("node", {})
+    off, enter, leave = axis.get("offset", {}), axis.get("enter", {}), axis.get("exit", {})
+    T = world.time_quarters
+    t_start, t_end = (start_year - base_year) * 4, (end_year - base_year) * 4 + 3
+    gap = _level_table().get("node_min_gap_quarters", 2)
+    for r in rivals:
+        orig = rival0.get(r.id)
+        if orig is None:
+            continue
+        r.enter_year = moved_year(orig["enter_year"], enter.get(r.id, 0))
+        r.exit_year = orig["exit_year"] if r.id not in leave else moved_year(orig["exit_year"], leave[r.id])
+        timeline: Dict[str, float] = {}
+        prev = None
+        for name, year in orig["timeline"].items():
+            tau0 = (year - base_year) * 4
+            tau = tau0
+            if T > 0 and tau0 > t_start:            # reached after the company starts: shared shift + its own
+                shift = max(-T, min(T, node.get(name, 0) + off.get(r.id, 0)))
+                tau = max(t_start + 1, min(t_end, tau0 + shift))
+            if prev is not None and T > 0 and tau0 > t_start and tau < prev + gap:
+                # a moved node stays node_min_gap_quarters after the rival's previous node, like the player's nodes
+                # (owner ruling 2026-11-25, review F4); only the game's last quarter can still hold two nodes
+                tau = max(prev, min(t_end, prev + gap))
+            prev = tau
+            timeline[name] = year if tau == tau0 else moved_year(year, tau - tau0)
+        r.timeline = timeline

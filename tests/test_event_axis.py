@@ -267,7 +267,7 @@ def test_shipped_event_dates_and_links_pass_the_lint():
 
 
 def _data_copy(tmp_path):
-    for name in ("events.json", "events_en.json", "tech_nodes.json", "event_links.json"):
+    for name in ("events.json", "events_en.json", "tech_nodes.json", "event_links.json", "competitors.json"):
         shutil.copy(DATA_DIR / name, tmp_path / name)
     return tmp_path
 
@@ -292,6 +292,7 @@ def _edit(path, fn):
     ("event_links.json", lambda d: d["node_bound"].update({"copper_lowk": {"nodes": ["1nm"], "kind": "narrative"}}), "unknown node"),
     ("event_links.json", lambda d: d["node_bound"].update({"copper_lowk": {"nodes": ["7nm"], "kind": "maybe"}}), "'kind'"),
     ("event_links.json", lambda d: d["node_bound"].update({"nope": {"nodes": ["7nm"], "kind": "narrative"}}), "unknown event id"),
+    ("event_links.json", lambda d: d["node_bound"].update({"copper_lowk": {"nodes": ["7nm"], "kind": "narrative", "rival": "nobody"}}), "unknown rival"),
     ("events.json", lambda d: _by_id(d, "dram_slump").update({"text": "1990年全球記憶體價格崩盤"}), "names a fixed date"),
     ("events.json", lambda d: _by_id(d, "dram_slump").pop("date_text"), "date_text.text is missing"),
     ("events.json", lambda d: _by_id(d, "dram_slump").update({"date_text": {"text": "1990年代初期", "title": "x"}}), "date_text.title given"),
