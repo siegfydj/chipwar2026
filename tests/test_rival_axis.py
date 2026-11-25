@@ -15,6 +15,7 @@ LEVEL = CFG["history_offset"]
 LIMIT = {"small": 2, "mid": 4, "big": 8}
 EXTRA = LEVEL["rival_extra_quarters"]
 STAY = LEVEL["rival_min_presence_quarters"]
+GAP = LEVEL["node_min_gap_quarters"]
 NODES = {n["name"]: n["year"] for n in sorted(load_json("tech_nodes.json"), key=lambda d: d["year"])}
 TECHS = load_json("tech_tree.json")
 TECH_YEARS = {t["id"]: t["year"] for t in TECHS}
@@ -86,6 +87,8 @@ def test_rivals_stay_inside_the_level_and_the_game(company, level):
                     assert (new - start) * 4 >= 1 and new <= END + 0.75
                 if prev is not None:
                     assert new >= prev                               # a rival never reaches a node before its last one
+                    if year > start:                                 # a node after the start keeps the gap (F4), except at the end
+                        assert (new - prev) * 4 >= GAP or new == END + 0.75
                 prev = new
 
 
@@ -141,10 +144,27 @@ def test_a_rival_moves_with_the_nodes_it_shares_with_the_player():
                     if new - year == pytest.approx(node[name] / 4):
                         exact += 1
                     else:
-                        assert new == pytest.approx(BASE + 0.25) or new == prev    # clamped, never anything else
+                        assert (new == pytest.approx(BASE + 0.25) or new == prev + GAP / 4    # clamped, never anything else
+                                or new == END + 0.75)
                         stopped += 1
                 prev = new
     assert exact > 200 and stopped < exact / 5
+
+
+@pytest.mark.parametrize("level", ["mid", "big"])
+def test_two_moved_rival_nodes_never_land_in_the_same_quarter(level):
+    """F4 (owner ruling 2026-11-25): like the player's nodes, a rival's moved nodes stay node_min_gap_quarters apart.
+    Before the ruling about two thirds of the mid worlds had a rival reaching two nodes in one quarter."""
+    pushed = 0
+    for seed in range(200):
+        rivals, rival0 = _applied(_world(seed, level))
+        for r in rivals:
+            years = list(r.timeline.values())
+            for (a, b), b0 in zip(zip(years, years[1:]), list(rival0[r.id]["timeline"].values())[1:]):
+                if b != b0 and b != END + 0.75:
+                    assert (b - a) * 4 >= GAP
+                    pushed += (b - a) * 4 == GAP
+    assert pushed > 0                                                # the rule really binds in these worlds
 
 
 def test_the_tsmc_rival_runs_on_the_engines_node_years_and_does_not_move_on_its_own():

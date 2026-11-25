@@ -568,6 +568,7 @@ def apply_rival_years(world: WorldSpec, rivals: list, rival0: Dict[str, dict], s
     off, enter, leave = axis.get("offset", {}), axis.get("enter", {}), axis.get("exit", {})
     T = world.time_quarters
     t_start, t_end = (start_year - base_year) * 4, (end_year - base_year) * 4 + 3
+    gap = _level_table().get("node_min_gap_quarters", 2)
     for r in rivals:
         orig = rival0.get(r.id)
         if orig is None:
@@ -582,8 +583,10 @@ def apply_rival_years(world: WorldSpec, rivals: list, rival0: Dict[str, dict], s
             if T > 0 and tau0 > t_start:            # reached after the company starts: shared shift + its own
                 shift = max(-T, min(T, node.get(name, 0) + off.get(r.id, 0)))
                 tau = max(t_start + 1, min(t_end, tau0 + shift))
-            if prev is not None and tau < prev:     # never before its own previous node
-                tau = prev
+            if prev is not None and T > 0 and tau0 > t_start and tau < prev + gap:
+                # a moved node stays node_min_gap_quarters after the rival's previous node, like the player's nodes
+                # (owner ruling 2026-11-25, review F4); only the game's last quarter can still hold two nodes
+                tau = max(prev, min(t_end, prev + gap))
             prev = tau
             timeline[name] = year if tau == tau0 else moved_year(year, tau - tau0)
         r.timeline = timeline
