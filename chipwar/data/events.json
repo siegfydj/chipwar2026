@@ -2,7 +2,8 @@
  {
   "id": "tsmc_founded",
   "title": "台積電創立",
-  "text": "1987年由工研院衍生成立，開創專業晶圓代工商業模式。",
+  "text": "{date}由工研院衍生成立，開創專業晶圓代工商業模式。",
+  "date_text": {"text": "1987年"},
   "once": true,
   "speculative": false,
   "trigger": {
@@ -57,7 +58,8 @@
  {
   "id": "intel_audit",
   "title": "英特爾稽核",
-  "text": "1988年英特爾派員來台稽核廠房品質與良率管理系統。",
+  "text": "{date}英特爾派員來台稽核廠房品質與良率管理系統。",
+  "date_text": {"text": "1988年"},
   "once": true,
   "speculative": false,
   "trigger": {
@@ -354,7 +356,8 @@
  {
   "id": "dram_slump",
   "title": "DRAM市況慘跌",
-  "text": "1990年代初期全球記憶體價格崩盤，同業陷入惡性競爭。",
+  "text": "{date}全球記憶體價格崩盤，同業陷入惡性競爭。",
+  "date_text": {"text": "1990年代初期"},
   "once": true,
   "speculative": false,
   "trigger": {
@@ -826,7 +829,8 @@
  {
   "id": "umc_foundry_pivot",
   "title": "同業轉型競爭",
-  "text": "1995年國內主要競爭對手宣佈轉型為純晶圓代工廠。",
+  "text": "{date}國內主要競爭對手宣佈轉型為純晶圓代工廠。",
+  "date_text": {"text": "1995年"},
   "once": true,
   "speculative": false,
   "trigger": {
@@ -929,7 +933,8 @@
  {
   "id": "capacity_expansion",
   "title": "竹科三廠擴建",
-  "text": "1996年市場需求強勁，面臨產能嚴重供不應求。",
+  "text": "{date}市場需求強勁，面臨產能嚴重供不應求。",
+  "date_text": {"text": "1996年"},
   "once": true,
   "speculative": false,
   "trigger": {
@@ -991,7 +996,8 @@
  {
   "id": "asian_financial_crisis",
   "title": "亞洲金融風暴",
-  "text": "1997年區域金融危機爆發，資本市場與匯率劇烈波動。",
+  "text": "{date}區域金融危機爆發，資本市場與匯率劇烈波動。",
+  "date_text": {"text": "1997年"},
   "once": true,
   "speculative": false,
   "trigger": {
@@ -1148,7 +1154,8 @@
  {
   "id": "0.25um_node",
   "title": "0.25微米量產",
-  "text": "1998年推進至0.25微米世代，邏輯製程面臨微縮挑戰。",
+  "text": "{date}推進至0.25微米世代，邏輯製程面臨微縮挑戰。",
+  "date_text": {"text": "1998年"},
   "once": true,
   "speculative": false,
   "trigger": {
@@ -1206,8 +1213,9 @@
  },
  {
   "id": "921_earthquake",
-  "title": "921大地震衝擊",
-  "text": "1999年台灣發生規模7.3強震，竹科廠房全面斷電停機。",
+  "title": "{date}大地震衝擊",
+  "text": "{date}台灣發生規模7.3強震，竹科廠房全面斷電停機。",
+  "date_text": {"title": "921", "text": "1999年"},
   "once": true,
   "speculative": false,
   "trigger": {
@@ -1328,7 +1336,8 @@
  {
   "id": "umc_five_in_one",
   "title": "同業五合一重組",
-  "text": "2000年初國內主要對手推動五合一大型企業合併整併。",
+  "text": "{date}國內主要對手推動五合一大型企業合併整併。",
+  "date_text": {"text": "2000年初"},
   "once": true,
   "speculative": false,
   "trigger": {
@@ -1409,7 +1418,8 @@
  {
   "id": "dotcom_bust",
   "title": "網路泡沫破裂",
-  "text": "2001年全球科技網路泡沫破滅，半導體需求雪崩下滑。",
+  "text": "{date}全球科技網路泡沫破滅，半導體需求雪崩下滑。",
+  "date_text": {"text": "2001年"},
   "once": true,
   "speculative": false,
   "trigger": {
@@ -1480,7 +1490,8 @@
  {
   "id": "copper_lowk",
   "title": "銅製程與低介電",
-  "text": "2002年業界面臨由鋁導線轉向銅製程與低介電常數材料的典範轉移。",
+  "text": "{date}業界面臨由鋁導線轉向銅製程與低介電常數材料的典範轉移。",
+  "date_text": {"text": "2002年"},
   "once": true,
   "speculative": false,
   "trigger": {
@@ -1545,7 +1556,8 @@
  {
   "id": "sars_outbreak",
   "title": "SARS疫情危機",
-  "text": "2003年春季SARS疫情擴散，供應鏈與廠房防疫面臨嚴峻考驗。",
+  "text": "{date}SARS疫情擴散，供應鏈與廠房防疫面臨嚴峻考驗。",
+  "date_text": {"text": "2003年春季"},
   "once": true,
   "speculative": false,
   "trigger": {
@@ -1600,7 +1612,8 @@
  {
   "id": "immersion_litho",
   "title": "浸潤式微影技術",
-  "text": "2004年微影技術面臨物理極限，浸潤式微影方案成為產業豪賭。",
+  "text": "{date}微影技術面臨物理極限，浸潤式微影方案成為產業豪賭。",
+  "date_text": {"text": "2004年"},
   "once": true,
   "speculative": false,
   "trigger": {
@@ -1659,7 +1672,8 @@
  {
   "id": "founder_retirement",
   "title": "創辦人卸任執行長",
-  "text": "2005年中創辦人卸任執行長職務，交由專業經理人共同接班。",
+  "text": "{date}創辦人卸任執行長職務，交由專業經理人共同接班。",
+  "date_text": {"text": "2005年中"},
   "once": true,
   "speculative": false,
   "trigger": {
@@ -1709,7 +1723,8 @@
  {
   "id": "65nm_competition",
   "title": "65奈米量產競爭",
-  "text": "2005年65奈米製程進入白熱化量產階段，客戶對良率要求極高。",
+  "text": "{date}65奈米製程進入白熱化量產階段，客戶對良率要求極高。",
+  "date_text": {"text": "2005年"},
   "once": true,
   "speculative": false,
   "trigger": {
@@ -1769,7 +1784,8 @@
  {
   "id": "global_financial_crisis",
   "title": "全球金融海嘯",
-  "text": "2008年雷曼兄弟倒閉引發全球金融海嘯，半導體訂單急凍。",
+  "text": "{date}雷曼兄弟倒閉引發全球金融海嘯，半導體訂單急凍。",
+  "date_text": {"text": "2008年"},
   "once": true,
   "speculative": false,
   "trigger": {
@@ -1840,7 +1856,8 @@
  {
   "id": "founder_returns",
   "title": "創辦人重回執行長",
-  "text": "2009年面對產業巨變，創辦人重返第一線擔任執行長。",
+  "text": "{date}面對產業巨變，創辦人重返第一線擔任執行長。",
+  "date_text": {"text": "2009年"},
   "once": true,
   "speculative": false,
   "trigger": {
@@ -2022,7 +2039,8 @@
  {
   "id": "28nm_battle",
   "title": "28奈米閘極之爭",
-  "text": "2010年28奈米世代來臨，面臨後閘極與前閘極技術路線抉擇。",
+  "text": "{date}28奈米世代來臨，面臨後閘極與前閘極技術路線抉擇。",
+  "date_text": {"text": "2010年"},
   "once": true,
   "speculative": false,
   "trigger": {
@@ -2086,7 +2104,8 @@
  {
   "id": "tohoku_quake",
   "title": "東日本大地震影響",
-  "text": "2011年日本東北大地震，半導體關鍵化學品與矽晶圓供應鏈出現斷鏈危機。",
+  "text": "{date}日本東北大地震，半導體關鍵化學品與矽晶圓供應鏈出現斷鏈危機。",
+  "date_text": {"text": "2011年"},
   "once": true,
   "speculative": false,
   "trigger": {
@@ -2141,7 +2160,8 @@
  {
   "id": "euv_consortium",
   "title": "EUV聯合開發投資",
-  "text": "2012年極紫外光（EUV）微影設備研發經費龐大，需決定是否加入設備商研發聯盟。",
+  "text": "{date}極紫外光（EUV）微影設備研發經費龐大，需決定是否加入設備商研發聯盟。",
+  "date_text": {"text": "2012年"},
   "once": true,
   "speculative": false,
   "trigger": {
@@ -2193,7 +2213,8 @@
  {
   "id": "finfet_transition",
   "title": "FinFET電晶體過渡",
-  "text": "2013年平面電晶體面臨物理極限，16/14奈米全面轉向FinFET架構。",
+  "text": "{date}平面電晶體面臨物理極限，16/14奈米全面轉向FinFET架構。",
+  "date_text": {"text": "2013年"},
   "once": true,
   "speculative": false,
   "trigger": {
@@ -2258,7 +2279,8 @@
  {
   "id": "apple_a8_order",
   "title": "獨家拿下巨頭訂單",
-  "text": "2014年面臨爭奪年度旗艦智慧型手機處理器獨家代工權的關鍵時刻。",
+  "text": "{date}面臨爭奪年度旗艦智慧型手機處理器獨家代工權的關鍵時刻。",
+  "date_text": {"text": "2014年"},
   "once": true,
   "speculative": false,
   "trigger": {
@@ -2319,7 +2341,8 @@
  {
   "id": "info_packaging",
   "title": "InFO先進封裝突破",
-  "text": "2016年為了滿足行動裝置輕薄短小需求，推出扇出型晶圓級封裝。",
+  "text": "{date}為了滿足行動裝置輕薄短小需求，推出扇出型晶圓級封裝。",
+  "date_text": {"text": "2016年"},
   "once": true,
   "speculative": false,
   "trigger": {
@@ -2379,7 +2402,8 @@
  {
   "id": "7nm_race",
   "title": "7奈米製程殊死戰",
-  "text": "2017年7奈米製程進入關鍵決戰期，是否提早導入EUV成為勝負關鍵。",
+  "text": "{date}7奈米製程進入關鍵決戰期，是否提早導入EUV成為勝負關鍵。",
+  "date_text": {"text": "2017年"},
   "once": true,
   "speculative": false,
   "trigger": {
@@ -2495,7 +2519,8 @@
  {
   "id": "gf_drop_7nm",
   "title": "競爭對手退出7奈米",
-  "text": "2018年第三季，格羅方德宣佈無限期暫停7奈米製程研發。",
+  "text": "{date}，格羅方德宣佈無限期暫停7奈米製程研發。",
+  "date_text": {"text": "2018年第三季"},
   "once": true,
   "speculative": false,
   "trigger": {
@@ -2612,7 +2637,8 @@
  {
   "id": "cryptomining_bust",
   "title": "虛擬貨幣礦難衝擊",
-  "text": "2018年底加密貨幣泡沫破裂，高階繪圖與挖礦晶片訂單瞬間急凍。",
+  "text": "{date}加密貨幣泡沫破裂，高階繪圖與挖礦晶片訂單瞬間急凍。",
+  "date_text": {"text": "2018年底"},
   "once": true,
   "speculative": false,
   "trigger": {
@@ -2674,7 +2700,8 @@
  {
   "id": "huawei_export_ban",
   "title": "地緣政治出口管制",
-  "text": "2019年中美貿易摩擦升溫，美國針對特定大客戶實施嚴格出口管制。",
+  "text": "{date}中美貿易摩擦升溫，美國針對特定大客戶實施嚴格出口管制。",
+  "date_text": {"text": "2019年"},
   "once": true,
   "speculative": false,
   "trigger": {
@@ -2729,7 +2756,8 @@
  {
   "id": "euv_mass_production",
   "title": "EUV量產元年突破",
-  "text": "2019年極紫外光微影技術正式進入大規模商業化量產。",
+  "text": "{date}極紫外光微影技術正式進入大規模商業化量產。",
+  "date_text": {"text": "2019年"},
   "once": true,
   "speculative": false,
   "trigger": {
@@ -2788,7 +2816,8 @@
  {
   "id": "arizona_fab_plan",
   "title": "赴美亞利桑那建廠",
-  "text": "2020年受地緣政治壓力驅使，宣佈赴美國亞利桑那州投資興建先進晶圓廠。",
+  "text": "{date}受地緣政治壓力驅使，宣佈赴美國亞利桑那州投資興建先進晶圓廠。",
+  "date_text": {"text": "2020年"},
   "once": true,
   "speculative": false,
   "trigger": {
@@ -2870,7 +2899,8 @@
  {
   "id": "drought_crisis",
   "title": "世紀大旱與限水危機",
-  "text": "2021年上半年台灣遭逢半世紀大旱，竹科與中科面臨限水考驗。",
+  "text": "{date}台灣遭逢半世紀大旱，竹科與中科面臨限水考驗。",
+  "date_text": {"text": "2021年上半年"},
   "once": true,
   "speculative": false,
   "trigger": {
@@ -2935,7 +2965,8 @@
  {
   "id": "chips_act_subsidies",
   "title": "晶片法案與全球擴廠",
-  "text": "2022年第三季美歐日紛紛推出鉅額晶片補助法案，邀請前往當地設廠。",
+  "text": "{date}美歐日紛紛推出鉅額晶片補助法案，邀請前往當地設廠。",
+  "date_text": {"text": "2022年第三季"},
   "once": true,
   "speculative": false,
   "trigger": {
@@ -2995,7 +3026,8 @@
  {
   "id": "inventory_correction",
   "title": "供應鏈庫存大修正",
-  "text": "2022年底至2023年初全球消費性電子需求崩盤，客戶展開歷史級庫存調整。",
+  "text": "{date}全球消費性電子需求崩盤，客戶展開歷史級庫存調整。",
+  "date_text": {"text": "2022年底至2023年初"},
   "once": true,
   "speculative": false,
   "trigger": {
@@ -3062,7 +3094,8 @@
  {
   "id": "japan_germany_fabs",
   "title": "日歐海外合資建廠",
-  "text": "2023至2024年間，配合客戶需求前往日本熊本與德國德勒斯登建廠。",
+  "text": "{date}，配合客戶需求前往日本熊本與德國德勒斯登建廠。",
+  "date_text": {"text": "2023至2024年間"},
   "once": true,
   "speculative": false,
   "trigger": {
@@ -3118,7 +3151,8 @@
  {
   "id": "ai_cowos_boom",
   "title": "AI與CoWoS狂潮爆發",
-  "text": "2023年第二季生成式AI橫空出世，高階AI晶片與CoWoS先進封裝需求暴增。",
+  "text": "{date}生成式AI橫空出世，高階AI晶片與CoWoS先進封裝需求暴增。",
+  "date_text": {"text": "2023年第二季"},
   "once": true,
   "speculative": false,
   "trigger": {
@@ -3179,7 +3213,8 @@
  {
   "id": "taiwan_quake_2024",
   "title": "花蓮強震產線考驗",
-  "text": "2024年第二季台灣發生規模7.2強震，竹中南科廠房緊急疏散。",
+  "text": "{date}台灣發生規模7.2強震，竹中南科廠房緊急疏散。",
+  "date_text": {"text": "2024年第二季"},
   "once": true,
   "speculative": false,
   "trigger": {
@@ -3249,7 +3284,8 @@
  {
   "id": "us_tariffs_2025",
   "title": "美方關稅與232條款",
-  "text": "2025年4月美國啟動半導體232條款調查，進口晶片面臨關稅壓力。",
+  "text": "{date}美國啟動半導體232條款調查，進口晶片面臨關稅壓力。",
+  "date_text": {"text": "2025年4月"},
   "once": true,
   "speculative": false,
   "trigger": {
@@ -3317,7 +3353,8 @@
  {
   "id": "2nm_mass_production",
   "title": "2奈米GAA量產衝刺",
-  "text": "2025年第四季2奈米GAA製程進入量產前夕，良率爬坡面臨關鍵決戰。",
+  "text": "{date}2奈米GAA製程進入量產前夕，良率爬坡面臨關鍵決戰。",
+  "date_text": {"text": "2025年第四季"},
   "once": true,
   "speculative": false,
   "trigger": {

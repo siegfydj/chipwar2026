@@ -21,6 +21,8 @@ from chipwar import tech_licensing as tl
 from chipwar import ActionError, SemiconductorEngine  # noqa: E402
 from chipwar import events as ev  # noqa: E402
 from chipwar import finance  # noqa: E402
+from chipwar import executives as ex  # noqa: E402
+from chipwar import fx_engine as fxe  # noqa: E402
 
 
 def _resolve_event(g: SemiconductorEngine):
@@ -50,6 +52,7 @@ def spam_turn(g: SemiconductorEngine):
     co = g.player
     _resolve_event(g)
     _meeting(g)
+    ex.auto_manage(g)          # T10 executives (no-op when disabled)
     for i in reversed(range(len(g.offers))):
         g.accept_offer(i)
     try:
@@ -93,6 +96,10 @@ def bot_turn(g: SemiconductorEngine):
     co = g.player
     _resolve_event(g)
     _meeting(g)
+    ex.auto_manage(g)          # T10 executives (no-op when disabled)
+    if g.fx is not None:       # PR-010: adaptive treasury, keeps USD only for a fab it means to build
+        building = any(not f.operational for f in co.fabs)
+        fxe.auto_treasury(g, 0.0 if building else g.fab_cost(co.best_node))
     # take offers that fit operational capacity (fabs under construction count only
     # if they finish within 1 quarter)
     cap = g.capacity_by_node()
@@ -117,13 +124,13 @@ def bot_turn(g: SemiconductorEngine):
     building = any(not f.operational for f in co.fabs)
     healthy = co.trust >= 40 and finance.leverage(g) < 1.5
     if not building and healthy and com.get(best, 0) >= cap.get(best, 0) * 0.6:
-        short = cost - co.cash * 0.8
+        short = cost - (co.cash if g.fx is None else fxe.available_cash(g)) * 0.8
         if short > 0:
             try:
                 g.take_loan(min(short, finance.bank_credit_available(g)))
             except ActionError:
                 pass
-            if co.listed and co.cash < cost:
+            if co.listed and (co.cash if g.fx is None else fxe.available_cash(g)) < cost:
                 try:
                     # a real treasurer grosses the issue up for the underwriting fee (T19 F2, when negotiation
                     # is enabled) so the proceeds still cover the shortfall; fee is 0 otherwise
@@ -134,7 +141,7 @@ def bot_turn(g: SemiconductorEngine):
                     g.issue_bond(max(g.cfg["finance"]["bond_min"], min(gross, finance.bond_capacity(g))))
                 except ActionError:
                     pass
-        if co.cash >= cost:
+        if (co.cash if g.fx is None else fxe.available_cash(g)) >= cost:
             g.build_fab(best)
     # T18: license the next node from a rival when it is cheap enough (only when enabled)
     if tl.enabled(g):
@@ -164,8 +171,8 @@ POLICIES = {"competent": bot_turn, "spam": spam_turn}
 
 
 def run(seed: int, verbose: bool, policy: str = "competent", difficulty: str = "normal",
-        company: str = "tsmc") -> dict:
-    g = SemiconductorEngine(seed=seed, difficulty=difficulty, company=company)
+        company: str = "tsmc", offset: str = "none") -> dict:
+    g = SemiconductorEngine(seed=seed, difficulty=difficulty, company=company, offset=offset)
     turn = POLICIES[policy]
     reached = {}
     first_profit = None

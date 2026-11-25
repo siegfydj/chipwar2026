@@ -12,21 +12,31 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PKG = ROOT / "chipwar"
 CDN = "https://cdn.jsdelivr.net/npm/pyodide@0.26.4/"
 
+# Files under chipwar/ that are never put in the web page (paths as in the FILES list of web/index.html).
+NOT_BUNDLED = {
+    # terminal only
+    "cli.py", "__main__.py", "lint.py", "event_links_lint.py",
+    # FX history (PR-010, R-022): not inlined. The build writes it next to the page (data/fx_history.json) and
+    # the page fetches it at boot (docs/design/HISTORY_MODE_FX.md §3.4). Owner decision 2026-11-19.
+    "data/fx_history.json", "fx_data_lint.py",
+}
+
 
 def collect() -> dict:
     files = {}
     for p in sorted(PKG.glob("*.py")):
-        if p.name in ("cli.py", "__main__.py", "lint.py"):
-            continue
-        files[p.name] = p.read_text(encoding="utf-8")
+        if p.name not in NOT_BUNDLED:
+            files[p.name] = p.read_text(encoding="utf-8")
     for p in sorted((PKG / "data").glob("*.json")):
-        files[f"data/{p.name}"] = p.read_text(encoding="utf-8")
+        if f"data/{p.name}" not in NOT_BUNDLED:
+            files[f"data/{p.name}"] = p.read_text(encoding="utf-8")
     return files
 
 
@@ -70,6 +80,17 @@ def build(pyodide_base: str = CDN, inline_stdlib: str = None) -> str:
     return html
 
 
+FX_HISTORY = "data/fx_history.json"
+
+
+def write_fx_history(out_dir: Path) -> Path:
+    """Copy the FX history next to the page; the page fetches it at boot (spec §3.4)."""
+    dest = Path(out_dir) / FX_HISTORY
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes((PKG / FX_HISTORY).read_bytes())
+    return dest
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--pyodide-base", default=CDN)
@@ -79,4 +100,11 @@ if __name__ == "__main__":
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(build(a.pyodide_base, a.inline_stdlib), encoding="utf-8")
+    # Portrait art is intentionally external to the single-file Pyodide bundle.
+    # Keep the relative web/art path working in deployed builds.
+    art_src = ROOT / "web" / "art"
+    if art_src.is_dir():
+        shutil.copytree(art_src, out.parent / "art", dirs_exist_ok=True)
     print(f"wrote {out} ({out.stat().st_size / 1024:.0f} KB)")
+    side = write_fx_history(out.parent)
+    print(f"wrote {side} ({side.stat().st_size / 1024:.0f} KB, fetched by the page at boot)")

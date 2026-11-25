@@ -1,0 +1,132 @@
+{
+  "base_ref": "origin/main",
+  "companies": [
+    "tsmc",
+    "umc",
+    "samsung",
+    "globalfoundries"
+  ],
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50
+  ],
+  "total_pairs": 200,
+  "baseline": {
+    "globalfoundries": {
+      "runs": 50,
+      "term": 42,
+      "bankruptcy": 7,
+      "delisting": 1,
+      "acquisition": 0,
+      "failures": 8
+    },
+    "samsung": {
+      "runs": 50,
+      "term": 46,
+      "bankruptcy": 4,
+      "delisting": 0,
+      "acquisition": 0,
+      "failures": 4
+    },
+    "tsmc": {
+      "runs": 50,
+      "term": 46,
+      "bankruptcy": 4,
+      "delisting": 0,
+      "acquisition": 0,
+      "failures": 4
+    },
+    "umc": {
+      "runs": 50,
+      "term": 32,
+      "bankruptcy": 18,
+      "delisting": 0,
+      "acquisition": 0,
+      "failures": 18
+    }
+  },
+  "current": {
+    "globalfoundries": {
+      "runs": 50,
+      "term": 42,
+      "bankruptcy": 7,
+      "delisting": 1,
+      "acquisition": 0,
+      "failures": 8
+    },
+    "samsung": {
+      "runs": 50,
+      "term": 46,
+      "bankruptcy": 4,
+      "delisting": 0,
+      "acquisition": 0,
+      "failures": 4
+    },
+    "tsmc": {
+      "runs": 50,
+      "term": 46,
+      "bankruptcy": 4,
+      "delisting": 0,
+      "acquisition": 0,
+      "failures": 4
+    },
+    "umc": {
+      "runs": 50,
+      "term": 32,
+      "bankruptcy": 18,
+      "delisting": 0,
+      "acquisition": 0,
+      "failures": 18
+    }
+  },
+  "difference_count": 0,
+  "differences": []
+}

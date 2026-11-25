@@ -29,17 +29,20 @@ RIVAL_WRITABLE = ("strength", "lag_offset", "price_aggr")
 class Rival:
     id: str
     name: str
-    enter_year: int
+    enter_year: float                   # first year in the market; a quarter fraction when R-030 moved it
     strength: float
     timeline: Dict[str, int]
     price_aggr: float = 1.0
-    exit_year: int = 9999
+    poach_aggr: float = 1.0             # T10: executive-poaching aggressiveness (executives.py)
+    exit_year: float = 9999             # last year in the market (the whole year, as before); a fraction when moved
     lag_offset: float = 0.0             # years; events push a rival behind (+) or ahead (-)
     node: Optional[str] = None            # best node currently in production
     history: List[str] = field(default_factory=list)
 
-    def active(self, year: int) -> bool:
-        return self.enter_year <= year <= self.exit_year
+    def active(self, now: float) -> bool:
+        """In the market at ``now`` (year + (quarter - 1) / 4). With whole years this is the old
+        ``enter_year <= year <= exit_year``; a moved exit year ends at the end of that (fractional) year."""
+        return self.enter_year <= now < self.exit_year + 1
 
     def reached(self, node: str, now: float) -> bool:
         y = self.timeline.get(node)
@@ -56,7 +59,7 @@ def update(eng: "SemiconductorEngine"):
         return
     now = eng.year + (eng.quarter - 1) / 4
     for r in eng.rivals:
-        if not r.active(eng.year):
+        if not r.active(now):
             if r.node:
                 eng.log(f"{r.name} 退出晶圓代工市場")
             r.node = None

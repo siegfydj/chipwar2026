@@ -30,7 +30,11 @@ class ActionError(Exception):
 
 def book_equity(eng: "SemiconductorEngine") -> float:
     co = eng.player
-    return co.cash + sum(f.book_value for f in co.fabs) - co.debt
+    equity = co.cash + sum(f.book_value for f in co.fabs) - co.debt
+    if getattr(eng, "fx", None) is not None:        # PR-010: home value of the USD account
+        from . import fx_engine as fxe
+        equity += fxe.usd_home_value(eng)
+    return equity
 
 
 def leverage(eng: "SemiconductorEngine") -> float:
@@ -190,7 +194,7 @@ def strongest_rival_market_value(eng: "SemiconductorEngine"):
     revenue = row.get("foundry_revenue_usd_b") if row else None
     if revenue is None or revenue <= 0:
         return None
-    rivals = [r for r in eng.rivals if r.active(eng.year) and r.node and r.strength > 0]
+    rivals = [r for r in eng.rivals if r.active(eng.now) and r.node and r.strength > 0]
     if not rivals:
         return None
     player_weight = max(0.0, comp.player_strength(eng))

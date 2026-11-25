@@ -44,7 +44,7 @@ def rival_completed_year(eng, rival, tid: str, _memo: Optional[dict] = None) -> 
     memo[tid] = None                      # cycle guard
     techs = eng.techs.techs
     t = techs.get(tid)
-    if t is None or not rival.active(eng.year):
+    if t is None or not rival.active(eng.now):
         return None
     current = now(eng)
     result: Optional[float] = None

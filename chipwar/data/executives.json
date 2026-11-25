@@ -1,0 +1,2158 @@
+{
+  "_comment": "T10 executives (docs/design/EXECUTIVES_FACTIONS.md). Fictional names except the special characters (special=true; exec_050-054 masked tribute names, based_on_real_person=true, owner-approved exception 2026-11-13) which appear only when config executives.special_characters is true. Attributes 0-100; salary = USD million per year (converted to game money by config executives.salary_to_money). Source: Gemini draft reviewed in docs/handoff/incoming/executives_draft_notes.md. bio_is_placeholder=true bios are archetype templates. exec_055-078 (2026-11-22): historical founder/start teams from Perplexity research (docs in /mnt/project-files/chipwar/t10), owner policy: real names by default, hidden with special_characters=false; attributes and salaries are game settings. start_position = post held when the company starts the game; no_poach = founders cannot be poached. historical.verified=false marks entries whose facts conflict with commonly reported history (see review_note); the owner chose to keep them for gameplay. 2026-11-22 corrections: historical mode uses corrected years/posts (historical.researched_years keeps the original research); exec_066 'Chung-Mou Chan' was removed as a duplicate of Morris Chang (Chang Chung-mou, UMC chairman until 1991).",
+  "archetypes": {
+    "yield_master": {
+      "zh": "良率大師",
+      "en": "Yield master"
+    },
+    "process_pioneer": {
+      "zh": "製程先鋒",
+      "en": "Process pioneer"
+    },
+    "fab_builder": {
+      "zh": "建廠專家",
+      "en": "Fab builder"
+    },
+    "visionary": {
+      "zh": "願景型領袖",
+      "en": "Visionary"
+    },
+    "veteran_operator": {
+      "zh": "資深營運",
+      "en": "Veteran operator"
+    },
+    "rising_star": {
+      "zh": "新秀",
+      "en": "Rising star"
+    },
+    "cost_cutter": {
+      "zh": "成本殺手",
+      "en": "Cost cutter"
+    },
+    "turnaround": {
+      "zh": "重整專家",
+      "en": "Turnaround expert"
+    },
+    "deal_maker": {
+      "zh": "談判高手",
+      "en": "Deal maker"
+    },
+    "corporate_spy": {
+      "zh": "商業間諜",
+      "en": "Corporate spy"
+    }
+  },
+  "executives": [
+    {
+      "id": "exec_001",
+      "name_zh": "陳秀麗",
+      "name_en": "Siew Lee Tan",
+      "archetype": "cost_cutter",
+      "available": [
+        1991,
+        2007
+      ],
+      "home": "tsmc",
+      "stamina": 70,
+      "operations": 33,
+      "research": 92,
+      "business": 77,
+      "loyalty": 76,
+      "salary": 2.71,
+      "bio_zh": "財務鐵腕，深諳各項材料與人事成本，能在不犧牲核心品質的前提下將毛利逼至極限。",
+      "bio_en": "A hard-nosed financial leader who knows every cost line and pushes gross margin to the limit without sacrificing core quality.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_002",
+      "name_zh": "姜秀珍",
+      "name_en": "Soo-jin Kang",
+      "archetype": "cost_cutter",
+      "available": [
+        1993,
+        2013
+      ],
+      "home": "tsmc",
+      "stamina": 90,
+      "operations": 95,
+      "research": 87,
+      "business": 40,
+      "loyalty": 48,
+      "salary": 3.59,
+      "bio_zh": "財務鐵腕，深諳各項材料與人事成本，能在不犧牲核心品質的前提下將毛利逼至極限。",
+      "bio_en": "A hard-nosed financial leader who knows every cost line and pushes gross margin to the limit without sacrificing core quality.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_003",
+      "name_zh": "林偉傑",
+      "name_en": "Wei Jie Lim",
+      "archetype": "visionary",
+      "available": [
+        1994,
+        2019
+      ],
+      "home": "tsmc",
+      "stamina": 63,
+      "operations": 43,
+      "research": 74,
+      "business": 63,
+      "loyalty": 94,
+      "salary": 1.45,
+      "bio_zh": "具備宏大格局的戰略家，往往能在景氣循環的谷底大膽下注，押寶下一個十年的關鍵應用。",
+      "bio_en": "A big-picture strategist who makes bold bets at the bottom of the cycle on the next decade's key applications.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_004",
+      "name_zh": "黃文慶",
+      "name_en": "Boon Kheng Ng",
+      "archetype": "yield_master",
+      "available": [
+        1990,
+        2008
+      ],
+      "home": "umc",
+      "stamina": 80,
+      "operations": 97,
+      "research": 91,
+      "business": 40,
+      "loyalty": 72,
+      "salary": 3.88,
+      "bio_zh": "長年駐守無塵室的實戰派，對良率波動有過人的直覺，能揪出設備與材料間的隱微瑕疵。",
+      "bio_en": "A cleanroom veteran with sharp intuition for yield excursions, quick to spot subtle tool and material defects.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_005",
+      "name_zh": "克萊兒·泰勒",
+      "name_en": "Claire Taylor",
+      "archetype": "deal_maker",
+      "available": [
+        1993,
+        2007
+      ],
+      "home": "umc",
+      "stamina": 91,
+      "operations": 54,
+      "research": 88,
+      "business": 91,
+      "loyalty": 45,
+      "salary": 3.78,
+      "bio_zh": "八面玲瓏的商場老手，熟悉大客戶的心理，總能在產能過剩或短缺時簽下最有利的長約。",
+      "bio_en": "A seasoned negotiator who reads major customers well and signs favourable long-term contracts in glut or shortage.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_006",
+      "name_zh": "渡邊春奈",
+      "name_en": "Haruna Watanabe",
+      "archetype": "yield_master",
+      "available": [
+        1992,
+        2006
+      ],
+      "home": "umc",
+      "stamina": 93,
+      "operations": 100,
+      "research": 86,
+      "business": 49,
+      "loyalty": 71,
+      "salary": 3.97,
+      "bio_zh": "長年駐守無塵室的實戰派，對良率波動有過人的直覺，能揪出設備與材料間的隱微瑕疵。",
+      "bio_en": "A cleanroom veteran with sharp intuition for yield excursions, quick to spot subtle tool and material defects.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_007",
+      "name_zh": "麥可·威廉斯",
+      "name_en": "Michael Williams",
+      "archetype": "turnaround",
+      "available": [
+        1990,
+        2012
+      ],
+      "home": "samsung",
+      "stamina": 60,
+      "operations": 74,
+      "research": 56,
+      "business": 85,
+      "loyalty": 52,
+      "salary": 2.93,
+      "bio_zh": "冷靜果斷的重整專家，專門接手陷入困境的事業群，以組織重組與資產調整讓企業重回正軌。",
+      "bio_en": "A decisive restructuring specialist who takes over troubled divisions and brings them back through reorganisation.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_008",
+      "name_zh": "阿米特·庫馬爾",
+      "name_en": "Amit Kumar",
+      "archetype": "visionary",
+      "available": [
+        1989,
+        2011
+      ],
+      "home": "samsung",
+      "stamina": 60,
+      "operations": 83,
+      "research": 15,
+      "business": 67,
+      "loyalty": 91,
+      "salary": 0.77,
+      "bio_zh": "具備宏大格局的戰略家，往往能在景氣循環的谷底大膽下注，押寶下一個十年的關鍵應用。",
+      "bio_en": "A big-picture strategist who makes bold bets at the bottom of the cycle on the next decade's key applications.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_009",
+      "name_zh": "吳明哲",
+      "name_en": "Ming-Che Wu",
+      "archetype": "process_pioneer",
+      "available": [
+        1993,
+        2008
+      ],
+      "home": "samsung",
+      "stamina": 80,
+      "operations": 87,
+      "research": 88,
+      "business": 22,
+      "loyalty": 60,
+      "salary": 2.22,
+      "bio_zh": "醉心於物理極限的研發人，總是推動最積極的微縮藍圖，是新世代電晶體架構的靈魂人物。",
+      "bio_en": "A researcher obsessed with physical limits who drives aggressive scaling roadmaps and next-generation transistor architectures.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_010",
+      "name_zh": "勞拉·加西亞",
+      "name_en": "Laura Garcia",
+      "archetype": "veteran_operator",
+      "available": [
+        1995,
+        2012
+      ],
+      "home": "intel_foundry",
+      "stamina": 58,
+      "operations": 65,
+      "research": 69,
+      "business": 33,
+      "loyalty": 54,
+      "salary": 0.98,
+      "bio_zh": "經歷過數次半導體景氣低谷的元老，人脈極廣；衝勁不如年輕人，但作風穩健。",
+      "bio_en": "An industry elder who has weathered several downturns; less drive than the young, but a wide network and a steady hand.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_011",
+      "name_zh": "莎拉·布朗",
+      "name_en": "Sarah Brown",
+      "archetype": "turnaround",
+      "available": [
+        1987,
+        2012
+      ],
+      "home": "intel_foundry",
+      "stamina": 84,
+      "operations": 45,
+      "research": 86,
+      "business": 21,
+      "loyalty": 73,
+      "salary": 0.2,
+      "bio_zh": "冷靜果斷的重整專家，專門接手陷入困境的事業群，以組織重組與資產調整讓企業重回正軌。",
+      "bio_en": "A decisive restructuring specialist who takes over troubled divisions and brings them back through reorganisation.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_012",
+      "name_zh": "佐藤健一",
+      "name_en": "Kenichi Sato",
+      "archetype": "yield_master",
+      "available": [
+        1995,
+        2015
+      ],
+      "home": "intel_foundry",
+      "stamina": 79,
+      "operations": 94,
+      "research": 62,
+      "business": 84,
+      "loyalty": 65,
+      "salary": 3.88,
+      "bio_zh": "長年駐守無塵室的實戰派，對良率波動有過人的直覺，能揪出設備與材料間的隱微瑕疵。",
+      "bio_en": "A cleanroom veteran with sharp intuition for yield excursions, quick to spot subtle tool and material defects.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_013",
+      "name_zh": "黃世傑",
+      "name_en": "Shih-Chieh Huang",
+      "archetype": "visionary",
+      "available": [
+        2014,
+        2029
+      ],
+      "home": "globalfoundries",
+      "stamina": 60,
+      "operations": 55,
+      "research": 84,
+      "business": 80,
+      "loyalty": 88,
+      "salary": 5.19,
+      "bio_zh": "具備宏大格局的戰略家，往往能在景氣循環的谷底大膽下注，押寶下一個十年的關鍵應用。",
+      "bio_en": "A big-picture strategist who makes bold bets at the bottom of the cycle on the next decade's key applications.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_014",
+      "name_zh": "李瑞妍",
+      "name_en": "Seo-yeon Lee",
+      "archetype": "cost_cutter",
+      "available": [
+        2013,
+        2027
+      ],
+      "home": "globalfoundries",
+      "stamina": 80,
+      "operations": 94,
+      "research": 42,
+      "business": 70,
+      "loyalty": 73,
+      "salary": 4.62,
+      "bio_zh": "財務鐵腕，深諳各項材料與人事成本，能在不犧牲核心品質的前提下將毛利逼至極限。",
+      "bio_en": "A hard-nosed financial leader who knows every cost line and pushes gross margin to the limit without sacrificing core quality.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_015",
+      "name_zh": "陳靜",
+      "name_en": "Jing Chen",
+      "archetype": "rising_star",
+      "available": [
+        2003,
+        2023
+      ],
+      "home": "smic",
+      "stamina": 85,
+      "operations": 29,
+      "research": 98,
+      "business": 37,
+      "loyalty": 89,
+      "salary": 1.05,
+      "bio_zh": "學習力驚人且勇於打破常規的新秀；經驗尚淺，但已被視為未來的接班梯隊。",
+      "bio_en": "A fast-learning newcomer willing to break convention; short on experience but already seen as future leadership.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_016",
+      "name_zh": "崔智恩",
+      "name_en": "Ji-eun Choi",
+      "archetype": "deal_maker",
+      "available": [
+        2005,
+        2022
+      ],
+      "home": "smic",
+      "stamina": 67,
+      "operations": 54,
+      "research": 76,
+      "business": 90,
+      "loyalty": 89,
+      "salary": 4.48,
+      "bio_zh": "八面玲瓏的商場老手，熟悉大客戶的心理，總能在產能過剩或短缺時簽下最有利的長約。",
+      "bio_en": "A seasoned negotiator who reads major customers well and signs favourable long-term contracts in glut or shortage.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_017",
+      "name_zh": "尼哈·辛格",
+      "name_en": "Neha Singh",
+      "archetype": "fab_builder",
+      "available": [
+        1993,
+        2009
+      ],
+      "home": "chartered",
+      "stamina": 83,
+      "operations": 75,
+      "research": 69,
+      "business": 39,
+      "loyalty": 86,
+      "salary": 1.68,
+      "bio_zh": "建廠專家，熟稔各地法規、環評與供應鏈調度，能以高效率與低成本建立大型晶圓廠。",
+      "bio_en": "A fab construction expert who masters local regulation and supply chains to build large fabs quickly and cheaply.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_018",
+      "name_zh": "張強",
+      "name_en": "Qiang Zhang",
+      "archetype": "rising_star",
+      "available": [
+        1988,
+        2003
+      ],
+      "home": "chartered",
+      "stamina": 87,
+      "operations": 59,
+      "research": 94,
+      "business": 11,
+      "loyalty": 92,
+      "salary": 0.94,
+      "bio_zh": "學習力驚人且勇於打破常規的新秀；經驗尚淺，但已被視為未來的接班梯隊。",
+      "bio_en": "A fast-learning newcomer willing to break convention; short on experience but already seen as future leadership.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_019",
+      "name_zh": "大衛·瓊斯",
+      "name_en": "David Jones",
+      "archetype": "turnaround",
+      "available": [
+        1999,
+        2018
+      ],
+      "home": "startup",
+      "stamina": 87,
+      "operations": 77,
+      "research": 55,
+      "business": 45,
+      "loyalty": 94,
+      "salary": 2.18,
+      "bio_zh": "冷靜果斷的重整專家，專門接手陷入困境的事業群，以組織重組與資產調整讓企業重回正軌。",
+      "bio_en": "A decisive restructuring specialist who takes over troubled divisions and brings them back through reorganisation.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_020",
+      "name_zh": "艾瑪·湯瑪斯",
+      "name_en": "Emma Thomas",
+      "archetype": "deal_maker",
+      "available": [
+        2003,
+        2018
+      ],
+      "home": "startup",
+      "stamina": 76,
+      "operations": 31,
+      "research": 56,
+      "business": 67,
+      "loyalty": 86,
+      "salary": 0.46,
+      "bio_zh": "八面玲瓏的商場老手，熟悉大客戶的心理，總能在產能過剩或短缺時簽下最有利的長約。",
+      "bio_en": "A seasoned negotiator who reads major customers well and signs favourable long-term contracts in glut or shortage.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_021",
+      "name_zh": "湯瑪斯·馬丁",
+      "name_en": "Thomas Martin",
+      "archetype": "fab_builder",
+      "available": [
+        2001,
+        2021
+      ],
+      "home": "any",
+      "stamina": 92,
+      "operations": 46,
+      "research": 73,
+      "business": 41,
+      "loyalty": 83,
+      "salary": 0.65,
+      "bio_zh": "建廠專家，熟稔各地法規、環評與供應鏈調度，能以高效率與低成本建立大型晶圓廠。",
+      "bio_en": "A fab construction expert who masters local regulation and supply chains to build large fabs quickly and cheaply.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_022",
+      "name_zh": "劉志遠",
+      "name_en": "Zhiyuan Liu",
+      "archetype": "process_pioneer",
+      "available": [
+        2000,
+        2023
+      ],
+      "home": "any",
+      "stamina": 82,
+      "operations": 26,
+      "research": 84,
+      "business": 53,
+      "loyalty": 78,
+      "salary": 0.94,
+      "bio_zh": "醉心於物理極限的研發人，總是推動最積極的微縮藍圖，是新世代電晶體架構的靈魂人物。",
+      "bio_en": "A researcher obsessed with physical limits who drives aggressive scaling roadmaps and next-generation transistor architectures.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_023",
+      "name_zh": "金道允",
+      "name_en": "Do-yoon Kim",
+      "archetype": "rising_star",
+      "available": [
+        1997,
+        2022
+      ],
+      "home": "any",
+      "stamina": 96,
+      "operations": 51,
+      "research": 30,
+      "business": 70,
+      "loyalty": 83,
+      "salary": 0.2,
+      "bio_zh": "學習力驚人且勇於打破常規的新秀；經驗尚淺，但已被視為未來的接班梯隊。",
+      "bio_en": "A fast-learning newcomer willing to break convention; short on experience but already seen as future leadership.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_024",
+      "name_zh": "山傑·梅塔",
+      "name_en": "Sanjay Mehta",
+      "archetype": "process_pioneer",
+      "available": [
+        2004,
+        2028
+      ],
+      "home": "any",
+      "stamina": 73,
+      "operations": 26,
+      "research": 76,
+      "business": 50,
+      "loyalty": 66,
+      "salary": 0.7,
+      "bio_zh": "醉心於物理極限的研發人，總是推動最積極的微縮藍圖，是新世代電晶體架構的靈魂人物。",
+      "bio_en": "A researcher obsessed with physical limits who drives aggressive scaling roadmaps and next-generation transistor architectures.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_025",
+      "name_zh": "張志明",
+      "name_en": "Chih-Ming Chang",
+      "archetype": "cost_cutter",
+      "available": [
+        2004,
+        2020
+      ],
+      "home": "any",
+      "stamina": 69,
+      "operations": 59,
+      "research": 85,
+      "business": 16,
+      "loyalty": 89,
+      "salary": 1.17,
+      "bio_zh": "財務鐵腕，深諳各項材料與人事成本，能在不犧牲核心品質的前提下將毛利逼至極限。",
+      "bio_en": "A hard-nosed financial leader who knows every cost line and pushes gross margin to the limit without sacrificing core quality.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_026",
+      "name_zh": "王偉",
+      "name_en": "Wei Wang",
+      "archetype": "visionary",
+      "available": [
+        1998,
+        2022
+      ],
+      "home": "any",
+      "stamina": 76,
+      "operations": 100,
+      "research": 83,
+      "business": 49,
+      "loyalty": 88,
+      "salary": 4.82,
+      "bio_zh": "具備宏大格局的戰略家，往往能在景氣循環的谷底大膽下注，押寶下一個十年的關鍵應用。",
+      "bio_en": "A big-picture strategist who makes bold bets at the bottom of the cycle on the next decade's key applications.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_027",
+      "name_zh": "王淑芬",
+      "name_en": "Shu-Fen Wang",
+      "archetype": "process_pioneer",
+      "available": [
+        1996,
+        2014
+      ],
+      "home": "any",
+      "stamina": 75,
+      "operations": 74,
+      "research": 80,
+      "business": 38,
+      "loyalty": 93,
+      "salary": 2.87,
+      "bio_zh": "醉心於物理極限的研發人，總是推動最積極的微縮藍圖，是新世代電晶體架構的靈魂人物。",
+      "bio_en": "A researcher obsessed with physical limits who drives aggressive scaling roadmaps and next-generation transistor architectures.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_028",
+      "name_zh": "鈴木美咲",
+      "name_en": "Misaki Suzuki",
+      "archetype": "fab_builder",
+      "available": [
+        1996,
+        2015
+      ],
+      "home": "any",
+      "stamina": 94,
+      "operations": 83,
+      "research": 100,
+      "business": 16,
+      "loyalty": 92,
+      "salary": 2.95,
+      "bio_zh": "建廠專家，熟稔各地法規、環評與供應鏈調度，能以高效率與低成本建立大型晶圓廠。",
+      "bio_en": "A fab construction expert who masters local regulation and supply chains to build large fabs quickly and cheaply.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_029",
+      "name_zh": "理查·米勒",
+      "name_en": "Richard Miller",
+      "archetype": "cost_cutter",
+      "available": [
+        1998,
+        2010
+      ],
+      "home": "any",
+      "stamina": 90,
+      "operations": 65,
+      "research": 43,
+      "business": 79,
+      "loyalty": 61,
+      "salary": 2.35,
+      "bio_zh": "財務鐵腕，深諳各項材料與人事成本，能在不犧牲核心品質的前提下將毛利逼至極限。",
+      "bio_en": "A hard-nosed financial leader who knows every cost line and pushes gross margin to the limit without sacrificing core quality.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_030",
+      "name_zh": "李柏翰",
+      "name_en": "Po-Han Lee",
+      "archetype": "veteran_operator",
+      "available": [
+        1996,
+        2011
+      ],
+      "home": "any",
+      "stamina": 59,
+      "operations": 16,
+      "research": 51,
+      "business": 100,
+      "loyalty": 93,
+      "salary": 1.07,
+      "bio_zh": "經歷過數次半導體景氣低谷的元老，人脈極廣；衝勁不如年輕人，但作風穩健。",
+      "bio_en": "An industry elder who has weathered several downturns; less drive than the young, but a wide network and a steady hand.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_031",
+      "name_zh": "陳建宇",
+      "name_en": "Chien-Yu Chen",
+      "archetype": "rising_star",
+      "available": [
+        2008,
+        2020
+      ],
+      "home": "any",
+      "stamina": 99,
+      "operations": 47,
+      "research": 35,
+      "business": 76,
+      "loyalty": 90,
+      "salary": 0.85,
+      "bio_zh": "學習力驚人且勇於打破常規的新秀；經驗尚淺，但已被視為未來的接班梯隊。",
+      "bio_en": "A fast-learning newcomer willing to break convention; short on experience but already seen as future leadership.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_032",
+      "name_zh": "劉冠宇",
+      "name_en": "Kuan-Yu Liu",
+      "archetype": "deal_maker",
+      "available": [
+        2009,
+        2021
+      ],
+      "home": "any",
+      "stamina": 71,
+      "operations": 57,
+      "research": 32,
+      "business": 79,
+      "loyalty": 80,
+      "salary": 1.79,
+      "bio_zh": "八面玲瓏的商場老手，熟悉大客戶的心理，總能在產能過剩或短缺時簽下最有利的長約。",
+      "bio_en": "A seasoned negotiator who reads major customers well and signs favourable long-term contracts in glut or shortage.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_033",
+      "name_zh": "李曉雯",
+      "name_en": "Xiaowen Li",
+      "archetype": "deal_maker",
+      "available": [
+        2009,
+        2030
+      ],
+      "home": "any",
+      "stamina": 93,
+      "operations": 67,
+      "research": 47,
+      "business": 95,
+      "loyalty": 83,
+      "salary": 4.6,
+      "bio_zh": "八面玲瓏的商場老手，熟悉大客戶的心理，總能在產能過剩或短缺時簽下最有利的長約。",
+      "bio_en": "A seasoned negotiator who reads major customers well and signs favourable long-term contracts in glut or shortage.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_034",
+      "name_zh": "楊宗翰",
+      "name_en": "Tsung-Han Yang",
+      "archetype": "yield_master",
+      "available": [
+        2011,
+        2028
+      ],
+      "home": "any",
+      "stamina": 82,
+      "operations": 77,
+      "research": 69,
+      "business": 17,
+      "loyalty": 88,
+      "salary": 1.23,
+      "bio_zh": "長年駐守無塵室的實戰派，對良率波動有過人的直覺，能揪出設備與材料間的隱微瑕疵。",
+      "bio_en": "A cleanroom veteran with sharp intuition for yield excursions, quick to spot subtle tool and material defects.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_035",
+      "name_zh": "約翰·哈里斯",
+      "name_en": "John Harris",
+      "archetype": "veteran_operator",
+      "available": [
+        2011,
+        2024
+      ],
+      "home": "any",
+      "stamina": 55,
+      "operations": 57,
+      "research": 34,
+      "business": 65,
+      "loyalty": 80,
+      "salary": 0.58,
+      "bio_zh": "經歷過數次半導體景氣低谷的元老，人脈極廣；衝勁不如年輕人，但作風穩健。",
+      "bio_en": "An industry elder who has weathered several downturns; less drive than the young, but a wide network and a steady hand.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_036",
+      "name_zh": "高橋大地",
+      "name_en": "Daichi Takahashi",
+      "archetype": "veteran_operator",
+      "available": [
+        2008,
+        2025
+      ],
+      "home": "any",
+      "stamina": 53,
+      "operations": 59,
+      "research": 82,
+      "business": 93,
+      "loyalty": 95,
+      "salary": 6.37,
+      "bio_zh": "經歷過數次半導體景氣低谷的元老，人脈極廣；衝勁不如年輕人，但作風穩健。",
+      "bio_en": "An industry elder who has weathered several downturns; less drive than the young, but a wide network and a steady hand.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_037",
+      "name_zh": "普里亞·夏爾馬",
+      "name_en": "Priya Sharma",
+      "archetype": "yield_master",
+      "available": [
+        2011,
+        2030
+      ],
+      "home": "any",
+      "stamina": 89,
+      "operations": 94,
+      "research": 47,
+      "business": 85,
+      "loyalty": 62,
+      "salary": 5.57,
+      "bio_zh": "長年駐守無塵室的實戰派，對良率波動有過人的直覺，能揪出設備與材料間的隱微瑕疵。",
+      "bio_en": "A cleanroom veteran with sharp intuition for yield excursions, quick to spot subtle tool and material defects.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_038",
+      "name_zh": "田中由美",
+      "name_en": "Yumi Tanaka",
+      "archetype": "deal_maker",
+      "available": [
+        2007,
+        2028
+      ],
+      "home": "any",
+      "stamina": 87,
+      "operations": 79,
+      "research": 70,
+      "business": 98,
+      "loyalty": 82,
+      "salary": 7.6,
+      "bio_zh": "八面玲瓏的商場老手，熟悉大客戶的心理，總能在產能過剩或短缺時簽下最有利的長約。",
+      "bio_en": "A seasoned negotiator who reads major customers well and signs favourable long-term contracts in glut or shortage.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_039",
+      "name_zh": "伊藤翔",
+      "name_en": "Sho Ito",
+      "archetype": "turnaround",
+      "available": [
+        2009,
+        2030
+      ],
+      "home": "any",
+      "stamina": 64,
+      "operations": 83,
+      "research": 74,
+      "business": 38,
+      "loyalty": 70,
+      "salary": 3.69,
+      "bio_zh": "冷靜果斷的重整專家，專門接手陷入困境的事業群，以組織重組與資產調整讓企業重回正軌。",
+      "bio_en": "A decisive restructuring specialist who takes over troubled divisions and brings them back through reorganisation.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_040",
+      "name_zh": "艾蜜莉·強森",
+      "name_en": "Emily Johnson",
+      "archetype": "yield_master",
+      "available": [
+        2013,
+        2030
+      ],
+      "home": "any",
+      "stamina": 60,
+      "operations": 98,
+      "research": 10,
+      "business": 71,
+      "loyalty": 74,
+      "salary": 2.19,
+      "bio_zh": "長年駐守無塵室的實戰派，對良率波動有過人的直覺，能揪出設備與材料間的隱微瑕疵。",
+      "bio_en": "A cleanroom veteran with sharp intuition for yield excursions, quick to spot subtle tool and material defects.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_041",
+      "name_zh": "安娜·戴維斯",
+      "name_en": "Anna Davis",
+      "archetype": "veteran_operator",
+      "available": [
+        2023,
+        2030
+      ],
+      "home": "any",
+      "stamina": 49,
+      "operations": 99,
+      "research": 74,
+      "business": 46,
+      "loyalty": 86,
+      "salary": 5.22,
+      "bio_zh": "經歷過數次半導體景氣低谷的元老，人脈極廣；衝勁不如年輕人，但作風穩健。",
+      "bio_en": "An industry elder who has weathered several downturns; less drive than the young, but a wide network and a steady hand.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_042",
+      "name_zh": "保羅·安德森",
+      "name_en": "Paul Anderson",
+      "archetype": "fab_builder",
+      "available": [
+        2025,
+        2030
+      ],
+      "home": "any",
+      "stamina": 83,
+      "operations": 97,
+      "research": 23,
+      "business": 99,
+      "loyalty": 71,
+      "salary": 5.27,
+      "bio_zh": "建廠專家，熟稔各地法規、環評與供應鏈調度，能以高效率與低成本建立大型晶圓廠。",
+      "bio_en": "A fab construction expert who masters local regulation and supply chains to build large fabs quickly and cheaply.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_043",
+      "name_zh": "拉傑·帕特爾",
+      "name_en": "Raj Patel",
+      "archetype": "process_pioneer",
+      "available": [
+        2016,
+        2030
+      ],
+      "home": "any",
+      "stamina": 61,
+      "operations": 99,
+      "research": 100,
+      "business": 56,
+      "loyalty": 72,
+      "salary": 8.0,
+      "bio_zh": "醉心於物理極限的研發人，總是推動最積極的微縮藍圖，是新世代電晶體架構的靈魂人物。",
+      "bio_en": "A researcher obsessed with physical limits who drives aggressive scaling roadmaps and next-generation transistor architectures.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_044",
+      "name_zh": "朴俊熙",
+      "name_en": "Jun-hee Park",
+      "archetype": "rising_star",
+      "available": [
+        2020,
+        2030
+      ],
+      "home": "any",
+      "stamina": 85,
+      "operations": 20,
+      "research": 73,
+      "business": 73,
+      "loyalty": 62,
+      "salary": 1.49,
+      "bio_zh": "學習力驚人且勇於打破常規的新秀；經驗尚淺，但已被視為未來的接班梯隊。",
+      "bio_en": "A fast-learning newcomer willing to break convention; short on experience but already seen as future leadership.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_045",
+      "name_zh": "趙磊",
+      "name_en": "Lei Zhao",
+      "archetype": "fab_builder",
+      "available": [
+        2020,
+        2030
+      ],
+      "home": "any",
+      "stamina": 77,
+      "operations": 66,
+      "research": 94,
+      "business": 55,
+      "loyalty": 64,
+      "salary": 5.2,
+      "bio_zh": "建廠專家，熟稔各地法規、環評與供應鏈調度，能以高效率與低成本建立大型晶圓廠。",
+      "bio_en": "A fab construction expert who masters local regulation and supply chains to build large fabs quickly and cheaply.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_046",
+      "name_zh": "林雅雯",
+      "name_en": "Ya-Wen Lin",
+      "archetype": "visionary",
+      "available": [
+        2019,
+        2030
+      ],
+      "home": "any",
+      "stamina": 88,
+      "operations": 75,
+      "research": 66,
+      "business": 43,
+      "loyalty": 77,
+      "salary": 2.91,
+      "bio_zh": "具備宏大格局的戰略家，往往能在景氣循環的谷底大膽下注，押寶下一個十年的關鍵應用。",
+      "bio_en": "A big-picture strategist who makes bold bets at the bottom of the cycle on the next decade's key applications.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_047",
+      "name_zh": "蔡佩君",
+      "name_en": "Pei-Chun Tsai",
+      "archetype": "process_pioneer",
+      "available": [
+        2021,
+        2030
+      ],
+      "home": "any",
+      "stamina": 72,
+      "operations": 86,
+      "research": 87,
+      "business": 33,
+      "loyalty": 92,
+      "salary": 4.54,
+      "bio_zh": "醉心於物理極限的研發人，總是推動最積極的微縮藍圖，是新世代電晶體架構的靈魂人物。",
+      "bio_en": "A researcher obsessed with physical limits who drives aggressive scaling roadmaps and next-generation transistor architectures.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_048",
+      "name_zh": "鄭宇成",
+      "name_en": "Woo-sung Jung",
+      "archetype": "turnaround",
+      "available": [
+        2017,
+        2030
+      ],
+      "home": "any",
+      "stamina": 83,
+      "operations": 84,
+      "research": 59,
+      "business": 30,
+      "loyalty": 60,
+      "salary": 1.89,
+      "bio_zh": "冷靜果斷的重整專家，專門接手陷入困境的事業群，以組織重組與資產調整讓企業重回正軌。",
+      "bio_en": "A decisive restructuring specialist who takes over troubled divisions and brings them back through reorganisation.",
+      "bio_is_placeholder": true,
+      "special": false
+    },
+    {
+      "id": "exec_049",
+      "name_zh": "黃有栖",
+      "name_en": "Alice Huang",
+      "archetype": "corporate_spy",
+      "available": [
+        2022,
+        2030
+      ],
+      "home": "any",
+      "stamina": 95,
+      "operations": 20,
+      "research": 30,
+      "business": 100,
+      "loyalty": 15,
+      "salary": 6.5,
+      "bio_zh": "擁有「商業間諜」與「美色」特殊能力的隱藏人物。長於攻心與滲透，能以交際手腕與情報戰從內部瓦解對手陣營，是遊走於各國企業間的危險黑天鵝。",
+      "bio_en": "A hidden character with 'Corporate Spy' and 'Charm' abilities. Mastering psychological warfare and infiltration, she tears down tech giants from within as a dangerous black swan.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [
+        "corporate_spy",
+        "charm"
+      ],
+      "based_on_real_person": false
+    },
+    {
+      "id": "exec_050",
+      "name_zh": "伊隆·馬〇克",
+      "name_en": "E**n M**k",
+      "archetype": "visionary",
+      "available": [
+        2008,
+        2030
+      ],
+      "home": "any",
+      "stamina": 99,
+      "operations": 20,
+      "research": 60,
+      "business": 95,
+      "loyalty": 30,
+      "salary": 7.5,
+      "bio_zh": "跨星際的狂人企業家，掌握龐大的終端需求與電動車供應鏈。常以極端的談判手段逼迫代工廠降價，但其描繪的願景總能吸引海量資本。",
+      "bio_en": "Interplanetary visionary mastering EV supply chains. Uses extreme negotiation tactics against foundries, but his grandiose visions attract massive capital.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true
+    },
+    {
+      "id": "exec_051",
+      "name_zh": "黃〇勳",
+      "name_en": "J****n H***g",
+      "archetype": "deal_maker",
+      "available": [
+        1993,
+        2030
+      ],
+      "home": "any",
+      "stamina": 90,
+      "operations": 40,
+      "research": 70,
+      "business": 100,
+      "loyalty": 85,
+      "salary": 8.0,
+      "bio_zh": "穿著標誌性黑皮衣的傳奇台裔CEO，引領平行運算與AI晶片革命。刀法精準，深諳如何將代工廠產能效益極大化，是各家爭搶的超級VIP。",
+      "bio_en": "Legendary leather-clad CEO leading the AI chip revolution. A master of maximizing fab capacity efficiency and the industry's ultimate VIP client.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true
+    },
+    {
+      "id": "exec_052",
+      "name_zh": "蘇〇姿",
+      "name_en": "L**a S*",
+      "archetype": "turnaround",
+      "available": [
+        2014,
+        2030
+      ],
+      "home": "any",
+      "stamina": 85,
+      "operations": 80,
+      "research": 90,
+      "business": 75,
+      "loyalty": 90,
+      "salary": 6.8,
+      "bio_zh": "兼具頂尖技術與手腕的半導體女王。曾在公司瀕臨破產之際接任，藉由精準押寶先進製程與小晶片架構，成功上演史詩級的絕地大反攻。",
+      "bio_en": "The semiconductor queen blending technical mastery with sharp business acumen. She rescued a failing giant with precise bets on advanced nodes, orchestrating an epic turnaround.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true
+    },
+    {
+      "id": "exec_053",
+      "name_zh": "提姆·庫〇",
+      "name_en": "T*m C**k",
+      "archetype": "cost_cutter",
+      "available": [
+        2011,
+        2030
+      ],
+      "home": "any",
+      "stamina": 80,
+      "operations": 100,
+      "research": 30,
+      "business": 90,
+      "loyalty": 95,
+      "salary": 7.2,
+      "bio_zh": "供應鏈管理的無情大師，掌控全球最大消費電子帝國的採購命脈。對良率與成本有著近乎病態的苛求，能在無形中榨乾供應商的最後一滴利潤。",
+      "bio_en": "A ruthless master of supply chain logistics controlling a massive consumer electronics empire. His obsessive demands for yield and cost reduction squeeze every drop of profit from suppliers.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true
+    },
+    {
+      "id": "exec_054",
+      "name_zh": "孫〇義",
+      "name_en": "M*********i S*n",
+      "archetype": "visionary",
+      "available": [
+        1990,
+        2030
+      ],
+      "home": "any",
+      "stamina": 85,
+      "operations": 20,
+      "research": 20,
+      "business": 100,
+      "loyalty": 50,
+      "salary": 6.0,
+      "bio_zh": "揮舞著千億規模願景基金的日本投資狂人。擅長以驚人的資本槓桿收購矽智財(IP)龍頭與半導體新創，試圖壟斷未來三十年的科技底層架構。",
+      "bio_en": "A Japanese investment maverick wielding massive vision funds. He leverages capital to acquire key IP leaders and startups, aiming to monopolize the tech foundation for the next thirty years.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true
+    },
+    {
+      "id": "exec_055",
+      "name_zh": "張忠謀",
+      "name_en": "Morris Chang",
+      "archetype": "visionary",
+      "available": [
+        1987,
+        2018
+      ],
+      "home": "tsmc",
+      "stamina": 85,
+      "operations": 70,
+      "research": 75,
+      "business": 95,
+      "loyalty": 100,
+      "salary": 3.0,
+      "bio_zh": "台積電創辦人，1987 年創立公司並任董事長至 2018 年，開創專業晶圓代工模式。曾任德州儀器高階主管。",
+      "bio_en": "Founded TSMC in 1987 and chaired it until 2018, creating the dedicated-foundry business model; formerly a senior Texas Instruments executive.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "Founder & Chairman",
+        "relationship_to_start": "founder",
+        "years_at_company": [
+          1987,
+          2018
+        ],
+        "confidence": "high",
+        "sources": [
+          "https://www.tsmc.com/english/aboutTSMC",
+          "https://www.tsmc.com/english/investorRelations/annual_reports"
+        ],
+        "verified": true
+      },
+      "start_position": "ceo",
+      "no_poach": true
+    },
+    {
+      "id": "exec_056",
+      "name_zh": "曾繁城",
+      "name_en": "F.C. Tseng",
+      "archetype": "process_pioneer",
+      "available": [
+        1987,
+        2018
+      ],
+      "home": "tsmc",
+      "stamina": 80,
+      "operations": 75,
+      "research": 88,
+      "business": 45,
+      "loyalty": 95,
+      "salary": 2.0,
+      "bio_zh": "台積電創始團隊成員，主導早期技術開發，後任副董事長。",
+      "bio_en": "Member of TSMC's founding team who led its early technology development and later served as vice chairman.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "Executive Vice President, R&D",
+        "relationship_to_start": "at_start",
+        "years_at_company": [
+          1987,
+          2018
+        ],
+        "confidence": "medium",
+        "sources": [
+          "https://www.tsmc.com/english/investorRelations/annual_reports",
+          "https://www.tsmc.com/english/newsCenter/news/2018/20180605"
+        ],
+        "verified": true
+      },
+      "start_position": "cto",
+      "no_poach": false
+    },
+    {
+      "id": "exec_057",
+      "name_zh": "曹興誠",
+      "name_en": "Robert H. C. Tsao",
+      "archetype": "deal_maker",
+      "available": [
+        1987,
+        2006
+      ],
+      "home": "umc",
+      "stamina": 85,
+      "operations": 65,
+      "research": 60,
+      "business": 92,
+      "loyalty": 100,
+      "salary": 2.5,
+      "bio_zh": "聯電創辦人之一，1980 年起領導公司，1990 年任總經理，帶領聯電早期成長與轉型晶圓代工。曾任職工研院。",
+      "bio_en": "A UMC founder who led the company from 1980 and was its president in 1990, driving early growth and the shift to foundry; formerly at ITRI.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "President",
+        "relationship_to_start": "founder",
+        "years_at_company": [
+          1980,
+          2006
+        ],
+        "confidence": "high",
+        "sources": [
+          "https://www.umc.com/en/Milestone/UMC_milestone",
+          "http://archive.computerhistory.org/resources/access/text/2013/04/102723447-05-01-acc.pdf"
+        ],
+        "verified": true
+      },
+      "start_position": "ceo",
+      "no_poach": true
+    },
+    {
+      "id": "exec_058",
+      "name_zh": "尹鍾龍",
+      "name_en": "Jong-yong Yun",
+      "archetype": "turnaround",
+      "available": [
+        1996,
+        2008
+      ],
+      "home": "samsung",
+      "stamina": 75,
+      "operations": 85,
+      "research": 60,
+      "business": 85,
+      "loyalty": 95,
+      "salary": 4.0,
+      "bio_zh": "1996～2008 年任三星電子執行長，任內三星晶圓代工開始承接外部客戶。",
+      "bio_en": "CEO of Samsung Electronics from 1996 to 2008, the period in which its foundry business began serving external customers.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "CEO of Samsung Electronics",
+        "relationship_to_start": "at_start",
+        "years_at_company": [
+          1996,
+          2008
+        ],
+        "confidence": "high",
+        "sources": [
+          "https://images.samsung.com/is/content/samsung/p5/co/aboutsamsung/2005_E.pdf",
+          "https://images.samsung.com/is/content/samsung/p5/global/ir/docs/SE2008_eng_final.pdf"
+        ],
+        "verified": true
+      },
+      "start_position": "ceo",
+      "no_poach": false
+    },
+    {
+      "id": "exec_059",
+      "name_zh": "權五鉉",
+      "name_en": "Oh-Hyun Kwon",
+      "archetype": "veteran_operator",
+      "available": [
+        2000,
+        2018
+      ],
+      "home": "samsung",
+      "stamina": 85,
+      "operations": 88,
+      "research": 80,
+      "business": 55,
+      "loyalty": 90,
+      "salary": 3.0,
+      "bio_zh": "2005 年任三星 System LSI 事業部總裁，任內擴大對外晶圓代工並與高通簽下代工合作。",
+      "bio_en": "President of Samsung's System LSI business in 2005, when it expanded external foundry services and signed a foundry agreement with Qualcomm.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "President, System LSI Business",
+        "relationship_to_start": "at_start",
+        "years_at_company": [
+          2000,
+          2018
+        ],
+        "confidence": "high",
+        "sources": [
+          "https://www.qualcomm.com/news/releases/2005/11/qualcomm-selects-samsung-electronics-co-ltd-new-supply-partnership",
+          "https://images.samsung.com/is/content/samsung/p5/co/aboutsamsung/2005_E.pdf"
+        ],
+        "verified": true
+      },
+      "start_position": "coo",
+      "no_poach": false
+    },
+    {
+      "id": "exec_060",
+      "name_zh": "李潤雨",
+      "name_en": "Yoon-Woo Lee",
+      "archetype": "process_pioneer",
+      "available": [
+        2005,
+        2008
+      ],
+      "home": "samsung",
+      "stamina": 70,
+      "operations": 70,
+      "research": 85,
+      "business": 50,
+      "loyalty": 90,
+      "salary": 3.0,
+      "bio_zh": "三星電子副會長兼技術長，任期正值三星晶圓代工開始服務外部客戶。",
+      "bio_en": "Vice chairman and corporate CTO of Samsung Electronics while its foundry business began serving external customers.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "Vice Chairman, Corporate CTO and Global Collaboration",
+        "relationship_to_start": "at_start",
+        "years_at_company": [
+          2005,
+          2008
+        ],
+        "confidence": "high",
+        "sources": [
+          "https://images.samsung.com/is/content/samsung/p5/global/ir/docs/SE2008_eng_final.pdf",
+          "https://images.samsung.com/is/content/samsung/p5/in/aboutsamsung/2007_E.pdf"
+        ],
+        "verified": true
+      },
+      "start_position": "cto",
+      "no_poach": false
+    },
+    {
+      "id": "exec_061",
+      "name_zh": "Doug Grose",
+      "name_en": "Doug Grose",
+      "archetype": "fab_builder",
+      "available": [
+        2009,
+        2011
+      ],
+      "home": "globalfoundries",
+      "stamina": 80,
+      "operations": 88,
+      "research": 60,
+      "business": 55,
+      "loyalty": 85,
+      "salary": 2.5,
+      "bio_zh": "格羅方德 2009 年自 AMD 分拆後的首任執行長，原任 AMD 製造營運資深副總裁。",
+      "bio_en": "GlobalFoundries' first CEO after its 2009 spin-off from AMD; previously AMD's senior vice president of manufacturing operations.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "Chief Executive Officer",
+        "relationship_to_start": "at_start",
+        "years_at_company": [
+          2009,
+          2011
+        ],
+        "confidence": "high",
+        "sources": [
+          "https://www.sec.gov/Archives/edgar/data/2488/000119312509083507/dex991.htm",
+          "https://www.informationweek.com/it-infrastructure/amd-spins-off-globalfoundries-chip-making-unit"
+        ],
+        "verified": true
+      },
+      "start_position": "ceo",
+      "no_poach": false
+    },
+    {
+      "id": "exec_062",
+      "name_zh": "張汝京",
+      "name_en": "Richard Chang",
+      "archetype": "fab_builder",
+      "available": [
+        2000,
+        2009
+      ],
+      "home": "smic",
+      "stamina": 90,
+      "operations": 90,
+      "research": 70,
+      "business": 65,
+      "loyalty": 100,
+      "salary": 1.5,
+      "bio_zh": "中芯國際創辦人，2000 年創立公司並任總裁兼執行長至 2009 年。曾任職德州儀器與世大半導體。",
+      "bio_en": "Founded SMIC in 2000 and led it as president and CEO until 2009; formerly at Texas Instruments and Worldwide Semiconductor.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "Founder, President and CEO",
+        "relationship_to_start": "founder",
+        "years_at_company": [
+          2000,
+          2009
+        ],
+        "confidence": "high",
+        "sources": [
+          "https://www.smics.com/en/site/news_read/4321",
+          "https://www.eetimes.com/update-smic-founder-chang-quits-post/"
+        ],
+        "verified": true
+      },
+      "start_position": "ceo",
+      "no_poach": true
+    },
+    {
+      "id": "exec_063",
+      "name_zh": "Pat Gelsinger",
+      "name_en": "Pat Gelsinger",
+      "archetype": "visionary",
+      "available": [
+        2021,
+        2024
+      ],
+      "home": "intel_foundry",
+      "stamina": 85,
+      "operations": 65,
+      "research": 85,
+      "business": 80,
+      "loyalty": 90,
+      "salary": 8.0,
+      "bio_zh": "2021 年回任英特爾執行長，任內推出英特爾晶圓代工服務（IFS）。曾任 VMware 執行長。",
+      "bio_en": "Returned to Intel as CEO in 2021 and launched Intel Foundry Services; previously CEO of VMware.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "CEO of Intel",
+        "relationship_to_start": "at_start",
+        "years_at_company": [
+          2021,
+          2024
+        ],
+        "confidence": "high",
+        "sources": [
+          "https://www.intel.com/content/www/us/en/newsroom/news/pat-gelsinger-returns-to-intel-as-ceo.html",
+          "https://www.intc.com/investor-relations/financial-information/annual-reports"
+        ],
+        "verified": true
+      },
+      "start_position": "ceo",
+      "no_poach": false
+    },
+    {
+      "id": "exec_064",
+      "name_zh": "Randhir Thakur",
+      "name_en": "Randhir Thakur",
+      "archetype": "deal_maker",
+      "available": [
+        2021,
+        2023
+      ],
+      "home": "intel_foundry",
+      "stamina": 80,
+      "operations": 70,
+      "research": 65,
+      "business": 85,
+      "loyalty": 85,
+      "salary": 3.0,
+      "bio_zh": "2021 年英特爾晶圓代工服務（IFS）成立時的總裁，負責對外代工業務。",
+      "bio_en": "President of Intel Foundry Services at its 2021 launch, leading the external foundry business.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "President, Intel Foundry Services",
+        "relationship_to_start": "at_start",
+        "years_at_company": [
+          2021,
+          2023
+        ],
+        "confidence": "high",
+        "sources": [
+          "https://www.intel.com/content/www/us/en/newsroom/news/pat-gelsinger-returns-to-intel-as-ceo.html",
+          "https://www.intc.com/investor-relations/financial-information/annual-reports"
+        ],
+        "verified": true
+      },
+      "start_position": "cso",
+      "no_poach": false
+    },
+    {
+      "id": "exec_065",
+      "name_zh": "蔣尚義",
+      "name_en": "Chiang Shang-yi",
+      "archetype": "process_pioneer",
+      "available": [
+        1997,
+        2013
+      ],
+      "home": "tsmc",
+      "stamina": 80,
+      "operations": 70,
+      "research": 92,
+      "business": 40,
+      "loyalty": 90,
+      "salary": 2.0,
+      "bio_zh": "1997 年自 HP 加入台積電主持研發，2006 年退休，2009～2013 年回任，帶領先進製程開發。",
+      "bio_en": "Joined TSMC from HP in 1997 to lead R&D, retired in 2006 and returned 2009-2013 to drive advanced-process development.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "Director of R&D",
+        "relationship_to_start": "at_start",
+        "years_at_company": [
+          1997,
+          2013
+        ],
+        "confidence": "medium",
+        "sources": [
+          "https://www.tsmc.com/english/investorRelations/annual_reports",
+          "https://www.tsmc.com/english/newsCenter/news/2018/20180605"
+        ],
+        "verified": true,
+        "review_note": "Corrected: joined TSMC in 1997 (from HP) as R&D head, retired 2006, returned 2009-2013.",
+        "researched_years": [
+          1987,
+          1997
+        ]
+      },
+      "no_poach": false
+    },
+    {
+      "id": "exec_067",
+      "name_zh": "劉英達",
+      "name_en": "I. D. Liu",
+      "archetype": "yield_master",
+      "available": [
+        1987,
+        2002
+      ],
+      "home": "umc",
+      "stamina": 85,
+      "operations": 90,
+      "research": 65,
+      "business": 40,
+      "loyalty": 80,
+      "salary": 1.5,
+      "bio_zh": "1980 年起為聯電創始成員，早期主管生產與營運，約 1990 年為營運副總裁；2001 年任聯電副董事長，2002 年退休。",
+      "bio_en": "A UMC founding-team member from 1980, VP Operations around 1990, and vice chairman in 2001; retired in 2002.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "VP Operations (documented circa 1990)",
+        "relationship_to_start": "at_start",
+        "years_at_company": [
+          1980,
+          2002
+        ],
+        "confidence": "high",
+        "sources": [
+          "https://archive.computerhistory.org/resources/access/text/2013/04/102723216-05-01-acc.pdf",
+          "https://www.umc.com/zh-TW/News/press_release/Content/corporate/20010606",
+          "https://www.businesstoday.com.tw/article/category/183037/post/200206060049/",
+          "https://www.youtube.com/watch?v=hm2BRl9rDck",
+          "https://www.nycu.edu.tw/nycu/ch/app/data/view?id=4249&module=nycu0023&serno=09842ab4-f6f9-4e62-bc7b-39112f2d755f",
+          "https://ec.ltn.com.tw/amp/article/paper/1630441"
+        ],
+        "verified": true,
+        "verified_scope": "Joined UMC 1980; VP Operations circa 1990; vice chairman 2001; retired 2002.",
+        "gameplay_window_note": "Player-start availability begins in 1987 even though real UMC start was 1980."
+      },
+      "no_poach": false,
+      "start_position": "coo"
+    },
+    {
+      "id": "exec_068",
+      "name_zh": "宣明智",
+      "name_en": "John Hsuan",
+      "archetype": "deal_maker",
+      "available": [
+        1987,
+        2006
+      ],
+      "home": "umc",
+      "stamina": 85,
+      "operations": 55,
+      "research": 60,
+      "business": 90,
+      "loyalty": 80,
+      "salary": 1.5,
+      "bio_zh": "1982 年加入聯電並參與早期行銷業務，1990 年前後任行銷副總裁，1991 年任總經理；2000 年任董事長、2002 年任執行長，2006 年退出董事會並轉任榮譽副董事長與顧問。",
+      "bio_en": "Joined UMC in 1982, VP Marketing circa 1990 and president in 1991; chairman in 2000, CEO in 2002, and retired from its board in 2006 as vice chairman emeritus/advisor.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "VP Marketing (documented circa 1990)",
+        "relationship_to_start": "at_start",
+        "years_at_company": [
+          1982,
+          2006
+        ],
+        "confidence": "high",
+        "sources": [
+          "https://archive.computerhistory.org/resources/access/text/2013/04/102723216-05-01-acc.pdf",
+          "https://www.umc.com/zh-TW/News/press_release/Content/corporate/20000503",
+          "https://www.umc.com/en/News/press_release/Content/corporate/20020401",
+          "https://www.umc.com/en/News/press_release/Content/corporate/20060109",
+          "https://www.sec.gov/Archives/edgar/data/1033767/000102140803009106/d20f.htm"
+        ],
+        "verified": true,
+        "verified_scope": "Joined 1982; VP Marketing circa 1990; later president/CEO/chairman; board retirement 2006.",
+        "gameplay_window_note": "Player-start availability begins in 1987; 2006 reflects board retirement, not cessation of all advisory ties."
+      },
+      "no_poach": false,
+      "start_position": "cso"
+    },
+    {
+      "id": "exec_069",
+      "name_zh": "何晶",
+      "name_en": "Ho Ching",
+      "archetype": "visionary",
+      "available": [
+        1987,
+        2009
+      ],
+      "home": "chartered",
+      "stamina": 80,
+      "operations": 70,
+      "research": 70,
+      "business": 90,
+      "loyalty": 90,
+      "salary": 2.0,
+      "bio_zh": "1987 年進入特許半導體董事會，後於 1995～2009 年任董事長。",
+      "bio_en": "Joined Chartered's board in 1987 and later served as chairman from 1995 to 2009.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "Director",
+        "relationship_to_start": "at_start",
+        "years_at_company": [
+          1987,
+          2009
+        ],
+        "confidence": "high",
+        "sources": [
+          "https://www.sec.gov/Archives/edgar/data/1095270/000095014402002166/u91890e20-f.txt",
+          "https://www.nas.gov.sg/archivesonline/data/pdfdoc/19940225_0001.pdf",
+          "https://en.wikipedia.org/wiki/Chartered_Semiconductor_Manufacturing"
+        ],
+        "verified": true,
+        "review_note": "Chairman of Chartered (Wikipedia infobox); kept as start-team leader.",
+        "researched_years": [
+          1987,
+          2009
+        ]
+      },
+      "no_poach": false,
+      "start_position": "ceo"
+    },
+    {
+      "id": "exec_070",
+      "name_zh": "Barry Waite",
+      "name_en": "Barry Waite",
+      "archetype": "turnaround",
+      "available": [
+        1998,
+        2002
+      ],
+      "home": "chartered",
+      "stamina": 75,
+      "operations": 75,
+      "research": 55,
+      "business": 85,
+      "loyalty": 70,
+      "salary": 3.0,
+      "bio_zh": "約 1998～2002 年任特許半導體總裁兼執行長，帶領公司擴張與上市。",
+      "bio_en": "Led Chartered Semiconductor as president and CEO during its foundry expansion and public-listing period.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "President and Chief Executive Officer",
+        "relationship_to_start": "later_appointment",
+        "years_at_company": [
+          1998,
+          2002
+        ],
+        "confidence": "high",
+        "sources": [
+          "https://www.sec.gov/Archives/edgar/data/1095270/000095014402002166/u91890e20-f.txt",
+          "https://media.corporate-ir.net/media_files/irol/93/93866/reports/CHRT_1999_AR.pdf"
+        ],
+        "verified": true,
+        "review_note": "Corrected: Chartered president and CEO about 1998-2002, not a 1987 founder.",
+        "researched_years": [
+          1999,
+          2009
+        ]
+      },
+      "no_poach": false
+    },
+    {
+      "id": "exec_071",
+      "name_zh": "John Martin",
+      "name_en": "John Martin",
+      "archetype": "process_pioneer",
+      "available": [
+        1998,
+        2009
+      ],
+      "home": "chartered",
+      "stamina": 75,
+      "operations": 60,
+      "research": 85,
+      "business": 45,
+      "loyalty": 70,
+      "salary": 1.5,
+      "bio_zh": "1998 年 1 月起任特許半導體技術開發副總裁，2000 年 5 月起任副總裁兼技術長；2004 年另有策略聯盟副總裁相關紀錄。實際離職年份尚未查明，遊戲暫以 2009 年為人才可用上限。",
+      "bio_en": "Vice President, Technology Development at Chartered from January 1998 and VP/CTO from May 2000; documented as VP Strategic Alliances in 2004. Departure date unknown; 2009 is a gameplay availability cap.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "VP Technology Development (Jan 1998); VP/CTO (May 2000)",
+        "relationship_to_start": "later_appointment",
+        "years_at_company": [
+          1998,
+          2004
+        ],
+        "confidence": "high",
+        "sources": [
+          "https://www.sec.gov/Archives/edgar/data/1095270/000095014401003752/u91714e20-f.txt",
+          "https://www.sec.gov/Archives/edgar/data/1095270/000095014401502462/u91747ex10-3.txt",
+          "https://www.edn.com/chartered-ibm-extend-second-source-deal-to-soi/",
+          "https://www.brecorder.com/news/amp/3099479"
+        ],
+        "verified": true,
+        "verified_scope": "Documented employment and title changes from Jan 1998 through at least Nov 2004 only; years_at_company records minimum documented window, not end date.",
+        "last_documented_year": 2004,
+        "end_year_verified": false,
+        "gameplay_window_note": "2009 is an unverified gameplay bound, not a documented departure."
+      },
+      "no_poach": false
+    },
+    {
+      "id": "exec_072",
+      "name_zh": "謝松輝",
+      "name_en": "Chia Song Hwee",
+      "archetype": "cost_cutter",
+      "available": [
+        1999,
+        2009
+      ],
+      "home": "chartered",
+      "stamina": 80,
+      "operations": 85,
+      "research": 45,
+      "business": 70,
+      "loyalty": 75,
+      "salary": 1.8,
+      "bio_zh": "2002 年起任特許半導體執行長，直到 2009 年併入格羅方德。",
+      "bio_en": "CEO of Chartered Semiconductor from 2002 until its 2009 merger into GlobalFoundries.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "Senior Vice President, Chief Financial Officer and Chief Administrative Officer",
+        "relationship_to_start": "later_appointment",
+        "years_at_company": [
+          1999,
+          2009
+        ],
+        "confidence": "high",
+        "sources": [
+          "https://www.sec.gov/Archives/edgar/data/1095270/000095014402002166/u91890e20-f.txt",
+          "https://media.corporate-ir.net/media_files/irol/93/93866/reports/CHRT_1999_AR.pdf",
+          "https://en.wikipedia.org/wiki/Chartered_Semiconductor_Manufacturing"
+        ],
+        "verified": true,
+        "review_note": "Corrected: Chartered CEO from 2002 until the 2009 merger into GlobalFoundries; not a 1987 founder.",
+        "researched_years": [
+          1999,
+          2009
+        ]
+      },
+      "no_poach": false
+    },
+    {
+      "id": "exec_073",
+      "name_zh": "Hector Ruiz",
+      "name_en": "Hector Ruiz",
+      "archetype": "visionary",
+      "available": [
+        2009,
+        2009
+      ],
+      "home": "globalfoundries",
+      "stamina": 70,
+      "operations": 65,
+      "research": 70,
+      "business": 85,
+      "loyalty": 75,
+      "salary": 3.0,
+      "bio_zh": "2009 年 3 月格羅方德自 AMD 分拆時任首任董事長，同年 11 月卸任。",
+      "bio_en": "Served as GlobalFoundries' first chairman when the company was spun off from AMD in March 2009.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "Chairman of the Board",
+        "relationship_to_start": "at_start",
+        "years_at_company": [
+          2009,
+          2009
+        ],
+        "confidence": "high",
+        "sources": [
+          "https://www.sec.gov/Archives/edgar/data/2488/000119312509083507/dex991.htm",
+          "https://www.informationweek.com/it-infrastructure/amd-spins-off-globalfoundries-chip-making-unit",
+          "https://www.hpcwire.com/2009/11/02/ruiz_resigns_as_globalfoundries_chairman/"
+        ],
+        "verified": true,
+        "review_note": "Corrected: GlobalFoundries chairman from the March 2009 spin-off until stepping down in November 2009.",
+        "researched_years": [
+          2009,
+          2011
+        ]
+      },
+      "no_poach": false
+    },
+    {
+      "id": "exec_074",
+      "name_zh": "Jim Doran",
+      "name_en": "Jim Doran",
+      "archetype": "fab_builder",
+      "available": [
+        2009,
+        2011
+      ],
+      "home": "globalfoundries",
+      "stamina": 80,
+      "operations": 88,
+      "research": 60,
+      "business": 45,
+      "loyalty": 80,
+      "salary": 2.0,
+      "bio_zh": "分拆後領導格羅方德德勒斯登主力廠 Fab 1。",
+      "bio_en": "Led GlobalFoundries' primary Dresden manufacturing facility, Fab 1, after the 2009 spin-off.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "Senior Vice President and General Manager, Fab 1",
+        "relationship_to_start": "at_start",
+        "years_at_company": [
+          2009,
+          2011
+        ],
+        "confidence": "high",
+        "sources": [
+          "https://www.businesswirechina.com/en/news/106.html",
+          "https://www.informationweek.com/it-infrastructure/amd-spins-off-globalfoundries-chip-making-unit",
+          "https://techpowerup.com/87174/globalfoundries-announces-key-leadership-additions"
+        ],
+        "verified": true,
+        "review_note": "Confirmed: SVP and general manager of Fab 1 (Dresden) in 2009, formerly COO of Spansion.",
+        "researched_years": [
+          2009,
+          2011
+        ]
+      },
+      "no_poach": false,
+      "start_position": "coo"
+    },
+    {
+      "id": "exec_075",
+      "name_zh": "Bruce McDougall",
+      "name_en": "Bruce McDougall",
+      "archetype": "cost_cutter",
+      "available": [
+        2009,
+        2011
+      ],
+      "home": "globalfoundries",
+      "stamina": 75,
+      "operations": 80,
+      "research": 40,
+      "business": 75,
+      "loyalty": 80,
+      "salary": 1.8,
+      "bio_zh": "格羅方德 2009 年分拆後的首任財務長。",
+      "bio_en": "Served as GlobalFoundries' first chief financial officer after its 2009 spin-off from AMD.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "Chief Financial Officer",
+        "relationship_to_start": "at_start",
+        "years_at_company": [
+          2009,
+          2011
+        ],
+        "confidence": "high",
+        "sources": [
+          "https://www.businesswirechina.com/en/news/106.html",
+          "https://www.informationweek.com/it-infrastructure/amd-spins-off-globalfoundries-chip-making-unit",
+          "https://techpowerup.com/87174/globalfoundries-announces-key-leadership-additions"
+        ],
+        "verified": true,
+        "review_note": "Corrected: chief financial officer, not sales head; has no game post at the start.",
+        "researched_years": [
+          2009,
+          2011
+        ]
+      },
+      "no_poach": false
+    },
+    {
+      "id": "exec_076",
+      "name_zh": "王寧國",
+      "name_en": "David N. K. Wang",
+      "archetype": "veteran_operator",
+      "available": [
+        2009,
+        2011
+      ],
+      "home": "smic",
+      "stamina": 80,
+      "operations": 88,
+      "research": 70,
+      "business": 60,
+      "loyalty": 80,
+      "salary": 2.0,
+      "bio_zh": "2009～2011 年任中芯國際總裁兼執行長，曾任應用材料高階主管。",
+      "bio_en": "President and CEO of SMIC from 2009 to 2011; previously a senior Applied Materials executive.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "Executive Vice President, Operations",
+        "relationship_to_start": "at_start",
+        "years_at_company": [
+          2009,
+          2011
+        ],
+        "confidence": "medium",
+        "sources": [
+          "https://www.eetimes.com/update-smic-founder-chang-quits-post/",
+          "https://www.smics.com/en/site/news_read/4321"
+        ],
+        "verified": true,
+        "review_note": "Corrected: joined SMIC as president and CEO in 2009 (left 2011); not at SMIC in 2000-2005.",
+        "researched_years": [
+          2000,
+          2005
+        ]
+      },
+      "no_poach": false
+    },
+    {
+      "id": "exec_077",
+      "name_zh": "梁孟松",
+      "name_en": "Liang Mong-song",
+      "archetype": "process_pioneer",
+      "available": [
+        2017,
+        2030
+      ],
+      "home": "smic",
+      "stamina": 90,
+      "operations": 70,
+      "research": 98,
+      "business": 35,
+      "loyalty": 75,
+      "salary": 2.5,
+      "bio_zh": "台積電研發要角，2017 年加入中芯國際任聯合執行長，推動先進製程開發。",
+      "bio_en": "A leading TSMC R&D figure who joined SMIC as co-CEO in 2017 to drive advanced-process development.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "Senior Director, Technology Development",
+        "relationship_to_start": "within_2_years",
+        "years_at_company": [
+          2017,
+          2030
+        ],
+        "confidence": "medium",
+        "sources": [
+          "https://www.economictimes.indiatimes.com/tech/technology/the-chinese-chipmaker-at-the-heart-of-the-us-china-tech-war/articleshow/113418484.cms",
+          "https://www.smics.com/en/site/news_read/4321"
+        ],
+        "verified": true,
+        "review_note": "Corrected: TSMC R&D until 2009; joined SMIC as co-CEO in 2017.",
+        "researched_years": [
+          2001,
+          2009
+        ]
+      },
+      "no_poach": false
+    },
+    {
+      "id": "exec_078",
+      "name_zh": "Keyvan Esfarjani",
+      "name_en": "Keyvan Esfarjani",
+      "archetype": "yield_master",
+      "available": [
+        2021,
+        2024
+      ],
+      "home": "intel_foundry",
+      "stamina": 80,
+      "operations": 90,
+      "research": 65,
+      "business": 55,
+      "loyalty": 85,
+      "salary": 3.0,
+      "bio_zh": "2021 年任英特爾製造、供應鏈與營運資深副總裁兼總經理，支援晶圓代工擴張。",
+      "bio_en": "Intel SVP and GM of Manufacturing, Supply Chain and Operations in 2021, supporting the foundry expansion.",
+      "bio_is_placeholder": false,
+      "special": true,
+      "abilities": [],
+      "based_on_real_person": true,
+      "historical": {
+        "role_at_start": "Chief Operating Officer, Intel Foundry Services",
+        "relationship_to_start": "at_start",
+        "years_at_company": [
+          2021,
+          2024
+        ],
+        "confidence": "medium",
+        "sources": [
+          "https://www.intel.com/content/www/us/en/newsroom/news/pat-gelsinger-returns-to-intel-as-ceo.html",
+          "https://www.intc.com/investor-relations/financial-information/annual-reports",
+          "https://www.semi.org/en/expositions-events/itpc/speaker-bio/keyvan-esfarjani"
+        ],
+        "verified": true,
+        "review_note": "Corrected title: Intel SVP and GM of Manufacturing, Supply Chain and Operations in 2021; left in 2024.",
+        "researched_years": [
+          2021,
+          2023
+        ]
+      },
+      "no_poach": false,
+      "start_position": "coo"
+    }
+  ]
+}

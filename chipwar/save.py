@@ -6,17 +6,19 @@ competitor definitions) is reloaded from chipwar/data on load.
 from __future__ import annotations
 
 import copy
+import dataclasses
 import json
 from dataclasses import asdict
 from pathlib import Path
 from typing import Union
 
+from . import scenario
 from .engine import SemiconductorEngine
 from .finance import ActionError
 from .models import Company, Contract, Fab, KeyFigure, Loan, Market, Modifier
 
-VERSION = 6          # v6: T18 licensed technologies (v5: capped operating-experience points)
-SUPPORTED = (1, 2, 3, 4, 5, VERSION)
+VERSION = 9          # v9: R-030 world spec (v8: PR-010 fx ledger; v7: T10 executives; v6: T18 licensed technologies; v5: capped operating-experience points)
+SUPPORTED = (1, 2, 3, 4, 5, 6, 7, 8, VERSION)
 RIVAL_STATE = ("node", "lag_offset", "strength", "price_aggr", "history")
 
 
@@ -61,6 +63,9 @@ def to_dict(eng: SemiconductorEngine) -> dict:
         "end_state_streaks": copy.deepcopy(eng._end_state_streaks),
         "end_state_warning": copy.deepcopy(eng.end_state_warning),
         "end_state_result": copy.deepcopy(eng.end_state_result),
+        "executives": copy.deepcopy(eng.execs),   # T10; None when disabled
+        "fx": copy.deepcopy(eng.fx),              # PR-010; None when disabled
+        "world": eng.world.to_dict(),             # R-030; saves before v9 lack it and load as offset "none"
         "rivals": {r.id: {k: getattr(r, k) for k in RIVAL_STATE} for r in eng.rivals},
         "rng": _rng_to_json(eng.rng.getstate()),
     }
@@ -84,6 +89,14 @@ def from_dict(d: dict) -> SemiconductorEngine:
         raise ActionError("save_invalid", {"reason": "player.cash must be numeric"})
     eng = SemiconductorEngine(seed=0, lang=d.get("lang", "zh"), difficulty=d.get("difficulty", "normal"),
                               company=d.get("company", "tsmc"))
+    if d.get("world") is not None:        # the saved spec replaces the default "none" world; older saves keep the default
+        try:
+            spec = scenario.WorldSpec.from_dict(d["world"])
+            if spec.time_quarters > 0 and "rivals" not in spec.axes:     # saved before the rivals axis: rivals did not move
+                spec = dataclasses.replace(spec, axes={**spec.axes, "rivals": {"frozen": True}})
+            eng.set_world(spec)
+        except ValueError as e:
+            raise ActionError("save_invalid", {"reason": f"world: {e}"})
     eng.battle = d.get("battle", {"won": 0, "lost": {}})
     eng.year, eng.quarter = d["year"], d["quarter"]
 
@@ -133,6 +146,18 @@ def from_dict(d: dict) -> SemiconductorEngine:
     for r in eng.rivals:
         for k, v in d["rivals"].get(r.id, {}).items():
             setattr(r, k, v)
+    if eng.execs is not None or d.get("executives") is not None:
+        from . import executives as ex
+        saved = d.get("executives")
+        if saved is not None and ex.enabled(eng):
+            eng.execs = copy.deepcopy(saved)
+            ex.sanitize(eng)            # honour special_characters and the current roster (R-021)
+        else:                           # v1-v6 save, or the switch changed: start a fresh roster for this year
+            eng.execs = None
+            ex.init_state(eng)
+    if eng.fx is not None or d.get("fx") is not None:
+        from . import fx_engine as fxe
+        fxe.restore(eng, copy.deepcopy(d.get("fx")))
     eng.rng.setstate(_rng_from_json(d["rng"]))
     return eng
 

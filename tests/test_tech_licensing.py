@@ -170,7 +170,7 @@ def test_save_roundtrip_and_legacy_saves():
     tid = licensable_node(g)
     g.license_tech(tid)
     d = json.loads(json.dumps(save.to_dict(g)))
-    assert d["version"] == save.VERSION == 6
+    assert d["version"] == save.VERSION >= 6
     g2 = save.from_dict(d)
     assert g2.player.licensed == g.player.licensed
     old = copy.deepcopy(d)

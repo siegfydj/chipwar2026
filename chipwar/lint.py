@@ -439,6 +439,12 @@ def main(argv=None):
         print("ERROR", "[T17 tech capability]", error)
     print(f"T17 tech capability: {len(capability_errors)} errors")
     errors += capability_errors
+    from .executives_lint import lint_executives
+    exec_errors = lint_executives(data)
+    for error in exec_errors:
+        print("ERROR", "[T10 executives]", error)
+    print(f"T10 executives: {len(exec_errors)} errors")
+    errors += exec_errors
     from .finance_negotiation_lint import lint_finance_negotiation
     fin_errors = lint_finance_negotiation(data)
     for error in fin_errors:
@@ -450,6 +456,20 @@ def main(argv=None):
         print("ERROR", "[T18 tech licensing]", error)
     print(f"T18 tech licensing: {len(licensing_errors)} errors")
     errors += licensing_errors
+    from .event_links_lint import lint_event_links
+    link_errors = lint_event_links(data)
+    for error in link_errors:
+        print("ERROR", "[R-030 event dates]", error)
+    print(f"R-030 event dates: {len(link_errors)} errors")
+    errors += link_errors
+    from .fx_data_lint import lint_fx_file
+    fx_errors, fx_warnings = lint_fx_file(data)
+    for warning in fx_warnings:
+        print("WARN ", "[FX history]", warning)
+    for error in fx_errors:
+        print("ERROR", "[FX history]", error)
+    print(f"FX history: {len(fx_errors)} errors, {len(fx_warnings)} warnings")
+    errors += fx_errors
     return 1 if errors else 0
 
 

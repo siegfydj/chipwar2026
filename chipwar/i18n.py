@@ -3,6 +3,10 @@
     {"<event id>": {"title": "...", "text": "...", "choices": [{"label": "...", "result": "..."}]}}
 
 Chinese (zh) is the source language inside events.json. Missing ids fall back to Chinese.
+
+A title or text may contain the token ``{date}`` where the event names its own date; the original wording
+of that phrase lives in the event's ``date_text`` ({"title": ..., "text": ...}) and a translation brings its
+own ``date_text``. chipwar/scenario.py ``apply_events`` fills the token (R-030).
 """
 from __future__ import annotations
 
@@ -33,6 +37,7 @@ def localize(events: List[dict], tr: Dict[str, dict]) -> List[dict]:
             for k in ("title", "text"):
                 if t.get(k):
                     e[k] = t[k]
+            e["date_text"] = copy.deepcopy(t.get("date_text", {}))      # the Chinese phrases do not fit a translation
             tch = t.get("choices", [])
             if tch and len(tch) == len(e.get("choices", [])):
                 for ch, c in zip(e.get("choices", []), tch):
@@ -71,6 +76,8 @@ def message(text: str, lang: str = "zh") -> str:
         return "Annual capacity-allocation meeting: " + ", ".join(f"won {p}% ({c})" for p, c in parts)
 
     patterns = [
+        (r"^匯率 ([A-Z]{3}) ([\d.]+)→([\d.]+)：已實現匯兌損益 ([+-][\d.]+) 億，未實現 ([+-][\d.]+) 億$",
+         r"FX \1 \2→\3: realized FX gain/loss \4 hundred million, unrealized \5 hundred million."),
         (r"^借款金額必須大於 0$", r"Loan amount must be greater than zero."),
         (r"^銀行授信額度不足（剩餘 ([\d.]+) 億）$", r"Insufficient bank credit (\1 hundred million remaining)."),
         (r"^公司需先上市（IPO）才能發行公司債$", r"The company must complete an IPO before issuing bonds."),
@@ -101,6 +108,16 @@ def message(text: str, lang: str = "zh") -> str:
         (r"^與 (.+) 的關係不足（需要 ([\d.]+)，目前 ([\d.]+)）$", r"Relationship with \1 too low (need \2, now \3)."),
         (r"^現金不足（需要 ([\d.]+) 億，現有 ([-\d.]+) 億）$", r"Insufficient cash (need NT$\1 hundred million, have NT$\2 hundred million)."),
         (r"^任期結束。最終市值 ([\d.]+) 億$", r"Term ended. Final market capitalization: NT$\1 hundred million."),
+        # T10 executives
+        (r"^高管加入：(.+)$", r"Executive joined: \1"),
+        (r"^高管退休：(.+)$", r"Executive retired: \1"),
+        (r"^高管離職：(.+)$", r"Executive left: \1"),
+        (r"^人才市場開放：(\d+) 位候選高管$", r"Talent market open: \1 executive candidates."),
+        (r"^(.+) 休假結束，回到工作崗位$", r"\1 is back from leave."),
+        (r"^⚠ (.+) 精力耗盡，請假 (\d+) 季$", r"⚠ \1 is exhausted and takes \2 quarter(s) of leave."),
+        (r"^⚠ (.+) 挖走了 (.+)$", r"⚠ \1 poached \2."),
+        (r"^挖角成功：(.+) 從(.+)加入，簽約金 ([\d.]+) 億$", r"Poaching succeeded: \1 joins from \2; signing fee NT$\3 hundred million."),
+        (r"^挖角失敗：(.+) 婉拒了邀約$", r"Poaching failed: \1 declined the offer."),
     ]
     for pattern, replacement in patterns:
         if re.match(pattern, text):

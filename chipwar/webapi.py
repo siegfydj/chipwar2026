@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import math
 from typing import Optional
 
 from . import competitors as comp
@@ -17,8 +18,10 @@ from . import action_checks
 from . import card_rules as cr
 from . import finance_collateral as fc
 from . import finance_negotiation as fn
+from . import fx_engine as fxe
 from . import tech_licensing as tl
 from . import tech_capability as capability_calc
+from . import executives as exec_calc
 from . import traits as tr
 from .engine import SemiconductorEngine
 from .finance import ActionError
@@ -96,7 +99,7 @@ def state(game=None) -> dict:
         status = "done" if tid in done else "available" if tid in avail else "locked"
         visible_requires = [req for req in t["requires"] if req in reveal]
         item = {"id": tid, "name": t.get("name_en", tid) if g.lang == "en" else t["name_zh"], "name_en": t.get("name_en", tid), "kind": t["kind"],
-                 "year": t["year"], "requires": visible_requires, "status": status,
+                 "year": math.floor(t["year"]), "requires": visible_requires, "status": status,
                  "effect": t.get("effect", {}), "desc": t.get("desc_en", t.get("desc_zh", "")) if g.lang == "en" else t.get("desc_zh", ""),
                  "cost": _r(g.tech_cost(tid), 1) if status == "available" else None,
                  "progress": _r(co.rd_progress.get(tid, 0.0), 1)}
@@ -147,6 +150,7 @@ def state(game=None) -> dict:
         "battle": {"won": g.battle["won"], "lost": g.battle["lost"],
                    "lost_total": sum(g.battle["lost"].values())},
         "difficulty": g.difficulty,
+        "world": {"mode": g.world.mode, "offset": g.world.offset},   # R-030; locked for the whole game
         "best_index": g.node_order.index(best),
         "offers": [{"index": i, "client": o.client_name, "node": o.tech_node, "wafers": o.wafers_per_quarter,
                     "price": o.price_per_wafer, "quarters": o.quarters_left,
@@ -217,10 +221,20 @@ def state(game=None) -> dict:
         "end_state_result": g.end_state_result,
         "book_equity": _r(finance.book_equity(g), 1),
     }
+    if exec_calc.enabled(g):
+        out["executives"] = exec_calc.snapshot(g)
     if capability is not None:
         public_capability = dict(capability)
         public_capability.pop("techs", None)
         out["tech_capability"] = public_capability
+    if getattr(g, "fx", None) is not None:
+        st = g.fx
+        q = fxe.rates(g)
+        out["fx"] = {"home": st["home"], "hedge": st["hedge"], "retention": st["retention"],
+                     "cash_usd": _r(st["cash_usd"], 1), "cash_usd_home": _r(fxe.usd_home_value(g), 1),
+                     "rate_open": _r(q["opening"], 4), "e_ref": _r(st["e_ref"], 4),
+                     "max_retention": float(fxe.settings(g).get("max_usd_retention_ratio", 0.8)),
+                     "last": st.get("last")}
     return out
 
 
@@ -359,10 +373,11 @@ def companies() -> str:
     return json.dumps(_lj("companies.json"), ensure_ascii=False)
 
 
-def new_game(seed=None, lang="zh", difficulty="normal", company="tsmc") -> str:
+def new_game(seed=None, lang="zh", difficulty="normal", company="tsmc", offset="none") -> str:
     global G, LAST_REPORT, LAST_MEETING
     G = SemiconductorEngine(seed=None if seed in (None, "") else int(seed), lang=lang,
-                            difficulty=difficulty or "normal", company=company or "tsmc")
+                            difficulty=difficulty or "normal", company=company or "tsmc",
+                            offset=offset or "none")
     LAST_REPORT = None
     LAST_MEETING = None
     return _wrap(lambda: None, action="new_game")
@@ -415,6 +430,16 @@ def research(amount, target=None) -> str:
 
 def build_fab() -> str:
     return _wrap(lambda: G.build_fab() and None, action="build_fab")
+
+
+def set_fx_policy(hedge, retention) -> str:
+    """PR-010: quarterly hedge ratio (0 / 0.5 / 1) and USD retention ratio (0..max in 0.2 steps)."""
+    return _wrap(lambda: fxe.set_policy(G, float(hedge), float(retention)), action="set_fx_policy")
+
+
+def convert_usd(amount) -> str:
+    """PR-010: sell part of the USD account at this quarter's opening rate."""
+    return _wrap(lambda: fxe.convert_usd(G, float(amount)), action="convert_usd")
 
 
 def loan(amount) -> str:
