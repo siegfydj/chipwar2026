@@ -1,0 +1,2360 @@
+{
+  "generated": "2026-11-26",
+  "mapping_note": "node_range 使用遊戲節點名稱。來源只有最先進節點時，first 設為 null，不推定完整製程範圍。園區／多線合併列明確標示，不等於可交易的單一 Fab。",
+  "fabs": [
+    {
+      "company": "tsmc",
+      "fab_name": "Fab 1",
+      "city": "Hsinchu",
+      "country": "Taiwan",
+      "wafer_size_mm": 150,
+      "opened": {
+        "year": 1987,
+        "quarter": null
+      },
+      "closed": null,
+      "node_range": {
+        "first": "1.5um",
+        "last": "0.8um"
+      },
+      "node_raw": "1.5/1.0/0.8 μm",
+      "ownership": [],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "TSMC 2002 Form F-3, historical manufacturing facilities",
+          "url": "https://www.sec.gov/Archives/edgar/data/1047122/000095012302000866/y54650e424b5.htm",
+          "publisher": "TSMC / SEC",
+          "date": "2002"
+        }
+      ],
+      "notes": "Historic six-inch facility; no reliable closure year found in sources checked."
+    },
+    {
+      "company": "tsmc",
+      "fab_name": "Fab 2A",
+      "city": "Hsinchu",
+      "country": "Taiwan",
+      "wafer_size_mm": 150,
+      "opened": {
+        "year": 1990,
+        "quarter": null
+      },
+      "closed": null,
+      "node_range": {
+        "first": null,
+        "last": null
+      },
+      "node_raw": null,
+      "ownership": [],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "TSMC 2002 Form F-3, historical manufacturing facilities",
+          "url": "https://www.sec.gov/Archives/edgar/data/1047122/000095012302000866/y54650e424b5.htm",
+          "publisher": "TSMC / SEC",
+          "date": "2002"
+        }
+      ],
+      "notes": "The retrieved filing confirms fab identity and production start year; process-node range not transcribed from source."
+    },
+    {
+      "company": "tsmc",
+      "fab_name": "Fab 2B",
+      "city": "Hsinchu",
+      "country": "Taiwan",
+      "wafer_size_mm": 150,
+      "opened": {
+        "year": 1992,
+        "quarter": null
+      },
+      "closed": null,
+      "node_range": {
+        "first": null,
+        "last": null
+      },
+      "node_raw": null,
+      "ownership": [],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "TSMC 2002 Form F-3, historical manufacturing facilities",
+          "url": "https://www.sec.gov/Archives/edgar/data/1047122/000095012302000866/y54650e424b5.htm",
+          "publisher": "TSMC / SEC",
+          "date": "2002"
+        }
+      ],
+      "notes": "The retrieved filing confirms fab identity and production start year; process-node range not transcribed from source."
+    },
+    {
+      "company": "tsmc",
+      "fab_name": "Fab 2C",
+      "city": "Hsinchu",
+      "country": "Taiwan",
+      "wafer_size_mm": 150,
+      "opened": {
+        "year": 1994,
+        "quarter": null
+      },
+      "closed": null,
+      "node_range": {
+        "first": null,
+        "last": null
+      },
+      "node_raw": null,
+      "ownership": [],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "TSMC 2002 Form F-3, historical manufacturing facilities",
+          "url": "https://www.sec.gov/Archives/edgar/data/1047122/000095012302000866/y54650e424b5.htm",
+          "publisher": "TSMC / SEC",
+          "date": "2002"
+        }
+      ],
+      "notes": "The retrieved filing confirms fab identity and production start year; process-node range not transcribed from source."
+    },
+    {
+      "company": "tsmc",
+      "fab_name": "Fab 3",
+      "city": "Hsinchu",
+      "country": "Taiwan",
+      "wafer_size_mm": 200,
+      "opened": {
+        "year": 1995,
+        "quarter": null
+      },
+      "closed": null,
+      "node_range": {
+        "first": null,
+        "last": "0.13um"
+      },
+      "node_raw": "150nm most advanced volume-production technology (2025 year-end)",
+      "ownership": [],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "TSMC 2025 Form 20-F, wafer fabs in operation as of February 28, 2026",
+          "url": "https://investor.tsmc.com/sites/ir/sec-filings/2025_20F%20Report.pdf",
+          "publisher": "TSMC / SEC",
+          "date": "2026-02-28"
+        }
+      ],
+      "notes": "The filing reports current most-advanced node, not first node; first is null."
+    },
+    {
+      "company": "tsmc",
+      "fab_name": "Fab 4",
+      "city": "Hsinchu",
+      "country": "Taiwan",
+      "wafer_size_mm": 200,
+      "opened": {
+        "year": 1996,
+        "quarter": null
+      },
+      "closed": null,
+      "node_range": {
+        "first": null,
+        "last": null
+      },
+      "node_raw": null,
+      "ownership": [],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "TSMC 2002 Form F-3, historical manufacturing facilities",
+          "url": "https://www.sec.gov/Archives/edgar/data/1047122/000095012302000866/y54650e424b5.htm",
+          "publisher": "TSMC / SEC",
+          "date": "2002"
+        }
+      ],
+      "notes": "The historic filing confirms fab identity and production year; node-range endpoints not extracted."
+    },
+    {
+      "company": "tsmc",
+      "fab_name": "Fab 5",
+      "city": "Hsinchu",
+      "country": "Taiwan",
+      "wafer_size_mm": 200,
+      "opened": {
+        "year": 1997,
+        "quarter": null
+      },
+      "closed": null,
+      "node_range": {
+        "first": null,
+        "last": "0.13um"
+      },
+      "node_raw": "150nm most advanced volume-production technology (2025 year-end)",
+      "ownership": [],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "TSMC 2025 Form 20-F",
+          "url": "https://investor.tsmc.com/sites/ir/sec-filings/2025_20F%20Report.pdf",
+          "publisher": "TSMC / SEC",
+          "date": "2026-02-28"
+        }
+      ],
+      "notes": "Only latest process endpoint reported; start node unknown."
+    },
+    {
+      "company": "tsmc",
+      "fab_name": "Fab 6",
+      "city": "Tainan",
+      "country": "Taiwan",
+      "wafer_size_mm": 200,
+      "opened": {
+        "year": 2000,
+        "quarter": null
+      },
+      "closed": null,
+      "node_range": {
+        "first": null,
+        "last": "90nm"
+      },
+      "node_raw": "110nm most advanced volume-production technology (2025 year-end)",
+      "ownership": [],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "TSMC 2025 Form 20-F",
+          "url": "https://investor.tsmc.com/sites/ir/sec-filings/2025_20F%20Report.pdf",
+          "publisher": "TSMC / SEC",
+          "date": "2026-02-28"
+        }
+      ],
+      "notes": "Only latest process endpoint reported; 110nm maps to the nearest game node 90nm."
+    },
+    {
+      "company": "tsmc",
+      "fab_name": "Fab 7",
+      "city": "Hsinchu",
+      "country": "Taiwan",
+      "wafer_size_mm": 200,
+      "opened": {
+        "year": 1995,
+        "quarter": null
+      },
+      "closed": null,
+      "node_range": {
+        "first": null,
+        "last": null
+      },
+      "node_raw": null,
+      "ownership": [],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "TSMC 2002 Form F-3, historical manufacturing facilities",
+          "url": "https://www.sec.gov/Archives/edgar/data/1047122/000095012302000866/y54650e424b5.htm",
+          "publisher": "TSMC / SEC",
+          "date": "2002"
+        }
+      ],
+      "notes": "Historical filing lists Fab 7 as 8-inch; process endpoint not extracted."
+    },
+    {
+      "company": "tsmc",
+      "fab_name": "Fab 8",
+      "city": "Hsinchu",
+      "country": "Taiwan",
+      "wafer_size_mm": 200,
+      "opened": {
+        "year": 1998,
+        "quarter": null
+      },
+      "closed": null,
+      "node_range": {
+        "first": null,
+        "last": "90nm"
+      },
+      "node_raw": "110nm most advanced volume-production technology (2025 year-end)",
+      "ownership": [],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "TSMC 2025 Form 20-F",
+          "url": "https://investor.tsmc.com/sites/ir/sec-filings/2025_20F%20Report.pdf",
+          "publisher": "TSMC / SEC",
+          "date": "2026-02-28"
+        }
+      ],
+      "notes": "Only latest process endpoint reported; 110nm maps to 90nm."
+    },
+    {
+      "company": "tsmc",
+      "fab_name": "Fab 10",
+      "city": "Shanghai",
+      "country": "China",
+      "wafer_size_mm": 200,
+      "opened": {
+        "year": 2004,
+        "quarter": null
+      },
+      "closed": null,
+      "node_range": {
+        "first": null,
+        "last": "0.13um"
+      },
+      "node_raw": "150nm most advanced volume-production technology (2025 year-end)",
+      "ownership": [],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "TSMC 2025 Form 20-F",
+          "url": "https://investor.tsmc.com/sites/ir/sec-filings/2025_20F%20Report.pdf",
+          "publisher": "TSMC / SEC",
+          "date": "2026-02-28"
+        }
+      ],
+      "notes": "Only latest process endpoint reported."
+    },
+    {
+      "company": "tsmc",
+      "fab_name": "Fab 11",
+      "city": "Washington State",
+      "country": "United States",
+      "wafer_size_mm": 200,
+      "opened": {
+        "year": 1998,
+        "quarter": null
+      },
+      "closed": null,
+      "node_range": {
+        "first": null,
+        "last": "0.13um"
+      },
+      "node_raw": "150nm most advanced volume-production technology (2025 year-end)",
+      "ownership": [],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "TSMC 2025 Form 20-F",
+          "url": "https://investor.tsmc.com/sites/ir/sec-filings/2025_20F%20Report.pdf",
+          "publisher": "TSMC / SEC",
+          "date": "2026-02-28"
+        }
+      ],
+      "notes": "Only latest process endpoint reported."
+    },
+    {
+      "company": "tsmc",
+      "fab_name": "Fab 12",
+      "city": "Hsinchu",
+      "country": "Taiwan",
+      "wafer_size_mm": 300,
+      "opened": {
+        "year": 2001,
+        "quarter": null
+      },
+      "closed": null,
+      "node_range": {
+        "first": null,
+        "last": "40nm"
+      },
+      "node_raw": "40nm most advanced volume-production technology (2025 year-end)",
+      "ownership": [],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "TSMC 2025 Form 20-F",
+          "url": "https://investor.tsmc.com/sites/ir/sec-filings/2025_20F%20Report.pdf",
+          "publisher": "TSMC / SEC",
+          "date": "2026-02-28"
+        }
+      ],
+      "notes": "Only latest process endpoint reported."
+    },
+    {
+      "company": "tsmc",
+      "fab_name": "Fab 14",
+      "city": "Tainan",
+      "country": "Taiwan",
+      "wafer_size_mm": 300,
+      "opened": {
+        "year": 2004,
+        "quarter": null
+      },
+      "closed": null,
+      "node_range": {
+        "first": null,
+        "last": "16nm"
+      },
+      "node_raw": "16nm most advanced volume-production technology (2025 year-end)",
+      "ownership": [],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "TSMC 2025 Form 20-F",
+          "url": "https://investor.tsmc.com/sites/ir/sec-filings/2025_20F%20Report.pdf",
+          "publisher": "TSMC / SEC",
+          "date": "2026-02-28"
+        }
+      ],
+      "notes": "Only latest process endpoint reported."
+    },
+    {
+      "company": "tsmc",
+      "fab_name": "Fab 15",
+      "city": "Taichung",
+      "country": "Taiwan",
+      "wafer_size_mm": 300,
+      "opened": {
+        "year": 2012,
+        "quarter": null
+      },
+      "closed": null,
+      "node_range": {
+        "first": null,
+        "last": "7nm"
+      },
+      "node_raw": "7nm most advanced volume-production technology (2025 year-end)",
+      "ownership": [],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "TSMC 2025 Form 20-F",
+          "url": "https://investor.tsmc.com/sites/ir/sec-filings/2025_20F%20Report.pdf",
+          "publisher": "TSMC / SEC",
+          "date": "2026-02-28"
+        }
+      ],
+      "notes": "Only latest process endpoint reported."
+    },
+    {
+      "company": "tsmc",
+      "fab_name": "Fab 16",
+      "city": "Nanjing",
+      "country": "China",
+      "wafer_size_mm": 300,
+      "opened": {
+        "year": 2018,
+        "quarter": null
+      },
+      "closed": null,
+      "node_range": {
+        "first": null,
+        "last": "16nm"
+      },
+      "node_raw": "16nm most advanced volume-production technology (2025 year-end)",
+      "ownership": [],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "TSMC 2025 Form 20-F",
+          "url": "https://investor.tsmc.com/sites/ir/sec-filings/2025_20F%20Report.pdf",
+          "publisher": "TSMC / SEC",
+          "date": "2026-02-28"
+        },
+        {
+          "title": "TSMC and Nanjing sign 12-inch fab investment agreement",
+          "url": "https://pr.tsmc.com/english/news/1887",
+          "publisher": "TSMC",
+          "date": "2016-03-28"
+        }
+      ],
+      "notes": "Current node endpoint from 20-F."
+    },
+    {
+      "company": "tsmc",
+      "fab_name": "Fab 18",
+      "city": "Tainan",
+      "country": "Taiwan",
+      "wafer_size_mm": 300,
+      "opened": {
+        "year": 2020,
+        "quarter": null
+      },
+      "closed": null,
+      "node_range": {
+        "first": null,
+        "last": "3nm"
+      },
+      "node_raw": "3nm most advanced volume-production technology (2025 year-end)",
+      "ownership": [],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "TSMC 2025 Form 20-F",
+          "url": "https://investor.tsmc.com/sites/ir/sec-filings/2025_20F%20Report.pdf",
+          "publisher": "TSMC / SEC",
+          "date": "2026-02-28"
+        }
+      ],
+      "notes": "Only latest process endpoint reported."
+    },
+    {
+      "company": "tsmc",
+      "fab_name": "Fab 20",
+      "city": "Hsinchu",
+      "country": "Taiwan",
+      "wafer_size_mm": 300,
+      "opened": {
+        "year": 2025,
+        "quarter": null
+      },
+      "closed": null,
+      "node_range": {
+        "first": null,
+        "last": "2nm"
+      },
+      "node_raw": "2nm most advanced volume-production technology (2025 year-end)",
+      "ownership": [],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "TSMC 2025 Form 20-F",
+          "url": "https://investor.tsmc.com/sites/ir/sec-filings/2025_20F%20Report.pdf",
+          "publisher": "TSMC / SEC",
+          "date": "2026-02-28"
+        }
+      ],
+      "notes": "Commercial production start year from current fab table."
+    },
+    {
+      "company": "tsmc",
+      "fab_name": "Fab 21",
+      "city": "Phoenix, Arizona",
+      "country": "United States",
+      "wafer_size_mm": 300,
+      "opened": {
+        "year": 2024,
+        "quarter": null
+      },
+      "closed": null,
+      "node_range": {
+        "first": null,
+        "last": "5nm"
+      },
+      "node_raw": "5nm most advanced volume-production technology (2025 year-end)",
+      "ownership": [],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "TSMC 2025 Form 20-F",
+          "url": "https://investor.tsmc.com/sites/ir/sec-filings/2025_20F%20Report.pdf",
+          "publisher": "TSMC / SEC",
+          "date": "2026-02-28"
+        }
+      ],
+      "notes": "Only latest node endpoint included."
+    },
+    {
+      "company": "tsmc",
+      "fab_name": "Fab 22",
+      "city": "Kaohsiung",
+      "country": "Taiwan",
+      "wafer_size_mm": 300,
+      "opened": {
+        "year": 2025,
+        "quarter": null
+      },
+      "closed": null,
+      "node_range": {
+        "first": null,
+        "last": "2nm"
+      },
+      "node_raw": "2nm most advanced volume-production technology (2025 year-end)",
+      "ownership": [],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "TSMC 2025 Form 20-F",
+          "url": "https://investor.tsmc.com/sites/ir/sec-filings/2025_20F%20Report.pdf",
+          "publisher": "TSMC / SEC",
+          "date": "2026-02-28"
+        }
+      ],
+      "notes": "Only latest node endpoint included."
+    },
+    {
+      "company": "tsmc",
+      "fab_name": "Fab 23 (JASM)",
+      "city": "Kumamoto",
+      "country": "Japan",
+      "wafer_size_mm": 300,
+      "opened": {
+        "year": 2024,
+        "quarter": null
+      },
+      "closed": null,
+      "node_range": {
+        "first": null,
+        "last": "28nm"
+      },
+      "node_raw": "28nm most advanced volume-production technology (2025 year-end)",
+      "ownership": [
+        {
+          "year": 2021,
+          "from": "Japan Advanced Semiconductor Manufacturing (JASM)",
+          "to": "TSMC-led JASM consortium",
+          "type": "jv",
+          "note": "TSMC formed JASM with Sony and Denso; TSMC is majority shareholder. Not a sale of an existing fab."
+        }
+      ],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "TSMC 2025 Form 20-F",
+          "url": "https://investor.tsmc.com/sites/ir/sec-filings/2025_20F%20Report.pdf",
+          "publisher": "TSMC / SEC",
+          "date": "2026-02-28"
+        }
+      ],
+      "notes": "2024 commercial production recorded in 20-F; do not confuse with separate second fab planned later."
+    },
+    {
+      "company": "umc",
+      "fab_name": "Fab 6A",
+      "city": "Hsinchu",
+      "country": "Taiwan",
+      "wafer_size_mm": 150,
+      "opened": {
+        "year": 1989,
+        "quarter": null
+      },
+      "closed": null,
+      "node_range": {
+        "first": null,
+        "last": null
+      },
+      "node_raw": null,
+      "ownership": [],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "UMC 2012 Form 20-F, manufacturing facility table",
+          "url": "https://www.sec.gov/Archives/edgar/data/1033767/000119312513175982/d525083d20f.htm",
+          "publisher": "UMC / SEC",
+          "date": "2013"
+        }
+      ],
+      "notes": "6-inch historic fab; node-range endpoints not sufficiently extracted."
+    },
+    {
+      "company": "umc",
+      "fab_name": "Fab 8A",
+      "city": "Hsinchu",
+      "country": "Taiwan",
+      "wafer_size_mm": 200,
+      "opened": {
+        "year": 1995,
+        "quarter": null
+      },
+      "closed": null,
+      "node_range": {
+        "first": "0.5um",
+        "last": "0.25um"
+      },
+      "node_raw": "0.50–0.25 μm",
+      "ownership": [],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "UMC 2000 fab technology release",
+          "url": "https://www.umc.com/en/News/press_release/Content/investor/20000110",
+          "publisher": "UMC",
+          "date": "2000-01-10"
+        },
+        {
+          "title": "UMC 2012 Form 20-F",
+          "url": "https://www.sec.gov/Archives/edgar/data/1033767/000119312513175982/d525083d20f.htm",
+          "publisher": "UMC / SEC",
+          "date": "2013"
+        }
+      ],
+      "notes": "Node range is from UMC historical release."
+    },
+    {
+      "company": "umc",
+      "fab_name": "Fab 8C",
+      "city": "Hsinchu",
+      "country": "Taiwan",
+      "wafer_size_mm": 200,
+      "opened": {
+        "year": 1998,
+        "quarter": null
+      },
+      "closed": null,
+      "node_range": {
+        "first": "0.35um",
+        "last": "0.15um"
+      },
+      "node_raw": "0.35–0.15 μm",
+      "ownership": [],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "UMC 2012 Form 20-F",
+          "url": "https://www.sec.gov/Archives/edgar/data/1033767/000119312513175982/d525083d20f.htm",
+          "publisher": "UMC / SEC",
+          "date": "2013"
+        }
+      ],
+      "notes": "Node endpoints require rechecking against original filing table."
+    },
+    {
+      "company": "umc",
+      "fab_name": "Fab 8D",
+      "city": "Hsinchu",
+      "country": "Taiwan",
+      "wafer_size_mm": 200,
+      "opened": {
+        "year": 2000,
+        "quarter": null
+      },
+      "closed": null,
+      "node_range": {
+        "first": "0.18um",
+        "last": "90nm"
+      },
+      "node_raw": "0.18 μm–90nm",
+      "ownership": [],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "UMC 2012 Form 20-F",
+          "url": "https://www.sec.gov/Archives/edgar/data/1033767/000119312513175982/d525083d20f.htm",
+          "publisher": "UMC / SEC",
+          "date": "2013"
+        }
+      ],
+      "notes": "Exact process list should be confirmed against the original table."
+    },
+    {
+      "company": "umc",
+      "fab_name": "Fab 8E",
+      "city": "Hsinchu",
+      "country": "Taiwan",
+      "wafer_size_mm": 200,
+      "opened": {
+        "year": 1998,
+        "quarter": null
+      },
+      "closed": null,
+      "node_range": {
+        "first": "0.35um",
+        "last": "0.18um"
+      },
+      "node_raw": "0.35–0.18 μm",
+      "ownership": [],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "UMC 2012 Form 20-F",
+          "url": "https://www.sec.gov/Archives/edgar/data/1033767/000119312513175982/d525083d20f.htm",
+          "publisher": "UMC / SEC",
+          "date": "2013"
+        }
+      ],
+      "notes": "Exact process list should be confirmed against the original table."
+    },
+    {
+      "company": "umc",
+      "fab_name": "Fab 8F",
+      "city": "Hsinchu",
+      "country": "Taiwan",
+      "wafer_size_mm": 200,
+      "opened": {
+        "year": 2000,
+        "quarter": null
+      },
+      "closed": null,
+      "node_range": {
+        "first": "0.25um",
+        "last": "0.15um"
+      },
+      "node_raw": "0.25–0.15 μm",
+      "ownership": [],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "UMC 2012 Form 20-F",
+          "url": "https://www.sec.gov/Archives/edgar/data/1033767/000119312513175982/d525083d20f.htm",
+          "publisher": "UMC / SEC",
+          "date": "2013"
+        }
+      ],
+      "notes": "Exact process list should be confirmed against the original table."
+    },
+    {
+      "company": "umc",
+      "fab_name": "Fab 8S (former SiS Microelectronics fab)",
+      "city": "Hsinchu",
+      "country": "Taiwan",
+      "wafer_size_mm": 200,
+      "opened": {
+        "year": 2000,
+        "quarter": null
+      },
+      "closed": null,
+      "node_range": {
+        "first": null,
+        "last": null
+      },
+      "node_raw": null,
+      "ownership": [
+        {
+          "year": 2004,
+          "from": "SiS Microelectronics Corporation",
+          "to": "UMC",
+          "type": "acquired",
+          "note": "UMC acquired SiSMC via share swap in July 2004 and renamed the fab Fab 8S."
+        }
+      ],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "UMC 2004 Form 20-F",
+          "url": "https://www.sec.gov/Archives/edgar/data/1033767/000119312504104227/d20f.htm",
+          "publisher": "UMC / SEC",
+          "date": "2005"
+        }
+      ],
+      "notes": "The earlier Fab 8S name and acquisition are supported; precise node span not transcribed."
+    },
+    {
+      "company": "umc",
+      "fab_name": "Fab 12A",
+      "city": "Tainan",
+      "country": "Taiwan",
+      "wafer_size_mm": 300,
+      "opened": {
+        "year": 2002,
+        "quarter": null
+      },
+      "closed": null,
+      "node_range": {
+        "first": null,
+        "last": "28nm"
+      },
+      "node_raw": "300mm foundry fab; current site node offering includes 14nm/28nm",
+      "ownership": [],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "UMC fab information",
+          "url": "https://www.umc.com/en/Html/fab_information",
+          "publisher": "UMC",
+          "date": null
+        },
+        {
+          "title": "UMC 2012 Form 20-F",
+          "url": "https://www.sec.gov/Archives/edgar/data/1033767/000119312513175982/d525083d20f.htm",
+          "publisher": "UMC / SEC",
+          "date": "2013"
+        }
+      ],
+      "notes": "Commercial production start year from UMC 20-F; node range shown is not a verified historic first-to-last process range."
+    },
+    {
+      "company": "umc",
+      "fab_name": "Fab 12i (UMCi Singapore)",
+      "city": "Singapore",
+      "country": "Singapore",
+      "wafer_size_mm": 300,
+      "opened": {
+        "year": 2004,
+        "quarter": 1
+      },
+      "closed": null,
+      "node_range": {
+        "first": "0.13um",
+        "last": "65nm"
+      },
+      "node_raw": "UMCi began volume production 2004 Q1; 0.13 μm, 90nm and 65nm process generations",
+      "ownership": [
+        {
+          "year": 2004,
+          "from": "UMCi",
+          "to": "UMC wholly-owned subsidiary",
+          "type": "acquired",
+          "note": "UMC completed acquisition of UMCi in December 2004; equipment transfer to Singapore Fab 12i followed in 2005."
+        }
+      ],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "UMC 2004 Form 20-F",
+          "url": "https://www.sec.gov/Archives/edgar/data/1033767/000119312504104227/d20f.htm",
+          "publisher": "UMC / SEC",
+          "date": "2005"
+        },
+        {
+          "title": "UMC 2012 Form 20-F",
+          "url": "https://www.sec.gov/Archives/edgar/data/1033767/000119312513175982/d525083d20f.htm",
+          "publisher": "UMC / SEC",
+          "date": "2013"
+        }
+      ],
+      "notes": "The UMCi Singapore operating date and Fab 12i asset transfer are separate milestones."
+    },
+    {
+      "company": "umc",
+      "fab_name": "Fab 8N (HeJian)",
+      "city": "Suzhou",
+      "country": "China",
+      "wafer_size_mm": 200,
+      "opened": null,
+      "closed": null,
+      "node_range": {
+        "first": null,
+        "last": null
+      },
+      "node_raw": "8-inch foundry service; historical node range not confirmed",
+      "ownership": [
+        {
+          "year": 2013,
+          "from": "HeJian shareholders",
+          "to": "UMC group (86.88% ownership reported in 2014)",
+          "type": "acquired",
+          "note": "UMC's milestone history records acquisition of HeJian; later UMC disclosure reports 86.88% stake, not 100%."
+        }
+      ],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "UMC milestone history 2010–2019",
+          "url": "https://www.umc.com/en/Milestone/UMC_milestone/Index/2010-2019",
+          "publisher": "UMC",
+          "date": null
+        },
+        {
+          "title": "UMC disclosure of 86.88% HeJian stake",
+          "url": "https://www.umc.com/en/News/press_release/Content/investor/201401",
+          "publisher": "UMC",
+          "date": "2014"
+        }
+      ],
+      "notes": "The commercial production year and detailed process range are null because not reliably established in the sources retrieved."
+    },
+    {
+      "company": "umc",
+      "fab_name": "Fab 12X (United Semi)",
+      "city": "Xiamen",
+      "country": "China",
+      "wafer_size_mm": 300,
+      "opened": {
+        "year": 2016,
+        "quarter": 4
+      },
+      "closed": null,
+      "node_range": {
+        "first": "55nm",
+        "last": "40nm"
+      },
+      "node_raw": "55nm/40nm initial production portfolio; volume production November 2016",
+      "ownership": [],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "UMC fab information",
+          "url": "https://www.umc.com/en/Html/fab_information",
+          "publisher": "UMC",
+          "date": null
+        },
+        {
+          "title": "UMC milestone history 2010–2019",
+          "url": "https://www.umc.com/en/Milestone/UMC_milestone/Index/2010-2019",
+          "publisher": "UMC",
+          "date": null
+        }
+      ],
+      "notes": "UMC milestone identifies November 2016 volume production."
+    },
+    {
+      "company": "umc",
+      "fab_name": "Fab 12M (USJC, former Mie Fujitsu Semiconductor)",
+      "city": "Kuwana, Mie",
+      "country": "Japan",
+      "wafer_size_mm": 300,
+      "opened": null,
+      "closed": null,
+      "node_range": {
+        "first": "90nm",
+        "last": "40nm"
+      },
+      "node_raw": "90nm–40nm specialty foundry processes",
+      "ownership": [
+        {
+          "year": 2019,
+          "from": "Mie Fujitsu Semiconductor (MIFS) joint venture",
+          "to": "UMC wholly owned subsidiary USJC",
+          "type": "acquired",
+          "note": "UMC acquired remaining 84.1% after an earlier 15.9% interest and made USJC wholly owned on 2019-10-01."
+        }
+      ],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "UMC completes full acquisition of Mie Fujitsu Semiconductor",
+          "url": "https://www.umc.com/en/News/press_release/Content/investor/20190925",
+          "publisher": "UMC",
+          "date": "2019-09-25"
+        },
+        {
+          "title": "UMC fab information",
+          "url": "https://www.umc.com/en/Html/fab_information",
+          "publisher": "UMC",
+          "date": null
+        }
+      ],
+      "notes": "Commercial production start year not confirmed in the retrieved sources."
+    },
+    {
+      "company": "chartered",
+      "fab_name": "Fab 1",
+      "city": "Singapore",
+      "country": "Singapore",
+      "wafer_size_mm": 150,
+      "opened": {
+        "year": 1987,
+        "quarter": null
+      },
+      "closed": {
+        "year": 2004,
+        "quarter": 1
+      },
+      "node_range": {
+        "first": null,
+        "last": null
+      },
+      "node_raw": "6-inch foundry operation; original process range not confirmed",
+      "ownership": [],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "Chartered Semiconductor 2004 Form 20-F",
+          "url": "https://www.sec.gov/Archives/edgar/data/1095270/000114554905001413/u92561b5e424b5.htm",
+          "publisher": "Chartered / SEC",
+          "date": "2005"
+        }
+      ],
+      "notes": "The only 150mm Chartered fab; phase-out completed March 2004, production consolidated into Fab 2."
+    },
+    {
+      "company": "chartered",
+      "fab_name": "Fab 2 (Fab II)",
+      "city": "Woodlands, Singapore",
+      "country": "Singapore",
+      "wafer_size_mm": 200,
+      "opened": {
+        "year": 1995,
+        "quarter": 2
+      },
+      "closed": null,
+      "node_range": {
+        "first": null,
+        "last": null
+      },
+      "node_raw": "8-inch wafer; first wafer June 1995",
+      "ownership": [],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "Opening of Chartered Fab II",
+          "url": "https://www.nas.gov.sg/archivesonline/data/pdfdoc/lhl19951108s.pdf",
+          "publisher": "National Archives of Singapore",
+          "date": "1995-11-08"
+        },
+        {
+          "title": "Chartered Semiconductor 2004 Form 20-F",
+          "url": "https://www.sec.gov/Archives/edgar/data/1095270/000114554905001413/u92561b5e424b5.htm",
+          "publisher": "Chartered / SEC",
+          "date": "2005"
+        }
+      ],
+      "notes": "The source confirms first wafer and wafer size; process endpoints not sufficiently documented in the retrieved pages."
+    },
+    {
+      "company": "chartered",
+      "fab_name": "Fab 3",
+      "city": "Woodlands, Singapore",
+      "country": "Singapore",
+      "wafer_size_mm": 200,
+      "opened": null,
+      "closed": null,
+      "node_range": {
+        "first": null,
+        "last": null
+      },
+      "node_raw": "8-inch line; operating by 2004",
+      "ownership": [],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "Chartered Semiconductor 2004 Form 20-F",
+          "url": "https://www.sec.gov/Archives/edgar/data/1095270/000114554905001413/u92561b5e424b5.htm",
+          "publisher": "Chartered / SEC",
+          "date": "2005"
+        }
+      ],
+      "notes": "The filing confirms it as an operating 8-inch fab in 2004; start year is not confidently determined."
+    },
+    {
+      "company": "chartered",
+      "fab_name": "Fab 5 (Silicon Manufacturing Partners)",
+      "city": "Woodlands, Singapore",
+      "country": "Singapore",
+      "wafer_size_mm": 200,
+      "opened": {
+        "year": 1999,
+        "quarter": null
+      },
+      "closed": null,
+      "node_range": {
+        "first": null,
+        "last": null
+      },
+      "node_raw": "8-inch Fab 5 operated through Silicon Manufacturing Partners JV",
+      "ownership": [
+        {
+          "year": 1999,
+          "from": "Chartered / joint venture partners",
+          "to": "Silicon Manufacturing Partners",
+          "type": "jv",
+          "note": "Fab operated through a joint venture; do not assume Chartered held 100% ownership."
+        }
+      ],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "Chartered Semiconductor 2004 Form 20-F",
+          "url": "https://www.sec.gov/Archives/edgar/data/1095270/000114554905001413/u92561b5e424b5.htm",
+          "publisher": "Chartered / SEC",
+          "date": "2005"
+        }
+      ],
+      "notes": "Exact technology range not established."
+    },
+    {
+      "company": "chartered",
+      "fab_name": "Fab 6 (Chartered Silicon Partners)",
+      "city": "Woodlands, Singapore",
+      "country": "Singapore",
+      "wafer_size_mm": 200,
+      "opened": {
+        "year": 2000,
+        "quarter": null
+      },
+      "closed": null,
+      "node_range": {
+        "first": null,
+        "last": null
+      },
+      "node_raw": "8-inch fab operated through Chartered Silicon Partners JV",
+      "ownership": [
+        {
+          "year": 2000,
+          "from": "Chartered / joint venture partners",
+          "to": "Chartered Silicon Partners",
+          "type": "jv",
+          "note": "Fab operated as a joint venture; exact share split is not provided here."
+        }
+      ],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "Chartered Semiconductor 2004 Form 20-F",
+          "url": "https://www.sec.gov/Archives/edgar/data/1095270/000114554905001413/u92561b5e424b5.htm",
+          "publisher": "Chartered / SEC",
+          "date": "2005"
+        }
+      ],
+      "notes": "Exact technology range not established."
+    },
+    {
+      "company": "chartered",
+      "fab_name": "Fab 3E (former Hitachi Semiconductor Singapore)",
+      "city": "Tampines, Singapore",
+      "country": "Singapore",
+      "wafer_size_mm": 200,
+      "opened": null,
+      "closed": null,
+      "node_range": {
+        "first": null,
+        "last": null
+      },
+      "node_raw": "8-inch; acquired from Hitachi in Q1 2008",
+      "ownership": [
+        {
+          "year": 2008,
+          "from": "Hitachi Semiconductor Singapore",
+          "to": "Chartered Semiconductor Manufacturing",
+          "type": "acquired",
+          "note": "Chartered acquired 100% of Hitachi Semiconductor Singapore in Q1 2008."
+        },
+        {
+          "year": 2010,
+          "from": "Chartered Semiconductor",
+          "to": "GlobalFoundries",
+          "type": "acquired",
+          "note": "Transferred as part of GF acquisition of Chartered's Singapore operations."
+        },
+        {
+          "year": 2019,
+          "from": "GlobalFoundries",
+          "to": "Vanguard International Semiconductor",
+          "type": "sold",
+          "note": "GF Fab 3E transfer to VIS completed 2019-12-31."
+        }
+      ],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "Chartered 2007 Form 20-F",
+          "url": "https://www.sec.gov/Archives/edgar/data/1095270/000114554908002037/u93394fv3.htm",
+          "publisher": "Chartered / SEC",
+          "date": "2008"
+        },
+        {
+          "title": "VIS to acquire GlobalFoundries Fab 3E",
+          "url": "https://investors.gf.com/news-releases/news-release-details/vis-acquire-globalfoundries-fab-3e-singapore",
+          "publisher": "GlobalFoundries / VIS",
+          "date": "2019-01-31"
+        }
+      ],
+      "notes": "This fab was not closed in 2019; ownership changed to VIS."
+    },
+    {
+      "company": "chartered",
+      "fab_name": "Fab 7",
+      "city": "Woodlands, Singapore",
+      "country": "Singapore",
+      "wafer_size_mm": 300,
+      "opened": {
+        "year": 2005,
+        "quarter": 2
+      },
+      "closed": null,
+      "node_range": {
+        "first": null,
+        "last": "65nm"
+      },
+      "node_raw": "300mm; first commercial shipments June 2005; 0.13μm, 90nm and 65nm generations",
+      "ownership": [
+        {
+          "year": 2010,
+          "from": "Chartered Semiconductor",
+          "to": "GlobalFoundries",
+          "type": "acquired",
+          "note": "GF acquired Chartered's Singapore manufacturing operation."
+        }
+      ],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "Chartered Semiconductor 2004 Form 20-F",
+          "url": "https://www.sec.gov/Archives/edgar/data/1095270/000114554905001413/u92561b5e424b5.htm",
+          "publisher": "Chartered / SEC",
+          "date": "2005"
+        }
+      ],
+      "notes": "Commercial shipment date from Chartered SEC filing; pilot line began late 2004."
+    },
+    {
+      "company": "globalfoundries",
+      "fab_name": "Fab 1 (Dresden)",
+      "city": "Dresden",
+      "country": "Germany",
+      "wafer_size_mm": 300,
+      "opened": {
+        "year": 1999,
+        "quarter": null
+      },
+      "closed": null,
+      "node_range": {
+        "first": null,
+        "last": null
+      },
+      "node_raw": "Dresden production cleanroom opened 1999; current GF technology families vary by product",
+      "ownership": [
+        {
+          "year": 2009,
+          "from": "AMD",
+          "to": "GLOBALFOUNDRIES (AMD/Mubadala JV)",
+          "type": "spun_off",
+          "note": "Dresden became GF's first fab after the 2009 formation/spin-off from AMD."
+        }
+      ],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "GlobalFoundries 2022 Corporate Responsibility Report",
+          "url": "https://gf.com/wp-content/uploads/2026/05/GlobalFoundries-2022-Corporate-Responsibility-Report.pdf",
+          "publisher": "GlobalFoundries",
+          "date": "2022"
+        }
+      ],
+      "notes": "1999 refers to the site production cleanroom opening, not necessarily the year of GF ownership or commercial foundry services."
+    },
+    {
+      "company": "globalfoundries",
+      "fab_name": "Singapore 200mm Fab 2/3/5 cluster",
+      "city": "Woodlands, Singapore",
+      "country": "Singapore",
+      "wafer_size_mm": 200,
+      "opened": {
+        "year": 1995,
+        "quarter": null
+      },
+      "closed": null,
+      "node_range": {
+        "first": null,
+        "last": null
+      },
+      "node_raw": "GIGA+ multi-fab site; source groups Fabs 2, 3 and 5",
+      "ownership": [
+        {
+          "year": 2010,
+          "from": "Chartered Semiconductor",
+          "to": "GlobalFoundries",
+          "type": "acquired",
+          "note": "GF acquired Singapore-based Chartered in 2010."
+        }
+      ],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "GlobalFoundries 2020 Corporate Responsibility Report",
+          "url": "https://gf.com/wp-content/uploads/2022/04/GF_2020_CSR_Report-1.pdf",
+          "publisher": "GlobalFoundries",
+          "date": "2021"
+        }
+      ],
+      "notes": "A grouped site record because official source does not separately specify fab-by-fab process and status; do not count as three proven tradable fabs."
+    },
+    {
+      "company": "globalfoundries",
+      "fab_name": "Singapore 300mm Fab 7/7G cluster",
+      "city": "Woodlands, Singapore",
+      "country": "Singapore",
+      "wafer_size_mm": 300,
+      "opened": {
+        "year": 2005,
+        "quarter": null
+      },
+      "closed": null,
+      "node_range": {
+        "first": null,
+        "last": null
+      },
+      "node_raw": "Fab 7 started commercial shipments 2005; former Fab 6 200mm capacity was converted to 300mm Fab 7G in 2016",
+      "ownership": [
+        {
+          "year": 2010,
+          "from": "Chartered Semiconductor",
+          "to": "GlobalFoundries",
+          "type": "acquired",
+          "note": "GF acquired Singapore-based Chartered in 2010."
+        }
+      ],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "GlobalFoundries 2020 Corporate Responsibility Report",
+          "url": "https://gf.com/wp-content/uploads/2022/04/GF_2020_CSR_Report-1.pdf",
+          "publisher": "GlobalFoundries",
+          "date": "2021"
+        },
+        {
+          "title": "Chartered Semiconductor 2004 Form 20-F",
+          "url": "https://www.sec.gov/Archives/edgar/data/1095270/000114554905001413/u92561b5e424b5.htm",
+          "publisher": "Chartered / SEC",
+          "date": "2005"
+        }
+      ],
+      "notes": "Grouped site-level row; Fab 6 conversion into Fab 7G is not an independent sale event."
+    },
+    {
+      "company": "globalfoundries",
+      "fab_name": "Fab 3E",
+      "city": "Tampines, Singapore",
+      "country": "Singapore",
+      "wafer_size_mm": 200,
+      "opened": null,
+      "closed": {
+        "year": 2019,
+        "quarter": 4
+      },
+      "node_range": {
+        "first": null,
+        "last": null
+      },
+      "node_raw": "200mm wafer fab; production carried on after ownership transfer",
+      "ownership": [
+        {
+          "year": 2010,
+          "from": "Chartered Semiconductor",
+          "to": "GlobalFoundries",
+          "type": "acquired",
+          "note": "GF acquisition of Chartered included this site."
+        },
+        {
+          "year": 2019,
+          "from": "GlobalFoundries",
+          "to": "VIS",
+          "type": "sold",
+          "note": "Ownership transfer completed on 2019-12-31; fab continued under VIS."
+        }
+      ],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "VIS to acquire GlobalFoundries Fab 3E",
+          "url": "https://investors.gf.com/news-releases/news-release-details/vis-acquire-globalfoundries-fab-3e-singapore",
+          "publisher": "GlobalFoundries / VIS",
+          "date": "2019-01-31"
+        }
+      ],
+      "notes": "closed indicates end of GF ownership, not physical factory shutdown; VIS continued operations."
+    },
+    {
+      "company": "globalfoundries",
+      "fab_name": "Fab 8",
+      "city": "Malta, New York",
+      "country": "United States",
+      "wafer_size_mm": 300,
+      "opened": null,
+      "closed": null,
+      "node_range": {
+        "first": null,
+        "last": null
+      },
+      "node_raw": "300mm leading-edge foundry facility; specific fab-node start/end range requires detailed site chronology",
+      "ownership": [],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "GlobalFoundries corporate history and Fab 8 overview",
+          "url": "https://gf.com/about-gf/",
+          "publisher": "GlobalFoundries",
+          "date": null
+        }
+      ],
+      "notes": "Fab 8 is confirmed as a GF 300mm fab; exact commercial production year not asserted in this inventory because the retrieved overview page did not provide it."
+    },
+    {
+      "company": "globalfoundries",
+      "fab_name": "Fab 9 (Essex Junction)",
+      "city": "Essex Junction, Vermont",
+      "country": "United States",
+      "wafer_size_mm": 200,
+      "opened": null,
+      "closed": null,
+      "node_range": {
+        "first": null,
+        "last": null
+      },
+      "node_raw": "200mm fab acquired from IBM Microelectronics",
+      "ownership": [
+        {
+          "year": 2015,
+          "from": "IBM Microelectronics",
+          "to": "GlobalFoundries",
+          "type": "acquired",
+          "note": "GF completed the IBM Microelectronics acquisition on 2015-07-01."
+        }
+      ],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "GlobalFoundries completes acquisition of IBM Microelectronics",
+          "url": "https://investors.gf.com/news-releases/news-release-details/globalfoundries-completes-acquisition-ibm-microelectronics",
+          "publisher": "GlobalFoundries",
+          "date": "2015-07-01"
+        }
+      ],
+      "notes": "Fab site had IBM history predating GF; exact first foundry commercial-production year and technology range not asserted."
+    },
+    {
+      "company": "globalfoundries",
+      "fab_name": "Fab 10 (East Fishkill)",
+      "city": "East Fishkill, New York",
+      "country": "United States",
+      "wafer_size_mm": 300,
+      "opened": null,
+      "closed": {
+        "year": 2022,
+        "quarter": 4
+      },
+      "node_range": {
+        "first": null,
+        "last": null
+      },
+      "node_raw": "300mm fab; acquired from IBM in 2015; full operational control transferred to ON Semiconductor at end 2022",
+      "ownership": [
+        {
+          "year": 2015,
+          "from": "IBM Microelectronics",
+          "to": "GlobalFoundries",
+          "type": "acquired",
+          "note": "GF completed IBM Microelectronics acquisition on 2015-07-01."
+        },
+        {
+          "year": 2022,
+          "from": "GlobalFoundries",
+          "to": "ON Semiconductor",
+          "type": "sold",
+          "note": "ON acquired full operational control at the end of 2022 under the 2019 transfer agreement."
+        }
+      ],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "GlobalFoundries completes acquisition of IBM Microelectronics",
+          "url": "https://investors.gf.com/news-releases/news-release-details/globalfoundries-completes-acquisition-ibm-microelectronics",
+          "publisher": "GlobalFoundries",
+          "date": "2015-07-01"
+        },
+        {
+          "title": "GF and ON Semiconductor transfer ownership of East Fishkill facility",
+          "url": "https://investors.gf.com/news-releases/news-release-details/semiconductor-and-globalfoundries-partner-transfer-ownership",
+          "publisher": "GlobalFoundries / ON Semiconductor",
+          "date": "2019-04-22"
+        }
+      ],
+      "notes": "closed marks the end of GF ownership, not factory closure."
+    },
+    {
+      "company": "samsung",
+      "fab_name": "6-Line (Giheung)",
+      "city": "Giheung, Yongin",
+      "country": "South Korea",
+      "wafer_size_mm": 200,
+      "opened": null,
+      "closed": null,
+      "node_range": {
+        "first": "0.18um",
+        "last": "65nm"
+      },
+      "node_raw": "180–65nm; 8-inch foundry line in Samsung 2020 line matrix",
+      "ownership": [],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "Samsung announces EUV manufacturing line, and foundry manufacturing-line matrix",
+          "url": "https://news.samsung.com/global/samsung-electronics-begins-mass-production-at-new-euv-manufacturing-line",
+          "publisher": "Samsung Newsroom",
+          "date": "2020-02-20"
+        }
+      ],
+      "notes": "Samsung 2020 source identifies line and wafer size, not original line commercial-production year."
+    },
+    {
+      "company": "samsung",
+      "fab_name": "S1-Line (Giheung)",
+      "city": "Giheung, Yongin",
+      "country": "South Korea",
+      "wafer_size_mm": 300,
+      "opened": null,
+      "closed": null,
+      "node_range": {
+        "first": "65nm",
+        "last": "8nm"
+      },
+      "node_raw": "65–8nm; 12-inch foundry line in Samsung 2020 line matrix",
+      "ownership": [],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "Samsung manufacturing-line matrix",
+          "url": "https://news.samsung.com/global/samsung-electronics-begins-mass-production-at-new-euv-manufacturing-line",
+          "publisher": "Samsung Newsroom",
+          "date": "2020-02-20"
+        }
+      ],
+      "notes": "Line-level start date not disclosed in the retrieved official source."
+    },
+    {
+      "company": "samsung",
+      "fab_name": "S2-Line (Austin)",
+      "city": "Austin, Texas",
+      "country": "United States",
+      "wafer_size_mm": 300,
+      "opened": null,
+      "closed": null,
+      "node_range": {
+        "first": "65nm",
+        "last": "11nm"
+      },
+      "node_raw": "65–11nm; 12-inch foundry line in Samsung 2020 line matrix",
+      "ownership": [],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "Samsung manufacturing-line matrix",
+          "url": "https://news.samsung.com/global/samsung-electronics-begins-mass-production-at-new-euv-manufacturing-line",
+          "publisher": "Samsung Newsroom",
+          "date": "2020-02-20"
+        }
+      ],
+      "notes": "The line is confirmed as foundry in Samsung's public line matrix. Opening year is left null."
+    },
+    {
+      "company": "samsung",
+      "fab_name": "S3-Line (Hwaseong)",
+      "city": "Hwaseong",
+      "country": "South Korea",
+      "wafer_size_mm": 300,
+      "opened": {
+        "year": 2017,
+        "quarter": 4
+      },
+      "closed": null,
+      "node_range": {
+        "first": "10nm",
+        "last": "7nm"
+      },
+      "node_raw": "10LPP mass production from 2017-11; subsequent 7nm EUV process ramp",
+      "ownership": [],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "Samsung starts mass production of 2nd-generation 10nm FinFET process",
+          "url": "https://news.samsung.com/global/samsung-starts-mass-production-of-its-2nd-generation-10nm-finfet-process-technology",
+          "publisher": "Samsung Newsroom",
+          "date": "2017-11-29"
+        }
+      ],
+      "notes": "2017 Q4 records mass production of 10LPP at S3; 7nm node later."
+    },
+    {
+      "company": "samsung",
+      "fab_name": "S4-Line (Hwaseong)",
+      "city": "Hwaseong",
+      "country": "South Korea",
+      "wafer_size_mm": 300,
+      "opened": null,
+      "closed": null,
+      "node_range": {
+        "first": "65nm",
+        "last": null
+      },
+      "node_raw": "65nm and below; 12-inch line in Samsung 2020 matrix",
+      "ownership": [],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "Samsung manufacturing-line matrix",
+          "url": "https://news.samsung.com/global/samsung-electronics-begins-mass-production-at-new-euv-manufacturing-line",
+          "publisher": "Samsung Newsroom",
+          "date": "2020-02-20"
+        }
+      ],
+      "notes": "Exact end node and commercial production start not identified."
+    },
+    {
+      "company": "samsung",
+      "fab_name": "V1-Line (Hwaseong)",
+      "city": "Hwaseong",
+      "country": "South Korea",
+      "wafer_size_mm": 300,
+      "opened": {
+        "year": 2020,
+        "quarter": 1
+      },
+      "closed": null,
+      "node_range": {
+        "first": "7nm",
+        "last": "3nm"
+      },
+      "node_raw": "7nm/6nm EUV; line in operation by 2020 and designed to scale to 3nm",
+      "ownership": [],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "Samsung announces EUV manufacturing line in operation",
+          "url": "https://news.samsung.com/global/samsung-electronics-begins-mass-production-at-new-euv-manufacturing-line",
+          "publisher": "Samsung Newsroom",
+          "date": "2020-02-20"
+        }
+      ],
+      "notes": "2020 Q1 is announcement / in-operation status; exact first commercial production date for V1-specific output was not separately given."
+    },
+    {
+      "company": "samsung",
+      "fab_name": "Pyeongtaek foundry campus (individual fab/line not isolated)",
+      "city": "Pyeongtaek",
+      "country": "South Korea",
+      "wafer_size_mm": 300,
+      "opened": null,
+      "closed": null,
+      "node_range": {
+        "first": null,
+        "last": null
+      },
+      "node_raw": null,
+      "ownership": [],
+      "foundry_use": "uncertain",
+      "sources": [
+        {
+          "title": "Samsung Semiconductor global network",
+          "url": "https://semiconductor.samsung.com/about-us/global-network/",
+          "publisher": "Samsung Semiconductor",
+          "date": null
+        }
+      ],
+      "notes": "Campus is confirmed, but the retrieved public source does not establish which individual production lines are external-customer foundry rather than IDM/memory."
+    },
+    {
+      "company": "smic",
+      "fab_name": "Fab 1 (Shanghai Zhangjiang)",
+      "city": "Shanghai, Zhangjiang",
+      "country": "China",
+      "wafer_size_mm": 200,
+      "opened": {
+        "year": 2002,
+        "quarter": 1
+      },
+      "closed": null,
+      "node_range": {
+        "first": "0.35um",
+        "last": "0.11um"
+      },
+      "node_raw": "0.35/0.25/0.18/0.15/0.13/0.11μm listed over historic periods",
+      "ownership": [],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "SMIC 2009 Form 20-F",
+          "url": "https://www.sec.gov/Archives/edgar/data/1267482/000095012309015615/c86887e20vf.htm",
+          "publisher": "SMIC / SEC",
+          "date": "2010"
+        }
+      ],
+      "notes": "SEC filing reports first commercial production in January 2002 and historic process coverage."
+    },
+    {
+      "company": "smic",
+      "fab_name": "Fab 2 (Shanghai Zhangjiang)",
+      "city": "Shanghai, Zhangjiang",
+      "country": "China",
+      "wafer_size_mm": 200,
+      "opened": {
+        "year": 2003,
+        "quarter": 1
+      },
+      "closed": null,
+      "node_range": {
+        "first": "0.35um",
+        "last": "0.11um"
+      },
+      "node_raw": "historic process listing through 0.11μm",
+      "ownership": [],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "SMIC 2009 Form 20-F",
+          "url": "https://www.sec.gov/Archives/edgar/data/1267482/000095012309015615/c86887e20vf.htm",
+          "publisher": "SMIC / SEC",
+          "date": "2010"
+        }
+      ],
+      "notes": "SEC filing reports first commercial production in January 2003."
+    },
+    {
+      "company": "smic",
+      "fab_name": "Fab 4 (Beijing 12-inch mega-fab)",
+      "city": "Beijing Economic and Technological Development Area",
+      "country": "China",
+      "wafer_size_mm": 300,
+      "opened": {
+        "year": 2005,
+        "quarter": 1
+      },
+      "closed": null,
+      "node_range": {
+        "first": "0.15um",
+        "last": "28nm"
+      },
+      "node_raw": "12-inch; first commercial production March 2005; later Beijing site process capability extends to 28nm",
+      "ownership": [],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "SMIC 2009 Form 20-F",
+          "url": "https://www.sec.gov/Archives/edgar/data/1267482/000095012309015615/c86887e20vf.htm",
+          "publisher": "SMIC / SEC",
+          "date": "2010"
+        },
+        {
+          "title": "SMIC 2015 Form 20-F",
+          "url": "https://www.sec.gov/Archives/edgar/data/1267482/000114420416095923/v437675_20f.htm",
+          "publisher": "SMIC / SEC",
+          "date": "2016"
+        }
+      ],
+      "notes": "Opening year from the 2009 Form 20-F; node span is site-level historical capability and should be reconciled with distinct Beijing fab phases."
+    },
+    {
+      "company": "smic",
+      "fab_name": "Fab 7A (Tianjin)",
+      "city": "Tianjin, Xiqing",
+      "country": "China",
+      "wafer_size_mm": 200,
+      "opened": {
+        "year": 2004,
+        "quarter": 2
+      },
+      "closed": null,
+      "node_range": {
+        "first": "0.35um",
+        "last": "0.15um"
+      },
+      "node_raw": "8-inch; acquired January 2004; mass production began May 2004; 0.35/0.25/0.18/0.15μm",
+      "ownership": [
+        {
+          "year": 2004,
+          "from": "Tianjin fab assets / predecessor owners",
+          "to": "SMIC",
+          "type": "acquired",
+          "note": "SMIC acquired Tianjin Fab 7 in January 2004; mass production began May 2004."
+        }
+      ],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "SMIC 2004 business review: Fab 7 Tianjin",
+          "url": "https://www.sec.gov/Archives/edgar/data/1267482/000119312505064184/d6k.htm",
+          "publisher": "SMIC / SEC",
+          "date": "2005"
+        }
+      ],
+      "notes": "Use SMIC's commercial production date rather than the predecessor site's original construction date."
+    },
+    {
+      "company": "smic",
+      "fab_name": "Shanghai 12-inch fab (fab ID not harmonized across filings)",
+      "city": "Shanghai, Zhangjiang",
+      "country": "China",
+      "wafer_size_mm": 300,
+      "opened": {
+        "year": 2011,
+        "quarter": 3
+      },
+      "closed": null,
+      "node_range": {
+        "first": null,
+        "last": "28nm"
+      },
+      "node_raw": "pilot production September 2010; commercial production July 2011; later site process portfolio includes 28nm",
+      "ownership": [],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "SMIC 2011 Form 20-F",
+          "url": "https://www.sec.gov/Archives/edgar/data/1267482/000135994812000011/smic_20f.htm",
+          "publisher": "SMIC / SEC",
+          "date": "2012"
+        },
+        {
+          "title": "SMIC 2015 Form 20-F",
+          "url": "https://www.sec.gov/Archives/edgar/data/1267482/000114420416095923/v437675_20f.htm",
+          "publisher": "SMIC / SEC",
+          "date": "2016"
+        }
+      ],
+      "notes": "Form 20-F gives site production timing; fab ID nomenclature changes across documents, so retain a generic name."
+    },
+    {
+      "company": "smic",
+      "fab_name": "Beijing 12-inch mega-fab expansion (fab phases grouped)",
+      "city": "Beijing Economic and Technological Development Area",
+      "country": "China",
+      "wafer_size_mm": 300,
+      "opened": {
+        "year": 2005,
+        "quarter": 1
+      },
+      "closed": null,
+      "node_range": {
+        "first": null,
+        "last": "28nm"
+      },
+      "node_raw": "Two Beijing 12-inch mega-fab phases are reported; line-by-line IDs are not consistently distinguished",
+      "ownership": [],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "SMIC 2009 Form 20-F",
+          "url": "https://www.sec.gov/Archives/edgar/data/1267482/000095012309015615/c86887e20vf.htm",
+          "publisher": "SMIC / SEC",
+          "date": "2010"
+        },
+        {
+          "title": "SMIC 2015 Form 20-F",
+          "url": "https://www.sec.gov/Archives/edgar/data/1267482/000114420416095923/v437675_20f.htm",
+          "publisher": "SMIC / SEC",
+          "date": "2016"
+        }
+      ],
+      "notes": "Grouped to avoid inventing a separate fab ID or double-counting Fab 4; reconcile before using as independent clearance-list unit."
+    },
+    {
+      "company": "smic",
+      "fab_name": "Shenzhen 8-inch fab (fab ID not confirmed)",
+      "city": "Shenzhen",
+      "country": "China",
+      "wafer_size_mm": 200,
+      "opened": null,
+      "closed": null,
+      "node_range": {
+        "first": null,
+        "last": null
+      },
+      "node_raw": "2015 SEC filing reports a 200mm Shenzhen manufacturing fab",
+      "ownership": [],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "SMIC 2015 Form 20-F",
+          "url": "https://www.sec.gov/Archives/edgar/data/1267482/000114420416095923/v437675_20f.htm",
+          "publisher": "SMIC / SEC",
+          "date": "2016"
+        },
+        {
+          "title": "SMIC 2024 ESG report",
+          "url": "https://www.smics.com/uploads/e_SMIC%202024%20ESG%20report.pdf",
+          "publisher": "SMIC",
+          "date": "2025"
+        }
+      ],
+      "notes": "Site and wafer size are supported; individual fab ID and first commercial-production year remain null."
+    },
+    {
+      "company": "smic",
+      "fab_name": "SMIC Shenzhen 12-inch site (fab designation unconfirmed)",
+      "city": "Shenzhen",
+      "country": "China",
+      "wafer_size_mm": 300,
+      "opened": null,
+      "closed": null,
+      "node_range": {
+        "first": null,
+        "last": "28nm"
+      },
+      "node_raw": "SMNC 12-inch expansion; 28nm capability references in 2015 Form 20-F",
+      "ownership": [],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "SMIC 2015 Form 20-F",
+          "url": "https://www.sec.gov/Archives/edgar/data/1267482/000114420416095923/v437675_20f.htm",
+          "publisher": "SMIC / SEC",
+          "date": "2016"
+        },
+        {
+          "title": "SMIC 2024 Annual Report",
+          "url": "https://www.smics.com/uploads/67f6423d/e00981.pdf",
+          "publisher": "SMIC",
+          "date": "2025"
+        }
+      ],
+      "notes": "Do not conflate with the Shenzhen 8-inch fab; exact fab name, opened year and 12-inch line status need further checking."
+    },
+    {
+      "company": "intel_foundry",
+      "fab_name": "Fab 12 (Chandler)",
+      "city": "Chandler, Arizona",
+      "country": "United States",
+      "wafer_size_mm": 300,
+      "opened": {
+        "year": 2005,
+        "quarter": null
+      },
+      "closed": null,
+      "node_range": {
+        "first": null,
+        "last": "65nm"
+      },
+      "node_raw": "Converted from 200mm to 300mm; 65nm high-volume production announced in 2005",
+      "ownership": [],
+      "foundry_use": "uncertain",
+      "sources": [
+        {
+          "title": "Intel announces Fab 12 conversion/reopening to 300mm production",
+          "url": "https://www.intel.com/pressroom/archive/releases/2005/20051102corp.htm",
+          "publisher": "Intel",
+          "date": "2005-11-02"
+        }
+      ],
+      "notes": "Intel's external foundry business did not launch until 2021. This is a real Intel manufacturing fab, but external-customer foundry-use during this earlier period is not established; do not treat as an eligible customer fab without further evidence."
+    },
+    {
+      "company": "intel_foundry",
+      "fab_name": "Fab 34",
+      "city": "Leixlip, County Kildare",
+      "country": "Ireland",
+      "wafer_size_mm": 300,
+      "opened": {
+        "year": 2023,
+        "quarter": 3
+      },
+      "closed": null,
+      "node_range": {
+        "first": "Intel 4",
+        "last": "Intel 3"
+      },
+      "node_raw": "Intel 4 HVM began 2023-09; Fab 34 reported Intel 4 and Intel 3 production",
+      "ownership": [
+        {
+          "year": 2024,
+          "from": "Intel (Fab 34 related entity)",
+          "to": "Intel 51% / Apollo-managed JV 49%",
+          "type": "jv",
+          "note": "Apollo acquired a 49% equity interest in the Fab 34-related JV; Intel retained control."
+        },
+        {
+          "year": 2026,
+          "from": "Intel 51% / Apollo-managed JV 49%",
+          "to": "Intel (100%)",
+          "type": "acquired",
+          "note": "Intel repurchased Apollo's 49% interest on 2026-04-08."
+        }
+      ],
+      "foundry_use": "uncertain",
+      "sources": [
+        {
+          "title": "Intel Fab 34 begins high-volume production of Intel 4",
+          "url": "https://www.intel.com/content/www/us/en/newsroom/news/new-fab-ireland-high-volume-production-intel-4-technology.html",
+          "publisher": "Intel",
+          "date": "2023-09-29"
+        },
+        {
+          "title": "Intel 2024 Form 8-K: Fab 34 JV",
+          "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086324000110/intc-20240612.htm",
+          "publisher": "Intel / SEC",
+          "date": "2024-06-12"
+        },
+        {
+          "title": "Intel 2026 Form 8-K: repurchase of Apollo JV interest",
+          "url": "https://www.intc.com/filings-reports/all-sec-filings/content/0000050863-26-000072/intc-20260408.htm",
+          "publisher": "Intel / SEC",
+          "date": "2026-04-08"
+        }
+      ],
+      "notes": "Fab 34 is Intel high-volume logic production; whether its output qualifies as third-party foundry use under the user's criterion is uncertain. Apollo's transaction was equity in a fab-related JV, not sale of the physical fab."
+    },
+    {
+      "company": "intel_foundry",
+      "fab_name": "Oregon production fabs (individual fab IDs not confirmed)",
+      "city": "Hillsboro, Oregon",
+      "country": "United States",
+      "wafer_size_mm": 300,
+      "opened": null,
+      "closed": null,
+      "node_range": {
+        "first": null,
+        "last": "18A"
+      },
+      "node_raw": "Intel 18A high-volume ramp reported by Intel in 2025; individual current fab numbers not harmonized",
+      "ownership": [],
+      "foundry_use": "uncertain",
+      "sources": [
+        {
+          "title": "Intel 2025 Form 10-K",
+          "url": "https://www.intc.com/filings-reports/annual-reports/content/0000050863-26-000011/0000050863-26-000011.pdf",
+          "publisher": "Intel / SEC",
+          "date": "2026-01-23"
+        }
+      ],
+      "notes": "IDM production confirmed; external customer foundry use per individual fab not confirmed."
+    },
+    {
+      "company": "intel_foundry",
+      "fab_name": "Arizona production fabs (Fab 22/Fab 32/Fab 42/Fab 52; individual mapping incomplete)",
+      "city": "Chandler, Arizona",
+      "country": "United States",
+      "wafer_size_mm": 300,
+      "opened": null,
+      "closed": null,
+      "node_range": {
+        "first": null,
+        "last": "18A"
+      },
+      "node_raw": "Intel 18A high-volume ramp reported by Intel in 2025; several fab numbers at Chandler campus",
+      "ownership": [],
+      "foundry_use": "uncertain",
+      "sources": [
+        {
+          "title": "Intel 2025 Form 10-K",
+          "url": "https://www.intc.com/filings-reports/annual-reports/content/0000050863-26-000011/0000050863-26-000011.pdf",
+          "publisher": "Intel / SEC",
+          "date": "2026-01-23"
+        }
+      ],
+      "notes": "Site-level grouped row; do not count as multiple fabs. External-customer foundry use is not confirmed for every production line."
+    }
+  ],
+  "transfers": [
+    {
+      "company": "chartered",
+      "fab_name": "Fab 1",
+      "year": 2004,
+      "from": "Chartered Semiconductor",
+      "to": "internal Fab 2 capacity consolidation",
+      "type": "closed",
+      "note": "150mm Fab 1 phase-out completed in March 2004.",
+      "sources": [
+        {
+          "title": "Chartered 2004 Form 20-F",
+          "url": "https://www.sec.gov/Archives/edgar/data/1095270/000114554905001413/u92561b5e424b5.htm",
+          "publisher": "Chartered / SEC",
+          "date": "2005"
+        }
+      ]
+    },
+    {
+      "company": "chartered",
+      "fab_name": "Fab 3E",
+      "year": 2008,
+      "from": "Hitachi Semiconductor Singapore",
+      "to": "Chartered Semiconductor Manufacturing",
+      "type": "acquired",
+      "note": "Chartered acquired 100% of Hitachi Semiconductor Singapore in Q1 2008.",
+      "sources": [
+        {
+          "title": "Chartered 2007 Form 20-F",
+          "url": "https://www.sec.gov/Archives/edgar/data/1095270/000114554908002037/u93394fv3.htm",
+          "publisher": "Chartered / SEC",
+          "date": "2008"
+        }
+      ]
+    },
+    {
+      "company": "chartered",
+      "fab_name": "Singapore manufacturing fabs",
+      "year": 2010,
+      "from": "Chartered Semiconductor",
+      "to": "GlobalFoundries",
+      "type": "acquired",
+      "note": "GF acquired Chartered's Singapore manufacturing operation in 2010.",
+      "sources": [
+        {
+          "title": "GlobalFoundries corporate history",
+          "url": "https://gf.com/about-gf/",
+          "publisher": "GlobalFoundries",
+          "date": null
+        }
+      ]
+    },
+    {
+      "company": "globalfoundries",
+      "fab_name": "Fab 3E",
+      "year": 2019,
+      "from": "GlobalFoundries",
+      "to": "Vanguard International Semiconductor (VIS)",
+      "type": "sold",
+      "note": "VIS acquisition of GF Fab 3E completed 2019-12-31; plant continued operating under VIS.",
+      "sources": [
+        {
+          "title": "VIS to acquire GlobalFoundries Fab 3E",
+          "url": "https://investors.gf.com/news-releases/news-release-details/vis-acquire-globalfoundries-fab-3e-singapore",
+          "publisher": "GlobalFoundries / VIS",
+          "date": "2019-01-31"
+        }
+      ]
+    },
+    {
+      "company": "globalfoundries",
+      "fab_name": "Fab 9 and Fab 10",
+      "year": 2015,
+      "from": "IBM Microelectronics",
+      "to": "GlobalFoundries",
+      "type": "acquired",
+      "note": "GF completed acquisition of IBM Microelectronics, including facilities in Essex Junction and East Fishkill, on 2015-07-01.",
+      "sources": [
+        {
+          "title": "GF completes acquisition of IBM Microelectronics",
+          "url": "https://investors.gf.com/news-releases/news-release-details/globalfoundries-completes-acquisition-ibm-microelectronics",
+          "publisher": "GlobalFoundries",
+          "date": "2015-07-01"
+        }
+      ]
+    },
+    {
+      "company": "globalfoundries",
+      "fab_name": "Fab 10 (East Fishkill)",
+      "year": 2022,
+      "from": "GlobalFoundries",
+      "to": "ON Semiconductor",
+      "type": "sold",
+      "note": "ON gained full operational control at end 2022 under the 2019 transaction agreement.",
+      "sources": [
+        {
+          "title": "GF and ON Semiconductor transfer ownership of East Fishkill facility",
+          "url": "https://investors.gf.com/news-releases/news-release-details/semiconductor-and-globalfoundries-partner-transfer-ownership",
+          "publisher": "GlobalFoundries / ON Semiconductor",
+          "date": "2019-04-22"
+        }
+      ]
+    },
+    {
+      "company": "globalfoundries",
+      "fab_name": "Fab 1 Dresden",
+      "year": 2009,
+      "from": "AMD",
+      "to": "GLOBALFOUNDRIES (AMD/Mubadala JV)",
+      "type": "spun_off",
+      "note": "Dresden became GF's first fab after GF's formation/spin-off from AMD in 2009.",
+      "sources": [
+        {
+          "title": "GF 2022 Corporate Responsibility Report",
+          "url": "https://gf.com/wp-content/uploads/2026/05/GlobalFoundries-2022-Corporate-Responsibility-Report.pdf",
+          "publisher": "GlobalFoundries",
+          "date": "2022"
+        }
+      ]
+    },
+    {
+      "company": "umc",
+      "fab_name": "Fab 8S",
+      "year": 2004,
+      "from": "SiS Microelectronics",
+      "to": "UMC",
+      "type": "acquired",
+      "note": "UMC acquired SiSMC via share swap in July 2004 and renamed the fab Fab 8S.",
+      "sources": [
+        {
+          "title": "UMC 2004 Form 20-F",
+          "url": "https://www.sec.gov/Archives/edgar/data/1033767/000119312504104227/d20f.htm",
+          "publisher": "UMC / SEC",
+          "date": "2005"
+        }
+      ]
+    },
+    {
+      "company": "umc",
+      "fab_name": "Fab 8N (HeJian)",
+      "year": 2013,
+      "from": "HeJian shareholders",
+      "to": "UMC group (86.88% reported in 2014)",
+      "type": "acquired",
+      "note": "UMC recorded acquisition of HeJian in 2013; 2014 disclosure reports 86.88% stake, not 100%.",
+      "sources": [
+        {
+          "title": "UMC milestone history 2010–2019",
+          "url": "https://www.umc.com/en/Milestone/UMC_milestone/Index/2010-2019",
+          "publisher": "UMC",
+          "date": null
+        }
+      ]
+    },
+    {
+      "company": "umc",
+      "fab_name": "Fab 12M / USJC",
+      "year": 2019,
+      "from": "Mie Fujitsu Semiconductor joint venture",
+      "to": "UMC wholly owned USJC",
+      "type": "acquired",
+      "note": "UMC acquired remaining 84.1% after an earlier 15.9% stake.",
+      "sources": [
+        {
+          "title": "UMC completes full acquisition of Mie Fujitsu Semiconductor",
+          "url": "https://www.umc.com/en/News/press_release/Content/investor/20190925",
+          "publisher": "UMC",
+          "date": "2019-09-25"
+        }
+      ]
+    },
+    {
+      "company": "intel_foundry",
+      "fab_name": "Fab 34",
+      "year": 2024,
+      "from": "Intel 100% related fab entity",
+      "to": "Intel 51% / Apollo JV 49%",
+      "type": "jv",
+      "note": "Apollo bought a 49% equity interest in the Fab 34-related joint venture; Intel retained 51%. This was a JV equity transaction, not a physical fab sale.",
+      "sources": [
+        {
+          "title": "Intel 2024 Form 8-K",
+          "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086324000110/intc-20240612.htm",
+          "publisher": "Intel / SEC",
+          "date": "2024-06-12"
+        }
+      ]
+    },
+    {
+      "company": "intel_foundry",
+      "fab_name": "Fab 34",
+      "year": 2026,
+      "from": "Intel 51% / Apollo JV 49%",
+      "to": "Intel 100%",
+      "type": "acquired",
+      "note": "Intel repurchased Apollo's 49% stake on 2026-04-08.",
+      "sources": [
+        {
+          "title": "Intel 2026 Form 8-K",
+          "url": "https://www.intc.com/filings-reports/all-sec-filings/content/0000050863-26-000072/intc-20260408.htm",
+          "publisher": "Intel / SEC",
+          "date": "2026-04-08"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "company": "tsmc",
+      "years": [
+        1987,
+        1988
+      ],
+      "reason": "Fab 1 is documented from 1987; further early year fab inventory and subsequent legacy fab closure dates are incomplete in sources reviewed."
+    },
+    {
+      "company": "umc",
+      "years": [
+        1987,
+        1988
+      ],
+      "reason": "UMC historical manufacturing records retrieved begin at Fab 6A in 1989; earlier separate fab records were not verified."
+    },
+    {
+      "company": "chartered",
+      "years": [],
+      "reason": "Company founded in 1987; Fab 1 is documented from 1987. Chartered's independent identity ended after its 2010 acquisition by GlobalFoundries."
+    },
+    {
+      "company": "samsung",
+      "years": [
+        1987,
+        2004
+      ],
+      "reason": "Samsung's foundry business began in 2005. Earlier semiconductor lines were not counted because available evidence describes IDM/memory use rather than external-customer foundry."
+    },
+    {
+      "company": "globalfoundries",
+      "years": [
+        1987,
+        2008
+      ],
+      "reason": "GF was founded in 2009; earlier AMD/IBM facilities are predecessor assets and should not be attributed to GF before its formation."
+    },
+    {
+      "company": "smic",
+      "years": [
+        1987,
+        1999
+      ],
+      "reason": "SMIC was founded in 2000; no SMIC-owned production fabs existed before company formation."
+    },
+    {
+      "company": "intel_foundry",
+      "years": [
+        1987,
+        2020
+      ],
+      "reason": "Intel Foundry Services began in 2021. Earlier IDM fabs should not automatically be treated as customer foundry facilities; individual external foundry use remains uncertain."
+    },
+    {
+      "company": "intel_foundry",
+      "years": [
+        2026,
+        2030
+      ],
+      "reason": "Announced or under-construction projects and future node ramps require separate scenario labeling; do not record as HVM fabs without confirmation."
+    }
+  ]
+}
