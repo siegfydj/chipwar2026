@@ -37,3 +37,4 @@
 | 2026-11-24-factcheck-pr018 | chatgpt | todo | 唯讀查核 PR-018-comeback-run.md（#114）的【觀察】與數字是否與 main 相符。交接單：`handoffs/2026-11-24-factcheck-pr018.md` |
 | 2026-11-25-docs-factcheck-review | chatgpt-go | done | 已交回：`inbox/2026-11-25-docs-factcheck-review/report.md`；Claude 採納並寫入 `outputs/2026-11-24-docs-factcheck/review.md`（C23、C18 以最新 main 為準另行更正）。 |
 | 2026-11-25-r030-balance-retest | chatgpt-a | blocked | R-030 所有偏移軸合併進 main 後的完整平衡重測（主矩陣 12,800 局＋研發掃描 11,200 局）；只量不調，須能實際執行 checkout。等所有軸合併，Claude 填入 SHA 後改 todo。擁有者 2026-11-25 指派。交接單：`handoffs/2026-11-25-r030-balance-retest.md` |
+| 2026-11-25-rival-fab-inventory | chatgpt-a | todo | 盤點 7 家代工廠的真實晶圓廠（廠址、年份、節點、所有權變動、來源），供 PR-012 出清清單以真實廠點為主（擁有者 2026-11-25 裁示）；缺口改用虛構。交回後 Claude 與遊戲資料核對。交接單：`handoffs/2026-11-25-rival-fab-inventory.md` |
