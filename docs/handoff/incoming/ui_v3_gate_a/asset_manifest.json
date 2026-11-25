@@ -1,16 +1,31 @@
 {
   "schema_version": 1,
-  "purpose": "Chipwar2026 UI V3 Gate A original visual art assets",
-  "creator": "ChatGPT (procedural SVG, not AI image generation)",
-  "source": "original vector paths written for this preview; no third-party images",
+  "purpose": "Chipwar2026 UI V3.1 Gate A original visual art assets",
+  "creator": "ChatGPT (original hand-authored SVG; retained original WebP room)",
+  "source": "No third-party art or real-person/photo/logo references. V3.1 permits original SVG characters and cards. Q80/Q60 room retained from first Gate A round; vector assets are identical at either size.",
+  "revision": "2026-11-25",
+  "source_data_sha": "b4472b00155434b0e8023d8b7538f210b37b2e9d",
+  "modular_layer_order": [
+    "torso",
+    "head",
+    "hair",
+    "expression",
+    "badge",
+    "document",
+    "pose"
+  ],
+  "preview_bytes": {
+    "quality_80": 223126,
+    "quality_60": 213434
+  },
   "assets": [
     {
-      "id": "player_cutout_neutral",
+      "id": "player_neutral",
       "purpose": "character",
       "role": "player",
-      "style": "cutout",
+      "style": "light-q",
       "state": "neutral",
-      "format": "WebP",
+      "format": "SVG",
       "size": {
         "width": 480,
         "height": 560
@@ -20,20 +35,181 @@
         "height": 560
       },
       "bytes": {
-        "quality_80": 24600,
-        "quality_60": 19634
+        "quality_80": 5080,
+        "quality_60": 5080
       },
-      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
-      "generation_date": "2026-11-19",
-      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Lean young adult delegate, swept bob, tapered oval face, blue blazer and proposal folder"
     },
     {
-      "id": "player_cutout_offer",
+      "id": "part_player_torso",
+      "purpose": "modular-part",
+      "role": "player",
+      "style": "light-q",
+      "state": "neutral",
+      "format": "SVG",
+      "size": {
+        "width": 480,
+        "height": 560
+      },
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "bytes": {
+        "quality_80": 1294,
+        "quality_60": 1294
+      },
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Aligned transparent torso layer; shared 240×280 viewBox, origin 0,0; assemble in torso / head / hair / expression / badge / document / pose order"
+    },
+    {
+      "id": "part_player_head",
+      "purpose": "modular-part",
+      "role": "player",
+      "style": "light-q",
+      "state": "neutral",
+      "format": "SVG",
+      "size": {
+        "width": 480,
+        "height": 560
+      },
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "bytes": {
+        "quality_80": 859,
+        "quality_60": 859
+      },
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Aligned transparent head layer; shared 240×280 viewBox, origin 0,0; assemble in torso / head / hair / expression / badge / document / pose order"
+    },
+    {
+      "id": "part_player_hair",
+      "purpose": "modular-part",
+      "role": "player",
+      "style": "light-q",
+      "state": "neutral",
+      "format": "SVG",
+      "size": {
+        "width": 480,
+        "height": 560
+      },
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "bytes": {
+        "quality_80": 675,
+        "quality_60": 675
+      },
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Aligned transparent hair layer; shared 240×280 viewBox, origin 0,0; assemble in torso / head / hair / expression / badge / document / pose order"
+    },
+    {
+      "id": "part_player_expression",
+      "purpose": "modular-part",
+      "role": "player",
+      "style": "light-q",
+      "state": "neutral",
+      "format": "SVG",
+      "size": {
+        "width": 480,
+        "height": 560
+      },
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "bytes": {
+        "quality_80": 1161,
+        "quality_60": 1161
+      },
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Aligned transparent expression layer; shared 240×280 viewBox, origin 0,0; assemble in torso / head / hair / expression / badge / document / pose order"
+    },
+    {
+      "id": "part_player_badge",
+      "purpose": "modular-part",
+      "role": "player",
+      "style": "light-q",
+      "state": "neutral",
+      "format": "SVG",
+      "size": {
+        "width": 480,
+        "height": 560
+      },
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "bytes": {
+        "quality_80": 418,
+        "quality_60": 418
+      },
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Aligned transparent badge layer; shared 240×280 viewBox, origin 0,0; assemble in torso / head / hair / expression / badge / document / pose order"
+    },
+    {
+      "id": "part_player_document",
+      "purpose": "modular-part",
+      "role": "player",
+      "style": "light-q",
+      "state": "neutral",
+      "format": "SVG",
+      "size": {
+        "width": 480,
+        "height": 560
+      },
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "bytes": {
+        "quality_80": 518,
+        "quality_60": 518
+      },
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Aligned transparent document layer; shared 240×280 viewBox, origin 0,0; assemble in torso / head / hair / expression / badge / document / pose order"
+    },
+    {
+      "id": "part_player_pose",
+      "purpose": "modular-part",
+      "role": "player",
+      "style": "light-q",
+      "state": "neutral",
+      "format": "SVG",
+      "size": {
+        "width": 480,
+        "height": 560
+      },
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "bytes": {
+        "quality_80": 713,
+        "quality_60": 713
+      },
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Aligned transparent pose layer; shared 240×280 viewBox, origin 0,0; assemble in torso / head / hair / expression / badge / document / pose order"
+    },
+    {
+      "id": "player_offer",
       "purpose": "character",
       "role": "player",
-      "style": "cutout",
+      "style": "light-q",
       "state": "offer",
-      "format": "WebP",
+      "format": "SVG",
       "size": {
         "width": 480,
         "height": 560
@@ -43,66 +219,20 @@
         "height": 560
       },
       "bytes": {
-        "quality_80": 26106,
-        "quality_60": 20976
+        "quality_80": 5102,
+        "quality_60": 5102
       },
-      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
-      "generation_date": "2026-11-19",
-      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Lean young adult delegate, swept bob, tapered oval face, blue blazer and proposal folder"
     },
     {
-      "id": "player_noir_neutral",
-      "purpose": "character",
-      "role": "player",
-      "style": "noir",
-      "state": "neutral",
-      "format": "WebP",
-      "size": {
-        "width": 480,
-        "height": 560
-      },
-      "dimensions_px": {
-        "width": 480,
-        "height": 560
-      },
-      "bytes": {
-        "quality_80": 23024,
-        "quality_60": 18248
-      },
-      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
-      "generation_date": "2026-11-19",
-      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
-    },
-    {
-      "id": "player_noir_offer",
-      "purpose": "character",
-      "role": "player",
-      "style": "noir",
-      "state": "offer",
-      "format": "WebP",
-      "size": {
-        "width": 480,
-        "height": 560
-      },
-      "dimensions_px": {
-        "width": 480,
-        "height": 560
-      },
-      "bytes": {
-        "quality_80": 24704,
-        "quality_60": 19622
-      },
-      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
-      "generation_date": "2026-11-19",
-      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
-    },
-    {
-      "id": "client_cutout_neutral",
+      "id": "client_neutral",
       "purpose": "character",
       "role": "client",
-      "style": "cutout",
+      "style": "light-q",
       "state": "neutral",
-      "format": "WebP",
+      "format": "SVG",
       "size": {
         "width": 480,
         "height": 560
@@ -112,20 +242,20 @@
         "height": 560
       },
       "bytes": {
-        "quality_80": 23698,
-        "quality_60": 18832
+        "quality_80": 5270,
+        "quality_60": 5270
       },
-      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
-      "generation_date": "2026-11-19",
-      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Older broad procurement chair, silver receding hair, round face, bifocal frames and vest"
     },
     {
-      "id": "client_cutout_positive",
+      "id": "client_positive",
       "purpose": "character",
       "role": "client",
-      "style": "cutout",
+      "style": "light-q",
       "state": "positive",
-      "format": "WebP",
+      "format": "SVG",
       "size": {
         "width": 480,
         "height": 560
@@ -135,20 +265,20 @@
         "height": 560
       },
       "bytes": {
-        "quality_80": 23846,
-        "quality_60": 18978
+        "quality_80": 5278,
+        "quality_60": 5278
       },
-      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
-      "generation_date": "2026-11-19",
-      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Older broad procurement chair, silver receding hair, round face, bifocal frames and vest"
     },
     {
-      "id": "client_cutout_skeptical",
+      "id": "client_skeptical",
       "purpose": "character",
       "role": "client",
-      "style": "cutout",
+      "style": "light-q",
       "state": "skeptical",
-      "format": "WebP",
+      "format": "SVG",
       "size": {
         "width": 480,
         "height": 560
@@ -158,89 +288,20 @@
         "height": 560
       },
       "bytes": {
-        "quality_80": 23594,
-        "quality_60": 18764
+        "quality_80": 5309,
+        "quality_60": 5309
       },
-      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
-      "generation_date": "2026-11-19",
-      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Older broad procurement chair, silver receding hair, round face, bifocal frames and vest"
     },
     {
-      "id": "client_noir_neutral",
-      "purpose": "character",
-      "role": "client",
-      "style": "noir",
-      "state": "neutral",
-      "format": "WebP",
-      "size": {
-        "width": 480,
-        "height": 560
-      },
-      "dimensions_px": {
-        "width": 480,
-        "height": 560
-      },
-      "bytes": {
-        "quality_80": 21640,
-        "quality_60": 17184
-      },
-      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
-      "generation_date": "2026-11-19",
-      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
-    },
-    {
-      "id": "client_noir_positive",
-      "purpose": "character",
-      "role": "client",
-      "style": "noir",
-      "state": "positive",
-      "format": "WebP",
-      "size": {
-        "width": 480,
-        "height": 560
-      },
-      "dimensions_px": {
-        "width": 480,
-        "height": 560
-      },
-      "bytes": {
-        "quality_80": 21382,
-        "quality_60": 17230
-      },
-      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
-      "generation_date": "2026-11-19",
-      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
-    },
-    {
-      "id": "client_noir_skeptical",
-      "purpose": "character",
-      "role": "client",
-      "style": "noir",
-      "state": "skeptical",
-      "format": "WebP",
-      "size": {
-        "width": 480,
-        "height": 560
-      },
-      "dimensions_px": {
-        "width": 480,
-        "height": 560
-      },
-      "bytes": {
-        "quality_80": 21598,
-        "quality_60": 17160
-      },
-      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
-      "generation_date": "2026-11-19",
-      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
-    },
-    {
-      "id": "rival_cutout_neutral",
+      "id": "rival_neutral",
       "purpose": "character",
       "role": "rival",
-      "style": "cutout",
+      "style": "light-q",
       "state": "neutral",
-      "format": "WebP",
+      "format": "SVG",
       "size": {
         "width": 480,
         "height": 560
@@ -250,20 +311,20 @@
         "height": 560
       },
       "bytes": {
-        "quality_80": 24032,
-        "quality_60": 18804
+        "quality_80": 4958,
+        "quality_60": 4958
       },
-      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
-      "generation_date": "2026-11-19",
-      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Broad angular middle-aged delegate, swept dark hair, strong eyebrows and maroon suit"
     },
     {
-      "id": "rival_cutout_counter",
+      "id": "rival_counter",
       "purpose": "character",
       "role": "rival",
-      "style": "cutout",
+      "style": "light-q",
       "state": "counter",
-      "format": "WebP",
+      "format": "SVG",
       "size": {
         "width": 480,
         "height": 560
@@ -273,20 +334,250 @@
         "height": 560
       },
       "bytes": {
-        "quality_80": 25338,
-        "quality_60": 19820
+        "quality_80": 5322,
+        "quality_60": 5322
       },
-      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
-      "generation_date": "2026-11-19",
-      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Broad angular middle-aged delegate, swept dark hair, strong eyebrows and maroon suit"
     },
     {
-      "id": "rival_noir_neutral",
+      "id": "secretary_standby",
       "purpose": "character",
-      "role": "rival",
-      "style": "noir",
+      "role": "secretary",
+      "style": "light-q",
+      "state": "standby",
+      "format": "SVG",
+      "size": {
+        "width": 480,
+        "height": 560
+      },
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "bytes": {
+        "quality_80": 4460,
+        "quality_60": 4460
+      },
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Professional assistant, tied hair, rectangular frames, muted sage jacket and document"
+    },
+    {
+      "id": "secretary_report",
+      "purpose": "character",
+      "role": "secretary",
+      "style": "light-q",
+      "state": "report",
+      "format": "SVG",
+      "size": {
+        "width": 480,
+        "height": 560
+      },
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "bytes": {
+        "quality_80": 4623,
+        "quality_60": 4623
+      },
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Professional assistant, tied hair, rectangular frames, muted sage jacket and document"
+    },
+    {
+      "id": "part_secretary_torso",
+      "purpose": "modular-part",
+      "role": "secretary",
+      "style": "light-q",
+      "state": "report",
+      "format": "SVG",
+      "size": {
+        "width": 480,
+        "height": 560
+      },
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "bytes": {
+        "quality_80": 1153,
+        "quality_60": 1153
+      },
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Aligned transparent torso layer; shared 240×280 viewBox, origin 0,0; assemble in torso / head / hair / expression / badge / document / pose order"
+    },
+    {
+      "id": "part_secretary_head",
+      "purpose": "modular-part",
+      "role": "secretary",
+      "style": "light-q",
+      "state": "report",
+      "format": "SVG",
+      "size": {
+        "width": 480,
+        "height": 560
+      },
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "bytes": {
+        "quality_80": 704,
+        "quality_60": 704
+      },
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Aligned transparent head layer; shared 240×280 viewBox, origin 0,0; assemble in torso / head / hair / expression / badge / document / pose order"
+    },
+    {
+      "id": "part_secretary_hair",
+      "purpose": "modular-part",
+      "role": "secretary",
+      "style": "light-q",
+      "state": "report",
+      "format": "SVG",
+      "size": {
+        "width": 480,
+        "height": 560
+      },
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "bytes": {
+        "quality_80": 715,
+        "quality_60": 715
+      },
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Aligned transparent hair layer; shared 240×280 viewBox, origin 0,0; assemble in torso / head / hair / expression / badge / document / pose order"
+    },
+    {
+      "id": "part_secretary_expression",
+      "purpose": "modular-part",
+      "role": "secretary",
+      "style": "light-q",
+      "state": "report",
+      "format": "SVG",
+      "size": {
+        "width": 480,
+        "height": 560
+      },
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "bytes": {
+        "quality_80": 1015,
+        "quality_60": 1015
+      },
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Aligned transparent expression layer; shared 240×280 viewBox, origin 0,0; assemble in torso / head / hair / expression / badge / document / pose order"
+    },
+    {
+      "id": "part_secretary_badge",
+      "purpose": "modular-part",
+      "role": "secretary",
+      "style": "light-q",
+      "state": "report",
+      "format": "SVG",
+      "size": {
+        "width": 480,
+        "height": 560
+      },
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "bytes": {
+        "quality_80": 418,
+        "quality_60": 418
+      },
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Aligned transparent badge layer; shared 240×280 viewBox, origin 0,0; assemble in torso / head / hair / expression / badge / document / pose order"
+    },
+    {
+      "id": "part_secretary_document",
+      "purpose": "modular-part",
+      "role": "secretary",
+      "style": "light-q",
+      "state": "report",
+      "format": "SVG",
+      "size": {
+        "width": 480,
+        "height": 560
+      },
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "bytes": {
+        "quality_80": 485,
+        "quality_60": 485
+      },
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Aligned transparent document layer; shared 240×280 viewBox, origin 0,0; assemble in torso / head / hair / expression / badge / document / pose order"
+    },
+    {
+      "id": "part_secretary_pose",
+      "purpose": "modular-part",
+      "role": "secretary",
+      "style": "light-q",
+      "state": "report",
+      "format": "SVG",
+      "size": {
+        "width": 480,
+        "height": 560
+      },
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "bytes": {
+        "quality_80": 691,
+        "quality_60": 691
+      },
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Aligned transparent pose layer; shared 240×280 viewBox, origin 0,0; assemble in torso / head / hair / expression / badge / document / pose order"
+    },
+    {
+      "id": "secretary_reminder",
+      "purpose": "character",
+      "role": "secretary",
+      "style": "light-q",
+      "state": "reminder",
+      "format": "SVG",
+      "size": {
+        "width": 480,
+        "height": 560
+      },
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "bytes": {
+        "quality_80": 4501,
+        "quality_60": 4501
+      },
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Professional assistant, tied hair, rectangular frames, muted sage jacket and document"
+    },
+    {
+      "id": "team_player_1",
+      "purpose": "supporting-character",
+      "role": "player-team",
+      "style": "light-q",
       "state": "neutral",
-      "format": "WebP",
+      "format": "SVG",
       "size": {
         "width": 480,
         "height": 560
@@ -296,20 +587,20 @@
         "height": 560
       },
       "bytes": {
-        "quality_80": 22172,
-        "quality_60": 17610
+        "quality_80": 2163,
+        "quality_60": 2163
       },
-      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
-      "generation_date": "2026-11-19",
-      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Original supporting office delegate, subdued palette, no additional gameplay role"
     },
     {
-      "id": "rival_noir_counter",
-      "purpose": "character",
-      "role": "rival",
-      "style": "noir",
-      "state": "counter",
-      "format": "WebP",
+      "id": "team_player_2",
+      "purpose": "supporting-character",
+      "role": "player-team",
+      "style": "light-q",
+      "state": "neutral",
+      "format": "SVG",
       "size": {
         "width": 480,
         "height": 560
@@ -319,43 +610,66 @@
         "height": 560
       },
       "bytes": {
-        "quality_80": 23782,
-        "quality_60": 18638
+        "quality_80": 2498,
+        "quality_60": 2498
       },
-      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
-      "generation_date": "2026-11-19",
-      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Original supporting office delegate, subdued palette, no additional gameplay role"
     },
     {
-      "id": "card_back",
-      "purpose": "card-back",
-      "role": "back",
-      "style": "schematic",
-      "state": "art",
-      "format": "WebP",
+      "id": "team_rival_1",
+      "purpose": "supporting-character",
+      "role": "rival-team",
+      "style": "light-q",
+      "state": "neutral",
+      "format": "SVG",
       "size": {
         "width": 480,
-        "height": 348
+        "height": 560
       },
       "dimensions_px": {
-        "width": 960,
-        "height": 696
+        "width": 480,
+        "height": 560
       },
       "bytes": {
-        "quality_80": 17722,
-        "quality_60": 14054
+        "quality_80": 2469,
+        "quality_60": 2469
       },
-      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
-      "generation_date": "2026-11-19",
-      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Original supporting office delegate, subdued palette, no additional gameplay role"
+    },
+    {
+      "id": "team_rival_2",
+      "purpose": "supporting-character",
+      "role": "rival-team",
+      "style": "light-q",
+      "state": "neutral",
+      "format": "SVG",
+      "size": {
+        "width": 480,
+        "height": 560
+      },
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "bytes": {
+        "quality_80": 2185,
+        "quality_60": 2185
+      },
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Original supporting office delegate, subdued palette, no additional gameplay role"
     },
     {
       "id": "card_price_quote",
       "purpose": "card",
       "role": "price_quote",
-      "style": "schematic",
+      "style": "engineering",
       "state": "art",
-      "format": "WebP",
+      "format": "SVG",
       "size": {
         "width": 480,
         "height": 348
@@ -365,20 +679,20 @@
         "height": 348
       },
       "bytes": {
-        "quality_80": 5718,
-        "quality_60": 4094
+        "quality_80": 1532,
+        "quality_60": 1532
       },
-      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
-      "generation_date": "2026-11-19",
-      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Original simplified semiconductor engineering pictogram, no text or real marks"
     },
     {
       "id": "card_yield_dashboard",
       "purpose": "card",
       "role": "yield_dashboard",
-      "style": "schematic",
+      "style": "engineering",
       "state": "art",
-      "format": "WebP",
+      "format": "SVG",
       "size": {
         "width": 480,
         "height": 348
@@ -388,20 +702,20 @@
         "height": 348
       },
       "bytes": {
-        "quality_80": 12556,
-        "quality_60": 9516
+        "quality_80": 4924,
+        "quality_60": 4924
       },
-      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
-      "generation_date": "2026-11-19",
-      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Original simplified semiconductor engineering pictogram, no text or real marks"
     },
     {
       "id": "card_quality_containment",
       "purpose": "card",
       "role": "quality_containment",
-      "style": "schematic",
+      "style": "engineering",
       "state": "art",
-      "format": "WebP",
+      "format": "SVG",
       "size": {
         "width": 480,
         "height": 348
@@ -411,20 +725,20 @@
         "height": 348
       },
       "bytes": {
-        "quality_80": 10006,
-        "quality_60": 7192
+        "quality_80": 1429,
+        "quality_60": 1429
       },
-      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
-      "generation_date": "2026-11-19",
-      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Original simplified semiconductor engineering pictogram, no text or real marks"
     },
     {
       "id": "card_dtco_workshop",
       "purpose": "card",
       "role": "dtco_workshop",
-      "style": "schematic",
+      "style": "engineering",
       "state": "art",
-      "format": "WebP",
+      "format": "SVG",
       "size": {
         "width": 480,
         "height": 348
@@ -434,20 +748,20 @@
         "height": 348
       },
       "bytes": {
-        "quality_80": 4738,
-        "quality_60": 3460
+        "quality_80": 1626,
+        "quality_60": 1626
       },
-      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
-      "generation_date": "2026-11-19",
-      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Original simplified semiconductor engineering pictogram, no text or real marks"
     },
     {
       "id": "card_priority_slots",
       "purpose": "card",
       "role": "priority_slots",
-      "style": "schematic",
+      "style": "engineering",
       "state": "art",
-      "format": "WebP",
+      "format": "SVG",
       "size": {
         "width": 480,
         "height": 348
@@ -457,20 +771,20 @@
         "height": 348
       },
       "bytes": {
-        "quality_80": 4270,
-        "quality_60": 3132
+        "quality_80": 1805,
+        "quality_60": 1805
       },
-      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
-      "generation_date": "2026-11-19",
-      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Original simplified semiconductor engineering pictogram, no text or real marks"
     },
     {
       "id": "card_business_continuity",
       "purpose": "card",
       "role": "business_continuity",
-      "style": "schematic",
+      "style": "engineering",
       "state": "art",
-      "format": "WebP",
+      "format": "SVG",
       "size": {
         "width": 480,
         "height": 348
@@ -480,20 +794,20 @@
         "height": 348
       },
       "bytes": {
-        "quality_80": 6902,
-        "quality_60": 4848
+        "quality_80": 2007,
+        "quality_60": 2007
       },
-      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
-      "generation_date": "2026-11-19",
-      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Original simplified semiconductor engineering pictogram, no text or real marks"
     },
     {
       "id": "card_early_pdk",
       "purpose": "card",
       "role": "early_pdk",
-      "style": "schematic",
+      "style": "engineering",
       "state": "art",
-      "format": "WebP",
+      "format": "SVG",
       "size": {
         "width": 480,
         "height": 348
@@ -503,20 +817,20 @@
         "height": 348
       },
       "bytes": {
-        "quality_80": 5106,
-        "quality_60": 3650
+        "quality_80": 1442,
+        "quality_60": 1442
       },
-      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
-      "generation_date": "2026-11-19",
-      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Original simplified semiconductor engineering pictogram, no text or real marks"
     },
     {
       "id": "card_dual_site_supply",
       "purpose": "card",
       "role": "dual_site_supply",
-      "style": "schematic",
+      "style": "engineering",
       "state": "art",
-      "format": "WebP",
+      "format": "SVG",
       "size": {
         "width": 480,
         "height": 348
@@ -526,20 +840,20 @@
         "height": 348
       },
       "bytes": {
-        "quality_80": 5922,
-        "quality_60": 4186
+        "quality_80": 2662,
+        "quality_60": 2662
       },
-      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
-      "generation_date": "2026-11-19",
-      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Original simplified semiconductor engineering pictogram, no text or real marks"
     },
     {
       "id": "card_rival_yield_record",
       "purpose": "card",
       "role": "rival_yield_record",
-      "style": "schematic",
+      "style": "engineering",
       "state": "art",
-      "format": "WebP",
+      "format": "SVG",
       "size": {
         "width": 480,
         "height": 348
@@ -549,20 +863,20 @@
         "height": 348
       },
       "bytes": {
-        "quality_80": 10668,
-        "quality_60": 7986
+        "quality_80": 1879,
+        "quality_60": 1879
       },
-      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
-      "generation_date": "2026-11-19",
-      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Original simplified semiconductor engineering pictogram, no text or real marks"
     },
     {
       "id": "card_rival_trusted_supply",
       "purpose": "card",
       "role": "rival_trusted_supply",
-      "style": "schematic",
+      "style": "engineering",
       "state": "art",
-      "format": "WebP",
+      "format": "SVG",
       "size": {
         "width": 480,
         "height": 348
@@ -572,12 +886,196 @@
         "height": 348
       },
       "bytes": {
-        "quality_80": 5538,
-        "quality_60": 3936
+        "quality_80": 2767,
+        "quality_60": 2767
       },
-      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
-      "generation_date": "2026-11-19",
-      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Original simplified semiconductor engineering pictogram, no text or real marks"
+    },
+    {
+      "id": "card_back",
+      "purpose": "card",
+      "role": "back",
+      "style": "engineering",
+      "state": "art",
+      "format": "SVG",
+      "size": {
+        "width": 480,
+        "height": 348
+      },
+      "dimensions_px": {
+        "width": 480,
+        "height": 348
+      },
+      "bytes": {
+        "quality_80": 1065,
+        "quality_60": 1065
+      },
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Original simplified semiconductor engineering pictogram, no text or real marks"
+    },
+    {
+      "id": "flower_price",
+      "purpose": "H-floral-mark",
+      "role": "price",
+      "style": "H",
+      "state": "art",
+      "format": "SVG",
+      "size": {
+        "width": 36,
+        "height": 36
+      },
+      "dimensions_px": {
+        "width": 36,
+        "height": 36
+      },
+      "bytes": {
+        "quality_80": 790,
+        "quality_60": 790
+      },
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Original floral mark for 梅"
+    },
+    {
+      "id": "flower_tech",
+      "purpose": "H-floral-mark",
+      "role": "tech",
+      "style": "H",
+      "state": "art",
+      "format": "SVG",
+      "size": {
+        "width": 36,
+        "height": 36
+      },
+      "dimensions_px": {
+        "width": 36,
+        "height": 36
+      },
+      "bytes": {
+        "quality_80": 407,
+        "quality_60": 407
+      },
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Original floral mark for 菖蒲"
+    },
+    {
+      "id": "flower_yield",
+      "purpose": "H-floral-mark",
+      "role": "yield",
+      "style": "H",
+      "state": "art",
+      "format": "SVG",
+      "size": {
+        "width": 36,
+        "height": 36
+      },
+      "dimensions_px": {
+        "width": 36,
+        "height": 36
+      },
+      "bytes": {
+        "quality_80": 337,
+        "quality_60": 337
+      },
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Original floral mark for 芒＋月"
+    },
+    {
+      "id": "flower_capacity",
+      "purpose": "H-floral-mark",
+      "role": "capacity",
+      "style": "H",
+      "state": "art",
+      "format": "SVG",
+      "size": {
+        "width": 36,
+        "height": 36
+      },
+      "dimensions_px": {
+        "width": 36,
+        "height": 36
+      },
+      "bytes": {
+        "quality_80": 501,
+        "quality_60": 501
+      },
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Original floral mark for 松"
+    },
+    {
+      "id": "flower_trust",
+      "purpose": "H-floral-mark",
+      "role": "trust",
+      "style": "H",
+      "state": "art",
+      "format": "SVG",
+      "size": {
+        "width": 36,
+        "height": 36
+      },
+      "dimensions_px": {
+        "width": 36,
+        "height": 36
+      },
+      "bytes": {
+        "quality_80": 980,
+        "quality_60": 980
+      },
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Original floral mark for 藤"
+    },
+    {
+      "id": "flower_ecosystem",
+      "purpose": "H-floral-mark",
+      "role": "ecosystem",
+      "style": "H",
+      "state": "art",
+      "format": "SVG",
+      "size": {
+        "width": 36,
+        "height": 36
+      },
+      "dimensions_px": {
+        "width": 36,
+        "height": 36
+      },
+      "bytes": {
+        "quality_80": 932,
+        "quality_60": 932
+      },
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Original floral mark for 牡丹＋蝶"
+    },
+    {
+      "id": "flower_geo",
+      "purpose": "H-floral-mark",
+      "role": "geo",
+      "style": "H",
+      "state": "art",
+      "format": "SVG",
+      "size": {
+        "width": 36,
+        "height": 36
+      },
+      "dimensions_px": {
+        "width": 36,
+        "height": 36
+      },
+      "bytes": {
+        "quality_80": 398,
+        "quality_60": 398
+      },
+      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
+      "generation_date": "2026-11-25",
+      "prompt_summary": "Original floral mark for 柳＋雨"
     },
     {
       "id": "room",
