@@ -10,7 +10,7 @@
 | 2026-11-24-night-rd-penalty-sweep | chatgpt | review | 已派出；部分完成 8,960／16,800 局（PR #119）：台積電 100 seed 完整、擺爛機器人完整，其餘 7 家稱職機器人只有 seed 1–20。Claude 已獨立重算台積電 0.25、0.30 兩組，與報告一致。剩餘 7,840 局由 `night-rdsweep-<公司>` 補。交接單：`handoffs/2026-11-24-night-rd-penalty-sweep.md` |
 | 2026-11-24-night-event-ablation | chatgpt | blocked | 已派出；ChatGPT 環境無法取得 repo，未執行（PR #117，只有報表產生器）。改由 `night-ablation-<公司>` 3 片完成。交接單：`handoffs/2026-11-24-night-event-ablation.md` |
 | 2026-11-24-pr111-independent-review | chatgpt | done | 已交回：`inbox/2026-11-24-pr111-independent-review/report.md`（CHANGES_REQUIRED，F1～F5）。Claude 已處理：F1、F2 在 #111（33c70fb），F3、F5 與擁有者 2026-11-25 裁示的 F4（對手節點至少隔 2 季）在 #120。交接單：`handoffs/2026-11-24-pr111-independent-review.md` |
-| 2026-11-24-docs-factcheck | chatgpt | review | 已交回：`inbox/2026-11-24-docs-factcheck/`（report.md、followup.md、handoff-lead.md、重現腳本與模擬證據），待 Claude 審查。交接單：`handoffs/2026-11-24-docs-factcheck.md` |
+| 2026-11-24-docs-factcheck | chatgpt | done | 已交回並經 chatgpt-go 複核、Claude 審查：`outputs/2026-11-24-docs-factcheck/review.md`。PR-012（#113）、PR-018（#114）已更正；模擬數字未驗證，轉交 `2026-11-25-r030-balance-retest`。 |
 | 2026-11-24-night-matrix-tsmc | chatgpt | todo | 基準矩陣第 1／8 片：台積電，4 偏移 × 2 機器人 × 200 seed（1,600 局）；只量不調。工具 `tools/night_matrix.py`，分支 `ai/codex-night-batch`。交接單：`handoffs/2026-11-24-night-matrix-tsmc.md` |
 | 2026-11-24-night-matrix-umc | chatgpt | todo | 基準矩陣第 2／8 片：聯電，4 偏移 × 2 機器人 × 200 seed（1,600 局）；只量不調。工具 `tools/night_matrix.py`，分支 `ai/codex-night-batch`。交接單：`handoffs/2026-11-24-night-matrix-umc.md` |
 | 2026-11-24-night-matrix-chartered | chatgpt | todo | 基準矩陣第 3／8 片：特許，4 偏移 × 2 機器人 × 200 seed（1,600 局）；只量不調。工具 `tools/night_matrix.py`，分支 `ai/codex-night-batch`。交接單：`handoffs/2026-11-24-night-matrix-chartered.md` |
@@ -35,5 +35,5 @@
 | 2026-11-24-pr111-review-c | chatgpt | todo | PR #111 獨立審查（c）：存檔往返與損壞輸入、測試品質、自選一項；唯讀。交接單：`handoffs/2026-11-24-pr111-review-c.md` |
 | 2026-11-24-factcheck-pr012 | chatgpt | todo | 唯讀查核 PR-012-fab-trading.md（#113）的【觀察】與數字是否與 main 相符。交接單：`handoffs/2026-11-24-factcheck-pr012.md` |
 | 2026-11-24-factcheck-pr018 | chatgpt | todo | 唯讀查核 PR-018-comeback-run.md（#114）的【觀察】與數字是否與 main 相符。交接單：`handoffs/2026-11-24-factcheck-pr018.md` |
-| 2026-11-25-docs-factcheck-review | chatgpt-go | todo | 複核 `2026-11-24-docs-factcheck` 報告的 ❌／❓ 結論並抽查 ✅；唯讀、只做靜態比對，需模擬的條目轉交。擁有者 2026-11-25 指派。交接單：`handoffs/2026-11-25-docs-factcheck-review.md` |
+| 2026-11-25-docs-factcheck-review | chatgpt-go | done | 已交回：`inbox/2026-11-25-docs-factcheck-review/report.md`；Claude 採納並寫入 `outputs/2026-11-24-docs-factcheck/review.md`（C23、C18 以最新 main 為準另行更正）。 |
 | 2026-11-25-r030-balance-retest | chatgpt-a | blocked | R-030 所有偏移軸合併進 main 後的完整平衡重測（主矩陣 12,800 局＋研發掃描 11,200 局）；只量不調，須能實際執行 checkout。等所有軸合併，Claude 填入 SHA 後改 todo。擁有者 2026-11-25 指派。交接單：`handoffs/2026-11-25-r030-balance-retest.md` |
