@@ -35,3 +35,5 @@
 | 2026-11-24-pr111-review-c | chatgpt | todo | PR #111 獨立審查（c）：存檔往返與損壞輸入、測試品質、自選一項；唯讀。交接單：`handoffs/2026-11-24-pr111-review-c.md` |
 | 2026-11-24-factcheck-pr012 | chatgpt | todo | 唯讀查核 PR-012-fab-trading.md（#113）的【觀察】與數字是否與 main 相符。交接單：`handoffs/2026-11-24-factcheck-pr012.md` |
 | 2026-11-24-factcheck-pr018 | chatgpt | todo | 唯讀查核 PR-018-comeback-run.md（#114）的【觀察】與數字是否與 main 相符。交接單：`handoffs/2026-11-24-factcheck-pr018.md` |
+| 2026-11-25-docs-factcheck-review | chatgpt-go | todo | 複核 `2026-11-24-docs-factcheck` 報告的 ❌／❓ 結論並抽查 ✅；唯讀、只做靜態比對，需模擬的條目轉交。擁有者 2026-11-25 指派。交接單：`handoffs/2026-11-25-docs-factcheck-review.md` |
+| 2026-11-25-r030-balance-retest | chatgpt-a | blocked | R-030 所有偏移軸合併進 main 後的完整平衡重測（主矩陣 12,800 局＋研發掃描 11,200 局）；只量不調，須能實際執行 checkout。等所有軸合併，Claude 填入 SHA 後改 todo。擁有者 2026-11-25 指派。交接單：`handoffs/2026-11-25-r030-balance-retest.md` |
