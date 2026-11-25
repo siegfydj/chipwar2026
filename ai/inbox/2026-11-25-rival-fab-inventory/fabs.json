@@ -827,7 +827,7 @@
       "closed": null,
       "node_range": {
         "first": null,
-        "last": "28nm"
+        "last": "16nm"
       },
       "node_raw": "300mm foundry fab; current site node offering includes 14nm/28nm",
       "ownership": [],
@@ -941,7 +941,7 @@
       },
       "closed": null,
       "node_range": {
-        "first": "55nm",
+        "first": "65nm",
         "last": "40nm"
       },
       "node_raw": "55nm/40nm initial production portfolio; volume production November 2016",
@@ -1552,7 +1552,7 @@
       "closed": null,
       "node_range": {
         "first": "65nm",
-        "last": "8nm"
+        "last": "7nm"
       },
       "node_raw": "65–8nm; 12-inch foundry line in Samsung 2020 line matrix",
       "ownership": [],
@@ -1577,7 +1577,7 @@
       "closed": null,
       "node_range": {
         "first": "65nm",
-        "last": "11nm"
+        "last": "10nm"
       },
       "node_raw": "65–11nm; 12-inch foundry line in Samsung 2020 line matrix",
       "ownership": [],
@@ -1994,8 +1994,8 @@
       },
       "closed": null,
       "node_range": {
-        "first": "Intel 4",
-        "last": "Intel 3"
+        "first": "7nm",
+        "last": "3nm"
       },
       "node_raw": "Intel 4 HVM began 2023-09; Fab 34 reported Intel 4 and Intel 3 production",
       "ownership": [
