@@ -15,6 +15,7 @@ LEVEL = CFG["history_offset"]
 LIMIT = {"small": 2, "mid": 4, "big": 8}
 EXTRA = LEVEL["rival_extra_quarters"]
 STAY = LEVEL["rival_min_presence_quarters"]
+GAP = LEVEL["node_min_gap_quarters"]
 NODES = {n["name"]: n["year"] for n in sorted(load_json("tech_nodes.json"), key=lambda d: d["year"])}
 TECHS = load_json("tech_tree.json")
 TECH_YEARS = {t["id"]: t["year"] for t in TECHS}
@@ -73,8 +74,9 @@ def test_rivals_stay_inside_the_level_and_the_game(company, level):
                 assert abs(r.enter_year - o["enter_year"]) * 4 <= T and (r.enter_year - start) * 4 >= 1
             if o["exit_year"] != 9999:
                 assert abs(r.exit_year - o["exit_year"]) * 4 <= T
-                if o["exit_year"] + 1 > start + 0.25 and r.id in ax["exit"]:
-                    assert (r.exit_year + 1 - r.enter_year) * 4 >= STAY
+                if r.id in ax["enter"] or r.id in ax["exit"]:           # moved: still the minimum presence (F3)
+                    need = min(STAY, (o["exit_year"] + 1 - o["enter_year"]) * 4)
+                    assert (r.exit_year + 1 - r.enter_year) * 4 >= need
             prev = None
             for name, year in o["timeline"].items():
                 new = r.timeline[name]
@@ -85,6 +87,8 @@ def test_rivals_stay_inside_the_level_and_the_game(company, level):
                     assert (new - start) * 4 >= 1 and new <= END + 0.75
                 if prev is not None:
                     assert new >= prev                               # a rival never reaches a node before its last one
+                    if year > start:                                 # a node after the start keeps the gap (F4), except at the end
+                        assert (new - prev) * 4 >= GAP or new == END + 0.75
                 prev = new
 
 
@@ -140,10 +144,27 @@ def test_a_rival_moves_with_the_nodes_it_shares_with_the_player():
                     if new - year == pytest.approx(node[name] / 4):
                         exact += 1
                     else:
-                        assert new == pytest.approx(BASE + 0.25) or new == prev    # clamped, never anything else
+                        assert (new == pytest.approx(BASE + 0.25) or new == prev + GAP / 4    # clamped, never anything else
+                                or new == END + 0.75)
                         stopped += 1
                 prev = new
     assert exact > 200 and stopped < exact / 5
+
+
+@pytest.mark.parametrize("level", ["mid", "big"])
+def test_two_moved_rival_nodes_never_land_in_the_same_quarter(level):
+    """F4 (owner ruling 2026-11-25): like the player's nodes, a rival's moved nodes stay node_min_gap_quarters apart.
+    Before the ruling about two thirds of the mid worlds had a rival reaching two nodes in one quarter."""
+    pushed = 0
+    for seed in range(200):
+        rivals, rival0 = _applied(_world(seed, level))
+        for r in rivals:
+            years = list(r.timeline.values())
+            for (a, b), b0 in zip(zip(years, years[1:]), list(rival0[r.id]["timeline"].values())[1:]):
+                if b != b0 and b != END + 0.75:
+                    assert (b - a) * 4 >= GAP
+                    pushed += (b - a) * 4 == GAP
+    assert pushed > 0                                                # the rule really binds in these worlds
 
 
 def test_the_tsmc_rival_runs_on_the_engines_node_years_and_does_not_move_on_its_own():
@@ -155,26 +176,110 @@ def test_the_tsmc_rival_runs_on_the_engines_node_years_and_does_not_move_on_its_
 
 # --- the engine --------------------------------------------------------------------------------------------------------
 
-@pytest.mark.parametrize("seed", [1, 2, 3, 4])
-def test_a_rival_is_in_the_market_exactly_between_its_moved_entry_and_exit(seed):
-    g = SemiconductorEngine(seed=seed, offset="big")
+def _seen(g, hide=None):
+    """Play the rivals' updates over every quarter of the game: {rival id: (first, last) quarter it has a node}.
+    ``hide`` is a test double for a broken update: it may change the rivals after each real update."""
     first, last = {}, {}
     for year in range(BASE, END + 1):
         for q in range(1, 5):
             g.year, g.quarter = year, q
             comp.update(g)
+            if hide:
+                hide(g)
             for r in g.rivals:
-                assert r.node is None or r.active(g.now)
                 if r.node is not None:
                     first.setdefault(r.id, g.now)
                     last[r.id] = g.now
+    return first, last
+
+
+def _expected(g):
+    """{rival id: (first, last) quarter} worked out from the rival's own moved entry, exit and timeline: the first quarter
+    in the market that has a node of the game reached, and the last quarter in the market. Rivals never seen are absent."""
+    quarters = [y + (q - 1) / 4 for y in range(BASE, END + 1) for q in range(1, 5)]
+    out = {}
     for r in g.rivals:
-        if r.id in first:
-            assert first[r.id] >= r.enter_year
-            assert last[r.id] < r.exit_year + 1
-    moved = [r for r in g.rivals if r.id in g.world.axes["rivals"]["enter"]]
-    assert moved and all(first[r.id] == pytest.approx(r.enter_year, abs=0.25 + 1e-9) or first[r.id] > r.enter_year
-                         for r in moved if r.id in first)
+        inside = [t for t in quarters if r.enter_year <= t < r.exit_year + 1]
+        with_node = [t for t in inside if any(r.timeline.get(n, 9999) <= t for n in g.node_order)]
+        if with_node:
+            out[r.id] = (with_node[0], inside[-1])
+    return out
+
+
+def _mismatches(g, seen):
+    first, last = seen
+    want = _expected(g)
+    got = {rid: (first[rid], last[rid]) for rid in first}
+    return {rid: (want.get(rid), got.get(rid)) for rid in set(want) | set(got) if want.get(rid) != got.get(rid)}
+
+
+@pytest.mark.parametrize("seed", [1, 2, 3, 4])
+def test_a_rival_is_in_the_market_exactly_between_its_moved_entry_and_exit(seed):
+    """Every rival that should show up does, in its first quarter in the market with a node, and is gone after its last
+    quarter (F5: no rival may be silently missing or arbitrarily late)."""
+    g = SemiconductorEngine(seed=seed, offset="big")
+    moved = [r.id for r in g.rivals if r.id in g.world.axes["rivals"]["enter"]]
+    assert moved and set(moved) <= set(_expected(g))                # the seed really moves someone who enters in-game
+    assert _mismatches(g, _seen(g)) == {}
+
+
+def test_a_moved_entry_switches_the_rival_on_in_exactly_that_quarter():
+    """Rival.active on its own, at each moved rival's entry boundary (the node it brings is checked above)."""
+    checked = 0
+    for seed in range(20):
+        g = SemiconductorEngine(seed=seed, offset="big")
+        for r in g.rivals:
+            if r.id in g.world.axes["rivals"]["enter"]:
+                assert not r.active(r.enter_year - 0.25) and r.active(r.enter_year)
+                checked += 1
+            if r.id in g.world.axes["rivals"]["exit"]:
+                assert r.active(r.exit_year + 0.75) and not r.active(r.exit_year + 1)
+                checked += 1
+    assert checked >= 20
+
+
+@pytest.mark.parametrize("broken", ["never enters", "a quarter late", "stays after exit"])
+def test_the_entry_check_catches_a_broken_update(broken):
+    """The check above is not vacuous: an update that drops a rival, delays it or keeps it too long fails it."""
+    g = SemiconductorEngine(seed=1, offset="big")
+    rid = next(r.id for r in g.rivals if r.id in g.world.axes["rivals"]["enter"])
+    target = next(r for r in g.rivals if r.id == rid)
+    want_first = _expected(g)[rid][0]
+    if broken == "stays after exit":
+        target = next(r for r in g.rivals if r.exit_year < END)
+        last_in = _expected(g)[target.id][1]
+
+    def hide(eng):
+        if broken == "never enters":
+            target.node = None
+        elif broken == "a quarter late" and eng.now == want_first:
+            target.node = None
+        elif broken == "stays after exit" and eng.now > last_in:
+            target.node = eng.node_order[0]
+
+    assert target.id in _mismatches(g, _seen(g, hide))
+
+
+def test_a_rival_too_late_to_move_freely_still_keeps_its_minimum_presence():
+    """F3: a rival that enters and leaves in the last year of the game. Entry and exit are bounded together, so the
+    worst draws (entry late, exit early) still leave it STAY quarters in the market."""
+    row = {"id": "late", "enter_year": END, "exit_year": END, "timeline": {}}
+    for seed in range(300):
+        w = scenario.make_world(seed, "big")
+        ax = scenario.make_rival_axis(w, [row], BASE, BASE, END)
+        e = ax["enter"].get("late", 0)
+        x = ax["exit"].get("late", 0)
+        assert abs(e) <= LIMIT["big"] and abs(x) <= LIMIT["big"]
+        assert (END + 1) * 4 + x - (END * 4 + e) >= STAY            # quarters in the market
+        assert END * 4 + e <= END * 4 + 3                           # still enters inside the game
+
+
+def test_a_rival_shorter_than_the_minimum_presence_keeps_its_historical_presence():
+    row = {"id": "brief", "enter_year": 2020.5, "exit_year": 2020, "timeline": {}}   # in the market two quarters
+    for seed in range(200):
+        ax = scenario.make_rival_axis(scenario.make_world(seed, "big"), [row], BASE, BASE, END)
+        stay = (2021 * 4 + ax["exit"].get("brief", 0)) - (2020.5 * 4 + ax["enter"].get("brief", 0))
+        assert stay >= 2
 
 
 def test_a_saved_game_keeps_its_rivals_and_does_not_recompute_them():

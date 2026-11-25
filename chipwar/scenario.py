@@ -505,14 +505,21 @@ def make_rival_axis(world: WorldSpec, rivals: List[dict], start_year: int, base_
         offset[rid] = draw(rid, "offset", -extra, extra)
         e0 = (r["enter_year"] - base_year) * 4
         e1 = e0
+        # The exit can move only when it falls inside the game (after its first quarter, by its first quarter past the
+        # end). Entry and exit are bounded together so the rival stays at least ``need`` quarters: the minimum presence,
+        # or its historical presence when that is shorter, so a short-lived rival is never stretched past its data.
+        x0 = None if r.get("exit_year") is None else (r["exit_year"] + 1 - base_year) * 4   # first quarter without it
+        movable_exit = x0 is not None and t_start + 1 < x0 <= t_end + 1
+        need = stay if x0 is None else max(0, min(stay, x0 - e0))
         if e0 > t_start:                                # enters after the company starts: it can move
-            enter[rid] = draw(rid, "enter", max(-T, t_start + 1 - e0), min(T, t_end - e0))
+            hi = min(T, t_end - e0)
+            if movable_exit:                            # leave room for the latest possible exit to keep ``need``
+                hi = min(hi, x0 + min(T, t_end + 1 - x0) - need - e0)
+            enter[rid] = draw(rid, "enter", max(-T, t_start + 1 - e0), hi)
             e1 = e0 + enter[rid]
-        if r.get("exit_year") is not None:
-            x0 = (r["exit_year"] + 1 - base_year) * 4   # first quarter without the rival
-            if x0 > t_start + 1:
-                lo = max(-T, t_start + 1 - x0, e1 + stay - x0)
-                leave[rid] = draw(rid, "exit", lo, min(T, t_end + 1 - x0))
+        if movable_exit:
+            lo = max(-T, t_start + 1 - x0, e1 + need - x0)
+            leave[rid] = draw(rid, "exit", lo, min(T, t_end + 1 - x0))
     return {"offset": {k: v for k, v in offset.items() if v}, "enter": {k: v for k, v in enter.items() if v},
             "exit": {k: v for k, v in leave.items() if v}}
 
@@ -561,6 +568,7 @@ def apply_rival_years(world: WorldSpec, rivals: list, rival0: Dict[str, dict], s
     off, enter, leave = axis.get("offset", {}), axis.get("enter", {}), axis.get("exit", {})
     T = world.time_quarters
     t_start, t_end = (start_year - base_year) * 4, (end_year - base_year) * 4 + 3
+    gap = _level_table().get("node_min_gap_quarters", 2)
     for r in rivals:
         orig = rival0.get(r.id)
         if orig is None:
@@ -575,8 +583,10 @@ def apply_rival_years(world: WorldSpec, rivals: list, rival0: Dict[str, dict], s
             if T > 0 and tau0 > t_start:            # reached after the company starts: shared shift + its own
                 shift = max(-T, min(T, node.get(name, 0) + off.get(r.id, 0)))
                 tau = max(t_start + 1, min(t_end, tau0 + shift))
-            if prev is not None and tau < prev:     # never before its own previous node
-                tau = prev
+            if prev is not None and T > 0 and tau0 > t_start and tau < prev + gap:
+                # a moved node stays node_min_gap_quarters after the rival's previous node, like the player's nodes
+                # (owner ruling 2026-11-25, review F4); only the game's last quarter can still hold two nodes
+                tau = max(prev, min(t_end, prev + gap))
             prev = tau
             timeline[name] = year if tau == tau0 else moved_year(year, tau - tau0)
         r.timeline = timeline
