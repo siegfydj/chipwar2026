@@ -700,3 +700,4 @@
 - 2026-11-24｜PR #111｜[Claude] R-030 步驟 3b：對手軸（對手時程、進場與退場跟著偏移，格芯 7nm 事件同步）｜需求: R-030｜作者: siegfydj｜合併者: 待合併｜GitHub 審查: 無｜PR 填的驗證者: 無
 - 2026-11-25｜PR #116｜[Claude] tools/ai: 夜間量測工具與 24 份可平行的 ChatGPT 交接單（不改規則）｜需求: 無｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無
 - 2026-11-25｜PR #83｜[Claude] docs: UI V3 談判舞台 Gate A 重作工單（交給 ChatGPT）｜需求: R-027｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 擁有者
+- 2026-11-25｜PR #112｜[Claude] docs: 登記 R-032 付費轉蛋機制研究（後期研究，商業化時才啟動）｜需求: R-032｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無
