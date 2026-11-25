@@ -37,3 +37,4 @@
 | 2026-11-24-factcheck-pr018 | chatgpt | todo | 唯讀查核 PR-018-comeback-run.md（#114）的【觀察】與數字是否與 main 相符。交接單：`handoffs/2026-11-24-factcheck-pr018.md` |
 | 2026-11-25-docs-factcheck-review | chatgpt-go | todo | 複核 `2026-11-24-docs-factcheck` 報告的 ❌／❓ 結論並抽查 ✅；唯讀、只做靜態比對，需模擬的條目轉交。擁有者 2026-11-25 指派。交接單：`handoffs/2026-11-25-docs-factcheck-review.md` |
 | 2026-11-25-r030-balance-retest | chatgpt-a | blocked | R-030 所有偏移軸合併進 main 後的完整平衡重測（主矩陣 12,800 局＋研發掃描 11,200 局）；只量不調，須能實際執行 checkout。等所有軸合併，Claude 填入 SHA 後改 todo。擁有者 2026-11-25 指派。交接單：`handoffs/2026-11-25-r030-balance-retest.md` |
+| 2026-11-25-ui-v3-gate-a-revision | chatgpt-a | review | 第 2 回合玩家退件 CHANGES_REQUIRED（PR #84 Draft，受驗收 HEAD `1945b393`）：8 項需修改、1 項待驗收、0 項通過；偏好 H，但 H 未通過。人物需對照已定案高管畫風與先前示意圖重作，卡面更可愛、更 Q；拔河、操作、手機、半導體科技感等待修。不得進 Gate B；交中央 Lead Agent／Claude。驗收紀錄：[owner-acceptance-r2.md](inbox/2026-11-25-ui-v3-gate-a-revision/owner-acceptance-r2.md)；原工單：`docs/handoff/WORKORDER_CHATGPT_UI_V3_GATE_A.md`。 |
