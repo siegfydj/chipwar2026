@@ -22,11 +22,11 @@
 
 ## 特許半導體（chartered）
 
-納入4筆新加坡前身廠點（Fab 2/3/5/7），均可證實該新加坡製造據點由Chartered轉入GlobalFoundries，但各Fab開量產和節點年份未查到可逐線核對的一手資料。2009併入GF後不再是獨立公司；Chartered在遊戲開局期已存在，2009併入GF後不再是獨立公司；早期各廠量產年和節點未能逐線核實。來源：[GF Singapore manufacturing](https://gf.com/manufacturing/singapore/)、[GF milestones](https://gf.com/wp-content/uploads/2026/05/GlobalFoundries-2017-Corporate-Responsibility-Report.pdf)。
+納入4筆新加坡前身廠點（Fab 2/3/5/7），均可證實該新加坡製造據點由Chartered轉入GlobalFoundries，但各Fab開量產和節點年份未查到可逐線核對的一手資料。Chartered在遊戲開局期已存在，2009併入GF後不再是獨立公司；早期各廠量產年和節點未能逐線核實。來源：[GF Singapore manufacturing](https://gf.com/manufacturing/singapore/)、[GF milestones](https://gf.com/wp-content/uploads/2026/05/GlobalFoundries-2017-Corporate-Responsibility-Report.pdf)。
 
 ## 三星代工（samsung）
 
-納入7筆：Giheung S1、Austin S2、Hwaseong S3/V1、Giheung 8吋6 Line、Pyeongtaek未公布線號廠群與Taylor規劃址。三星官方表示代工業務2005年開始；S2於2010進入代工技術爬坡，V1於2020年開始量產EUV 7nm及以下製程。部分廠同時服務三星自有產品，且無法從外部證據拆分對外產能，因此標成uncertain；Taylor屬規劃/建廠，未當作現役可交易廠點。2005年前是遊戲時間軸缺口（不把三星IDM廠視為外部代工）。來源：[Samsung manufacturing sites](https://semiconductor.samsung.com/foundry/manufacturing/manufacturing-sites/)、[Samsung history](https://news.samsungsemiconductor.com/global/about-us/)、[Austin history](https://semiconductor.samsung.com/sas/company/history/)、[V1 mass production](https://news.samsung.com/global/samsung-electronics-begins-mass-production-at-new-euv-manufacturing-line)。
+納入7筆：Giheung S1、Austin S2、Hwaseong S3/V1、Giheung 8吋6 Line、Pyeongtaek未公布線號廠群與Taylor規劃址。三星官方表示代工業務2005年開始；S2於2010進入代工技術爬坡，V1於2020年開始量產EUV 7nm及以下製程；細分到遊戲節點時只將來源明確的7nm記錄，較先進端留null。部分廠同時服務三星自有產品，且無法從外部證據拆分對外產能，因此標成uncertain；Taylor屬規劃/建廠，未當作現役可交易廠點。2005年前是遊戲時間軸缺口（不把三星IDM廠視為外部代工）。來源：[Samsung manufacturing sites](https://semiconductor.samsung.com/foundry/manufacturing/manufacturing-sites/)、[Samsung history](https://news.samsungsemiconductor.com/global/about-us/)、[Austin history](https://semiconductor.samsung.com/sas/company/history/)、[V1 mass production](https://news.samsung.com/global/samsung-electronics-begins-mass-production-at-new-euv-manufacturing-line)。
 
 ## 格芯（globalfoundries）
 
@@ -38,7 +38,7 @@
 
 ## 英特爾代工（intel_foundry）
 
-納入6筆具名量產/共同代工候選廠：Arizona Fabs 12/22/32、Ireland Fab 34、Israel Fab 28、Arizona Fab 42。Intel與UMC 2024公告明確指定Fabs 12/22/32製造共同開發的12nm平台；Fab 34於2023年開始Intel 4高量產。其餘Fab的Intel自用製造與外部foundry使用界線未被單廠證據確認，故標uncertain；量產年/節點未經來源核實就留null。Intel Foundry Services於2021年才推出，1987–2020屬遊戲代工業務歷史缺口，若遊戲要模擬外部接單，應以虛構廠/政策事件補位。來源：[Intel 2024 10-K](https://www.intc.com/filings-reports/all-sec-filings/content/0000050863-25-000009/intc-20241228.htm)、[Foundry fact sheet](https://www.intel.com/content/dam/www/central-libraries/us/en/documents/2024-06/foundry-fact-sheet.pdf)、[Intel–UMC collaboration](https://www.intel.com/content/www/us/en/newsroom/news/ifs-manufacturing-news-2024.html)、[Fab 34](https://www.intel.com/content/www/us/en/newsroom/news/new-fab-ireland-high-volume-production-intel-4-technology.html)。
+納入6筆具名量產/共同代工候選廠：Arizona Fabs 12/22/32、Ireland Fab 34、Israel Fab 28、Arizona Fab 42。Intel與UMC 2024公告明確指定Fabs 12/22/32製造共同開發的12nm平台（對應遊戲10nm）；Fab 34於2023年開始Intel 4高量產。Fab 12、Fab 28等缺少直接量產年份的欄位已留null。其餘Fab的Intel自用製造與外部foundry使用界線未被單廠證據確認，故標uncertain；量產年/節點未經來源核實就留null。Intel Foundry Services於2021年才推出，1987–2020屬遊戲代工業務歷史缺口，若遊戲要模擬外部接單，應以虛構廠/政策事件補位。來源：[Intel 2024 10-K](https://www.intc.com/filings-reports/all-sec-filings/content/0000050863-25-000009/intc-20241228.htm)、[Foundry fact sheet](https://www.intel.com/content/dam/www/central-libraries/us/en/documents/2024-06/foundry-fact-sheet.pdf)、[Intel–UMC collaboration](https://www.intel.com/content/www/us/en/newsroom/news/ifs-manufacturing-news-2024.html)、[Fab 34](https://www.intel.com/content/www/us/en/newsroom/news/new-fab-ireland-high-volume-production-intel-4-technology.html)。
 
 ## 可作為「出清清單」的真實轉手事件
 
