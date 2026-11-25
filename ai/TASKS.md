@@ -9,8 +9,8 @@
 | 2026-11-24-night-baseline-matrix | chatgpt | blocked | 已派出；ChatGPT 環境無法取得 repo，未量測（PR #118，只有執行器與報告）。剩餘工作改由 `night-matrix-<公司>` 8 片完成。交接單：`handoffs/2026-11-24-night-baseline-matrix.md` |
 | 2026-11-24-night-rd-penalty-sweep | chatgpt | review | 已派出；部分完成 8,960／16,800 局（PR #119）：台積電 100 seed 完整、擺爛機器人完整，其餘 7 家稱職機器人只有 seed 1–20。Claude 已獨立重算台積電 0.25、0.30 兩組，與報告一致。剩餘 7,840 局由 `night-rdsweep-<公司>` 補。交接單：`handoffs/2026-11-24-night-rd-penalty-sweep.md` |
 | 2026-11-24-night-event-ablation | chatgpt | blocked | 已派出；ChatGPT 環境無法取得 repo，未執行（PR #117，只有報表產生器）。改由 `night-ablation-<公司>` 3 片完成。交接單：`handoffs/2026-11-24-night-event-ablation.md` |
-| 2026-11-24-pr111-independent-review | chatgpt | todo | 已派出；回覆尚未交回 repo（擁有者持有）。交接單：`handoffs/2026-11-24-pr111-independent-review.md` |
-| 2026-11-24-docs-factcheck | chatgpt | todo | 已派出；回覆尚未交回 repo（擁有者持有）。交接單：`handoffs/2026-11-24-docs-factcheck.md` |
+| 2026-11-24-pr111-independent-review | chatgpt | done | 已交回：`inbox/2026-11-24-pr111-independent-review/report.md`（CHANGES_REQUIRED，F1～F5）。Claude 已處理：F1、F2 在 #111（33c70fb），F3、F5 與擁有者 2026-11-25 裁示的 F4（對手節點至少隔 2 季）在 #120。交接單：`handoffs/2026-11-24-pr111-independent-review.md` |
+| 2026-11-24-docs-factcheck | chatgpt | review | 已交回：`inbox/2026-11-24-docs-factcheck/`（report.md、followup.md、handoff-lead.md、重現腳本與模擬證據），待 Claude 審查。交接單：`handoffs/2026-11-24-docs-factcheck.md` |
 | 2026-11-24-night-matrix-tsmc | chatgpt | todo | 基準矩陣第 1／8 片：台積電，4 偏移 × 2 機器人 × 200 seed（1,600 局）；只量不調。工具 `tools/night_matrix.py`，分支 `ai/codex-night-batch`。交接單：`handoffs/2026-11-24-night-matrix-tsmc.md` |
 | 2026-11-24-night-matrix-umc | chatgpt | todo | 基準矩陣第 2／8 片：聯電，4 偏移 × 2 機器人 × 200 seed（1,600 局）；只量不調。工具 `tools/night_matrix.py`，分支 `ai/codex-night-batch`。交接單：`handoffs/2026-11-24-night-matrix-umc.md` |
 | 2026-11-24-night-matrix-chartered | chatgpt | todo | 基準矩陣第 3／8 片：特許，4 偏移 × 2 機器人 × 200 seed（1,600 局）；只量不調。工具 `tools/night_matrix.py`，分支 `ai/codex-night-batch`。交接單：`handoffs/2026-11-24-night-matrix-chartered.md` |
