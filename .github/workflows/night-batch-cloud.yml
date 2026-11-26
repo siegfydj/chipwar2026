@@ -20,7 +20,7 @@ concurrency:
 env:
   # Execution modes:
   # poc, rd, baseline, ablation
-  MODE: poc
+  MODE: rd
 
   # Original measurement source.
   # Never mix old and new engine results.
@@ -29,13 +29,53 @@ env:
 jobs:
   plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
 
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
       mode: ${{ steps.plan.outputs.mode }}
 
     steps:
+      - name: Checkout pinned source for checkpoint replay
+        if: env.MODE == 'rd'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          persist-credentials: false
+      - name: Match checkpoint Python
+        if: env.MODE == 'rd'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.5'
+      - name: Verify all 224 checkpoint seed-1 rows
+        if: env.MODE == 'rd'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          python tools/night_matrix.py run --out replay.csv --seeds 1 --companies all --offsets none,mid --policies competent,spam --set config.rd_early_penalty_per_year=0.00,0.10,0.15,0.20,0.25,0.30,0.35 --workers 2
+          python - <<'PY'
+          import csv, hashlib, json
+          with open('replay.csv', newline='', encoding='utf-8') as f:
+              rows = list(csv.DictReader(f))
+          key = lambda r: (r['variant'], r['company'], r['offset'], r['policy'], int(r['seed']))
+          if len(rows) != 224 or len({key(r) for r in rows}) != 224:
+              raise RuntimeError('Checkpoint replay grid mismatch')
+          canonical = json.dumps(sorted(rows, key=key), sort_keys=True, separators=(',', ':'), ensure_ascii=True).encode()
+          digest = hashlib.sha256(canonical).hexdigest()
+          print('224-row checkpoint replay SHA-256:', digest)
+          if digest != '618743b36fbd9099dc46f601dc1f12c3538be7a9a46587520546bb63028c888f':
+              raise RuntimeError('Checkpoint replay mismatch; do not mix runtime results')
+          print('Checkpoint replay PASS (224/224 rows)')
+          PY
+      - name: Preserve checkpoint replay
+        if: env.MODE == 'rd' && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: night-rd-replay-${{ github.run_id }}
+          path: replay.csv
+          retention-days: 30
+          if-no-files-found: warn
       - name: Build execution matrix
         id: plan
         shell: bash
@@ -85,7 +125,7 @@ jobs:
     needs: plan
     runs-on: ubuntu-latest
 
-    timeout-minutes: ${{ needs.plan.outputs.mode == 'ablation' && 30 || 15 }}
+    timeout-minutes: ${{ needs.plan.outputs.mode == 'ablation' && 30 || 12 }}
 
     strategy:
       fail-fast: false
@@ -105,7 +145,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: ${{ env.MODE == 'rd' && '3.13.5' || '3.12.16' }}
 
       - name: Verify source and environment
         shell: bash
@@ -352,5 +392,5 @@ jobs:
         with:
           name: night-${{ env.MODE }}-${{ matrix.company }}-${{ github.run_id }}
           path: results/
-          retention-days: 7
+          retention-days: 30
           if-no-files-found: warn
