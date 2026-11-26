@@ -1,0 +1,228 @@
+{
+  "drawRates": [
+    {
+      "variant": "low",
+      "draws": 200000,
+      "counts": {
+        "3": 163123,
+        "4": 26888,
+        "5": 9989
+      },
+      "percent": {
+        "3": 81.5615,
+        "4": 13.444,
+        "5": 4.9945
+      },
+      "maxURGap": 30
+    },
+    {
+      "variant": "recommended",
+      "draws": 200000,
+      "counts": {
+        "3": 144324,
+        "4": 41829,
+        "5": 13847
+      },
+      "percent": {
+        "3": 72.162,
+        "4": 20.9145,
+        "5": 6.9235
+      },
+      "maxURGap": 25
+    },
+    {
+      "variant": "high",
+      "draws": 200000,
+      "counts": {
+        "3": 126323,
+        "4": 53814,
+        "5": 19863
+      },
+      "percent": {
+        "3": 63.1615,
+        "4": 26.907,
+        "5": 9.9315
+      },
+      "maxURGap": 20
+    }
+  ],
+  "collection": [
+    {
+      "seeds": 1000,
+      "tickets": 10,
+      "probOwnedUR": 0.395,
+      "meanOwned": 11.17,
+      "meanPoints": 4.276,
+      "meanDuplicates": 3.83
+    },
+    {
+      "seeds": 1000,
+      "tickets": 20,
+      "probOwnedUR": 0.639,
+      "meanOwned": 15.35,
+      "meanPoints": 11.582,
+      "meanDuplicates": 9.65
+    },
+    {
+      "seeds": 1000,
+      "tickets": 40,
+      "probOwnedUR": 1,
+      "meanOwned": 20.611,
+      "meanPoints": 32.261,
+      "meanDuplicates": 24.389
+    }
+  ],
+  "battle": [
+    {
+      "difficulty": "easy",
+      "scenario": "starter_early",
+      "seeds": 1000,
+      "win": 253,
+      "tie": 216,
+      "loss": 531,
+      "meanNet": -0.444,
+      "meanSupport": 49.144735999999206
+    },
+    {
+      "difficulty": "easy",
+      "scenario": "starter_late",
+      "seeds": 1000,
+      "win": 225,
+      "tie": 223,
+      "loss": 552,
+      "meanNet": -0.595,
+      "meanSupport": 48.691735999999224
+    },
+    {
+      "difficulty": "easy",
+      "scenario": "earned20",
+      "seeds": 1000,
+      "win": 567,
+      "tie": 172,
+      "loss": 261,
+      "meanNet": 0.565,
+      "meanSupport": 52.171735999999065
+    },
+    {
+      "difficulty": "easy",
+      "scenario": "R_only",
+      "seeds": 1000,
+      "win": 190,
+      "tie": 227,
+      "loss": 583,
+      "meanNet": -0.696,
+      "meanSupport": 48.38873599999925
+    },
+    {
+      "difficulty": "easy",
+      "scenario": "all_UR",
+      "seeds": 1000,
+      "win": 804,
+      "tie": 168,
+      "loss": 28,
+      "meanNet": 1.452,
+      "meanSupport": 54.83273599999896
+    },
+    {
+      "difficulty": "normal",
+      "scenario": "starter_early",
+      "seeds": 1000,
+      "win": 399,
+      "tie": 21,
+      "loss": 580,
+      "meanNet": -0.229,
+      "meanSupport": 49.789735999999166
+    },
+    {
+      "difficulty": "normal",
+      "scenario": "starter_late",
+      "seeds": 1000,
+      "win": 77,
+      "tie": 161,
+      "loss": 762,
+      "meanNet": -1.04,
+      "meanSupport": 47.35673599999929
+    },
+    {
+      "difficulty": "normal",
+      "scenario": "earned20",
+      "seeds": 1000,
+      "win": 414,
+      "tie": 223,
+      "loss": 363,
+      "meanNet": 0.11,
+      "meanSupport": 50.80673599999912
+    },
+    {
+      "difficulty": "normal",
+      "scenario": "R_only",
+      "seeds": 1000,
+      "win": 103,
+      "tie": 105,
+      "loss": 792,
+      "meanNet": -1.097,
+      "meanSupport": 47.18573599999929
+    },
+    {
+      "difficulty": "normal",
+      "scenario": "all_UR",
+      "seeds": 1000,
+      "win": 675,
+      "tie": 180,
+      "loss": 145,
+      "meanNet": 0.928,
+      "meanSupport": 53.26073599999902
+    },
+    {
+      "difficulty": "hard",
+      "scenario": "starter_early",
+      "seeds": 1000,
+      "win": 424,
+      "tie": 342,
+      "loss": 234,
+      "meanNet": 0.206,
+      "meanSupport": 51.09473599999911
+    },
+    {
+      "difficulty": "hard",
+      "scenario": "starter_late",
+      "seeds": 1000,
+      "win": 119,
+      "tie": 148,
+      "loss": 733,
+      "meanNet": -1.103,
+      "meanSupport": 47.1677359999993
+    },
+    {
+      "difficulty": "hard",
+      "scenario": "earned20",
+      "seeds": 1000,
+      "win": 417,
+      "tie": 203,
+      "loss": 380,
+      "meanNet": 0.045,
+      "meanSupport": 50.611735999999134
+    },
+    {
+      "difficulty": "hard",
+      "scenario": "R_only",
+      "seeds": 1000,
+      "win": 124,
+      "tie": 149,
+      "loss": 727,
+      "meanNet": -1.062,
+      "meanSupport": 47.2907359999993
+    },
+    {
+      "difficulty": "hard",
+      "scenario": "all_UR",
+      "seeds": 1000,
+      "win": 644,
+      "tie": 176,
+      "loss": 180,
+      "meanNet": 0.827,
+      "meanSupport": 52.95773599999903
+    }
+  ],
+  "scope": "Synthetic free-card acquisition and one-member encounters, not a production campaign. Artificial ticket injections are simulation-only. All unlocks where noted. Player auto-picks; fixed paired seeds, no player-current-card input to AI."
+}
