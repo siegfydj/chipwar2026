@@ -1,0 +1,6 @@
+{
+  "rates":{"3":7500,"4":2000,"5":500},"srPity":10,"urPity":25,"duplicate":{"3":1,"4":3,"5":8},"exchange":{"3":5,"4":12,"5":25},
+  "starter":["price_quote","yield_dashboard","business_continuity","dtco_workshop","priority_slots"],"maxDeck":8,"minDeck":3,"handSize":4,"exchanges":3,"counterBonus":2,"supportDelta":3,"supportBounds":[5,95],
+  "difficulty":{"easy":{"deck":4,"hand":3},"normal":{"deck":6,"hand":4},"hard":{"deck":8,"hand":5}},
+  "events":[{"id":"fab","label":["新廠啟用","Fab opened"],"requires":[],"cap":"fab"},{"id":"node","label":["完成製程研發","Process research complete"],"requires":[],"cap":"node"},{"id":"quality","label":["客戶品質認證","Customer quality certification"],"requires":[],"cap":"quality"},{"id":"delivery","label":["重大訂單履約","Major order delivered"],"requires":[],"cap":null},{"id":"dual_site","label":["第二廠區啟用","Second fab opened"],"requires":["fab"],"cap":"dual_site"},{"id":"packaging","label":["封裝能力達成","Packaging capability"],"requires":["node"],"cap":"packaging"},{"id":"chiplet","label":["Chiplet 技術達成","Chiplet capability"],"requires":["packaging"],"cap":"chiplet"},{"id":"pure_play","label":["純代工承諾認證","Pure-play commitment certified"],"requires":[],"cap":"pure_play"},{"id":"historical","label":["完成歷史事件","Historical event completed"],"requires":[],"cap":null}]
+}
