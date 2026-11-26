@@ -1,0 +1,362 @@
+[
+  {
+    "version": "baseline",
+    "policy": "staff",
+    "stage": "early",
+    "difficulty": "easy",
+    "win": 254,
+    "tie": 198,
+    "loss": 548,
+    "meanNet": -0.482
+  },
+  {
+    "version": "baseline",
+    "policy": "staff",
+    "stage": "early",
+    "difficulty": "normal",
+    "win": 391,
+    "tie": 27,
+    "loss": 582,
+    "meanNet": -0.238
+  },
+  {
+    "version": "baseline",
+    "policy": "staff",
+    "stage": "early",
+    "difficulty": "hard",
+    "win": 410,
+    "tie": 363,
+    "loss": 227,
+    "meanNet": 0.207
+  },
+  {
+    "version": "baseline",
+    "policy": "staff",
+    "stage": "late",
+    "difficulty": "easy",
+    "win": 216,
+    "tie": 224,
+    "loss": 560,
+    "meanNet": -0.59
+  },
+  {
+    "version": "baseline",
+    "policy": "staff",
+    "stage": "late",
+    "difficulty": "normal",
+    "win": 94,
+    "tie": 132,
+    "loss": 774,
+    "meanNet": -1.094
+  },
+  {
+    "version": "baseline",
+    "policy": "staff",
+    "stage": "late",
+    "difficulty": "hard",
+    "win": 124,
+    "tie": 134,
+    "loss": 742,
+    "meanNet": -1.088
+  },
+  {
+    "version": "baseline",
+    "policy": "random",
+    "stage": "early",
+    "difficulty": "easy",
+    "win": 368,
+    "tie": 257,
+    "loss": 375,
+    "meanNet": -0.007
+  },
+  {
+    "version": "baseline",
+    "policy": "random",
+    "stage": "early",
+    "difficulty": "normal",
+    "win": 426,
+    "tie": 288,
+    "loss": 286,
+    "meanNet": 0.238
+  },
+  {
+    "version": "baseline",
+    "policy": "random",
+    "stage": "early",
+    "difficulty": "hard",
+    "win": 455,
+    "tie": 280,
+    "loss": 265,
+    "meanNet": 0.31
+  },
+  {
+    "version": "baseline",
+    "policy": "random",
+    "stage": "late",
+    "difficulty": "easy",
+    "win": 306,
+    "tie": 245,
+    "loss": 449,
+    "meanNet": -0.257
+  },
+  {
+    "version": "baseline",
+    "policy": "random",
+    "stage": "late",
+    "difficulty": "normal",
+    "win": 225,
+    "tie": 189,
+    "loss": 586,
+    "meanNet": -0.644
+  },
+  {
+    "version": "baseline",
+    "policy": "random",
+    "stage": "late",
+    "difficulty": "hard",
+    "win": 194,
+    "tie": 172,
+    "loss": 634,
+    "meanNet": -0.801
+  },
+  {
+    "version": "baseline",
+    "policy": "highest",
+    "stage": "early",
+    "difficulty": "easy",
+    "win": 361,
+    "tie": 273,
+    "loss": 366,
+    "meanNet": 0.001
+  },
+  {
+    "version": "baseline",
+    "policy": "highest",
+    "stage": "early",
+    "difficulty": "normal",
+    "win": 395,
+    "tie": 313,
+    "loss": 292,
+    "meanNet": 0.162
+  },
+  {
+    "version": "baseline",
+    "policy": "highest",
+    "stage": "early",
+    "difficulty": "hard",
+    "win": 460,
+    "tie": 270,
+    "loss": 270,
+    "meanNet": 0.296
+  },
+  {
+    "version": "baseline",
+    "policy": "highest",
+    "stage": "late",
+    "difficulty": "easy",
+    "win": 307,
+    "tie": 220,
+    "loss": 473,
+    "meanNet": -0.344
+  },
+  {
+    "version": "baseline",
+    "policy": "highest",
+    "stage": "late",
+    "difficulty": "normal",
+    "win": 226,
+    "tie": 187,
+    "loss": 587,
+    "meanNet": -0.662
+  },
+  {
+    "version": "baseline",
+    "policy": "highest",
+    "stage": "late",
+    "difficulty": "hard",
+    "win": 189,
+    "tie": 186,
+    "loss": 625,
+    "meanNet": -0.802
+  },
+  {
+    "version": "candidate",
+    "policy": "staff",
+    "stage": "early",
+    "difficulty": "easy",
+    "win": 229,
+    "tie": 223,
+    "loss": 548,
+    "meanNet": -0.538
+  },
+  {
+    "version": "candidate",
+    "policy": "staff",
+    "stage": "early",
+    "difficulty": "normal",
+    "win": 274,
+    "tie": 248,
+    "loss": 478,
+    "meanNet": -0.363
+  },
+  {
+    "version": "candidate",
+    "policy": "staff",
+    "stage": "early",
+    "difficulty": "hard",
+    "win": 269,
+    "tie": 216,
+    "loss": 515,
+    "meanNet": -0.471
+  },
+  {
+    "version": "candidate",
+    "policy": "staff",
+    "stage": "late",
+    "difficulty": "easy",
+    "win": 323,
+    "tie": 213,
+    "loss": 464,
+    "meanNet": -0.309
+  },
+  {
+    "version": "candidate",
+    "policy": "staff",
+    "stage": "late",
+    "difficulty": "normal",
+    "win": 307,
+    "tie": 221,
+    "loss": 472,
+    "meanNet": -0.344
+  },
+  {
+    "version": "candidate",
+    "policy": "staff",
+    "stage": "late",
+    "difficulty": "hard",
+    "win": 207,
+    "tie": 194,
+    "loss": 599,
+    "meanNet": -0.771
+  },
+  {
+    "version": "candidate",
+    "policy": "random",
+    "stage": "early",
+    "difficulty": "easy",
+    "win": 374,
+    "tie": 251,
+    "loss": 375,
+    "meanNet": -0.03
+  },
+  {
+    "version": "candidate",
+    "policy": "random",
+    "stage": "early",
+    "difficulty": "normal",
+    "win": 342,
+    "tie": 212,
+    "loss": 446,
+    "meanNet": -0.158
+  },
+  {
+    "version": "candidate",
+    "policy": "random",
+    "stage": "early",
+    "difficulty": "hard",
+    "win": 275,
+    "tie": 197,
+    "loss": 528,
+    "meanNet": -0.449
+  },
+  {
+    "version": "candidate",
+    "policy": "random",
+    "stage": "late",
+    "difficulty": "easy",
+    "win": 357,
+    "tie": 259,
+    "loss": 384,
+    "meanNet": -0.041
+  },
+  {
+    "version": "candidate",
+    "policy": "random",
+    "stage": "late",
+    "difficulty": "normal",
+    "win": 321,
+    "tie": 240,
+    "loss": 439,
+    "meanNet": -0.239
+  },
+  {
+    "version": "candidate",
+    "policy": "random",
+    "stage": "late",
+    "difficulty": "hard",
+    "win": 244,
+    "tie": 218,
+    "loss": 538,
+    "meanNet": -0.594
+  },
+  {
+    "version": "candidate",
+    "policy": "highest",
+    "stage": "early",
+    "difficulty": "easy",
+    "win": 377,
+    "tie": 250,
+    "loss": 373,
+    "meanNet": 0.005
+  },
+  {
+    "version": "candidate",
+    "policy": "highest",
+    "stage": "early",
+    "difficulty": "normal",
+    "win": 319,
+    "tie": 251,
+    "loss": 430,
+    "meanNet": -0.179
+  },
+  {
+    "version": "candidate",
+    "policy": "highest",
+    "stage": "early",
+    "difficulty": "hard",
+    "win": 298,
+    "tie": 233,
+    "loss": 469,
+    "meanNet": -0.312
+  },
+  {
+    "version": "candidate",
+    "policy": "highest",
+    "stage": "late",
+    "difficulty": "easy",
+    "win": 341,
+    "tie": 273,
+    "loss": 386,
+    "meanNet": -0.06
+  },
+  {
+    "version": "candidate",
+    "policy": "highest",
+    "stage": "late",
+    "difficulty": "normal",
+    "win": 315,
+    "tie": 230,
+    "loss": 455,
+    "meanNet": -0.278
+  },
+  {
+    "version": "candidate",
+    "policy": "highest",
+    "stage": "late",
+    "difficulty": "hard",
+    "win": 213,
+    "tie": 205,
+    "loss": 582,
+    "meanNet": -0.685
+  }
+]
