@@ -1,0 +1,11 @@
+variant,company,offset,policy,seed,outcome,end,year,node,mcap,cash,first_profit,0.18um,28nm,7nm
+base,chartered,mid,competent,1,term,任期結束。最終市值 52664 億,2030 Q4,2nm,52664.03,1390.5,1990,2000,2015,2022
+base,chartered,mid,competent,2,term,任期結束。最終市值 448564 億,2030 Q4,2nm,448563.56,102952.31,1990,2000,2012,2018
+base,chartered,mid,competent,3,bankruptcy,公司破產,2017 Q4,28nm,1435.43,-257.77,1989,2000,2016,
+base,chartered,mid,competent,4,term,任期結束。最終市值 501228 億,2030 Q4,2nm,501227.65,67969.13,1990,2000,2012,2019
+base,chartered,mid,competent,5,bankruptcy,公司破產,2016 Q3,40nm,625.78,-130.85,1989,2001,,
+base,chartered,mid,spam,1,bankruptcy,公司破產,1988 Q2,2um,157.78,-46.92,,,,
+base,chartered,mid,spam,2,bankruptcy,公司破產,1988 Q2,2um,157.19,-47.4,,,,
+base,chartered,mid,spam,3,bankruptcy,公司破產,1988 Q2,2um,156.8,-47.86,,,,
+base,chartered,mid,spam,4,bankruptcy,公司破產,1988 Q2,2um,161.35,-42.87,,,,
+base,chartered,mid,spam,5,bankruptcy,公司破產,1988 Q2,2um,160.77,-43.37,,,,
