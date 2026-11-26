@@ -703,3 +703,4 @@
 - 2026-11-25｜PR #112｜[Claude] docs: 登記 R-032 付費轉蛋機制研究（後期研究，商業化時才啟動）｜需求: R-032｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無
 - 2026-11-25｜PR #115｜[Claude] docs: 研究筆記——RPG 角色自創系統的生成機制（玩家角色：自建或抽卡）｜需求: R-032｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無
 - 2026-11-25｜PR #121｜[Claude] ai: 交接單——事實查核複核給 ChatGPT Go，所有軸接上後的平衡重測給 ChatGPT A｜需求: R-030｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無
+- 2026-11-26｜PR #126｜[Claude] Add FEH artwork as internal reference (art/reference)｜需求: 無｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無
