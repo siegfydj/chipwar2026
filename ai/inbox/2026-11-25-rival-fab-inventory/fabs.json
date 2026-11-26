@@ -12,23 +12,32 @@
         "year": 1987,
         "quarter": null
       },
-      "closed": null,
+      "closed": {
+        "year": 2002,
+        "quarter": 1
+      },
       "node_range": {
         "first": "1.5um",
         "last": "0.8um"
       },
-      "node_raw": "1.5/1.0/0.8 μm",
+      "node_raw": "Initial 1.5μm; current range 1.5/1.0/0.8μm (historical F-3 table)",
       "ownership": [],
       "foundry_use": "yes",
       "sources": [
         {
-          "title": "TSMC 2002 Form F-3, historical manufacturing facilities",
-          "url": "https://www.sec.gov/Archives/edgar/data/1047122/000095012302000866/y54650e424b5.htm",
+          "title": "TSMC announces Fab 1 decommissioning on March 31, 2002",
+          "url": "https://pr.tsmc.com/chinese/news/2312",
+          "publisher": "TSMC",
+          "date": "2001-03-09"
+        },
+        {
+          "title": "TSMC 2002 Form F-3, historical production and technology table",
+          "url": "https://investor.tsmc.com/sites/ir/sec-filings/F3-01312002.pdf",
           "publisher": "TSMC / SEC",
           "date": "2002"
         }
       ],
-      "notes": "Historic six-inch facility; no reliable closure year found in sources checked."
+      "notes": "TSMC announced decommissioning effective 2002-03-31. The 6-inch fab had operated since 1987."
     },
     {
       "company": "tsmc",
@@ -42,16 +51,16 @@
       },
       "closed": null,
       "node_range": {
-        "first": null,
-        "last": null
+        "first": "1um",
+        "last": "0.5um"
       },
-      "node_raw": null,
+      "node_raw": "Initial 0.8μm; current range 1.0/0.8/0.6μm",
       "ownership": [],
       "foundry_use": "yes",
       "sources": [
         {
-          "title": "TSMC 2002 Form F-3, historical manufacturing facilities",
-          "url": "https://www.sec.gov/Archives/edgar/data/1047122/000095012302000866/y54650e424b5.htm",
+          "title": "TSMC 2002 Form F-3, historic commercial-production years and technology ranges",
+          "url": "https://investor.tsmc.com/sites/ir/sec-filings/F3-01312002.pdf",
           "publisher": "TSMC / SEC",
           "date": "2002"
         }
@@ -70,16 +79,16 @@
       },
       "closed": null,
       "node_range": {
-        "first": null,
-        "last": null
+        "first": "0.5um",
+        "last": "0.5um"
       },
-      "node_raw": null,
+      "node_raw": "Initial 0.6μm; current range 0.6/0.5/0.45μm",
       "ownership": [],
       "foundry_use": "yes",
       "sources": [
         {
-          "title": "TSMC 2002 Form F-3, historical manufacturing facilities",
-          "url": "https://www.sec.gov/Archives/edgar/data/1047122/000095012302000866/y54650e424b5.htm",
+          "title": "TSMC 2002 Form F-3, historic commercial-production years and technology ranges",
+          "url": "https://investor.tsmc.com/sites/ir/sec-filings/F3-01312002.pdf",
           "publisher": "TSMC / SEC",
           "date": "2002"
         }
@@ -98,16 +107,16 @@
       },
       "closed": null,
       "node_range": {
-        "first": null,
-        "last": null
+        "first": "0.8um",
+        "last": "0.8um"
       },
-      "node_raw": null,
+      "node_raw": "Initial/current 0.8μm",
       "ownership": [],
       "foundry_use": "yes",
       "sources": [
         {
-          "title": "TSMC 2002 Form F-3, historical manufacturing facilities",
-          "url": "https://www.sec.gov/Archives/edgar/data/1047122/000095012302000866/y54650e424b5.htm",
+          "title": "TSMC 2002 Form F-3, historic commercial-production years and technology ranges",
+          "url": "https://investor.tsmc.com/sites/ir/sec-filings/F3-01312002.pdf",
           "publisher": "TSMC / SEC",
           "date": "2002"
         }
@@ -126,18 +135,18 @@
       },
       "closed": null,
       "node_range": {
-        "first": null,
+        "first": "0.5um",
         "last": "0.13um"
       },
-      "node_raw": "150nm most advanced volume-production technology (2025 year-end)",
+      "node_raw": "Initial 0.5μm; current range 0.35/0.25/0.15μm",
       "ownership": [],
       "foundry_use": "yes",
       "sources": [
         {
-          "title": "TSMC 2025 Form 20-F, wafer fabs in operation as of February 28, 2026",
-          "url": "https://investor.tsmc.com/sites/ir/sec-filings/2025_20F%20Report.pdf",
+          "title": "TSMC 2002 Form F-3, historic commercial-production years and technology ranges",
+          "url": "https://investor.tsmc.com/sites/ir/sec-filings/F3-01312002.pdf",
           "publisher": "TSMC / SEC",
-          "date": "2026-02-28"
+          "date": "2002"
         }
       ],
       "notes": "The filing reports current most-advanced node, not first node; first is null."
@@ -154,16 +163,16 @@
       },
       "closed": null,
       "node_range": {
-        "first": null,
-        "last": null
+        "first": "0.5um",
+        "last": "0.18um"
       },
-      "node_raw": null,
+      "node_raw": "Initial 0.5μm; current range 0.35/0.25/0.18μm",
       "ownership": [],
       "foundry_use": "yes",
       "sources": [
         {
-          "title": "TSMC 2002 Form F-3, historical manufacturing facilities",
-          "url": "https://www.sec.gov/Archives/edgar/data/1047122/000095012302000866/y54650e424b5.htm",
+          "title": "TSMC 2002 Form F-3, historic commercial-production years and technology ranges",
+          "url": "https://investor.tsmc.com/sites/ir/sec-filings/F3-01312002.pdf",
           "publisher": "TSMC / SEC",
           "date": "2002"
         }
@@ -182,18 +191,18 @@
       },
       "closed": null,
       "node_range": {
-        "first": null,
-        "last": "0.13um"
+        "first": "0.5um",
+        "last": "0.18um"
       },
-      "node_raw": "150nm most advanced volume-production technology (2025 year-end)",
+      "node_raw": "Initial 0.5μm; current range 0.35/0.25/0.18μm",
       "ownership": [],
       "foundry_use": "yes",
       "sources": [
         {
-          "title": "TSMC 2025 Form 20-F",
-          "url": "https://investor.tsmc.com/sites/ir/sec-filings/2025_20F%20Report.pdf",
+          "title": "TSMC 2002 Form F-3, historic commercial-production years and technology ranges",
+          "url": "https://investor.tsmc.com/sites/ir/sec-filings/F3-01312002.pdf",
           "publisher": "TSMC / SEC",
-          "date": "2026-02-28"
+          "date": "2002"
         }
       ],
       "notes": "Only latest process endpoint reported; start node unknown."
@@ -210,18 +219,18 @@
       },
       "closed": null,
       "node_range": {
-        "first": null,
-        "last": "90nm"
+        "first": "0.25um",
+        "last": "0.18um"
       },
-      "node_raw": "110nm most advanced volume-production technology (2025 year-end)",
+      "node_raw": "Initial 0.25μm; current range 0.25/0.18μm",
       "ownership": [],
       "foundry_use": "yes",
       "sources": [
         {
-          "title": "TSMC 2025 Form 20-F",
-          "url": "https://investor.tsmc.com/sites/ir/sec-filings/2025_20F%20Report.pdf",
+          "title": "TSMC 2002 Form F-3, historic commercial-production years and technology ranges",
+          "url": "https://investor.tsmc.com/sites/ir/sec-filings/F3-01312002.pdf",
           "publisher": "TSMC / SEC",
-          "date": "2026-02-28"
+          "date": "2002"
         }
       ],
       "notes": "Only latest process endpoint reported; 110nm maps to the nearest game node 90nm."
@@ -238,16 +247,16 @@
       },
       "closed": null,
       "node_range": {
-        "first": null,
-        "last": null
+        "first": "0.5um",
+        "last": "0.18um"
       },
-      "node_raw": null,
+      "node_raw": "Initial 0.45μm; current range 0.35/0.25/0.20μm",
       "ownership": [],
       "foundry_use": "yes",
       "sources": [
         {
-          "title": "TSMC 2002 Form F-3, historical manufacturing facilities",
-          "url": "https://www.sec.gov/Archives/edgar/data/1047122/000095012302000866/y54650e424b5.htm",
+          "title": "TSMC 2002 Form F-3, historic commercial-production years and technology ranges",
+          "url": "https://investor.tsmc.com/sites/ir/sec-filings/F3-01312002.pdf",
           "publisher": "TSMC / SEC",
           "date": "2002"
         }
@@ -266,18 +275,18 @@
       },
       "closed": null,
       "node_range": {
-        "first": null,
-        "last": "90nm"
+        "first": "0.35um",
+        "last": "0.18um"
       },
-      "node_raw": "110nm most advanced volume-production technology (2025 year-end)",
+      "node_raw": "Initial 0.35μm; current range 0.35/0.25/0.18μm",
       "ownership": [],
       "foundry_use": "yes",
       "sources": [
         {
-          "title": "TSMC 2025 Form 20-F",
-          "url": "https://investor.tsmc.com/sites/ir/sec-filings/2025_20F%20Report.pdf",
+          "title": "TSMC 2002 Form F-3, historic commercial-production years and technology ranges",
+          "url": "https://investor.tsmc.com/sites/ir/sec-filings/F3-01312002.pdf",
           "publisher": "TSMC / SEC",
-          "date": "2026-02-28"
+          "date": "2002"
         }
       ],
       "notes": "Only latest process endpoint reported; 110nm maps to 90nm."
@@ -915,19 +924,19 @@
       "foundry_use": "yes",
       "sources": [
         {
+          "title": "UMC press release: 86.88% stake in HeJian and 8-inch foundry service",
+          "url": "https://www.umc.com/en/News/press_release/Content/corporate/20141009",
+          "publisher": "UMC",
+          "date": "2014-10-09"
+        },
+        {
           "title": "UMC milestone history 2010–2019",
           "url": "https://www.umc.com/en/Milestone/UMC_milestone/Index/2010-2019",
           "publisher": "UMC",
           "date": null
-        },
-        {
-          "title": "UMC disclosure of 86.88% HeJian stake",
-          "url": "https://www.umc.com/en/News/press_release/Content/investor/201401",
-          "publisher": "UMC",
-          "date": "2014"
         }
       ],
-      "notes": "The commercial production year and detailed process range are null because not reliably established in the sources retrieved."
+      "notes": "UMC's 2014 official release confirms an 86.88% stake and that HeJian mainly provides 8-inch foundry services. Commercial production start year and process range remain unverified."
     },
     {
       "company": "umc",
@@ -2080,6 +2089,48 @@
         }
       ],
       "notes": "Site-level grouped row; do not count as multiple fabs. External-customer foundry use is not confirmed for every production line."
+    },
+    {
+      "company": "tsmc",
+      "fab_name": "WaferTech",
+      "city": "Camas, Washington",
+      "country": "United States",
+      "wafer_size_mm": 200,
+      "opened": {
+        "year": 1998,
+        "quarter": 2
+      },
+      "closed": null,
+      "node_range": {
+        "first": "0.35um",
+        "last": "0.25um"
+      },
+      "node_raw": "Initial 0.35μm; current range 0.35/0.25μm in 2002 F-3 table; volume production commenced June 1998",
+      "ownership": [
+        {
+          "year": 1996,
+          "from": "TSMC and US-based partners",
+          "to": "WaferTech LLC joint venture",
+          "type": "jv",
+          "note": "TSMC established WaferTech with Altera, Analog Devices and ISSI; production commenced June 1998."
+        }
+      ],
+      "foundry_use": "yes",
+      "sources": [
+        {
+          "title": "TSMC 2002 Form F-3, WaferTech 8-inch capacity and technology",
+          "url": "https://investor.tsmc.com/sites/ir/sec-filings/F3-01312002.pdf",
+          "publisher": "TSMC / SEC",
+          "date": "2002"
+        },
+        {
+          "title": "TSMC 1998 annual report, WaferTech commenced volume production in mid-1998",
+          "url": "https://investor.tsmc.com/static/annualReports/1998/html/intro.htm",
+          "publisher": "TSMC",
+          "date": "1998"
+        }
+      ],
+      "notes": "TSMC's first US joint-venture foundry; production in Camas, Washington began June 1998."
     }
   ],
   "transfers": [
