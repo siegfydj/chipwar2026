@@ -1,0 +1,309 @@
+{
+  "cards": [
+    {
+      "id": "price_quote",
+      "side": "player",
+      "category": "price",
+      "stance": "TERMS",
+      "ap": 2,
+      "name_zh": "競爭性報價",
+      "name_en": "Competitive quote",
+      "cost": {
+        "cash": 0,
+        "margin_pct": 2,
+        "reserve_capacity_pct": 0,
+        "penalty_risk": "low"
+      },
+      "requires": {
+        "tech": null,
+        "company_type": "any",
+        "min_relationship": 0
+      },
+      "effects": [
+        {
+          "criterion": "price",
+          "value": 3
+        }
+      ],
+      "flavor_zh": "以可驗證承諾建立長期合作。",
+      "flavor_en": null
+    },
+    {
+      "id": "yield_dashboard",
+      "side": "player",
+      "category": "yield",
+      "stance": "DATA",
+      "ap": 1,
+      "name_zh": "良率透明報告",
+      "name_en": "Yield transparency",
+      "cost": {
+        "cash": 0,
+        "margin_pct": 0,
+        "reserve_capacity_pct": 0,
+        "penalty_risk": "low"
+      },
+      "requires": {
+        "tech": null,
+        "company_type": "any",
+        "min_relationship": 0
+      },
+      "effects": [
+        {
+          "criterion": "yield",
+          "value": 3
+        }
+      ],
+      "flavor_zh": "以可驗證承諾建立長期合作。",
+      "flavor_en": null
+    },
+    {
+      "id": "quality_containment",
+      "side": "player",
+      "category": "yield",
+      "stance": "DATA",
+      "ap": 2,
+      "name_zh": "品質圍堵流程",
+      "name_en": "Quality containment",
+      "cost": {
+        "cash": 0,
+        "margin_pct": 0,
+        "reserve_capacity_pct": 0,
+        "penalty_risk": "med"
+      },
+      "requires": {
+        "tech": null,
+        "company_type": "any",
+        "min_relationship": 0
+      },
+      "effects": [
+        {
+          "criterion": "yield",
+          "value": 3
+        }
+      ],
+      "flavor_zh": "以可驗證承諾建立長期合作。",
+      "flavor_en": null
+    },
+    {
+      "id": "dtco_workshop",
+      "side": "player",
+      "category": "tech",
+      "stance": "DATA",
+      "ap": 2,
+      "name_zh": "設計技術協同",
+      "name_en": "DTCO workshop",
+      "cost": {
+        "cash": 0,
+        "margin_pct": 0,
+        "reserve_capacity_pct": 0,
+        "penalty_risk": "low"
+      },
+      "requires": {
+        "tech": null,
+        "company_type": "any",
+        "min_relationship": 0
+      },
+      "effects": [
+        {
+          "criterion": "tech",
+          "value": 4
+        }
+      ],
+      "flavor_zh": "以可驗證承諾建立長期合作。",
+      "flavor_en": null
+    },
+    {
+      "id": "priority_slots",
+      "side": "player",
+      "category": "capacity",
+      "stance": "TERMS",
+      "ap": 2,
+      "name_zh": "優先投片時段",
+      "name_en": "Priority wafer starts",
+      "cost": {
+        "cash": 0,
+        "margin_pct": 0,
+        "reserve_capacity_pct": 5,
+        "penalty_risk": "med"
+      },
+      "requires": {
+        "tech": null,
+        "company_type": "any",
+        "min_relationship": 0
+      },
+      "effects": [
+        {
+          "criterion": "capacity",
+          "value": 3
+        }
+      ],
+      "flavor_zh": "以可驗證承諾建立長期合作。",
+      "flavor_en": null
+    },
+    {
+      "id": "business_continuity",
+      "side": "player",
+      "category": "trust",
+      "stance": "TRUST",
+      "ap": 2,
+      "name_zh": "營運持續計畫",
+      "name_en": "Business continuity",
+      "cost": {
+        "cash": 0,
+        "margin_pct": 0,
+        "reserve_capacity_pct": 0,
+        "penalty_risk": "low"
+      },
+      "requires": {
+        "tech": null,
+        "company_type": "any",
+        "min_relationship": 0
+      },
+      "effects": [
+        {
+          "criterion": "trust",
+          "value": 3
+        }
+      ],
+      "flavor_zh": "以可驗證承諾建立長期合作。",
+      "flavor_en": null
+    },
+    {
+      "id": "early_pdk",
+      "side": "player",
+      "category": "ecosystem",
+      "stance": "TRUST",
+      "ap": 2,
+      "name_zh": "PDK 先行支援",
+      "name_en": "Early PDK access",
+      "cost": {
+        "cash": 0,
+        "margin_pct": 0,
+        "reserve_capacity_pct": 0,
+        "penalty_risk": "low"
+      },
+      "requires": {
+        "tech": null,
+        "company_type": "any",
+        "min_relationship": 0
+      },
+      "effects": [
+        {
+          "criterion": "ecosystem",
+          "value": 3
+        }
+      ],
+      "flavor_zh": "以可驗證承諾建立長期合作。",
+      "flavor_en": null
+    },
+    {
+      "id": "dual_site_supply",
+      "side": "player",
+      "category": "geo",
+      "stance": "TRUST",
+      "ap": 3,
+      "name_zh": "雙地供應規劃",
+      "name_en": "Dual-site supply",
+      "cost": {
+        "cash": 0,
+        "margin_pct": 0,
+        "reserve_capacity_pct": 0,
+        "penalty_risk": "med"
+      },
+      "requires": {
+        "tech": null,
+        "company_type": "any",
+        "min_relationship": 0
+      },
+      "effects": [
+        {
+          "criterion": "capacity",
+          "value": 3
+        }
+      ],
+      "flavor_zh": "以可驗證承諾建立長期合作。",
+      "flavor_en": null
+    },
+    {
+      "id": "rival_yield_record",
+      "side": "rival",
+      "category": "yield",
+      "stance": "DATA",
+      "ap": 2,
+      "name_zh": "量產良率實績",
+      "name_en": "Volume yield record",
+      "cost": {
+        "cash": 0,
+        "margin_pct": 0,
+        "reserve_capacity_pct": 0,
+        "penalty_risk": "med"
+      },
+      "requires": {
+        "tech": null,
+        "company_type": "any",
+        "min_relationship": 0
+      },
+      "effects": [
+        {
+          "criterion": "rival_yield",
+          "value": 4
+        }
+      ],
+      "flavor_zh": "對手提出正式且可履約的競爭方案。",
+      "flavor_en": null
+    },
+    {
+      "id": "rival_trusted_supply",
+      "side": "rival",
+      "category": "trust",
+      "stance": "TRUST",
+      "ap": 1,
+      "name_zh": "長期供應紀錄",
+      "name_en": "Established supply record",
+      "cost": {
+        "cash": 0,
+        "margin_pct": 0,
+        "reserve_capacity_pct": 0,
+        "penalty_risk": "low"
+      },
+      "requires": {
+        "tech": null,
+        "company_type": "any",
+        "min_relationship": 0
+      },
+      "effects": [
+        {
+          "criterion": "rival_trust",
+          "value": 3
+        }
+      ],
+      "flavor_zh": "對手提出正式且可履約的競爭方案。",
+      "flavor_en": null
+    }
+  ],
+  "weights": {
+    "price": 20,
+    "tech": 15,
+    "yield": 25,
+    "capacity": 15,
+    "trust": 15,
+    "ecosystem": 10
+  },
+  "initialSupport": 50.476736,
+  "apP": 3,
+  "apR": 3,
+  "rounds": 3,
+  "supportK": 12,
+  "lo": 5,
+  "hi": 95,
+  "handP": [
+    "early_pdk",
+    "priority_slots",
+    "dual_site_supply",
+    "business_continuity"
+  ],
+  "handR": [
+    "rival_yield_record",
+    "rival_trusted_supply"
+  ]
+}
