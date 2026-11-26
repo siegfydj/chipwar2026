@@ -19,8 +19,8 @@ concurrency:
 
 env:
   # Execution modes:
-  # poc, rd, baseline, ablation
-  MODE: rd
+  # poc, rd, baseline, ablation, remaining
+  MODE: remaining
 
   # Original measurement source.
   # Never mix old and new engine results.
@@ -107,12 +107,20 @@ jobs:
               selected = companies
           elif mode == "ablation":
               selected = ["tsmc", "umc", "startup"]
+          elif mode == "remaining":
+              selected = []
           else:
               raise ValueError(f"Unknown mode: {mode}")
 
-          matrix = {
-              "company": selected
-          }
+          matrix = {"include": [
+              {"company": c, "mode": mode} for c in selected
+          ]}
+          if mode == "remaining":
+              matrix = {"include": [
+                  {"company": c, "mode": "baseline"} for c in companies
+              ] + [
+                  {"company": c, "mode": "ablation"} for c in ("tsmc", "umc", "startup")
+              ]}
 
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               f.write(f"matrix={json.dumps(matrix)}\n")
@@ -125,7 +133,7 @@ jobs:
     needs: plan
     runs-on: ubuntu-24.04
 
-    timeout-minutes: ${{ needs.plan.outputs.mode == 'ablation' && 30 || 12 }}
+    timeout-minutes: ${{ matrix.mode == 'ablation' && 30 || 12 }}
 
     strategy:
       fail-fast: false
@@ -134,6 +142,7 @@ jobs:
 
     env:
       COMPANY: ${{ matrix.company }}
+      MODE: ${{ matrix.mode }}
 
     steps:
       - name: Checkout pinned simulation source
@@ -145,7 +154,7 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: ${{ env.MODE == 'rd' && '3.13.5' || '3.12.16' }}
+          python-version: '3.13.5'
 
       - name: Verify source and environment
         shell: bash
@@ -386,6 +395,24 @@ jobs:
           print(json.dumps(manifest, indent=2))
           PY
 
+      - name: Replay baseline seeds 1–5
+        if: env.MODE == 'baseline'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/night_matrix.py run --out results/repro_check.csv --seeds 1-5 --companies "$COMPANY" --offsets mid --policies competent,spam --workers 2
+          python - <<'PY'
+          import csv, glob
+          with open(glob.glob('results/matrix_*.csv')[0], newline='') as f:
+              target = [r for r in csv.DictReader(f) if r['offset']=='mid' and int(r['seed'])<=5]
+          with open('results/repro_check.csv', newline='') as f:
+              replay = list(csv.DictReader(f))
+          key = lambda r: (r['policy'],int(r['seed']))
+          if len(target)!=10 or len(replay)!=10 or sorted(target,key=key)!=sorted(replay,key=key):
+              raise RuntimeError('Baseline replay mismatch')
+          print('Baseline replay PASS (10/10)')
+          PY
+
       - name: Upload evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -394,3 +421,56 @@ jobs:
           path: results/
           retention-days: 30
           if-no-files-found: warn
+
+  archive:
+    needs: [simulation]
+    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/ai/central-cloud-poc-20261126' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Check out archive branch
+        uses: actions/checkout@v4
+        with:
+          ref: ai/central-cloud-poc-20261126
+      - name: Download current simulation evidence
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: night-*
+          path: /tmp/chipwar-night/current
+      - name: Download previous RD continuation evidence
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: night-rd-*
+          run-id: 45844935533
+          github-token: ${{ github.token }}
+          path: /tmp/chipwar-night/rd
+      - name: Verify shards and preserve raw evidence on isolated branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = ai/central-cloud-poc-20261126
+          DEST="ai/inbox/2026-11-24-central-cloud/runs/$GITHUB_RUN_ID"
+          test ! -e "$DEST"
+          mkdir -p "$DEST/evidence" /tmp/chipwar-night
+          cp -a /tmp/chipwar-night/. "$DEST/evidence/"
+          printf 'current_run=%s\nrd_run=45844935533\nsource_sha=%s\n' "$GITHUB_RUN_ID" "$SOURCE_SHA" > "$DEST/provenance.txt"
+          set +e
+          python tools/central_night_report.py "$DEST/evidence" --out "$DEST/report.md" | tee "$DEST/report_status.json"
+          report_rc=${PIPESTATUS[0]}
+          set -e
+          git add -- "$DEST"
+          if git diff --cached --quiet; then
+            echo "No evidence to commit" >&2
+            exit 1
+          fi
+          git diff --cached --name-only | python -c 'import sys; p="ai/inbox/2026-11-24-central-cloud/runs/"; assert all(x.startswith(p) for x in sys.stdin.read().splitlines())'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "evidence: archive night batch run $GITHUB_RUN_ID"
+          git push origin HEAD:refs/heads/ai/central-cloud-poc-20261126
+          exit "$report_rc"
