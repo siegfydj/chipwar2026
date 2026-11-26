@@ -4,7 +4,7 @@
 回合: 1
 狀態: 部分完成
 完成項目:
-- 建立 7 家公司的晶圓廠資料集，共 66 筆 fab、site 或 line-group 記錄。
+- 建立 7 家公司的晶圓廠資料集，共 67 筆 fab、site 或 line-group 記錄。
 - 建立 12 筆有來源的收購、出售、合資、分拆、回購或關閉事件。
 - 建立 8 組公司／年份缺口，供後續判定虛構廠點。
 - 每筆記錄保留來源 URL；未知欄位使用 null；foundry_use 不確定者標示 uncertain。
@@ -18,7 +18,7 @@
 - SMIC 北京、深圳及上海 12-inch site：年度報告的名稱映射與群組重疊，避免重複計數。
 - GF Fab 8 的 commercial production start / technology range 與 Fab 9 site start year。
 - Intel 各地產線哪些確實對外提供代工，以及每一座 fab 的精確 commercial production start year。
-來源數: 依 fab 記錄逐筆列於 fabs.json 的 sources 欄；報告未對相同 URL 作獨立去重統計。
+來源數: 35 個獨立來源 URL（跨 fabs 與 transfers 去重）。
 附檔:
 - ai/inbox/2026-11-25-rival-fab-inventory/fabs.json
 - ai/inbox/2026-11-25-rival-fab-inventory/report.md
@@ -40,8 +40,10 @@
 
 - TSMC 2025 Form 20-F 列出 2026-02-28 時的現行廠點、商轉年、晶圓尺寸及 2025 年底最先進量產節點：Fab 2、3、5、6、8、10、11、12、14、15、16、18、20、21、22、23/JASM。
 - 歷史 2002 Form F-3 另列 Fab 1（1987）、Fab 2A（1990）、Fab 2B（1992）、Fab 2C（1994）、Fab 3（1995）、Fab 4（1996）、Fab 5（1997）、Fab 6（2000）、Fab 7（1995）等歷史廠，支持遊戲 1987 開局時已有 Fab 1。
+- TSMC 官方公告 Fab 1 於 2002-03-31 除役；1998 年報確認 WaferTech 位於 Camas、Washington，8 吋量產於 1998 年 6 月開始，故一併列入。WaferTech 是 TSMC 與美國夥伴成立的 JV foundry。
+- 名稱核對注意：2025 Form 20-F 的 current-fab table 使用「Fab 2」這個 1990 年 6 吋廠標籤，而 2002 Form F-3 歷史表使用 Fab 2A／2B／2C。兩者對應關係尚未釐清；本資料不另建立一筆重複 Fab 2，也不應把這三個舊標籤無條件加總成三座獨立現行資產。
 - 2025 Form 20-F 的製程欄是「目前最先進量產節點」，不是該座廠從開廠至今的完整 node range。因此，現行 fab 的 node_range.first 多保留 null，避免用公司整體製程歷史回推單一廠的完整範圍。
-- 缺口主要是舊廠各自的關閉年與節點升級沿革；現行廠清單不涵蓋所有歷史已退場的廠。
+- 缺口主要是除 Fab 1 外，其他舊廠各自的關閉年與節點升級沿革；現行廠清單不涵蓋所有歷史已退場的廠。
 
 ### 聯電（umc）
 
@@ -118,7 +120,7 @@ fabs.json 的 gaps 區塊逐公司列出需要虛構或補查的年份。最重�
 
 ## 查不到或來源需進一步交叉核對的事項
 
-- TSMC：2025 Form 20-F current-fab table 提供商轉年與最先進量產 node，不等於完整製程範圍；舊 Fab 2/3/4/7 的逐年關閉狀態仍需翻歷年 20-F。
+- TSMC：2025 Form 20-F current-fab table 提供商轉年與最先進量產 node，不等於完整製程範圍；Fab 2 與歷史 Fab 2A/2B/2C 的標籤對應仍待核對，其他舊廠的逐年關閉狀態亦需翻歷年 20-F。
 - UMC：HeJian/Fab 8N 的 commercial-production start year、各 8 吋廠的當前 node span 尚未全部從原始表格確認。USJC 的收購完成日與股權變動較明確，但廠房原始量產年仍 null。
 - Chartered：Fab 3 在 2004 年確定營運，但原始商轉年未從本次官方申報中抽出；Fab 5/6 的 JV ownership share 不應推定。
 - Samsung：官方 line matrix 提供 wafer size 與 process ranges，但不提供每一條線最初量產年份。Pyeongtaek 只確認 campus，不能確定各線外部 foundry-use。
