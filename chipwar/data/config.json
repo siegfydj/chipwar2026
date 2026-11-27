@@ -404,15 +404,13 @@
     ]
   },
   "history_offset": {
-    "_comment": "R-030 history-mode offset levels (docs/design/HISTORY_MODE_FX.md 4.1a, decisions/PR-016). time_quarters = largest shift of any dated item (events, rival entry, tech nodes, tenure); value_pct = largest relative swing of values (market, FX, ability). 'mid' (+-1 year, +-10%) was set by the owner 2026-11-23; 'small' and 'big' by Claude under the owner's delegation 2026-11-24. Initial values, to be balanced. 'none' keeps the game bit-identical to the unshifted history. node_min_gap_quarters: shifted process nodes stay at least this many quarters apart and in the same order (R-030 step 3, Claude initial value). rival_extra_quarters: largest extra shift of one rival's whole technology timeline on top of the shared node shift; the total never exceeds time_quarters (R-030 step 3b, Claude initial values = half the level). rival_min_presence_quarters: a moved rival stays in the market at least this long. rd_shift_cost_per_year: extra R&D cost per year a tech was moved later (and saving per year moved earlier); the early/late curve itself reads the historical year (RD balance 2026-11-27, ai/inbox/2026-11-27-rd-offset-balance). opening_quarters: events in the company's first this-many quarters keep their real dates (node-bound ones still follow their node).",
+    "_comment": "R-030 history-mode offset levels (docs/design/HISTORY_MODE_FX.md 4.1a, decisions/PR-016). time_quarters = largest shift of any dated item (events, rival entry, tech nodes, tenure); value_pct = largest relative swing of values (market, FX, ability). 'mid' (+-1 year, +-10%) was set by the owner 2026-11-23; 'small' and 'big' by Claude under the owner's delegation 2026-11-24. Initial values, to be balanced. 'none' keeps the game bit-identical to the unshifted history. node_min_gap_quarters: shifted process nodes stay at least this many quarters apart and in the same order (R-030 step 3, Claude initial value). rival_extra_quarters: largest extra shift of one rival's whole technology timeline on top of the shared node shift; the total never exceeds time_quarters (R-030 step 3b, Claude initial values = half the level). rival_min_presence_quarters: a moved rival stays in the market at least this long.",
     "none": {"time_quarters": 0, "value_pct": 0.0},
     "small": {"time_quarters": 2, "value_pct": 0.05},
     "mid": {"time_quarters": 4, "value_pct": 0.10},
     "big": {"time_quarters": 8, "value_pct": 0.20},
     "node_min_gap_quarters": 2,
     "rival_extra_quarters": {"small": 1, "mid": 2, "big": 4},
-    "rival_min_presence_quarters": 4,
-    "rd_shift_cost_per_year": 0.0,
-    "opening_quarters": 8
+    "rival_min_presence_quarters": 4
   }
 }
