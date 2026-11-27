@@ -101,15 +101,12 @@ def test_the_player_side_years_are_the_moved_ones():
             assert g.techs.techs[tid]["year"] == scenario.moved_year(year, tech.get(tid, 0))
 
 
-def test_research_cost_reads_the_moved_year():
-    """Owner 2026-11-24: the early penalty / late discount follow the moved year, so a later node costs more
-    to research early (balance is re-tuned at the end, HISTORY_MODE_FX 4.1a)."""
-    pen, disc, floor = CFG["rd_early_penalty_per_year"], CFG["rd_late_discount_per_year"], CFG["rd_late_floor"]
-
-    def factor(year, now):
-        d = year - now
-        return 1 + pen * d if d > 0 else max(floor, 1 - disc * -d)
-
+def test_research_cost_prices_the_shift_symmetrically():
+    """RD balance fix (2026-11-27, supersedes the owner's 2026-11-24 'moved year' rule pending owner sign-off):
+    the early penalty / late discount are measured against the tech's historical year, and the offset's own shift
+    costs history_offset.rd_shift_cost_per_year per year in both directions (0 = the offset adds no R&D cost).
+    The old rule raised the average bill through the 0.35-early / 0.05-late asymmetry."""
+    k = CFG["history_offset"].get("rd_shift_cost_per_year", 0.0)
     base, moved = SemiconductorEngine(seed=3), SemiconductorEngine(seed=3, offset="big")
     checked = 0
     for name in NODES:
@@ -117,8 +114,8 @@ def test_research_cost_reads_the_moved_year():
         if not s or name in moved.player.researched:
             continue
         ratio = moved.tech_cost(name) / base.tech_cost(name)
-        want = factor(moved.tech_tree[name].year, moved.year) / factor(NODES[name], base.year)
-        assert ratio == pytest.approx(want)
+        shift_years = moved.tech_tree[name].year - NODES[name]
+        assert ratio == pytest.approx(max(0.0, 1 + k * shift_years))
         checked += 1
     assert checked >= 5
 

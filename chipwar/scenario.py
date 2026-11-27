@@ -213,8 +213,13 @@ def schedule_events(world: WorldSpec, events: List[dict], links: dict, company: 
             win0[e["id"]] = ((tr.get("year_min", base_year) - base_year) * 4,
                              (tr.get("year_max", end_year) - base_year) * 4 + 3)
 
-    pinned = {i for i, t in t0.items() if t == t_start or i in bound}        # opening event, node-bound events
-    want = {i: (t0[i] if t0[i] == t_start else min(max(t0[i] + max(-T, min(T, bound_delta(bound[i], node_shift, rival_shift))), t_start), t_end))
+    # The opening stretch (history_offset.opening_quarters, from the company's first quarter) keeps its real
+    # dates: an event there (TSMC's 1988 Intel audit, SMIC's 2000 dot-com peak) moved by up to the level lands
+    # before the company can answer it or after the moment it was about, which only adds failures.
+    G = max(1, int(_level_table().get("opening_quarters", 1)))
+    opening = {i for i, t in t0.items() if t - t_start < G and (t == t_start or i not in bound)}
+    pinned = opening | {i for i in t0 if i in bound}                         # opening events, node-bound events
+    want = {i: (t0[i] if i in opening else min(max(t0[i] + max(-T, min(T, bound_delta(bound[i], node_shift, rival_shift))), t_start), t_end))
             for i in pinned}                                                 # where each pinned event would like to be
     pairs = [(a, b) for a, b in links.get("order", []) if a in t0 and (b in t0 or b in win0)]
     fx_pairs = [(a, b) for a, b in pairs if b in t0]
