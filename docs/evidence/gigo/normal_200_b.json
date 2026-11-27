@@ -1,0 +1,86 @@
+{
+  "difficulty": "normal",
+  "runs": 200,
+  "globalfoundries": {
+    "off": {
+      "runs": 200,
+      "failure_rate": 0.24,
+      "28nm": 2011.0,
+      "7nm": null,
+      "mean_support": 57.39,
+      "rival_gigo_per_meeting": 0.0
+    },
+    "on": {
+      "runs": 200,
+      "failure_rate": 0.21,
+      "28nm": 2011.0,
+      "7nm": 2018.0,
+      "mean_support": 56.12,
+      "rival_gigo_per_meeting": 0.0
+    },
+    "failure_delta_pp": -3.0,
+    "support_delta": -1.27
+  },
+  "smic": {
+    "off": {
+      "runs": 200,
+      "failure_rate": 0.315,
+      "28nm": 2013.0,
+      "7nm": 2021,
+      "mean_support": 52.43,
+      "rival_gigo_per_meeting": 0.0
+    },
+    "on": {
+      "runs": 200,
+      "failure_rate": 0.265,
+      "28nm": 2013.0,
+      "7nm": 2021,
+      "mean_support": 51.78,
+      "rival_gigo_per_meeting": 0.0
+    },
+    "failure_delta_pp": -5.0,
+    "support_delta": -0.65
+  },
+  "intel_foundry": {
+    "off": {
+      "runs": 200,
+      "failure_rate": 0.0,
+      "28nm": null,
+      "7nm": null,
+      "mean_support": 61.96,
+      "rival_gigo_per_meeting": 0.0
+    },
+    "on": {
+      "runs": 200,
+      "failure_rate": 0.0,
+      "28nm": null,
+      "7nm": null,
+      "mean_support": 60.46,
+      "rival_gigo_per_meeting": 0.0
+    },
+    "failure_delta_pp": 0.0,
+    "support_delta": -1.5
+  },
+  "startup": {
+    "off": {
+      "runs": 200,
+      "failure_rate": 0.74,
+      "28nm": 2014,
+      "7nm": 2020.0,
+      "mean_support": 55.79,
+      "rival_gigo_per_meeting": 0.0
+    },
+    "on": {
+      "runs": 200,
+      "failure_rate": 0.8,
+      "28nm": 2014.5,
+      "7nm": 2020.0,
+      "mean_support": 54.05,
+      "rival_gigo_per_meeting": 0.0
+    },
+    "failure_delta_pp": 6.0,
+    "support_delta": -1.74
+  },
+  "spam_bot_on": 1.0,
+  "verdict": "PASS"
+}

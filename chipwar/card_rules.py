@@ -39,7 +39,7 @@ def relation(mine: Optional[str], theirs: Optional[str]) -> str:
 def last_opposing_stance(plays: List[dict], side: str, cards: Dict[str, dict]) -> Optional[str]:
     """Stance of the most recent card played by the other side (None before it plays)."""
     for p in reversed(plays):
-        if p["side"] != side and not cards[p["card"]].get("special_kind"):   # utility cards never set the wheel
+        if p["side"] != side and not p.get("void") and not cards[p["card"]].get("special_kind"):   # utility / voided cards never set the wheel
             return cards[p["card"]].get("stance")
     return None
 
@@ -68,14 +68,18 @@ def _specials_data(eng) -> dict:
     if d is None:
         from .engine import load_json
         raw = load_json("card_specials.json")
-        d = {"cards": {c["id"]: c for c in raw["cards"]}, "globals": {g["id"]: g for g in raw["globals"]}}
+        d = {"cards": {c["id"]: c for c in raw["cards"]}, "globals": {g["id"]: g for g in raw["globals"]},
+             "gigo": {c["id"]: c for c in raw.get("gigo_cards", [])}}
         eng._card_specials = d
     return d
 
 
 def specials(eng) -> Dict[str, dict]:
     """Special player cards (exempt / trap); empty unless card_rules is enabled."""
-    return dict(_specials_data(eng)["cards"]) if enabled(eng) else {}
+    if not enabled(eng):
+        return {}
+    from . import gigo
+    return {**_specials_data(eng)["cards"], **gigo.cards(eng)}      # C5 GIGO cards only when gigo is on too
 
 
 def draw_global(eng) -> Optional[str]:
@@ -119,6 +123,9 @@ def special_limit_reason(eng, card: dict, member: dict, used_ids: List[str], all
     kind = card.get("special_kind")
     if not kind:
         return None
+    if kind in ("gigo", "lock", "curse"):
+        from . import gigo
+        return gigo.limit_reason(eng, card, used_ids, all_cards)
     c = cfg(eng)
     if kind == "exempt" and special_used(used_ids, all_cards, "exempt") >= int(c["max_exempt_per_meeting"]):
         return "exempt"
@@ -167,8 +174,18 @@ def public_view(eng, member: dict, gid: Optional[str]) -> dict:
             "rival_trap_sprung": member.get("rival_trap_sprung"),
             "blocked": [b["stance"] for b in member.get("blocked", [])],
             "telegraph": member.get("telegraph") if rival_level(eng) >= 2 else None,
+            **_gigo_view(eng, member),
             "global": ({"id": g["id"], "name": g["name_en"] if eng.lang == "en" else g["name_zh"],
                         "desc": g["desc_en"] if eng.lang == "en" else g["desc_zh"]} if g else None)}
+
+
+def _gigo_view(eng, member: dict) -> dict:
+    from . import gigo
+    if not gigo.enabled(eng):
+        return {}
+    fin = eng.finance_negotiation
+    state = fin if fin and member in fin.get("members", []) else eng.pending_meeting
+    return {"gigo": gigo.public(eng, state, member)}
 
 
 # ================================================================== C3: the rival uses specials, hard-mode telegraph
@@ -217,7 +234,7 @@ def rival_exempt_after_round(eng, member: dict, plays: List[dict], all_cards: Di
     counts = {s: 0 for s in STANCES}
     for p in plays:
         c = all_cards.get(p["card"], {})
-        if p["side"] == "player" and p["round"] == rnd and not c.get("special_kind") and c.get("stance") in counts:
+        if p["side"] == "player" and p["round"] == rnd and not p.get("void") and not c.get("special_kind") and c.get("stance") in counts:
             counts[c["stance"]] += 1
     best = sorted(STANCES, key=lambda s: (-counts[s], s))[0]
     if counts[best] == 0:

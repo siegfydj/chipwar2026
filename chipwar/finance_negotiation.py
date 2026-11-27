@@ -290,7 +290,8 @@ def _static_ok(card: dict, kind: str) -> bool:
 
 def _refill(eng):
     n = eng.finance_negotiation
-    while len(n["hand"]) < cfg(eng)["hand_size"] and n["deck"]:
+    from . import gigo
+    while gigo.hand_count(n) < cfg(eng)["hand_size"] and n["deck"]:
         n["hand"].append(n["deck"].pop(0))
 
 
@@ -301,7 +302,9 @@ def start(eng, kind: str, amount: float) -> dict:
     c = cfg(eng)
     members = _members(eng, amount, kind)
     baseline = overall_support(members)
-    deck = sorted(cid for cid, card in cards(eng).items() if card["side"] == "player" and _static_ok(card, kind))
+    from . import gigo
+    deck = sorted(cid for cid, card in cards(eng).items() if card["side"] == "player" and _static_ok(card, kind)
+                  and gigo.in_deck(card))
     eng.rng.shuffle(deck)
     from . import card_rules as cr
     eng.finance_negotiation = {
@@ -310,6 +313,7 @@ def start(eng, kind: str, amount: float) -> dict:
         "ap": c["ap_per_round"], "hand": [], "deck": deck, "used": [], "baseline": baseline,
         "card_cost": 0.0, "bonus_ap": 0, "log": [], "global": cr.draw_global(eng)}
     set_attempt(eng, kind)
+    gigo.start(eng, eng.finance_negotiation, "finance")     # C5: rival GIGO count and inherited curses (no rng)
     _refill(eng)
     _open_member(eng, members[0])
     eng.log(f"開啟{LABEL_ZH[kind]}談判：" + (f"{amount:.0%} 新股" if kind in EQUITY else f"{amount:.0f} 億") + f"，對手 {len(members)} 位委員")
@@ -330,7 +334,9 @@ def _peek_rival_first(eng, member: dict) -> Optional[dict]:
     """The card the banker would lead with next (read-only twin of rival_play's greedy choice)."""
     from . import card_rules as cr
     n = eng.finance_negotiation
-    left = _by_difficulty(eng, "rival_ap_per_round") + cr.rival_ap_bonus(eng, n.get("global"))
+    from . import gigo
+    left = max(0, _by_difficulty(eng, "rival_ap_per_round") + cr.rival_ap_bonus(eng, n.get("global"))
+               + gigo.rival_ap_delta(member, n["round"]))
     pool = cards(eng)
     deck = sorted(cid for cid, c in pool.items() if c["side"] == "rival" and _static_ok(c, n["kind"]))
     cand = [pool[cid] for cid in deck if cid not in member["rival_used"] and pool[cid]["ap"] <= left]
@@ -366,6 +372,8 @@ def play_card(eng, card_id: str) -> dict:
     n = eng.finance_negotiation
     card = cards(eng)[card_id]
     member = n["members"][n["current"]]
+    from . import gigo
+    gigo.snapshot(eng, member, n["round"])                  # C5: round-start scores, for a later void
     cost = _card_cost(eng, card)
     n["card_cost"] = round(n["card_cost"] + cost, 4)
     n["ap"] -= card["ap"]
@@ -384,6 +392,8 @@ def play_card(eng, card_id: str) -> dict:
         n["ap"] = max(0, n["ap"] - int(cr.cfg(eng)["trap_rival_ap_penalty"]))
     if card.get("special_kind"):
         cr.apply_special(eng, member, card, n["round"])
+        if card["special_kind"] in gigo.KINDS:
+            gigo.player_special(eng, n, member, card, n["round"], cfg(eng)["rounds"], "finance")
     member["support"] = member_support(eng, member)
     return view(eng)
 
@@ -398,7 +408,9 @@ def rival_play(eng, member: dict) -> List[str]:
     """The skeptical banker answers: greedy on weighted damage per AP, each card once per member."""
     from . import card_rules as cr
     n = eng.finance_negotiation
-    left = _by_difficulty(eng, "rival_ap_per_round") + cr.rival_ap_bonus(eng, n.get("global"))
+    from . import gigo
+    left = max(0, _by_difficulty(eng, "rival_ap_per_round") + cr.rival_ap_bonus(eng, n.get("global"))
+               + gigo.rival_ap_delta(member, n["round"]))
     deck = sorted(cid for cid, c in cards(eng).items() if c["side"] == "rival" and _static_ok(c, n["kind"]))
     played = []
     while True:
@@ -428,39 +440,53 @@ def end_round(eng) -> Optional[dict]:
     c = cfg(eng)
     n = eng.finance_negotiation
     member = n["members"][n["current"]]
-    rival_play(eng, member)
+    from . import gigo
+    if not gigo.before_rival(eng, n, member, n["round"]):    # C5: a GIGO ends the round without the banker
+        rival_play(eng, member)
     from . import card_rules as cr
     cr.end_round_cleanup(member)
     member["blocked"] = [b for b in member.get("blocked", []) if b["round"] > n["round"]]
     if n["round"] < c["rounds"]:
         cr.rival_exempt_after_round(eng, member, member["plays"], cards(eng), n["round"])   # blocks next round
         n["round"] += 1
-        n["ap"] = c["ap_per_round"] + n["bonus_ap"]
+        n["ap"] = gigo.round_ap(eng, c["ap_per_round"] + n["bonus_ap"], n)
         n["bonus_ap"] = 0
         if cr.enabled(eng):
             cr.telegraph_stance(eng, member, _peek_rival_first(eng, member))
+        if gigo.skip_round(member, n["round"]):         # level 2/3 GIGO swallows this round too
+            return end_round(eng)
         return None
     member["done"] = True
     nxt = next((i for i, m in enumerate(n["members"]) if not m["done"]), None)
     if nxt is None:
         return conclude(eng)
-    n["current"], n["round"], n["ap"], n["bonus_ap"] = nxt, 1, c["ap_per_round"], 0
+    n["current"], n["round"], n["ap"], n["bonus_ap"] = nxt, 1, gigo.round_ap(eng, c["ap_per_round"], n), 0
     _refill(eng)
     _open_member(eng, n["members"][nxt])
     return None
+
+
+def _probe(eng, member: dict, card: dict) -> float:
+    """Support after this card (read-only; ignores a hidden trap, which staff cannot see)."""
+    import copy
+    m = copy.deepcopy(member)
+    _apply(eng, m, card)
+    return member_support(eng, m)
 
 
 def auto_play(eng) -> List[str]:
     """Greedy play of the current round (staff / 'play it for me'): best weighted value per AP."""
     n = eng.finance_negotiation
     member = n["members"][n["current"]]
-    played = []
+    from . import gigo
+    played = gigo.auto_discard(eng, n, lambda cid: play_card(eng, cid))    # C5: drop curses first
     while True:
         cand = []
         for cid in n["hand"]:
             card = cards(eng)[cid]
             from .action_checks import checks
-            if all(i["ok"] for i in checks(eng, "fin_card", {"card_id": cid})) and card_value(eng, member, card) > 0:
+            if all(i["ok"] for i in checks(eng, "fin_card", {"card_id": cid})) and card_value(eng, member, card) > 0 \
+                    and (not gigo.enabled(eng) or gigo.staff_ok(eng, n, member, n["round"], _probe(eng, member, card))):
                 cand.append(card)
         if not cand:
             return played

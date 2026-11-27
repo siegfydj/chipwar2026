@@ -68,6 +68,7 @@ def to_dict(eng: SemiconductorEngine) -> dict:
         "world": eng.world.to_dict(),             # R-030; saves before v9 lack it and load as offset "none"
         "rivals": {r.id: {k: getattr(r, k) for k in RIVAL_STATE} for r in eng.rivals},
         "rng": _rng_to_json(eng.rng.getstate()),
+        **({"gigo": copy.deepcopy(eng.gigo)} if eng.gigo else {}),   # T21 C5; absent unless GIGO was used
     }
 
 
@@ -130,6 +131,7 @@ def from_dict(d: dict) -> SemiconductorEngine:
     eng.allocations = copy.deepcopy(d.get("allocations") or {})
     eng.meeting_log = copy.deepcopy(d.get("meeting_log") or [])
     eng.finance_negotiation = copy.deepcopy(d.get("finance_negotiation"))
+    eng.gigo = copy.deepcopy(d.get("gigo")) if isinstance(d.get("gigo"), dict) else None
     eng.fin_attempt_t = d.get("fin_attempt_t", -1)
     eng.fin_cooldown_until = d.get("fin_cooldown_until", -1)
     eng.fin_kind_state = copy.deepcopy(d.get("fin_kind_state") or {})

@@ -133,6 +133,45 @@ def _lint_card_specials(data_dir: Path) -> list:
             out.append(f"{gid}: rival_ap_delta must be an integer within ±2")
     if len(gseen) < 4:
         out.append("need at least four global conditions")
+    out.extend(_lint_gigo_cards(doc, seen))
+    return out
+
+
+def _lint_gigo_cards(doc: dict, seen: set) -> list:
+    """T21 C5 GIGO family (docs/design/GIGO_CARD.md): two level-1, one level-2, one level-3, a lock, two curses."""
+    out = []
+    from .gigo import CURSE_IDS, GIGO_IDS
+    ids = set()
+    for c in doc.get("gigo_cards", []):
+        cid = c.get("id", "?")
+        if cid in seen or cid in ids:
+            out.append(f"{cid}: duplicate id")
+        ids.add(cid)
+        kind = c.get("special_kind")
+        if kind not in ("gigo", "lock", "curse"):
+            out.append(f"{cid}: special_kind must be gigo, lock or curse")
+        if c.get("stance") is not None:
+            out.append(f"{cid}: GIGO-family cards have no stance")
+        if c.get("side") != "player" or c.get("effects"):
+            out.append(f"{cid}: GIGO-family cards are player cards without direct effects")
+        if kind == "gigo" and c.get("gigo_level") not in (1, 2, 3):
+            out.append(f"{cid}: gigo_level must be 1..3")
+        if kind == "gigo" and c.get("ap") != c.get("gigo_level"):
+            out.append(f"{cid}: a GIGO card costs AP equal to its level")
+        if kind in ("lock", "curse") and c.get("ap") != 1:
+            out.append(f"{cid}: lock and curse cost 1 AP")
+        if (kind in ("curse", "gigo")) != bool(c.get("no_deck")):
+            out.append(f"{cid}: exactly the curse and GIGO cards are no_deck")
+        for key in ("name_zh", "name_en", "real_basis_zh", "flavor_zh", "flavor_en"):
+            if not str(c.get(key, "")).strip():
+                out.append(f"{cid}: missing {key}")
+    if doc.get("gigo_cards"):
+        levels = sorted(c.get("gigo_level") for c in doc["gigo_cards"] if c.get("special_kind") == "gigo")
+        if levels != [1, 2, 3]:
+            out.append("GIGO cards must be one each of level 1, 2 and 3")
+        for cid in list(CURSE_IDS) + list(GIGO_IDS) + ["sp_gigo_lock"]:
+            if cid not in ids:
+                out.append(f"missing GIGO-family card {cid}")
     return out
 
 
@@ -161,4 +200,30 @@ def _lint_card_rules(s: dict) -> list:
             out.append("card_rules.rival_specials must map easy/normal/hard to 0, 1 or 2")
     except (KeyError, TypeError, ValueError, AttributeError) as e:
         out.append(f"card_rules special config invalid: {e!r}")
+    if "gigo" in s:
+        out.extend(_lint_gigo_cfg(s["gigo"]))
+    return out
+
+
+def _lint_gigo_cfg(g: dict) -> list:
+    out = []
+    try:
+        if int(g["player_max_per_meeting"]) not in (0, 1, 2):
+            out.append("card_rules.gigo.player_max_per_meeting must be 0..2")
+        if not (0 <= float(g["lv2_trust_loss"]) <= 5 and 0 <= float(g["lv3_trust_loss"]) <= 5):
+            out.append("card_rules.gigo trust losses must be 0..5")
+        cu = g["curses"]
+        if not (0 <= int(cu["max_per_meeting"]) <= 2 and 0 <= int(cu["ap_penalty"]) <= 2):
+            out.append("card_rules.gigo.curses: max_per_meeting 0..2, ap_penalty 0..2")
+        r = g["rival"]
+        if any(int(r.get(k, -1)) not in (0, 1, 2) for k in ("easy", "normal", "hard")):
+            out.append("card_rules.gigo.rival must map easy/normal/hard to 0, 1 or 2")
+        if not 0 < float(r["rival_trigger"]) <= float(r["rival_lv2_trigger"]) <= 50:
+            out.append("card_rules.gigo.rival triggers must satisfy 0 < rival_trigger <= rival_lv2_trigger <= 50")
+        if not (0 <= int(g["lock"]["max_per_meeting"]) <= 2 and 0 <= int(g["lock"]["backfire_rival_ap"]) <= 2):
+            out.append("card_rules.gigo.lock out of range (0..2)")
+        if not 0 <= int(g["ui_timer_cut_seconds"]) <= 20:
+            out.append("card_rules.gigo.ui_timer_cut_seconds must be 0..20")
+    except (KeyError, TypeError, ValueError, AttributeError) as e:
+        out.append(f"card_rules.gigo config invalid: {e!r}")
     return out

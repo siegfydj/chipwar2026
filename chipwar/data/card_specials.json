@@ -243,5 +243,184 @@
    "criterion_mult": {},
    "rival_ap_delta": 0
   }
+ ],
+ "_comment_gigo": "T21 C5 GIGO cards (docs/design/GIGO_CARD.md). Only used when config.card_rules.enabled and card_rules.gigo.enabled. gigo: voids every play of this round for both sides (costs are not refunded) and ends the round; level 2 also skips the next round, level 3 ends this member. lock: this round's plays cannot be voided. The three GIGO cards are never drawn: they sit in the hand from the start (not counting toward hand_size) and leave it once one is played. curse: never drawn normally; injected into the next meeting after an own level 2/3 GIGO (or a tired CEO); costs 1 AP to discard, else -1 AP next round. Names and flavour are placeholders until the G1 copy hand-off returns.",
+ "gigo_cards": [
+  {
+   "id": "sp_gigo_lv1",
+   "name_zh": "垃圾進，垃圾出：冗長簡報",
+   "name_en": "GIGO: Long-winded briefing",
+   "side": "player",
+   "kind": "any",
+   "category": "special",
+   "ap": 1,
+   "special_kind": "gigo",
+   "stance": null,
+   "effects": [],
+   "cost": {
+    "cash": 0,
+    "cash_pct_of_amount": 0,
+    "margin_pct": 0,
+    "reserve_capacity_pct": 0,
+    "penalty_risk": "none"
+   },
+   "requires": {
+    "tech": null,
+    "company_type": "any",
+    "min_relationship": 0
+   },
+   "gigo_level": 1,
+   "real_basis_zh": "四十頁投影片念完，沒有人記得結論。",
+   "flavor_zh": "這回合說的每句話都不算數。",
+   "flavor_en": "Forty slides later, nobody remembers a single conclusion.",
+   "confidence": "low",
+   "no_deck": true
+  },
+  {
+   "id": "sp_gigo_lv2",
+   "name_zh": "垃圾進，垃圾出：無結論會議",
+   "name_en": "GIGO: Meeting with no conclusion",
+   "side": "player",
+   "kind": "any",
+   "category": "special",
+   "ap": 2,
+   "special_kind": "gigo",
+   "stance": null,
+   "effects": [],
+   "cost": {
+    "cash": 0,
+    "cash_pct_of_amount": 0,
+    "margin_pct": 0,
+    "reserve_capacity_pct": 0,
+    "penalty_risk": "none"
+   },
+   "requires": {
+    "tech": null,
+    "company_type": "any",
+    "min_relationship": 0
+   },
+   "gigo_level": 2,
+   "real_basis_zh": "開了兩小時，結論是「下次再約時間討論」。",
+   "flavor_zh": "結論是：下次再開一次會。",
+   "flavor_en": "Conclusion: schedule another meeting.",
+   "confidence": "low",
+   "no_deck": true
+  },
+  {
+   "id": "sp_gigo_lv3",
+   "name_zh": "垃圾進，垃圾出：為開會而開的會",
+   "name_en": "GIGO: A meeting about the meeting",
+   "side": "player",
+   "kind": "any",
+   "category": "special",
+   "ap": 3,
+   "special_kind": "gigo",
+   "stance": null,
+   "effects": [],
+   "cost": {
+    "cash": 0,
+    "cash_pct_of_amount": 0,
+    "margin_pct": 0,
+    "reserve_capacity_pct": 0,
+    "penalty_risk": "none"
+   },
+   "requires": {
+    "tech": null,
+    "company_type": "any",
+    "min_relationship": 0
+   },
+   "gigo_level": 3,
+   "real_basis_zh": "會議的唯一議程是討論會議該怎麼開。",
+   "flavor_zh": "我們先對齊一下對齊的方式。",
+   "flavor_en": "Let's first align on how we align.",
+   "confidence": "low",
+   "no_deck": true
+  },
+  {
+   "id": "sp_gigo_lock",
+   "name_zh": "會議紀錄當場簽核",
+   "name_en": "Minutes signed on the spot",
+   "side": "player",
+   "kind": "any",
+   "category": "special",
+   "ap": 1,
+   "special_kind": "lock",
+   "stance": null,
+   "effects": [],
+   "cost": {
+    "cash": 0,
+    "cash_pct_of_amount": 0,
+    "margin_pct": 0,
+    "reserve_capacity_pct": 0,
+    "penalty_risk": "none"
+   },
+   "requires": {
+    "tech": null,
+    "company_type": "any",
+    "min_relationship": 0
+   },
+   "real_basis_zh": "散會前當場確認會議紀錄並簽名，事後不能翻案。",
+   "flavor_zh": "白紙黑字，誰也賴不掉。",
+   "flavor_en": "Signed before anyone leaves the room. No take-backs.",
+   "confidence": "low"
+  },
+  {
+   "id": "sp_curse_rambling_1",
+   "name_zh": "廢話連篇",
+   "name_en": "Rambling",
+   "side": "player",
+   "kind": "any",
+   "category": "special",
+   "ap": 1,
+   "special_kind": "curse",
+   "stance": null,
+   "effects": [],
+   "cost": {
+    "cash": 0,
+    "cash_pct_of_amount": 0,
+    "margin_pct": 0,
+    "reserve_capacity_pct": 0,
+    "penalty_risk": "none"
+   },
+   "requires": {
+    "tech": null,
+    "company_type": "any",
+    "min_relationship": 0
+   },
+   "no_deck": true,
+   "real_basis_zh": "上一場會議養成的習慣：每件事都要再說明一次。",
+   "flavor_zh": "你又開始說「我補充一點」。",
+   "flavor_en": "You hear yourself say \"just to add one more thing\" again.",
+   "confidence": "low"
+  },
+  {
+   "id": "sp_curse_rambling_2",
+   "name_zh": "廢話連篇",
+   "name_en": "Rambling",
+   "side": "player",
+   "kind": "any",
+   "category": "special",
+   "ap": 1,
+   "special_kind": "curse",
+   "stance": null,
+   "effects": [],
+   "cost": {
+    "cash": 0,
+    "cash_pct_of_amount": 0,
+    "margin_pct": 0,
+    "reserve_capacity_pct": 0,
+    "penalty_risk": "none"
+   },
+   "requires": {
+    "tech": null,
+    "company_type": "any",
+    "min_relationship": 0
+   },
+   "no_deck": true,
+   "real_basis_zh": "上一場會議養成的習慣：每件事都要再說明一次。",
+   "flavor_zh": "你又開始說「我補充一點」。",
+   "flavor_en": "You hear yourself say \"just to add one more thing\" again.",
+   "confidence": "low"
+  }
  ]
 }

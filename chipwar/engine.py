@@ -157,6 +157,7 @@ class SemiconductorEngine:
                 round(self.wafer_price(node), 2), 4))
         finance.update_valuation(self)
         self.execs: Optional[dict] = None         # T10 executives (executives.py); None when disabled
+        self.gigo: Optional[dict] = None          # T21 C5 curses owed to the next meeting (gigo.py); None until used
         ex.init_state(self)
         self.fx: Optional[dict] = None            # PR-010 multi-currency ledger (fx_engine.py); None when disabled
         fxe.init_state(self, seed)
