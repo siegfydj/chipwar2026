@@ -1,0 +1,11 @@
+variant,company,offset,policy,seed,outcome,end,year,node,mcap,cash,first_profit,0.18um,28nm,7nm
+base,intel_foundry,mid,competent,1,term,任期結束。最終市值 420604 億,2030 Q4,2nm,420603.97,55426.68,2021,,,
+base,intel_foundry,mid,competent,2,term,任期結束。最終市值 396462 億,2030 Q4,2nm,396462.22,49421.59,2021,,,
+base,intel_foundry,mid,competent,3,term,任期結束。最終市值 349503 億,2030 Q4,2nm,349502.77,33998.23,2021,,,
+base,intel_foundry,mid,competent,4,term,任期結束。最終市值 370228 億,2030 Q4,2nm,370227.67,54989.8,2021,,,
+base,intel_foundry,mid,competent,5,term,任期結束。最終市值 388514 億,2030 Q4,2nm,388513.84,50059.54,2021,,,
+base,intel_foundry,mid,spam,1,bankruptcy,公司破產,2023 Q1,5nm,515.51,-3312.63,2021,,,
+base,intel_foundry,mid,spam,2,bankruptcy,公司破產,2023 Q1,5nm,1356.15,-2428.38,2021,,,
+base,intel_foundry,mid,spam,3,bankruptcy,公司破產,2021 Q3,5nm,5460.02,-424.6,,,,
+base,intel_foundry,mid,spam,4,bankruptcy,公司破產,2022 Q3,5nm,314.45,-1217.54,,,,
+base,intel_foundry,mid,spam,5,bankruptcy,公司破產,2022 Q2,5nm,3827.48,-868.23,2021,,,

@@ -1,0 +1,11 @@
+variant,company,offset,policy,seed,outcome,end,year,node,mcap,cash,first_profit,0.18um,28nm,7nm
+base,samsung,mid,competent,1,term,任期結束。最終市值 284701 億,2030 Q4,2nm,284701.07,19700.02,2005,,2012,2020
+base,samsung,mid,competent,2,term,任期結束。最終市值 284969 億,2030 Q4,2nm,284968.84,9069.13,2005,,2012,2022
+base,samsung,mid,competent,3,term,任期結束。最終市值 261961 億,2030 Q4,2nm,261961.08,19349.87,2005,,2012,2021
+base,samsung,mid,competent,4,term,任期結束。最終市值 412816 億,2030 Q4,2nm,412815.69,32970.9,2005,,2011,2020
+base,samsung,mid,competent,5,term,任期結束。最終市值 47543 億,2030 Q4,3nm,47542.72,3233.59,2005,,2011,2022
+base,samsung,mid,spam,1,bankruptcy,公司破產,2006 Q4,65nm,1064.51,-604.67,2005,,,
+base,samsung,mid,spam,2,bankruptcy,公司破產,2006 Q4,65nm,780.21,-839.39,2005,,,
+base,samsung,mid,spam,3,bankruptcy,公司破產,2006 Q3,65nm,1315.41,-673.42,,,,
+base,samsung,mid,spam,4,bankruptcy,公司破產,2006 Q4,65nm,1184.4,-408.46,2005,,,
+base,samsung,mid,spam,5,bankruptcy,公司破產,2006 Q3,65nm,1412.29,-433.33,2005,,,

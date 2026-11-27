@@ -1,0 +1,1601 @@
+variant,company,offset,policy,seed,outcome,end,year,node,mcap,cash,first_profit,0.18um,28nm,7nm
+base,tsmc,none,competent,1,term,任期結束。最終市值 219787 億,2030 Q4,2nm,219786.94,16496.81,1989,2000,2014,2021
+base,tsmc,none,competent,2,term,任期結束。最終市值 589380 億,2030 Q4,2nm,589380.46,116720.03,1989,2000,2012,2018
+base,tsmc,none,competent,3,term,任期結束。最終市值 626308 億,2030 Q4,2nm,626307.61,129303.39,1989,2000,2011,2017
+base,tsmc,none,competent,4,term,任期結束。最終市值 567955 億,2030 Q4,2nm,567955.37,132353.22,1990,2000,2011,2017
+base,tsmc,none,competent,5,term,任期結束。最終市值 533603 億,2030 Q4,2nm,533602.51,77339.71,1990,2000,2012,2019
+base,tsmc,none,competent,6,term,任期結束。最終市值 622993 億,2030 Q4,2nm,622993.46,117197.13,1989,2000,2011,2017
+base,tsmc,none,competent,7,term,任期結束。最終市值 693220 億,2030 Q4,2nm,693220.49,154201.29,1990,2000,2011,2017
+base,tsmc,none,competent,8,term,任期結束。最終市值 790673 億,2030 Q4,2nm,790672.96,166424.55,1990,2000,2010,2017
+base,tsmc,none,competent,9,term,任期結束。最終市值 643772 億,2030 Q4,2nm,643772.02,114867.55,1989,2000,2011,2018
+base,tsmc,none,competent,10,term,任期結束。最終市值 701512 億,2030 Q4,2nm,701512.13,158029.63,1990,2000,2011,2017
+base,tsmc,none,competent,11,term,任期結束。最終市值 694797 億,2030 Q4,2nm,694796.83,143644.03,1990,2000,2010,2016
+base,tsmc,none,competent,12,term,任期結束。最終市值 517072 億,2030 Q4,2nm,517071.59,63582.82,1989,2000,2013,2020
+base,tsmc,none,competent,13,term,任期結束。最終市值 269468 億,2030 Q4,2nm,269467.55,18790.66,1989,2000,2014,2022
+base,tsmc,none,competent,14,term,任期結束。最終市值 637691 億,2030 Q4,2nm,637690.97,149269.08,1990,2000,2011,2017
+base,tsmc,none,competent,15,term,任期結束。最終市值 429919 億,2030 Q4,2nm,429918.67,39751.01,1989,2000,2012,2020
+base,tsmc,none,competent,16,term,任期結束。最終市值 591606 億,2030 Q4,2nm,591605.7,98247.71,1989,2000,2012,2018
+base,tsmc,none,competent,17,term,任期結束。最終市值 25845 億,2030 Q4,7nm,25845.16,1317.17,1989,2001,2015,2027
+base,tsmc,none,competent,18,term,任期結束。最終市值 459944 億,2030 Q4,2nm,459944.47,48110.4,1990,2000,2013,2020
+base,tsmc,none,competent,19,term,任期結束。最終市值 611063 億,2030 Q4,2nm,611062.69,101826.04,1990,2000,2012,2018
+base,tsmc,none,competent,20,term,任期結束。最終市值 657035 億,2030 Q4,2nm,657035.2,114627.52,1990,2000,2012,2018
+base,tsmc,none,competent,21,term,任期結束。最終市值 665219 億,2030 Q4,2nm,665218.58,118088.14,1990,1999,2011,2017
+base,tsmc,none,competent,22,term,任期結束。最終市值 636527 億,2030 Q4,2nm,636527.07,106056.29,1989,2000,2012,2018
+base,tsmc,none,competent,23,bankruptcy,公司破產,2016 Q4,90nm,0.0,-89.68,1989,2001,,
+base,tsmc,none,competent,24,bankruptcy,公司破產,2023 Q1,16nm,969.73,-638.0,1989,2001,2017,
+base,tsmc,none,competent,25,term,任期結束。最終市值 569363 億,2030 Q4,2nm,569362.89,76584.47,1989,2000,2013,2019
+base,tsmc,none,competent,26,term,任期結束。最終市值 660771 億,2030 Q4,2nm,660771.5,122088.82,1990,2000,2011,2017
+base,tsmc,none,competent,27,term,任期結束。最終市值 597064 億,2030 Q4,2nm,597064.17,98578.01,1989,2000,2012,2018
+base,tsmc,none,competent,28,term,任期結束。最終市值 700422 億,2030 Q4,2nm,700421.81,146716.92,1990,2000,2010,2017
+base,tsmc,none,competent,29,term,任期結束。最終市值 522697 億,2030 Q4,2nm,522697.06,123961.72,1990,2000,2012,2018
+base,tsmc,none,competent,30,term,任期結束。最終市值 479272 億,2030 Q4,2nm,479271.87,64551.8,1989,2000,2012,2019
+base,tsmc,none,competent,31,term,任期結束。最終市值 512543 億,2030 Q4,2nm,512543.49,121994.7,1989,2000,2011,2017
+base,tsmc,none,competent,32,term,任期結束。最終市值 278867 億,2030 Q4,2nm,278866.57,16739.02,1989,2000,2013,2021
+base,tsmc,none,competent,33,term,任期結束。最終市值 674369 億,2030 Q4,2nm,674368.52,134077.15,1990,2000,2010,2017
+base,tsmc,none,competent,34,term,任期結束。最終市值 522772 億,2030 Q4,2nm,522772.17,80072.33,1989,2000,2013,2019
+base,tsmc,none,competent,35,term,任期結束。最終市值 623843 億,2030 Q4,2nm,623843.19,151758.41,1990,2000,2011,2017
+base,tsmc,none,competent,36,term,任期結束。最終市值 198274 億,2030 Q4,2nm,198274.23,12057.29,1989,2000,2014,2022
+base,tsmc,none,competent,37,bankruptcy,公司破產,2009 Q4,0.18um,41.13,-190.52,1990,2004,,
+base,tsmc,none,competent,38,term,任期結束。最終市值 619064 億,2030 Q4,2nm,619063.84,142089.96,1989,2000,2011,2017
+base,tsmc,none,competent,39,term,任期結束。最終市值 603583 億,2030 Q4,2nm,603583.21,116651.45,1990,2000,2012,2018
+base,tsmc,none,competent,40,term,任期結束。最終市值 654932 億,2030 Q4,2nm,654931.96,116655.87,1989,2000,2012,2018
+base,tsmc,none,competent,41,term,任期結束。最終市值 598038 億,2030 Q4,2nm,598037.62,124861.16,1990,2000,2011,2017
+base,tsmc,none,competent,42,term,任期結束。最終市值 498911 億,2030 Q4,2nm,498910.73,147567.73,1989,2000,2011,2017
+base,tsmc,none,competent,43,term,任期結束。最終市值 608683 億,2030 Q4,2nm,608682.95,122278.16,1989,2000,2011,2018
+base,tsmc,none,competent,44,term,任期結束。最終市值 570614 億,2030 Q4,2nm,570614.23,120008.09,1990,2000,2011,2017
+base,tsmc,none,competent,45,term,任期結束。最終市值 542040 億,2030 Q4,2nm,542040.26,84783.1,1989,2000,2013,2019
+base,tsmc,none,competent,46,term,任期結束。最終市值 600309 億,2030 Q4,2nm,600308.98,108884.46,1989,2000,2011,2018
+base,tsmc,none,competent,47,bankruptcy,公司破產,2014 Q3,40nm,1244.82,-254.0,1989,2001,,
+base,tsmc,none,competent,48,term,任期結束。最終市值 648337 億,2030 Q4,2nm,648337.06,135671.71,1990,2000,2011,2017
+base,tsmc,none,competent,49,term,任期結束。最終市值 575609 億,2030 Q4,2nm,575608.88,127638.58,1989,2000,2012,2017
+base,tsmc,none,competent,50,term,任期結束。最終市值 769622 億,2030 Q4,2nm,769621.62,145652.42,1989,2000,2011,2017
+base,tsmc,none,competent,51,term,任期結束。最終市值 480850 億,2030 Q4,2nm,480849.97,137901.24,1990,2000,2010,2016
+base,tsmc,none,competent,52,term,任期結束。最終市值 542912 億,2030 Q4,2nm,542911.8,142440.3,1990,2000,2011,2017
+base,tsmc,none,competent,53,term,任期結束。最終市值 621530 億,2030 Q4,2nm,621530.05,132457.57,1990,2000,2011,2018
+base,tsmc,none,competent,54,term,任期結束。最終市值 513495 億,2030 Q4,2nm,513494.84,80525.91,1990,2000,2012,2018
+base,tsmc,none,competent,55,term,任期結束。最終市值 657659 億,2030 Q4,2nm,657659.45,120891.07,1989,2000,2011,2018
+base,tsmc,none,competent,56,term,任期結束。最終市值 572320 億,2030 Q4,2nm,572320.46,136580.07,1990,2000,2010,2016
+base,tsmc,none,competent,57,term,任期結束。最終市值 635278 億,2030 Q4,2nm,635278.5,133165.28,1990,2000,2011,2017
+base,tsmc,none,competent,58,term,任期結束。最終市值 629262 億,2030 Q4,2nm,629262.1,129914.25,1990,2000,2011,2017
+base,tsmc,none,competent,59,bankruptcy,公司破產,2002 Q2,0.35um,255.91,-92.18,1989,,,
+base,tsmc,none,competent,60,term,任期結束。最終市值 624651 億,2030 Q4,2nm,624650.65,109743.46,1990,2000,2012,2018
+base,tsmc,none,competent,61,term,任期結束。最終市值 645646 億,2030 Q4,2nm,645646.36,132874.84,1990,2000,2011,2017
+base,tsmc,none,competent,62,term,任期結束。最終市值 468760 億,2030 Q4,2nm,468760.19,68896.76,1990,2000,2012,2019
+base,tsmc,none,competent,63,term,任期結束。最終市值 616431 億,2030 Q4,2nm,616430.72,125012.99,1990,2000,2011,2017
+base,tsmc,none,competent,64,term,任期結束。最終市值 672226 億,2030 Q4,2nm,672225.86,154647.7,1990,2000,2011,2016
+base,tsmc,none,competent,65,term,任期結束。最終市值 617738 億,2030 Q4,2nm,617737.91,132341.7,1990,2000,2011,2017
+base,tsmc,none,competent,66,term,任期結束。最終市值 621619 億,2030 Q4,2nm,621619.15,115286.94,1989,2000,2012,2018
+base,tsmc,none,competent,67,term,任期結束。最終市值 707096 億,2030 Q4,2nm,707095.68,154809.55,1990,2000,2011,2017
+base,tsmc,none,competent,68,term,任期結束。最終市值 644173 億,2030 Q4,2nm,644172.95,128122.95,1990,2000,2011,2017
+base,tsmc,none,competent,69,term,任期結束。最終市值 628441 億,2030 Q4,2nm,628441.48,164404.53,1989,2000,2010,2016
+base,tsmc,none,competent,70,term,任期結束。最終市值 343176 億,2030 Q4,2nm,343175.6,29784.3,1990,2000,2013,2020
+base,tsmc,none,competent,71,term,任期結束。最終市值 651126 億,2030 Q4,2nm,651126.32,131307.91,1990,2000,2011,2017
+base,tsmc,none,competent,72,term,任期結束。最終市值 684382 億,2030 Q4,2nm,684381.91,144354.54,1989,2000,2011,2017
+base,tsmc,none,competent,73,term,任期結束。最終市值 611827 億,2030 Q4,2nm,611827.34,116705.5,1990,2000,2012,2018
+base,tsmc,none,competent,74,bankruptcy,公司破產,2026 Q2,10nm,1651.29,-1070.63,1990,2001,2015,
+base,tsmc,none,competent,75,term,任期結束。最終市值 518174 億,2030 Q4,2nm,518174.36,129310.91,1989,2000,2011,2017
+base,tsmc,none,competent,76,term,任期結束。最終市值 635247 億,2030 Q4,2nm,635247.31,133614.96,1990,2000,2010,2016
+base,tsmc,none,competent,77,term,任期結束。最終市值 528167 億,2030 Q4,2nm,528167.24,133526.65,1990,2000,2011,2017
+base,tsmc,none,competent,78,term,任期結束。最終市值 591517 億,2030 Q4,2nm,591516.71,113397.05,1990,2000,2011,2017
+base,tsmc,none,competent,79,bankruptcy,公司破產,2011 Q3,0.13um,495.65,-55.22,1989,2003,,
+base,tsmc,none,competent,80,bankruptcy,公司破產,2012 Q2,65nm,1263.21,-162.24,1989,2001,,
+base,tsmc,none,competent,81,term,任期結束。最終市值 563594 億,2030 Q4,2nm,563594.29,97183.59,1989,2000,2011,2018
+base,tsmc,none,competent,82,term,任期結束。最終市值 363791 億,2030 Q4,2nm,363791.3,32223.53,1990,2000,2014,2020
+base,tsmc,none,competent,83,term,任期結束。最終市值 621447 億,2030 Q4,2nm,621447.41,130868.57,1989,2000,2011,2017
+base,tsmc,none,competent,84,term,任期結束。最終市值 680525 億,2030 Q4,2nm,680525.3,152232.38,1989,2000,2010,2017
+base,tsmc,none,competent,85,term,任期結束。最終市值 614473 億,2030 Q4,2nm,614472.54,114633.15,1990,2000,2012,2018
+base,tsmc,none,competent,86,term,任期結束。最終市值 546693 億,2030 Q4,2nm,546692.8,120678.85,1990,2000,2012,2018
+base,tsmc,none,competent,87,term,任期結束。最終市值 659193 億,2030 Q4,2nm,659193.18,100159.5,1990,2000,2011,2018
+base,tsmc,none,competent,88,term,任期結束。最終市值 438153 億,2030 Q4,2nm,438152.68,76514.11,1989,2000,2012,2020
+base,tsmc,none,competent,89,term,任期結束。最終市值 594065 億,2030 Q4,2nm,594065.07,115540.79,1990,2000,2011,2018
+base,tsmc,none,competent,90,term,任期結束。最終市值 643510 億,2030 Q4,2nm,643510.26,126758.46,1989,2000,2011,2017
+base,tsmc,none,competent,91,term,任期結束。最終市值 714201 億,2030 Q4,2nm,714201.39,129137.69,1990,2000,2011,2017
+base,tsmc,none,competent,92,term,任期結束。最終市值 610255 億,2030 Q4,2nm,610255.14,123800.3,1990,2000,2011,2017
+base,tsmc,none,competent,93,term,任期結束。最終市值 56744 億,2030 Q4,3nm,56744.38,1238.91,1990,2000,2014,2024
+base,tsmc,none,competent,94,term,任期結束。最終市值 785870 億,2030 Q4,2nm,785869.62,177647.25,1990,2000,2010,2016
+base,tsmc,none,competent,95,term,任期結束。最終市值 547267 億,2030 Q4,2nm,547266.56,117675.08,1990,2000,2011,2017
+base,tsmc,none,competent,96,delisting,股票下市：股價 0.00 元或市值 0.0 億連續 4 季低於門檻。,2018 Q4,40nm,0.0,-153.47,1989,2001,,
+base,tsmc,none,competent,97,term,任期結束。最終市值 639321 億,2030 Q4,2nm,639321.13,131532.13,1990,2000,2011,2017
+base,tsmc,none,competent,98,term,任期結束。最終市值 610634 億,2030 Q4,2nm,610634.26,128973.86,1989,2000,2011,2017
+base,tsmc,none,competent,99,term,任期結束。最終市值 450806 億,2030 Q4,2nm,450805.62,59039.54,1990,2000,2013,2019
+base,tsmc,none,competent,100,term,任期結束。最終市值 635619 億,2030 Q4,2nm,635618.98,130188.79,1990,2000,2011,2017
+base,tsmc,none,competent,101,term,任期結束。最終市值 600900 億,2030 Q4,2nm,600900.35,80534.39,1989,2000,2013,2019
+base,tsmc,none,competent,102,term,任期結束。最終市值 427688 億,2030 Q4,2nm,427688.3,57679.87,1989,2000,2014,2019
+base,tsmc,none,competent,103,term,任期結束。最終市值 619005 億,2030 Q4,2nm,619004.98,112418.87,1989,2000,2011,2017
+base,tsmc,none,competent,104,term,任期結束。最終市值 661686 億,2030 Q4,2nm,661685.91,128144.75,1990,2000,2011,2017
+base,tsmc,none,competent,105,term,任期結束。最終市值 603483 億,2030 Q4,2nm,603482.9,133737.16,1990,2000,2011,2017
+base,tsmc,none,competent,106,term,任期結束。最終市值 572274 億,2030 Q4,2nm,572273.69,121077.53,1990,2000,2011,2017
+base,tsmc,none,competent,107,term,任期結束。最終市值 652301 億,2030 Q4,2nm,652300.63,121225.77,1989,2000,2011,2018
+base,tsmc,none,competent,108,term,任期結束。最終市值 575655 億,2030 Q4,2nm,575654.59,116428.1,1989,2000,2012,2018
+base,tsmc,none,competent,109,term,任期結束。最終市值 717679 億,2030 Q4,2nm,717678.62,133256.08,1989,2000,2011,2017
+base,tsmc,none,competent,110,term,任期結束。最終市值 638637 億,2030 Q4,2nm,638637.13,133984.19,1990,2000,2011,2017
+base,tsmc,none,competent,111,term,任期結束。最終市值 567023 億,2030 Q4,2nm,567023.23,124378.56,1990,2000,2011,2018
+base,tsmc,none,competent,112,term,任期結束。最終市值 637913 億,2030 Q4,2nm,637913.28,162816.19,1990,2000,2010,2016
+base,tsmc,none,competent,113,term,任期結束。最終市值 610170 億,2030 Q4,2nm,610169.97,119561.57,1990,2000,2012,2018
+base,tsmc,none,competent,114,term,任期結束。最終市值 641885 億,2030 Q4,2nm,641885.49,130499.75,1990,2000,2011,2018
+base,tsmc,none,competent,115,term,任期結束。最終市值 635508 億,2030 Q4,2nm,635508.47,121774.84,1990,2000,2011,2018
+base,tsmc,none,competent,116,term,任期結束。最終市值 595649 億,2030 Q4,2nm,595649.37,126205.95,1990,2000,2011,2017
+base,tsmc,none,competent,117,bankruptcy,公司破產,2014 Q1,65nm,1090.1,-164.46,1989,2001,,
+base,tsmc,none,competent,118,term,任期結束。最終市值 666401 億,2030 Q4,2nm,666401.32,130639.17,1990,2000,2011,2017
+base,tsmc,none,competent,119,term,任期結束。最終市值 719047 億,2030 Q4,2nm,719047.45,171507.98,1990,2000,2010,2016
+base,tsmc,none,competent,120,term,任期結束。最終市值 628256 億,2030 Q4,2nm,628256.22,121337.47,1989,2000,2011,2017
+base,tsmc,none,competent,121,term,任期結束。最終市值 369857 億,2030 Q4,2nm,369856.63,38086.32,1989,2000,2014,2020
+base,tsmc,none,competent,122,term,任期結束。最終市值 0 億,2030 Q4,7nm,0.0,676.44,1989,2001,2015,2030
+base,tsmc,none,competent,123,term,任期結束。最終市值 638891 億,2030 Q4,2nm,638891.46,120721.5,1990,2000,2011,2018
+base,tsmc,none,competent,124,term,任期結束。最終市值 609365 億,2030 Q4,2nm,609364.75,128272.48,1990,2000,2011,2017
+base,tsmc,none,competent,125,term,任期結束。最終市值 648633 億,2030 Q4,2nm,648632.55,99907.51,1990,2000,2012,2018
+base,tsmc,none,competent,126,term,任期結束。最終市值 579669 億,2030 Q4,2nm,579668.71,109682.52,1989,2000,2012,2018
+base,tsmc,none,competent,127,term,任期結束。最終市值 611275 億,2030 Q4,2nm,611274.69,115070.85,1989,2000,2012,2018
+base,tsmc,none,competent,128,term,任期結束。最終市值 598456 億,2030 Q4,2nm,598456.35,114377.52,1989,2000,2012,2018
+base,tsmc,none,competent,129,term,任期結束。最終市值 478927 億,2030 Q4,2nm,478926.51,72592.31,1989,2000,2012,2019
+base,tsmc,none,competent,130,bankruptcy,公司破產,2014 Q1,90nm,241.4,-228.64,1989,2001,,
+base,tsmc,none,competent,131,term,任期結束。最終市值 599382 億,2030 Q4,2nm,599381.93,118866.8,1989,2000,2011,2018
+base,tsmc,none,competent,132,term,任期結束。最終市值 639071 億,2030 Q4,2nm,639071.23,128156.6,1990,2000,2010,2017
+base,tsmc,none,competent,133,term,任期結束。最終市值 597087 億,2030 Q4,2nm,597086.89,101690.67,1990,2000,2012,2018
+base,tsmc,none,competent,134,term,任期結束。最終市值 290635 億,2030 Q4,2nm,290634.69,19463.61,1989,2001,2015,2021
+base,tsmc,none,competent,135,term,任期結束。最終市值 600800 億,2030 Q4,2nm,600800.37,111734.9,1989,2000,2011,2017
+base,tsmc,none,competent,136,term,任期結束。最終市值 649797 億,2030 Q4,2nm,649797.35,131567.82,1990,2000,2011,2017
+base,tsmc,none,competent,137,term,任期結束。最終市值 596388 億,2030 Q4,2nm,596387.94,109848.58,1989,2000,2011,2018
+base,tsmc,none,competent,138,term,任期結束。最終市值 485981 億,2030 Q4,2nm,485981.22,84881.91,1989,2000,2013,2019
+base,tsmc,none,competent,139,term,任期結束。最終市值 84433 億,2030 Q4,2nm,84432.68,2611.25,1989,2000,2014,2022
+base,tsmc,none,competent,140,term,任期結束。最終市值 387295 億,2030 Q4,2nm,387294.64,36072.25,1989,2000,2013,2020
+base,tsmc,none,competent,141,term,任期結束。最終市值 594307 億,2030 Q4,2nm,594306.61,80587.9,1989,2000,2013,2019
+base,tsmc,none,competent,142,term,任期結束。最終市值 716892 億,2030 Q4,2nm,716891.74,142756.77,1990,2000,2010,2017
+base,tsmc,none,competent,143,term,任期結束。最終市值 624389 億,2030 Q4,2nm,624388.8,122000.31,1989,2000,2011,2017
+base,tsmc,none,competent,144,bankruptcy,公司破產,2019 Q1,40nm,293.73,-303.63,1989,2000,,
+base,tsmc,none,competent,145,term,任期結束。最終市值 668320 億,2030 Q4,2nm,668319.94,132389.21,1990,2000,2011,2017
+base,tsmc,none,competent,146,term,任期結束。最終市值 548732 億,2030 Q4,2nm,548732.11,113988.29,1989,2000,2012,2018
+base,tsmc,none,competent,147,term,任期結束。最終市值 677008 億,2030 Q4,2nm,677008.41,130879.62,1989,2000,2011,2017
+base,tsmc,none,competent,148,bankruptcy,破產清算：帳面淨值連續 4 季為負（最終淨值 -1186.0 億）。,2023 Q4,10nm,0.0,29.31,1989,2001,2016,
+base,tsmc,none,competent,149,term,任期結束。最終市值 667690 億,2030 Q4,2nm,667689.85,135738.64,1990,2000,2011,2017
+base,tsmc,none,competent,150,term,任期結束。最終市值 570506 億,2030 Q4,2nm,570505.79,128705.71,1989,2000,2012,2018
+base,tsmc,none,competent,151,term,任期結束。最終市值 636529 億,2030 Q4,2nm,636529.15,99231.86,1990,2000,2012,2018
+base,tsmc,none,competent,152,term,任期結束。最終市值 524026 億,2030 Q4,2nm,524025.98,81425.88,1989,2000,2013,2019
+base,tsmc,none,competent,153,bankruptcy,公司破產,2016 Q2,40nm,0.0,-511.68,1989,2001,,
+base,tsmc,none,competent,154,term,任期結束。最終市值 616998 億,2030 Q4,2nm,616997.81,109159.44,1990,2000,2011,2018
+base,tsmc,none,competent,155,term,任期結束。最終市值 666553 億,2030 Q4,2nm,666552.97,132315.97,1990,2000,2011,2017
+base,tsmc,none,competent,156,delisting,股票下市：股價 0.00 元或市值 0.0 億連續 4 季低於門檻。,2017 Q4,28nm,0.0,-24.18,1989,2000,2016,
+base,tsmc,none,competent,157,term,任期結束。最終市值 27340 億,2030 Q4,3nm,27340.44,2647.34,1990,2001,2015,2024
+base,tsmc,none,competent,158,term,任期結束。最終市值 525152 億,2030 Q4,2nm,525151.63,124255.93,1990,2000,2010,2017
+base,tsmc,none,competent,159,term,任期結束。最終市值 615583 億,2030 Q4,2nm,615582.96,104667.82,1989,2000,2012,2018
+base,tsmc,none,competent,160,term,任期結束。最終市值 28992 億,2030 Q4,7nm,28991.67,494.04,1989,2000,2015,2028
+base,tsmc,none,competent,161,term,任期結束。最終市值 164967 億,2030 Q4,2nm,164967.27,11005.75,1989,2001,2014,2022
+base,tsmc,none,competent,162,term,任期結束。最終市值 529591 億,2030 Q4,2nm,529591.19,74744.79,1989,2000,2013,2019
+base,tsmc,none,competent,163,term,任期結束。最終市值 583028 億,2030 Q4,2nm,583027.73,121418.84,1989,2000,2011,2017
+base,tsmc,none,competent,164,term,任期結束。最終市值 623697 億,2030 Q4,2nm,623697.37,133146.31,1990,2000,2011,2017
+base,tsmc,none,competent,165,term,任期結束。最終市值 550620 億,2030 Q4,2nm,550620.19,114414.3,1990,2000,2012,2018
+base,tsmc,none,competent,166,term,任期結束。最終市值 397251 億,2030 Q4,2nm,397250.52,35123.76,1990,2001,2014,2021
+base,tsmc,none,competent,167,term,任期結束。最終市值 269152 億,2030 Q4,2nm,269152.35,18209.79,1990,2001,2014,2021
+base,tsmc,none,competent,168,term,任期結束。最終市值 653938 億,2030 Q4,2nm,653938.4,122016.7,1989,2000,2011,2018
+base,tsmc,none,competent,169,term,任期結束。最終市值 548370 億,2030 Q4,2nm,548369.64,95027.63,1990,2001,2013,2019
+base,tsmc,none,competent,170,term,任期結束。最終市值 209507 億,2030 Q4,2nm,209506.57,14006.41,1990,2001,2014,2021
+base,tsmc,none,competent,171,term,任期結束。最終市值 702745 億,2030 Q4,2nm,702744.91,162838.69,1989,2000,2010,2016
+base,tsmc,none,competent,172,term,任期結束。最終市值 646087 億,2030 Q4,2nm,646086.53,136965.16,1990,2000,2011,2017
+base,tsmc,none,competent,173,term,任期結束。最終市值 538614 億,2030 Q4,2nm,538614.0,98496.9,1989,2000,2012,2018
+base,tsmc,none,competent,174,bankruptcy,公司破產,2017 Q3,40nm,0.0,-71.39,1989,2001,,
+base,tsmc,none,competent,175,term,任期結束。最終市值 658179 億,2030 Q4,2nm,658178.64,122478.99,1989,2000,2010,2017
+base,tsmc,none,competent,176,term,任期結束。最終市值 560490 億,2030 Q4,2nm,560489.77,123809.39,1990,2000,2011,2018
+base,tsmc,none,competent,177,term,任期結束。最終市值 398525 億,2030 Q4,2nm,398525.17,46340.55,1989,2001,2013,2019
+base,tsmc,none,competent,178,term,任期結束。最終市值 603929 億,2030 Q4,2nm,603928.76,99425.55,1989,2000,2012,2018
+base,tsmc,none,competent,179,term,任期結束。最終市值 527872 億,2030 Q4,2nm,527871.64,119225.5,1989,2000,2012,2018
+base,tsmc,none,competent,180,term,任期結束。最終市值 635268 億,2030 Q4,2nm,635268.09,128125.44,1989,2000,2011,2018
+base,tsmc,none,competent,181,term,任期結束。最終市值 528002 億,2030 Q4,2nm,528001.77,121504.96,1990,2000,2012,2018
+base,tsmc,none,competent,182,term,任期結束。最終市值 770288 億,2030 Q4,2nm,770288.48,150912.6,1990,2000,2010,2017
+base,tsmc,none,competent,183,term,任期結束。最終市值 483702 億,2030 Q4,2nm,483702.39,79434.46,1989,2000,2013,2019
+base,tsmc,none,competent,184,term,任期結束。最終市值 664297 億,2030 Q4,2nm,664297.18,155236.81,1990,2000,2011,2017
+base,tsmc,none,competent,185,term,任期結束。最終市值 312026 億,2030 Q4,2nm,312025.98,25324.24,1989,2000,2013,2021
+base,tsmc,none,competent,186,term,任期結束。最終市值 588932 億,2030 Q4,2nm,588932.36,99243.91,1990,2000,2012,2019
+base,tsmc,none,competent,187,term,任期結束。最終市值 609680 億,2030 Q4,2nm,609680.34,87884.43,1989,2000,2013,2019
+base,tsmc,none,competent,188,term,任期結束。最終市值 26389 億,2030 Q4,7nm,26388.57,1266.25,1989,2000,2015,2027
+base,tsmc,none,competent,189,term,任期結束。最終市值 136444 億,2030 Q4,2nm,136443.98,7262.79,1989,2000,2015,2022
+base,tsmc,none,competent,190,term,任期結束。最終市值 575377 億,2030 Q4,2nm,575376.71,124339.68,1990,2000,2011,2017
+base,tsmc,none,competent,191,bankruptcy,公司破產,2014 Q2,90nm,326.86,-302.63,1989,2001,,
+base,tsmc,none,competent,192,term,任期結束。最終市值 714183 億,2030 Q4,2nm,714183.29,141780.67,1989,2000,2011,2017
+base,tsmc,none,competent,193,term,任期結束。最終市值 654658 億,2030 Q4,2nm,654658.28,125548.13,1990,2000,2011,2017
+base,tsmc,none,competent,194,term,任期結束。最終市值 560684 億,2030 Q4,2nm,560684.31,138084.65,1989,2000,2011,2017
+base,tsmc,none,competent,195,term,任期結束。最終市值 393729 億,2030 Q4,2nm,393728.99,36639.74,1989,2000,2013,2020
+base,tsmc,none,competent,196,term,任期結束。最終市值 594227 億,2030 Q4,2nm,594227.16,121768.03,1989,2000,2012,2018
+base,tsmc,none,competent,197,term,任期結束。最終市值 578052 億,2030 Q4,2nm,578051.86,130438.42,1990,2000,2011,2017
+base,tsmc,none,competent,198,term,任期結束。最終市值 641406 億,2030 Q4,2nm,641406.38,130536.0,1989,2000,2011,2017
+base,tsmc,none,competent,199,term,任期結束。最終市值 664333 億,2030 Q4,2nm,664333.32,132697.05,1990,2000,2011,2017
+base,tsmc,none,competent,200,term,任期結束。最終市值 536277 億,2030 Q4,2nm,536277.21,78426.09,1989,2000,2012,2019
+base,tsmc,none,spam,1,bankruptcy,公司破產,1988 Q3,2um,115.21,-19.43,,,,
+base,tsmc,none,spam,2,bankruptcy,公司破產,1988 Q3,2um,115.44,-19.31,,,,
+base,tsmc,none,spam,3,bankruptcy,公司破產,1988 Q3,2um,116.12,-18.65,,,,
+base,tsmc,none,spam,4,bankruptcy,公司破產,1988 Q3,2um,114.98,-19.64,,,,
+base,tsmc,none,spam,5,bankruptcy,公司破產,1988 Q3,2um,113.71,-20.79,,,,
+base,tsmc,none,spam,6,bankruptcy,公司破產,1988 Q3,2um,113.99,-20.59,,,,
+base,tsmc,none,spam,7,bankruptcy,公司破產,1988 Q3,2um,116.24,-18.42,,,,
+base,tsmc,none,spam,8,bankruptcy,公司破產,1988 Q3,2um,115.23,-19.58,,,,
+base,tsmc,none,spam,9,bankruptcy,公司破產,1988 Q3,2um,113.49,-21.35,,,,
+base,tsmc,none,spam,10,bankruptcy,公司破產,1988 Q3,2um,116.93,-17.64,,,,
+base,tsmc,none,spam,11,bankruptcy,公司破產,1988 Q3,2um,116.97,-17.57,,,,
+base,tsmc,none,spam,12,bankruptcy,公司破產,1988 Q3,2um,115.45,-19.18,,,,
+base,tsmc,none,spam,13,bankruptcy,公司破產,1988 Q3,2um,114.09,-20.48,,,,
+base,tsmc,none,spam,14,bankruptcy,公司破產,1988 Q3,2um,115.64,-19.0,,,,
+base,tsmc,none,spam,15,bankruptcy,公司破產,1988 Q3,2um,115.72,-18.74,,,,
+base,tsmc,none,spam,16,bankruptcy,公司破產,1988 Q3,2um,116.2,-18.54,,,,
+base,tsmc,none,spam,17,bankruptcy,公司破產,1988 Q3,2um,117.79,-16.69,,,,
+base,tsmc,none,spam,18,bankruptcy,公司破產,1988 Q3,2um,116.17,-18.51,,,,
+base,tsmc,none,spam,19,bankruptcy,公司破產,1988 Q3,2um,115.97,-18.61,,,,
+base,tsmc,none,spam,20,bankruptcy,公司破產,1988 Q3,2um,114.59,-19.95,,,,
+base,tsmc,none,spam,21,bankruptcy,公司破產,1988 Q3,2um,114.9,-19.71,,,,
+base,tsmc,none,spam,22,bankruptcy,公司破產,1988 Q3,2um,115.98,-18.75,,,,
+base,tsmc,none,spam,23,bankruptcy,公司破產,1988 Q3,2um,117.94,-16.52,,,,
+base,tsmc,none,spam,24,bankruptcy,公司破產,1988 Q3,2um,117.95,-16.69,,,,
+base,tsmc,none,spam,25,bankruptcy,公司破產,1988 Q3,2um,116.48,-18.12,,,,
+base,tsmc,none,spam,26,bankruptcy,公司破產,1988 Q3,2um,114.38,-20.29,,,,
+base,tsmc,none,spam,27,bankruptcy,公司破產,1988 Q3,2um,115.15,-19.24,,,,
+base,tsmc,none,spam,28,bankruptcy,公司破產,1988 Q3,2um,113.74,-20.95,,,,
+base,tsmc,none,spam,29,bankruptcy,公司破產,1988 Q3,2um,115.54,-19.04,,,,
+base,tsmc,none,spam,30,bankruptcy,公司破產,1988 Q3,2um,113.66,-21.2,,,,
+base,tsmc,none,spam,31,bankruptcy,公司破產,1988 Q3,2um,113.08,-21.68,,,,
+base,tsmc,none,spam,32,bankruptcy,公司破產,1988 Q3,2um,114.13,-20.66,,,,
+base,tsmc,none,spam,33,bankruptcy,公司破產,1988 Q3,2um,116.03,-18.47,,,,
+base,tsmc,none,spam,34,bankruptcy,公司破產,1988 Q3,2um,116.02,-18.49,,,,
+base,tsmc,none,spam,35,bankruptcy,公司破產,1988 Q3,2um,115.41,-19.13,,,,
+base,tsmc,none,spam,36,bankruptcy,公司破產,1988 Q3,2um,115.85,-18.72,,,,
+base,tsmc,none,spam,37,bankruptcy,公司破產,1988 Q3,2um,116.0,-18.51,,,,
+base,tsmc,none,spam,38,bankruptcy,公司破產,1988 Q3,2um,116.5,-18.05,,,,
+base,tsmc,none,spam,39,bankruptcy,公司破產,1988 Q3,2um,113.23,-21.5,,,,
+base,tsmc,none,spam,40,bankruptcy,公司破產,1988 Q3,2um,114.68,-20.18,,,,
+base,tsmc,none,spam,41,bankruptcy,公司破產,1988 Q3,2um,115.12,-19.63,,,,
+base,tsmc,none,spam,42,bankruptcy,公司破產,1988 Q3,2um,113.8,-20.9,,,,
+base,tsmc,none,spam,43,bankruptcy,公司破產,1988 Q3,2um,112.88,-21.94,,,,
+base,tsmc,none,spam,44,bankruptcy,公司破產,1988 Q3,2um,114.54,-20.08,,,,
+base,tsmc,none,spam,45,bankruptcy,公司破產,1988 Q3,2um,114.87,-19.9,,,,
+base,tsmc,none,spam,46,bankruptcy,公司破產,1988 Q3,2um,116.59,-17.96,,,,
+base,tsmc,none,spam,47,bankruptcy,公司破產,1988 Q3,2um,114.3,-20.36,,,,
+base,tsmc,none,spam,48,bankruptcy,公司破產,1988 Q3,2um,116.64,-17.81,,,,
+base,tsmc,none,spam,49,bankruptcy,公司破產,1988 Q3,2um,114.36,-20.48,,,,
+base,tsmc,none,spam,50,bankruptcy,公司破產,1988 Q3,2um,114.9,-19.79,,,,
+base,tsmc,none,spam,51,bankruptcy,公司破產,1988 Q3,2um,113.97,-20.83,,,,
+base,tsmc,none,spam,52,bankruptcy,公司破產,1988 Q3,2um,115.58,-18.87,,,,
+base,tsmc,none,spam,53,bankruptcy,公司破產,1988 Q3,2um,116.14,-18.44,,,,
+base,tsmc,none,spam,54,bankruptcy,公司破產,1988 Q3,2um,114.96,-19.67,,,,
+base,tsmc,none,spam,55,bankruptcy,公司破產,1988 Q3,2um,115.26,-19.51,,,,
+base,tsmc,none,spam,56,bankruptcy,公司破產,1988 Q3,2um,115.6,-19.06,,,,
+base,tsmc,none,spam,57,bankruptcy,公司破產,1988 Q3,2um,117.14,-17.63,,,,
+base,tsmc,none,spam,58,bankruptcy,公司破產,1988 Q3,2um,114.51,-20.02,,,,
+base,tsmc,none,spam,59,bankruptcy,公司破產,1988 Q3,2um,117.66,-16.8,,,,
+base,tsmc,none,spam,60,bankruptcy,公司破產,1988 Q3,2um,115.66,-19.02,,,,
+base,tsmc,none,spam,61,bankruptcy,公司破產,1988 Q3,2um,113.09,-21.55,,,,
+base,tsmc,none,spam,62,bankruptcy,公司破產,1988 Q3,2um,117.11,-17.38,,,,
+base,tsmc,none,spam,63,bankruptcy,公司破產,1988 Q3,2um,115.0,-19.58,,,,
+base,tsmc,none,spam,64,bankruptcy,公司破產,1988 Q3,2um,113.07,-21.63,,,,
+base,tsmc,none,spam,65,bankruptcy,公司破產,1988 Q3,2um,118.53,-16.03,,,,
+base,tsmc,none,spam,66,bankruptcy,公司破產,1988 Q3,2um,114.1,-20.59,,,,
+base,tsmc,none,spam,67,bankruptcy,公司破產,1988 Q3,2um,116.72,-17.82,,,,
+base,tsmc,none,spam,68,bankruptcy,公司破產,1988 Q3,2um,113.76,-20.75,,,,
+base,tsmc,none,spam,69,bankruptcy,公司破產,1988 Q3,2um,115.31,-19.41,,,,
+base,tsmc,none,spam,70,bankruptcy,公司破產,1988 Q3,2um,116.28,-18.3,,,,
+base,tsmc,none,spam,71,bankruptcy,公司破產,1988 Q3,2um,113.26,-21.65,,,,
+base,tsmc,none,spam,72,bankruptcy,公司破產,1988 Q3,2um,117.25,-17.19,,,,
+base,tsmc,none,spam,73,bankruptcy,公司破產,1988 Q3,2um,116.76,-17.91,,,,
+base,tsmc,none,spam,74,bankruptcy,公司破產,1988 Q3,2um,113.3,-21.51,,,,
+base,tsmc,none,spam,75,bankruptcy,公司破產,1988 Q3,2um,116.43,-18.35,,,,
+base,tsmc,none,spam,76,bankruptcy,公司破產,1988 Q3,2um,114.07,-20.74,,,,
+base,tsmc,none,spam,77,bankruptcy,公司破產,1988 Q3,2um,115.18,-19.48,,,,
+base,tsmc,none,spam,78,bankruptcy,公司破產,1988 Q3,2um,115.26,-19.13,,,,
+base,tsmc,none,spam,79,bankruptcy,公司破產,1988 Q3,2um,116.34,-18.39,,,,
+base,tsmc,none,spam,80,bankruptcy,公司破產,1988 Q3,2um,115.71,-18.86,,,,
+base,tsmc,none,spam,81,bankruptcy,公司破產,1988 Q3,2um,116.84,-17.75,,,,
+base,tsmc,none,spam,82,bankruptcy,公司破產,1988 Q3,2um,116.52,-18.07,,,,
+base,tsmc,none,spam,83,bankruptcy,公司破產,1988 Q3,2um,114.16,-20.74,,,,
+base,tsmc,none,spam,84,bankruptcy,公司破產,1988 Q3,2um,114.29,-20.47,,,,
+base,tsmc,none,spam,85,bankruptcy,公司破產,1988 Q3,2um,114.35,-20.48,,,,
+base,tsmc,none,spam,86,bankruptcy,公司破產,1988 Q3,2um,115.11,-19.41,,,,
+base,tsmc,none,spam,87,bankruptcy,公司破產,1988 Q3,2um,118.96,-15.44,,,,
+base,tsmc,none,spam,88,bankruptcy,公司破產,1988 Q3,2um,113.56,-20.99,,,,
+base,tsmc,none,spam,89,bankruptcy,公司破產,1988 Q3,2um,112.84,-21.7,,,,
+base,tsmc,none,spam,90,bankruptcy,公司破產,1988 Q3,2um,117.12,-17.52,,,,
+base,tsmc,none,spam,91,bankruptcy,公司破產,1988 Q3,2um,116.82,-17.73,,,,
+base,tsmc,none,spam,92,bankruptcy,公司破產,1988 Q3,2um,116.68,-17.91,,,,
+base,tsmc,none,spam,93,bankruptcy,公司破產,1988 Q3,2um,116.15,-18.41,,,,
+base,tsmc,none,spam,94,bankruptcy,公司破產,1988 Q3,2um,117.82,-16.8,,,,
+base,tsmc,none,spam,95,bankruptcy,公司破產,1988 Q3,2um,114.71,-19.72,,,,
+base,tsmc,none,spam,96,bankruptcy,公司破產,1988 Q3,2um,115.65,-19.06,,,,
+base,tsmc,none,spam,97,bankruptcy,公司破產,1988 Q3,2um,115.16,-19.41,,,,
+base,tsmc,none,spam,98,bankruptcy,公司破產,1988 Q3,2um,115.27,-19.4,,,,
+base,tsmc,none,spam,99,bankruptcy,公司破產,1988 Q3,2um,115.21,-19.59,,,,
+base,tsmc,none,spam,100,bankruptcy,公司破產,1988 Q3,2um,114.31,-20.33,,,,
+base,tsmc,none,spam,101,bankruptcy,公司破產,1988 Q3,2um,116.77,-17.6,,,,
+base,tsmc,none,spam,102,bankruptcy,公司破產,1988 Q3,2um,115.23,-19.56,,,,
+base,tsmc,none,spam,103,bankruptcy,公司破產,1988 Q3,2um,115.18,-19.33,,,,
+base,tsmc,none,spam,104,bankruptcy,公司破產,1988 Q3,2um,115.15,-19.34,,,,
+base,tsmc,none,spam,105,bankruptcy,公司破產,1988 Q3,2um,116.89,-17.55,,,,
+base,tsmc,none,spam,106,bankruptcy,公司破產,1988 Q3,2um,113.95,-20.89,,,,
+base,tsmc,none,spam,107,bankruptcy,公司破產,1988 Q3,2um,116.25,-18.24,,,,
+base,tsmc,none,spam,108,bankruptcy,公司破產,1988 Q3,2um,116.59,-18.0,,,,
+base,tsmc,none,spam,109,bankruptcy,公司破產,1988 Q3,2um,117.25,-17.48,,,,
+base,tsmc,none,spam,110,bankruptcy,公司破產,1988 Q3,2um,115.61,-18.87,,,,
+base,tsmc,none,spam,111,bankruptcy,公司破產,1988 Q3,2um,116.37,-18.04,,,,
+base,tsmc,none,spam,112,bankruptcy,公司破產,1988 Q3,2um,115.44,-19.21,,,,
+base,tsmc,none,spam,113,bankruptcy,公司破產,1988 Q3,2um,115.31,-19.37,,,,
+base,tsmc,none,spam,114,bankruptcy,公司破產,1988 Q3,2um,116.99,-17.62,,,,
+base,tsmc,none,spam,115,bankruptcy,公司破產,1988 Q3,2um,117.3,-17.41,,,,
+base,tsmc,none,spam,116,bankruptcy,公司破產,1988 Q3,2um,113.57,-21.02,,,,
+base,tsmc,none,spam,117,bankruptcy,公司破產,1988 Q3,2um,116.12,-18.6,,,,
+base,tsmc,none,spam,118,bankruptcy,公司破產,1988 Q3,2um,116.15,-18.6,,,,
+base,tsmc,none,spam,119,bankruptcy,公司破產,1988 Q3,2um,117.98,-16.53,,,,
+base,tsmc,none,spam,120,bankruptcy,公司破產,1988 Q3,2um,116.05,-18.46,,,,
+base,tsmc,none,spam,121,bankruptcy,公司破產,1988 Q3,2um,113.65,-21.12,,,,
+base,tsmc,none,spam,122,bankruptcy,公司破產,1988 Q3,2um,113.7,-20.97,,,,
+base,tsmc,none,spam,123,bankruptcy,公司破產,1988 Q3,2um,113.86,-20.9,,,,
+base,tsmc,none,spam,124,bankruptcy,公司破產,1988 Q3,2um,116.44,-18.25,,,,
+base,tsmc,none,spam,125,bankruptcy,公司破產,1988 Q3,2um,113.07,-21.5,,,,
+base,tsmc,none,spam,126,bankruptcy,公司破產,1988 Q3,2um,117.9,-16.68,,,,
+base,tsmc,none,spam,127,bankruptcy,公司破產,1988 Q3,2um,115.06,-19.57,,,,
+base,tsmc,none,spam,128,bankruptcy,公司破產,1988 Q3,2um,116.26,-18.35,,,,
+base,tsmc,none,spam,129,bankruptcy,公司破產,1988 Q3,2um,115.19,-19.58,,,,
+base,tsmc,none,spam,130,bankruptcy,公司破產,1988 Q3,2um,120.23,-14.24,,,,
+base,tsmc,none,spam,131,bankruptcy,公司破產,1988 Q3,2um,115.51,-19.25,,,,
+base,tsmc,none,spam,132,bankruptcy,公司破產,1988 Q3,2um,117.13,-17.39,,,,
+base,tsmc,none,spam,133,bankruptcy,公司破產,1988 Q3,2um,115.58,-18.93,,,,
+base,tsmc,none,spam,134,bankruptcy,公司破產,1988 Q3,2um,115.18,-19.33,,,,
+base,tsmc,none,spam,135,bankruptcy,公司破產,1988 Q3,2um,116.2,-18.43,,,,
+base,tsmc,none,spam,136,bankruptcy,公司破產,1988 Q3,2um,116.46,-18.25,,,,
+base,tsmc,none,spam,137,bankruptcy,公司破產,1988 Q3,2um,114.83,-19.71,,,,
+base,tsmc,none,spam,138,bankruptcy,公司破產,1988 Q3,2um,116.35,-18.29,,,,
+base,tsmc,none,spam,139,bankruptcy,公司破產,1988 Q3,2um,116.92,-17.66,,,,
+base,tsmc,none,spam,140,bankruptcy,公司破產,1988 Q3,2um,115.67,-18.97,,,,
+base,tsmc,none,spam,141,bankruptcy,公司破產,1988 Q3,2um,117.72,-16.78,,,,
+base,tsmc,none,spam,142,bankruptcy,公司破產,1988 Q3,2um,115.29,-19.35,,,,
+base,tsmc,none,spam,143,bankruptcy,公司破產,1988 Q3,2um,113.22,-21.63,,,,
+base,tsmc,none,spam,144,bankruptcy,公司破產,1988 Q3,2um,117.11,-17.43,,,,
+base,tsmc,none,spam,145,bankruptcy,公司破產,1988 Q3,2um,117.01,-17.37,,,,
+base,tsmc,none,spam,146,bankruptcy,公司破產,1988 Q3,2um,116.45,-18.19,,,,
+base,tsmc,none,spam,147,bankruptcy,公司破產,1988 Q3,2um,118.04,-16.32,,,,
+base,tsmc,none,spam,148,bankruptcy,公司破產,1988 Q3,2um,118.09,-16.44,,,,
+base,tsmc,none,spam,149,bankruptcy,公司破產,1988 Q3,2um,113.91,-20.86,,,,
+base,tsmc,none,spam,150,bankruptcy,公司破產,1988 Q3,2um,116.44,-18.33,,,,
+base,tsmc,none,spam,151,bankruptcy,公司破產,1988 Q3,2um,114.31,-20.22,,,,
+base,tsmc,none,spam,152,bankruptcy,公司破產,1988 Q3,2um,114.14,-20.68,,,,
+base,tsmc,none,spam,153,bankruptcy,公司破產,1988 Q3,2um,115.96,-18.65,,,,
+base,tsmc,none,spam,154,bankruptcy,公司破產,1988 Q3,2um,116.02,-18.7,,,,
+base,tsmc,none,spam,155,bankruptcy,公司破產,1988 Q3,2um,115.0,-19.41,,,,
+base,tsmc,none,spam,156,bankruptcy,公司破產,1988 Q3,2um,115.06,-19.65,,,,
+base,tsmc,none,spam,157,bankruptcy,公司破產,1988 Q3,2um,114.66,-20.11,,,,
+base,tsmc,none,spam,158,bankruptcy,公司破產,1988 Q3,2um,117.26,-17.12,,,,
+base,tsmc,none,spam,159,bankruptcy,公司破產,1988 Q3,2um,115.18,-19.51,,,,
+base,tsmc,none,spam,160,bankruptcy,公司破產,1988 Q3,2um,115.81,-18.98,,,,
+base,tsmc,none,spam,161,bankruptcy,公司破產,1988 Q3,2um,114.91,-19.74,,,,
+base,tsmc,none,spam,162,bankruptcy,公司破產,1988 Q3,2um,113.56,-21.21,,,,
+base,tsmc,none,spam,163,bankruptcy,公司破產,1988 Q3,2um,114.1,-20.56,,,,
+base,tsmc,none,spam,164,bankruptcy,公司破產,1988 Q3,2um,116.76,-17.73,,,,
+base,tsmc,none,spam,165,bankruptcy,公司破產,1988 Q3,2um,113.22,-21.27,,,,
+base,tsmc,none,spam,166,bankruptcy,公司破產,1988 Q3,2um,113.02,-21.64,,,,
+base,tsmc,none,spam,167,bankruptcy,公司破產,1988 Q3,2um,113.99,-20.68,,,,
+base,tsmc,none,spam,168,bankruptcy,公司破產,1988 Q3,2um,115.85,-18.8,,,,
+base,tsmc,none,spam,169,bankruptcy,公司破產,1988 Q3,2um,114.37,-20.32,,,,
+base,tsmc,none,spam,170,bankruptcy,公司破產,1988 Q3,2um,117.13,-17.39,,,,
+base,tsmc,none,spam,171,bankruptcy,公司破產,1988 Q3,2um,115.6,-18.88,,,,
+base,tsmc,none,spam,172,bankruptcy,公司破產,1988 Q3,2um,115.97,-18.58,,,,
+base,tsmc,none,spam,173,bankruptcy,公司破產,1988 Q3,2um,115.61,-18.92,,,,
+base,tsmc,none,spam,174,bankruptcy,公司破產,1988 Q3,2um,116.05,-18.76,,,,
+base,tsmc,none,spam,175,bankruptcy,公司破產,1988 Q3,2um,115.4,-19.26,,,,
+base,tsmc,none,spam,176,bankruptcy,公司破產,1988 Q3,2um,116.18,-18.64,,,,
+base,tsmc,none,spam,177,bankruptcy,公司破產,1988 Q3,2um,116.25,-18.31,,,,
+base,tsmc,none,spam,178,bankruptcy,公司破產,1988 Q3,2um,115.59,-18.96,,,,
+base,tsmc,none,spam,179,bankruptcy,公司破產,1988 Q3,2um,117.03,-17.41,,,,
+base,tsmc,none,spam,180,bankruptcy,公司破產,1988 Q3,2um,114.77,-19.93,,,,
+base,tsmc,none,spam,181,bankruptcy,公司破產,1988 Q3,2um,116.12,-18.55,,,,
+base,tsmc,none,spam,182,bankruptcy,公司破產,1988 Q3,2um,114.87,-19.65,,,,
+base,tsmc,none,spam,183,bankruptcy,公司破產,1988 Q3,2um,111.93,-23.02,,,,
+base,tsmc,none,spam,184,bankruptcy,公司破產,1988 Q3,2um,117.3,-17.17,,,,
+base,tsmc,none,spam,185,bankruptcy,公司破產,1988 Q3,2um,114.92,-19.73,,,,
+base,tsmc,none,spam,186,bankruptcy,公司破產,1988 Q3,2um,114.91,-19.71,,,,
+base,tsmc,none,spam,187,bankruptcy,公司破產,1988 Q3,2um,115.7,-18.9,,,,
+base,tsmc,none,spam,188,bankruptcy,公司破產,1988 Q3,2um,112.93,-21.83,,,,
+base,tsmc,none,spam,189,bankruptcy,公司破產,1988 Q3,2um,114.66,-20.12,,,,
+base,tsmc,none,spam,190,bankruptcy,公司破產,1988 Q3,2um,117.96,-16.56,,,,
+base,tsmc,none,spam,191,bankruptcy,公司破產,1988 Q3,2um,116.74,-17.8,,,,
+base,tsmc,none,spam,192,bankruptcy,公司破產,1988 Q3,2um,114.11,-20.64,,,,
+base,tsmc,none,spam,193,bankruptcy,公司破產,1988 Q3,2um,117.95,-16.62,,,,
+base,tsmc,none,spam,194,bankruptcy,公司破產,1988 Q3,2um,115.0,-19.77,,,,
+base,tsmc,none,spam,195,bankruptcy,公司破產,1988 Q3,2um,115.17,-19.52,,,,
+base,tsmc,none,spam,196,bankruptcy,公司破產,1988 Q3,2um,114.61,-19.98,,,,
+base,tsmc,none,spam,197,bankruptcy,公司破產,1988 Q3,2um,113.56,-21.29,,,,
+base,tsmc,none,spam,198,bankruptcy,公司破產,1988 Q3,2um,114.03,-20.82,,,,
+base,tsmc,none,spam,199,bankruptcy,公司破產,1988 Q3,2um,114.68,-20.04,,,,
+base,tsmc,none,spam,200,bankruptcy,公司破產,1988 Q3,2um,116.26,-18.3,,,,
+base,tsmc,small,competent,1,bankruptcy,公司破產,2015 Q2,90nm,0.0,-177.92,1989,2002,,
+base,tsmc,small,competent,2,bankruptcy,公司破產,2014 Q3,90nm,112.37,-179.18,1989,2002,,
+base,tsmc,small,competent,3,term,任期結束。最終市值 678540 億,2030 Q4,2nm,678540.44,137618.79,1989,2000,2011,2017
+base,tsmc,small,competent,4,bankruptcy,公司破產,2014 Q1,65nm,950.68,-125.53,1989,2002,,
+base,tsmc,small,competent,5,term,任期結束。最終市值 415512 億,2030 Q4,2nm,415512.43,78232.12,1990,2000,2013,2019
+base,tsmc,small,competent,6,term,任期結束。最終市值 597415 億,2030 Q4,2nm,597414.79,100527.05,1989,2000,2012,2018
+base,tsmc,small,competent,7,bankruptcy,公司破產,2006 Q4,0.18um,0.0,-95.32,1989,2005,,
+base,tsmc,small,competent,8,bankruptcy,破產清算：帳面淨值連續 4 季為負（最終淨值 -268.3 億）。,2012 Q3,90nm,0.0,-41.84,1989,2003,,
+base,tsmc,small,competent,9,bankruptcy,公司破產,2009 Q2,0.13um,389.53,-236.01,1989,2004,,
+base,tsmc,small,competent,10,term,任期結束。最終市值 709231 億,2030 Q4,2nm,709230.72,163856.91,1989,2000,2010,2016
+base,tsmc,small,competent,11,term,任期結束。最終市值 390775 億,2030 Q4,2nm,390775.43,58431.84,1989,2001,2013,2020
+base,tsmc,small,competent,12,bankruptcy,公司破產,2016 Q2,40nm,919.79,-334.45,1989,2000,,
+base,tsmc,small,competent,13,term,任期結束。最終市值 271584 億,2030 Q4,2nm,271584.24,17780.87,1989,2000,2014,2021
+base,tsmc,small,competent,14,bankruptcy,公司破產,2003 Q2,0.5um,92.33,-66.84,1989,,,
+base,tsmc,small,competent,15,term,任期結束。最終市值 641939 億,2030 Q4,2nm,641939.33,119417.5,1989,2000,2012,2018
+base,tsmc,small,competent,16,term,任期結束。最終市值 244690 億,2030 Q4,2nm,244690.19,17234.41,1990,2000,2014,2022
+base,tsmc,small,competent,17,bankruptcy,公司破產,2019 Q3,40nm,622.17,-375.49,1989,2001,,
+base,tsmc,small,competent,18,term,任期結束。最終市值 655527 億,2030 Q4,2nm,655527.02,111803.32,1989,2000,2012,2018
+base,tsmc,small,competent,19,bankruptcy,公司破產,2019 Q4,40nm,253.35,-360.35,1989,2001,,
+base,tsmc,small,competent,20,bankruptcy,公司破產,2010 Q3,0.13um,899.56,-93.01,1989,2001,,
+base,tsmc,small,competent,21,term,任期結束。最終市值 412337 億,2030 Q4,2nm,412337.27,73333.63,1989,2000,2013,2019
+base,tsmc,small,competent,22,term,任期結束。最終市值 633067 億,2030 Q4,2nm,633067.13,105974.83,1989,2000,2012,2018
+base,tsmc,small,competent,23,bankruptcy,公司破產,2009 Q4,0.13um,593.88,-74.38,1989,2004,,
+base,tsmc,small,competent,24,term,任期結束。最終市值 641424 億,2030 Q4,2nm,641423.61,131556.64,1989,2000,2011,2017
+base,tsmc,small,competent,25,term,任期結束。最終市值 474528 億,2030 Q4,2nm,474528.46,57279.09,1989,2000,2013,2020
+base,tsmc,small,competent,26,term,任期結束。最終市值 102302 億,2030 Q4,2nm,102301.71,2424.83,1989,2000,2014,2022
+base,tsmc,small,competent,27,term,任期結束。最終市值 520195 億,2030 Q4,2nm,520195.29,56606.63,1989,2001,2013,2020
+base,tsmc,small,competent,28,term,任期結束。最終市值 671265 億,2030 Q4,2nm,671265.07,143417.62,1989,2000,2010,2017
+base,tsmc,small,competent,29,term,任期結束。最終市值 594627 億,2030 Q4,2nm,594627.34,91511.31,1989,2000,2013,2019
+base,tsmc,small,competent,30,bankruptcy,公司破產,2018 Q4,40nm,0.0,-170.95,1989,2001,,
+base,tsmc,small,competent,31,term,任期結束。最終市值 689738 億,2030 Q4,2nm,689738.38,166659.81,1989,2000,2010,2016
+base,tsmc,small,competent,32,term,任期結束。最終市值 529252 億,2030 Q4,2nm,529251.71,66697.92,1989,2000,2013,2020
+base,tsmc,small,competent,33,term,任期結束。最終市值 501391 億,2030 Q4,2nm,501391.31,72612.97,1990,2001,2013,2020
+base,tsmc,small,competent,34,bankruptcy,破產清算：帳面淨值連續 4 季為負（最終淨值 -105.2 億）。,2014 Q3,90nm,0.0,203.8,1989,2002,,
+base,tsmc,small,competent,35,bankruptcy,公司破產,2002 Q4,0.35um,360.27,-43.03,1989,,,
+base,tsmc,small,competent,36,term,任期結束。最終市值 562597 億,2030 Q4,2nm,562597.37,88737.56,1989,2000,2012,2019
+base,tsmc,small,competent,37,term,任期結束。最終市值 451312 億,2030 Q4,2nm,451311.74,95974.61,1989,2000,2011,2018
+base,tsmc,small,competent,38,term,任期結束。最終市值 432388 億,2030 Q4,2nm,432388.12,62967.29,1989,2001,2014,2020
+base,tsmc,small,competent,39,term,任期結束。最終市值 516958 億,2030 Q4,2nm,516958.2,114665.56,1990,2000,2011,2017
+base,tsmc,small,competent,40,bankruptcy,公司破產,2007 Q3,0.25um,282.05,-167.31,1989,,,
+base,tsmc,small,competent,41,term,任期結束。最終市值 780784 億,2030 Q4,2nm,780784.24,163092.78,1989,1999,2010,2016
+base,tsmc,small,competent,42,term,任期結束。最終市值 551141 億,2030 Q4,2nm,551141.25,80220.85,1989,2000,2012,2019
+base,tsmc,small,competent,43,bankruptcy,公司破產,2003 Q1,0.35um,0.0,-80.56,1989,,,
+base,tsmc,small,competent,44,term,任期結束。最終市值 579693 億,2030 Q4,2nm,579693.35,94688.25,1989,2000,2012,2019
+base,tsmc,small,competent,45,term,任期結束。最終市值 549140 億,2030 Q4,2nm,549140.39,123794.71,1989,2000,2012,2018
+base,tsmc,small,competent,46,term,任期結束。最終市值 647158 億,2030 Q4,2nm,647158.13,126893.65,1989,2000,2011,2017
+base,tsmc,small,competent,47,bankruptcy,公司破產,2010 Q4,90nm,703.14,-127.31,1989,2002,,
+base,tsmc,small,competent,48,bankruptcy,公司破產,2014 Q1,90nm,11.74,-198.5,1989,2001,,
+base,tsmc,small,competent,49,bankruptcy,公司破產,2010 Q4,90nm,955.28,-138.17,1989,2001,,
+base,tsmc,small,competent,50,term,任期結束。最終市值 570228 億,2030 Q4,2nm,570227.9,159015.46,1989,2000,2011,2017
+base,tsmc,small,competent,51,bankruptcy,公司破產,2002 Q4,0.5um,57.61,-20.75,1989,,,
+base,tsmc,small,competent,52,term,任期結束。最終市值 784560 億,2030 Q4,2nm,784560.2,181300.55,1990,1999,2010,2016
+base,tsmc,small,competent,53,delisting,股票下市：股價 0.00 元或市值 0.0 億連續 4 季低於門檻。,2012 Q3,65nm,0.0,128.21,1989,2001,,
+base,tsmc,small,competent,54,bankruptcy,公司破產,2000 Q2,0.5um,289.49,-54.13,1989,,,
+base,tsmc,small,competent,55,term,任期結束。最終市值 512152 億,2030 Q4,2nm,512151.78,97018.28,1989,2000,2012,2018
+base,tsmc,small,competent,56,term,任期結束。最終市值 541026 億,2030 Q4,2nm,541025.79,161021.48,1989,2000,2010,2017
+base,tsmc,small,competent,57,bankruptcy,公司破產,2007 Q1,0.25um,166.32,-142.24,1989,,,
+base,tsmc,small,competent,58,term,任期結束。最終市值 426550 億,2030 Q4,2nm,426550.06,94606.61,1990,2000,2012,2018
+base,tsmc,small,competent,59,term,任期結束。最終市值 693818 億,2030 Q4,2nm,693818.41,152383.0,1989,2000,2011,2017
+base,tsmc,small,competent,60,term,任期結束。最終市值 631881 億,2030 Q4,2nm,631881.37,120941.06,1989,2000,2011,2018
+base,tsmc,small,competent,61,term,任期結束。最終市值 543838 億,2030 Q4,2nm,543837.58,90846.73,1989,2000,2012,2018
+base,tsmc,small,competent,62,term,任期結束。最終市值 648393 億,2030 Q4,2nm,648392.59,104885.37,1990,2000,2011,2018
+base,tsmc,small,competent,63,term,任期結束。最終市值 582519 億,2030 Q4,2nm,582519.41,100414.64,1989,2000,2012,2018
+base,tsmc,small,competent,64,bankruptcy,公司破產,2005 Q3,0.35um,148.8,-52.27,1989,,,
+base,tsmc,small,competent,65,bankruptcy,公司破產,2013 Q3,65nm,0.0,-79.94,1990,2001,,
+base,tsmc,small,competent,66,term,任期結束。最終市值 697669 億,2030 Q4,2nm,697669.18,143300.56,1989,2000,2011,2017
+base,tsmc,small,competent,67,bankruptcy,公司破產,2014 Q3,90nm,0.0,-335.63,1989,2001,,
+base,tsmc,small,competent,68,bankruptcy,公司破產,2013 Q3,90nm,529.88,-168.64,1989,2002,,
+base,tsmc,small,competent,69,bankruptcy,公司破產,2021 Q1,40nm,43.41,-166.44,1989,2001,,
+base,tsmc,small,competent,70,bankruptcy,公司破產,2014 Q3,90nm,450.59,-129.56,1989,2002,,
+base,tsmc,small,competent,71,term,任期結束。最終市值 610127 億,2030 Q4,2nm,610127.41,93862.17,1989,2000,2012,2019
+base,tsmc,small,competent,72,bankruptcy,公司破產,2026 Q4,16nm,691.48,-728.93,1989,2000,2015,
+base,tsmc,small,competent,73,bankruptcy,公司破產,2017 Q2,40nm,1176.36,-191.99,1989,2001,,
+base,tsmc,small,competent,74,term,任期結束。最終市值 620236 億,2030 Q4,2nm,620236.32,138444.06,1989,2000,2011,2017
+base,tsmc,small,competent,75,delisting,股票下市：股價 0.00 元或市值 0.0 億連續 4 季低於門檻。,1998 Q1,0.5um,0.0,-23.37,1989,,,
+base,tsmc,small,competent,76,term,任期結束。最終市值 622657 億,2030 Q4,2nm,622657.04,121111.5,1990,2000,2012,2018
+base,tsmc,small,competent,77,bankruptcy,公司破產,2010 Q1,90nm,847.03,-212.59,1990,2002,,
+base,tsmc,small,competent,78,term,任期結束。最終市值 496589 億,2030 Q4,2nm,496588.96,84940.93,1989,2000,2012,2018
+base,tsmc,small,competent,79,bankruptcy,公司破產,2006 Q3,0.18um,412.02,-112.31,1989,2006,,
+base,tsmc,small,competent,80,bankruptcy,公司破產,2014 Q2,40nm,1405.36,-193.49,1989,2001,,
+base,tsmc,small,competent,81,term,任期結束。最終市值 527882 億,2030 Q4,2nm,527882.47,123539.04,1989,2000,2011,2017
+base,tsmc,small,competent,82,term,任期結束。最終市值 568870 億,2030 Q4,2nm,568869.71,109800.8,1989,2000,2011,2017
+base,tsmc,small,competent,83,bankruptcy,公司破產,2002 Q3,0.35um,354.14,-37.22,1989,,,
+base,tsmc,small,competent,84,bankruptcy,公司破產,2014 Q1,90nm,164.05,-268.9,1989,2002,,
+base,tsmc,small,competent,85,term,任期結束。最終市值 724328 億,2030 Q4,2nm,724328.45,141847.25,1989,2000,2011,2017
+base,tsmc,small,competent,86,bankruptcy,公司破產,2014 Q4,90nm,128.53,-200.4,1989,2001,,
+base,tsmc,small,competent,87,bankruptcy,公司破產,2013 Q4,90nm,98.66,-249.11,1989,2001,,
+base,tsmc,small,competent,88,term,任期結束。最終市值 581496 億,2030 Q4,2nm,581495.58,99968.2,1989,2000,2011,2017
+base,tsmc,small,competent,89,bankruptcy,公司破產,2018 Q2,40nm,0.0,-123.13,1989,2001,,
+base,tsmc,small,competent,90,bankruptcy,破產清算：帳面淨值連續 4 季為負（最終淨值 -104.6 億）。,2015 Q2,40nm,0.0,202.35,1989,2001,,
+base,tsmc,small,competent,91,term,任期結束。最終市值 593801 億,2030 Q4,2nm,593800.76,103688.36,1989,2000,2011,2018
+base,tsmc,small,competent,92,bankruptcy,公司破產,2009 Q3,90nm,1006.16,-113.31,1989,2002,,
+base,tsmc,small,competent,93,term,任期結束。最終市值 660346 億,2030 Q4,2nm,660346.13,128931.39,1989,2000,2011,2017
+base,tsmc,small,competent,94,bankruptcy,公司破產,2007 Q1,0.18um,0.0,-23.32,1989,2006,,
+base,tsmc,small,competent,95,bankruptcy,公司破產,2002 Q2,0.35um,268.55,-44.31,1989,,,
+base,tsmc,small,competent,96,bankruptcy,公司破產,2014 Q3,90nm,104.59,-226.02,1989,2001,,
+base,tsmc,small,competent,97,term,任期結束。最終市值 534761 億,2030 Q4,2nm,534760.55,144040.07,1989,2000,2011,2017
+base,tsmc,small,competent,98,bankruptcy,公司破產,2013 Q3,65nm,848.21,-233.12,1989,2001,,
+base,tsmc,small,competent,99,term,任期結束。最終市值 639702 億,2030 Q4,2nm,639702.14,132779.36,1989,2000,2011,2017
+base,tsmc,small,competent,100,term,任期結束。最終市值 815366 億,2030 Q4,2nm,815366.32,170780.22,1989,1999,2010,2016
+base,tsmc,small,competent,101,term,任期結束。最終市值 785345 億,2030 Q4,2nm,785345.04,151731.8,1989,2000,2011,2017
+base,tsmc,small,competent,102,term,任期結束。最終市值 581184 億,2030 Q4,2nm,581184.26,111500.6,1989,2000,2011,2018
+base,tsmc,small,competent,103,term,任期結束。最終市值 647399 億,2030 Q4,2nm,647398.75,119491.07,1989,2000,2011,2018
+base,tsmc,small,competent,104,bankruptcy,公司破產,2014 Q4,65nm,0.0,-121.93,1989,2002,,
+base,tsmc,small,competent,105,term,任期結束。最終市值 620437 億,2030 Q4,2nm,620437.08,128654.13,1990,1999,2010,2017
+base,tsmc,small,competent,106,term,任期結束。最終市值 576183 億,2030 Q4,2nm,576183.03,117637.05,1990,2000,2011,2018
+base,tsmc,small,competent,107,term,任期結束。最終市值 663341 億,2030 Q4,2nm,663341.12,125772.81,1989,2000,2011,2017
+base,tsmc,small,competent,108,term,任期結束。最終市值 614987 億,2030 Q4,2nm,614986.59,104120.73,1989,2000,2012,2018
+base,tsmc,small,competent,109,term,任期結束。最終市值 377589 億,2030 Q4,2nm,377588.98,36468.87,1989,2000,2014,2020
+base,tsmc,small,competent,110,bankruptcy,公司破產,2019 Q1,40nm,339.25,-325.36,1989,2001,,
+base,tsmc,small,competent,111,term,任期結束。最終市值 603276 億,2030 Q4,2nm,603276.37,111281.17,1990,2000,2011,2018
+base,tsmc,small,competent,112,term,任期結束。最終市值 597365 億,2030 Q4,2nm,597365.18,93390.66,1990,2000,2012,2018
+base,tsmc,small,competent,113,term,任期結束。最終市值 580628 億,2030 Q4,2nm,580627.59,154331.26,1990,2000,2011,2017
+base,tsmc,small,competent,114,term,任期結束。最終市值 632572 億,2030 Q4,2nm,632571.65,154638.1,1989,2000,2011,2017
+base,tsmc,small,competent,115,term,任期結束。最終市值 484860 億,2030 Q4,2nm,484860.26,54189.39,1989,2000,2012,2019
+base,tsmc,small,competent,116,term,任期結束。最終市值 566382 億,2030 Q4,2nm,566382.29,131319.44,1990,1999,2010,2017
+base,tsmc,small,competent,117,term,任期結束。最終市值 203504 億,2030 Q4,2nm,203504.29,14622.2,1989,2000,2014,2021
+base,tsmc,small,competent,118,term,任期結束。最終市值 560291 億,2030 Q4,2nm,560291.46,143176.61,1989,2000,2011,2017
+base,tsmc,small,competent,119,bankruptcy,公司破產,2014 Q3,90nm,0.0,-77.31,1989,2002,,
+base,tsmc,small,competent,120,term,任期結束。最終市值 540675 億,2030 Q4,2nm,540675.08,68735.15,1989,2001,2014,2020
+base,tsmc,small,competent,121,term,任期結束。最終市值 562755 億,2030 Q4,2nm,562755.05,94997.66,1989,2000,2012,2018
+base,tsmc,small,competent,122,bankruptcy,破產清算：帳面淨值連續 4 季為負（最終淨值 -306.2 億）。,2016 Q3,40nm,0.0,13.14,1989,2001,,
+base,tsmc,small,competent,123,term,任期結束。最終市值 663036 億,2030 Q4,2nm,663035.67,148252.07,1990,2000,2011,2017
+base,tsmc,small,competent,124,term,任期結束。最終市值 652676 億,2030 Q4,2nm,652675.92,112056.83,1990,1999,2011,2017
+base,tsmc,small,competent,125,bankruptcy,公司破產,2013 Q3,65nm,879.86,-261.97,1989,2001,,
+base,tsmc,small,competent,126,term,任期結束。最終市值 499430 億,2030 Q4,2nm,499429.73,118450.77,1989,2000,2011,2017
+base,tsmc,small,competent,127,delisting,股票下市：股價 0.00 元或市值 0.0 億連續 4 季低於門檻。,2014 Q1,65nm,0.0,59.0,1989,2002,,
+base,tsmc,small,competent,128,term,任期結束。最終市值 8525 億,2030 Q4,3nm,8525.1,1664.25,1989,2001,2014,2024
+base,tsmc,small,competent,129,term,任期結束。最終市值 689806 億,2030 Q4,2nm,689806.2,163521.12,1990,2000,2010,2016
+base,tsmc,small,competent,130,term,任期結束。最終市值 386658 億,2030 Q4,2nm,386658.34,45708.69,1989,2001,2014,2020
+base,tsmc,small,competent,131,term,任期結束。最終市值 535989 億,2030 Q4,2nm,535989.18,128373.02,1989,2000,2011,2018
+base,tsmc,small,competent,132,term,任期結束。最終市值 151411 億,2030 Q4,2nm,151411.3,9418.52,1989,2000,2014,2022
+base,tsmc,small,competent,133,term,任期結束。最終市值 563712 億,2030 Q4,2nm,563711.52,103472.44,1990,2000,2011,2018
+base,tsmc,small,competent,134,term,任期結束。最終市值 547344 億,2030 Q4,2nm,547343.53,123822.47,1989,2000,2011,2017
+base,tsmc,small,competent,135,bankruptcy,破產清算：帳面淨值連續 4 季為負（最終淨值 -268.9 億）。,2021 Q1,28nm,0.0,379.79,1989,2001,2020,
+base,tsmc,small,competent,136,bankruptcy,公司破產,2018 Q3,28nm,1675.2,-196.98,1989,2000,2017,
+base,tsmc,small,competent,137,term,任期結束。最終市值 586016 億,2030 Q4,2nm,586016.13,128298.6,1989,2000,2011,2017
+base,tsmc,small,competent,138,term,任期結束。最終市值 601978 億,2030 Q4,2nm,601978.48,132341.32,1989,2000,2011,2017
+base,tsmc,small,competent,139,bankruptcy,公司破產,2016 Q3,40nm,1221.29,-243.04,1989,2001,,
+base,tsmc,small,competent,140,bankruptcy,公司破產,2008 Q1,0.25um,94.06,-108.4,1989,,,
+base,tsmc,small,competent,141,term,任期結束。最終市值 531756 億,2030 Q4,2nm,531756.49,73799.59,1989,2001,2013,2019
+base,tsmc,small,competent,142,term,任期結束。最終市值 651339 億,2030 Q4,2nm,651339.37,112679.16,1990,2000,2011,2017
+base,tsmc,small,competent,143,bankruptcy,公司破產,2012 Q2,65nm,1320.27,-145.85,1989,2001,,
+base,tsmc,small,competent,144,bankruptcy,公司破產,2006 Q3,0.18um,343.03,-140.14,1989,2005,,
+base,tsmc,small,competent,145,bankruptcy,公司破產,2019 Q1,40nm,67.95,-96.5,1989,2001,,
+base,tsmc,small,competent,146,bankruptcy,公司破產,2008 Q2,0.18um,296.15,-139.18,1989,2005,,
+base,tsmc,small,competent,147,bankruptcy,公司破產,2007 Q4,0.25um,64.39,-63.57,1989,,,
+base,tsmc,small,competent,148,bankruptcy,公司破產,2014 Q2,65nm,681.76,-158.82,1989,2001,,
+base,tsmc,small,competent,149,bankruptcy,公司破產,2002 Q2,0.35um,207.65,-121.57,1989,,,
+base,tsmc,small,competent,150,bankruptcy,公司破產,2011 Q4,0.13um,260.17,-119.62,1989,2003,,
+base,tsmc,small,competent,151,bankruptcy,公司破產,2000 Q1,0.5um,305.74,-61.42,1989,,,
+base,tsmc,small,competent,152,term,任期結束。最終市值 17947 億,2030 Q4,5nm,17946.99,747.65,1989,2001,2016,2028
+base,tsmc,small,competent,153,bankruptcy,公司破產,2026 Q2,10nm,1486.97,-563.72,1989,2001,2016,
+base,tsmc,small,competent,154,bankruptcy,公司破產,2014 Q3,65nm,619.39,-216.62,1989,2002,,
+base,tsmc,small,competent,155,bankruptcy,公司破產,2018 Q2,28nm,1727.36,-197.36,1990,2000,2017,
+base,tsmc,small,competent,156,term,任期結束。最終市值 470846 億,2030 Q4,2nm,470845.85,56344.27,1989,2000,2013,2020
+base,tsmc,small,competent,157,delisting,股票下市：股價 0.00 元或市值 0.0 億連續 4 季低於門檻。,2016 Q3,40nm,0.0,114.47,1989,2001,,
+base,tsmc,small,competent,158,term,任期結束。最終市值 347114 億,2030 Q4,2nm,347113.7,32351.18,1989,2001,2014,2021
+base,tsmc,small,competent,159,term,任期結束。最終市值 381598 億,2030 Q4,2nm,381597.54,41909.91,1989,2001,2013,2020
+base,tsmc,small,competent,160,bankruptcy,公司破產,2019 Q2,28nm,770.22,-340.85,1989,2001,2019,
+base,tsmc,small,competent,161,bankruptcy,公司破產,2004 Q1,0.35um,42.56,-13.0,1989,,,
+base,tsmc,small,competent,162,bankruptcy,公司破產,2016 Q3,40nm,1334.92,-276.27,1989,2001,,
+base,tsmc,small,competent,163,term,任期結束。最終市值 507279 億,2030 Q4,2nm,507278.69,146593.67,1990,1999,2010,2016
+base,tsmc,small,competent,164,term,任期結束。最終市值 90248 億,2030 Q4,3nm,90248.09,2614.19,1990,2000,2015,2023
+base,tsmc,small,competent,165,term,任期結束。最終市值 591426 億,2030 Q4,2nm,591425.84,134071.15,1990,2000,2010,2017
+base,tsmc,small,competent,166,bankruptcy,公司破產,1999 Q4,0.5um,216.76,-49.91,1989,,,
+base,tsmc,small,competent,167,term,任期結束。最終市值 688856 億,2030 Q4,2nm,688855.85,166624.45,1989,1999,2010,2016
+base,tsmc,small,competent,168,term,任期結束。最終市值 649045 億,2030 Q4,2nm,649044.54,128983.99,1989,2000,2011,2017
+base,tsmc,small,competent,169,bankruptcy,公司破產,2012 Q2,0.13um,295.96,-168.85,1989,2002,,
+base,tsmc,small,competent,170,term,任期結束。最終市值 293030 億,2030 Q4,2nm,293030.0,22862.76,1990,2000,2014,2021
+base,tsmc,small,competent,171,term,任期結束。最終市值 590283 億,2030 Q4,2nm,590282.72,129018.59,1989,1999,2010,2017
+base,tsmc,small,competent,172,bankruptcy,公司破產,2014 Q1,90nm,201.09,-169.77,1989,2001,,
+base,tsmc,small,competent,173,term,任期結束。最終市值 751153 億,2030 Q4,2nm,751153.49,145464.93,1989,2000,2011,2016
+base,tsmc,small,competent,174,term,任期結束。最終市值 673494 億,2030 Q4,2nm,673494.48,113275.92,1989,2000,2012,2018
+base,tsmc,small,competent,175,delisting,股票下市：股價 0.00 元或市值 0.0 億連續 4 季低於門檻。,2001 Q3,0.5um,0.0,0.0,1989,,,
+base,tsmc,small,competent,176,term,任期結束。最終市值 614014 億,2030 Q4,2nm,614014.02,113589.84,1989,2000,2012,2018
+base,tsmc,small,competent,177,term,任期結束。最終市值 673940 億,2030 Q4,2nm,673940.1,156727.89,1989,2000,2011,2017
+base,tsmc,small,competent,178,term,任期結束。最終市值 610208 億,2030 Q4,2nm,610207.76,93154.34,1989,2000,2012,2018
+base,tsmc,small,competent,179,term,任期結束。最終市值 473412 億,2030 Q4,2nm,473412.1,83635.98,1989,2000,2012,2018
+base,tsmc,small,competent,180,term,任期結束。最終市值 530376 億,2030 Q4,2nm,530376.34,97008.08,1990,2000,2012,2018
+base,tsmc,small,competent,181,term,任期結束。最終市值 605174 億,2030 Q4,2nm,605173.8,134776.18,1989,2000,2011,2017
+base,tsmc,small,competent,182,term,任期結束。最終市值 588870 億,2030 Q4,2nm,588870.36,141277.23,1990,2000,2011,2017
+base,tsmc,small,competent,183,bankruptcy,公司破產,2014 Q1,90nm,33.06,-174.31,1989,2000,,
+base,tsmc,small,competent,184,bankruptcy,公司破產,2007 Q3,0.25um,0.0,-68.04,1989,,,
+base,tsmc,small,competent,185,delisting,股票下市：股價 0.00 元或市值 0.0 億連續 4 季低於門檻。,2019 Q3,28nm,0.0,-37.98,1989,2001,2019,
+base,tsmc,small,competent,186,term,任期結束。最終市值 305410 億,2030 Q4,2nm,305410.43,18838.94,1989,2001,2014,2021
+base,tsmc,small,competent,187,bankruptcy,公司破產,2000 Q3,0.5um,270.22,-53.19,1989,,,
+base,tsmc,small,competent,188,delisting,股票下市：股價 0.00 元或市值 0.0 億連續 4 季低於門檻。,2017 Q4,28nm,0.0,58.36,1989,2001,2016,
+base,tsmc,small,competent,189,bankruptcy,公司破產,2000 Q3,0.5um,383.96,-49.89,1989,,,
+base,tsmc,small,competent,190,bankruptcy,公司破產,2019 Q1,40nm,447.9,-204.64,1989,2001,,
+base,tsmc,small,competent,191,bankruptcy,公司破產,2014 Q2,90nm,0.0,-276.09,1989,2001,,
+base,tsmc,small,competent,192,term,任期結束。最終市值 567013 億,2030 Q4,2nm,567013.21,118385.35,1989,2001,2012,2018
+base,tsmc,small,competent,193,term,任期結束。最終市值 626625 億,2030 Q4,2nm,626625.29,104991.14,1990,2000,2012,2018
+base,tsmc,small,competent,194,bankruptcy,公司破產,2005 Q2,0.25um,363.43,-55.36,1989,,,
+base,tsmc,small,competent,195,term,任期結束。最終市值 554323 億,2030 Q4,2nm,554322.69,139156.51,1989,1999,2010,2016
+base,tsmc,small,competent,196,delisting,股票下市：股價 0.00 元或市值 0.0 億連續 4 季低於門檻。,2018 Q2,40nm,0.0,9.9,1989,2001,,
+base,tsmc,small,competent,197,term,任期結束。最終市值 642293 億,2030 Q4,2nm,642292.57,108440.05,1989,2000,2012,2018
+base,tsmc,small,competent,198,term,任期結束。最終市值 562645 億,2030 Q4,2nm,562644.53,118505.9,1989,2000,2011,2018
+base,tsmc,small,competent,199,term,任期結束。最終市值 585110 億,2030 Q4,2nm,585110.06,86270.5,1989,2000,2013,2019
+base,tsmc,small,competent,200,bankruptcy,公司破產,2019 Q1,40nm,496.1,-462.14,1989,2001,,
+base,tsmc,small,spam,1,bankruptcy,公司破產,1988 Q3,2um,115.21,-19.43,,,,
+base,tsmc,small,spam,2,bankruptcy,公司破產,1988 Q2,2um,117.72,-17.44,,,,
+base,tsmc,small,spam,3,bankruptcy,公司破產,1988 Q3,2um,116.12,-18.65,,,,
+base,tsmc,small,spam,4,bankruptcy,公司破產,1988 Q3,2um,114.98,-19.64,,,,
+base,tsmc,small,spam,5,bankruptcy,公司破產,1988 Q3,2um,113.71,-20.79,,,,
+base,tsmc,small,spam,6,bankruptcy,公司破產,1988 Q3,2um,113.99,-20.59,,,,
+base,tsmc,small,spam,7,bankruptcy,公司破產,1988 Q3,2um,116.24,-18.42,,,,
+base,tsmc,small,spam,8,bankruptcy,公司破產,1988 Q2,2um,117.24,-17.99,,,,
+base,tsmc,small,spam,9,bankruptcy,公司破產,1988 Q3,2um,113.49,-21.35,,,,
+base,tsmc,small,spam,10,bankruptcy,公司破產,1988 Q3,2um,116.93,-17.64,,,,
+base,tsmc,small,spam,11,bankruptcy,公司破產,1988 Q3,2um,116.97,-17.57,,,,
+base,tsmc,small,spam,12,bankruptcy,公司破產,1988 Q2,2um,117.9,-17.13,,,,
+base,tsmc,small,spam,13,bankruptcy,公司破產,1988 Q3,2um,114.09,-20.48,,,,
+base,tsmc,small,spam,14,bankruptcy,公司破產,1988 Q2,2um,118.31,-16.72,,,,
+base,tsmc,small,spam,15,bankruptcy,公司破產,1988 Q3,2um,103.42,-31.04,,,,
+base,tsmc,small,spam,16,bankruptcy,公司破產,1988 Q3,2um,116.2,-18.54,,,,
+base,tsmc,small,spam,17,bankruptcy,公司破產,1988 Q2,2um,119.49,-15.37,,,,
+base,tsmc,small,spam,18,bankruptcy,公司破產,1988 Q3,2um,116.17,-18.51,,,,
+base,tsmc,small,spam,19,bankruptcy,公司破產,1988 Q3,2um,115.97,-18.61,,,,
+base,tsmc,small,spam,20,bankruptcy,公司破產,1988 Q3,2um,114.59,-19.95,,,,
+base,tsmc,small,spam,21,bankruptcy,公司破產,1988 Q3,2um,114.9,-19.71,,,,
+base,tsmc,small,spam,22,bankruptcy,公司破產,1988 Q3,2um,115.98,-18.75,,,,
+base,tsmc,small,spam,23,bankruptcy,公司破產,1988 Q3,2um,117.94,-16.52,,,,
+base,tsmc,small,spam,24,bankruptcy,公司破產,1988 Q3,2um,105.52,-29.12,,,,
+base,tsmc,small,spam,25,bankruptcy,公司破產,1988 Q3,2um,116.48,-18.12,,,,
+base,tsmc,small,spam,26,bankruptcy,公司破產,1988 Q3,2um,114.38,-20.29,,,,
+base,tsmc,small,spam,27,bankruptcy,公司破產,1988 Q3,2um,115.15,-19.24,,,,
+base,tsmc,small,spam,28,bankruptcy,公司破產,1988 Q2,2um,117.09,-18.0,,,,
+base,tsmc,small,spam,29,bankruptcy,公司破產,1988 Q3,2um,115.54,-19.04,,,,
+base,tsmc,small,spam,30,bankruptcy,公司破產,1988 Q3,2um,113.66,-21.2,,,,
+base,tsmc,small,spam,31,bankruptcy,公司破產,1988 Q3,2um,113.08,-21.68,,,,
+base,tsmc,small,spam,32,bankruptcy,公司破產,1988 Q3,2um,114.13,-20.66,,,,
+base,tsmc,small,spam,33,bankruptcy,公司破產,1988 Q3,2um,116.03,-18.47,,,,
+base,tsmc,small,spam,34,bankruptcy,公司破產,1988 Q3,2um,116.02,-18.49,,,,
+base,tsmc,small,spam,35,bankruptcy,公司破產,1988 Q3,2um,115.41,-19.13,,,,
+base,tsmc,small,spam,36,bankruptcy,公司破產,1988 Q3,2um,115.85,-18.72,,,,
+base,tsmc,small,spam,37,bankruptcy,公司破產,1988 Q3,2um,116.0,-18.51,,,,
+base,tsmc,small,spam,38,bankruptcy,公司破產,1988 Q3,2um,116.5,-18.05,,,,
+base,tsmc,small,spam,39,bankruptcy,公司破產,1988 Q3,2um,113.23,-21.5,,,,
+base,tsmc,small,spam,40,bankruptcy,公司破產,1988 Q3,2um,114.68,-20.18,,,,
+base,tsmc,small,spam,41,bankruptcy,公司破產,1988 Q3,2um,115.12,-19.63,,,,
+base,tsmc,small,spam,42,bankruptcy,公司破產,1988 Q2,2um,116.85,-18.26,,,,
+base,tsmc,small,spam,43,bankruptcy,公司破產,1988 Q3,2um,112.88,-21.94,,,,
+base,tsmc,small,spam,44,bankruptcy,公司破產,1988 Q3,2um,114.54,-20.08,,,,
+base,tsmc,small,spam,45,bankruptcy,公司破產,1988 Q3,2um,114.87,-19.9,,,,
+base,tsmc,small,spam,46,bankruptcy,公司破產,1988 Q3,2um,116.59,-17.96,,,,
+base,tsmc,small,spam,47,bankruptcy,公司破產,1988 Q3,2um,114.3,-20.36,,,,
+base,tsmc,small,spam,48,bankruptcy,公司破產,1988 Q3,2um,104.36,-30.1,,,,
+base,tsmc,small,spam,49,bankruptcy,公司破產,1988 Q3,2um,114.36,-20.48,,,,
+base,tsmc,small,spam,50,bankruptcy,公司破產,1988 Q3,2um,114.9,-19.79,,,,
+base,tsmc,small,spam,51,bankruptcy,公司破產,1988 Q3,2um,113.97,-20.83,,,,
+base,tsmc,small,spam,52,bankruptcy,公司破產,1988 Q3,2um,115.58,-18.87,,,,
+base,tsmc,small,spam,53,bankruptcy,公司破產,1988 Q3,2um,116.14,-18.44,,,,
+base,tsmc,small,spam,54,bankruptcy,公司破產,1988 Q3,2um,114.96,-19.67,,,,
+base,tsmc,small,spam,55,bankruptcy,公司破產,1988 Q2,2um,117.5,-17.69,,,,
+base,tsmc,small,spam,56,bankruptcy,公司破產,1988 Q3,2um,115.6,-19.06,,,,
+base,tsmc,small,spam,57,bankruptcy,公司破產,1988 Q3,2um,117.14,-17.63,,,,
+base,tsmc,small,spam,58,bankruptcy,公司破產,1988 Q2,2um,116.89,-18.02,,,,
+base,tsmc,small,spam,59,bankruptcy,公司破產,1988 Q3,2um,118.07,-16.38,,,,
+base,tsmc,small,spam,60,bankruptcy,公司破產,1988 Q3,2um,115.66,-19.02,,,,
+base,tsmc,small,spam,61,bankruptcy,公司破產,1988 Q2,2um,117.4,-17.64,,,,
+base,tsmc,small,spam,62,bankruptcy,公司破產,1988 Q3,2um,117.11,-17.38,,,,
+base,tsmc,small,spam,63,bankruptcy,公司破產,1988 Q3,2um,115.4,-19.18,,,,
+base,tsmc,small,spam,64,bankruptcy,公司破產,1988 Q3,2um,113.07,-21.63,,,,
+base,tsmc,small,spam,65,bankruptcy,公司破產,1988 Q3,2um,118.53,-16.03,,,,
+base,tsmc,small,spam,66,bankruptcy,公司破產,1988 Q2,2um,117.67,-17.42,,,,
+base,tsmc,small,spam,67,bankruptcy,公司破產,1988 Q3,2um,116.72,-17.82,,,,
+base,tsmc,small,spam,68,bankruptcy,公司破產,1988 Q2,2um,117.22,-17.67,,,,
+base,tsmc,small,spam,69,bankruptcy,公司破產,1988 Q3,2um,115.31,-19.41,,,,
+base,tsmc,small,spam,70,bankruptcy,公司破產,1988 Q3,2um,116.28,-18.3,,,,
+base,tsmc,small,spam,71,bankruptcy,公司破產,1988 Q3,2um,113.26,-21.65,,,,
+base,tsmc,small,spam,72,bankruptcy,公司破產,1988 Q3,2um,117.25,-17.19,,,,
+base,tsmc,small,spam,73,bankruptcy,公司破產,1988 Q3,2um,116.76,-17.91,,,,
+base,tsmc,small,spam,74,bankruptcy,公司破產,1988 Q3,2um,113.3,-21.51,,,,
+base,tsmc,small,spam,75,bankruptcy,公司破產,1988 Q2,2um,118.43,-16.76,,,,
+base,tsmc,small,spam,76,bankruptcy,公司破產,1988 Q3,2um,114.43,-20.37,,,,
+base,tsmc,small,spam,77,bankruptcy,公司破產,1988 Q2,2um,117.2,-17.86,,,,
+base,tsmc,small,spam,78,bankruptcy,公司破產,1988 Q3,2um,115.26,-19.13,,,,
+base,tsmc,small,spam,79,bankruptcy,公司破產,1988 Q3,2um,116.34,-18.39,,,,
+base,tsmc,small,spam,80,bankruptcy,公司破產,1988 Q3,2um,115.71,-18.86,,,,
+base,tsmc,small,spam,81,bankruptcy,公司破產,1988 Q2,2um,118.46,-16.52,,,,
+base,tsmc,small,spam,82,bankruptcy,公司破產,1988 Q3,2um,116.52,-18.07,,,,
+base,tsmc,small,spam,83,bankruptcy,公司破產,1988 Q2,2um,116.52,-18.81,,,,
+base,tsmc,small,spam,84,bankruptcy,公司破產,1988 Q2,2um,117.32,-17.85,,,,
+base,tsmc,small,spam,85,bankruptcy,公司破產,1988 Q3,2um,114.35,-20.48,,,,
+base,tsmc,small,spam,86,bankruptcy,公司破產,1988 Q3,2um,115.11,-19.41,,,,
+base,tsmc,small,spam,87,bankruptcy,公司破產,1988 Q3,2um,118.96,-15.44,,,,
+base,tsmc,small,spam,88,bankruptcy,公司破產,1988 Q3,2um,113.56,-20.99,,,,
+base,tsmc,small,spam,89,bankruptcy,公司破產,1988 Q3,2um,112.84,-21.7,,,,
+base,tsmc,small,spam,90,bankruptcy,公司破產,1988 Q3,2um,117.12,-17.52,,,,
+base,tsmc,small,spam,91,bankruptcy,公司破產,1988 Q3,2um,116.82,-17.73,,,,
+base,tsmc,small,spam,92,bankruptcy,公司破產,1988 Q3,2um,116.68,-17.91,,,,
+base,tsmc,small,spam,93,bankruptcy,公司破產,1988 Q2,2um,118.44,-16.51,,,,
+base,tsmc,small,spam,94,bankruptcy,公司破產,1988 Q3,2um,117.82,-16.8,,,,
+base,tsmc,small,spam,95,bankruptcy,公司破產,1988 Q3,2um,114.71,-19.72,,,,
+base,tsmc,small,spam,96,bankruptcy,公司破產,1988 Q3,2um,115.65,-19.06,,,,
+base,tsmc,small,spam,97,bankruptcy,公司破產,1988 Q3,2um,115.16,-19.41,,,,
+base,tsmc,small,spam,98,bankruptcy,公司破產,1988 Q3,2um,115.27,-19.4,,,,
+base,tsmc,small,spam,99,bankruptcy,公司破產,1988 Q3,2um,115.21,-19.59,,,,
+base,tsmc,small,spam,100,bankruptcy,公司破產,1988 Q3,2um,114.31,-20.33,,,,
+base,tsmc,small,spam,101,bankruptcy,公司破產,1988 Q3,2um,116.77,-17.6,,,,
+base,tsmc,small,spam,102,bankruptcy,公司破產,1988 Q3,2um,115.23,-19.56,,,,
+base,tsmc,small,spam,103,bankruptcy,公司破產,1988 Q3,2um,115.18,-19.33,,,,
+base,tsmc,small,spam,104,bankruptcy,公司破產,1988 Q3,2um,115.15,-19.34,,,,
+base,tsmc,small,spam,105,bankruptcy,公司破產,1988 Q3,2um,116.89,-17.55,,,,
+base,tsmc,small,spam,106,bankruptcy,公司破產,1988 Q3,2um,113.95,-20.89,,,,
+base,tsmc,small,spam,107,bankruptcy,公司破產,1988 Q3,2um,116.25,-18.24,,,,
+base,tsmc,small,spam,108,bankruptcy,公司破產,1988 Q3,2um,116.59,-18.0,,,,
+base,tsmc,small,spam,109,bankruptcy,公司破產,1988 Q3,2um,117.25,-17.48,,,,
+base,tsmc,small,spam,110,bankruptcy,公司破產,1988 Q3,2um,115.61,-18.87,,,,
+base,tsmc,small,spam,111,bankruptcy,公司破產,1988 Q3,2um,116.37,-18.04,,,,
+base,tsmc,small,spam,112,bankruptcy,公司破產,1988 Q3,2um,115.44,-19.21,,,,
+base,tsmc,small,spam,113,bankruptcy,公司破產,1988 Q2,2um,117.72,-17.36,,,,
+base,tsmc,small,spam,114,bankruptcy,公司破產,1988 Q2,2um,118.66,-16.33,,,,
+base,tsmc,small,spam,115,bankruptcy,公司破產,1988 Q3,2um,117.3,-17.41,,,,
+base,tsmc,small,spam,116,bankruptcy,公司破產,1988 Q3,2um,113.57,-21.02,,,,
+base,tsmc,small,spam,117,bankruptcy,公司破產,1988 Q2,2um,118.2,-16.93,,,,
+base,tsmc,small,spam,118,bankruptcy,公司破產,1988 Q3,2um,116.15,-18.6,,,,
+base,tsmc,small,spam,119,bankruptcy,公司破產,1988 Q3,2um,117.98,-16.53,,,,
+base,tsmc,small,spam,120,bankruptcy,公司破產,1988 Q3,2um,116.05,-18.46,,,,
+base,tsmc,small,spam,121,bankruptcy,公司破產,1988 Q3,2um,113.65,-21.12,,,,
+base,tsmc,small,spam,122,bankruptcy,公司破產,1988 Q2,2um,117.02,-18.05,,,,
+base,tsmc,small,spam,123,bankruptcy,公司破產,1988 Q3,2um,113.86,-20.9,,,,
+base,tsmc,small,spam,124,bankruptcy,公司破產,1988 Q3,2um,116.44,-18.25,,,,
+base,tsmc,small,spam,125,bankruptcy,公司破產,1988 Q3,2um,113.07,-21.5,,,,
+base,tsmc,small,spam,126,bankruptcy,公司破產,1988 Q2,2um,119.38,-15.59,,,,
+base,tsmc,small,spam,127,bankruptcy,公司破產,1988 Q3,2um,115.06,-19.57,,,,
+base,tsmc,small,spam,128,bankruptcy,公司破產,1988 Q2,2um,118.2,-16.8,,,,
+base,tsmc,small,spam,129,bankruptcy,公司破產,1988 Q3,2um,115.19,-19.58,,,,
+base,tsmc,small,spam,130,bankruptcy,公司破產,1988 Q3,2um,120.23,-14.24,,,,
+base,tsmc,small,spam,131,bankruptcy,公司破產,1988 Q3,2um,115.51,-19.25,,,,
+base,tsmc,small,spam,132,bankruptcy,公司破產,1988 Q2,2um,119.51,-15.39,,,,
+base,tsmc,small,spam,133,bankruptcy,公司破產,1988 Q3,2um,115.58,-18.93,,,,
+base,tsmc,small,spam,134,bankruptcy,公司破產,1988 Q3,2um,115.18,-19.33,,,,
+base,tsmc,small,spam,135,bankruptcy,公司破產,1988 Q3,2um,116.2,-18.43,,,,
+base,tsmc,small,spam,136,bankruptcy,公司破產,1988 Q3,2um,116.46,-18.25,,,,
+base,tsmc,small,spam,137,bankruptcy,公司破產,1988 Q3,2um,114.83,-19.71,,,,
+base,tsmc,small,spam,138,bankruptcy,公司破產,1988 Q3,2um,116.35,-18.29,,,,
+base,tsmc,small,spam,139,bankruptcy,公司破產,1988 Q3,2um,116.21,-18.38,,,,
+base,tsmc,small,spam,140,bankruptcy,公司破產,1988 Q3,2um,115.67,-18.97,,,,
+base,tsmc,small,spam,141,bankruptcy,公司破產,1988 Q3,2um,118.09,-16.41,,,,
+base,tsmc,small,spam,142,bankruptcy,公司破產,1988 Q3,2um,115.29,-19.35,,,,
+base,tsmc,small,spam,143,bankruptcy,公司破產,1988 Q2,2um,116.6,-18.68,,,,
+base,tsmc,small,spam,144,bankruptcy,公司破產,1988 Q3,2um,116.94,-17.59,,,,
+base,tsmc,small,spam,145,bankruptcy,公司破產,1988 Q3,2um,117.01,-17.37,,,,
+base,tsmc,small,spam,146,bankruptcy,公司破產,1988 Q3,2um,116.45,-18.19,,,,
+base,tsmc,small,spam,147,bankruptcy,公司破產,1988 Q3,2um,118.04,-16.32,,,,
+base,tsmc,small,spam,148,bankruptcy,公司破產,1988 Q2,2um,119.36,-15.54,,,,
+base,tsmc,small,spam,149,bankruptcy,公司破產,1988 Q2,2um,117.22,-17.96,,,,
+base,tsmc,small,spam,150,bankruptcy,公司破產,1988 Q3,2um,116.44,-18.33,,,,
+base,tsmc,small,spam,151,bankruptcy,公司破產,1988 Q3,2um,114.31,-20.22,,,,
+base,tsmc,small,spam,152,bankruptcy,公司破產,1988 Q3,2um,114.14,-20.68,,,,
+base,tsmc,small,spam,153,bankruptcy,公司破產,1988 Q3,2um,115.96,-18.65,,,,
+base,tsmc,small,spam,154,bankruptcy,公司破產,1988 Q3,2um,116.02,-18.7,,,,
+base,tsmc,small,spam,155,bankruptcy,公司破產,1988 Q3,2um,115.44,-18.98,,,,
+base,tsmc,small,spam,156,bankruptcy,公司破產,1988 Q3,2um,115.06,-19.65,,,,
+base,tsmc,small,spam,157,bankruptcy,公司破產,1988 Q3,2um,114.66,-20.11,,,,
+base,tsmc,small,spam,158,bankruptcy,公司破產,1988 Q3,2um,104.94,-29.44,,,,
+base,tsmc,small,spam,159,bankruptcy,公司破產,1988 Q3,2um,115.18,-19.51,,,,
+base,tsmc,small,spam,160,bankruptcy,公司破產,1988 Q3,2um,115.81,-18.98,,,,
+base,tsmc,small,spam,161,bankruptcy,公司破產,1988 Q3,2um,114.91,-19.74,,,,
+base,tsmc,small,spam,162,bankruptcy,公司破產,1988 Q3,2um,113.56,-21.21,,,,
+base,tsmc,small,spam,163,bankruptcy,公司破產,1988 Q3,2um,114.1,-20.56,,,,
+base,tsmc,small,spam,164,bankruptcy,公司破產,1988 Q3,2um,116.76,-17.73,,,,
+base,tsmc,small,spam,165,bankruptcy,公司破產,1988 Q2,2um,116.61,-18.25,,,,
+base,tsmc,small,spam,166,bankruptcy,公司破產,1988 Q3,2um,113.02,-21.64,,,,
+base,tsmc,small,spam,167,bankruptcy,公司破產,1988 Q3,2um,113.99,-20.68,,,,
+base,tsmc,small,spam,168,bankruptcy,公司破產,1988 Q3,2um,115.09,-19.57,,,,
+base,tsmc,small,spam,169,bankruptcy,公司破產,1988 Q3,2um,114.37,-20.32,,,,
+base,tsmc,small,spam,170,bankruptcy,公司破產,1988 Q3,2um,117.13,-17.39,,,,
+base,tsmc,small,spam,171,bankruptcy,公司破產,1988 Q3,2um,115.6,-18.88,,,,
+base,tsmc,small,spam,172,bankruptcy,公司破產,1988 Q3,2um,115.97,-18.58,,,,
+base,tsmc,small,spam,173,bankruptcy,公司破產,1988 Q3,2um,115.61,-18.92,,,,
+base,tsmc,small,spam,174,bankruptcy,公司破產,1988 Q3,2um,116.05,-18.76,,,,
+base,tsmc,small,spam,175,bankruptcy,公司破產,1988 Q3,2um,115.4,-19.26,,,,
+base,tsmc,small,spam,176,bankruptcy,公司破產,1988 Q2,2um,117.32,-17.93,,,,
+base,tsmc,small,spam,177,bankruptcy,公司破產,1988 Q3,2um,116.25,-18.31,,,,
+base,tsmc,small,spam,178,bankruptcy,公司破產,1988 Q3,2um,115.59,-18.96,,,,
+base,tsmc,small,spam,179,bankruptcy,公司破產,1988 Q3,2um,104.85,-29.59,,,,
+base,tsmc,small,spam,180,bankruptcy,公司破產,1988 Q3,2um,114.77,-19.93,,,,
+base,tsmc,small,spam,181,bankruptcy,公司破產,1988 Q3,2um,116.12,-18.55,,,,
+base,tsmc,small,spam,182,bankruptcy,公司破產,1988 Q3,2um,114.87,-19.65,,,,
+base,tsmc,small,spam,183,bankruptcy,公司破產,1988 Q3,2um,111.93,-23.02,,,,
+base,tsmc,small,spam,184,bankruptcy,公司破產,1988 Q3,2um,117.3,-17.17,,,,
+base,tsmc,small,spam,185,bankruptcy,公司破產,1988 Q3,2um,114.92,-19.73,,,,
+base,tsmc,small,spam,186,bankruptcy,公司破產,1988 Q2,2um,117.13,-17.88,,,,
+base,tsmc,small,spam,187,bankruptcy,公司破產,1988 Q3,2um,115.7,-18.9,,,,
+base,tsmc,small,spam,188,bankruptcy,公司破產,1988 Q3,2um,112.93,-21.83,,,,
+base,tsmc,small,spam,189,bankruptcy,公司破產,1988 Q3,2um,114.66,-20.12,,,,
+base,tsmc,small,spam,190,bankruptcy,公司破產,1988 Q3,2um,117.96,-16.56,,,,
+base,tsmc,small,spam,191,bankruptcy,公司破產,1988 Q3,2um,116.74,-17.8,,,,
+base,tsmc,small,spam,192,bankruptcy,公司破產,1988 Q3,2um,114.11,-20.64,,,,
+base,tsmc,small,spam,193,bankruptcy,公司破產,1988 Q3,2um,117.95,-16.62,,,,
+base,tsmc,small,spam,194,bankruptcy,公司破產,1988 Q3,2um,115.0,-19.77,,,,
+base,tsmc,small,spam,195,bankruptcy,公司破產,1988 Q3,2um,115.17,-19.52,,,,
+base,tsmc,small,spam,196,bankruptcy,公司破產,1988 Q2,2um,117.68,-17.3,,,,
+base,tsmc,small,spam,197,bankruptcy,公司破產,1988 Q3,2um,113.56,-21.29,,,,
+base,tsmc,small,spam,198,bankruptcy,公司破產,1988 Q2,2um,116.83,-18.45,,,,
+base,tsmc,small,spam,199,bankruptcy,公司破產,1988 Q3,2um,114.68,-20.04,,,,
+base,tsmc,small,spam,200,bankruptcy,公司破產,1988 Q3,2um,116.26,-18.3,,,,
+base,tsmc,mid,competent,1,term,任期結束。最終市值 558260 億,2030 Q4,2nm,558259.59,73267.07,1989,2000,2013,2019
+base,tsmc,mid,competent,2,bankruptcy,公司破產,2007 Q1,0.25um,147.71,-115.28,1989,,,
+base,tsmc,mid,competent,3,bankruptcy,破產清算：帳面淨值連續 4 季為負（最終淨值 -1305.7 億）。,2023 Q2,7nm,0.0,-166.95,1988,2000,2016,2022
+base,tsmc,mid,competent,4,bankruptcy,公司破產,2008 Q2,0.18um,331.22,-81.77,1989,2008,,
+base,tsmc,mid,competent,5,term,任期結束。最終市值 433576 億,2030 Q4,2nm,433576.05,44666.36,1989,2001,2014,2020
+base,tsmc,mid,competent,6,bankruptcy,破產清算：帳面淨值連續 4 季為負（最終淨值 -256.6 億）。,2015 Q3,40nm,0.0,16.46,1989,2002,,
+base,tsmc,mid,competent,7,bankruptcy,公司破產,2013 Q1,65nm,642.15,-243.73,1989,2002,,
+base,tsmc,mid,competent,8,bankruptcy,公司破產,2010 Q3,90nm,851.52,-194.09,1989,2002,,
+base,tsmc,mid,competent,9,term,任期結束。最終市值 28108 億,2030 Q4,5nm,28107.79,1497.7,1989,2000,2016,2028
+base,tsmc,mid,competent,10,term,任期結束。最終市值 644943 億,2030 Q4,2nm,644943.06,155995.03,1988,2000,2010,2016
+base,tsmc,mid,competent,11,bankruptcy,公司破產,2011 Q3,90nm,651.83,-163.48,1989,2002,,
+base,tsmc,mid,competent,12,bankruptcy,公司破產,2013 Q3,90nm,248.25,-223.96,1989,2001,,
+base,tsmc,mid,competent,13,term,任期結束。最終市值 609165 億,2030 Q4,2nm,609164.86,120690.09,1988,2000,2012,2018
+base,tsmc,mid,competent,14,bankruptcy,公司破產,2010 Q4,0.13um,0.0,-69.7,1989,2004,,
+base,tsmc,mid,competent,15,term,任期結束。最終市值 542634 億,2030 Q4,2nm,542633.84,93949.87,1989,2000,2012,2019
+base,tsmc,mid,competent,16,term,任期結束。最終市值 752955 億,2030 Q4,2nm,752954.81,136265.49,1989,2000,2011,2017
+base,tsmc,mid,competent,17,term,任期結束。最終市值 587768 億,2030 Q4,2nm,587768.29,108614.59,1988,2000,2011,2017
+base,tsmc,mid,competent,18,term,任期結束。最終市值 363322 億,2030 Q4,2nm,363322.01,36566.11,1989,2000,2014,2020
+base,tsmc,mid,competent,19,bankruptcy,破產清算：帳面淨值連續 4 季為負（最終淨值 -380.8 億）。,2015 Q2,40nm,0.0,43.93,1989,2002,,
+base,tsmc,mid,competent,20,bankruptcy,公司破產,2005 Q1,0.35um,12.63,-72.96,1989,,,
+base,tsmc,mid,competent,21,term,任期結束。最終市值 639162 億,2030 Q4,2nm,639162.32,143459.24,1989,2000,2011,2017
+base,tsmc,mid,competent,22,bankruptcy,破產清算：帳面淨值連續 4 季為負（最終淨值 -190.0 億）。,2013 Q4,90nm,0.0,-2.38,1989,2002,,
+base,tsmc,mid,competent,23,bankruptcy,公司破產,2009 Q4,90nm,1088.08,-103.75,1989,2003,,
+base,tsmc,mid,competent,24,term,任期結束。最終市值 454925 億,2030 Q4,2nm,454924.9,44378.24,1989,2001,2013,2020
+base,tsmc,mid,competent,25,term,任期結束。最終市值 599683 億,2030 Q4,2nm,599683.49,93466.91,1989,2000,2011,2018
+base,tsmc,mid,competent,26,term,任期結束。最終市值 615471 億,2030 Q4,2nm,615470.89,104965.34,1989,2000,2012,2017
+base,tsmc,mid,competent,27,term,任期結束。最終市值 102820 億,2030 Q4,2nm,102819.88,3635.53,1989,2001,2015,2023
+base,tsmc,mid,competent,28,term,任期結束。最終市值 144282 億,2030 Q4,2nm,144282.08,7864.07,1989,2001,2014,2022
+base,tsmc,mid,competent,29,term,任期結束。最終市值 582689 億,2030 Q4,2nm,582689.05,90085.27,1989,2000,2013,2019
+base,tsmc,mid,competent,30,term,任期結束。最終市值 595287 億,2030 Q4,2nm,595286.93,94269.56,1989,2001,2012,2018
+base,tsmc,mid,competent,31,term,任期結束。最終市值 716143 億,2030 Q4,2nm,716143.49,147080.26,1989,1999,2010,2017
+base,tsmc,mid,competent,32,term,任期結束。最終市值 481547 億,2030 Q4,2nm,481546.88,87235.21,1989,2000,2012,2018
+base,tsmc,mid,competent,33,term,任期結束。最終市值 664525 億,2030 Q4,2nm,664525.28,151148.61,1989,2000,2011,2017
+base,tsmc,mid,competent,34,bankruptcy,公司破產,2010 Q3,90nm,870.31,-187.91,1989,2002,,
+base,tsmc,mid,competent,35,bankruptcy,公司破產,2006 Q1,0.18um,0.0,-78.18,1989,2005,,
+base,tsmc,mid,competent,36,bankruptcy,公司破產,2013 Q1,65nm,898.91,-269.14,1989,2002,,
+base,tsmc,mid,competent,37,term,任期結束。最終市值 477907 億,2030 Q4,2nm,477906.67,107510.23,1989,2000,2012,2018
+base,tsmc,mid,competent,38,term,任期結束。最終市值 635538 億,2030 Q4,2nm,635537.73,129229.08,1989,1999,2012,2017
+base,tsmc,mid,competent,39,term,任期結束。最終市值 660094 億,2030 Q4,2nm,660094.11,149375.3,1989,2000,2010,2017
+base,tsmc,mid,competent,40,bankruptcy,公司破產,2002 Q4,0.5um,132.7,-56.35,1989,,,
+base,tsmc,mid,competent,41,term,任期結束。最終市值 684072 億,2030 Q4,2nm,684071.67,120556.84,1989,2000,2011,2017
+base,tsmc,mid,competent,42,term,任期結束。最終市值 585264 億,2030 Q4,2nm,585263.94,97011.76,1989,2000,2012,2019
+base,tsmc,mid,competent,43,bankruptcy,公司破產,2013 Q1,90nm,0.0,-40.11,1989,2003,,
+base,tsmc,mid,competent,44,bankruptcy,公司破產,2022 Q3,16nm,1387.85,-425.29,1989,2000,2017,
+base,tsmc,mid,competent,45,term,任期結束。最終市值 650829 億,2030 Q4,2nm,650829.5,136827.3,1989,1999,2011,2017
+base,tsmc,mid,competent,46,term,任期結束。最終市值 594250 億,2030 Q4,2nm,594250.39,141687.13,1989,1999,2010,2016
+base,tsmc,mid,competent,47,term,任期結束。最終市值 623843 億,2030 Q4,2nm,623842.76,124176.99,1989,2000,2012,2018
+base,tsmc,mid,competent,48,bankruptcy,公司破產,2013 Q1,65nm,1299.19,-172.23,1989,2001,,
+base,tsmc,mid,competent,49,bankruptcy,公司破產,2010 Q3,90nm,418.18,-360.96,1989,2002,,
+base,tsmc,mid,competent,50,term,任期結束。最終市值 619083 億,2030 Q4,2nm,619083.14,135581.39,1989,2000,2012,2017
+base,tsmc,mid,competent,51,bankruptcy,公司破產,2003 Q4,0.5um,10.21,-51.3,1989,,,
+base,tsmc,mid,competent,52,term,任期結束。最終市值 632231 億,2030 Q4,2nm,632230.6,128160.16,1989,1999,2011,2017
+base,tsmc,mid,competent,53,bankruptcy,公司破產,2014 Q2,65nm,625.93,-89.3,1989,2002,,
+base,tsmc,mid,competent,54,bankruptcy,公司破產,2011 Q3,0.13um,447.2,-142.5,1989,2003,,
+base,tsmc,mid,competent,55,term,任期結束。最終市值 620778 億,2030 Q4,2nm,620778.47,110313.65,1989,2000,2011,2018
+base,tsmc,mid,competent,56,term,任期結束。最終市值 594114 億,2030 Q4,2nm,594114.38,114086.86,1989,2000,2011,2018
+base,tsmc,mid,competent,57,bankruptcy,公司破產,2013 Q1,90nm,357.44,-203.91,1989,2002,,
+base,tsmc,mid,competent,58,bankruptcy,公司破產,2018 Q2,40nm,354.38,-284.08,1989,2001,,
+base,tsmc,mid,competent,59,term,任期結束。最終市值 286690 億,2030 Q4,2nm,286689.99,34613.05,1989,2000,2013,2020
+base,tsmc,mid,competent,60,bankruptcy,公司破產,2013 Q3,65nm,1049.78,-254.93,1989,2002,,
+base,tsmc,mid,competent,61,term,任期結束。最終市值 606828 億,2030 Q4,2nm,606828.23,91232.15,1988,2000,2013,2019
+base,tsmc,mid,competent,62,term,任期結束。最終市值 547642 億,2030 Q4,2nm,547642.23,91094.91,1990,2000,2011,2017
+base,tsmc,mid,competent,63,term,任期結束。最終市值 647805 億,2030 Q4,2nm,647804.9,112853.13,1989,2001,2011,2017
+base,tsmc,mid,competent,64,bankruptcy,公司破產,2014 Q2,65nm,0.0,-119.7,1989,2001,,
+base,tsmc,mid,competent,65,term,任期結束。最終市值 577086 億,2030 Q4,2nm,577086.18,116437.45,1989,2000,2010,2017
+base,tsmc,mid,competent,66,term,任期結束。最終市值 618636 億,2030 Q4,2nm,618635.77,112801.4,1989,2000,2012,2018
+base,tsmc,mid,competent,67,term,任期結束。最終市值 399618 億,2030 Q4,2nm,399618.24,34328.29,1989,2000,2013,2020
+base,tsmc,mid,competent,68,bankruptcy,公司破產,2014 Q4,90nm,235.76,-197.71,1989,2002,,
+base,tsmc,mid,competent,69,bankruptcy,公司破產,2013 Q2,0.13um,189.21,-163.17,1989,2003,,
+base,tsmc,mid,competent,70,bankruptcy,公司破產,2002 Q4,0.35um,214.17,-46.52,1989,,,
+base,tsmc,mid,competent,71,term,任期結束。最終市值 649190 億,2030 Q4,2nm,649189.75,166562.18,1989,2000,2010,2016
+base,tsmc,mid,competent,72,term,任期結束。最終市值 646305 億,2030 Q4,2nm,646305.06,134128.3,1989,2001,2011,2017
+base,tsmc,mid,competent,73,bankruptcy,公司破產,2008 Q3,0.13um,428.97,-212.35,1989,2004,,
+base,tsmc,mid,competent,74,term,任期結束。最終市值 522343 億,2030 Q4,2nm,522343.03,111819.28,1989,2000,2012,2017
+base,tsmc,mid,competent,75,bankruptcy,公司破產,2010 Q1,0.18um,33.86,-165.51,1989,2005,,
+base,tsmc,mid,competent,76,term,任期結束。最終市值 409178 億,2030 Q4,2nm,409177.64,48754.73,1990,2000,2013,2020
+base,tsmc,mid,competent,77,bankruptcy,公司破產,2010 Q1,90nm,737.12,-284.54,1989,2001,,
+base,tsmc,mid,competent,78,bankruptcy,公司破產,2014 Q1,40nm,1336.11,-313.42,1989,2000,,
+base,tsmc,mid,competent,79,bankruptcy,公司破產,2014 Q3,90nm,0.0,-165.12,1989,2001,,
+base,tsmc,mid,competent,80,bankruptcy,公司破產,2016 Q3,40nm,1336.7,-279.62,1989,2002,,
+base,tsmc,mid,competent,81,term,任期結束。最終市值 40267 億,2030 Q4,3nm,40267.42,662.82,1989,2001,2015,2024
+base,tsmc,mid,competent,82,term,任期結束。最終市值 611350 億,2030 Q4,2nm,611349.76,108571.89,1989,2000,2011,2017
+base,tsmc,mid,competent,83,bankruptcy,公司破產,2013 Q3,90nm,743.77,-138.83,1989,2002,,
+base,tsmc,mid,competent,84,bankruptcy,公司破產,2015 Q1,65nm,539.1,-106.71,1989,2002,,
+base,tsmc,mid,competent,85,term,任期結束。最終市值 576911 億,2030 Q4,2nm,576910.73,109941.27,1989,2000,2011,2018
+base,tsmc,mid,competent,86,bankruptcy,公司破產,2014 Q4,65nm,0.0,-472.82,1989,2001,,
+base,tsmc,mid,competent,87,term,任期結束。最終市值 566514 億,2030 Q4,2nm,566513.94,115793.68,1989,2000,2012,2018
+base,tsmc,mid,competent,88,term,任期結束。最終市值 105189 億,2030 Q4,2nm,105189.39,3143.73,1989,2001,2015,2023
+base,tsmc,mid,competent,89,bankruptcy,公司破產,2006 Q3,0.35um,0.0,-59.92,1989,,,
+base,tsmc,mid,competent,90,term,任期結束。最終市值 558329 億,2030 Q4,2nm,558328.97,87312.11,1989,2001,2012,2019
+base,tsmc,mid,competent,91,bankruptcy,公司破產,2030 Q3,7nm,0.0,-1203.23,1989,2001,2015,2028
+base,tsmc,mid,competent,92,term,任期結束。最終市值 580772 億,2030 Q4,2nm,580772.31,69034.2,1989,2000,2013,2020
+base,tsmc,mid,competent,93,term,任期結束。最終市值 627813 億,2030 Q4,2nm,627813.36,134213.42,1988,1999,2011,2017
+base,tsmc,mid,competent,94,term,任期結束。最終市值 578667 億,2030 Q4,2nm,578666.7,108057.48,1989,2000,2012,2018
+base,tsmc,mid,competent,95,bankruptcy,公司破產,2019 Q4,40nm,130.49,-397.85,1989,2001,,
+base,tsmc,mid,competent,96,bankruptcy,公司破產,2002 Q2,0.35um,324.38,-83.1,1989,,,
+base,tsmc,mid,competent,97,term,任期結束。最終市值 435379 億,2030 Q4,2nm,435378.71,62606.14,1989,2001,2012,2020
+base,tsmc,mid,competent,98,term,任期結束。最終市值 559103 億,2030 Q4,2nm,559103.13,103958.31,1989,2000,2012,2018
+base,tsmc,mid,competent,99,term,任期結束。最終市值 661215 億,2030 Q4,2nm,661215.31,124150.56,1989,2000,2011,2018
+base,tsmc,mid,competent,100,term,任期結束。最終市值 777319 億,2030 Q4,2nm,777319.05,173697.0,1989,1999,2010,2016
+base,tsmc,mid,competent,101,term,任期結束。最終市值 651701 億,2030 Q4,2nm,651701.24,114909.84,1989,2000,2012,2018
+base,tsmc,mid,competent,102,term,任期結束。最終市值 539693 億,2030 Q4,2nm,539693.17,74021.66,1989,2000,2012,2019
+base,tsmc,mid,competent,103,term,任期結束。最終市值 712506 億,2030 Q4,2nm,712506.5,128926.72,1989,2000,2011,2018
+base,tsmc,mid,competent,104,bankruptcy,公司破產,2006 Q3,0.25um,279.51,-109.57,1989,,,
+base,tsmc,mid,competent,105,term,任期結束。最終市值 643008 億,2030 Q4,2nm,643008.18,139466.6,1989,2000,2011,2018
+base,tsmc,mid,competent,106,term,任期結束。最終市值 511873 億,2030 Q4,2nm,511872.71,78751.73,1990,2000,2013,2019
+base,tsmc,mid,competent,107,term,任期結束。最終市值 725281 億,2030 Q4,2nm,725280.57,148569.41,1989,2000,2010,2017
+base,tsmc,mid,competent,108,term,任期結束。最終市值 373418 億,2030 Q4,2nm,373418.3,33675.06,1989,2001,2014,2020
+base,tsmc,mid,competent,109,term,任期結束。最終市值 630927 億,2030 Q4,2nm,630927.48,103684.42,1989,2001,2013,2019
+base,tsmc,mid,competent,110,term,任期結束。最終市值 555910 億,2030 Q4,2nm,555909.67,91244.57,1989,2000,2012,2018
+base,tsmc,mid,competent,111,term,任期結束。最終市值 642865 億,2030 Q4,2nm,642864.91,139370.61,1990,2000,2011,2017
+base,tsmc,mid,competent,112,term,任期結束。最終市值 754438 億,2030 Q4,2nm,754438.07,166146.08,1989,2000,2010,2016
+base,tsmc,mid,competent,113,delisting,股票下市：股價 2.24 元或市值 29.8 億連續 4 季低於門檻。,2004 Q2,0.18um,29.8,100.21,1989,2004,,
+base,tsmc,mid,competent,114,term,任期結束。最終市值 575021 億,2030 Q4,2nm,575020.6,85271.68,1989,2001,2013,2019
+base,tsmc,mid,competent,115,term,任期結束。最終市值 658701 億,2030 Q4,2nm,658700.94,104946.77,1989,2000,2012,2018
+base,tsmc,mid,competent,116,term,任期結束。最終市值 694546 億,2030 Q4,2nm,694546.26,115890.15,1990,2000,2011,2017
+base,tsmc,mid,competent,117,term,任期結束。最終市值 484900 億,2030 Q4,2nm,484899.53,107464.53,1989,2000,2012,2018
+base,tsmc,mid,competent,118,term,任期結束。最終市值 606750 億,2030 Q4,2nm,606749.79,130000.02,1988,1999,2011,2017
+base,tsmc,mid,competent,119,bankruptcy,公司破產,2002 Q4,0.35um,207.47,-82.2,1989,,,
+base,tsmc,mid,competent,120,term,任期結束。最終市值 532165 億,2030 Q4,2nm,532164.71,107369.76,1989,2000,2012,2018
+base,tsmc,mid,competent,121,bankruptcy,公司破產,2020 Q4,16nm,2456.46,-668.93,1989,2000,2014,
+base,tsmc,mid,competent,122,bankruptcy,公司破產,2009 Q4,0.18um,206.84,-253.05,1989,2004,,
+base,tsmc,mid,competent,123,term,任期結束。最終市值 504675 億,2030 Q4,2nm,504674.9,65095.97,1989,2001,2013,2020
+base,tsmc,mid,competent,124,term,任期結束。最終市值 522950 億,2030 Q4,2nm,522949.57,97804.58,1990,2000,2012,2018
+base,tsmc,mid,competent,125,bankruptcy,公司破產,2006 Q3,0.25um,215.4,-60.91,1989,,,
+base,tsmc,mid,competent,126,term,任期結束。最終市值 728514 億,2030 Q4,2nm,728514.24,149286.79,1989,2000,2011,2016
+base,tsmc,mid,competent,127,bankruptcy,公司破產,2013 Q3,65nm,526.47,-234.46,1989,2001,,
+base,tsmc,mid,competent,128,term,任期結束。最終市值 651520 億,2030 Q4,2nm,651520.0,98780.31,1989,2001,2012,2018
+base,tsmc,mid,competent,129,term,任期結束。最終市值 655939 億,2030 Q4,2nm,655938.9,126847.6,1990,1999,2011,2017
+base,tsmc,mid,competent,130,term,任期結束。最終市值 269829 億,2030 Q4,2nm,269828.73,11573.87,1989,2001,2015,2022
+base,tsmc,mid,competent,131,term,任期結束。最終市值 672701 億,2030 Q4,2nm,672700.59,139517.35,1989,2000,2010,2017
+base,tsmc,mid,competent,132,term,任期結束。最終市值 579031 億,2030 Q4,2nm,579030.96,99827.01,1989,2000,2011,2018
+base,tsmc,mid,competent,133,bankruptcy,公司破產,2015 Q1,90nm,109.94,-150.21,1989,2001,,
+base,tsmc,mid,competent,134,term,任期結束。最終市值 28316 億,2030 Q4,3nm,28316.24,2012.26,1989,2001,2015,2025
+base,tsmc,mid,competent,135,bankruptcy,公司破產,2016 Q2,65nm,0.0,-309.75,1989,2002,,
+base,tsmc,mid,competent,136,term,任期結束。最終市值 478514 億,2030 Q4,2nm,478514.23,50394.18,1989,2000,2013,2020
+base,tsmc,mid,competent,137,bankruptcy,公司破產,2018 Q2,28nm,1912.62,-272.6,1989,2000,2017,
+base,tsmc,mid,competent,138,term,任期結束。最終市值 615828 億,2030 Q4,2nm,615827.99,134670.94,1988,2000,2011,2017
+base,tsmc,mid,competent,139,delisting,股票下市：股價 0.00 元或市值 0.0 億連續 4 季低於門檻。,2018 Q2,28nm,0.0,155.96,1989,2001,2016,
+base,tsmc,mid,competent,140,bankruptcy,公司破產,2009 Q1,0.13um,381.44,-237.96,1989,2003,,
+base,tsmc,mid,competent,141,term,任期結束。最終市值 64369 億,2030 Q4,3nm,64368.6,1123.56,1989,2001,2015,2022
+base,tsmc,mid,competent,142,term,任期結束。最終市值 152410 億,2030 Q4,2nm,152410.36,4783.36,1989,2001,2014,2022
+base,tsmc,mid,competent,143,bankruptcy,公司破產,2009 Q4,0.13um,480.08,-106.87,1989,2003,,
+base,tsmc,mid,competent,144,bankruptcy,公司破產,2009 Q2,0.13um,443.0,-202.13,1989,2003,,
+base,tsmc,mid,competent,145,bankruptcy,公司破產,2009 Q3,0.13um,445.01,-125.78,1989,2004,,
+base,tsmc,mid,competent,146,delisting,股票下市：股價 0.00 元或市值 0.0 億連續 4 季低於門檻。,2015 Q4,90nm,0.0,0.0,1989,2003,,
+base,tsmc,mid,competent,147,term,任期結束。最終市值 624016 億,2030 Q4,2nm,624015.67,113002.2,1989,2000,2011,2017
+base,tsmc,mid,competent,148,bankruptcy,公司破產,2023 Q1,16nm,1053.5,-617.42,1989,2000,2015,
+base,tsmc,mid,competent,149,delisting,股票下市：股價 0.00 元或市值 0.0 億連續 4 季低於門檻。,2006 Q2,0.25um,0.0,10.12,1989,,,
+base,tsmc,mid,competent,150,bankruptcy,公司破產,2010 Q2,0.13um,492.26,-170.84,1989,2004,,
+base,tsmc,mid,competent,151,bankruptcy,公司破產,2012 Q2,90nm,606.24,-130.12,1989,2002,,
+base,tsmc,mid,competent,152,bankruptcy,公司破產,2010 Q1,90nm,969.79,-211.67,1989,2001,,
+base,tsmc,mid,competent,153,bankruptcy,公司破產,2014 Q1,90nm,403.4,-211.67,1989,2001,,
+base,tsmc,mid,competent,154,bankruptcy,公司破產,2021 Q2,40nm,816.92,-200.86,1989,2002,,
+base,tsmc,mid,competent,155,term,任期結束。最終市值 419819 億,2030 Q4,2nm,419819.34,104545.14,1990,2000,2011,2017
+base,tsmc,mid,competent,156,term,任期結束。最終市值 758338 億,2030 Q4,2nm,758338.23,148247.36,1988,2000,2011,2017
+base,tsmc,mid,competent,157,bankruptcy,公司破產,2005 Q2,0.35um,0.0,-123.73,1989,,,
+base,tsmc,mid,competent,158,term,任期結束。最終市值 473975 億,2030 Q4,2nm,473975.48,82959.94,1989,2001,2012,2018
+base,tsmc,mid,competent,159,bankruptcy,公司破產,2018 Q3,28nm,1550.31,-402.84,1989,2001,2017,
+base,tsmc,mid,competent,160,term,任期結束。最終市值 89132 億,2030 Q4,2nm,89131.58,4554.09,1989,2001,2014,2023
+base,tsmc,mid,competent,161,bankruptcy,公司破產,2008 Q4,0.25um,32.8,-115.92,1989,,,
+base,tsmc,mid,competent,162,bankruptcy,公司破產,2014 Q2,90nm,297.02,-293.05,1989,2001,,
+base,tsmc,mid,competent,163,term,任期結束。最終市值 699532 億,2030 Q4,2nm,699532.13,153605.15,1990,1999,2010,2017
+base,tsmc,mid,competent,164,term,任期結束。最終市值 561497 億,2030 Q4,2nm,561496.82,87506.93,1989,2000,2013,2019
+base,tsmc,mid,competent,165,bankruptcy,公司破產,2022 Q4,16nm,1386.74,-890.73,1989,2000,2016,
+base,tsmc,mid,competent,166,term,任期結束。最終市值 465644 億,2030 Q4,2nm,465644.29,53918.72,1989,2001,2014,2020
+base,tsmc,mid,competent,167,term,任期結束。最終市值 603731 億,2030 Q4,2nm,603730.96,111089.64,1989,2000,2012,2018
+base,tsmc,mid,competent,168,bankruptcy,公司破產,2010 Q1,90nm,703.52,-168.6,1989,2002,,
+base,tsmc,mid,competent,169,bankruptcy,公司破產,2011 Q4,0.13um,293.66,-113.57,1989,2002,,
+base,tsmc,mid,competent,170,term,任期結束。最終市值 656577 億,2030 Q4,2nm,656576.62,109087.57,1989,2000,2012,2018
+base,tsmc,mid,competent,171,term,任期結束。最終市值 632005 億,2030 Q4,2nm,632005.02,127117.14,1989,1999,2011,2017
+base,tsmc,mid,competent,172,term,任期結束。最終市值 685464 億,2030 Q4,2nm,685463.79,131337.79,1989,2001,2011,2018
+base,tsmc,mid,competent,173,term,任期結束。最終市值 686458 億,2030 Q4,2nm,686458.45,118540.57,1989,2000,2012,2018
+base,tsmc,mid,competent,174,term,任期結束。最終市值 601560 億,2030 Q4,2nm,601560.4,88354.86,1989,2001,2012,2018
+base,tsmc,mid,competent,175,bankruptcy,公司破產,2017 Q1,40nm,970.11,-98.91,1989,2001,,
+base,tsmc,mid,competent,176,bankruptcy,公司破產,2001 Q3,0.35um,276.48,-72.13,1989,,,
+base,tsmc,mid,competent,177,term,任期結束。最終市值 552055 億,2030 Q4,2nm,552055.22,104523.02,1989,2000,2012,2018
+base,tsmc,mid,competent,178,term,任期結束。最終市值 620255 億,2030 Q4,2nm,620255.31,109118.43,1989,2000,2011,2018
+base,tsmc,mid,competent,179,term,任期結束。最終市值 433478 億,2030 Q4,2nm,433477.9,44322.02,1989,2001,2013,2020
+base,tsmc,mid,competent,180,term,任期結束。最終市值 28967 億,2030 Q4,3nm,28967.23,649.49,1989,2000,2015,2022
+base,tsmc,mid,competent,181,bankruptcy,公司破產,2015 Q3,65nm,43.38,-1.35,1989,2002,,
+base,tsmc,mid,competent,182,term,任期結束。最終市值 553609 億,2030 Q4,2nm,553608.99,83960.52,1990,2000,2012,2019
+base,tsmc,mid,competent,183,term,任期結束。最終市值 575313 億,2030 Q4,2nm,575312.82,130002.93,1989,1999,2011,2017
+base,tsmc,mid,competent,184,term,任期結束。最終市值 537569 億,2030 Q4,2nm,537568.77,66941.91,1989,2001,2014,2020
+base,tsmc,mid,competent,185,bankruptcy,破產清算：帳面淨值連續 4 季為負（最終淨值 -410.8 億）。,2018 Q3,28nm,0.0,22.71,1989,2001,2017,
+base,tsmc,mid,competent,186,bankruptcy,公司破產,2013 Q4,65nm,575.08,-363.32,1989,2001,,
+base,tsmc,mid,competent,187,term,任期結束。最終市值 144588 億,2030 Q4,2nm,144588.13,7910.92,1989,2002,2016,2023
+base,tsmc,mid,competent,188,bankruptcy,公司破產,2002 Q2,0.35um,215.4,-142.0,1989,,,
+base,tsmc,mid,competent,189,bankruptcy,公司破產,2009 Q3,0.13um,435.62,-97.37,1989,2004,,
+base,tsmc,mid,competent,190,delisting,股票下市：股價 0.00 元或市值 0.0 億連續 4 季低於門檻。,2024 Q4,10nm,0.0,3.15,1989,2000,2016,
+base,tsmc,mid,competent,191,bankruptcy,公司破產,2006 Q2,0.25um,250.12,-101.8,1989,,,
+base,tsmc,mid,competent,192,term,任期結束。最終市值 637236 億,2030 Q4,2nm,637236.46,114924.25,1989,2000,2012,2017
+base,tsmc,mid,competent,193,term,任期結束。最終市值 553531 億,2030 Q4,2nm,553531.43,131014.86,1990,2000,2011,2017
+base,tsmc,mid,competent,194,bankruptcy,公司破產,2006 Q3,0.25um,355.55,-57.01,1989,,,
+base,tsmc,mid,competent,195,term,任期結束。最終市值 590929 億,2030 Q4,2nm,590928.88,114138.74,1989,2000,2011,2017
+base,tsmc,mid,competent,196,bankruptcy,公司破產,2004 Q3,0.25um,0.0,-31.99,1989,,,
+base,tsmc,mid,competent,197,term,任期結束。最終市值 582350 億,2030 Q4,2nm,582350.02,90314.02,1989,2000,2013,2019
+base,tsmc,mid,competent,198,term,任期結束。最終市值 574548 億,2030 Q4,2nm,574547.53,94718.35,1989,2000,2012,2018
+base,tsmc,mid,competent,199,term,任期結束。最終市值 658465 億,2030 Q4,2nm,658464.88,117395.15,1989,2000,2012,2018
+base,tsmc,mid,competent,200,bankruptcy,公司破產,2018 Q4,40nm,659.83,-251.23,1989,2001,,
+base,tsmc,mid,spam,1,bankruptcy,公司破產,1988 Q3,2um,115.21,-19.43,,,,
+base,tsmc,mid,spam,2,bankruptcy,公司破產,1988 Q3,2um,115.44,-19.31,,,,
+base,tsmc,mid,spam,3,bankruptcy,公司破產,1988 Q2,2um,118.18,-17.01,,,,
+base,tsmc,mid,spam,4,bankruptcy,公司破產,1988 Q3,2um,114.98,-19.64,,,,
+base,tsmc,mid,spam,5,bankruptcy,公司破產,1988 Q3,2um,113.71,-20.79,,,,
+base,tsmc,mid,spam,6,bankruptcy,公司破產,1988 Q3,2um,113.99,-20.59,,,,
+base,tsmc,mid,spam,7,bankruptcy,公司破產,1988 Q3,2um,116.24,-18.42,,,,
+base,tsmc,mid,spam,8,bankruptcy,公司破產,1988 Q3,2um,115.23,-19.58,,,,
+base,tsmc,mid,spam,9,bankruptcy,公司破產,1988 Q3,2um,113.49,-21.35,,,,
+base,tsmc,mid,spam,10,bankruptcy,公司破產,1988 Q2,2um,119.29,-15.67,,,,
+base,tsmc,mid,spam,11,bankruptcy,公司破產,1988 Q3,2um,116.97,-17.57,,,,
+base,tsmc,mid,spam,12,bankruptcy,公司破產,1988 Q3,2um,115.45,-19.18,,,,
+base,tsmc,mid,spam,13,bankruptcy,公司破產,1988 Q2,2um,117.06,-17.9,,,,
+base,tsmc,mid,spam,14,bankruptcy,公司破產,1988 Q3,2um,115.64,-19.0,,,,
+base,tsmc,mid,spam,15,bankruptcy,公司破產,1988 Q3,2um,115.72,-18.74,,,,
+base,tsmc,mid,spam,16,bankruptcy,公司破產,1988 Q3,2um,116.2,-18.54,,,,
+base,tsmc,mid,spam,17,bankruptcy,公司破產,1988 Q3,2um,117.79,-16.69,,,,
+base,tsmc,mid,spam,18,bankruptcy,公司破產,1988 Q3,2um,116.17,-18.51,,,,
+base,tsmc,mid,spam,19,bankruptcy,公司破產,1988 Q2,2um,117.95,-17.02,,,,
+base,tsmc,mid,spam,20,bankruptcy,公司破產,1988 Q3,2um,114.59,-19.95,,,,
+base,tsmc,mid,spam,21,bankruptcy,公司破產,1988 Q3,2um,114.9,-19.71,,,,
+base,tsmc,mid,spam,22,bankruptcy,公司破產,1988 Q3,2um,115.98,-18.75,,,,
+base,tsmc,mid,spam,23,bankruptcy,公司破產,1988 Q3,2um,117.94,-16.52,,,,
+base,tsmc,mid,spam,24,bankruptcy,公司破產,1988 Q3,2um,116.78,-17.86,,,,
+base,tsmc,mid,spam,25,bankruptcy,公司破產,1988 Q3,2um,116.48,-18.12,,,,
+base,tsmc,mid,spam,26,bankruptcy,公司破產,1988 Q3,2um,114.38,-20.29,,,,
+base,tsmc,mid,spam,27,bankruptcy,公司破產,1988 Q2,2um,117.83,-16.91,,,,
+base,tsmc,mid,spam,28,bankruptcy,公司破產,1988 Q3,2um,113.74,-20.95,,,,
+base,tsmc,mid,spam,29,bankruptcy,公司破產,1988 Q3,2um,115.54,-19.04,,,,
+base,tsmc,mid,spam,30,bankruptcy,公司破產,1988 Q3,2um,113.66,-21.2,,,,
+base,tsmc,mid,spam,31,bankruptcy,公司破產,1988 Q3,2um,113.08,-21.68,,,,
+base,tsmc,mid,spam,32,bankruptcy,公司破產,1988 Q3,2um,114.13,-20.66,,,,
+base,tsmc,mid,spam,33,bankruptcy,公司破產,1988 Q3,2um,116.03,-18.47,,,,
+base,tsmc,mid,spam,34,bankruptcy,公司破產,1988 Q3,2um,116.02,-18.49,,,,
+base,tsmc,mid,spam,35,bankruptcy,公司破產,1988 Q3,2um,115.41,-19.13,,,,
+base,tsmc,mid,spam,36,bankruptcy,公司破產,1988 Q2,2um,118.44,-16.51,,,,
+base,tsmc,mid,spam,37,bankruptcy,公司破產,1988 Q3,2um,116.0,-18.51,,,,
+base,tsmc,mid,spam,38,bankruptcy,公司破產,1988 Q3,2um,116.5,-18.05,,,,
+base,tsmc,mid,spam,39,bankruptcy,公司破產,1988 Q3,2um,113.23,-21.5,,,,
+base,tsmc,mid,spam,40,bankruptcy,公司破產,1988 Q3,2um,114.68,-20.18,,,,
+base,tsmc,mid,spam,41,bankruptcy,公司破產,1988 Q3,2um,115.12,-19.63,,,,
+base,tsmc,mid,spam,42,bankruptcy,公司破產,1988 Q3,2um,113.8,-20.9,,,,
+base,tsmc,mid,spam,43,bankruptcy,公司破產,1988 Q2,2um,115.89,-19.35,,,,
+base,tsmc,mid,spam,44,bankruptcy,公司破產,1988 Q3,2um,114.54,-20.08,,,,
+base,tsmc,mid,spam,45,bankruptcy,公司破產,1988 Q2,2um,117.43,-17.75,,,,
+base,tsmc,mid,spam,46,bankruptcy,公司破產,1988 Q3,2um,116.59,-17.96,,,,
+base,tsmc,mid,spam,47,bankruptcy,公司破產,1988 Q3,2um,114.3,-20.36,,,,
+base,tsmc,mid,spam,48,bankruptcy,公司破產,1988 Q3,2um,116.64,-17.81,,,,
+base,tsmc,mid,spam,49,bankruptcy,公司破產,1988 Q3,2um,114.36,-20.48,,,,
+base,tsmc,mid,spam,50,bankruptcy,公司破產,1988 Q3,2um,114.9,-19.79,,,,
+base,tsmc,mid,spam,51,bankruptcy,公司破產,1988 Q3,2um,113.97,-20.83,,,,
+base,tsmc,mid,spam,52,bankruptcy,公司破產,1988 Q3,2um,115.58,-18.87,,,,
+base,tsmc,mid,spam,53,bankruptcy,公司破產,1988 Q3,2um,116.14,-18.44,,,,
+base,tsmc,mid,spam,54,bankruptcy,公司破產,1988 Q3,2um,114.96,-19.67,,,,
+base,tsmc,mid,spam,55,bankruptcy,公司破產,1988 Q3,2um,115.26,-19.51,,,,
+base,tsmc,mid,spam,56,bankruptcy,公司破產,1988 Q3,2um,115.96,-18.7,,,,
+base,tsmc,mid,spam,57,bankruptcy,公司破產,1988 Q3,2um,117.14,-17.63,,,,
+base,tsmc,mid,spam,58,bankruptcy,公司破產,1988 Q3,2um,114.51,-20.02,,,,
+base,tsmc,mid,spam,59,bankruptcy,公司破產,1988 Q3,2um,118.07,-16.38,,,,
+base,tsmc,mid,spam,60,bankruptcy,公司破產,1988 Q3,2um,115.66,-19.02,,,,
+base,tsmc,mid,spam,61,bankruptcy,公司破產,1988 Q3,2um,113.09,-21.55,,,,
+base,tsmc,mid,spam,62,bankruptcy,公司破產,1988 Q3,2um,117.11,-17.38,,,,
+base,tsmc,mid,spam,63,bankruptcy,公司破產,1988 Q3,2um,115.4,-19.18,,,,
+base,tsmc,mid,spam,64,bankruptcy,公司破產,1988 Q3,2um,113.07,-21.63,,,,
+base,tsmc,mid,spam,65,bankruptcy,公司破產,1988 Q3,2um,118.53,-16.03,,,,
+base,tsmc,mid,spam,66,bankruptcy,公司破產,1988 Q3,2um,114.1,-20.59,,,,
+base,tsmc,mid,spam,67,bankruptcy,公司破產,1988 Q3,2um,116.72,-17.82,,,,
+base,tsmc,mid,spam,68,bankruptcy,公司破產,1988 Q3,2um,113.76,-20.75,,,,
+base,tsmc,mid,spam,69,bankruptcy,公司破產,1988 Q2,2um,118.14,-16.99,,,,
+base,tsmc,mid,spam,70,bankruptcy,公司破產,1988 Q3,2um,116.28,-18.3,,,,
+base,tsmc,mid,spam,71,bankruptcy,公司破產,1988 Q3,2um,113.26,-21.65,,,,
+base,tsmc,mid,spam,72,bankruptcy,公司破產,1988 Q3,2um,117.25,-17.19,,,,
+base,tsmc,mid,spam,73,bankruptcy,公司破產,1988 Q3,2um,116.76,-17.91,,,,
+base,tsmc,mid,spam,74,bankruptcy,公司破產,1988 Q3,2um,113.3,-21.51,,,,
+base,tsmc,mid,spam,75,bankruptcy,公司破產,1988 Q3,2um,116.43,-18.35,,,,
+base,tsmc,mid,spam,76,bankruptcy,公司破產,1988 Q3,2um,114.43,-20.37,,,,
+base,tsmc,mid,spam,77,bankruptcy,公司破產,1988 Q3,2um,113.92,-20.83,,,,
+base,tsmc,mid,spam,78,bankruptcy,公司破產,1988 Q3,2um,115.26,-19.13,,,,
+base,tsmc,mid,spam,79,bankruptcy,公司破產,1988 Q3,2um,116.34,-18.39,,,,
+base,tsmc,mid,spam,80,bankruptcy,公司破產,1988 Q2,2um,118.37,-16.59,,,,
+base,tsmc,mid,spam,81,bankruptcy,公司破產,1988 Q3,2um,116.84,-17.75,,,,
+base,tsmc,mid,spam,82,bankruptcy,公司破產,1988 Q2,2um,118.56,-16.42,,,,
+base,tsmc,mid,spam,83,bankruptcy,公司破產,1988 Q3,2um,114.55,-20.35,,,,
+base,tsmc,mid,spam,84,bankruptcy,公司破產,1988 Q3,2um,114.29,-20.47,,,,
+base,tsmc,mid,spam,85,bankruptcy,公司破產,1988 Q3,2um,114.35,-20.48,,,,
+base,tsmc,mid,spam,86,bankruptcy,公司破產,1988 Q3,2um,115.11,-19.41,,,,
+base,tsmc,mid,spam,87,bankruptcy,公司破產,1988 Q3,2um,118.96,-15.44,,,,
+base,tsmc,mid,spam,88,bankruptcy,公司破產,1988 Q3,2um,113.56,-20.99,,,,
+base,tsmc,mid,spam,89,bankruptcy,公司破產,1988 Q3,2um,112.84,-21.7,,,,
+base,tsmc,mid,spam,90,bankruptcy,公司破產,1988 Q3,2um,117.12,-17.52,,,,
+base,tsmc,mid,spam,91,bankruptcy,公司破產,1988 Q3,2um,116.82,-17.73,,,,
+base,tsmc,mid,spam,92,bankruptcy,公司破產,1988 Q3,2um,116.68,-17.91,,,,
+base,tsmc,mid,spam,93,bankruptcy,公司破產,1988 Q3,2um,116.15,-18.41,,,,
+base,tsmc,mid,spam,94,bankruptcy,公司破產,1988 Q3,2um,117.82,-16.8,,,,
+base,tsmc,mid,spam,95,bankruptcy,公司破產,1988 Q3,2um,114.71,-19.72,,,,
+base,tsmc,mid,spam,96,bankruptcy,公司破產,1988 Q3,2um,115.65,-19.06,,,,
+base,tsmc,mid,spam,97,bankruptcy,公司破產,1988 Q2,2um,117.34,-17.61,,,,
+base,tsmc,mid,spam,98,bankruptcy,公司破產,1988 Q3,2um,115.27,-19.4,,,,
+base,tsmc,mid,spam,99,bankruptcy,公司破產,1988 Q3,2um,115.21,-19.59,,,,
+base,tsmc,mid,spam,100,bankruptcy,公司破產,1988 Q3,2um,114.31,-20.33,,,,
+base,tsmc,mid,spam,101,bankruptcy,公司破產,1988 Q3,2um,116.77,-17.6,,,,
+base,tsmc,mid,spam,102,bankruptcy,公司破產,1988 Q3,2um,115.23,-19.56,,,,
+base,tsmc,mid,spam,103,bankruptcy,公司破產,1988 Q3,2um,115.18,-19.33,,,,
+base,tsmc,mid,spam,104,bankruptcy,公司破產,1988 Q2,2um,118.88,-15.98,,,,
+base,tsmc,mid,spam,105,bankruptcy,公司破產,1988 Q3,2um,116.89,-17.55,,,,
+base,tsmc,mid,spam,106,bankruptcy,公司破產,1988 Q3,2um,113.95,-20.89,,,,
+base,tsmc,mid,spam,107,bankruptcy,公司破產,1988 Q3,2um,116.25,-18.24,,,,
+base,tsmc,mid,spam,108,bankruptcy,公司破產,1988 Q3,2um,116.59,-18.0,,,,
+base,tsmc,mid,spam,109,bankruptcy,公司破產,1988 Q3,2um,117.25,-17.48,,,,
+base,tsmc,mid,spam,110,bankruptcy,公司破產,1988 Q3,2um,115.61,-18.87,,,,
+base,tsmc,mid,spam,111,bankruptcy,公司破產,1988 Q3,2um,116.37,-18.04,,,,
+base,tsmc,mid,spam,112,bankruptcy,公司破產,1988 Q3,2um,115.44,-19.21,,,,
+base,tsmc,mid,spam,113,bankruptcy,公司破產,1988 Q3,2um,115.31,-19.37,,,,
+base,tsmc,mid,spam,114,bankruptcy,公司破產,1988 Q3,2um,116.99,-17.62,,,,
+base,tsmc,mid,spam,115,bankruptcy,公司破產,1988 Q3,2um,117.3,-17.41,,,,
+base,tsmc,mid,spam,116,bankruptcy,公司破產,1988 Q3,2um,113.57,-21.02,,,,
+base,tsmc,mid,spam,117,bankruptcy,公司破產,1988 Q3,2um,115.0,-19.72,,,,
+base,tsmc,mid,spam,118,bankruptcy,公司破產,1988 Q3,2um,116.15,-18.6,,,,
+base,tsmc,mid,spam,119,bankruptcy,公司破產,1988 Q3,2um,117.98,-16.53,,,,
+base,tsmc,mid,spam,120,bankruptcy,公司破產,1988 Q3,2um,116.05,-18.46,,,,
+base,tsmc,mid,spam,121,bankruptcy,公司破產,1988 Q3,2um,113.65,-21.12,,,,
+base,tsmc,mid,spam,122,bankruptcy,公司破產,1988 Q3,2um,114.17,-20.5,,,,
+base,tsmc,mid,spam,123,bankruptcy,公司破產,1988 Q3,2um,113.86,-20.9,,,,
+base,tsmc,mid,spam,124,bankruptcy,公司破產,1988 Q3,2um,116.44,-18.25,,,,
+base,tsmc,mid,spam,125,bankruptcy,公司破產,1988 Q3,2um,113.07,-21.5,,,,
+base,tsmc,mid,spam,126,bankruptcy,公司破產,1988 Q3,2um,117.9,-16.68,,,,
+base,tsmc,mid,spam,127,bankruptcy,公司破產,1988 Q3,2um,115.06,-19.57,,,,
+base,tsmc,mid,spam,128,bankruptcy,公司破產,1988 Q3,2um,116.26,-18.35,,,,
+base,tsmc,mid,spam,129,bankruptcy,公司破產,1988 Q3,2um,115.19,-19.58,,,,
+base,tsmc,mid,spam,130,bankruptcy,公司破產,1988 Q3,2um,120.23,-14.24,,,,
+base,tsmc,mid,spam,131,bankruptcy,公司破產,1988 Q3,2um,115.51,-19.25,,,,
+base,tsmc,mid,spam,132,bankruptcy,公司破產,1988 Q3,2um,117.13,-17.39,,,,
+base,tsmc,mid,spam,133,bankruptcy,公司破產,1988 Q3,2um,115.58,-18.93,,,,
+base,tsmc,mid,spam,134,bankruptcy,公司破產,1988 Q2,2um,118.13,-16.76,,,,
+base,tsmc,mid,spam,135,bankruptcy,公司破產,1988 Q2,2um,118.03,-16.99,,,,
+base,tsmc,mid,spam,136,bankruptcy,公司破產,1988 Q3,2um,116.46,-18.25,,,,
+base,tsmc,mid,spam,137,bankruptcy,公司破產,1988 Q3,2um,114.83,-19.71,,,,
+base,tsmc,mid,spam,138,bankruptcy,公司破產,1988 Q2,2um,119.25,-15.79,,,,
+base,tsmc,mid,spam,139,bankruptcy,公司破產,1988 Q2,2um,119.1,-15.87,,,,
+base,tsmc,mid,spam,140,bankruptcy,公司破產,1988 Q3,2um,115.67,-18.97,,,,
+base,tsmc,mid,spam,141,bankruptcy,公司破產,1988 Q3,2um,118.09,-16.41,,,,
+base,tsmc,mid,spam,142,bankruptcy,公司破產,1988 Q2,2um,118.49,-16.55,,,,
+base,tsmc,mid,spam,143,bankruptcy,公司破產,1988 Q3,2um,113.22,-21.63,,,,
+base,tsmc,mid,spam,144,bankruptcy,公司破產,1988 Q3,2um,117.11,-17.43,,,,
+base,tsmc,mid,spam,145,bankruptcy,公司破產,1988 Q3,2um,117.01,-17.37,,,,
+base,tsmc,mid,spam,146,bankruptcy,公司破產,1988 Q3,2um,116.45,-18.19,,,,
+base,tsmc,mid,spam,147,bankruptcy,公司破產,1988 Q3,2um,118.04,-16.32,,,,
+base,tsmc,mid,spam,148,bankruptcy,公司破產,1988 Q3,2um,118.09,-16.44,,,,
+base,tsmc,mid,spam,149,bankruptcy,公司破產,1988 Q3,2um,113.91,-20.86,,,,
+base,tsmc,mid,spam,150,bankruptcy,公司破產,1988 Q3,2um,116.44,-18.33,,,,
+base,tsmc,mid,spam,151,bankruptcy,公司破產,1988 Q3,2um,114.31,-20.22,,,,
+base,tsmc,mid,spam,152,bankruptcy,公司破產,1988 Q3,2um,114.14,-20.68,,,,
+base,tsmc,mid,spam,153,bankruptcy,公司破產,1988 Q3,2um,115.96,-18.65,,,,
+base,tsmc,mid,spam,154,bankruptcy,公司破產,1988 Q3,2um,116.02,-18.7,,,,
+base,tsmc,mid,spam,155,bankruptcy,公司破產,1988 Q3,2um,115.44,-18.98,,,,
+base,tsmc,mid,spam,156,bankruptcy,公司破產,1988 Q2,2um,117.49,-17.62,,,,
+base,tsmc,mid,spam,157,bankruptcy,公司破產,1988 Q3,2um,114.66,-20.11,,,,
+base,tsmc,mid,spam,158,bankruptcy,公司破產,1988 Q3,2um,116.06,-18.4,,,,
+base,tsmc,mid,spam,159,bankruptcy,公司破產,1988 Q3,2um,115.18,-19.51,,,,
+base,tsmc,mid,spam,160,bankruptcy,公司破產,1988 Q3,2um,115.81,-18.98,,,,
+base,tsmc,mid,spam,161,bankruptcy,公司破產,1988 Q3,2um,114.91,-19.74,,,,
+base,tsmc,mid,spam,162,bankruptcy,公司破產,1988 Q3,2um,113.56,-21.21,,,,
+base,tsmc,mid,spam,163,bankruptcy,公司破產,1988 Q3,2um,114.1,-20.56,,,,
+base,tsmc,mid,spam,164,bankruptcy,公司破產,1988 Q3,2um,116.76,-17.73,,,,
+base,tsmc,mid,spam,165,bankruptcy,公司破產,1988 Q3,2um,113.22,-21.27,,,,
+base,tsmc,mid,spam,166,bankruptcy,公司破產,1988 Q2,2um,117.31,-17.75,,,,
+base,tsmc,mid,spam,167,bankruptcy,公司破產,1988 Q3,2um,113.99,-20.68,,,,
+base,tsmc,mid,spam,168,bankruptcy,公司破產,1988 Q2,2um,117.37,-17.68,,,,
+base,tsmc,mid,spam,169,bankruptcy,公司破產,1988 Q3,2um,114.37,-20.32,,,,
+base,tsmc,mid,spam,170,bankruptcy,公司破產,1988 Q3,2um,117.13,-17.39,,,,
+base,tsmc,mid,spam,171,bankruptcy,公司破產,1988 Q3,2um,115.6,-18.88,,,,
+base,tsmc,mid,spam,172,bankruptcy,公司破產,1988 Q3,2um,115.97,-18.58,,,,
+base,tsmc,mid,spam,173,bankruptcy,公司破產,1988 Q3,2um,115.61,-18.92,,,,
+base,tsmc,mid,spam,174,bankruptcy,公司破產,1988 Q3,2um,116.05,-18.76,,,,
+base,tsmc,mid,spam,175,bankruptcy,公司破產,1988 Q3,2um,115.4,-19.26,,,,
+base,tsmc,mid,spam,176,bankruptcy,公司破產,1988 Q3,2um,116.18,-18.64,,,,
+base,tsmc,mid,spam,177,bankruptcy,公司破產,1988 Q3,2um,116.25,-18.31,,,,
+base,tsmc,mid,spam,178,bankruptcy,公司破產,1988 Q3,2um,115.59,-18.96,,,,
+base,tsmc,mid,spam,179,bankruptcy,公司破產,1988 Q3,2um,117.03,-17.41,,,,
+base,tsmc,mid,spam,180,bankruptcy,公司破產,1988 Q3,2um,114.77,-19.93,,,,
+base,tsmc,mid,spam,181,bankruptcy,公司破產,1988 Q2,2um,118.29,-16.78,,,,
+base,tsmc,mid,spam,182,bankruptcy,公司破產,1988 Q3,2um,114.87,-19.65,,,,
+base,tsmc,mid,spam,183,bankruptcy,公司破產,1988 Q3,2um,111.93,-23.02,,,,
+base,tsmc,mid,spam,184,bankruptcy,公司破產,1988 Q3,2um,117.3,-17.17,,,,
+base,tsmc,mid,spam,185,bankruptcy,公司破產,1988 Q3,2um,114.92,-19.73,,,,
+base,tsmc,mid,spam,186,bankruptcy,公司破產,1988 Q3,2um,114.91,-19.71,,,,
+base,tsmc,mid,spam,187,bankruptcy,公司破產,1988 Q3,2um,115.7,-18.9,,,,
+base,tsmc,mid,spam,188,bankruptcy,公司破產,1988 Q3,2um,112.93,-21.83,,,,
+base,tsmc,mid,spam,189,bankruptcy,公司破產,1988 Q3,2um,114.66,-20.12,,,,
+base,tsmc,mid,spam,190,bankruptcy,公司破產,1988 Q3,2um,117.96,-16.56,,,,
+base,tsmc,mid,spam,191,bankruptcy,公司破產,1988 Q3,2um,116.74,-17.8,,,,
+base,tsmc,mid,spam,192,bankruptcy,公司破產,1988 Q3,2um,114.11,-20.64,,,,
+base,tsmc,mid,spam,193,bankruptcy,公司破產,1988 Q3,2um,117.95,-16.62,,,,
+base,tsmc,mid,spam,194,bankruptcy,公司破產,1988 Q3,2um,115.0,-19.77,,,,
+base,tsmc,mid,spam,195,bankruptcy,公司破產,1988 Q3,2um,115.17,-19.52,,,,
+base,tsmc,mid,spam,196,bankruptcy,公司破產,1988 Q3,2um,114.61,-19.98,,,,
+base,tsmc,mid,spam,197,bankruptcy,公司破產,1988 Q2,2um,116.14,-19.14,,,,
+base,tsmc,mid,spam,198,bankruptcy,公司破產,1988 Q3,2um,114.03,-20.82,,,,
+base,tsmc,mid,spam,199,bankruptcy,公司破產,1988 Q3,2um,114.68,-20.04,,,,
+base,tsmc,mid,spam,200,bankruptcy,公司破產,1988 Q2,2um,118.73,-16.21,,,,
+base,tsmc,big,competent,1,term,任期結束。最終市值 472571 億,2030 Q4,2nm,472570.95,85552.15,1989,2000,2012,2018
+base,tsmc,big,competent,2,bankruptcy,公司破產,2018 Q4,28nm,0.0,-111.04,1989,2002,2018,
+base,tsmc,big,competent,3,bankruptcy,公司破產,2017 Q3,28nm,1742.34,-515.67,1989,1999,2015,
+base,tsmc,big,competent,4,term,任期結束。最終市值 468930 億,2030 Q4,2nm,468930.17,64423.0,1989,2001,2014,2020
+base,tsmc,big,competent,5,term,任期結束。最終市值 369027 億,2030 Q4,2nm,369026.59,38190.1,1989,2001,2014,2020
+base,tsmc,big,competent,6,bankruptcy,公司破產,2017 Q2,65nm,0.0,-540.11,1989,2002,,
+base,tsmc,big,competent,7,bankruptcy,公司破產,2008 Q4,0.18um,109.39,-224.28,1989,2004,,
+base,tsmc,big,competent,8,delisting,股票下市：股價 0.00 元或市值 0.0 億連續 4 季低於門檻。,1997 Q4,0.5um,0.0,0.0,1989,,,
+base,tsmc,big,competent,9,bankruptcy,公司破產,2012 Q4,0.13um,0.0,-38.91,1989,2002,,
+base,tsmc,big,competent,10,term,任期結束。最終市值 641988 億,2030 Q4,2nm,641988.4,148915.54,1988,1999,2011,2017
+base,tsmc,big,competent,11,bankruptcy,公司破產,2012 Q4,90nm,0.0,-103.48,1989,2002,,
+base,tsmc,big,competent,12,bankruptcy,公司破產,2012 Q2,0.13um,247.66,-123.67,1989,2003,,
+base,tsmc,big,competent,13,term,任期結束。最終市值 452256 億,2030 Q4,2nm,452256.38,60221.0,1988,2001,2013,2020
+base,tsmc,big,competent,14,bankruptcy,公司破產,2009 Q2,0.18um,271.81,-177.63,1989,2005,,
+base,tsmc,big,competent,15,term,任期結束。最終市值 588801 億,2030 Q4,2nm,588800.84,85224.46,1989,2001,2011,2019
+base,tsmc,big,competent,16,term,任期結束。最終市值 551245 億,2030 Q4,2nm,551245.19,75357.6,1989,2001,2012,2019
+base,tsmc,big,competent,17,delisting,股票下市：股價 0.00 元或市值 0.0 億連續 4 季低於門檻。,2016 Q3,40nm,0.0,222.02,1988,2002,,
+base,tsmc,big,competent,18,term,任期結束。最終市值 573451 億,2030 Q4,2nm,573451.11,81836.76,1989,1999,2013,2019
+base,tsmc,big,competent,19,bankruptcy,公司破產,2016 Q2,90nm,0.0,-364.04,1989,2002,,
+base,tsmc,big,competent,20,bankruptcy,公司破產,2007 Q1,0.25um,92.75,-71.28,1989,,,
+base,tsmc,big,competent,21,term,任期結束。最終市值 496610 億,2030 Q4,2nm,496610.28,140733.09,1989,2000,2011,2017
+base,tsmc,big,competent,22,delisting,股票下市：股價 0.00 元或市值 0.0 億連續 4 季低於門檻。,2006 Q1,0.25um,0.0,23.68,1989,,,
+base,tsmc,big,competent,23,term,任期結束。最終市值 319102 億,2030 Q4,2nm,319101.95,21376.09,1989,2001,2015,2021
+base,tsmc,big,competent,24,term,任期結束。最終市值 183930 億,2030 Q4,2nm,183930.06,8213.81,1989,2002,2014,2021
+base,tsmc,big,competent,25,term,任期結束。最終市值 654232 億,2030 Q4,2nm,654231.97,98900.51,1989,2001,2012,2018
+base,tsmc,big,competent,26,term,任期結束。最終市值 397531 億,2030 Q4,2nm,397531.03,30996.18,1988,2001,2015,2021
+base,tsmc,big,competent,27,term,任期結束。最終市值 405571 億,2030 Q4,2nm,405571.3,67779.52,1988,2001,2012,2018
+base,tsmc,big,competent,28,term,任期結束。最終市值 563894 億,2030 Q4,2nm,563893.93,98591.15,1988,2000,2012,2018
+base,tsmc,big,competent,29,term,任期結束。最終市值 649058 億,2030 Q4,2nm,649058.38,116983.29,1989,2000,2012,2018
+base,tsmc,big,competent,30,term,任期結束。最終市值 567502 億,2030 Q4,2nm,567502.3,90403.7,1989,2001,2013,2020
+base,tsmc,big,competent,31,term,任期結束。最終市值 491971 億,2030 Q4,2nm,491971.24,114292.22,1989,2000,2011,2018
+base,tsmc,big,competent,32,term,任期結束。最終市值 503651 億,2030 Q4,2nm,503650.99,79965.03,1989,2001,2012,2019
+base,tsmc,big,competent,33,term,任期結束。最終市值 471375 億,2030 Q4,2nm,471374.73,162653.08,1990,2000,2011,2016
+base,tsmc,big,competent,34,delisting,股票下市：股價 0.00 元或市值 0.0 億連續 4 季低於門檻。,2015 Q4,90nm,0.0,0.0,1989,2001,,
+base,tsmc,big,competent,35,bankruptcy,公司破產,2020 Q3,28nm,0.0,-68.47,1989,2002,2019,
+base,tsmc,big,competent,36,term,任期結束。最終市值 645251 億,2030 Q4,2nm,645251.02,103020.62,1989,2001,2012,2019
+base,tsmc,big,competent,37,term,任期結束。最終市值 454588 億,2030 Q4,2nm,454588.34,134794.71,1988,2000,2012,2017
+base,tsmc,big,competent,38,term,任期結束。最終市值 509554 億,2030 Q4,2nm,509553.69,65731.52,1988,1999,2012,2019
+base,tsmc,big,competent,39,term,任期結束。最終市值 509954 億,2030 Q4,2nm,509953.95,160564.89,1989,2000,2010,2016
+base,tsmc,big,competent,40,term,任期結束。最終市值 513452 億,2030 Q4,2nm,513451.56,84197.7,1989,2001,2012,2018
+base,tsmc,big,competent,41,term,任期結束。最終市值 195023 億,2030 Q4,2nm,195023.46,11380.85,1989,2000,2014,2021
+base,tsmc,big,competent,42,bankruptcy,公司破產,2007 Q2,0.13um,0.0,-6.38,1989,2004,,
+base,tsmc,big,competent,43,bankruptcy,公司破產,2019 Q2,28nm,1577.09,-417.67,1989,2002,2017,
+base,tsmc,big,competent,44,bankruptcy,公司破產,2018 Q1,28nm,1257.76,-292.21,1989,2000,2017,
+base,tsmc,big,competent,45,bankruptcy,公司破產,2004 Q1,0.18um,0.0,-101.59,1989,2003,,
+base,tsmc,big,competent,46,bankruptcy,公司破產,2010 Q1,0.13um,276.91,-65.73,1989,2002,,
+base,tsmc,big,competent,47,term,任期結束。最終市值 345982 億,2030 Q4,2nm,345981.75,38693.44,1989,2000,2014,2020
+base,tsmc,big,competent,48,bankruptcy,破產清算：帳面淨值連續 4 季為負（最終淨值 -545.1 億）。,2024 Q2,7nm,0.0,615.73,1989,2001,2016,2024
+base,tsmc,big,competent,49,bankruptcy,公司破產,2006 Q3,0.25um,139.28,-84.58,1989,,,
+base,tsmc,big,competent,50,term,任期結束。最終市值 509921 億,2030 Q4,2nm,509921.1,79261.4,1989,2000,2012,2019
+base,tsmc,big,competent,51,bankruptcy,公司破產,2001 Q3,0.5um,305.16,-62.31,1989,,,
+base,tsmc,big,competent,52,bankruptcy,公司破產,2016 Q1,40nm,1011.62,-298.72,1989,2000,,
+base,tsmc,big,competent,53,term,任期結束。最終市值 219270 億,2030 Q4,2nm,219270.1,7236.78,1989,2002,2015,2021
+base,tsmc,big,competent,54,bankruptcy,公司破產,2015 Q2,65nm,893.61,-247.18,1989,2002,,
+base,tsmc,big,competent,55,bankruptcy,公司破產,2022 Q1,16nm,2045.64,-632.91,1989,2001,2016,
+base,tsmc,big,competent,56,term,任期結束。最終市值 614746 億,2030 Q4,2nm,614746.33,120999.08,1989,2000,2011,2018
+base,tsmc,big,competent,57,bankruptcy,公司破產,2016 Q4,90nm,73.84,-106.63,1989,2002,,
+base,tsmc,big,competent,58,term,任期結束。最終市值 153541 億,2030 Q4,2nm,153541.33,9983.94,1989,2002,2015,2021
+base,tsmc,big,competent,59,term,任期結束。最終市值 379699 億,2030 Q4,2nm,379699.33,47155.9,1989,2000,2013,2020
+base,tsmc,big,competent,60,term,任期結束。最終市值 647953 億,2030 Q4,2nm,647952.68,141334.29,1989,2000,2012,2018
+base,tsmc,big,competent,61,bankruptcy,公司破產,2002 Q4,0.35um,0.0,-47.85,1988,,,
+base,tsmc,big,competent,62,term,任期結束。最終市值 512435 億,2030 Q4,2nm,512435.04,109001.53,1989,2001,2011,2018
+base,tsmc,big,competent,63,term,任期結束。最終市值 735313 億,2030 Q4,2nm,735312.85,145725.55,1988,2000,2011,2017
+base,tsmc,big,competent,64,delisting,股票下市：股價 0.00 元或市值 0.0 億連續 4 季低於門檻。,2009 Q1,0.13um,0.0,-22.56,1989,2004,,
+base,tsmc,big,competent,65,bankruptcy,公司破產,2016 Q3,65nm,383.38,-201.7,1990,2001,,
+base,tsmc,big,competent,66,term,任期結束。最終市值 571414 億,2030 Q4,2nm,571413.69,97527.17,1989,1999,2012,2017
+base,tsmc,big,competent,67,term,任期結束。最終市值 577856 億,2030 Q4,2nm,577855.59,138826.46,1989,2000,2011,2018
+base,tsmc,big,competent,68,bankruptcy,公司破產,2020 Q1,40nm,230.07,-557.51,1989,2002,,
+base,tsmc,big,competent,69,bankruptcy,公司破產,2010 Q3,90nm,826.87,-108.57,1989,2002,,
+base,tsmc,big,competent,70,term,任期結束。最終市值 33243 億,2030 Q4,3nm,33243.13,1398.72,1989,2001,2016,2023
+base,tsmc,big,competent,71,term,任期結束。最終市值 578392 億,2030 Q4,2nm,578392.21,99136.21,1989,1999,2012,2019
+base,tsmc,big,competent,72,term,任期結束。最終市值 586246 億,2030 Q4,2nm,586245.59,100739.73,1989,2001,2012,2018
+base,tsmc,big,competent,73,term,任期結束。最終市值 68704 億,2030 Q4,3nm,68704.01,1915.22,1989,2001,2014,2023
+base,tsmc,big,competent,74,bankruptcy,公司破產,2011 Q1,0.13um,245.86,-223.76,1989,2001,,
+base,tsmc,big,competent,75,bankruptcy,公司破產,2015 Q2,65nm,781.28,-314.42,1989,2003,,
+base,tsmc,big,competent,76,bankruptcy,公司破產,2023 Q4,16nm,0.0,-1164.22,1990,1999,2016,
+base,tsmc,big,competent,77,bankruptcy,公司破產,2011 Q1,90nm,0.0,-37.64,1989,2001,,
+base,tsmc,big,competent,78,bankruptcy,公司破產,2009 Q4,0.13um,400.18,-146.54,1988,2001,,
+base,tsmc,big,competent,79,bankruptcy,公司破產,2018 Q3,40nm,732.57,-531.34,1989,2001,,
+base,tsmc,big,competent,80,term,任期結束。最終市值 434574 億,2030 Q4,2nm,434573.63,71630.55,1989,2001,2014,2020
+base,tsmc,big,competent,81,bankruptcy,公司破產,2018 Q4,40nm,581.59,-392.06,1988,2001,,
+base,tsmc,big,competent,82,term,任期結束。最終市值 536641 億,2030 Q4,2nm,536640.68,129407.47,1988,2000,2011,2016
+base,tsmc,big,competent,83,term,任期結束。最終市值 67151 億,2030 Q4,2nm,67150.92,3360.81,1989,2001,2015,2024
+base,tsmc,big,competent,84,bankruptcy,公司破產,2012 Q3,90nm,881.01,-192.44,1989,2002,,
+base,tsmc,big,competent,85,bankruptcy,公司破產,2021 Q4,28nm,0.0,-393.33,1989,2001,2020,
+base,tsmc,big,competent,86,bankruptcy,公司破產,2004 Q3,0.25um,339.72,-75.17,1989,,,
+base,tsmc,big,competent,87,bankruptcy,公司破產,2010 Q2,90nm,419.63,-203.56,1988,2000,,
+base,tsmc,big,competent,88,bankruptcy,公司破產,2010 Q4,90nm,651.87,-151.09,1989,2002,,
+base,tsmc,big,competent,89,term,任期結束。最終市值 422274 億,2030 Q4,2nm,422273.76,60768.67,1989,2001,2013,2020
+base,tsmc,big,competent,90,bankruptcy,公司破產,2015 Q1,65nm,970.77,-215.42,1989,2002,,
+base,tsmc,big,competent,91,term,任期結束。最終市值 669703 億,2030 Q4,2nm,669703.41,110089.48,1989,2001,2012,2018
+base,tsmc,big,competent,92,bankruptcy,公司破產,2013 Q2,65nm,775.72,-277.56,1989,2000,,
+base,tsmc,big,competent,93,term,任期結束。最終市值 532717 億,2030 Q4,2nm,532717.23,65186.87,1988,1999,2013,2019
+base,tsmc,big,competent,94,term,任期結束。最終市值 647855 億,2030 Q4,2nm,647855.36,119418.23,1989,1999,2011,2017
+base,tsmc,big,competent,95,bankruptcy,公司破產,2006 Q1,0.25um,129.31,-163.38,1989,,,
+base,tsmc,big,competent,96,bankruptcy,公司破產,2014 Q1,90nm,0.0,-78.55,1989,2002,,
+base,tsmc,big,competent,97,term,任期結束。最終市值 491647 億,2030 Q4,2nm,491647.01,61845.96,1989,2001,2013,2020
+base,tsmc,big,competent,98,term,任期結束。最終市值 216979 億,2030 Q4,2nm,216978.77,7255.43,1989,2000,2013,2022
+base,tsmc,big,competent,99,bankruptcy,公司破產,2011 Q2,0.13um,39.39,-85.77,1988,2002,,
+base,tsmc,big,competent,100,bankruptcy,破產清算：帳面淨值連續 4 季為負（最終淨值 -634.2 億）。,2014 Q1,40nm,0.0,-100.16,1988,2001,,
+base,tsmc,big,competent,101,term,任期結束。最終市值 567486 億,2030 Q4,2nm,567485.87,89490.05,1989,1999,2013,2019
+base,tsmc,big,competent,102,term,任期結束。最終市值 688723 億,2030 Q4,2nm,688723.08,99364.52,1989,2001,2012,2018
+base,tsmc,big,competent,103,term,任期結束。最終市值 613253 億,2030 Q4,2nm,613252.89,100648.84,1990,1999,2011,2018
+base,tsmc,big,competent,104,bankruptcy,公司破產,2009 Q4,0.13um,454.04,-114.21,1989,2004,,
+base,tsmc,big,competent,105,term,任期結束。最終市值 476809 億,2030 Q4,2nm,476808.73,63269.75,1989,2000,2012,2020
+base,tsmc,big,competent,106,term,任期結束。最終市值 246004 億,2030 Q4,2nm,246003.94,14964.05,1989,2001,2015,2021
+base,tsmc,big,competent,107,term,任期結束。最終市值 216728 億,2030 Q4,2nm,216727.58,6856.57,1989,2000,2014,2021
+base,tsmc,big,competent,108,term,任期結束。最終市值 673626 億,2030 Q4,2nm,673625.85,144701.73,1990,2000,2010,2016
+base,tsmc,big,competent,109,bankruptcy,公司破產,2013 Q4,65nm,370.19,-187.7,1989,2002,,
+base,tsmc,big,competent,110,term,任期結束。最終市值 140078 億,2030 Q4,2nm,140078.0,8156.24,1989,2000,2014,2021
+base,tsmc,big,competent,111,term,任期結束。最終市值 562033 億,2030 Q4,2nm,562032.83,99523.77,1990,2000,2012,2017
+base,tsmc,big,competent,112,bankruptcy,公司破產,2018 Q4,28nm,0.0,-169.54,1989,2001,2017,
+base,tsmc,big,competent,113,bankruptcy,公司破產,2001 Q3,0.5um,148.11,-51.56,1989,,,
+base,tsmc,big,competent,114,bankruptcy,公司破產,2016 Q2,90nm,176.01,-460.74,1989,2003,,
+base,tsmc,big,competent,115,bankruptcy,公司破產,2023 Q1,16nm,1945.85,-642.21,1989,2000,2015,
+base,tsmc,big,competent,116,term,任期結束。最終市值 59460 億,2030 Q4,3nm,59460.48,3425.1,1989,2001,2016,2024
+base,tsmc,big,competent,117,bankruptcy,公司破產,2015 Q3,65nm,786.72,-161.47,1989,2001,,
+base,tsmc,big,competent,118,term,任期結束。最終市值 644956 億,2030 Q4,2nm,644956.43,114003.25,1988,1999,2011,2017
+base,tsmc,big,competent,119,bankruptcy,公司破產,2014 Q4,65nm,1059.69,-270.86,1989,2002,,
+base,tsmc,big,competent,120,term,任期結束。最終市值 602187 億,2030 Q4,2nm,602186.58,106117.19,1989,2001,2012,2018
+base,tsmc,big,competent,121,bankruptcy,公司破產,2011 Q2,65nm,555.92,-255.0,1989,2000,,
+base,tsmc,big,competent,122,term,任期結束。最終市值 118185 億,2030 Q4,2nm,118184.95,4700.67,1989,2002,2013,2023
+base,tsmc,big,competent,123,bankruptcy,公司破產,2001 Q2,0.5um,54.55,-119.9,1989,,,
+base,tsmc,big,competent,124,term,任期結束。最終市值 599608 億,2030 Q4,2nm,599607.87,108411.3,1990,2000,2012,2016
+base,tsmc,big,competent,125,term,任期結束。最終市值 573639 億,2030 Q4,2nm,573639.26,67800.2,1989,2001,2013,2019
+base,tsmc,big,competent,126,term,任期結束。最終市值 463698 億,2030 Q4,2nm,463698.03,65354.16,1989,1999,2013,2019
+base,tsmc,big,competent,127,bankruptcy,公司破產,2015 Q4,65nm,932.57,-184.23,1989,2001,,
+base,tsmc,big,competent,128,term,任期結束。最終市值 625756 億,2030 Q4,2nm,625755.62,121393.65,1989,2001,2011,2017
+base,tsmc,big,competent,129,term,任期結束。最終市值 464573 億,2030 Q4,2nm,464572.67,142411.51,1990,1999,2010,2016
+base,tsmc,big,competent,130,term,任期結束。最終市值 254423 億,2030 Q4,2nm,254423.02,19834.61,1989,2001,2014,2021
+base,tsmc,big,competent,131,bankruptcy,公司破產,2018 Q3,40nm,8.54,-122.41,1989,2001,,
+base,tsmc,big,competent,132,term,任期結束。最終市值 268246 億,2030 Q4,2nm,268246.29,25212.6,1989,2000,2014,2021
+base,tsmc,big,competent,133,bankruptcy,公司破產,2018 Q3,40nm,0.0,-199.16,1989,2001,,
+base,tsmc,big,competent,134,term,任期結束。最終市值 433122 億,2030 Q4,2nm,433122.01,62420.62,1990,1999,2013,2019
+base,tsmc,big,competent,135,bankruptcy,公司破產,2016 Q2,90nm,0.0,-225.84,1989,2002,,
+base,tsmc,big,competent,136,term,任期結束。最終市值 643242 億,2030 Q4,2nm,643242.19,115247.13,1989,2001,2011,2018
+base,tsmc,big,competent,137,bankruptcy,公司破產,2015 Q2,40nm,862.58,-343.78,1989,2000,,
+base,tsmc,big,competent,138,bankruptcy,公司破產,2008 Q1,0.13um,398.69,-160.85,1989,2001,,
+base,tsmc,big,competent,139,bankruptcy,公司破產,2020 Q2,16nm,0.0,-870.94,1989,2000,2017,
+base,tsmc,big,competent,140,bankruptcy,公司破產,2010 Q3,0.13um,0.0,-28.86,1989,2003,,
+base,tsmc,big,competent,141,term,任期結束。最終市值 4133 億,2030 Q4,5nm,4133.06,0.0,1989,2002,2016,2026
+base,tsmc,big,competent,142,term,任期結束。最終市值 64054 億,2030 Q4,2nm,64054.13,3475.25,1989,2000,2015,2023
+base,tsmc,big,competent,143,bankruptcy,公司破產,2015 Q2,40nm,922.02,-122.11,1989,2000,,
+base,tsmc,big,competent,144,bankruptcy,公司破產,2029 Q3,7nm,999.08,-481.73,1989,2000,2014,2028
+base,tsmc,big,competent,145,bankruptcy,公司破產,2019 Q2,28nm,937.15,-442.23,1989,2002,2019,
+base,tsmc,big,competent,146,bankruptcy,公司破產,2023 Q4,16nm,1799.96,-547.0,1989,2002,2015,
+base,tsmc,big,competent,147,term,任期結束。最終市值 441596 億,2030 Q4,2nm,441595.54,52849.48,1989,2001,2013,2019
+base,tsmc,big,competent,148,term,任期結束。最終市值 692004 億,2030 Q4,2nm,692003.98,96983.3,1988,1999,2012,2019
+base,tsmc,big,competent,149,bankruptcy,公司破產,2018 Q4,28nm,1520.85,-421.64,1989,2001,2018,
+base,tsmc,big,competent,150,bankruptcy,公司破產,2009 Q2,0.13um,655.76,-163.64,1989,2004,,
+base,tsmc,big,competent,151,bankruptcy,公司破產,2017 Q3,65nm,0.0,-233.58,1989,2002,,
+base,tsmc,big,competent,152,bankruptcy,破產清算：帳面淨值連續 4 季為負（最終淨值 -24.8 億）。,2019 Q4,28nm,0.0,351.16,1989,2002,2018,
+base,tsmc,big,competent,153,bankruptcy,公司破產,2013 Q3,90nm,806.18,-185.26,1989,2003,,
+base,tsmc,big,competent,154,term,任期結束。最終市值 598520 億,2030 Q4,2nm,598519.79,91946.81,1989,2002,2013,2019
+base,tsmc,big,competent,155,term,任期結束。最終市值 464698 億,2030 Q4,2nm,464697.99,72605.22,1989,2000,2013,2018
+base,tsmc,big,competent,156,term,任期結束。最終市值 758339 億,2030 Q4,2nm,758338.62,163015.82,1988,2000,2011,2016
+base,tsmc,big,competent,157,bankruptcy,公司破產,2013 Q4,90nm,125.65,-322.38,1989,2001,,
+base,tsmc,big,competent,158,bankruptcy,破產清算：帳面淨值連續 4 季為負（最終淨值 -354.9 億）。,2017 Q3,40nm,0.0,-8.13,1989,2003,,
+base,tsmc,big,competent,159,bankruptcy,公司破產,2029 Q4,10nm,2104.87,-542.27,1989,2002,2017,
+base,tsmc,big,competent,160,term,任期結束。最終市值 507901 億,2030 Q4,2nm,507900.56,119507.03,1988,2000,2011,2016
+base,tsmc,big,competent,161,bankruptcy,公司破產,2014 Q4,90nm,0.0,-115.7,1989,2002,,
+base,tsmc,big,competent,162,bankruptcy,公司破產,2011 Q4,90nm,0.0,-109.34,1989,2002,,
+base,tsmc,big,competent,163,term,任期結束。最終市值 545274 億,2030 Q4,2nm,545274.48,77369.22,1990,2000,2013,2020
+base,tsmc,big,competent,164,bankruptcy,公司破產,2009 Q2,90nm,808.19,-230.41,1989,2001,,
+base,tsmc,big,competent,165,bankruptcy,公司破產,2014 Q4,90nm,160.88,-229.06,1989,2001,,
+base,tsmc,big,competent,166,bankruptcy,公司破產,2005 Q2,0.35um,25.86,-56.89,1989,,,
+base,tsmc,big,competent,167,term,任期結束。最終市值 558322 億,2030 Q4,2nm,558321.68,126192.18,1989,2000,2012,2018
+base,tsmc,big,competent,168,bankruptcy,公司破產,2010 Q3,0.13um,273.31,-162.36,1988,2003,,
+base,tsmc,big,competent,169,bankruptcy,公司破產,2016 Q1,40nm,719.3,-269.25,1989,2000,,
+base,tsmc,big,competent,170,term,任期結束。最終市值 47381 億,2030 Q4,3nm,47381.29,1854.82,1989,2001,2014,2024
+base,tsmc,big,competent,171,bankruptcy,公司破產,2004 Q4,0.35um,24.11,-26.32,1989,,,
+base,tsmc,big,competent,172,term,任期結束。最終市值 633609 億,2030 Q4,2nm,633608.52,96302.24,1989,2001,2012,2019
+base,tsmc,big,competent,173,term,任期結束。最終市值 419159 億,2030 Q4,2nm,419159.03,41194.75,1989,2000,2013,2021
+base,tsmc,big,competent,174,term,任期結束。最終市值 464907 億,2030 Q4,2nm,464907.42,49593.62,1988,2001,2012,2019
+base,tsmc,big,competent,175,term,任期結束。最終市值 348632 億,2030 Q4,2nm,348632.16,32228.34,1989,2001,2014,2021
+base,tsmc,big,competent,176,bankruptcy,公司破產,2011 Q1,65nm,1102.92,-287.58,1989,2000,,
+base,tsmc,big,competent,177,term,任期結束。最終市值 468169 億,2030 Q4,2nm,468169.43,59363.44,1989,2000,2012,2020
+base,tsmc,big,competent,178,term,任期結束。最終市值 785573 億,2030 Q4,2nm,785573.0,145933.97,1988,2000,2011,2017
+base,tsmc,big,competent,179,term,任期結束。最終市值 478441 億,2030 Q4,2nm,478441.06,54246.38,1989,2001,2012,2020
+base,tsmc,big,competent,180,term,任期結束。最終市值 323546 億,2030 Q4,2nm,323546.37,27842.53,1989,1999,2013,2020
+base,tsmc,big,competent,181,term,任期結束。最終市值 566753 億,2030 Q4,2nm,566752.82,124834.45,1989,2000,2012,2017
+base,tsmc,big,competent,182,term,任期結束。最終市值 523654 億,2030 Q4,2nm,523653.61,123675.75,1990,2000,2010,2017
+base,tsmc,big,competent,183,bankruptcy,公司破產,2009 Q3,90nm,810.18,-144.54,1989,2001,,
+base,tsmc,big,competent,184,term,任期結束。最終市值 661917 億,2030 Q4,2nm,661917.24,115244.39,1989,2001,2013,2018
+base,tsmc,big,competent,185,bankruptcy,公司破產,2012 Q2,0.18um,0.0,-109.17,1989,2006,,
+base,tsmc,big,competent,186,bankruptcy,公司破產,2020 Q1,40nm,721.26,-136.4,1989,2002,,
+base,tsmc,big,competent,187,bankruptcy,公司破產,2005 Q3,0.35um,223.17,-58.06,1989,,,
+base,tsmc,big,competent,188,bankruptcy,公司破產,2010 Q1,0.18um,9.26,-80.72,1989,2004,,
+base,tsmc,big,competent,189,bankruptcy,公司破產,2013 Q3,0.13um,160.34,-268.01,1989,2004,,
+base,tsmc,big,competent,190,bankruptcy,公司破產,2007 Q2,0.25um,105.65,-80.86,1989,,,
+base,tsmc,big,competent,191,bankruptcy,公司破產,2006 Q1,0.18um,467.75,-87.6,1989,2005,,
+base,tsmc,big,competent,192,term,任期結束。最終市值 748663 億,2030 Q4,2nm,748663.49,179594.6,1989,2001,2011,2016
+base,tsmc,big,competent,193,term,任期結束。最終市值 658962 億,2030 Q4,2nm,658962.08,122243.72,1990,1999,2012,2018
+base,tsmc,big,competent,194,bankruptcy,破產清算：帳面淨值連續 4 季為負（最終淨值 -410.2 億）。,2022 Q2,28nm,0.0,-760.19,1989,2002,2021,
+base,tsmc,big,competent,195,bankruptcy,公司破產,2014 Q3,90nm,95.42,-206.49,1989,2001,,
+base,tsmc,big,competent,196,bankruptcy,破產清算：帳面淨值連續 4 季為負（最終淨值 -376.4 億）。,2015 Q3,40nm,0.0,32.84,1989,2001,,
+base,tsmc,big,competent,197,term,任期結束。最終市值 695792 億,2030 Q4,2nm,695792.21,152781.96,1988,1999,2010,2016
+base,tsmc,big,competent,198,bankruptcy,公司破產,2007 Q3,0.18um,367.49,-90.12,1989,2006,,
+base,tsmc,big,competent,199,term,任期結束。最終市值 495538 億,2030 Q4,2nm,495537.95,82952.29,1989,2000,2012,2018
+base,tsmc,big,competent,200,term,任期結束。最終市值 666435 億,2030 Q4,2nm,666434.51,150352.39,1988,2000,2011,2017
+base,tsmc,big,spam,1,bankruptcy,公司破產,1988 Q3,2um,115.21,-19.43,,,,
+base,tsmc,big,spam,2,bankruptcy,公司破產,1988 Q3,2um,116.04,-18.71,,,,
+base,tsmc,big,spam,3,bankruptcy,公司破產,1988 Q2,2um,118.18,-17.01,,,,
+base,tsmc,big,spam,4,bankruptcy,公司破產,1988 Q3,2um,114.98,-19.64,,,,
+base,tsmc,big,spam,5,bankruptcy,公司破產,1988 Q3,2um,113.71,-20.79,,,,
+base,tsmc,big,spam,6,bankruptcy,公司破產,1988 Q3,2um,113.99,-20.59,,,,
+base,tsmc,big,spam,7,bankruptcy,公司破產,1988 Q3,2um,116.24,-18.42,,,,
+base,tsmc,big,spam,8,bankruptcy,公司破產,1988 Q3,2um,115.09,-19.72,,,,
+base,tsmc,big,spam,9,bankruptcy,公司破產,1988 Q3,2um,112.83,-22.01,,,,
+base,tsmc,big,spam,10,bankruptcy,公司破產,1988 Q2,2um,118.73,-16.24,,,,
+base,tsmc,big,spam,11,bankruptcy,公司破產,1988 Q3,2um,116.97,-17.57,,,,
+base,tsmc,big,spam,12,bankruptcy,公司破產,1988 Q3,2um,112.07,-22.57,,,,
+base,tsmc,big,spam,13,bankruptcy,公司破產,1988 Q2,2um,117.06,-17.9,,,,
+base,tsmc,big,spam,14,bankruptcy,公司破產,1988 Q3,2um,115.82,-18.82,,,,
+base,tsmc,big,spam,15,bankruptcy,公司破產,1988 Q3,2um,115.51,-18.95,,,,
+base,tsmc,big,spam,16,bankruptcy,公司破產,1988 Q3,2um,116.2,-18.54,,,,
+base,tsmc,big,spam,17,bankruptcy,公司破產,1988 Q3,2um,116.42,-18.06,,,,
+base,tsmc,big,spam,18,bankruptcy,公司破產,1988 Q3,2um,116.08,-18.61,,,,
+base,tsmc,big,spam,19,bankruptcy,公司破產,1988 Q3,2um,114.57,-20.02,,,,
+base,tsmc,big,spam,20,bankruptcy,公司破產,1988 Q3,2um,114.59,-19.95,,,,
+base,tsmc,big,spam,21,bankruptcy,公司破產,1988 Q3,1.5um,113.01,-18.75,,,,
+base,tsmc,big,spam,22,bankruptcy,公司破產,1988 Q3,2um,115.98,-18.75,,,,
+base,tsmc,big,spam,23,bankruptcy,公司破產,1988 Q3,2um,117.94,-16.52,,,,
+base,tsmc,big,spam,24,bankruptcy,公司破產,1988 Q3,2um,117.95,-16.69,,,,
+base,tsmc,big,spam,25,bankruptcy,公司破產,1988 Q3,2um,116.48,-18.12,,,,
+base,tsmc,big,spam,26,bankruptcy,公司破產,1988 Q2,2um,117.85,-17.23,,,,
+base,tsmc,big,spam,27,bankruptcy,公司破產,1988 Q2,2um,117.83,-16.91,,,,
+base,tsmc,big,spam,28,bankruptcy,公司破產,1988 Q3,2um,113.74,-20.95,,,,
+base,tsmc,big,spam,29,bankruptcy,公司破產,1988 Q3,2um,115.54,-19.04,,,,
+base,tsmc,big,spam,30,bankruptcy,公司破產,1988 Q3,2um,112.8,-22.06,,,,
+base,tsmc,big,spam,31,bankruptcy,公司破產,1988 Q3,2um,113.08,-21.68,,,,
+base,tsmc,big,spam,32,bankruptcy,公司破產,1988 Q3,2um,114.13,-20.66,,,,
+base,tsmc,big,spam,33,bankruptcy,公司破產,1988 Q3,2um,116.03,-18.47,,,,
+base,tsmc,big,spam,34,bankruptcy,公司破產,1988 Q3,2um,115.38,-19.14,,,,
+base,tsmc,big,spam,35,bankruptcy,公司破產,1988 Q3,2um,115.36,-19.18,,,,
+base,tsmc,big,spam,36,bankruptcy,公司破產,1988 Q2,2um,118.44,-16.51,,,,
+base,tsmc,big,spam,37,bankruptcy,公司破產,1988 Q4,1.5um,102.96,-27.89,,,,
+base,tsmc,big,spam,38,bankruptcy,公司破產,1988 Q3,2um,116.87,-17.68,,,,
+base,tsmc,big,spam,39,bankruptcy,公司破產,1988 Q3,2um,113.22,-21.52,,,,
+base,tsmc,big,spam,40,bankruptcy,公司破產,1988 Q3,2um,114.68,-20.18,,,,
+base,tsmc,big,spam,41,bankruptcy,公司破產,1988 Q3,2um,115.12,-19.63,,,,
+base,tsmc,big,spam,42,bankruptcy,公司破產,1988 Q3,2um,113.8,-20.9,,,,
+base,tsmc,big,spam,43,bankruptcy,公司破產,1988 Q3,2um,112.88,-21.94,,,,
+base,tsmc,big,spam,44,bankruptcy,公司破產,1988 Q3,2um,114.54,-20.08,,,,
+base,tsmc,big,spam,45,bankruptcy,公司破產,1988 Q2,2um,116.15,-19.02,,,,
+base,tsmc,big,spam,46,bankruptcy,公司破產,1988 Q3,2um,116.39,-18.16,,,,
+base,tsmc,big,spam,47,bankruptcy,公司破產,1988 Q3,2um,114.3,-20.36,,,,
+base,tsmc,big,spam,48,bankruptcy,公司破產,1988 Q3,2um,115.99,-18.47,,,,
+base,tsmc,big,spam,49,bankruptcy,公司破產,1988 Q3,2um,114.74,-20.1,,,,
+base,tsmc,big,spam,50,bankruptcy,公司破產,1988 Q3,2um,114.87,-19.81,,,,
+base,tsmc,big,spam,51,bankruptcy,公司破產,1988 Q3,2um,114.12,-20.68,,,,
+base,tsmc,big,spam,52,bankruptcy,公司破產,1988 Q3,2um,115.51,-18.94,,,,
+base,tsmc,big,spam,53,bankruptcy,公司破產,1988 Q3,2um,116.14,-18.44,,,,
+base,tsmc,big,spam,54,bankruptcy,公司破產,1988 Q3,2um,115.38,-19.25,,,,
+base,tsmc,big,spam,55,bankruptcy,公司破產,1988 Q3,2um,115.52,-19.26,,,,
+base,tsmc,big,spam,56,bankruptcy,公司破產,1988 Q3,2um,115.6,-19.06,,,,
+base,tsmc,big,spam,57,bankruptcy,公司破產,1988 Q3,2um,117.14,-17.63,,,,
+base,tsmc,big,spam,58,bankruptcy,公司破產,1988 Q3,2um,114.51,-20.02,,,,
+base,tsmc,big,spam,59,bankruptcy,公司破產,1988 Q3,2um,117.36,-17.1,,,,
+base,tsmc,big,spam,60,bankruptcy,公司破產,1988 Q3,2um,115.24,-19.44,,,,
+base,tsmc,big,spam,61,bankruptcy,公司破產,1988 Q3,2um,113.6,-21.05,,,,
+base,tsmc,big,spam,62,bankruptcy,公司破產,1988 Q3,2um,117.11,-17.38,,,,
+base,tsmc,big,spam,63,bankruptcy,公司破產,1988 Q3,2um,115.29,-19.29,,,,
+base,tsmc,big,spam,64,bankruptcy,公司破產,1988 Q3,2um,113.07,-21.63,,,,
+base,tsmc,big,spam,65,bankruptcy,公司破產,1988 Q3,2um,118.53,-16.03,,,,
+base,tsmc,big,spam,66,bankruptcy,公司破產,1988 Q3,2um,114.55,-20.15,,,,
+base,tsmc,big,spam,67,bankruptcy,公司破產,1988 Q3,2um,116.64,-17.9,,,,
+base,tsmc,big,spam,68,bankruptcy,公司破產,1988 Q3,2um,113.76,-20.75,,,,
+base,tsmc,big,spam,69,bankruptcy,公司破產,1988 Q2,2um,118.14,-16.99,,,,
+base,tsmc,big,spam,70,bankruptcy,公司破產,1988 Q3,2um,116.28,-18.3,,,,
+base,tsmc,big,spam,71,bankruptcy,公司破產,1988 Q3,2um,113.26,-21.65,,,,
+base,tsmc,big,spam,72,bankruptcy,公司破產,1988 Q3,2um,117.25,-17.19,,,,
+base,tsmc,big,spam,73,bankruptcy,公司破產,1988 Q3,2um,116.76,-17.91,,,,
+base,tsmc,big,spam,74,bankruptcy,公司破產,1988 Q3,2um,113.3,-21.51,,,,
+base,tsmc,big,spam,75,bankruptcy,公司破產,1988 Q3,2um,114.27,-20.5,,,,
+base,tsmc,big,spam,76,bankruptcy,公司破產,1988 Q3,2um,113.33,-21.47,,,,
+base,tsmc,big,spam,77,bankruptcy,公司破產,1988 Q3,2um,113.07,-21.67,,,,
+base,tsmc,big,spam,78,bankruptcy,公司破產,1988 Q3,2um,115.26,-19.13,,,,
+base,tsmc,big,spam,79,bankruptcy,公司破產,1988 Q3,2um,116.34,-18.39,,,,
+base,tsmc,big,spam,80,bankruptcy,公司破產,1988 Q3,2um,115.71,-18.86,,,,
+base,tsmc,big,spam,81,bankruptcy,公司破產,1988 Q3,2um,113.43,-21.16,,,,
+base,tsmc,big,spam,82,bankruptcy,公司破產,1988 Q2,2um,118.56,-16.42,,,,
+base,tsmc,big,spam,83,bankruptcy,公司破產,1988 Q3,2um,114.55,-20.35,,,,
+base,tsmc,big,spam,84,bankruptcy,公司破產,1988 Q3,2um,114.09,-20.67,,,,
+base,tsmc,big,spam,85,bankruptcy,公司破產,1988 Q3,2um,114.35,-20.48,,,,
+base,tsmc,big,spam,86,bankruptcy,公司破產,1988 Q3,2um,115.02,-19.5,,,,
+base,tsmc,big,spam,87,bankruptcy,公司破產,1988 Q3,2um,118.96,-15.44,,,,
+base,tsmc,big,spam,88,bankruptcy,公司破產,1988 Q3,2um,113.56,-20.99,,,,
+base,tsmc,big,spam,89,bankruptcy,公司破產,1988 Q3,2um,112.11,-22.44,,,,
+base,tsmc,big,spam,90,bankruptcy,公司破產,1988 Q3,2um,117.12,-17.52,,,,
+base,tsmc,big,spam,91,bankruptcy,公司破產,1988 Q3,2um,117.16,-17.38,,,,
+base,tsmc,big,spam,92,bankruptcy,公司破產,1988 Q3,2um,116.68,-17.91,,,,
+base,tsmc,big,spam,93,bankruptcy,公司破產,1988 Q3,2um,116.15,-18.41,,,,
+base,tsmc,big,spam,94,bankruptcy,公司破產,1988 Q3,2um,117.82,-16.8,,,,
+base,tsmc,big,spam,95,bankruptcy,公司破產,1988 Q3,2um,114.9,-19.54,,,,
+base,tsmc,big,spam,96,bankruptcy,公司破產,1988 Q3,2um,115.65,-19.06,,,,
+base,tsmc,big,spam,97,bankruptcy,公司破產,1988 Q2,2um,117.33,-17.62,,,,
+base,tsmc,big,spam,98,bankruptcy,公司破產,1988 Q3,2um,115.27,-19.4,,,,
+base,tsmc,big,spam,99,bankruptcy,公司破產,1988 Q3,2um,114.47,-20.32,,,,
+base,tsmc,big,spam,100,bankruptcy,公司破產,1988 Q3,2um,114.13,-20.5,,,,
+base,tsmc,big,spam,101,bankruptcy,公司破產,1988 Q4,1.5um,105.52,-25.09,,,,
+base,tsmc,big,spam,102,bankruptcy,公司破產,1988 Q3,2um,115.23,-19.56,,,,
+base,tsmc,big,spam,103,bankruptcy,公司破產,1988 Q3,2um,115.18,-19.33,,,,
+base,tsmc,big,spam,104,bankruptcy,公司破產,1988 Q3,2um,115.47,-19.01,,,,
+base,tsmc,big,spam,105,bankruptcy,公司破產,1988 Q3,2um,116.89,-17.55,,,,
+base,tsmc,big,spam,106,bankruptcy,公司破產,1988 Q3,2um,113.95,-20.89,,,,
+base,tsmc,big,spam,107,bankruptcy,公司破產,1988 Q3,2um,116.25,-18.24,,,,
+base,tsmc,big,spam,108,bankruptcy,公司破產,1988 Q3,2um,116.26,-18.32,,,,
+base,tsmc,big,spam,109,bankruptcy,公司破產,1988 Q3,2um,117.25,-17.48,,,,
+base,tsmc,big,spam,110,bankruptcy,公司破產,1988 Q3,2um,116.08,-18.41,,,,
+base,tsmc,big,spam,111,bankruptcy,公司破產,1988 Q3,2um,116.37,-18.04,,,,
+base,tsmc,big,spam,112,bankruptcy,公司破產,1988 Q3,2um,115.44,-19.21,,,,
+base,tsmc,big,spam,113,bankruptcy,公司破產,1988 Q3,2um,115.07,-19.61,,,,
+base,tsmc,big,spam,114,bankruptcy,公司破產,1988 Q3,2um,116.34,-18.26,,,,
+base,tsmc,big,spam,115,bankruptcy,公司破產,1988 Q3,2um,117.3,-17.41,,,,
+base,tsmc,big,spam,116,bankruptcy,公司破產,1988 Q3,2um,113.57,-21.02,,,,
+base,tsmc,big,spam,117,bankruptcy,公司破產,1988 Q3,2um,114.03,-20.69,,,,
+base,tsmc,big,spam,118,bankruptcy,公司破產,1988 Q3,2um,116.17,-18.58,,,,
+base,tsmc,big,spam,119,bankruptcy,公司破產,1988 Q3,2um,117.98,-16.53,,,,
+base,tsmc,big,spam,120,bankruptcy,公司破產,1988 Q3,2um,116.05,-18.46,,,,
+base,tsmc,big,spam,121,bankruptcy,公司破產,1988 Q3,2um,113.65,-21.12,,,,
+base,tsmc,big,spam,122,bankruptcy,公司破產,1988 Q3,2um,113.21,-21.46,,,,
+base,tsmc,big,spam,123,bankruptcy,公司破產,1988 Q3,2um,113.86,-20.9,,,,
+base,tsmc,big,spam,124,bankruptcy,公司破產,1988 Q3,2um,116.44,-18.25,,,,
+base,tsmc,big,spam,125,bankruptcy,公司破產,1988 Q3,2um,112.92,-21.66,,,,
+base,tsmc,big,spam,126,bankruptcy,公司破產,1988 Q3,2um,117.9,-16.68,,,,
+base,tsmc,big,spam,127,bankruptcy,公司破產,1988 Q3,2um,114.91,-19.73,,,,
+base,tsmc,big,spam,128,bankruptcy,公司破產,1988 Q3,2um,115.88,-18.73,,,,
+base,tsmc,big,spam,129,bankruptcy,公司破產,1988 Q3,2um,115.11,-19.67,,,,
+base,tsmc,big,spam,130,bankruptcy,公司破產,1988 Q3,2um,120.23,-14.24,,,,
+base,tsmc,big,spam,131,bankruptcy,公司破產,1988 Q3,2um,115.11,-19.65,,,,
+base,tsmc,big,spam,132,bankruptcy,公司破產,1988 Q3,2um,117.13,-17.39,,,,
+base,tsmc,big,spam,133,bankruptcy,公司破產,1988 Q3,2um,115.58,-18.93,,,,
+base,tsmc,big,spam,134,bankruptcy,公司破產,1988 Q2,2um,118.28,-16.6,,,,
+base,tsmc,big,spam,135,bankruptcy,公司破產,1988 Q2,2um,117.46,-17.56,,,,
+base,tsmc,big,spam,136,bankruptcy,公司破產,1988 Q3,2um,116.27,-18.44,,,,
+base,tsmc,big,spam,137,bankruptcy,公司破產,1988 Q3,2um,114.83,-19.71,,,,
+base,tsmc,big,spam,138,bankruptcy,公司破產,1988 Q2,2um,118.69,-16.35,,,,
+base,tsmc,big,spam,139,bankruptcy,公司破產,1988 Q2,2um,119.1,-15.87,,,,
+base,tsmc,big,spam,140,bankruptcy,公司破產,1988 Q3,2um,115.67,-18.97,,,,
+base,tsmc,big,spam,141,bankruptcy,公司破產,1988 Q3,2um,118.09,-16.41,,,,
+base,tsmc,big,spam,142,bankruptcy,公司破產,1988 Q3,2um,115.29,-19.35,,,,
+base,tsmc,big,spam,143,bankruptcy,公司破產,1988 Q3,2um,113.22,-21.63,,,,
+base,tsmc,big,spam,144,bankruptcy,公司破產,1988 Q3,2um,117.11,-17.43,,,,
+base,tsmc,big,spam,145,bankruptcy,公司破產,1988 Q3,2um,117.01,-17.37,,,,
+base,tsmc,big,spam,146,bankruptcy,公司破產,1988 Q3,2um,116.45,-18.19,,,,
+base,tsmc,big,spam,147,bankruptcy,公司破產,1988 Q3,2um,117.88,-16.49,,,,
+base,tsmc,big,spam,148,bankruptcy,公司破產,1988 Q3,2um,118.09,-16.44,,,,
+base,tsmc,big,spam,149,bankruptcy,公司破產,1988 Q3,2um,113.91,-20.86,,,,
+base,tsmc,big,spam,150,bankruptcy,公司破產,1988 Q3,2um,116.54,-18.24,,,,
+base,tsmc,big,spam,151,bankruptcy,公司破產,1988 Q3,2um,113.71,-20.82,,,,
+base,tsmc,big,spam,152,bankruptcy,公司破產,1988 Q3,2um,113.82,-20.99,,,,
+base,tsmc,big,spam,153,bankruptcy,公司破產,1988 Q3,2um,115.96,-18.65,,,,
+base,tsmc,big,spam,154,bankruptcy,公司破產,1988 Q3,2um,116.02,-18.7,,,,
+base,tsmc,big,spam,155,bankruptcy,公司破產,1988 Q3,2um,113.6,-20.82,,,,
+base,tsmc,big,spam,156,bankruptcy,公司破產,1988 Q2,2um,117.49,-17.62,,,,
+base,tsmc,big,spam,157,bankruptcy,公司破產,1988 Q3,2um,114.01,-20.76,,,,
+base,tsmc,big,spam,158,bankruptcy,公司破產,1988 Q3,2um,116.31,-18.15,,,,
+base,tsmc,big,spam,159,bankruptcy,公司破產,1988 Q3,2um,115.18,-19.51,,,,
+base,tsmc,big,spam,160,bankruptcy,公司破產,1988 Q3,2um,115.81,-18.98,,,,
+base,tsmc,big,spam,161,bankruptcy,公司破產,1988 Q3,2um,114.91,-19.74,,,,
+base,tsmc,big,spam,162,bankruptcy,公司破產,1988 Q3,2um,114.15,-20.62,,,,
+base,tsmc,big,spam,163,bankruptcy,公司破產,1988 Q3,2um,113.77,-20.89,,,,
+base,tsmc,big,spam,164,bankruptcy,公司破產,1988 Q3,2um,116.76,-17.73,,,,
+base,tsmc,big,spam,165,bankruptcy,公司破產,1988 Q3,2um,112.56,-21.93,,,,
+base,tsmc,big,spam,166,bankruptcy,公司破產,1988 Q2,2um,117.55,-17.51,,,,
+base,tsmc,big,spam,167,bankruptcy,公司破產,1988 Q2,2um,117.79,-17.28,,,,
+base,tsmc,big,spam,168,bankruptcy,公司破產,1988 Q2,2um,117.37,-17.68,,,,
+base,tsmc,big,spam,169,bankruptcy,公司破產,1988 Q3,2um,114.42,-20.27,,,,
+base,tsmc,big,spam,170,bankruptcy,公司破產,1988 Q3,2um,117.13,-17.39,,,,
+base,tsmc,big,spam,171,bankruptcy,公司破產,1988 Q3,2um,115.6,-18.88,,,,
+base,tsmc,big,spam,172,bankruptcy,公司破產,1988 Q3,2um,116.02,-18.53,,,,
+base,tsmc,big,spam,173,bankruptcy,公司破產,1988 Q3,2um,115.74,-18.79,,,,
+base,tsmc,big,spam,174,bankruptcy,公司破產,1988 Q3,2um,116.05,-18.76,,,,
+base,tsmc,big,spam,175,bankruptcy,公司破產,1988 Q3,2um,114.67,-19.99,,,,
+base,tsmc,big,spam,176,bankruptcy,公司破產,1988 Q3,2um,116.18,-18.64,,,,
+base,tsmc,big,spam,177,bankruptcy,公司破產,1988 Q3,2um,116.25,-18.31,,,,
+base,tsmc,big,spam,178,bankruptcy,公司破產,1988 Q3,2um,115.62,-18.94,,,,
+base,tsmc,big,spam,179,bankruptcy,公司破產,1988 Q3,2um,117.03,-17.41,,,,
+base,tsmc,big,spam,180,bankruptcy,公司破產,1988 Q3,2um,115.37,-19.33,,,,
+base,tsmc,big,spam,181,bankruptcy,公司破產,1988 Q3,2um,116.12,-18.55,,,,
+base,tsmc,big,spam,182,bankruptcy,公司破產,1988 Q3,2um,114.45,-20.06,,,,
+base,tsmc,big,spam,183,bankruptcy,公司破產,1988 Q3,2um,111.93,-23.02,,,,
+base,tsmc,big,spam,184,bankruptcy,公司破產,1988 Q3,2um,116.56,-17.92,,,,
+base,tsmc,big,spam,185,bankruptcy,公司破產,1988 Q3,2um,114.92,-19.73,,,,
+base,tsmc,big,spam,186,bankruptcy,公司破產,1988 Q3,2um,114.91,-19.71,,,,
+base,tsmc,big,spam,187,bankruptcy,公司破產,1988 Q3,2um,115.74,-18.85,,,,
+base,tsmc,big,spam,188,bankruptcy,公司破產,1988 Q3,2um,113.19,-21.57,,,,
+base,tsmc,big,spam,189,bankruptcy,公司破產,1988 Q3,2um,114.66,-20.12,,,,
+base,tsmc,big,spam,190,bankruptcy,公司破產,1988 Q3,2um,117.96,-16.56,,,,
+base,tsmc,big,spam,191,bankruptcy,公司破產,1988 Q3,2um,116.74,-17.8,,,,
+base,tsmc,big,spam,192,bankruptcy,公司破產,1988 Q3,2um,114.11,-20.64,,,,
+base,tsmc,big,spam,193,bankruptcy,公司破產,1988 Q3,2um,117.95,-16.62,,,,
+base,tsmc,big,spam,194,bankruptcy,公司破產,1988 Q3,2um,115.0,-19.77,,,,
+base,tsmc,big,spam,195,bankruptcy,公司破產,1988 Q3,2um,115.17,-19.52,,,,
+base,tsmc,big,spam,196,bankruptcy,公司破產,1988 Q3,2um,114.98,-19.62,,,,
+base,tsmc,big,spam,197,bankruptcy,公司破產,1988 Q2,2um,116.14,-19.14,,,,
+base,tsmc,big,spam,198,bankruptcy,公司破產,1988 Q3,2um,114.03,-20.83,,,,
+base,tsmc,big,spam,199,bankruptcy,公司破產,1988 Q3,2um,114.68,-20.04,,,,
+base,tsmc,big,spam,200,bankruptcy,公司破產,1988 Q2,2um,118.73,-16.21,,,,
