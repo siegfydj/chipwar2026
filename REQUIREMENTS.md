@@ -705,3 +705,4 @@
 - 2026-11-25｜PR #121｜[Claude] ai: 交接單——事實查核複核給 ChatGPT Go，所有軸接上後的平衡重測給 ChatGPT A｜需求: R-030｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無
 - 2026-11-26｜PR #126｜[Claude] Add FEH artwork as internal reference (art/reference)｜需求: 無｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無
 - 2026-11-27｜PR #127｜[Claude] R-030 偏移「中」失敗率修正：研發加價改用史實年份、開局兩年事件不偏移｜需求: R-030｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無
+- 2026-11-27｜PR #125｜[ChatGPT A] research: rival foundry fab inventory｜需求: 無｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無
