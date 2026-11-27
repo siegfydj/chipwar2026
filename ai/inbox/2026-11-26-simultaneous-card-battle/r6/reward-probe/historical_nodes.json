@@ -1,0 +1,2129 @@
+{
+  "scope": "Derived node-only counts; not actual draw or reward telemetry. T20 competent/normal/FX off/history none.",
+  "artifact_id": 15129412528,
+  "workflow_run_id": 45841894905,
+  "artifact_sha256": "7766a14c73ab9097a344b32187e722c05a489c35013aa9dde93fbff16d6fdc66",
+  "base_ref": "0244cc57df43d7c311fda0242f8292a163f0d491",
+  "source_blobs": {
+    "chipwar/data/tech_nodes.json": "fa41da16fe7c6fcb6a0a4201bd7e0d3299521466",
+    "chipwar/data/tech_tree.json": "71a373411433d1a4016d408033d422c3e093e91c",
+    "chipwar/data/companies.json": "d00702845f32e88a845d7cff7146e0df6e01e55a",
+    "chipwar/engine.py": "4f9e7bcbe6d2dfa3781000b769c753a93053fd43",
+    "tools/t20_compare.py": "45ababa09802de480510633f97dd4f98b16e1eea"
+  },
+  "node_chain": [
+    "2um",
+    "1.5um",
+    "1um",
+    "0.8um",
+    "0.5um",
+    "0.35um",
+    "0.25um",
+    "0.18um",
+    "0.13um",
+    "90nm",
+    "65nm",
+    "40nm",
+    "28nm",
+    "16nm",
+    "10nm",
+    "7nm",
+    "5nm",
+    "3nm",
+    "2nm"
+  ],
+  "companies": {
+    "tsmc": {
+      "start_year": 1987,
+      "start_node": "2um",
+      "max_new_nodes": 18
+    },
+    "umc": {
+      "start_year": 1990,
+      "start_node": "1um",
+      "max_new_nodes": 16
+    },
+    "chartered": {
+      "start_year": 1987,
+      "start_node": "2um",
+      "max_new_nodes": 18
+    },
+    "samsung": {
+      "start_year": 2005,
+      "start_node": "65nm",
+      "max_new_nodes": 8
+    },
+    "globalfoundries": {
+      "start_year": 2009,
+      "start_node": "40nm",
+      "max_new_nodes": 7
+    },
+    "smic": {
+      "start_year": 2000,
+      "start_node": "0.18um",
+      "max_new_nodes": 11
+    },
+    "intel_foundry": {
+      "start_year": 2021,
+      "start_node": "5nm",
+      "max_new_nodes": 2
+    },
+    "startup": {
+      "start_year": 1987,
+      "start_node": "2um",
+      "max_new_nodes": 18
+    }
+  },
+  "groups": [
+    {
+      "company": "tsmc",
+      "runs": 50,
+      "term": 46,
+      "mean": 17.3,
+      "median": 18.0,
+      "min": 7,
+      "max": 18,
+      "term_median": 18.0,
+      "mean_per_active_year": 0.4040168145726296,
+      "mean_probability_UR": 0.5850267111569221
+    },
+    {
+      "company": "umc",
+      "runs": 50,
+      "term": 32,
+      "mean": 12.66,
+      "median": 11.0,
+      "min": 10,
+      "max": 16,
+      "term_median": 16.0,
+      "mean_per_active_year": 0.31594709258797105,
+      "mean_probability_UR": 0.4737513978774597
+    },
+    {
+      "company": "samsung",
+      "runs": 50,
+      "term": 46,
+      "mean": 7.22,
+      "median": 8.0,
+      "min": 3,
+      "max": 8,
+      "term_median": 8.0,
+      "mean_per_active_year": 0.2844199330313177,
+      "mean_probability_UR": 0.30759453858125024
+    },
+    {
+      "company": "globalfoundries",
+      "runs": 50,
+      "term": 42,
+      "mean": 2.88,
+      "median": 3.0,
+      "min": 1,
+      "max": 7,
+      "term_median": 3.0,
+      "mean_per_active_year": 0.14716402657128258,
+      "mean_probability_UR": 0.13654325407812512
+    }
+  ],
+  "rows": [
+    {
+      "company": "tsmc",
+      "seed": 1,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 18,
+      "probability_UR": 0.6027856815417818
+    },
+    {
+      "company": "tsmc",
+      "seed": 2,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 18,
+      "probability_UR": 0.6027856815417818
+    },
+    {
+      "company": "tsmc",
+      "seed": 3,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 18,
+      "probability_UR": 0.6027856815417818
+    },
+    {
+      "company": "tsmc",
+      "seed": 4,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 18,
+      "probability_UR": 0.6027856815417818
+    },
+    {
+      "company": "tsmc",
+      "seed": 5,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 18,
+      "probability_UR": 0.6027856815417818
+    },
+    {
+      "company": "tsmc",
+      "seed": 6,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 18,
+      "probability_UR": 0.6027856815417818
+    },
+    {
+      "company": "tsmc",
+      "seed": 7,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 18,
+      "probability_UR": 0.6027856815417818
+    },
+    {
+      "company": "tsmc",
+      "seed": 8,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 18,
+      "probability_UR": 0.6027856815417818
+    },
+    {
+      "company": "tsmc",
+      "seed": 9,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 18,
+      "probability_UR": 0.6027856815417818
+    },
+    {
+      "company": "tsmc",
+      "seed": 10,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 18,
+      "probability_UR": 0.6027856815417818
+    },
+    {
+      "company": "tsmc",
+      "seed": 11,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 18,
+      "probability_UR": 0.6027856815417818
+    },
+    {
+      "company": "tsmc",
+      "seed": 12,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 18,
+      "probability_UR": 0.6027856815417818
+    },
+    {
+      "company": "tsmc",
+      "seed": 13,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 18,
+      "probability_UR": 0.6027856815417818
+    },
+    {
+      "company": "tsmc",
+      "seed": 14,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 18,
+      "probability_UR": 0.6027856815417818
+    },
+    {
+      "company": "tsmc",
+      "seed": 15,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 18,
+      "probability_UR": 0.6027856815417818
+    },
+    {
+      "company": "tsmc",
+      "seed": 16,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 18,
+      "probability_UR": 0.6027856815417818
+    },
+    {
+      "company": "tsmc",
+      "seed": 17,
+      "final_node": "7nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 15,
+      "probability_UR": 0.536708769840247
+    },
+    {
+      "company": "tsmc",
+      "seed": 18,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 18,
+      "probability_UR": 0.6027856815417818
+    },
+    {
+      "company": "tsmc",
+      "seed": 19,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 18,
+      "probability_UR": 0.6027856815417818
+    },
+    {
+      "company": "tsmc",
+      "seed": 20,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 18,
+      "probability_UR": 0.6027856815417818
+    },
+    {
+      "company": "tsmc",
+      "seed": 21,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 18,
+      "probability_UR": 0.6027856815417818
+    },
+    {
+      "company": "tsmc",
+      "seed": 22,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 18,
+      "probability_UR": 0.6027856815417818
+    },
+    {
+      "company": "tsmc",
+      "seed": 23,
+      "final_node": "90nm",
+      "end": "2016 Q4",
+      "outcome": "bankruptcy",
+      "quarters": 120,
+      "new_nodes": 9,
+      "probability_UR": 0.3697505902753909
+    },
+    {
+      "company": "tsmc",
+      "seed": 24,
+      "final_node": "16nm",
+      "end": "2023 Q1",
+      "outcome": "bankruptcy",
+      "quarters": 145,
+      "new_nodes": 13,
+      "probability_UR": 0.4866579167204952
+    },
+    {
+      "company": "tsmc",
+      "seed": 25,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 18,
+      "probability_UR": 0.6027856815417818
+    },
+    {
+      "company": "tsmc",
+      "seed": 26,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 18,
+      "probability_UR": 0.6027856815417818
+    },
+    {
+      "company": "tsmc",
+      "seed": 27,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 18,
+      "probability_UR": 0.6027856815417818
+    },
+    {
+      "company": "tsmc",
+      "seed": 28,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 18,
+      "probability_UR": 0.6027856815417818
+    },
+    {
+      "company": "tsmc",
+      "seed": 29,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 18,
+      "probability_UR": 0.6027856815417818
+    },
+    {
+      "company": "tsmc",
+      "seed": 30,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 18,
+      "probability_UR": 0.6027856815417818
+    },
+    {
+      "company": "tsmc",
+      "seed": 31,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 18,
+      "probability_UR": 0.6027856815417818
+    },
+    {
+      "company": "tsmc",
+      "seed": 32,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 18,
+      "probability_UR": 0.6027856815417818
+    },
+    {
+      "company": "tsmc",
+      "seed": 33,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 18,
+      "probability_UR": 0.6027856815417818
+    },
+    {
+      "company": "tsmc",
+      "seed": 34,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 18,
+      "probability_UR": 0.6027856815417818
+    },
+    {
+      "company": "tsmc",
+      "seed": 35,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 18,
+      "probability_UR": 0.6027856815417818
+    },
+    {
+      "company": "tsmc",
+      "seed": 36,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 18,
+      "probability_UR": 0.6027856815417818
+    },
+    {
+      "company": "tsmc",
+      "seed": 37,
+      "final_node": "0.18um",
+      "end": "2009 Q4",
+      "outcome": "bankruptcy",
+      "quarters": 92,
+      "new_nodes": 7,
+      "probability_UR": 0.3016627039062503
+    },
+    {
+      "company": "tsmc",
+      "seed": 38,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 18,
+      "probability_UR": 0.6027856815417818
+    },
+    {
+      "company": "tsmc",
+      "seed": 39,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 18,
+      "probability_UR": 0.6027856815417818
+    },
+    {
+      "company": "tsmc",
+      "seed": 40,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 18,
+      "probability_UR": 0.6027856815417818
+    },
+    {
+      "company": "tsmc",
+      "seed": 41,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 18,
+      "probability_UR": 0.6027856815417818
+    },
+    {
+      "company": "tsmc",
+      "seed": 42,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 18,
+      "probability_UR": 0.6027856815417818
+    },
+    {
+      "company": "tsmc",
+      "seed": 43,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 18,
+      "probability_UR": 0.6027856815417818
+    },
+    {
+      "company": "tsmc",
+      "seed": 44,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 18,
+      "probability_UR": 0.6027856815417818
+    },
+    {
+      "company": "tsmc",
+      "seed": 45,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 18,
+      "probability_UR": 0.6027856815417818
+    },
+    {
+      "company": "tsmc",
+      "seed": 46,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 18,
+      "probability_UR": 0.6027856815417818
+    },
+    {
+      "company": "tsmc",
+      "seed": 47,
+      "final_node": "40nm",
+      "end": "2014 Q3",
+      "outcome": "bankruptcy",
+      "quarters": 111,
+      "new_nodes": 11,
+      "probability_UR": 0.43119990772354033
+    },
+    {
+      "company": "tsmc",
+      "seed": 48,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 18,
+      "probability_UR": 0.6027856815417818
+    },
+    {
+      "company": "tsmc",
+      "seed": 49,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 18,
+      "probability_UR": 0.6027856815417818
+    },
+    {
+      "company": "tsmc",
+      "seed": 50,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 176,
+      "new_nodes": 18,
+      "probability_UR": 0.6027856815417818
+    },
+    {
+      "company": "umc",
+      "seed": 1,
+      "final_node": "16nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 164,
+      "new_nodes": 11,
+      "probability_UR": 0.43119990772354033
+    },
+    {
+      "company": "umc",
+      "seed": 2,
+      "final_node": "16nm",
+      "end": "2029 Q1",
+      "outcome": "bankruptcy",
+      "quarters": 157,
+      "new_nodes": 11,
+      "probability_UR": 0.43119990772354033
+    },
+    {
+      "company": "umc",
+      "seed": 3,
+      "final_node": "16nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 164,
+      "new_nodes": 11,
+      "probability_UR": 0.43119990772354033
+    },
+    {
+      "company": "umc",
+      "seed": 4,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 164,
+      "new_nodes": 16,
+      "probability_UR": 0.5598733313482347
+    },
+    {
+      "company": "umc",
+      "seed": 5,
+      "final_node": "16nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 164,
+      "new_nodes": 11,
+      "probability_UR": 0.43119990772354033
+    },
+    {
+      "company": "umc",
+      "seed": 6,
+      "final_node": "16nm",
+      "end": "2030 Q1",
+      "outcome": "bankruptcy",
+      "quarters": 161,
+      "new_nodes": 11,
+      "probability_UR": 0.43119990772354033
+    },
+    {
+      "company": "umc",
+      "seed": 7,
+      "final_node": "16nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 164,
+      "new_nodes": 11,
+      "probability_UR": 0.43119990772354033
+    },
+    {
+      "company": "umc",
+      "seed": 8,
+      "final_node": "16nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 164,
+      "new_nodes": 11,
+      "probability_UR": 0.43119990772354033
+    },
+    {
+      "company": "umc",
+      "seed": 9,
+      "final_node": "16nm",
+      "end": "2026 Q4",
+      "outcome": "bankruptcy",
+      "quarters": 148,
+      "new_nodes": 11,
+      "probability_UR": 0.43119990772354033
+    },
+    {
+      "company": "umc",
+      "seed": 10,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 164,
+      "new_nodes": 16,
+      "probability_UR": 0.5598733313482347
+    },
+    {
+      "company": "umc",
+      "seed": 11,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 164,
+      "new_nodes": 16,
+      "probability_UR": 0.5598733313482347
+    },
+    {
+      "company": "umc",
+      "seed": 12,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 164,
+      "new_nodes": 16,
+      "probability_UR": 0.5598733313482347
+    },
+    {
+      "company": "umc",
+      "seed": 13,
+      "final_node": "16nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 164,
+      "new_nodes": 11,
+      "probability_UR": 0.43119990772354033
+    },
+    {
+      "company": "umc",
+      "seed": 14,
+      "final_node": "16nm",
+      "end": "2029 Q4",
+      "outcome": "bankruptcy",
+      "quarters": 160,
+      "new_nodes": 11,
+      "probability_UR": 0.43119990772354033
+    },
+    {
+      "company": "umc",
+      "seed": 15,
+      "final_node": "16nm",
+      "end": "2030 Q1",
+      "outcome": "bankruptcy",
+      "quarters": 161,
+      "new_nodes": 11,
+      "probability_UR": 0.43119990772354033
+    },
+    {
+      "company": "umc",
+      "seed": 16,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 164,
+      "new_nodes": 16,
+      "probability_UR": 0.5598733313482347
+    },
+    {
+      "company": "umc",
+      "seed": 17,
+      "final_node": "28nm",
+      "end": "2019 Q3",
+      "outcome": "bankruptcy",
+      "quarters": 119,
+      "new_nodes": 10,
+      "probability_UR": 0.4012630607616213
+    },
+    {
+      "company": "umc",
+      "seed": 18,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 164,
+      "new_nodes": 16,
+      "probability_UR": 0.5598733313482347
+    },
+    {
+      "company": "umc",
+      "seed": 19,
+      "final_node": "16nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 164,
+      "new_nodes": 11,
+      "probability_UR": 0.43119990772354033
+    },
+    {
+      "company": "umc",
+      "seed": 20,
+      "final_node": "16nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 164,
+      "new_nodes": 11,
+      "probability_UR": 0.43119990772354033
+    },
+    {
+      "company": "umc",
+      "seed": 21,
+      "final_node": "16nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 164,
+      "new_nodes": 11,
+      "probability_UR": 0.43119990772354033
+    },
+    {
+      "company": "umc",
+      "seed": 22,
+      "final_node": "16nm",
+      "end": "2029 Q4",
+      "outcome": "bankruptcy",
+      "quarters": 160,
+      "new_nodes": 11,
+      "probability_UR": 0.43119990772354033
+    },
+    {
+      "company": "umc",
+      "seed": 23,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 164,
+      "new_nodes": 16,
+      "probability_UR": 0.5598733313482347
+    },
+    {
+      "company": "umc",
+      "seed": 24,
+      "final_node": "16nm",
+      "end": "2029 Q1",
+      "outcome": "bankruptcy",
+      "quarters": 157,
+      "new_nodes": 11,
+      "probability_UR": 0.43119990772354033
+    },
+    {
+      "company": "umc",
+      "seed": 25,
+      "final_node": "16nm",
+      "end": "2030 Q2",
+      "outcome": "bankruptcy",
+      "quarters": 162,
+      "new_nodes": 11,
+      "probability_UR": 0.43119990772354033
+    },
+    {
+      "company": "umc",
+      "seed": 26,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 164,
+      "new_nodes": 16,
+      "probability_UR": 0.5598733313482347
+    },
+    {
+      "company": "umc",
+      "seed": 27,
+      "final_node": "16nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 164,
+      "new_nodes": 11,
+      "probability_UR": 0.43119990772354033
+    },
+    {
+      "company": "umc",
+      "seed": 28,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 164,
+      "new_nodes": 16,
+      "probability_UR": 0.5598733313482347
+    },
+    {
+      "company": "umc",
+      "seed": 29,
+      "final_node": "16nm",
+      "end": "2030 Q1",
+      "outcome": "bankruptcy",
+      "quarters": 161,
+      "new_nodes": 11,
+      "probability_UR": 0.43119990772354033
+    },
+    {
+      "company": "umc",
+      "seed": 30,
+      "final_node": "28nm",
+      "end": "2023 Q2",
+      "outcome": "bankruptcy",
+      "quarters": 134,
+      "new_nodes": 10,
+      "probability_UR": 0.4012630607616213
+    },
+    {
+      "company": "umc",
+      "seed": 31,
+      "final_node": "16nm",
+      "end": "2028 Q4",
+      "outcome": "bankruptcy",
+      "quarters": 156,
+      "new_nodes": 11,
+      "probability_UR": 0.43119990772354033
+    },
+    {
+      "company": "umc",
+      "seed": 32,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 164,
+      "new_nodes": 16,
+      "probability_UR": 0.5598733313482347
+    },
+    {
+      "company": "umc",
+      "seed": 33,
+      "final_node": "16nm",
+      "end": "2029 Q2",
+      "outcome": "bankruptcy",
+      "quarters": 158,
+      "new_nodes": 11,
+      "probability_UR": 0.43119990772354033
+    },
+    {
+      "company": "umc",
+      "seed": 34,
+      "final_node": "16nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 164,
+      "new_nodes": 11,
+      "probability_UR": 0.43119990772354033
+    },
+    {
+      "company": "umc",
+      "seed": 35,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 164,
+      "new_nodes": 16,
+      "probability_UR": 0.5598733313482347
+    },
+    {
+      "company": "umc",
+      "seed": 36,
+      "final_node": "16nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 164,
+      "new_nodes": 11,
+      "probability_UR": 0.43119990772354033
+    },
+    {
+      "company": "umc",
+      "seed": 37,
+      "final_node": "16nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 164,
+      "new_nodes": 11,
+      "probability_UR": 0.43119990772354033
+    },
+    {
+      "company": "umc",
+      "seed": 38,
+      "final_node": "16nm",
+      "end": "2029 Q3",
+      "outcome": "bankruptcy",
+      "quarters": 159,
+      "new_nodes": 11,
+      "probability_UR": 0.43119990772354033
+    },
+    {
+      "company": "umc",
+      "seed": 39,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 164,
+      "new_nodes": 16,
+      "probability_UR": 0.5598733313482347
+    },
+    {
+      "company": "umc",
+      "seed": 40,
+      "final_node": "16nm",
+      "end": "2030 Q4",
+      "outcome": "bankruptcy",
+      "quarters": 164,
+      "new_nodes": 11,
+      "probability_UR": 0.43119990772354033
+    },
+    {
+      "company": "umc",
+      "seed": 41,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 164,
+      "new_nodes": 16,
+      "probability_UR": 0.5598733313482347
+    },
+    {
+      "company": "umc",
+      "seed": 42,
+      "final_node": "16nm",
+      "end": "2028 Q3",
+      "outcome": "bankruptcy",
+      "quarters": 155,
+      "new_nodes": 11,
+      "probability_UR": 0.43119990772354033
+    },
+    {
+      "company": "umc",
+      "seed": 43,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 164,
+      "new_nodes": 16,
+      "probability_UR": 0.5598733313482347
+    },
+    {
+      "company": "umc",
+      "seed": 44,
+      "final_node": "16nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 164,
+      "new_nodes": 11,
+      "probability_UR": 0.43119990772354033
+    },
+    {
+      "company": "umc",
+      "seed": 45,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 164,
+      "new_nodes": 16,
+      "probability_UR": 0.5598733313482347
+    },
+    {
+      "company": "umc",
+      "seed": 46,
+      "final_node": "16nm",
+      "end": "2029 Q3",
+      "outcome": "bankruptcy",
+      "quarters": 159,
+      "new_nodes": 11,
+      "probability_UR": 0.43119990772354033
+    },
+    {
+      "company": "umc",
+      "seed": 47,
+      "final_node": "16nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 164,
+      "new_nodes": 11,
+      "probability_UR": 0.43119990772354033
+    },
+    {
+      "company": "umc",
+      "seed": 48,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 164,
+      "new_nodes": 16,
+      "probability_UR": 0.5598733313482347
+    },
+    {
+      "company": "umc",
+      "seed": 49,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 164,
+      "new_nodes": 16,
+      "probability_UR": 0.5598733313482347
+    },
+    {
+      "company": "umc",
+      "seed": 50,
+      "final_node": "16nm",
+      "end": "2023 Q3",
+      "outcome": "bankruptcy",
+      "quarters": 135,
+      "new_nodes": 11,
+      "probability_UR": 0.43119990772354033
+    },
+    {
+      "company": "samsung",
+      "seed": 1,
+      "final_node": "3nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 7,
+      "probability_UR": 0.3016627039062503
+    },
+    {
+      "company": "samsung",
+      "seed": 2,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 8,
+      "probability_UR": 0.33657956871093775
+    },
+    {
+      "company": "samsung",
+      "seed": 3,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 8,
+      "probability_UR": 0.33657956871093775
+    },
+    {
+      "company": "samsung",
+      "seed": 4,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 8,
+      "probability_UR": 0.33657956871093775
+    },
+    {
+      "company": "samsung",
+      "seed": 5,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 8,
+      "probability_UR": 0.33657956871093775
+    },
+    {
+      "company": "samsung",
+      "seed": 6,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 8,
+      "probability_UR": 0.33657956871093775
+    },
+    {
+      "company": "samsung",
+      "seed": 7,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 8,
+      "probability_UR": 0.33657956871093775
+    },
+    {
+      "company": "samsung",
+      "seed": 8,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 8,
+      "probability_UR": 0.33657956871093775
+    },
+    {
+      "company": "samsung",
+      "seed": 9,
+      "final_node": "16nm",
+      "end": "2019 Q1",
+      "outcome": "bankruptcy",
+      "quarters": 57,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "samsung",
+      "seed": 10,
+      "final_node": "7nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 5,
+      "probability_UR": 0.22621906250000023
+    },
+    {
+      "company": "samsung",
+      "seed": 11,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 8,
+      "probability_UR": 0.33657956871093775
+    },
+    {
+      "company": "samsung",
+      "seed": 12,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 8,
+      "probability_UR": 0.33657956871093775
+    },
+    {
+      "company": "samsung",
+      "seed": 13,
+      "final_node": "7nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 5,
+      "probability_UR": 0.22621906250000023
+    },
+    {
+      "company": "samsung",
+      "seed": 14,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 8,
+      "probability_UR": 0.33657956871093775
+    },
+    {
+      "company": "samsung",
+      "seed": 15,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 8,
+      "probability_UR": 0.33657956871093775
+    },
+    {
+      "company": "samsung",
+      "seed": 16,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 8,
+      "probability_UR": 0.33657956871093775
+    },
+    {
+      "company": "samsung",
+      "seed": 17,
+      "final_node": "7nm",
+      "end": "2028 Q3",
+      "outcome": "bankruptcy",
+      "quarters": 95,
+      "new_nodes": 5,
+      "probability_UR": 0.22621906250000023
+    },
+    {
+      "company": "samsung",
+      "seed": 18,
+      "final_node": "16nm",
+      "end": "2019 Q2",
+      "outcome": "bankruptcy",
+      "quarters": 58,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "samsung",
+      "seed": 19,
+      "final_node": "3nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 7,
+      "probability_UR": 0.3016627039062503
+    },
+    {
+      "company": "samsung",
+      "seed": 20,
+      "final_node": "5nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 6,
+      "probability_UR": 0.2649081093750002
+    },
+    {
+      "company": "samsung",
+      "seed": 21,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 8,
+      "probability_UR": 0.33657956871093775
+    },
+    {
+      "company": "samsung",
+      "seed": 22,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 8,
+      "probability_UR": 0.33657956871093775
+    },
+    {
+      "company": "samsung",
+      "seed": 23,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 8,
+      "probability_UR": 0.33657956871093775
+    },
+    {
+      "company": "samsung",
+      "seed": 24,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 8,
+      "probability_UR": 0.33657956871093775
+    },
+    {
+      "company": "samsung",
+      "seed": 25,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 8,
+      "probability_UR": 0.33657956871093775
+    },
+    {
+      "company": "samsung",
+      "seed": 26,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 8,
+      "probability_UR": 0.33657956871093775
+    },
+    {
+      "company": "samsung",
+      "seed": 27,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 8,
+      "probability_UR": 0.33657956871093775
+    },
+    {
+      "company": "samsung",
+      "seed": 28,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 8,
+      "probability_UR": 0.33657956871093775
+    },
+    {
+      "company": "samsung",
+      "seed": 29,
+      "final_node": "5nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 6,
+      "probability_UR": 0.2649081093750002
+    },
+    {
+      "company": "samsung",
+      "seed": 30,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 8,
+      "probability_UR": 0.33657956871093775
+    },
+    {
+      "company": "samsung",
+      "seed": 31,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 8,
+      "probability_UR": 0.33657956871093775
+    },
+    {
+      "company": "samsung",
+      "seed": 32,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 8,
+      "probability_UR": 0.33657956871093775
+    },
+    {
+      "company": "samsung",
+      "seed": 33,
+      "final_node": "7nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 5,
+      "probability_UR": 0.22621906250000023
+    },
+    {
+      "company": "samsung",
+      "seed": 34,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 8,
+      "probability_UR": 0.33657956871093775
+    },
+    {
+      "company": "samsung",
+      "seed": 35,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 8,
+      "probability_UR": 0.33657956871093775
+    },
+    {
+      "company": "samsung",
+      "seed": 36,
+      "final_node": "7nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 5,
+      "probability_UR": 0.22621906250000023
+    },
+    {
+      "company": "samsung",
+      "seed": 37,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 8,
+      "probability_UR": 0.33657956871093775
+    },
+    {
+      "company": "samsung",
+      "seed": 38,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 8,
+      "probability_UR": 0.33657956871093775
+    },
+    {
+      "company": "samsung",
+      "seed": 39,
+      "final_node": "3nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 7,
+      "probability_UR": 0.3016627039062503
+    },
+    {
+      "company": "samsung",
+      "seed": 40,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 8,
+      "probability_UR": 0.33657956871093775
+    },
+    {
+      "company": "samsung",
+      "seed": 41,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 8,
+      "probability_UR": 0.33657956871093775
+    },
+    {
+      "company": "samsung",
+      "seed": 42,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 8,
+      "probability_UR": 0.33657956871093775
+    },
+    {
+      "company": "samsung",
+      "seed": 43,
+      "final_node": "7nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 5,
+      "probability_UR": 0.22621906250000023
+    },
+    {
+      "company": "samsung",
+      "seed": 44,
+      "final_node": "10nm",
+      "end": "2025 Q3",
+      "outcome": "bankruptcy",
+      "quarters": 83,
+      "new_nodes": 4,
+      "probability_UR": 0.18549375000000012
+    },
+    {
+      "company": "samsung",
+      "seed": 45,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 8,
+      "probability_UR": 0.33657956871093775
+    },
+    {
+      "company": "samsung",
+      "seed": 46,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 8,
+      "probability_UR": 0.33657956871093775
+    },
+    {
+      "company": "samsung",
+      "seed": 47,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 8,
+      "probability_UR": 0.33657956871093775
+    },
+    {
+      "company": "samsung",
+      "seed": 48,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 8,
+      "probability_UR": 0.33657956871093775
+    },
+    {
+      "company": "samsung",
+      "seed": 49,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 8,
+      "probability_UR": 0.33657956871093775
+    },
+    {
+      "company": "samsung",
+      "seed": 50,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 104,
+      "new_nodes": 8,
+      "probability_UR": 0.33657956871093775
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 1,
+      "final_node": "10nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 88,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 2,
+      "final_node": "10nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 88,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 3,
+      "final_node": "10nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 88,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 4,
+      "final_node": "10nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 88,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 5,
+      "final_node": "10nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 88,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 6,
+      "final_node": "2nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 88,
+      "new_nodes": 7,
+      "probability_UR": 0.3016627039062503
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 7,
+      "final_node": "10nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 88,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 8,
+      "final_node": "10nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 88,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 9,
+      "final_node": "10nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 88,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 10,
+      "final_node": "10nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 88,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 11,
+      "final_node": "10nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 88,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 12,
+      "final_node": "10nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 88,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 13,
+      "final_node": "10nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 88,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 14,
+      "final_node": "28nm",
+      "end": "2014 Q1",
+      "outcome": "bankruptcy",
+      "quarters": 21,
+      "new_nodes": 1,
+      "probability_UR": 0.050000000000000044
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 15,
+      "final_node": "10nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 88,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 16,
+      "final_node": "10nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 88,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 17,
+      "final_node": "10nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 88,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 18,
+      "final_node": "10nm",
+      "end": "2018 Q2",
+      "outcome": "bankruptcy",
+      "quarters": 38,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 19,
+      "final_node": "10nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 88,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 20,
+      "final_node": "10nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 88,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 21,
+      "final_node": "10nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 88,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 22,
+      "final_node": "10nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 88,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 23,
+      "final_node": "28nm",
+      "end": "2014 Q1",
+      "outcome": "bankruptcy",
+      "quarters": 21,
+      "new_nodes": 1,
+      "probability_UR": 0.050000000000000044
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 24,
+      "final_node": "10nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 88,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 25,
+      "final_node": "10nm",
+      "end": "2018 Q1",
+      "outcome": "delisting",
+      "quarters": 37,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 26,
+      "final_node": "10nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 88,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 27,
+      "final_node": "10nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 88,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 28,
+      "final_node": "10nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 88,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 29,
+      "final_node": "10nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 88,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 30,
+      "final_node": "10nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 88,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 31,
+      "final_node": "10nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 88,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 32,
+      "final_node": "10nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 88,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 33,
+      "final_node": "10nm",
+      "end": "2018 Q2",
+      "outcome": "bankruptcy",
+      "quarters": 38,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 34,
+      "final_node": "10nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 88,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 35,
+      "final_node": "10nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 88,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 36,
+      "final_node": "10nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 88,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 37,
+      "final_node": "10nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 88,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 38,
+      "final_node": "10nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 88,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 39,
+      "final_node": "10nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 88,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 40,
+      "final_node": "10nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 88,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 41,
+      "final_node": "10nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 88,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 42,
+      "final_node": "10nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 88,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 43,
+      "final_node": "28nm",
+      "end": "2014 Q1",
+      "outcome": "bankruptcy",
+      "quarters": 21,
+      "new_nodes": 1,
+      "probability_UR": 0.050000000000000044
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 44,
+      "final_node": "10nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 88,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 45,
+      "final_node": "10nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 88,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 46,
+      "final_node": "10nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 88,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 47,
+      "final_node": "10nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 88,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 48,
+      "final_node": "28nm",
+      "end": "2014 Q1",
+      "outcome": "bankruptcy",
+      "quarters": 21,
+      "new_nodes": 1,
+      "probability_UR": 0.050000000000000044
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 49,
+      "final_node": "10nm",
+      "end": "2030 Q4",
+      "outcome": "term",
+      "quarters": 88,
+      "new_nodes": 3,
+      "probability_UR": 0.1426250000000001
+    },
+    {
+      "company": "globalfoundries",
+      "seed": 50,
+      "final_node": "28nm",
+      "end": "2014 Q1",
+      "outcome": "bankruptcy",
+      "quarters": 21,
+      "new_nodes": 1,
+      "probability_UR": 0.050000000000000044
+    }
+  ]
+}
