@@ -331,6 +331,15 @@ body[data-motion="reduced"] .turn-clock .hand, body[data-motion="off"] .turn-clo
 @media (prefers-reduced-motion: reduce) { .turn-timer .turn-bar i { transition: none } }
 body[data-motion="reduced"] .turn-timer .turn-bar i, body[data-motion="off"] .turn-timer .turn-bar i { transition: none }
 .specials-bar { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; font-size: 12px } .specials-bar .chip { padding: 3px 8px; border: 1px solid var(--line); border-radius: 99px; background: var(--chip) }
+.meeting-log-row.void { opacity: .55; text-decoration: line-through; } .meeting-log-row.gigo { font-weight: 700; color: var(--bad); text-decoration: none; opacity: 1 }
+.gigo-burst { position: fixed; left: 50%; top: 38%; transform: translate(-50%, -50%); z-index: 9999; display: grid; justify-items: center; gap: 6px; padding: 14px 18px; max-width: min(420px, calc(100vw - 32px)); background: var(--panel); border: 2px solid var(--bad); border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.25); font-size: 14px; animation: gigo-pop 2600ms ease both; pointer-events: none }
+.gigo-burst .gigo-bin { font-size: 44px; line-height: 1; animation: gigo-shake 600ms 900ms ease both }
+.gigo-burst .gigo-bubbles { display: grid; gap: 4px; justify-items: center }
+.gigo-burst .gigo-bubbles span { padding: 3px 10px; border-radius: 99px; background: var(--chip); border: 1px solid var(--line); white-space: normal; text-align: center; animation: gigo-fall 1500ms calc(var(--i) * 160ms) cubic-bezier(.5,0,.8,.4) both }
+.gigo-burst.reduced, .gigo-burst.reduced * { animation: none !important }
+@keyframes gigo-pop { 0% { opacity: 0; transform: translate(-50%, -46%) scale(.9) } 10% { opacity: 1; transform: translate(-50%, -50%) scale(1) } 85% { opacity: 1 } 100% { opacity: 0 } }
+@keyframes gigo-fall { 0%, 35% { opacity: 1; transform: none } 100% { opacity: 0; transform: translateY(70px) scale(.4) rotate(-8deg) } }
+@keyframes gigo-shake { 0%, 100% { transform: rotate(0) } 25% { transform: rotate(-12deg) } 75% { transform: rotate(10deg) } }
 .specials-bar .chip.bad-chip { border-color: var(--bad); color: var(--bad); font-weight: 600 }
 .stance.win { color: var(--good); font-weight: 700 } .stance.lose { color: var(--bad); font-weight: 700 }
 .help-btn { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; padding: 0; margin-left: 4px; border-radius: 50%; font: 700 12px var(--f-data); line-height: 1; vertical-align: middle }
@@ -1995,13 +2004,14 @@ function renderMeetingScreen() {
     const effects = (card.effects || []).map(e => `${labels[e.criterion] || e.criterion} ${e.value>0?"+":""}${e.value}`).join(" · ");
     const costs = [cost.cash ? `${fmt(cost.cash,1)} ${T("億現金","cash")}` : "",cost.margin_pct ? `${cost.margin_pct}% ${T("折價","discount")}` : "",cost.reserve_capacity_pct ? `${cost.reserve_capacity_pct}% ${T("保證產能","reserved capacity")}` : "",cost.penalty_risk && cost.penalty_risk!=="none" ? `${T("違約風險","Penalty risk")}: ${cost.penalty_risk}` : ""].filter(Boolean).join(" · ");
     const requirements = [req.tech ? `${T("技術","Tech")}: ${req.tech}` : "",req.company_type && req.company_type!=="any" ? req.company_type : "",req.min_relationship ? `${T("關係","Relation")} ≥ ${req.min_relationship}` : ""].filter(Boolean).join(" · ");
-    return `<button class="meeting-card" data-meeting-card="${esc(card.id)}" ${card.playable?"":"disabled"} title="${esc(card.reason || card.flavor)}"><strong>${esc(card.name)}</strong><small>${T("談判點數","AP")} ${card.ap} · ${esc(card.category)}</small>${card.special_kind ? specialLabel(card.special_kind, card.stance) : stanceBadge(card.stance, card.rules)}<span>${esc(effects)}</span><small>${esc(costs || T("無額外成本","No extra cost"))}</small><small>${esc(requirements || T("無額外門檻","No extra requirements"))}</small>${card.playable?"":`<small class="reason">${esc(card.reason)}</small>`}</button>`;
+    return `<button class="meeting-card" data-meeting-card="${esc(card.id)}" ${card.playable?"":"disabled"} title="${esc(card.reason || card.flavor)}"><strong>${esc(card.name)}</strong><small>${T("談判點數","AP")} ${card.ap} · ${esc(card.category)}</small>${card.special_kind ? specialLabel(card.special_kind, card.stance, card.gigo_level) : stanceBadge(card.stance, card.rules)}<span>${esc(effects)}</span><small>${esc(costs || T("無額外成本","No extra cost"))}</small><small>${esc(requirements || T("無額外門檻","No extra requirements"))}</small>${card.playable?"":`<small class="reason">${esc(card.reason)}</small>`}</button>`;
   }).join("");
-  const plays = m.plays.length ? m.plays.map(p=>`<div class="meeting-log-row"><b>${p.side==="player"?T("我方","You"):T("對手","Rival")}</b> · R${p.round} · ${esc(p.name)}${p.trapped ? " · 🪤 " + (p.trapped === "rival" ? T("對手陷阱觸發","rival trap sprung") : T("陷阱觸發","trap sprung")) : ""}</div>`).join("") : `<small class="muted">${T("尚未出牌","No cards played yet")}</small>`;
+  const plays = m.plays.length ? m.plays.map(p=>`<div class="meeting-log-row${p.void ? " void" : ""}${p.gigo ? " gigo" : ""}"><b>${p.side==="player"?T("我方","You"):T("對手","Rival")}</b> · R${p.round} · ${esc(p.name)}${p.trapped ? " · 🪤 " + (p.trapped === "rival" ? T("對手陷阱觸發","rival trap sprung") : T("陷阱觸發","trap sprung")) : ""}${gigoLogTag(p)}</div>`).join("") : `<small class="muted">${T("尚未出牌","No cards played yet")}</small>`;
   root.hidden = false;
   root.innerHTML = `<section class="meeting-panel"><div class="meeting-head"><div><small class="muted">${esc(m.date)} · ${T("年度產能分配會議","Annual Capacity Allocation")}</small><h2 id="meeting-title">${T("客戶委員談判","Customer Committee Negotiation")}</h2><b>${esc(m.client)} · ${esc(m.node)}</b></div><div class="num">${T("回合","Round")} ${m.round}/${m.rounds} · ${T("委員","Committee")} ${m.current+1}/${m.member_count}<br>${T("談判點數","Action Points")} <b>${m.ap}/${m.ap_per_round}</b></div></div>
   ${turnTimerHtml(m.specials)}${specialsBar(m.specials)}<div class="meeting-committee">${committee}</div><div class="meeting-columns"><div><h3>${T("客戶評估權重","Customer Evaluation Weights")}</h3>${weightRows}<div class="meeting-support"><b>${T("我方支持度","Our Support")}</b><span class="meeting-track"><i style="width:${Math.max(0,Math.min(100,m.support))}%"></i></span><b class="num">${Math.round(m.support)}%</b></div><h3>${T("手牌","Your Hand")}</h3><div class="meeting-hand">${hand || `<p class="muted">${T("手牌已用完，請結束回合。","No cards left. End the round.")}</p>`}</div></div><aside><h3>${T("談判紀錄","Negotiation Log")}</h3><div class="meeting-log" aria-live="polite">${plays}</div><p class="muted">${T("現金","Cash")}: ${fmt(m.cash,1)} ${T("億","NT$100M")} · ${T("對手","Rival")}: ${esc(m.rival_id || "—")}</p></aside></div>
   <div class="meeting-actions"><button data-meeting-delegate>${T("委任幕僚 / Delegate to staff","Delegate to staff")}</button><button class="primary" data-meeting-end>${T("結束回合，對手出牌","End Round · Rival Plays")}</button></div></section>`;
+  gigoWatch("m", m.current, m.plays, m.specials);
   turnTimerSync(`m:${m.current}:${m.round}`);
 }
 
@@ -2084,6 +2094,9 @@ function turnTimerSync(key) {
   if (p === "off") { if (TURN.handle) { clearInterval(TURN.handle); TURN.handle = null; } TURN.key = key; turnTimerPaint(0); return; }
   if (key !== TURN.key) {                            // new round/member restarts; playing cards does not
     TURN.key = key; TURN.total = Number(p); TURN.deadline = Date.now() + TURN.total * 1000; TURN.warned = false; TURN.fired = false; TURN.lastSec = null;
+    if (TURN.cutNext) {                               // T21 C5: the rival's level-2 GIGO wasted your time
+      TURN.deadline -= TURN.cutNext * 1000; FX.floatText("#turn-timer", `−${TURN.cutNext} ${T("秒", "s")}`, "loss"); TURN.cutNext = 0;
+    }
     TURN.usedRound = 0; if (TURN.items === null) TURN.items = TURN.ot.items_per_match;
     const ob = $("overtime-btn"); if (ob) ob.outerHTML = overtimeButtonHtml();
   }
@@ -2133,14 +2146,64 @@ function specialsBar(sp) {
   if (sp.blocked && sp.blocked.length) parts.push(`<span class="chip bad-chip">🚫 ${T("對手豁免：本回合你不能出", "Rival exemption: you cannot play")} ${sp.blocked.map(sn).join("、")}</span>`);
   if (sp.rival_trap_set) parts.push(`<span class="chip">🪤 ${T("對手設有陷阱（姿態未知）", "The rival has set a trap (stance unknown)")}</span>`);
   if (sp.rival_trap_sprung) parts.push(`<span class="chip bad-chip">💥 ${T("對手陷阱已觸發：", "Rival trap sprung: ")}${sn(sp.rival_trap_sprung)}</span>`);
+  if (sp.gigo) {
+    const g = sp.gigo, left = Math.max(0, g.rival_trigger - g.round_gain);
+    if (g.rival_left > 0 && !g.lock) parts.push(`<span class="chip${left <= 4 ? " bad-chip" : ""}" title="${T("對手手上有一張「垃圾進，垃圾出」：你這回合讓支持度增加達到門檻，它就會作廢你整回合。打出「會議紀錄當場簽核」可以擋下。", "The rival holds a Garbage In, Garbage Out card: if this round lifts support to the threshold it voids your whole round. Signed minutes stop it.")}">🗑 ${T("對手握有 GIGO：本回合 ", "Rival holds GIGO: this round ")}${g.round_gain >= 0 ? "+" : ""}${fmt(g.round_gain, 1)} / ${fmt(g.rival_trigger, 0)}${T("，再升 ", "; ")}${fmt(left, 1)}${T(" 點就會被作廢", " more and it is voided")}</span>`);
+    if (g.lock) parts.push(`<span class="chip">✍ ${T("會議紀錄已簽核：本回合不會被作廢", "Minutes signed: this round cannot be voided")}</span>`);
+    if (g.curses_in_hand) parts.push(`<span class="chip bad-chip">💬 ${T("廢話連篇", "Rambling")} ×${g.curses_in_hand}${T("：留在手上，下回合少 ", ": kept in hand costs ")}${g.curses_in_hand}${T(" 點", " AP next round")}</span>`);
+  }
   if (sp.telegraph) parts.push(`<span class="chip">📣 ${T("對手預告：下回合將以", "Rival telegraph: leads with")} ${sn(sp.telegraph)} ${T("開局", "next round")}</span>`);
   return parts.length ? `<div class="specials-bar" role="status">${parts.join(" ")}</div>` : "";
 }
-function specialLabel(kind, stance) {
+function specialLabel(kind, stance, level) {
   if (!kind) return "";
+  if (kind === "gigo") return `<small class="stance gigo-tag">🗑 GIGO Lv${level || 1} · ${level === 3 ? T("散會：這位委員談判結束，支持度停在回合開始時", "adjourn: this member ends at the round-start support") : level === 2 ? T("作廢本回合，下一回合也跳過（信任 −1）", "void this round and skip the next (trust −1)") : T("作廢本回合雙方的牌，對手不出牌", "void this round for both sides; the rival skips")}${level >= 2 ? " · " + T("下場會議多帶廢話牌", "rambling cards next meeting") : ""}</small>`;
+  if (kind === "lock") return `<small class="stance">✍ ${T("簽核：本回合不能被作廢", "Signed: this round cannot be voided")}</small>`;
+  if (kind === "curse") return `<small class="stance bad">💬 ${T("詛咒：花 1 點丟掉，留著下回合少 1 點", "Curse: 1 AP to discard, else −1 AP next round")}</small>`;
   const s = STANCE[stance] ? T(STANCE[stance][1], STANCE[stance][2]) : stance;
   return kind === "exempt" ? `<small class="stance">🛡 ${T("豁免", "Exempt")} · ${T("擋下對手的", "blocks rival")} ${s}</small>`
     : `<small class="stance">🪤 ${T("陷阱（蓋牌）", "Trap (face-down)")} · ${T("對手出", "when the rival plays")} ${s}</small>`;
+}
+
+// T21 C5: Garbage In, Garbage Out — log tags, burst animation, rambling lines, timer cut
+const GIGO_LINES = [["我們先對齊一下對齊的方式。", "Let's first align on how we align."], ["這個我們會後再拉個會。", "Let's take this offline in another meeting."],
+  ["我補充一點……", "Just to add one more thing…"], ["這頁投影片我再念一次。", "Let me read this slide once more."], ["有沒有人可以分享一下螢幕？", "Can someone share their screen?"],
+  ["我們要有一個抓手。", "We need a lever here."], ["這個議題很重要，下次再談。", "This is important; let's discuss it next time."], ["大家聽得到嗎？", "Can everyone hear me?"],
+  ["先不要討論細節，回到大方向。", "Let's not get into details; back to the big picture."], ["我們來 brainstorm 一下。", "Let's brainstorm for a bit."]];
+const GIGO_SEEN = {};
+function gigoLogTag(p) {
+  if (p.gigo) return ` · 🗑 GIGO Lv${p.gigo}${p.fizzled ? " · ✍ " + T("被簽核擋下，對手下回合少 1 點", "stopped by signed minutes; rival −1 AP next round") : " · " + T("作廢本回合", "round voided")}`;
+  return p.void ? ` · <s>${T("作廢", "voided")}</s>` : "";
+}
+function gigoBurst(level, byRival) {
+  const lines = GIGO_LINES.slice().sort(() => Math.random() - .5).slice(0, 3);
+  SFX.play("bad");
+  setTimeout(() => toast(byRival ? T(`對手打出「垃圾進，垃圾出」Lv${level}：你這回合說的都不算數。`, `The rival played Garbage In, Garbage Out Lv${level}: nothing you said this round counts.`)
+                : T(`你打出「垃圾進，垃圾出」Lv${level}：這回合大家說的都不算數。`, `You played Garbage In, Garbage Out Lv${level}: nothing said this round counts.`), byRival), 60);   // after the action's own toast
+  if (FX.effectiveMode === "off") return;
+  const el = document.createElement("div");
+  el.className = "gigo-burst" + (FX.effectiveMode === "reduced" ? " reduced" : "");
+  el.setAttribute("aria-hidden", "true");
+  el.innerHTML = `<div class="gigo-bubbles">${lines.map((l, i) => `<span style="--i:${i}">💬 ${esc(T(l[0], l[1]))}</span>`).join("")}</div><div class="gigo-bin">🗑</div><b>${T("垃圾進，垃圾出", "Garbage In, Garbage Out")} · Lv${level}</b>`;
+  document.body.appendChild(el);                       // above the meeting overlay; not cleared by FX batches
+  setTimeout(() => el.remove(), FX.effectiveMode === "reduced" ? 1800 : 2600);
+}
+function gigoWatch(screen, member, plays, sp) {
+  const g = sp && sp.gigo;
+  if (!g) return;
+  // the player's own GIGO: a new sp_gigo_lv* play on this member
+  const key = screen + ":" + member, mine = plays.filter(p => p.side === "player" && /^sp_gigo_lv/.test(p.card));
+  const prev = GIGO_SEEN[key] === undefined ? mine.length : GIGO_SEEN[key];
+  GIGO_SEEN[key] = mine.length;
+  if (mine.length > prev) gigoBurst(Number((mine[mine.length - 1].card.match(/lv(\d)/) || [0, 1])[1]), false);
+  // the rival's GIGO: its count drops (the screen may already show the next member, so watch the meeting-level count)
+  const rk = screen + ":rival", left = g.rival_left, before = GIGO_SEEN[rk] === undefined ? left : GIGO_SEEN[rk];
+  GIGO_SEEN[rk] = left;
+  if (left < before && g.rival_last) {
+    if (g.rival_last.fizzled) { setTimeout(() => toast(T("對手想作廢這回合，但會議紀錄已經簽核了：對手下回合少 1 點。", "The rival tried to void the round, but the minutes were signed: the rival loses 1 AP next round.")), 60); SFX.play("good"); return; }
+    gigoBurst(g.rival_last.level, true);
+    if (g.rival_last.level >= 2) TURN.cutNext = g.timer_cut_seconds || 0;
+  }
 }
 
 // T19 F3: bank-loan negotiation screen (reuses the meeting overlay container and styles)
@@ -2175,9 +2238,9 @@ function renderFinScreen() {
     const effects = card.effects.map(e => `${L[e.criterion] || e.criterion} ${e.value > 0 ? "+" : ""}${e.value}`).join(" · ");
     const cost = card.cost && card.cost.cash_pct_of_amount ? `${card.cost.cash_pct_of_amount}% ${eq ? T("募得資金費用", "of the proceeds as a fee") : T("融資額費用", "of the amount as a fee")} (${fmt((n.notional || n.amount) * card.cost.cash_pct_of_amount / 100, 2)})` : T("無額外成本", "No extra cost");
     const can = card.ap <= n.ap;
-    return `<button class="meeting-card" data-fin-card="${esc(card.id)}" ${can ? "" : "disabled"}><strong>${esc(name)}</strong>${card.special_kind ? specialLabel(card.special_kind, card.stance) : stanceBadge(card.stance, card.rules)}<small>${T("談判點數", "AP")} ${card.ap}${card.special === "defer" ? " · " + T("本回合結束、下回合 +1 點", "ends the round, +1 AP next round") : ""}</small><span>${esc(effects)}</span><small>${esc(cost)}</small>${can ? "" : `<small class="reason">${T("行動點不足", "Not enough action points")}</small>`}</button>`;
+    return `<button class="meeting-card" data-fin-card="${esc(card.id)}" ${can ? "" : "disabled"}><strong>${esc(name)}</strong>${card.special_kind ? specialLabel(card.special_kind, card.stance, card.gigo_level) : stanceBadge(card.stance, card.rules)}<small>${T("談判點數", "AP")} ${card.ap}${card.special === "defer" ? " · " + T("本回合結束、下回合 +1 點", "ends the round, +1 AP next round") : ""}</small><span>${esc(effects)}</span><small>${esc(cost)}</small>${can ? "" : `<small class="reason">${T("行動點不足", "Not enough action points")}</small>`}</button>`;
   }).join("");
-  const log = cur.plays.length ? cur.plays.map(p => { const cd = (n.hand.concat([]).find(c => c.id === p.card)); return `<div class="meeting-log-row"><b>${p.side === "player" ? T("我方", "You") : T("銀行", "Bank")}</b> · R${p.round} · ${esc(p.card.replace(/^(fin_|sp_)/, "").replace(/_/g, " "))}${p.trapped ? " · 🪤 " + (p.trapped === "rival" ? T("對手陷阱觸發", "rival trap sprung") : T("陷阱觸發", "trap sprung")) : ""}</div>`; }).join("") : `<small class="muted">${T("尚未出牌", "No cards played yet")}</small>`;
+  const log = cur.plays.length ? cur.plays.map(p => { const cd = (n.hand.concat([]).find(c => c.id === p.card)); return `<div class="meeting-log-row${p.void ? " void" : ""}${p.gigo ? " gigo" : ""}"><b>${p.side === "player" ? T("我方", "You") : T("銀行", "Bank")}</b> · R${p.round} · ${esc(p.card.replace(/^(fin_|sp_)/, "").replace(/_/g, " "))}${p.trapped ? " · 🪤 " + (p.trapped === "rival" ? T("對手陷阱觸發", "rival trap sprung") : T("陷阱觸發", "trap sprung")) : ""}${gigoLogTag(p)}</div>`; }).join("") : `<small class="muted">${T("尚未出牌", "No cards played yet")}</small>`;
   const t = n.terms, s = n.standard;
   const better = eq ? t.discount < s.discount - 1e-9 : t.rate < s.rate - 1e-9, worse = eq ? t.discount > s.discount + 1e-9 : t.rate > s.rate + 1e-9;
   const diff = n.support - n.baseline, dash = "—";
@@ -2199,6 +2262,7 @@ function renderFinScreen() {
   root.innerHTML = `<section class="meeting-panel"><div class="meeting-head"><div><small class="muted">${esc(S.date)} · ${KT[0]}</small><h2 id="meeting-title">${KT[1]}</h2><b>${T("申請", "Requested")} ${eq ? pct(n.amount, 0) + " " + T("新股", "new shares") : fmt(n.amount, 1) + " " + T("億", "NT$100M")}</b></div><div class="num">${T("回合", "Round")} ${n.round}/${n.rounds} · ${T("委員", "Member")} ${n.current + 1}/${n.members.length}<br>${T("談判點數", "Action Points")} <b>${n.ap}</b></div></div>
   ${turnTimerHtml(n.specials)}${specialsBar(n.specials)}<div class="meeting-committee">${committee}</div><div class="meeting-columns"><div><h3>${T("委員評估權重", "Committee Weights")}</h3>${weightRows}<div class="meeting-support"><b>${T("整體支持度", "Overall support")}</b><span class="meeting-track"><i style="width:${Math.max(0, Math.min(100, n.support))}%"></i></span><b class="num">${Math.round(n.support)}%</b></div><h3>${T("手牌", "Your Hand")}</h3><div class="meeting-hand">${hand || `<p class="muted">${T("手牌已用完，請結束回合。", "No cards left. End the round.")}</p>`}</div></div><aside><h3>${T("條件預覽", "Terms Preview")}</h3>${termsHtml}<h3>${T("談判紀錄", "Log")}</h3><div class="meeting-log" aria-live="polite">${log}</div><p class="muted">${T("現金", "Cash")}: ${fmt(S.company.cash, 1)} ${T("億", "NT$100M")}</p></aside></div>
   <div class="meeting-actions"><button data-fin-delegate>${T("改為委任（市場條件）", "Switch to delegate (market terms)")}</button><button data-fin-auto>${T("幕僚代打到結束", "Staff plays it out")}</button><button class="primary" data-fin-end>${T("結束回合，銀行回應", "End Round · Bank Responds")}</button></div></section>`;
+  gigoWatch("f", n.current, cur.plays, n.specials);
   turnTimerSync(`f:${n.current}:${n.round}`);
 }
 

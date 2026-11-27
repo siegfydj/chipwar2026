@@ -514,6 +514,7 @@ def meeting_state() -> str:
                 "stance": card.get("stance"),
                 "rules": cr.preview(G, member.get("plays", []), "player", card, all_cards, mt.get("global")),
                 "special_kind": card.get("special_kind"),
+                "gigo_level": card.get("gigo_level"),
                 "ap": card.get("ap", 0),
                 "effects": card.get("effects", []),
                 "cost": cost,
@@ -529,6 +530,7 @@ def meeting_state() -> str:
                 "side": play["side"], "round": play["round"], "card": play["card"],
                 "name": card.get("name_en", play["card"]) if G.lang == "en" else card.get("name_zh", play["card"]),
                 "trapped": play.get("trapped") or False,
+                "void": bool(play.get("void")), "gigo": play.get("gigo"), "fizzled": bool(play.get("fizzled")),
             })
         return {
             "specials": cr.public_view(G, member, mt.get("global")),

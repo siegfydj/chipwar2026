@@ -195,6 +195,7 @@ def before_rival(eng, state: dict, member: dict, rnd: int) -> bool:
     g["rival_left"] -= 1
     lv = 2 if lvl >= 2 and gain >= float(r["rival_lv2_trigger"]) - 1e-9 else 1
     play = {"side": "rival", "card": RIVAL_CARD[lv], "round": rnd, "gigo": lv}
+    g["rival_last"] = {"level": lv, "fizzled": member.get("gigo_lock") == rnd}       # for the UI, which may already show the next member
     if member.get("gigo_lock") == rnd:
         play["fizzled"] = True
         member["gigo_rival_ap"] = {"round": rnd + 1, "delta": -int(cfg(eng)["lock"]["backfire_rival_ap"])}
@@ -260,4 +261,4 @@ def public(eng, state: Optional[dict], member: dict) -> Optional[dict]:
     return {"rival_left": int(g.get("rival_left", 0)), "rival_trigger": float(r["rival_trigger"]),
             "round_gain": round(round_gain(member, rnd), 2), "lock": member.get("gigo_lock") == rnd,
             "skip": member.get("gigo_skip"), "curses_in_hand": sum(1 for c in (state or {}).get("hand", []) if c in CURSE_IDS),
-            "timer_cut_seconds": int(cfg(eng)["ui_timer_cut_seconds"])}
+            "timer_cut_seconds": int(cfg(eng)["ui_timer_cut_seconds"]), "rival_last": g.get("rival_last")}
