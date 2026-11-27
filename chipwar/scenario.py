@@ -76,7 +76,7 @@ class WorldSpec:
         if "nodes" in axes:
             _check_node_axis(axes["nodes"])
         if "rivals" in axes:
-            _check_rival_axis(axes["rivals"])
+            _check_rival_axis(axes["rivals"], tq)
         return cls(mode=mode, offset=offset, seed=seed, time_quarters=tq, value_pct=float(vp),
                    axes=copy.deepcopy(axes))
 
@@ -540,8 +540,10 @@ def with_rivals(world: WorldSpec, rivals: List[dict], start_year: int, base_year
 RIVAL_SHIFT_CAP = 200          # quarters (50 years): larger than the whole game, so never a real shift
 
 
-def _check_rival_axis(axis: object) -> None:
-    """Shape check for a saved rivals axis; ValueError when malformed."""
+def _check_rival_axis(axis: object, time_quarters: Optional[int] = None) -> None:
+    """Check a saved rivals axis; ValueError when malformed. Every shift must also stay within the save's own level
+    (``time_quarters``, saved with the world): the draw never exceeds it, so a save from any earlier balance passes,
+    while a hand-edited one cannot move a rival further than its level allows."""
     if not isinstance(axis, dict) or set(axis) - {"offset", "enter", "exit", "frozen"}:
         raise ValueError("world.axes.rivals must be an object with 'offset', 'enter' and 'exit'")
     if "frozen" in axis and axis["frozen"] is not True:
@@ -555,6 +557,31 @@ def _check_rival_axis(axis: object) -> None:
                 raise ValueError(f"world.axes.rivals.{key}.{rid}: expected an integer number of quarters")
             if abs(v) > RIVAL_SHIFT_CAP:      # far beyond any game span; also keeps the arithmetic finite
                 raise ValueError(f"world.axes.rivals.{key}.{rid}: {v} quarters is out of range")
+            if time_quarters is not None and abs(v) > time_quarters:
+                raise ValueError(f"world.axes.rivals.{key}.{rid}: {v} quarters is beyond the level's "
+                                 f"{time_quarters}")
+
+
+def check_rival_axis_against(axis: dict, rivals: List[dict], start_year: int, base_year: int, end_year: int) -> None:
+    """The checks that need the competitors data (save load, after the shape check): every id is a known rival; an
+    ``enter`` shift only for a rival that enters after the company starts, an ``exit`` shift only for one that leaves
+    inside the game (the only ones the draw ever moves); and the moved rival still enters before it leaves."""
+    rows = {r["id"]: r for r in rivals}
+    unknown = sorted({rid for key in ("offset", "enter", "exit") for rid in axis.get(key, {})} - set(rows))
+    if unknown:
+        raise ValueError(f"world.axes.rivals names unknown rivals: {unknown}")
+    t_start, t_end = (start_year - base_year) * 4, (end_year - base_year) * 4 + 3
+    enter, leave = axis.get("enter", {}), axis.get("exit", {})
+    for rid in set(enter) | set(leave):
+        r = rows[rid]
+        e0 = (r["enter_year"] - base_year) * 4
+        x0 = None if r.get("exit_year") is None else (r["exit_year"] + 1 - base_year) * 4
+        if rid in enter and e0 <= t_start:
+            raise ValueError(f"world.axes.rivals.enter.{rid}: this rival is already in the market at the start")
+        if rid in leave and not (x0 is not None and t_start + 1 < x0 <= t_end + 1):
+            raise ValueError(f"world.axes.rivals.exit.{rid}: this rival does not leave inside the game")
+        if x0 is not None and e0 + enter.get(rid, 0) >= x0 + leave.get(rid, 0):
+            raise ValueError(f"world.axes.rivals.{rid}: it would leave before it enters")
 
 
 def apply_rival_years(world: WorldSpec, rivals: list, rival0: Dict[str, dict], start_year: int, base_year: int,
