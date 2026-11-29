@@ -1,0 +1,166 @@
+{
+  "cards": [
+    {
+      "slot": "lv1",
+      "names": [
+        {
+          "zh": "冗長簡報",
+          "en": "Long-winded Briefing"
+        },
+        {
+          "zh": "投影片馬拉松",
+          "en": "Slide Marathon"
+        }
+      ],
+      "real_basis_zh": "簡報一再重述背景，耗盡會議時間卻沒有形成決議。",
+      "flavor_zh": "第四十頁：我們回到第一頁。",
+      "flavor_en": "Slide forty: let's go back to slide one."
+    },
+    {
+      "slot": "lv2",
+      "names": [
+        {
+          "zh": "無結論會議",
+          "en": "Meeting Without a Conclusion"
+        },
+        {
+          "zh": "下次再議",
+          "en": "Table It Again"
+        }
+      ],
+      "real_basis_zh": "討論未能收斂，只好延後到下一次會議，讓決策成本繼續累積。",
+      "flavor_zh": "唯一結論：再約一場會。",
+      "flavor_en": "The only decision: schedule another meeting."
+    },
+    {
+      "slot": "lv3",
+      "names": [
+        {
+          "zh": "為開會而開的會",
+          "en": "A Meeting About the Meeting"
+        },
+        {
+          "zh": "議程的議程",
+          "en": "Agenda for the Agenda"
+        }
+      ],
+      "real_basis_zh": "團隊把所有時間花在協調開會流程，最後仍沒有可執行的決策。",
+      "flavor_zh": "今天的議程是討論下次的議程。",
+      "flavor_en": "Today's agenda is to discuss the agenda for next time."
+    },
+    {
+      "slot": "curse",
+      "names": [
+        {
+          "zh": "廢話連篇",
+          "en": "Rambling"
+        },
+        {
+          "zh": "無限補充",
+          "en": "Endless Addendum"
+        }
+      ],
+      "real_basis_zh": "發言習慣失控，不斷增加無關補充，使下一場會議也難以聚焦。",
+      "flavor_zh": "我只再補充十七點。",
+      "flavor_en": "Just seventeen more quick points."
+    },
+    {
+      "slot": "lock",
+      "names": [
+        {
+          "zh": "會議紀錄當場簽核",
+          "en": "Minutes Signed on the Spot"
+        },
+        {
+          "zh": "白紙黑字",
+          "en": "In Black and White"
+        }
+      ],
+      "real_basis_zh": "參與者當場確認並簽署決議，降低事後反悔與重啟爭議的機會。",
+      "flavor_zh": "簽了，這次真的算數。",
+      "flavor_en": "Signed. This time, it actually counts."
+    }
+  ],
+  "lines": [
+    {
+      "zh": "我們先對齊一下對齊的方式。",
+      "en": "Let's align on how we're going to align."
+    },
+    {
+      "zh": "這個問題需要再定義一下問題。",
+      "en": "We need to redefine the problem of defining the problem."
+    },
+    {
+      "zh": "先不要急著形成初步結論。",
+      "en": "Let's not rush into a preliminary conclusion."
+    },
+    {
+      "zh": "這不是問題，是問題的前置問題。",
+      "en": "This isn't the issue; it's the issue before the issue."
+    },
+    {
+      "zh": "我同意，但先保留不同意。",
+      "en": "I agree, subject to reserving my disagreement."
+    },
+    {
+      "zh": "我們需要一份摘要的摘要。",
+      "en": "We need a summary of the summary."
+    },
+    {
+      "zh": "這部分請先列入未來的待辦。",
+      "en": "Let's put that on the future to-do list."
+    },
+    {
+      "zh": "今天先確認下次確認的時間。",
+      "en": "Today let's confirm when we'll confirm it next."
+    },
+    {
+      "zh": "這頁不用看，但我還是說一下。",
+      "en": "You don't need this slide, but let me explain it."
+    },
+    {
+      "zh": "有共識就好，內容可以再議。",
+      "en": "Agreement is enough; the details can wait."
+    },
+    {
+      "zh": "先把這個決策放回決策流程。",
+      "en": "Let's put this decision back into the decision process."
+    },
+    {
+      "zh": "細節很多，我先講個大概。",
+      "en": "There are many details, so I'll start with a broad overview."
+    },
+    {
+      "zh": "我們用更高的層次往下看。",
+      "en": "Let's look down from a higher level."
+    },
+    {
+      "zh": "方向不變，方向的定義再改。",
+      "en": "The direction stays; we'll redefine the direction."
+    },
+    {
+      "zh": "先不討論如何討論這件事。",
+      "en": "Let's defer discussing how to discuss this."
+    },
+    {
+      "zh": "這題很重要，所以另外開會。",
+      "en": "This is important, so it deserves another meeting."
+    },
+    {
+      "zh": "我沒有新意見，但想再說一次。",
+      "en": "I have nothing new, but I'd like to say it again."
+    },
+    {
+      "zh": "數字先不看，先談數字的意義。",
+      "en": "Ignore the numbers; let's discuss what numbers mean."
+    },
+    {
+      "zh": "下一步是確認下一步。",
+      "en": "The next step is to confirm the next step."
+    },
+    {
+      "zh": "時間到了，我們先延長時間。",
+      "en": "We're out of time, so let's extend the time."
+    }
+  ]
+}
