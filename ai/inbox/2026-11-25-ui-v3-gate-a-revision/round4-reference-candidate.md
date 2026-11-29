@@ -1,0 +1,18 @@
+# Gate A Round 4 — FEH reference study and local candidate (2026-11-26)
+
+Status: PARTIAL / owner art acceptance pending. PR #84 still Draft at 1945b393fc03b2c08e53763abe68f649599b9c32. No changes to main, engine, balance, save, official web/index.html or #84 art branch by this round. #126 was observed Draft at start and merged at final readback by another actor; this agent did not merge it.
+
+## Reference basis
+PR #126 at 22ec47e99ee4c33d843ba39c6a477c608e4e1a91; 397 changed paths including README, 396 imported files. Reviewed README, ARTWORK_README, 391-entry artwork manifest and actual 5 WebP atlases: Sharon2 Body_AllTex and Head_C, Kai Body_AllTex and Head_C, Common_Window. Read Common_Window.plist and a unit .ssbp header; did not decode animation timelines. Original Nintendo assets are strictly internal reference; no reference image, texture, plist or ssbp is copied into candidate or its ZIP. Adopted general independent parts/head cells/joint pivot architecture, retained BeOS UI and V3.1 data. Image generation unavailable in this environment; used project-owned prior character heads, newly authored original body/limb/prop art and original rasterized vector card illustrations. Other cast members remain R3 candidate assets. Hair is integrated with head cells, not independently swappable.
+
+## Deliverable
+Chipwar2026_GateA_R4.zip: 154 files, 9,903,745 bytes, SHA256 d8d17d0468a8e220d385232e2c14a6c6ecd4c47bcc5f5db8fe12c5943bd70c26; ZIP integrity verified.
+- negotiation-v3.html: 2,262,522 bytes, SHA256 bccab8035638396cbe6e310c60dbc737e6bfd9a1a0d14c9f0853a90a0111702c
+- negotiation-v3-lite.html: 2,063,142 bytes, SHA256 2bb4aac5f818c6e715af2eb43c49f8aa55dca930146952c537b72ac34ca9ad58
+- 61 logical original project assets, 122 Q80/Q60 WebP byte counts and hashes verified; 22 separate rig parts, 5 assembled poses (secretary standby/report/reminder and player neutral/offer); live joint animation with 320 ms transition, independent shoulder/elbow/head, props and hand swaps. Included original source head input art and portable build/source scripts. 10 cards + back redrawn at 560x300, H/T treatments. Actual six screenshots, full replay GIF and 32-frame live rig lab GIF, comparison sheets, QA results, manifest and README. User can download local deliverables in chat; not uploaded to remote art branch, therefore NOT a new remote #84 HEAD.
+
+## Verification
+6/6 Chromium offline set_content contexts (both files × 1440/390/320), two languages and three scenes each. Authority blob b4472b00155434b0e8023d8b7538f210b37b2e9d, canonical 21,972 bytes FNV64 5c94da7ec268f2bb; 50.5/49.5, 55.9/44.1, 38.5/61.5; AP 3/0/3; hands 4/3/3; log 0/1/3. Zero external HTTP(S), JS page errors, whole-document horizontal overflow. Tested select/details/play, other-card demo, disabled reason, Enter/Space/Esc, H/T, gallery rig transforms and sprite changes, reduced-motion transition duration zero. Actual rig GIF animation transition duration 0.32s. Tried direct file:// for both; blocked by local Chromium administrator policy (net::ERR_BLOCKED_BY_ADMINISTRATOR); not counted as passed. No native device or human blind test, no Claude independent QA, no art approval. See README checklist.
+
+## Handoff
+Maintain #84 Draft / CHANGES_REQUIRED; candidate needs owner visual approval, independent QA and full hair modularity before Gate A can pass. No merge or release. GitHub connector has not received the local binary package; no claim of remote art update. Lead can verify ZIP SHA and copy only the two HTML previews and asset_manifest.json to the prescribed art branch when validated. Keep proprietary reference assets out of distributable game artifacts.
