@@ -1,66 +1,88 @@
-# 交接：2026-11-25-r030-balance-retest
+# 交接：2026-11-25-r030-balance-retest（V2 平衡驗證）
 
-> **狀態：blocked。** 等 R-030 所有偏移軸（事件、節點、對手、目錄里程碑、人物、經濟）都合併進 `main` 才開始。Claude 會在 `ai/TASKS.md` 把狀態改成 todo，並在下方【現況】填入要用的 main SHA；在那之前請勿執行。
+> **狀態：blocked。** 等 R-030 剩餘三軸（目錄里程碑、人物、經濟）合併進 `main` 才開始（擁有者 2026-11-24、2026-11-25 裁示：所有軸接上後再整體調）。Claude 會在 `ai/TASKS.md` 改成 todo，並在【現況】填入 V2 SHA；在那之前請勿執行。
+>
+> 2026-11-27 Claude 依 V1 夜間批次結果（48,400 局，`ai/outputs/2026-11-24-central-cloud-v1/review.md`）改寫本單，取代原本的「R-030 平衡重測」版本。
 
-【目標】R-030 史實偏移模式所有軸接上後，做一次完整的平衡重測：8 家公司 × 4 種偏移 × 2 種機器人 × 200 seed＝12,800 局，另加研發懲罰掃描，交回原始 CSV 與彙整表。**只量，不調。**
+## 1. 版本與資料分離（最重要）
 
-【背景】
-- 專案 `siegfydj/chipwar2026`：Python 引擎的晶圓代工經營遊戲（1987～2030）。偏移（offset）：`none`（史實）、`small`、`mid`、`big`。
-- 失敗＝結局不是 `term`（破產 `bankruptcy`、下市 `delisting`、被併購 `acquisition`）。機器人 `competent`（稱職）與 `spam`（一直蓋廠，應明顯更差）。
-- 平衡目標（`docs/design/HISTORY_MODE_FX.md` 第 261 行附近，第 12 條）：偏移「中」下台積電失敗率 5～15%、其餘公司與偏移「無」相差 ±10pp、擺爛機器人仍失敗。擁有者 2026-11-24 裁示：所有軸接上後再整體調，所以這次量完由 Claude 依數據提出調整。
-- 可對照的舊數據：`ai/handoffs/2026-11-24-night-baseline-matrix.md`、`2026-11-24-night-rd-penalty-sweep.md` 及其回報（PR #118、#119），還有 `night-matrix-<公司>`、`night-rdsweep-<公司>` 各分片（若已交回，見 `ai/inbox/`）。每局只由自己的 seed 決定，與工作程序數、分片無關。
+| 代號 | 引擎 | 內容 | 用途 |
+|---|---|---|---|
+| V1 | `4061c34` | 事件＋節點軸，無對手軸 | 已驗收、凍結。只當對照組 |
+| #127 量測 | main `d102845`＋修正分支 | 對手軸＋研發加價改史實年＋開局 8 季事件不動 | 診斷用，已凍結（`ai/inbox/2026-11-27-rd-offset-balance/`） |
+| **V2** | 【現況】填入的單一 main SHA | R-030 全部軸 | 本任務 |
 
-【限制】
-- 使用【現況】寫的 main SHA；回報時寫出實際 `git rev-parse HEAD`。
-- **不修改**任何既有檔案。只新增 `ai/inbox/2026-11-25-r030-balance-retest/` 底下的檔案。不 merge、不推 `main`。
-- 不安裝新套件，不需要網路。只量，不調參，也不建議數值。
-- **必須能實際執行 repo 的 checkout**。如果環境拿不到 repo 或跑不動 Python，直接回「無法完成」並寫明原因，**不要**改寫成靜態推導或估算，也不要編造任何數字（先前兩個夜間任務因此 blocked）。
+規則：
+- V2 所有局數必須來自同一個 SHA。中途 main 有變動也不換；若必須換，整批重跑並改用新目錄。
+- 輸出只放在 `ai/inbox/v2-balance-<SHA 前 7 碼>/`。每個分片目錄要有 `source_sha.txt`、`python_version.txt`、`manifest.json`（列數與 CSV 的 SHA-256），格式同 V1 的中央交付。
+- 報告中的失敗率**只用 V2 的列計算**。與 V1、#127 的比較只能放在獨立的「對照」表，標明各自 SHA 與樣本數，不得加總、平均或合併分母。
+- 不修改任何引擎、資料或設定檔；只量不調，也不建議數值（調整由 Claude 依數據另開 PR）。
 
-【現況】
-- 要用的 main SHA：（待 Claude 填入）
+## 2. 量測設定
+
+- 使用 V2 SHA 上 `chipwar/data/config.json` 的預設值，不加 `--set`（研發掃描除外）。報告要列出實際的 `history_offset`、`rd_early_penalty_per_year`、`fx.enabled` 值。2026-11-27 時 main 的值為：`opening_quarters`＝8、`rd_shift_cost_per_year`＝0、`rd_early_penalty_per_year`＝0.35、`fx.enabled`＝false。
+- GIGO 特殊卡（PR #128）預設關閉，V2 不開。之後若要開，另做獨立量測。
+- 樣本數：決策格（稱職機器人 × none／mid）每格 **300 seed**。#127 的經驗是 seed 1–100 全部達標、換成 101–300 就不達標，100 局不足以下結論。
+- 機器人 `competent`、`spam`；失敗＝結局不是 `term`。
+
+## 3. 請求（依序；任一步不過就停下回報）
+
+1. 閘門：`python -m pytest -q` 全過、`python -m chipwar.lint` 0 errors、`python tools/t20_compare.py --base-ref <T20 基準 ref>` PASS（偏移「無」逐位元相同）。
+2. **主矩陣**：8 公司 × 4 偏移（none、small、mid、big）× 2 機器人。稱職 seed 1–300，擺爛 seed 1–100（8×4×300＋8×4×100＝12,800 局）。
+   ```
+   D=ai/inbox/v2-balance-<SHA7>/files; mkdir -p $D
+   python tools/night_matrix.py run --out $D/matrix_competent.csv --seeds 1-300 --companies all \
+       --offsets none,small,mid,big --policies competent --workers 0
+   python tools/night_matrix.py run --out $D/matrix_spam.csv --seeds 1-100 --companies all \
+       --offsets none,small,mid,big --policies spam --workers 0
+   ```
+3. **事件消融（偏移「中」，稱職，seed 1–100）**：TSMC、SMIC、Chartered、Startup 四家（V1 只做 TSMC、UMC、Startup；SMIC 和 Chartered 是 #127 後仍超出 ±10pp 的兩家）。事件清單由 V2 SHA 的 `tools/night_event_ablation.py` 產生，**依公司不同**，不要套用別家的數量。
+4. **研發係數掃描（稱職，none／mid，seed 1–100）**：`config.rd_early_penalty_per_year=0.25,0.30,0.35`，只做這三個值（V1 已證明 0–0.20 讓 TSMC 失敗率低於 5%）。
+5. **匯率格（R-030 驗收第 8 條、R-022 第 418 行）**：`--set fx.enabled=true`，8 公司 × none／mid × 稱職 × seed 1–100。
+6. 重現性：每家公司 mid、competent、seed 1–10 重跑，與 CSV 逐欄相同。
+
+估計總量約 12,800＋1,800×4（依實際事件數）＋4,800＋1,600 ≈ 26,000 局，以 V1 的 0.26 CPU 秒／局估約 2 CPU 小時。
+
+## 4. 報告內容（只描述數據）
+
+- A. 公司 × 偏移 × 機器人：局數、失敗數、失敗率、95% Wilson 區間。
+- B. 稱職：每家 small／mid／big 減 none（pp），同時給差值的 95% 區間，標出點估計超出 ±10pp 的格，以及區間整個在 ±10pp 外的格（兩種分開標）。
+- C. TSMC mid 稱職失敗率與 Wilson 區間，是否落在 5–15%。
+- D. 失敗年份分布（最小、Q1、中位、Q3、最大；**寫明分位數方法**）與三種失敗類型占比。
+- E. 消融：每個事件 − `__none__` 的差（pp），每格 n＝100，標明不是顯著性檢定。
+- F. 研發掃描與匯率格的失敗率表。
+- G. 對照表（獨立）：同一格在 V1、#127、V2 的數字並列，各標 SHA 與 n。
+
+## 5. 執行方式
+
+- 建議由中央 Lead Agent（chatgpt-a）以 GitHub Actions 執行，沿用 V1 中央流程的做法（固定 SHA checkout、Python 版本固定、分片、manifest、只在手動 dispatch 時跑模擬）。V1 的 `night-batch-cloud.yml` 寫死 V1 SHA，**不要直接重用**；請在 `ai/central-v2-<SHA7>` 分支新增 V2 專用 workflow，SHA 由輸入參數帶入，並在報告列出 run 編號。
+- 不合併、不推 `main`。以草稿 PR 交回，只新增 `ai/inbox/v2-balance-<SHA7>/` 與該 workflow。
+- 拿不到 repo 或跑不動就回「無法完成」，不要估算或編造數字。
+
+## 6. 交回後 Claude 會做的事
+
+1. 驗收：列數、雜湊、抽樣重算（不重跑整批）。
+2. 依 B、C 判斷是否達標。不達標時依 E 找出主要事件，再提出偏移相關參數的修正 PR，修正後的量測用新的 SHA 與新目錄（V2.1），不與 V2 合併。
+3. 必查問題：Chartered、Startup 在偏移「中」反而比「無」容易的原因；SMIC 偏移後變難的原因。
+
+## 【現況】
+
+- V2 SHA：（待 Claude 填入；R-030 剩餘三軸合併後）
 - T20 基準 ref：（待 Claude 填入）
-- 工具：`tools/night_matrix.py`（`run`、`summarize`），說明在檔頭。1 局約 0.26 CPU 秒；主矩陣約 55 CPU 分鐘，研發掃描約 50 CPU 分鐘。`--workers 0` 用滿所有 CPU。
+- 2026-11-27 main：`6bae466`（含事件、節點、對手軸、#127 修正；尚缺目錄里程碑、人物、經濟三軸）
 
-【請求】
-1. `python -m pytest -q` 全部通過、`python -m chipwar.lint` 0 errors、`python tools/t20_compare.py --base-ref <基準 ref，由 Claude 填在【現況】>` PASS（偏移「無」應與史實逐位元相同）。任一項不過就停下回報，不要繼續量。
-2. 主矩陣：
-   ```
-   D=ai/inbox/2026-11-25-r030-balance-retest/files; mkdir -p $D
-   python tools/night_matrix.py run --out $D/matrix.csv --seeds 1-200 --companies all \
-       --offsets none,small,mid,big --policies competent,spam --workers 0
-   python tools/night_matrix.py summarize $D/matrix.csv > $D/summary_matrix.md
-   ```
-3. 研發懲罰掃描（稱職機器人，7 個值 × 2 偏移 × 8 公司 × 100 seed＝11,200 局；值與 2026-11-24 的分片相同，可直接對照）：
-   ```
-   python tools/night_matrix.py run --out $D/rdsweep.csv --seeds 1-100 --companies all \
-       --offsets none,mid --policies competent --workers 0 \
-       --set config.rd_early_penalty_per_year=0.00,0.10,0.15,0.20,0.25,0.30,0.35
-   python tools/night_matrix.py summarize $D/rdsweep.csv > $D/summary_rdsweep.md
-   ```
-4. 重現性檢查：用 `night_matrix.run_job` 重跑台積電 `mid`、`competent`、seed 1～5，與 CSV 對應列逐欄相同（`mcap`、`cash` 四捨五入到小數 2 位）。
-5. 用 CSV 算出（算式與樣本數都要寫）：
-   - A. 公司 × 偏移 × 機器人：局數、失敗數、失敗率、95% Wilson 信賴區間。
-   - B. 稱職機器人：每家公司 small／mid／big 減 none 的失敗率差（pp），並標出超出 ±10pp 的格子。
-   - C. 台積電 `mid` 稱職機器人失敗率是否落在 5～15%。
-   - D. 稱職機器人失敗局的失敗年份分布（每個公司 × 偏移：最小、Q1、中位、Q3、最大）與三種失敗類型占比。
-   - E. 研發掃描：每個值 × 偏移 × 公司的失敗率表。
-   - 與舊數據（若有）對照：同一格的差異。
-
-【回傳格式】
-- 回報區塊在最前面，再接 `report.md`：SHA 與耗時、第 1 步檢查結果、表 A～E、重現性檢查、三點只描述數據的觀察。
-- 原始檔放在 `ai/inbox/2026-11-25-r030-balance-retest/files/`，以草稿 PR 只新增這個目錄；沒有推送權限就貼 `report.md`，並說明 CSV 無法附上。
-
-【回報】（必填，放在回覆最前面）
+## 【回報】（必填，放在回覆最前面）
 ```
 === 回報 ===
 任務: 2026-11-25-r030-balance-retest
 代理: chatgpt-a
 回合: 1
 狀態: 完成｜部分完成｜無法完成
+引擎 SHA:
+Actions run:
 完成項目:
 未完成或不確定:
 需要審查的地方:
-來源數: 0
 附檔:
 === 回報結束 ===
 ```
