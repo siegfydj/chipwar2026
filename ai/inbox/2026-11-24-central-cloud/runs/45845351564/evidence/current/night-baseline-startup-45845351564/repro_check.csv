@@ -1,0 +1,11 @@
+variant,company,offset,policy,seed,outcome,end,year,node,mcap,cash,first_profit,0.18um,28nm,7nm
+base,startup,mid,competent,1,bankruptcy,公司破產,2010 Q4,90nm,729.12,-190.88,1988,2001,,
+base,startup,mid,competent,2,term,任期結束。最終市值 591475 億,2030 Q4,2nm,591475.01,102365.28,1988,2000,2012,2019
+base,startup,mid,competent,3,delisting,股票下市：股價 0.00 元或市值 0.0 億連續 4 季低於門檻。,2006 Q2,0.18um,0.0,0.0,1989,2004,,
+base,startup,mid,competent,4,bankruptcy,公司破產,2023 Q4,10nm,0.0,-867.48,1990,2001,2017,
+base,startup,mid,competent,5,bankruptcy,公司破產,2014 Q2,90nm,264.36,-96.36,1989,2001,,
+base,startup,mid,spam,1,bankruptcy,公司破產,1988 Q1,2um,182.64,-28.93,,,,
+base,startup,mid,spam,2,bankruptcy,公司破產,1988 Q1,2um,182.95,-28.5,,,,
+base,startup,mid,spam,3,bankruptcy,公司破產,1988 Q1,2um,182.85,-28.67,,,,
+base,startup,mid,spam,4,bankruptcy,公司破產,1988 Q1,2um,185.02,-26.03,,,,
+base,startup,mid,spam,5,bankruptcy,公司破產,1988 Q1,2um,184.99,-25.98,,,,

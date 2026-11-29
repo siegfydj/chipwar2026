@@ -1,0 +1,58 @@
+{
+  "status": "partial",
+  "source_sha": "4061c34d8971b44f4ae8364d308aca2e52eb2797",
+  "games_completed": 8960,
+  "games_expected": 16800,
+  "competent_rows": 3360,
+  "spam_rows": 5600,
+  "competent_tsmc_seeds": "1-100",
+  "competent_others_seeds": "1-20",
+  "spam_seeds": "1-50",
+  "remaining_competent_rows": 7840,
+  "baseline_matched": 32,
+  "baseline_checked": 32,
+  "pytest_passed": 9,
+  "pytest_warnings": 2,
+  "wall_seconds_completed_batches": {
+    "competent": 215.42,
+    "spam": 19.18
+  },
+  "files": [
+    {
+      "path": "files/competent.partial.csv",
+      "bytes": 514575,
+      "sha256": "867151de2d6af2dd17a24391a1a5ba154f38b387d7691839b3fb35f83e04d1e1",
+      "rows": 3360
+    },
+    {
+      "path": "files/spam.csv",
+      "bytes": 647172,
+      "sha256": "f6fc5f29fd0cbb987583e0ec78bfe35b8af0adc67210456ae6076a844fff105e",
+      "rows": 5600
+    },
+    {
+      "path": "files/summary.partial.md",
+      "bytes": 24615,
+      "sha256": "8d3499051f66fa1486d86cf8ab27e012af8668f052f2611144789bbf4d5e945c",
+      "rows": null
+    },
+    {
+      "path": "files/baseline_check.json",
+      "bytes": 4421,
+      "sha256": "629d5230ffd29432e9fc57a6dd29d59e6aaba31e9f0b9b89804af3ea0cf222a8",
+      "rows": null
+    },
+    {
+      "path": "files/baseline_tsmc_seed1.log",
+      "bytes": 5547,
+      "sha256": "0b02d5b40c326fa711bb2282e4df140dd1295e06a25eb9afa620625ff8b9e456",
+      "rows": null
+    },
+    {
+      "path": "files/pytest.log",
+      "bytes": 596,
+      "sha256": "af63cc78c6feb930c92eea43e97204b7dc7e5fe16386afb3afe35142b9284e7d",
+      "rows": null
+    }
+  ]
+}

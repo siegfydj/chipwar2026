@@ -1,0 +1,1601 @@
+variant,company,offset,policy,seed,outcome,end,year,node,mcap,cash,first_profit,0.18um,28nm,7nm
+base,smic,none,competent,1,term,任期結束。最終市值 79282 億,2030 Q4,7nm,79282.11,53198.26,2000,2000,2011,2018
+base,smic,none,competent,2,term,任期結束。最終市值 41454 億,2030 Q4,7nm,41453.93,10853.05,2000,2000,2013,2024
+base,smic,none,competent,3,term,任期結束。最終市值 50450 億,2030 Q4,7nm,50450.48,27342.07,2000,2000,2012,2020
+base,smic,none,competent,4,term,任期結束。最終市值 70011 億,2030 Q4,7nm,70010.85,29828.14,2000,2000,2012,2021
+base,smic,none,competent,5,bankruptcy,公司破產,2025 Q4,16nm,307.26,-807.24,2000,2000,2013,
+base,smic,none,competent,6,term,任期結束。最終市值 45458 億,2030 Q4,7nm,45458.21,30858.47,2000,2000,2012,2020
+base,smic,none,competent,7,term,任期結束。最終市值 41838 億,2030 Q4,7nm,41838.18,28374.15,2000,2000,2012,2020
+base,smic,none,competent,8,term,任期結束。最終市值 19970 億,2030 Q4,7nm,19970.17,22189.08,2000,2000,2012,2020
+base,smic,none,competent,9,term,任期結束。最終市值 52697 億,2030 Q4,7nm,52696.91,28980.35,2000,2000,2013,2020
+base,smic,none,competent,10,term,任期結束。最終市值 49428 億,2030 Q4,7nm,49427.95,31077.7,2000,2000,2012,2020
+base,smic,none,competent,11,bankruptcy,公司破產,2019 Q2,40nm,216.65,-478.99,2000,2000,,
+base,smic,none,competent,12,bankruptcy,公司破產,2023 Q1,28nm,332.48,-892.81,2000,2000,2016,
+base,smic,none,competent,13,term,任期結束。最終市值 47859 億,2030 Q4,7nm,47858.98,26179.63,2000,2000,2013,2021
+base,smic,none,competent,14,term,任期結束。最終市值 80597 億,2030 Q4,7nm,80597.19,54847.56,2000,2000,2012,2018
+base,smic,none,competent,15,term,任期結束。最終市值 48456 億,2030 Q4,7nm,48456.21,13076.65,2000,2000,2014,2024
+base,smic,none,competent,16,term,任期結束。最終市值 47381 億,2030 Q4,7nm,47380.64,30182.33,2000,2000,2013,2020
+base,smic,none,competent,17,term,任期結束。最終市值 77298 億,2030 Q4,7nm,77298.08,42622.1,2000,2000,2012,2020
+base,smic,none,competent,18,term,任期結束。最終市值 51711 億,2030 Q4,7nm,51710.98,31633.16,2000,2000,2012,2020
+base,smic,none,competent,19,bankruptcy,公司破產,2023 Q4,28nm,0.0,-378.32,2000,2000,2015,
+base,smic,none,competent,20,term,任期結束。最終市值 29746 億,2030 Q4,7nm,29745.96,11497.57,2000,2000,2013,2022
+base,smic,none,competent,21,term,任期結束。最終市值 44556 億,2030 Q4,7nm,44555.61,28371.3,2000,2000,2012,2020
+base,smic,none,competent,22,term,任期結束。最終市值 62363 億,2030 Q4,7nm,62362.72,33905.88,2000,2000,2013,2020
+base,smic,none,competent,23,bankruptcy,公司破產,2026 Q1,16nm,626.25,-858.46,2000,2000,2014,
+base,smic,none,competent,24,term,任期結束。最終市值 19637 億,2030 Q4,7nm,19637.46,19382.46,2000,2000,2013,2020
+base,smic,none,competent,25,term,任期結束。最終市值 52208 億,2030 Q4,7nm,52207.9,14353.23,2000,2000,2013,2022
+base,smic,none,competent,26,bankruptcy,公司破產,2026 Q1,10nm,0.0,-333.46,2000,2000,2014,
+base,smic,none,competent,27,term,任期結束。最終市值 33022 億,2030 Q4,7nm,33022.45,28236.99,2000,2000,2013,2020
+base,smic,none,competent,28,bankruptcy,公司破產,2019 Q2,28nm,423.77,-216.79,2000,2000,2019,
+base,smic,none,competent,29,bankruptcy,公司破產,2018 Q4,40nm,434.93,-422.78,2000,2000,,
+base,smic,none,competent,30,bankruptcy,公司破產,2023 Q2,28nm,0.0,-1424.34,2000,2000,2016,
+base,smic,none,competent,31,term,任期結束。最終市值 4987 億,2030 Q4,7nm,4986.61,3055.74,2000,2000,2013,2025
+base,smic,none,competent,32,term,任期結束。最終市值 56245 億,2030 Q4,7nm,56245.27,29139.3,2000,2000,2012,2020
+base,smic,none,competent,33,term,任期結束。最終市值 56322 億,2030 Q4,7nm,56322.4,20174.15,2000,2000,2014,2022
+base,smic,none,competent,34,term,任期結束。最終市值 35457 億,2030 Q4,7nm,35457.25,5069.93,2000,2000,2015,2025
+base,smic,none,competent,35,term,任期結束。最終市值 54256 億,2030 Q4,7nm,54255.55,18470.39,2000,2000,2013,2021
+base,smic,none,competent,36,bankruptcy,公司破產,2026 Q1,7nm,2139.96,-578.52,2000,2000,2013,2024
+base,smic,none,competent,37,bankruptcy,破產清算：帳面淨值連續 4 季為負（最終淨值 -1180.8 億）。,2029 Q4,7nm,0.0,-1490.26,2000,2000,2013,2027
+base,smic,none,competent,38,term,任期結束。最終市值 39848 億,2030 Q4,7nm,39847.81,18135.02,2000,2000,2013,2021
+base,smic,none,competent,39,bankruptcy,公司破產,2022 Q1,16nm,1538.75,-221.62,2000,2000,2015,
+base,smic,none,competent,40,term,任期結束。最終市值 44688 億,2030 Q4,7nm,44688.5,26023.97,2000,2000,2013,2021
+base,smic,none,competent,41,term,任期結束。最終市值 34149 億,2030 Q4,7nm,34148.93,12758.04,2000,2000,2013,2023
+base,smic,none,competent,42,term,任期結束。最終市值 52078 億,2030 Q4,7nm,52078.15,19014.31,2000,2000,2012,2022
+base,smic,none,competent,43,bankruptcy,公司破產,2023 Q1,16nm,501.62,-828.33,2000,2000,2016,
+base,smic,none,competent,44,term,任期結束。最終市值 26169 億,2030 Q4,7nm,26168.58,20173.81,2000,2000,2013,2021
+base,smic,none,competent,45,term,任期結束。最終市值 36855 億,2030 Q4,7nm,36854.64,22230.82,2000,2000,2013,2021
+base,smic,none,competent,46,term,任期結束。最終市值 46883 億,2030 Q4,7nm,46883.49,27642.05,2000,2000,2013,2020
+base,smic,none,competent,47,term,任期結束。最終市值 21362 億,2030 Q4,7nm,21362.29,6800.78,2000,2000,2013,2022
+base,smic,none,competent,48,bankruptcy,公司破產,2019 Q3,40nm,0.0,-169.82,2000,2000,,
+base,smic,none,competent,49,term,任期結束。最終市值 44514 億,2030 Q4,7nm,44513.55,33052.25,2000,2000,2013,2020
+base,smic,none,competent,50,term,任期結束。最終市值 46822 億,2030 Q4,7nm,46822.07,28996.18,2000,2000,2012,2020
+base,smic,none,competent,51,term,任期結束。最終市值 57899 億,2030 Q4,7nm,57899.2,28647.91,2000,2000,2013,2021
+base,smic,none,competent,52,bankruptcy,破產清算：帳面淨值連續 4 季為負（最終淨值 -1442.1 億）。,2025 Q2,7nm,0.0,-88.38,2000,2000,2013,2025
+base,smic,none,competent,53,term,任期結束。最終市值 45822 億,2030 Q4,7nm,45822.37,25001.25,2000,2000,2013,2021
+base,smic,none,competent,54,term,任期結束。最終市值 3364 億,2030 Q4,7nm,3364.01,1706.51,2000,2000,2013,2023
+base,smic,none,competent,55,term,任期結束。最終市值 48687 億,2030 Q4,7nm,48687.49,26867.02,2000,2000,2012,2020
+base,smic,none,competent,56,term,任期結束。最終市值 23543 億,2030 Q4,7nm,23542.6,23542.6,2000,2000,2013,2020
+base,smic,none,competent,57,term,任期結束。最終市值 81925 億,2030 Q4,7nm,81925.47,34261.8,2000,2000,2012,2020
+base,smic,none,competent,58,bankruptcy,公司破產,2025 Q3,16nm,386.3,-557.51,2000,2000,2014,
+base,smic,none,competent,59,term,任期結束。最終市值 41055 億,2030 Q4,7nm,41055.22,24732.66,2000,2000,2013,2020
+base,smic,none,competent,60,term,任期結束。最終市值 51662 億,2030 Q4,7nm,51662.48,26579.77,2000,2000,2013,2021
+base,smic,none,competent,61,term,任期結束。最終市值 58829 億,2030 Q4,7nm,58828.99,27424.19,2000,2000,2013,2021
+base,smic,none,competent,62,term,任期結束。最終市值 19755 億,2030 Q4,7nm,19754.76,3785.1,2000,2000,2013,2025
+base,smic,none,competent,63,term,任期結束。最終市值 22615 億,2030 Q4,7nm,22614.75,5409.37,2000,2000,2013,2025
+base,smic,none,competent,64,term,任期結束。最終市值 59372 億,2030 Q4,7nm,59372.2,19657.91,2000,2000,2013,2022
+base,smic,none,competent,65,bankruptcy,公司破產,2018 Q3,40nm,560.46,-302.26,2000,2000,,
+base,smic,none,competent,66,bankruptcy,公司破產,2018 Q1,28nm,899.17,-110.19,2000,2000,2017,
+base,smic,none,competent,67,term,任期結束。最終市值 21481 億,2030 Q4,7nm,21481.3,15473.77,2000,2000,2013,2022
+base,smic,none,competent,68,bankruptcy,公司破產,2024 Q4,10nm,2084.06,-644.49,2000,2000,2013,
+base,smic,none,competent,69,term,任期結束。最終市值 72651 億,2030 Q4,7nm,72651.48,29442.01,2000,2000,2013,2021
+base,smic,none,competent,70,term,任期結束。最終市值 53743 億,2030 Q4,7nm,53743.1,31392.54,2000,2000,2012,2020
+base,smic,none,competent,71,term,任期結束。最終市值 71788 億,2030 Q4,7nm,71787.97,27946.94,2000,2000,2013,2021
+base,smic,none,competent,72,bankruptcy,公司破產,2028 Q3,7nm,2923.24,-780.11,2000,2000,2013,2028
+base,smic,none,competent,73,term,任期結束。最終市值 39722 億,2030 Q4,7nm,39721.7,26627.63,2000,2000,2013,2021
+base,smic,none,competent,74,term,任期結束。最終市值 39944 億,2030 Q4,7nm,39944.42,18870.32,2000,2000,2013,2022
+base,smic,none,competent,75,term,任期結束。最終市值 34189 億,2030 Q4,7nm,34189.49,23896.92,2000,2000,2013,2020
+base,smic,none,competent,76,bankruptcy,破產清算：帳面淨值連續 4 季為負（最終淨值 -896.3 億）。,2020 Q1,28nm,0.0,-74.01,2000,2000,2018,
+base,smic,none,competent,77,term,任期結束。最終市值 54962 億,2030 Q4,7nm,54961.88,34183.47,2000,2000,2012,2019
+base,smic,none,competent,78,term,任期結束。最終市值 67367 億,2030 Q4,7nm,67367.03,30561.76,2000,2000,2013,2021
+base,smic,none,competent,79,term,任期結束。最終市值 51306 億,2030 Q4,7nm,51306.04,26277.82,2000,2000,2013,2020
+base,smic,none,competent,80,term,任期結束。最終市值 25762 億,2030 Q4,7nm,25762.18,12457.95,2000,2000,2014,2022
+base,smic,none,competent,81,bankruptcy,公司破產,2026 Q1,10nm,38.05,-527.27,2000,2000,2013,
+base,smic,none,competent,82,bankruptcy,公司破產,2023 Q2,28nm,0.0,-274.41,2000,2000,2016,
+base,smic,none,competent,83,bankruptcy,公司破產,2025 Q1,10nm,2273.55,-761.56,2000,2000,2014,
+base,smic,none,competent,84,term,任期結束。最終市值 23822 億,2030 Q4,7nm,23822.34,14961.6,2000,2000,2013,2022
+base,smic,none,competent,85,bankruptcy,破產清算：帳面淨值連續 4 季為負（最終淨值 -262.4 億）。,2022 Q1,28nm,0.0,385.14,2000,2000,2017,
+base,smic,none,competent,86,term,任期結束。最終市值 30497 億,2030 Q4,7nm,30496.69,35878.46,2000,2000,2012,2018
+base,smic,none,competent,87,bankruptcy,公司破產,2021 Q2,16nm,2066.22,-643.63,2000,2000,2015,
+base,smic,none,competent,88,term,任期結束。最終市值 54166 億,2030 Q4,7nm,54166.14,13920.38,2000,2000,2014,2022
+base,smic,none,competent,89,bankruptcy,公司破產,2027 Q1,16nm,0.0,-622.17,2000,2000,2015,
+base,smic,none,competent,90,bankruptcy,公司破產,2019 Q1,40nm,89.17,-406.34,2000,2000,,
+base,smic,none,competent,91,bankruptcy,破產清算：帳面淨值連續 4 季為負（最終淨值 -493.6 億）。,2027 Q4,7nm,0.0,-60.54,2000,2000,2013,2027
+base,smic,none,competent,92,term,任期結束。最終市值 73841 億,2030 Q4,7nm,73841.08,25973.7,2000,2000,2013,2021
+base,smic,none,competent,93,term,任期結束。最終市值 49350 億,2030 Q4,7nm,49350.07,26584.43,2000,2000,2013,2021
+base,smic,none,competent,94,bankruptcy,公司破產,2018 Q3,28nm,1229.66,-181.98,2000,2000,2016,
+base,smic,none,competent,95,term,任期結束。最終市值 45786 億,2030 Q4,7nm,45785.62,26974.2,2000,2000,2013,2021
+base,smic,none,competent,96,term,任期結束。最終市值 27969 億,2030 Q4,7nm,27969.11,23236.23,2000,2000,2012,2020
+base,smic,none,competent,97,bankruptcy,公司破產,2015 Q4,40nm,686.62,-177.66,2000,2000,,
+base,smic,none,competent,98,bankruptcy,公司破產,2025 Q3,10nm,0.0,-2133.45,2000,2000,2013,
+base,smic,none,competent,99,bankruptcy,公司破產,2025 Q2,10nm,1758.81,-934.66,2000,2000,2013,
+base,smic,none,competent,100,term,任期結束。最終市值 85212 億,2030 Q4,7nm,85211.76,33626.45,2000,2000,2012,2021
+base,smic,none,competent,101,bankruptcy,公司破產,2014 Q1,40nm,974.86,-326.19,2000,2000,,
+base,smic,none,competent,102,term,任期結束。最終市值 26515 億,2030 Q4,7nm,26514.64,16763.64,2000,2000,2013,2021
+base,smic,none,competent,103,bankruptcy,公司破產,2023 Q1,28nm,0.0,-780.9,2000,2000,2016,
+base,smic,none,competent,104,bankruptcy,公司破產,2019 Q1,40nm,339.17,-479.67,2000,2000,,
+base,smic,none,competent,105,term,任期結束。最終市值 64636 億,2030 Q4,7nm,64635.71,26873.14,2000,2000,2012,2021
+base,smic,none,competent,106,bankruptcy,公司破產,2020 Q3,16nm,1485.74,-634.02,2000,2000,2013,
+base,smic,none,competent,107,term,任期結束。最終市值 43630 億,2030 Q4,7nm,43629.58,25635.61,2000,2000,2013,2020
+base,smic,none,competent,108,term,任期結束。最終市值 60089 億,2030 Q4,7nm,60089.12,43521.1,2000,2000,2011,2019
+base,smic,none,competent,109,term,任期結束。最終市值 52977 億,2030 Q4,7nm,52976.93,29641.21,2000,2000,2012,2020
+base,smic,none,competent,110,term,任期結束。最終市值 56633 億,2030 Q4,7nm,56632.7,29955.77,2000,2000,2012,2020
+base,smic,none,competent,111,bankruptcy,公司破產,2018 Q3,40nm,699.13,-313.12,2000,2000,,
+base,smic,none,competent,112,bankruptcy,公司破產,2026 Q2,16nm,234.53,-557.81,2000,2000,2015,
+base,smic,none,competent,113,term,任期結束。最終市值 63788 億,2030 Q4,7nm,63788.14,37817.61,2000,2000,2012,2020
+base,smic,none,competent,114,term,任期結束。最終市值 12604 億,2030 Q4,7nm,12604.36,9305.16,2000,2000,2014,2023
+base,smic,none,competent,115,bankruptcy,公司破產,2018 Q3,40nm,622.61,-193.87,2000,2000,,
+base,smic,none,competent,116,term,任期結束。最終市值 55165 億,2030 Q4,7nm,55164.73,26218.66,2000,2000,2013,2021
+base,smic,none,competent,117,term,任期結束。最終市值 2635 億,2030 Q4,7nm,2634.73,722.23,2000,2000,2013,2023
+base,smic,none,competent,118,bankruptcy,公司破產,2019 Q1,40nm,32.52,-424.5,2000,2000,,
+base,smic,none,competent,119,bankruptcy,公司破產,2029 Q1,7nm,1666.91,-1373.43,2000,2000,2013,2026
+base,smic,none,competent,120,bankruptcy,公司破產,2019 Q2,28nm,954.49,-279.02,2000,2000,2015,
+base,smic,none,competent,121,term,任期結束。最終市值 35163 億,2030 Q4,7nm,35163.45,23463.83,2000,2000,2013,2021
+base,smic,none,competent,122,term,任期結束。最終市值 54168 億,2030 Q4,7nm,54167.53,28998.64,2000,2000,2013,2020
+base,smic,none,competent,123,term,任期結束。最終市值 28931 億,2030 Q4,7nm,28930.72,7311.02,2000,2000,2013,2024
+base,smic,none,competent,124,term,任期結束。最終市值 30119 億,2030 Q4,7nm,30118.86,12780.22,2000,2000,2013,2022
+base,smic,none,competent,125,term,任期結束。最終市值 44552 億,2030 Q4,7nm,44552.11,26463.55,2000,2000,2012,2021
+base,smic,none,competent,126,bankruptcy,公司破產,2014 Q3,40nm,1100.1,-204.57,2000,2000,,
+base,smic,none,competent,127,term,任期結束。最終市值 67948 億,2030 Q4,7nm,67947.52,28432.82,2000,2000,2013,2020
+base,smic,none,competent,128,term,任期結束。最終市值 21683 億,2030 Q4,7nm,21682.95,11595.96,2000,2000,2013,2023
+base,smic,none,competent,129,term,任期結束。最終市值 49264 億,2030 Q4,7nm,49263.58,32150.37,2000,2000,2012,2020
+base,smic,none,competent,130,term,任期結束。最終市值 25167 億,2030 Q4,7nm,25167.49,17087.13,2000,2000,2013,2022
+base,smic,none,competent,131,bankruptcy,公司破產,2018 Q2,28nm,995.82,-193.29,2000,2000,2017,
+base,smic,none,competent,132,term,任期結束。最終市值 30056 億,2030 Q4,7nm,30055.74,9489.04,2000,2000,2013,2024
+base,smic,none,competent,133,bankruptcy,公司破產,2030 Q3,10nm,306.04,-1452.42,2000,2000,2015,
+base,smic,none,competent,134,term,任期結束。最終市值 59736 億,2030 Q4,7nm,59735.6,23259.02,2000,2000,2013,2021
+base,smic,none,competent,135,bankruptcy,公司破產,2023 Q3,28nm,0.0,-412.25,2000,2000,2016,
+base,smic,none,competent,136,bankruptcy,公司破產,2025 Q3,16nm,1221.37,-374.76,2000,2000,2015,
+base,smic,none,competent,137,term,任期結束。最終市值 32556 億,2030 Q4,7nm,32555.74,20965.83,2000,2000,2013,2021
+base,smic,none,competent,138,bankruptcy,公司破產,2023 Q2,16nm,797.02,-383.78,2000,2000,2016,
+base,smic,none,competent,139,term,任期結束。最終市值 54975 億,2030 Q4,7nm,54974.99,28511.95,2000,2000,2012,2021
+base,smic,none,competent,140,bankruptcy,公司破產,2025 Q4,10nm,7.06,-875.71,2000,2000,2013,
+base,smic,none,competent,141,term,任期結束。最終市值 56657 億,2030 Q4,7nm,56656.89,31275.28,2000,2000,2012,2020
+base,smic,none,competent,142,bankruptcy,公司破產,2025 Q4,16nm,131.19,-583.59,2000,2000,2014,
+base,smic,none,competent,143,bankruptcy,公司破產,2019 Q1,40nm,385.46,-454.66,2000,2000,,
+base,smic,none,competent,144,term,任期結束。最終市值 47466 億,2030 Q4,7nm,47465.62,27989.84,2000,2000,2012,2020
+base,smic,none,competent,145,term,任期結束。最終市值 20155 億,2030 Q4,7nm,20154.98,11169.57,2000,2000,2014,2024
+base,smic,none,competent,146,term,任期結束。最終市值 9827 億,2030 Q4,7nm,9826.99,4607.62,2000,2000,2013,2023
+base,smic,none,competent,147,term,任期結束。最終市值 28668 億,2030 Q4,7nm,28668.01,13961.84,2000,2000,2013,2021
+base,smic,none,competent,148,bankruptcy,公司破產,2025 Q3,10nm,1369.11,-1394.23,2000,2000,2014,
+base,smic,none,competent,149,bankruptcy,公司破產,2019 Q3,40nm,0.0,-777.82,2000,2000,,
+base,smic,none,competent,150,term,任期結束。最終市值 38598 億,2030 Q4,7nm,38597.64,23703.0,2000,2000,2013,2021
+base,smic,none,competent,151,term,任期結束。最終市值 40419 億,2030 Q4,7nm,40418.61,26429.78,2000,2000,2013,2020
+base,smic,none,competent,152,term,任期結束。最終市值 29716 億,2030 Q4,7nm,29716.5,24636.96,2000,2000,2012,2020
+base,smic,none,competent,153,term,任期結束。最終市值 30169 億,2030 Q4,7nm,30169.16,26028.93,2000,2000,2013,2020
+base,smic,none,competent,154,term,任期結束。最終市值 26094 億,2030 Q4,7nm,26094.28,20655.27,2000,2000,2013,2022
+base,smic,none,competent,155,term,任期結束。最終市值 28115 億,2030 Q4,7nm,28114.51,15546.77,2000,2000,2013,2022
+base,smic,none,competent,156,delisting,股票下市：股價 0.00 元或市值 0.0 億連續 4 季低於門檻。,2022 Q1,28nm,0.0,168.41,2000,2000,2016,
+base,smic,none,competent,157,term,任期結束。最終市值 35375 億,2030 Q4,7nm,35375.47,25266.58,2000,2000,2013,2021
+base,smic,none,competent,158,bankruptcy,公司破產,2021 Q3,16nm,2228.01,-512.47,2000,2000,2014,
+base,smic,none,competent,159,bankruptcy,公司破產,2017 Q4,28nm,1159.61,-361.96,2000,2000,2016,
+base,smic,none,competent,160,term,任期結束。最終市值 22623 億,2030 Q4,7nm,22622.72,22622.72,2000,2000,2013,2020
+base,smic,none,competent,161,term,任期結束。最終市值 47323 億,2030 Q4,7nm,47323.24,13528.04,2000,2000,2013,2023
+base,smic,none,competent,162,term,任期結束。最終市值 50839 億,2030 Q4,7nm,50839.16,22905.64,2000,2000,2013,2022
+base,smic,none,competent,163,bankruptcy,公司破產,2018 Q2,40nm,658.92,-222.88,2000,2000,,
+base,smic,none,competent,164,term,任期結束。最終市值 42657 億,2030 Q4,7nm,42656.55,27794.48,2000,2000,2013,2020
+base,smic,none,competent,165,term,任期結束。最終市值 64172 億,2030 Q4,7nm,64172.47,28162.78,2000,2000,2013,2021
+base,smic,none,competent,166,term,任期結束。最終市值 53570 億,2030 Q4,7nm,53569.86,27342.93,2000,2000,2013,2020
+base,smic,none,competent,167,bankruptcy,公司破產,2019 Q2,16nm,1494.21,-457.26,2000,2000,2013,
+base,smic,none,competent,168,term,任期結束。最終市值 58138 億,2030 Q4,7nm,58138.4,24703.25,2000,2000,2013,2020
+base,smic,none,competent,169,bankruptcy,公司破產,2020 Q1,28nm,0.0,-158.47,2000,2000,2019,
+base,smic,none,competent,170,bankruptcy,公司破產,2021 Q2,16nm,1698.96,-146.11,2000,2000,2013,
+base,smic,none,competent,171,bankruptcy,公司破產,2018 Q4,40nm,472.04,-451.96,2000,2000,,
+base,smic,none,competent,172,bankruptcy,公司破產,2019 Q4,28nm,0.0,-172.91,2000,2000,2018,
+base,smic,none,competent,173,bankruptcy,公司破產,2029 Q1,7nm,0.0,-768.84,2000,2000,2013,2028
+base,smic,none,competent,174,term,任期結束。最終市值 9683 億,2030 Q4,7nm,9682.76,2154.72,2000,2000,2013,2025
+base,smic,none,competent,175,bankruptcy,破產清算：帳面淨值連續 4 季為負（最終淨值 -1045.5 億）。,2028 Q3,7nm,0.0,-10.69,2000,2000,2014,2027
+base,smic,none,competent,176,bankruptcy,破產清算：帳面淨值連續 4 季為負（最終淨值 -773.3 億）。,2019 Q1,28nm,0.0,-182.78,2000,2000,2018,
+base,smic,none,competent,177,bankruptcy,公司破產,2020 Q4,16nm,1978.83,-423.14,2000,2000,2014,
+base,smic,none,competent,178,term,任期結束。最終市值 29350 億,2030 Q4,7nm,29349.62,27078.49,2000,2000,2013,2020
+base,smic,none,competent,179,term,任期結束。最終市值 76721 億,2030 Q4,7nm,76721.1,43120.7,2000,2000,2012,2020
+base,smic,none,competent,180,term,任期結束。最終市值 42261 億,2030 Q4,7nm,42260.95,27690.89,2000,2000,2013,2020
+base,smic,none,competent,181,term,任期結束。最終市值 75666 億,2030 Q4,7nm,75666.36,29722.65,2000,2000,2013,2020
+base,smic,none,competent,182,bankruptcy,公司破產,2018 Q2,28nm,773.38,-75.87,2000,2000,2017,
+base,smic,none,competent,183,term,任期結束。最終市值 57431 億,2030 Q4,7nm,57431.12,19427.54,2000,2000,2013,2022
+base,smic,none,competent,184,term,任期結束。最終市值 47713 億,2030 Q4,7nm,47712.73,29477.45,2000,2000,2013,2020
+base,smic,none,competent,185,term,任期結束。最終市值 56154 億,2030 Q4,7nm,56154.11,19997.05,2000,2000,2013,2022
+base,smic,none,competent,186,bankruptcy,公司破產,2026 Q2,10nm,0.0,-705.11,2000,2000,2014,
+base,smic,none,competent,187,term,任期結束。最終市值 21456 億,2030 Q4,7nm,21455.56,11647.15,2000,2000,2013,2023
+base,smic,none,competent,188,term,任期結束。最終市值 49169 億,2030 Q4,7nm,49168.87,14286.66,2000,2000,2013,2023
+base,smic,none,competent,189,term,任期結束。最終市值 39378 億,2030 Q4,7nm,39377.53,14128.38,2000,2000,2013,2022
+base,smic,none,competent,190,bankruptcy,公司破產,2021 Q3,16nm,2287.27,-533.22,2000,2000,2013,
+base,smic,none,competent,191,term,任期結束。最終市值 59649 億,2030 Q4,7nm,59648.77,20616.41,2000,2000,2014,2022
+base,smic,none,competent,192,term,任期結束。最終市值 24548 億,2030 Q4,7nm,24548.32,11655.82,2000,2000,2013,2022
+base,smic,none,competent,193,term,任期結束。最終市值 38093 億,2030 Q4,7nm,38093.07,23669.72,2000,2000,2013,2021
+base,smic,none,competent,194,bankruptcy,公司破產,2025 Q2,10nm,891.96,-359.17,2000,2000,2013,
+base,smic,none,competent,195,bankruptcy,公司破產,2022 Q4,16nm,483.45,-206.4,2000,2000,2014,
+base,smic,none,competent,196,term,任期結束。最終市值 80704 億,2030 Q4,7nm,80703.57,43827.74,2000,2000,2012,2019
+base,smic,none,competent,197,term,任期結束。最終市值 24947 億,2030 Q4,7nm,24946.96,9652.73,2000,2000,2013,2023
+base,smic,none,competent,198,bankruptcy,公司破產,2019 Q1,28nm,812.77,-288.61,2000,2000,2015,
+base,smic,none,competent,199,term,任期結束。最終市值 48764 億,2030 Q4,7nm,48763.61,30808.91,2000,2000,2013,2020
+base,smic,none,competent,200,term,任期結束。最終市值 27513 億,2030 Q4,7nm,27513.09,11442.09,2000,2000,2013,2022
+base,smic,none,spam,1,bankruptcy,公司破產,2001 Q3,0.18um,541.49,-59.66,,2000,,
+base,smic,none,spam,2,bankruptcy,公司破產,2001 Q3,0.18um,505.24,-106.55,,2000,,
+base,smic,none,spam,3,bankruptcy,公司破產,2002 Q1,0.18um,398.63,-186.37,,2000,,
+base,smic,none,spam,4,bankruptcy,公司破產,2001 Q3,0.18um,483.13,-156.47,,2000,,
+base,smic,none,spam,5,bankruptcy,公司破產,2001 Q3,0.18um,496.1,-134.66,,2000,,
+base,smic,none,spam,6,bankruptcy,公司破產,2001 Q1,0.18um,965.86,-87.31,,2000,,
+base,smic,none,spam,7,bankruptcy,公司破產,2001 Q4,0.18um,447.21,-167.39,,2000,,
+base,smic,none,spam,8,bankruptcy,公司破產,2001 Q3,0.18um,508.97,-115.54,,2000,,
+base,smic,none,spam,9,bankruptcy,公司破產,2001 Q2,0.18um,673.45,-133.11,,2000,,
+base,smic,none,spam,10,bankruptcy,公司破產,2001 Q3,0.18um,495.15,-131.32,,2000,,
+base,smic,none,spam,11,bankruptcy,公司破產,2001 Q2,0.18um,688.34,-134.56,,2000,,
+base,smic,none,spam,12,bankruptcy,公司破產,2001 Q1,0.18um,951.7,-106.67,,2000,,
+base,smic,none,spam,13,bankruptcy,公司破產,2001 Q3,0.18um,503.02,-116.78,,2000,,
+base,smic,none,spam,14,bankruptcy,公司破產,2001 Q4,0.18um,393.88,-236.6,,2000,,
+base,smic,none,spam,15,bankruptcy,公司破產,2000 Q4,0.18um,920.93,-79.59,,2000,,
+base,smic,none,spam,16,bankruptcy,公司破產,2001 Q2,0.18um,671.11,-136.8,,2000,,
+base,smic,none,spam,17,bankruptcy,公司破產,2002 Q1,0.18um,418.87,-165.98,,2000,,
+base,smic,none,spam,18,bankruptcy,公司破產,2001 Q4,0.18um,480.47,-113.79,,2000,,
+base,smic,none,spam,19,bankruptcy,公司破產,2001 Q2,0.18um,664.14,-148.91,,2000,,
+base,smic,none,spam,20,bankruptcy,公司破產,2001 Q1,0.18um,880.41,-168.51,,2000,,
+base,smic,none,spam,21,bankruptcy,公司破產,2001 Q3,0.18um,501.1,-125.18,,2000,,
+base,smic,none,spam,22,bankruptcy,公司破產,2001 Q3,0.18um,507.72,-118.37,,2000,,
+base,smic,none,spam,23,bankruptcy,公司破產,2001 Q2,0.18um,623.75,-213.74,,2000,,
+base,smic,none,spam,24,bankruptcy,公司破產,2002 Q1,0.18um,447.76,-115.29,,2000,,
+base,smic,none,spam,25,bankruptcy,公司破產,2001 Q2,0.18um,680.43,-122.59,,2000,,
+base,smic,none,spam,26,bankruptcy,公司破產,2001 Q3,0.18um,484.62,-156.05,,2000,,
+base,smic,none,spam,27,bankruptcy,公司破產,2001 Q2,0.18um,616.66,-217.79,,2000,,
+base,smic,none,spam,28,bankruptcy,公司破產,2001 Q2,0.18um,708.98,-94.49,,2000,,
+base,smic,none,spam,29,bankruptcy,公司破產,2001 Q3,0.18um,487.08,-140.48,,2000,,
+base,smic,none,spam,30,bankruptcy,公司破產,2001 Q3,0.18um,533.92,-69.4,,2000,,
+base,smic,none,spam,31,bankruptcy,公司破產,2001 Q2,0.18um,681.4,-127.17,,2000,,
+base,smic,none,spam,32,bankruptcy,公司破產,2001 Q2,0.18um,657.92,-168.18,,2000,,
+base,smic,none,spam,33,bankruptcy,公司破產,2001 Q2,0.18um,651.69,-162.99,,2000,,
+base,smic,none,spam,34,bankruptcy,公司破產,2001 Q2,0.18um,689.2,-125.16,,2000,,
+base,smic,none,spam,35,bankruptcy,公司破產,2002 Q1,0.18um,408.18,-174.38,,2000,,
+base,smic,none,spam,36,bankruptcy,公司破產,2001 Q2,0.18um,719.2,-83.51,,2000,,
+base,smic,none,spam,37,bankruptcy,公司破產,2001 Q1,0.18um,963.27,-89.08,,2000,,
+base,smic,none,spam,38,bankruptcy,公司破產,2001 Q2,0.18um,702.77,-94.28,,2000,,
+base,smic,none,spam,39,bankruptcy,公司破產,2000 Q4,0.18um,900.76,-104.4,,2000,,
+base,smic,none,spam,40,bankruptcy,公司破產,2001 Q4,0.18um,491.17,-83.47,,2000,,
+base,smic,none,spam,41,bankruptcy,公司破產,2001 Q2,0.18um,683.75,-112.46,,2000,,
+base,smic,none,spam,42,bankruptcy,公司破產,2001 Q2,0.18um,699.93,-122.84,,2000,,
+base,smic,none,spam,43,bankruptcy,公司破產,2001 Q2,0.18um,655.29,-157.72,,2000,,
+base,smic,none,spam,44,bankruptcy,公司破產,2002 Q1,0.18um,421.55,-159.7,,2000,,
+base,smic,none,spam,45,bankruptcy,公司破產,2001 Q3,0.18um,423.96,-190.65,,2000,,
+base,smic,none,spam,46,bankruptcy,公司破產,2002 Q2,0.18um,348.68,-213.52,,2000,,
+base,smic,none,spam,47,bankruptcy,公司破產,2001 Q2,0.18um,694.42,-124.8,,2000,,
+base,smic,none,spam,48,bankruptcy,公司破產,2001 Q1,0.18um,957.69,-99.85,,2000,,
+base,smic,none,spam,49,bankruptcy,公司破產,2001 Q3,0.18um,509.96,-108.86,,2000,,
+base,smic,none,spam,50,bankruptcy,公司破產,2001 Q2,0.18um,672.96,-132.77,,2000,,
+base,smic,none,spam,51,bankruptcy,公司破產,2002 Q1,0.18um,402.73,-192.94,,2000,,
+base,smic,none,spam,52,bankruptcy,公司破產,2001 Q3,0.18um,538.44,-56.88,,2000,,
+base,smic,none,spam,53,bankruptcy,公司破產,2001 Q2,0.18um,716.67,-78.45,,2000,,
+base,smic,none,spam,54,bankruptcy,公司破產,2001 Q1,0.18um,942.28,-117.23,,2000,,
+base,smic,none,spam,55,bankruptcy,公司破產,2001 Q1,0.18um,837.07,-125.61,,2000,,
+base,smic,none,spam,56,bankruptcy,公司破產,2000 Q4,0.18um,877.56,-130.65,,2000,,
+base,smic,none,spam,57,bankruptcy,公司破產,2002 Q3,0.18um,414.33,-203.11,,2000,,
+base,smic,none,spam,58,bankruptcy,公司破產,2001 Q3,0.18um,490.35,-138.13,,2000,,
+base,smic,none,spam,59,bankruptcy,公司破產,2001 Q2,0.18um,700.01,-98.86,,2000,,
+base,smic,none,spam,60,bankruptcy,公司破產,2001 Q1,0.18um,944.17,-109.28,,2000,,
+base,smic,none,spam,61,bankruptcy,公司破產,2001 Q3,0.18um,473.22,-175.81,,2000,,
+base,smic,none,spam,62,bankruptcy,公司破產,2001 Q2,0.18um,709.55,-91.97,,2000,,
+base,smic,none,spam,63,bankruptcy,公司破產,2001 Q2,0.18um,709.33,-91.13,,2000,,
+base,smic,none,spam,64,bankruptcy,公司破產,2001 Q3,0.18um,509.98,-107.72,,2000,,
+base,smic,none,spam,65,bankruptcy,公司破產,2000 Q4,0.18um,786.65,-126.84,,2000,,
+base,smic,none,spam,66,bankruptcy,公司破產,2001 Q4,0.18um,496.04,-86.82,,2000,,
+base,smic,none,spam,67,bankruptcy,公司破產,2001 Q2,0.18um,710.76,-93.37,,2000,,
+base,smic,none,spam,68,bankruptcy,公司破產,2001 Q3,0.18um,491.76,-126.78,,2000,,
+base,smic,none,spam,69,bankruptcy,公司破產,2000 Q4,0.18um,905.49,-98.04,,2000,,
+base,smic,none,spam,70,bankruptcy,公司破產,2001 Q2,0.18um,628.65,-110.99,,2000,,
+base,smic,none,spam,71,bankruptcy,公司破產,2001 Q3,0.18um,537.52,-65.37,,2000,,
+base,smic,none,spam,72,bankruptcy,公司破產,2001 Q2,0.18um,693.71,-111.01,,2000,,
+base,smic,none,spam,73,bankruptcy,公司破產,2001 Q3,0.18um,514.26,-95.98,,2000,,
+base,smic,none,spam,74,bankruptcy,公司破產,2001 Q2,0.18um,697.3,-99.97,,2000,,
+base,smic,none,spam,75,bankruptcy,公司破產,2000 Q4,0.18um,910.43,-91.42,,2000,,
+base,smic,none,spam,76,bankruptcy,公司破產,2000 Q4,0.18um,915.19,-86.86,,2000,,
+base,smic,none,spam,77,bankruptcy,公司破產,2001 Q4,0.18um,438.94,-99.65,,2000,,
+base,smic,none,spam,78,bankruptcy,公司破產,2001 Q3,0.18um,445.43,-216.64,,2000,,
+base,smic,none,spam,79,bankruptcy,公司破產,2000 Q4,0.18um,913.78,-90.41,,2000,,
+base,smic,none,spam,80,bankruptcy,公司破產,2001 Q1,0.18um,922.15,-125.4,,2000,,
+base,smic,none,spam,81,bankruptcy,公司破產,2001 Q1,0.18um,923.64,-131.3,,2000,,
+base,smic,none,spam,82,bankruptcy,公司破產,2001 Q4,0.18um,476.04,-117.35,,2000,,
+base,smic,none,spam,83,bankruptcy,公司破產,2001 Q1,0.18um,930.45,-122.11,,2000,,
+base,smic,none,spam,84,bankruptcy,公司破產,2001 Q2,0.18um,683.6,-119.2,,2000,,
+base,smic,none,spam,85,bankruptcy,公司破產,2001 Q1,0.18um,942.72,-114.06,,2000,,
+base,smic,none,spam,86,bankruptcy,公司破產,2001 Q3,0.18um,455.21,-199.33,,2000,,
+base,smic,none,spam,87,bankruptcy,公司破產,2001 Q3,0.18um,483.28,-152.56,,2000,,
+base,smic,none,spam,88,bankruptcy,公司破產,2000 Q4,0.18um,950.44,-51.65,,2000,,
+base,smic,none,spam,89,bankruptcy,公司破產,2001 Q2,0.18um,723.51,-101.56,,2000,,
+base,smic,none,spam,90,bankruptcy,公司破產,2001 Q2,0.18um,714.15,-75.17,,2000,,
+base,smic,none,spam,91,bankruptcy,公司破產,2001 Q2,0.18um,699.22,-96.62,,2000,,
+base,smic,none,spam,92,bankruptcy,公司破產,2001 Q2,0.18um,636.24,-187.43,,2000,,
+base,smic,none,spam,93,bankruptcy,公司破產,2001 Q2,0.18um,704.06,-118.79,,2000,,
+base,smic,none,spam,94,bankruptcy,公司破產,2000 Q4,0.18um,926.01,-75.29,,2000,,
+base,smic,none,spam,95,bankruptcy,公司破產,2001 Q1,0.18um,948.46,-105.47,,2000,,
+base,smic,none,spam,96,bankruptcy,公司破產,2001 Q1,0.18um,959.15,-93.95,,2000,,
+base,smic,none,spam,97,bankruptcy,公司破產,2001 Q3,0.18um,496.47,-134.21,,2000,,
+base,smic,none,spam,98,bankruptcy,公司破產,2001 Q1,0.18um,895.28,-158.65,,2000,,
+base,smic,none,spam,99,bankruptcy,公司破產,2001 Q2,0.18um,692.26,-112.8,,2000,,
+base,smic,none,spam,100,bankruptcy,公司破產,2002 Q1,0.18um,413.32,-172.07,,2000,,
+base,smic,none,spam,101,bankruptcy,公司破產,2000 Q4,0.18um,893.43,-111.8,,2000,,
+base,smic,none,spam,102,bankruptcy,公司破產,2001 Q3,0.18um,445.44,-204.86,,2000,,
+base,smic,none,spam,103,bankruptcy,公司破產,2002 Q1,0.18um,435.42,-139.75,,2000,,
+base,smic,none,spam,104,bankruptcy,公司破產,2001 Q1,0.18um,866.7,-113.45,,2000,,
+base,smic,none,spam,105,bankruptcy,公司破產,2001 Q2,0.18um,681.61,-124.3,,2000,,
+base,smic,none,spam,106,bankruptcy,公司破產,2001 Q3,0.18um,452.4,-134.33,,2000,,
+base,smic,none,spam,107,bankruptcy,公司破產,2001 Q1,0.18um,875.97,-101.8,,2000,,
+base,smic,none,spam,108,bankruptcy,公司破產,2001 Q4,0.18um,452.69,-153.96,,2000,,
+base,smic,none,spam,109,bankruptcy,公司破產,2001 Q2,0.18um,672.28,-137.47,,2000,,
+base,smic,none,spam,110,bankruptcy,公司破產,2001 Q2,0.18um,597.4,-162.53,,2000,,
+base,smic,none,spam,111,bankruptcy,公司破產,2002 Q2,0.18um,391.46,-152.82,,2000,,
+base,smic,none,spam,112,bankruptcy,公司破產,2000 Q4,0.18um,908.08,-96.87,,2000,,
+base,smic,none,spam,113,bankruptcy,公司破產,2001 Q4,0.18um,421.77,-189.92,,2000,,
+base,smic,none,spam,114,bankruptcy,公司破產,2000 Q4,0.18um,898.05,-102.72,,2000,,
+base,smic,none,spam,115,bankruptcy,公司破產,2001 Q1,0.18um,946.19,-104.04,,2000,,
+base,smic,none,spam,116,bankruptcy,公司破產,2001 Q3,0.18um,475.0,-156.32,,2000,,
+base,smic,none,spam,117,bankruptcy,公司破產,2001 Q1,0.18um,941.29,-115.43,,2000,,
+base,smic,none,spam,118,bankruptcy,公司破產,2001 Q1,0.18um,937.49,-116.06,,2000,,
+base,smic,none,spam,119,bankruptcy,公司破產,2001 Q2,0.18um,643.43,-168.23,,2000,,
+base,smic,none,spam,120,bankruptcy,公司破產,2001 Q2,0.18um,697.2,-103.53,,2000,,
+base,smic,none,spam,121,bankruptcy,公司破產,2001 Q1,0.18um,918.68,-133.13,,2000,,
+base,smic,none,spam,122,bankruptcy,公司破產,2001 Q4,0.18um,420.68,-138.3,,2000,,
+base,smic,none,spam,123,bankruptcy,公司破產,2001 Q2,0.18um,733.5,-73.62,,2000,,
+base,smic,none,spam,124,bankruptcy,公司破產,2001 Q2,0.18um,651.23,-164.73,,2000,,
+base,smic,none,spam,125,bankruptcy,公司破產,2000 Q4,0.18um,912.66,-89.28,,2000,,
+base,smic,none,spam,126,bankruptcy,公司破產,2001 Q2,0.18um,642.97,-127.17,,2000,,
+base,smic,none,spam,127,bankruptcy,公司破產,2001 Q2,0.18um,709.09,-84.75,,2000,,
+base,smic,none,spam,128,bankruptcy,公司破產,2001 Q2,0.18um,677.53,-148.56,,2000,,
+base,smic,none,spam,129,bankruptcy,公司破產,2001 Q2,0.18um,714.04,-88.31,,2000,,
+base,smic,none,spam,130,bankruptcy,公司破產,2001 Q4,0.18um,450.03,-163.97,,2000,,
+base,smic,none,spam,131,bankruptcy,公司破產,2001 Q2,0.18um,646.7,-176.99,,2000,,
+base,smic,none,spam,132,bankruptcy,公司破產,2001 Q2,0.18um,687.04,-107.62,,2000,,
+base,smic,none,spam,133,bankruptcy,公司破產,2000 Q4,0.18um,924.69,-72.88,,2000,,
+base,smic,none,spam,134,bankruptcy,公司破產,2001 Q2,0.18um,671.85,-125.36,,2000,,
+base,smic,none,spam,135,bankruptcy,公司破產,2001 Q2,0.18um,674.25,-138.77,,2000,,
+base,smic,none,spam,136,bankruptcy,公司破產,2000 Q4,0.18um,902.13,-104.91,,2000,,
+base,smic,none,spam,137,bankruptcy,公司破產,2000 Q3,0.18um,930.96,-85.31,,2000,,
+base,smic,none,spam,138,bankruptcy,公司破產,2001 Q1,0.18um,919.5,-132.43,,2000,,
+base,smic,none,spam,139,bankruptcy,公司破產,2001 Q3,0.18um,442.38,-137.37,,2000,,
+base,smic,none,spam,140,bankruptcy,公司破產,2001 Q3,0.18um,524.25,-84.86,,2000,,
+base,smic,none,spam,141,bankruptcy,公司破產,2001 Q3,0.18um,472.5,-165.78,,2000,,
+base,smic,none,spam,142,bankruptcy,公司破產,2001 Q1,0.18um,938.17,-109.0,,2000,,
+base,smic,none,spam,143,bankruptcy,公司破產,2000 Q4,0.18um,904.53,-92.05,,2000,,
+base,smic,none,spam,144,bankruptcy,公司破產,2000 Q4,0.18um,827.79,-84.26,,2000,,
+base,smic,none,spam,145,bankruptcy,公司破產,2000 Q4,0.18um,911.75,-88.97,,2000,,
+base,smic,none,spam,146,bankruptcy,公司破產,2001 Q3,0.18um,512.11,-108.3,,2000,,
+base,smic,none,spam,147,bankruptcy,公司破產,2002 Q2,0.18um,365.69,-209.9,,2000,,
+base,smic,none,spam,148,bankruptcy,公司破產,2001 Q2,0.18um,607.86,-136.46,,2000,,
+base,smic,none,spam,149,bankruptcy,公司破產,2001 Q2,0.18um,664.28,-151.31,,2000,,
+base,smic,none,spam,150,bankruptcy,公司破產,2000 Q4,0.18um,913.09,-87.73,,2000,,
+base,smic,none,spam,151,bankruptcy,公司破產,2000 Q4,0.18um,929.12,-69.08,,2000,,
+base,smic,none,spam,152,bankruptcy,公司破產,2001 Q4,0.18um,493.06,-91.72,,2000,,
+base,smic,none,spam,153,bankruptcy,公司破產,2001 Q2,0.18um,713.38,-80.85,,2000,,
+base,smic,none,spam,154,bankruptcy,公司破產,2002 Q2,0.18um,295.48,-299.16,,2000,,
+base,smic,none,spam,155,bankruptcy,公司破產,2001 Q4,0.18um,463.2,-139.39,,2000,,
+base,smic,none,spam,156,bankruptcy,公司破產,2000 Q4,0.18um,886.88,-112.65,,2000,,
+base,smic,none,spam,157,bankruptcy,公司破產,2001 Q3,0.18um,506.0,-112.61,,2000,,
+base,smic,none,spam,158,bankruptcy,公司破產,2000 Q4,0.18um,906.63,-93.98,,2000,,
+base,smic,none,spam,159,bankruptcy,公司破產,2001 Q3,0.18um,547.38,-48.65,,2000,,
+base,smic,none,spam,160,bankruptcy,公司破產,2001 Q1,0.18um,928.37,-127.09,,2000,,
+base,smic,none,spam,161,bankruptcy,公司破產,2001 Q4,0.18um,473.99,-111.81,,2000,,
+base,smic,none,spam,162,bankruptcy,公司破產,2001 Q3,0.18um,418.14,-107.8,,2000,,
+base,smic,none,spam,163,bankruptcy,公司破產,2000 Q4,0.18um,874.69,-136.18,,2000,,
+base,smic,none,spam,164,bankruptcy,公司破產,2001 Q2,0.18um,683.45,-119.15,,2000,,
+base,smic,none,spam,165,bankruptcy,公司破產,2001 Q2,0.18um,694.7,-100.62,,2000,,
+base,smic,none,spam,166,bankruptcy,公司破產,2001 Q2,0.18um,626.5,-199.59,,2000,,
+base,smic,none,spam,167,bankruptcy,公司破產,2001 Q2,0.18um,725.8,-85.49,,2000,,
+base,smic,none,spam,168,bankruptcy,公司破產,2001 Q2,0.18um,682.38,-122.39,,2000,,
+base,smic,none,spam,169,bankruptcy,公司破產,2001 Q2,0.18um,680.23,-148.73,,2000,,
+base,smic,none,spam,170,bankruptcy,公司破產,2001 Q4,0.18um,465.74,-135.96,,2000,,
+base,smic,none,spam,171,bankruptcy,公司破產,2001 Q3,0.18um,548.25,-50.12,,2000,,
+base,smic,none,spam,172,bankruptcy,公司破產,2000 Q4,0.18um,922.81,-78.36,,2000,,
+base,smic,none,spam,173,bankruptcy,公司破產,2001 Q3,0.18um,463.45,-188.68,,2000,,
+base,smic,none,spam,174,bankruptcy,公司破產,2001 Q1,0.18um,921.05,-133.83,,2000,,
+base,smic,none,spam,175,bankruptcy,公司破產,2001 Q2,0.18um,703.92,-102.21,,2000,,
+base,smic,none,spam,176,bankruptcy,公司破產,2001 Q2,0.18um,707.06,-109.56,,2000,,
+base,smic,none,spam,177,bankruptcy,公司破產,2001 Q3,0.18um,523.27,-85.81,,2000,,
+base,smic,none,spam,178,bankruptcy,公司破產,2002 Q1,0.18um,360.83,-208.17,,2000,,
+base,smic,none,spam,179,bankruptcy,公司破產,2001 Q3,0.18um,473.67,-88.88,,2000,,
+base,smic,none,spam,180,bankruptcy,公司破產,2001 Q2,0.18um,727.45,-89.98,,2000,,
+base,smic,none,spam,181,bankruptcy,公司破產,2001 Q2,0.18um,660.47,-141.72,,2000,,
+base,smic,none,spam,182,bankruptcy,公司破產,2001 Q2,0.18um,632.09,-189.52,,2000,,
+base,smic,none,spam,183,bankruptcy,公司破產,2001 Q3,0.18um,515.94,-85.85,,2000,,
+base,smic,none,spam,184,bankruptcy,公司破產,2001 Q3,0.18um,462.6,-181.04,,2000,,
+base,smic,none,spam,185,bankruptcy,公司破產,2001 Q2,0.18um,708.65,-96.95,,2000,,
+base,smic,none,spam,186,bankruptcy,公司破產,2000 Q4,0.18um,825.58,-79.51,,2000,,
+base,smic,none,spam,187,bankruptcy,公司破產,2001 Q2,0.18um,684.14,-122.97,,2000,,
+base,smic,none,spam,188,bankruptcy,公司破產,2001 Q4,0.18um,419.95,-199.38,,2000,,
+base,smic,none,spam,189,bankruptcy,公司破產,2001 Q1,0.18um,903.3,-153.15,,2000,,
+base,smic,none,spam,190,bankruptcy,公司破產,2001 Q2,0.18um,692.82,-110.18,,2000,,
+base,smic,none,spam,191,bankruptcy,公司破產,2001 Q1,0.18um,910.77,-143.26,,2000,,
+base,smic,none,spam,192,bankruptcy,公司破產,2001 Q3,0.18um,476.46,-163.03,,2000,,
+base,smic,none,spam,193,bankruptcy,公司破產,2001 Q2,0.18um,723.07,-71.48,,2000,,
+base,smic,none,spam,194,bankruptcy,公司破產,2001 Q2,0.18um,669.63,-139.2,,2000,,
+base,smic,none,spam,195,bankruptcy,公司破產,2000 Q4,0.18um,850.31,-161.7,,2000,,
+base,smic,none,spam,196,bankruptcy,公司破產,2001 Q3,0.18um,506.38,-110.92,,2000,,
+base,smic,none,spam,197,bankruptcy,公司破產,2001 Q2,0.18um,599.66,-150.08,,2000,,
+base,smic,none,spam,198,bankruptcy,公司破產,2000 Q4,0.18um,916.06,-87.03,,2000,,
+base,smic,none,spam,199,bankruptcy,公司破產,2001 Q2,0.18um,638.23,-175.77,,2000,,
+base,smic,none,spam,200,bankruptcy,公司破產,2001 Q2,0.18um,570.64,-194.91,,2000,,
+base,smic,small,competent,1,term,任期結束。最終市值 68471 億,2030 Q4,7nm,68470.66,30354.84,2000,2000,2013,2020
+base,smic,small,competent,2,bankruptcy,公司破產,2026 Q1,16nm,1609.77,-701.33,2000,2000,2015,
+base,smic,small,competent,3,bankruptcy,公司破產,2024 Q4,16nm,1954.83,-576.58,2000,2000,2014,
+base,smic,small,competent,4,term,任期結束。最終市值 8037 億,2030 Q4,7nm,8036.63,6124.13,2000,2000,2013,2023
+base,smic,small,competent,5,term,任期結束。最終市值 64926 億,2030 Q4,7nm,64926.07,26280.91,2000,2000,2013,2021
+base,smic,small,competent,6,bankruptcy,公司破產,2026 Q2,10nm,0.0,-537.23,2000,2000,2014,
+base,smic,small,competent,7,bankruptcy,公司破產,2018 Q1,40nm,826.2,-251.32,2000,2000,,
+base,smic,small,competent,8,term,任期結束。最終市值 18118 億,2030 Q4,7nm,18118.24,17735.74,2000,2000,2013,2022
+base,smic,small,competent,9,bankruptcy,公司破產,2019 Q1,40nm,274.17,-491.91,2000,2000,,
+base,smic,small,competent,10,term,任期結束。最終市值 75745 億,2030 Q4,7nm,75744.67,30139.57,2000,2000,2013,2021
+base,smic,small,competent,11,term,任期結束。最終市值 48389 億,2030 Q4,7nm,48389.43,28155.14,2000,2000,2013,2021
+base,smic,small,competent,12,bankruptcy,公司破產,2016 Q1,40nm,620.25,-210.69,2000,2000,,
+base,smic,small,competent,13,term,任期結束。最終市值 39445 億,2030 Q4,7nm,39444.58,5462.29,2000,2000,2013,2025
+base,smic,small,competent,14,bankruptcy,公司破產,2019 Q1,28nm,1224.55,-278.78,2000,2000,2018,
+base,smic,small,competent,15,bankruptcy,公司破產,2021 Q2,16nm,2393.15,-335.85,2000,2000,2014,
+base,smic,small,competent,16,bankruptcy,破產清算：帳面淨值連續 4 季為負（最終淨值 -713.6 億）。,2018 Q2,28nm,0.0,-105.72,2000,2000,2017,
+base,smic,small,competent,17,term,任期結束。最終市值 84136 億,2030 Q4,7nm,84135.52,42644.3,2000,2000,2013,2020
+base,smic,small,competent,18,term,任期結束。最終市值 44284 億,2030 Q4,7nm,44283.77,31629.57,2000,2000,2012,2020
+base,smic,small,competent,19,bankruptcy,公司破產,2022 Q3,16nm,1121.59,-492.96,2000,2000,2015,
+base,smic,small,competent,20,term,任期結束。最終市值 22094 億,2030 Q4,7nm,22094.44,17422.45,2000,2000,2013,2022
+base,smic,small,competent,21,bankruptcy,公司破產,2023 Q1,16nm,705.2,-214.17,2000,2000,2016,
+base,smic,small,competent,22,term,任期結束。最終市值 54797 億,2030 Q4,7nm,54796.61,20895.78,2000,2000,2013,2022
+base,smic,small,competent,23,term,任期結束。最終市值 63180 億,2030 Q4,7nm,63179.57,20997.83,2000,2000,2013,2022
+base,smic,small,competent,24,term,任期結束。最終市值 3889 億,2030 Q4,7nm,3889.17,1161.95,2000,2000,2013,2026
+base,smic,small,competent,25,bankruptcy,破產清算：帳面淨值連續 4 季為負（最終淨值 -1141.1 億）。,2026 Q2,10nm,0.0,-82.99,2000,2000,2015,
+base,smic,small,competent,26,term,任期結束。最終市值 51652 億,2030 Q4,7nm,51651.94,28033.66,2000,2000,2013,2020
+base,smic,small,competent,27,term,任期結束。最終市值 21562 億,2030 Q4,7nm,21561.94,11372.88,2000,2000,2013,2022
+base,smic,small,competent,28,bankruptcy,公司破產,2022 Q4,28nm,57.0,-676.55,2000,2000,2016,
+base,smic,small,competent,29,term,任期結束。最終市值 52187 億,2030 Q4,7nm,52186.84,27577.1,2000,2000,2013,2020
+base,smic,small,competent,30,term,任期結束。最終市值 44787 億,2030 Q4,7nm,44786.9,20948.33,2000,2000,2013,2022
+base,smic,small,competent,31,bankruptcy,公司破產,2028 Q3,7nm,2036.42,-1285.77,2000,2000,2013,2026
+base,smic,small,competent,32,term,任期結束。最終市值 25528 億,2030 Q4,7nm,25527.82,2854.61,2000,2000,2015,2025
+base,smic,small,competent,33,term,任期結束。最終市值 16452 億,2030 Q4,7nm,16452.48,16298.4,2000,2000,2013,2021
+base,smic,small,competent,34,term,任期結束。最終市值 55531 億,2030 Q4,7nm,55531.21,14828.64,2000,2000,2013,2023
+base,smic,small,competent,35,bankruptcy,公司破產,2018 Q2,28nm,880.34,-160.19,2000,2000,2017,
+base,smic,small,competent,36,bankruptcy,公司破產,2025 Q4,16nm,1048.33,-1048.99,2000,2000,2015,
+base,smic,small,competent,37,bankruptcy,公司破產,2026 Q1,16nm,174.31,-1005.83,2000,2000,2014,
+base,smic,small,competent,38,bankruptcy,公司破產,2018 Q2,28nm,1416.46,-287.18,2000,2000,2017,
+base,smic,small,competent,39,bankruptcy,公司破產,2014 Q4,40nm,1289.06,-237.54,2000,2000,,
+base,smic,small,competent,40,term,任期結束。最終市值 36033 億,2030 Q4,7nm,36033.22,23978.13,2000,2000,2013,2021
+base,smic,small,competent,41,term,任期結束。最終市值 54300 億,2030 Q4,7nm,54299.52,20889.98,2000,2000,2013,2022
+base,smic,small,competent,42,term,任期結束。最終市值 33748 億,2030 Q4,7nm,33747.69,17196.78,2000,2000,2013,2022
+base,smic,small,competent,43,term,任期結束。最終市值 65049 億,2030 Q4,7nm,65049.46,19347.33,2000,2000,2014,2022
+base,smic,small,competent,44,bankruptcy,公司破產,2023 Q2,28nm,0.0,-594.2,2000,2000,2014,
+base,smic,small,competent,45,term,任期結束。最終市值 50495 億,2030 Q4,7nm,50494.71,28243.02,2000,2000,2012,2020
+base,smic,small,competent,46,term,任期結束。最終市值 12407 億,2030 Q4,7nm,12407.23,5666.23,2000,2000,2014,2025
+base,smic,small,competent,47,term,任期結束。最終市值 31644 億,2030 Q4,7nm,31644.46,31516.96,2000,2000,2012,2019
+base,smic,small,competent,48,bankruptcy,破產清算：帳面淨值連續 4 季為負（最終淨值 -298.8 億）。,2022 Q2,28nm,0.0,176.87,2000,2000,2016,
+base,smic,small,competent,49,bankruptcy,公司破產,2026 Q2,16nm,305.72,-643.72,2000,2000,2014,
+base,smic,small,competent,50,bankruptcy,公司破產,2024 Q1,16nm,0.0,-454.8,2000,2000,2016,
+base,smic,small,competent,51,term,任期結束。最終市值 30209 億,2030 Q4,7nm,30208.76,8148.99,2000,2000,2014,2023
+base,smic,small,competent,52,bankruptcy,公司破產,2023 Q3,28nm,0.0,-384.5,2000,2000,2014,
+base,smic,small,competent,53,bankruptcy,公司破產,2019 Q3,40nm,208.84,-684.9,2000,2000,,
+base,smic,small,competent,54,term,任期結束。最終市值 40341 億,2030 Q4,7nm,40340.73,13202.69,2000,2000,2014,2023
+base,smic,small,competent,55,term,任期結束。最終市值 70948 億,2030 Q4,7nm,70948.13,38481.94,2000,2000,2012,2020
+base,smic,small,competent,56,bankruptcy,破產清算：帳面淨值連續 4 季為負（最終淨值 -963.2 億）。,2024 Q2,10nm,0.0,137.43,2000,2000,2014,
+base,smic,small,competent,57,bankruptcy,破產清算：帳面淨值連續 4 季為負（最終淨值 -820.9 億）。,2029 Q4,7nm,0.0,257.2,2000,2000,2014,2028
+base,smic,small,competent,58,bankruptcy,公司破產,2026 Q2,10nm,0.0,-1341.26,2000,2000,2014,
+base,smic,small,competent,59,term,任期結束。最終市值 71818 億,2030 Q4,7nm,71817.74,29399.52,2000,2000,2013,2020
+base,smic,small,competent,60,bankruptcy,公司破產,2025 Q1,16nm,0.0,-1053.6,2000,2000,2014,
+base,smic,small,competent,61,term,任期結束。最終市值 7358 億,2030 Q4,7nm,7358.13,5190.63,2000,2000,2013,2023
+base,smic,small,competent,62,bankruptcy,公司破產,2018 Q4,28nm,802.73,-279.96,2000,2000,2018,
+base,smic,small,competent,63,bankruptcy,公司破產,2023 Q3,10nm,2002.07,-684.33,2000,2000,2014,
+base,smic,small,competent,64,term,任期結束。最終市值 19565 億,2030 Q4,7nm,19564.57,12504.25,2000,2000,2013,2023
+base,smic,small,competent,65,bankruptcy,公司破產,2025 Q3,16nm,940.36,-732.78,2000,2000,2014,
+base,smic,small,competent,66,bankruptcy,公司破產,2019 Q2,28nm,485.49,-449.32,2000,2000,2018,
+base,smic,small,competent,67,bankruptcy,公司破產,2029 Q2,7nm,2456.96,-624.45,2000,2000,2014,2028
+base,smic,small,competent,68,bankruptcy,公司破產,2014 Q2,40nm,1122.98,-240.72,2000,2000,,
+base,smic,small,competent,69,term,任期結束。最終市值 45686 億,2030 Q4,7nm,45685.89,28723.9,2000,2000,2012,2020
+base,smic,small,competent,70,term,任期結束。最終市值 23345 億,2030 Q4,7nm,23345.03,23345.03,2000,2000,2013,2019
+base,smic,small,competent,71,delisting,股票下市：股價 0.00 元或市值 0.0 億連續 4 季低於門檻。,2020 Q3,28nm,0.0,353.17,2000,2000,2016,
+base,smic,small,competent,72,bankruptcy,公司破產,2020 Q1,28nm,522.66,-210.05,2000,2000,2016,
+base,smic,small,competent,73,term,任期結束。最終市值 52056 億,2030 Q4,7nm,52056.02,22564.07,2000,2000,2013,2022
+base,smic,small,competent,74,bankruptcy,公司破產,2025 Q4,10nm,655.97,-794.99,2000,2000,2014,
+base,smic,small,competent,75,term,任期結束。最終市值 63293 億,2030 Q4,7nm,63293.41,31110.86,2000,2000,2013,2021
+base,smic,small,competent,76,bankruptcy,公司破產,2024 Q4,10nm,1672.71,-646.18,2000,2000,2014,
+base,smic,small,competent,77,bankruptcy,公司破產,2020 Q1,16nm,1388.35,-653.09,2000,2000,2013,
+base,smic,small,competent,78,term,任期結束。最終市值 47341 億,2030 Q4,7nm,47340.63,25320.32,2000,2000,2013,2021
+base,smic,small,competent,79,bankruptcy,公司破產,2022 Q2,16nm,1069.79,-158.8,2000,2000,2014,
+base,smic,small,competent,80,bankruptcy,公司破產,2025 Q1,10nm,2314.75,-929.57,2000,2000,2013,
+base,smic,small,competent,81,bankruptcy,公司破產,2022 Q3,16nm,591.12,-278.12,2000,2000,2015,
+base,smic,small,competent,82,bankruptcy,公司破產,2020 Q1,28nm,0.0,-232.06,2000,2000,2020,
+base,smic,small,competent,83,bankruptcy,公司破產,2014 Q1,40nm,1407.81,-205.99,2000,2000,,
+base,smic,small,competent,84,term,任期結束。最終市值 69088 億,2030 Q4,7nm,69088.44,30785.64,2000,2000,2012,2020
+base,smic,small,competent,85,bankruptcy,公司破產,2018 Q2,28nm,904.38,-68.08,2000,2000,2017,
+base,smic,small,competent,86,bankruptcy,公司破產,2022 Q1,16nm,1129.18,-137.27,2000,2000,2015,
+base,smic,small,competent,87,bankruptcy,公司破產,2026 Q2,16nm,610.9,-1101.05,2000,2000,2015,
+base,smic,small,competent,88,term,任期結束。最終市值 42634 億,2030 Q4,7nm,42633.93,28374.12,2000,2000,2013,2021
+base,smic,small,competent,89,term,任期結束。最終市值 37729 億,2030 Q4,7nm,37729.04,22421.16,2000,2000,2013,2022
+base,smic,small,competent,90,bankruptcy,公司破產,2026 Q1,7nm,2705.96,-452.04,2000,2000,2013,2024
+base,smic,small,competent,91,term,任期結束。最終市值 58649 億,2030 Q4,7nm,58649.31,30038.47,2000,2000,2012,2020
+base,smic,small,competent,92,bankruptcy,公司破產,2019 Q1,40nm,413.63,-420.91,2000,2000,,
+base,smic,small,competent,93,bankruptcy,公司破產,2019 Q2,40nm,24.78,-186.72,2000,2000,,
+base,smic,small,competent,94,bankruptcy,公司破產,2022 Q3,16nm,631.44,-440.77,2000,2000,2015,
+base,smic,small,competent,95,bankruptcy,公司破產,2025 Q3,10nm,482.3,-438.27,2000,2000,2014,
+base,smic,small,competent,96,term,任期結束。最終市值 19436 億,2030 Q4,7nm,19436.43,19181.43,2000,2000,2013,2020
+base,smic,small,competent,97,term,任期結束。最終市值 72879 億,2030 Q4,7nm,72879.16,26295.78,2000,2000,2013,2021
+base,smic,small,competent,98,bankruptcy,公司破產,2028 Q2,7nm,2466.38,-785.39,2000,2000,2014,2027
+base,smic,small,competent,99,term,任期結束。最終市值 59977 億,2030 Q4,7nm,59977.3,16253.79,2000,2000,2014,2022
+base,smic,small,competent,100,bankruptcy,公司破產,2020 Q3,16nm,1760.34,-382.32,2000,2000,2014,
+base,smic,small,competent,101,bankruptcy,公司破產,2018 Q2,28nm,749.16,-209.92,2000,2000,2018,
+base,smic,small,competent,102,term,任期結束。最終市值 55321 億,2030 Q4,7nm,55320.75,17732.09,2000,2000,2013,2022
+base,smic,small,competent,103,bankruptcy,公司破產,2023 Q2,16nm,1052.74,-456.56,2000,2000,2014,
+base,smic,small,competent,104,bankruptcy,公司破產,2023 Q4,16nm,0.0,-251.59,2000,2000,2015,
+base,smic,small,competent,105,term,任期結束。最終市值 27456 億,2030 Q4,7nm,27455.55,26818.05,2000,2000,2013,2021
+base,smic,small,competent,106,term,任期結束。最終市值 5497 億,2030 Q4,7nm,5497.01,3839.51,2000,2000,2014,2023
+base,smic,small,competent,107,bankruptcy,公司破產,2025 Q2,10nm,1823.05,-891.29,2000,2000,2013,
+base,smic,small,competent,108,term,任期結束。最終市值 30901 億,2030 Q4,7nm,30900.76,20893.38,2000,2000,2012,2021
+base,smic,small,competent,109,bankruptcy,公司破產,2025 Q4,16nm,0.0,-375.06,2000,2000,2015,
+base,smic,small,competent,110,term,任期結束。最終市值 23316 億,2030 Q4,7nm,23315.73,9402.25,2000,2000,2014,2023
+base,smic,small,competent,111,term,任期結束。最終市值 27427 億,2030 Q4,7nm,27427.11,8497.54,2000,2000,2013,2024
+base,smic,small,competent,112,bankruptcy,公司破產,2019 Q4,40nm,125.58,-196.79,2000,2000,,
+base,smic,small,competent,113,term,任期結束。最終市值 49756 億,2030 Q4,7nm,49755.86,26674.86,2000,2000,2012,2020
+base,smic,small,competent,114,bankruptcy,公司破產,2018 Q2,28nm,951.17,-156.64,2000,2000,2017,
+base,smic,small,competent,115,bankruptcy,公司破產,2021 Q4,28nm,0.0,-97.33,2000,2000,2020,
+base,smic,small,competent,116,term,任期結束。最終市值 20753 億,2030 Q4,7nm,20753.15,12413.08,2000,2000,2013,2023
+base,smic,small,competent,117,term,任期結束。最終市值 49877 億,2030 Q4,7nm,49876.79,20793.73,2000,2000,2013,2021
+base,smic,small,competent,118,bankruptcy,公司破產,2017 Q2,28nm,1169.08,-288.51,2000,2000,2016,
+base,smic,small,competent,119,term,任期結束。最終市值 34775 億,2030 Q4,7nm,34774.96,21254.66,2000,2000,2013,2022
+base,smic,small,competent,120,bankruptcy,公司破產,2021 Q4,28nm,638.6,-264.79,2000,2000,2015,
+base,smic,small,competent,121,term,任期結束。最終市值 64146 億,2030 Q4,7nm,64146.28,27460.54,2000,2000,2013,2021
+base,smic,small,competent,122,term,任期結束。最終市值 41983 億,2030 Q4,7nm,41982.74,19742.71,2000,2000,2012,2021
+base,smic,small,competent,123,term,任期結束。最終市值 24553 億,2030 Q4,7nm,24552.94,15165.38,2000,2000,2013,2022
+base,smic,small,competent,124,bankruptcy,公司破產,2023 Q3,28nm,282.13,-775.34,2000,2000,2016,
+base,smic,small,competent,125,bankruptcy,公司破產,2018 Q1,28nm,991.23,-143.2,2000,2000,2017,
+base,smic,small,competent,126,bankruptcy,公司破產,2026 Q4,10nm,0.0,-124.72,2000,2000,2015,
+base,smic,small,competent,127,bankruptcy,公司破產,2017 Q1,28nm,1419.54,-585.23,2000,2000,2016,
+base,smic,small,competent,128,term,任期結束。最終市值 47067 億,2030 Q4,7nm,47067.17,20496.25,2000,2000,2013,2021
+base,smic,small,competent,129,term,任期結束。最終市值 37032 億,2030 Q4,7nm,37032.02,18616.53,2000,2000,2013,2022
+base,smic,small,competent,130,term,任期結束。最終市值 68611 億,2030 Q4,7nm,68610.54,18436.35,2000,2000,2013,2022
+base,smic,small,competent,131,bankruptcy,公司破產,2029 Q3,7nm,1667.38,-1032.43,2000,2000,2013,2028
+base,smic,small,competent,132,bankruptcy,公司破產,2019 Q1,28nm,612.14,-461.73,2000,2000,2018,
+base,smic,small,competent,133,bankruptcy,公司破產,2025 Q3,16nm,789.44,-892.88,2000,2000,2014,
+base,smic,small,competent,134,term,任期結束。最終市值 64144 億,2030 Q4,7nm,64143.9,27742.16,2000,2000,2013,2021
+base,smic,small,competent,135,term,任期結束。最終市值 33430 億,2030 Q4,7nm,33429.87,31126.47,2000,2000,2012,2019
+base,smic,small,competent,136,bankruptcy,公司破產,2026 Q2,7nm,2212.52,-679.62,2000,2000,2013,2024
+base,smic,small,competent,137,delisting,股票下市：股價 0.00 元或市值 0.0 億連續 4 季低於門檻。,2018 Q2,28nm,0.0,114.23,2000,2000,2018,
+base,smic,small,competent,138,bankruptcy,公司破產,2016 Q2,40nm,1157.41,-329.01,2000,2000,,
+base,smic,small,competent,139,term,任期結束。最終市值 47292 億,2030 Q4,7nm,47291.61,15159.03,2000,2000,2012,2022
+base,smic,small,competent,140,term,任期結束。最終市值 4157 億,2030 Q4,7nm,4157.12,2340.73,2000,2000,2013,2025
+base,smic,small,competent,141,term,任期結束。最終市值 40975 億,2030 Q4,7nm,40974.95,27695.23,2000,2000,2012,2020
+base,smic,small,competent,142,term,任期結束。最終市值 8549 億,2030 Q4,7nm,8548.79,5410.23,2000,2000,2013,2024
+base,smic,small,competent,143,term,任期結束。最終市值 35576 億,2030 Q4,7nm,35576.34,13415.79,2000,2000,2014,2023
+base,smic,small,competent,144,bankruptcy,公司破產,2028 Q2,7nm,2772.43,-764.8,2000,2000,2014,2027
+base,smic,small,competent,145,bankruptcy,公司破產,2029 Q1,10nm,0.0,-420.82,2000,2000,2015,
+base,smic,small,competent,146,bankruptcy,破產清算：帳面淨值連續 4 季為負（最終淨值 -566.1 億）。,2022 Q4,28nm,0.0,127.54,2000,2000,2016,
+base,smic,small,competent,147,term,任期結束。最終市值 40269 億,2030 Q4,7nm,40269.28,12390.36,2000,2000,2013,2023
+base,smic,small,competent,148,term,任期結束。最終市值 4065 億,2030 Q4,7nm,4064.53,2115.26,2000,2000,2013,2023
+base,smic,small,competent,149,term,任期結束。最終市值 32041 億,2030 Q4,7nm,32041.4,18069.29,2000,2000,2013,2022
+base,smic,small,competent,150,bankruptcy,公司破產,2025 Q4,16nm,613.65,-907.98,2000,2000,2014,
+base,smic,small,competent,151,term,任期結束。最終市值 35142 億,2030 Q4,7nm,35142.34,24234.48,2000,2000,2013,2021
+base,smic,small,competent,152,term,任期結束。最終市值 63315 億,2030 Q4,7nm,63314.66,35053.03,2000,2000,2012,2019
+base,smic,small,competent,153,term,任期結束。最終市值 47384 億,2030 Q4,7nm,47384.14,28684.39,2000,2000,2012,2020
+base,smic,small,competent,154,bankruptcy,公司破產,2018 Q4,40nm,405.1,-506.62,2000,2000,,
+base,smic,small,competent,155,term,任期結束。最終市值 16837 億,2030 Q4,7nm,16837.39,2312.35,2000,2000,2013,2025
+base,smic,small,competent,156,bankruptcy,公司破產,2018 Q1,28nm,1086.13,-125.64,2000,2000,2017,
+base,smic,small,competent,157,term,任期結束。最終市值 58176 億,2030 Q4,7nm,58175.9,30176.5,2000,2000,2012,2020
+base,smic,small,competent,158,term,任期結束。最終市值 45739 億,2030 Q4,7nm,45738.61,28919.78,2000,2000,2012,2020
+base,smic,small,competent,159,term,任期結束。最終市值 57510 億,2030 Q4,7nm,57510.02,27233.47,2000,2000,2012,2022
+base,smic,small,competent,160,bankruptcy,公司破產,2019 Q3,40nm,60.3,-181.33,2000,2000,,
+base,smic,small,competent,161,term,任期結束。最終市值 39564 億,2030 Q4,7nm,39563.62,28193.83,2000,2000,2012,2020
+base,smic,small,competent,162,term,任期結束。最終市值 18495 億,2030 Q4,7nm,18494.85,9207.42,2000,2000,2013,2023
+base,smic,small,competent,163,bankruptcy,公司破產,2015 Q1,40nm,1280.99,-170.06,2000,2000,,
+base,smic,small,competent,164,bankruptcy,公司破產,2023 Q3,28nm,0.0,-702.89,2000,2000,2016,
+base,smic,small,competent,165,bankruptcy,公司破產,2014 Q4,40nm,1302.7,-318.1,2000,2000,,
+base,smic,small,competent,166,bankruptcy,公司破產,2025 Q2,16nm,114.39,-814.85,2000,2000,2013,
+base,smic,small,competent,167,term,任期結束。最終市值 65231 億,2030 Q4,7nm,65231.12,26312.67,2000,2000,2013,2022
+base,smic,small,competent,168,term,任期結束。最終市值 32180 億,2030 Q4,7nm,32179.98,28995.38,2000,2000,2012,2020
+base,smic,small,competent,169,term,任期結束。最終市值 64152 億,2030 Q4,7nm,64152.03,16561.58,2000,2000,2014,2023
+base,smic,small,competent,170,bankruptcy,公司破產,2025 Q2,10nm,1786.45,-871.05,2000,2000,2013,
+base,smic,small,competent,171,bankruptcy,公司破產,2026 Q3,10nm,0.0,-788.1,2000,2000,2014,
+base,smic,small,competent,172,bankruptcy,公司破產,2023 Q2,28nm,0.0,-585.31,2000,2000,2015,
+base,smic,small,competent,173,bankruptcy,公司破產,2017 Q3,28nm,1497.04,-444.87,2000,2000,2016,
+base,smic,small,competent,174,bankruptcy,公司破產,2020 Q2,16nm,1418.63,-386.89,2000,2000,2014,
+base,smic,small,competent,175,bankruptcy,公司破產,2025 Q3,10nm,1719.37,-418.48,2000,2000,2014,
+base,smic,small,competent,176,bankruptcy,公司破產,2016 Q4,65nm,0.0,-250.44,2000,2000,,
+base,smic,small,competent,177,bankruptcy,公司破產,2015 Q4,40nm,930.31,-180.72,2000,2000,,
+base,smic,small,competent,178,term,任期結束。最終市值 64453 億,2030 Q4,7nm,64453.23,27321.66,2000,2000,2013,2021
+base,smic,small,competent,179,term,任期結束。最終市值 25907 億,2030 Q4,7nm,25907.02,18452.52,2000,2000,2013,2022
+base,smic,small,competent,180,bankruptcy,公司破產,2019 Q4,40nm,4.75,-410.41,2000,2000,,
+base,smic,small,competent,181,term,任期結束。最終市值 50182 億,2030 Q4,7nm,50182.11,14184.18,2000,2000,2013,2022
+base,smic,small,competent,182,term,任期結束。最終市值 15622 億,2030 Q4,7nm,15621.8,14219.3,2000,2000,2013,2022
+base,smic,small,competent,183,term,任期結束。最終市值 46556 億,2030 Q4,7nm,46556.46,24036.68,2000,2000,2013,2021
+base,smic,small,competent,184,term,任期結束。最終市值 61491 億,2030 Q4,7nm,61491.04,35141.68,2000,2000,2013,2020
+base,smic,small,competent,185,term,任期結束。最終市值 61661 億,2030 Q4,7nm,61660.61,31776.29,2000,2000,2013,2020
+base,smic,small,competent,186,term,任期結束。最終市值 17837 億,2030 Q4,7nm,17836.95,4592.64,2000,2000,2014,2024
+base,smic,small,competent,187,bankruptcy,公司破產,2023 Q2,28nm,43.39,-981.01,2000,2000,2016,
+base,smic,small,competent,188,term,任期結束。最終市值 23571 億,2030 Q4,7nm,23570.72,23570.72,2000,2000,2013,2019
+base,smic,small,competent,189,bankruptcy,公司破產,2025 Q4,10nm,338.72,-1529.47,2000,2000,2013,
+base,smic,small,competent,190,bankruptcy,公司破產,2025 Q3,16nm,0.0,-771.51,2000,2000,2013,
+base,smic,small,competent,191,term,任期結束。最終市值 65299 億,2030 Q4,7nm,65299.3,21816.23,2000,2000,2013,2022
+base,smic,small,competent,192,term,任期結束。最終市值 29198 億,2030 Q4,7nm,29197.92,23256.7,2000,2000,2013,2021
+base,smic,small,competent,193,term,任期結束。最終市值 42317 億,2030 Q4,7nm,42316.51,34670.37,2000,2000,2012,2020
+base,smic,small,competent,194,bankruptcy,公司破產,2023 Q1,16nm,656.44,-391.34,2000,2000,2016,
+base,smic,small,competent,195,term,任期結束。最終市值 18553 億,2030 Q4,7nm,18552.7,18170.2,2000,2000,2013,2021
+base,smic,small,competent,196,bankruptcy,公司破產,2021 Q1,16nm,1629.39,-611.56,2000,2000,2014,
+base,smic,small,competent,197,term,任期結束。最終市值 42009 億,2030 Q4,7nm,42009.02,17277.8,2000,2000,2013,2022
+base,smic,small,competent,198,bankruptcy,公司破產,2014 Q2,40nm,1161.76,-173.51,2000,2000,,
+base,smic,small,competent,199,term,任期結束。最終市值 58077 億,2030 Q4,7nm,58076.99,32258.72,2000,2000,2012,2020
+base,smic,small,competent,200,bankruptcy,公司破產,2026 Q2,16nm,539.5,-931.96,2000,2000,2015,
+base,smic,small,spam,1,bankruptcy,公司破產,2001 Q3,0.18um,541.49,-59.66,,2000,,
+base,smic,small,spam,2,bankruptcy,公司破產,2001 Q4,0.18um,402.0,-234.67,,2000,,
+base,smic,small,spam,3,bankruptcy,公司破產,2001 Q4,0.18um,494.71,-81.65,,2000,,
+base,smic,small,spam,4,bankruptcy,公司破產,2001 Q3,0.18um,463.47,-199.13,,2000,,
+base,smic,small,spam,5,bankruptcy,公司破產,2001 Q3,0.18um,487.53,-152.63,,2000,,
+base,smic,small,spam,6,bankruptcy,公司破產,2001 Q1,0.18um,971.86,-82.18,,2000,,
+base,smic,small,spam,7,bankruptcy,公司破產,2001 Q4,0.18um,473.29,-122.42,,2000,,
+base,smic,small,spam,8,bankruptcy,公司破產,2001 Q3,0.18um,500.0,-135.3,,2000,,
+base,smic,small,spam,9,bankruptcy,公司破產,2001 Q2,0.18um,673.45,-133.11,,2000,,
+base,smic,small,spam,10,bankruptcy,公司破產,2001 Q3,0.18um,599.35,-165.57,,2000,,
+base,smic,small,spam,11,bankruptcy,公司破產,2001 Q2,0.18um,885.39,-130.18,,2000,,
+base,smic,small,spam,12,bankruptcy,公司破產,2001 Q1,0.18um,957.46,-102.24,,2000,,
+base,smic,small,spam,13,bankruptcy,公司破產,2001 Q2,0.18um,936.59,-80.23,,2000,,
+base,smic,small,spam,14,bankruptcy,公司破產,2001 Q3,0.18um,494.5,-122.71,,2000,,
+base,smic,small,spam,15,bankruptcy,公司破產,2000 Q4,0.18um,920.93,-79.59,,2000,,
+base,smic,small,spam,16,bankruptcy,公司破產,2001 Q1,0.18um,701.92,-66.78,,2000,,
+base,smic,small,spam,17,bankruptcy,公司破產,2001 Q4,0.18um,443.36,-160.95,,2000,,
+base,smic,small,spam,18,bankruptcy,公司破產,2001 Q4,0.18um,492.59,-87.36,,2000,,
+base,smic,small,spam,19,bankruptcy,公司破產,2001 Q2,0.18um,664.14,-148.91,,2000,,
+base,smic,small,spam,20,bankruptcy,公司破產,2001 Q1,0.18um,880.41,-168.51,,2000,,
+base,smic,small,spam,21,bankruptcy,公司破產,2001 Q3,0.18um,722.9,-219.63,,2000,,
+base,smic,small,spam,22,bankruptcy,公司破產,2001 Q4,0.18um,619.21,-103.07,,2000,,
+base,smic,small,spam,23,bankruptcy,公司破產,2001 Q2,0.18um,505.49,-195.64,,2000,,
+base,smic,small,spam,24,bankruptcy,公司破產,2001 Q2,0.18um,956.74,-57.78,,2000,,
+base,smic,small,spam,25,bankruptcy,公司破產,2001 Q2,0.18um,868.11,-139.4,,2000,,
+base,smic,small,spam,26,bankruptcy,公司破產,2001 Q3,0.18um,586.89,-189.6,,2000,,
+base,smic,small,spam,27,bankruptcy,公司破產,2001 Q2,0.18um,839.95,-173.0,,2000,,
+base,smic,small,spam,28,bankruptcy,公司破產,2001 Q2,0.18um,708.98,-94.49,,2000,,
+base,smic,small,spam,29,bankruptcy,公司破產,2001 Q3,0.18um,487.08,-140.48,,2000,,
+base,smic,small,spam,30,bankruptcy,公司破產,2001 Q3,0.18um,771.35,-167.02,,2000,,
+base,smic,small,spam,31,bankruptcy,公司破產,2001 Q2,0.18um,945.49,-78.19,,2000,,
+base,smic,small,spam,32,bankruptcy,公司破產,2001 Q3,0.18um,483.7,-163.29,,2000,,
+base,smic,small,spam,33,bankruptcy,公司破產,2001 Q2,0.18um,783.0,-159.2,,2000,,
+base,smic,small,spam,34,bankruptcy,公司破產,2001 Q2,0.18um,689.2,-125.16,,2000,,
+base,smic,small,spam,35,bankruptcy,公司破產,2001 Q4,0.18um,449.6,-69.61,,2000,,
+base,smic,small,spam,36,bankruptcy,公司破產,2001 Q2,0.18um,889.41,-118.99,,2000,,
+base,smic,small,spam,37,bankruptcy,公司破產,2001 Q2,0.18um,756.82,-86.98,,2000,,
+base,smic,small,spam,38,bankruptcy,公司破產,2001 Q2,0.18um,930.62,-95.73,,2000,,
+base,smic,small,spam,39,bankruptcy,公司破產,2000 Q4,0.18um,900.76,-104.4,,2000,,
+base,smic,small,spam,40,bankruptcy,公司破產,2001 Q4,0.18um,401.65,-229.07,,2000,,
+base,smic,small,spam,41,bankruptcy,公司破產,2001 Q2,0.18um,938.82,-74.42,,2000,,
+base,smic,small,spam,42,bankruptcy,公司破產,2001 Q2,0.18um,906.41,-110.27,,2000,,
+base,smic,small,spam,43,bankruptcy,公司破產,2001 Q2,0.18um,678.81,-69.85,,2000,,
+base,smic,small,spam,44,bankruptcy,公司破產,2002 Q1,0.18um,513.98,-115.41,,2000,,
+base,smic,small,spam,45,bankruptcy,公司破產,2001 Q3,0.18um,521.84,-211.21,,2000,,
+base,smic,small,spam,46,bankruptcy,公司破產,2002 Q2,0.18um,434.9,-88.16,,2000,,
+base,smic,small,spam,47,bankruptcy,公司破產,2001 Q2,0.18um,694.42,-124.8,,2000,,
+base,smic,small,spam,48,bankruptcy,公司破產,2001 Q1,0.18um,781.64,-74.97,,2000,,
+base,smic,small,spam,49,bankruptcy,公司破產,2001 Q4,0.18um,479.51,-122.93,,2000,,
+base,smic,small,spam,50,bankruptcy,公司破產,2001 Q2,0.18um,898.63,-123.67,,2000,,
+base,smic,small,spam,51,bankruptcy,公司破產,2002 Q1,0.18um,514.14,-179.11,,2000,,
+base,smic,small,spam,52,bankruptcy,公司破產,2001 Q2,0.18um,718.54,-103.35,,2000,,
+base,smic,small,spam,53,bankruptcy,公司破產,2001 Q3,0.18um,480.19,-157.91,,2000,,
+base,smic,small,spam,54,bankruptcy,公司破產,2001 Q1,0.18um,774.2,-82.97,,2000,,
+base,smic,small,spam,55,bankruptcy,公司破產,2001 Q1,0.18um,837.07,-125.61,,2000,,
+base,smic,small,spam,56,bankruptcy,公司破產,2000 Q4,0.18um,889.54,-116.92,,2000,,
+base,smic,small,spam,57,bankruptcy,公司破產,2001 Q2,0.18um,784.99,-134.03,,2000,,
+base,smic,small,spam,58,bankruptcy,公司破產,2001 Q3,0.18um,596.41,-166.54,,2000,,
+base,smic,small,spam,59,bankruptcy,公司破產,2001 Q3,0.18um,548.4,-234.07,,2000,,
+base,smic,small,spam,60,bankruptcy,公司破產,2001 Q1,0.18um,685.27,-96.92,,2000,,
+base,smic,small,spam,61,bankruptcy,公司破產,2001 Q3,0.18um,473.22,-175.81,,2000,,
+base,smic,small,spam,62,bankruptcy,公司破產,2001 Q2,0.18um,928.47,-84.98,,2000,,
+base,smic,small,spam,63,bankruptcy,公司破產,2001 Q2,0.18um,709.33,-91.13,,2000,,
+base,smic,small,spam,64,bankruptcy,公司破產,2001 Q3,0.18um,511.97,-104.86,,2000,,
+base,smic,small,spam,65,bankruptcy,公司破產,2000 Q4,0.18um,898.87,-107.07,,2000,,
+base,smic,small,spam,66,bankruptcy,公司破產,2001 Q4,0.18um,503.6,-69.36,,2000,,
+base,smic,small,spam,67,bankruptcy,公司破產,2001 Q2,0.18um,710.76,-93.37,,2000,,
+base,smic,small,spam,68,bankruptcy,公司破產,2001 Q3,0.18um,432.16,-153.13,,2000,,
+base,smic,small,spam,69,bankruptcy,公司破產,2000 Q4,0.18um,905.49,-98.04,,2000,,
+base,smic,small,spam,70,bankruptcy,公司破產,2001 Q2,0.18um,628.65,-110.99,,2000,,
+base,smic,small,spam,71,bankruptcy,公司破產,2001 Q3,0.18um,655.4,-96.54,,2000,,
+base,smic,small,spam,72,bankruptcy,公司破產,2001 Q2,0.18um,943.5,-87.15,,2000,,
+base,smic,small,spam,73,bankruptcy,公司破產,2001 Q3,0.18um,629.09,-124.38,,2000,,
+base,smic,small,spam,74,bankruptcy,公司破產,2001 Q2,0.18um,697.3,-99.97,,2000,,
+base,smic,small,spam,75,bankruptcy,公司破產,2000 Q4,0.18um,910.43,-91.42,,2000,,
+base,smic,small,spam,76,bankruptcy,公司破產,2000 Q4,0.18um,911.82,-90.45,,2000,,
+base,smic,small,spam,77,bankruptcy,公司破產,2001 Q3,0.18um,865.83,-80.13,,2000,,
+base,smic,small,spam,78,bankruptcy,公司破產,2001 Q3,0.18um,432.98,-228.09,,2000,,
+base,smic,small,spam,79,bankruptcy,公司破產,2000 Q4,0.18um,905.18,-98.29,,2000,,
+base,smic,small,spam,80,bankruptcy,公司破產,2001 Q1,0.18um,922.15,-125.4,,2000,,
+base,smic,small,spam,81,bankruptcy,公司破產,2001 Q1,0.18um,923.64,-131.3,,2000,,
+base,smic,small,spam,82,bankruptcy,公司破產,2001 Q4,0.18um,472.43,-121.87,,2000,,
+base,smic,small,spam,83,bankruptcy,公司破產,2001 Q1,0.18um,930.45,-122.11,,2000,,
+base,smic,small,spam,84,bankruptcy,公司破產,2001 Q2,0.18um,888.98,-121.59,,2000,,
+base,smic,small,spam,85,bankruptcy,公司破產,2001 Q1,0.18um,942.72,-114.06,,2000,,
+base,smic,small,spam,86,bankruptcy,公司破產,2001 Q3,0.18um,559.87,-223.14,,2000,,
+base,smic,small,spam,87,bankruptcy,公司破產,2001 Q3,0.18um,483.28,-152.56,,2000,,
+base,smic,small,spam,88,bankruptcy,公司破產,2000 Q4,0.18um,950.44,-51.65,,2000,,
+base,smic,small,spam,89,bankruptcy,公司破產,2001 Q2,0.18um,888.24,-127.42,,2000,,
+base,smic,small,spam,90,bankruptcy,公司破產,2001 Q4,0.18um,488.93,-109.16,,2000,,
+base,smic,small,spam,91,bankruptcy,公司破產,2001 Q2,0.18um,726.88,-80.96,,2000,,
+base,smic,small,spam,92,bankruptcy,公司破產,2001 Q2,0.18um,515.23,-173.26,,2000,,
+base,smic,small,spam,93,bankruptcy,公司破產,2001 Q2,0.18um,870.63,-136.1,,2000,,
+base,smic,small,spam,94,bankruptcy,公司破產,2000 Q4,0.18um,926.01,-75.29,,2000,,
+base,smic,small,spam,95,bankruptcy,公司破產,2001 Q1,0.18um,929.59,-132.44,,2000,,
+base,smic,small,spam,96,bankruptcy,公司破產,2001 Q2,0.18um,727.49,-130.03,,2000,,
+base,smic,small,spam,97,bankruptcy,公司破產,2001 Q2,0.18um,927.21,-80.47,,2000,,
+base,smic,small,spam,98,bankruptcy,公司破產,2001 Q2,0.18um,690.19,-145.07,,2000,,
+base,smic,small,spam,99,bankruptcy,公司破產,2001 Q4,0.18um,470.47,-130.79,,2000,,
+base,smic,small,spam,100,bankruptcy,公司破產,2001 Q3,0.18um,703.41,-58.38,,2000,,
+base,smic,small,spam,101,bankruptcy,公司破產,2000 Q4,0.18um,903.99,-99.67,,2000,,
+base,smic,small,spam,102,bankruptcy,公司破產,2001 Q3,0.18um,811.24,-135.29,,2000,,
+base,smic,small,spam,103,bankruptcy,公司破產,2001 Q2,0.18um,951.04,-63.56,,2000,,
+base,smic,small,spam,104,bankruptcy,公司破產,2001 Q1,0.18um,866.7,-113.45,,2000,,
+base,smic,small,spam,105,bankruptcy,公司破產,2001 Q3,0.18um,482.08,-165.57,,2000,,
+base,smic,small,spam,106,bankruptcy,公司破產,2001 Q2,0.18um,886.81,-117.57,,2000,,
+base,smic,small,spam,107,bankruptcy,公司破產,2001 Q1,0.18um,875.97,-101.8,,2000,,
+base,smic,small,spam,108,bankruptcy,公司破產,2002 Q1,0.18um,423.78,-158.58,,2000,,
+base,smic,small,spam,109,bankruptcy,公司破產,2001 Q2,0.18um,552.5,-104.46,,2000,,
+base,smic,small,spam,110,bankruptcy,公司破產,2001 Q2,0.18um,597.4,-162.53,,2000,,
+base,smic,small,spam,111,bankruptcy,公司破產,2002 Q2,0.18um,391.46,-152.82,,2000,,
+base,smic,small,spam,112,bankruptcy,公司破產,2000 Q4,0.18um,908.08,-96.87,,2000,,
+base,smic,small,spam,113,bankruptcy,公司破產,2001 Q4,0.18um,421.77,-189.92,,2000,,
+base,smic,small,spam,114,bankruptcy,公司破產,2000 Q4,0.18um,898.05,-102.72,,2000,,
+base,smic,small,spam,115,bankruptcy,公司破產,2001 Q1,0.18um,946.19,-104.04,,2000,,
+base,smic,small,spam,116,bankruptcy,公司破產,2001 Q3,0.18um,475.0,-156.32,,2000,,
+base,smic,small,spam,117,bankruptcy,公司破產,2001 Q1,0.18um,928.09,-131.37,,2000,,
+base,smic,small,spam,118,bankruptcy,公司破產,2001 Q2,0.18um,928.44,-105.41,,2000,,
+base,smic,small,spam,119,bankruptcy,公司破產,2001 Q2,0.18um,872.12,-129.74,,2000,,
+base,smic,small,spam,120,bankruptcy,公司破產,2001 Q2,0.18um,917.87,-93.91,,2000,,
+base,smic,small,spam,121,bankruptcy,公司破產,2001 Q1,0.18um,918.68,-133.13,,2000,,
+base,smic,small,spam,122,bankruptcy,公司破產,2001 Q4,0.18um,574.85,-155.31,,2000,,
+base,smic,small,spam,123,bankruptcy,公司破產,2001 Q2,0.18um,927.07,-88.23,,2000,,
+base,smic,small,spam,124,bankruptcy,公司破產,2001 Q2,0.18um,534.86,-132.72,,2000,,
+base,smic,small,spam,125,bankruptcy,公司破產,2000 Q4,0.18um,912.66,-89.28,,2000,,
+base,smic,small,spam,126,bankruptcy,公司破產,2001 Q2,0.18um,880.61,-130.8,,2000,,
+base,smic,small,spam,127,bankruptcy,公司破產,2001 Q3,0.18um,478.13,-167.41,,2000,,
+base,smic,small,spam,128,bankruptcy,公司破產,2001 Q2,0.18um,677.53,-148.56,,2000,,
+base,smic,small,spam,129,bankruptcy,公司破產,2001 Q2,0.18um,714.04,-88.31,,2000,,
+base,smic,small,spam,130,bankruptcy,公司破產,2001 Q4,0.18um,555.82,-181.84,,2000,,
+base,smic,small,spam,131,bankruptcy,公司破產,2001 Q2,0.18um,646.7,-176.99,,2000,,
+base,smic,small,spam,132,bankruptcy,公司破產,2001 Q3,0.18um,636.6,-154.16,,2000,,
+base,smic,small,spam,133,bankruptcy,公司破產,2000 Q4,0.18um,923.2,-74.81,,2000,,
+base,smic,small,spam,134,bankruptcy,公司破產,2001 Q2,0.18um,671.85,-125.36,,2000,,
+base,smic,small,spam,135,bankruptcy,公司破產,2001 Q2,0.18um,674.25,-138.77,,2000,,
+base,smic,small,spam,136,bankruptcy,公司破產,2000 Q4,0.18um,902.13,-104.91,,2000,,
+base,smic,small,spam,137,bankruptcy,公司破產,2000 Q3,0.18um,930.77,-85.8,,2000,,
+base,smic,small,spam,138,bankruptcy,公司破產,2001 Q1,0.18um,965.93,-85.71,,2000,,
+base,smic,small,spam,139,bankruptcy,公司破產,2001 Q3,0.18um,442.38,-137.37,,2000,,
+base,smic,small,spam,140,bankruptcy,公司破產,2001 Q3,0.18um,512.46,-110.32,,2000,,
+base,smic,small,spam,141,bankruptcy,公司破產,2001 Q3,0.18um,556.35,-218.45,,2000,,
+base,smic,small,spam,142,bankruptcy,公司破產,2001 Q1,0.18um,938.17,-109.0,,2000,,
+base,smic,small,spam,143,bankruptcy,公司破產,2000 Q4,0.18um,904.53,-92.05,,2000,,
+base,smic,small,spam,144,bankruptcy,公司破產,2000 Q4,0.18um,827.79,-84.26,,2000,,
+base,smic,small,spam,145,bankruptcy,公司破產,2000 Q4,0.18um,911.75,-88.97,,2000,,
+base,smic,small,spam,146,bankruptcy,公司破產,2001 Q4,0.18um,461.1,-146.86,,2000,,
+base,smic,small,spam,147,bankruptcy,公司破產,2002 Q2,0.18um,380.33,-180.78,,2000,,
+base,smic,small,spam,148,bankruptcy,公司破產,2001 Q2,0.18um,607.86,-136.46,,2000,,
+base,smic,small,spam,149,bankruptcy,公司破產,2001 Q2,0.18um,664.28,-151.31,,2000,,
+base,smic,small,spam,150,bankruptcy,公司破產,2000 Q4,0.18um,913.09,-87.73,,2000,,
+base,smic,small,spam,151,bankruptcy,公司破產,2000 Q4,0.18um,921.22,-78.49,,2000,,
+base,smic,small,spam,152,bankruptcy,公司破產,2001 Q4,0.18um,447.32,-175.2,,2000,,
+base,smic,small,spam,153,bankruptcy,公司破產,2001 Q2,0.18um,579.69,-54.95,,2000,,
+base,smic,small,spam,154,bankruptcy,公司破產,2001 Q4,0.18um,403.36,-237.89,,2000,,
+base,smic,small,spam,155,bankruptcy,公司破產,2001 Q3,0.18um,639.05,-127.67,,2000,,
+base,smic,small,spam,156,bankruptcy,公司破產,2000 Q4,0.18um,883.33,-124.05,,2000,,
+base,smic,small,spam,157,bankruptcy,公司破產,2001 Q2,0.18um,911.27,-93.59,,2000,,
+base,smic,small,spam,158,bankruptcy,公司破產,2001 Q2,0.18um,682.15,-164.99,,2000,,
+base,smic,small,spam,159,bankruptcy,公司破產,2001 Q3,0.18um,547.38,-48.65,,2000,,
+base,smic,small,spam,160,bankruptcy,公司破產,2001 Q1,0.18um,756.75,-98.25,,2000,,
+base,smic,small,spam,161,bankruptcy,公司破產,2001 Q4,0.18um,481.69,-100.4,,2000,,
+base,smic,small,spam,162,bankruptcy,公司破產,2001 Q3,0.18um,457.48,-139.81,,2000,,
+base,smic,small,spam,163,bankruptcy,公司破產,2000 Q4,0.18um,885.92,-123.7,,2000,,
+base,smic,small,spam,164,bankruptcy,公司破產,2001 Q2,0.18um,902.41,-116.74,,2000,,
+base,smic,small,spam,165,bankruptcy,公司破產,2001 Q2,0.18um,891.27,-131.26,,2000,,
+base,smic,small,spam,166,bankruptcy,公司破產,2001 Q2,0.18um,837.96,-189.74,,2000,,
+base,smic,small,spam,167,bankruptcy,公司破產,2001 Q2,0.18um,743.42,-75.29,,2000,,
+base,smic,small,spam,168,bankruptcy,公司破產,2001 Q2,0.18um,921.41,-97.94,,2000,,
+base,smic,small,spam,169,bankruptcy,公司破產,2001 Q3,0.18um,487.0,-155.02,,2000,,
+base,smic,small,spam,170,bankruptcy,公司破產,2001 Q4,0.18um,575.89,-152.35,,2000,,
+base,smic,small,spam,171,bankruptcy,公司破產,2001 Q3,0.18um,674.03,-76.07,,2000,,
+base,smic,small,spam,172,bankruptcy,公司破產,2000 Q4,0.18um,922.81,-78.36,,2000,,
+base,smic,small,spam,173,bankruptcy,公司破產,2001 Q3,0.18um,466.53,-190.13,,2000,,
+base,smic,small,spam,174,bankruptcy,公司破產,2001 Q1,0.18um,965.57,-91.33,,2000,,
+base,smic,small,spam,175,bankruptcy,公司破產,2001 Q2,0.18um,566.21,-94.71,,2000,,
+base,smic,small,spam,176,bankruptcy,公司破產,2001 Q2,0.18um,569.12,-101.72,,2000,,
+base,smic,small,spam,177,bankruptcy,公司破產,2001 Q3,0.18um,514.4,-106.84,,2000,,
+base,smic,small,spam,178,bankruptcy,公司破產,2001 Q3,0.18um,650.93,-96.82,,2000,,
+base,smic,small,spam,179,bankruptcy,公司破產,2001 Q4,0.18um,400.34,-180.14,,2000,,
+base,smic,small,spam,180,bankruptcy,公司破產,2001 Q2,0.18um,573.51,-103.95,,2000,,
+base,smic,small,spam,181,bankruptcy,公司破產,2001 Q2,0.18um,962.53,-60.41,,2000,,
+base,smic,small,spam,182,bankruptcy,公司破產,2001 Q2,0.18um,632.09,-189.52,,2000,,
+base,smic,small,spam,183,bankruptcy,公司破產,2001 Q4,0.18um,411.88,-224.73,,2000,,
+base,smic,small,spam,184,bankruptcy,公司破產,2001 Q3,0.18um,789.7,-150.45,,2000,,
+base,smic,small,spam,185,bankruptcy,公司破產,2001 Q4,0.18um,503.91,-76.28,,2000,,
+base,smic,small,spam,186,bankruptcy,公司破產,2000 Q4,0.18um,825.58,-79.51,,2000,,
+base,smic,small,spam,187,bankruptcy,公司破產,2002 Q2,0.18um,547.63,-82.82,,2000,,
+base,smic,small,spam,188,bankruptcy,公司破產,2001 Q3,0.18um,442.43,-130.81,,2000,,
+base,smic,small,spam,189,bankruptcy,公司破產,2001 Q1,0.18um,954.47,-95.58,,2000,,
+base,smic,small,spam,190,bankruptcy,公司破產,2001 Q2,0.18um,899.3,-114.71,,2000,,
+base,smic,small,spam,191,bankruptcy,公司破產,2001 Q1,0.18um,910.77,-143.26,,2000,,
+base,smic,small,spam,192,bankruptcy,公司破產,2001 Q3,0.18um,466.72,-183.66,,2000,,
+base,smic,small,spam,193,bankruptcy,公司破產,2001 Q4,0.18um,435.23,-199.18,,2000,,
+base,smic,small,spam,194,bankruptcy,公司破產,2001 Q2,0.18um,749.97,-81.44,,2000,,
+base,smic,small,spam,195,bankruptcy,公司破產,2000 Q4,0.18um,850.31,-161.7,,2000,,
+base,smic,small,spam,196,bankruptcy,公司破產,2001 Q3,0.18um,621.12,-137.45,,2000,,
+base,smic,small,spam,197,bankruptcy,公司破產,2001 Q1,0.18um,921.51,-135.08,,2000,,
+base,smic,small,spam,198,bankruptcy,公司破產,2000 Q4,0.18um,916.06,-87.03,,2000,,
+base,smic,small,spam,199,bankruptcy,公司破產,2001 Q2,0.18um,638.23,-175.77,,2000,,
+base,smic,small,spam,200,bankruptcy,公司破產,2001 Q2,0.18um,666.2,-183.33,,2000,,
+base,smic,mid,competent,1,term,任期結束。最終市值 24861 億,2030 Q4,7nm,24861.24,24861.24,2000,2000,2012,2019
+base,smic,mid,competent,2,term,任期結束。最終市值 27160 億,2030 Q4,7nm,27159.75,8311.21,2000,2000,2014,2024
+base,smic,mid,competent,3,bankruptcy,公司破產,2018 Q1,28nm,958.45,-229.07,2000,2000,2017,
+base,smic,mid,competent,4,term,任期結束。最終市值 28167 億,2030 Q4,7nm,28166.69,14793.84,2000,2000,2013,2022
+base,smic,mid,competent,5,term,任期結束。最終市值 22216 億,2030 Q4,7nm,22216.11,14118.92,2000,2000,2013,2022
+base,smic,mid,competent,6,bankruptcy,公司破產,2025 Q2,10nm,1766.41,-972.7,2000,2000,2013,
+base,smic,mid,competent,7,bankruptcy,破產清算：帳面淨值連續 4 季為負（最終淨值 -556.0 億）。,2023 Q1,28nm,0.0,32.18,2000,2000,2015,
+base,smic,mid,competent,8,bankruptcy,公司破產,2018 Q4,40nm,303.6,-542.21,2000,2000,,
+base,smic,mid,competent,9,bankruptcy,公司破產,2026 Q1,10nm,1475.44,-1055.92,2000,2000,2015,
+base,smic,mid,competent,10,term,任期結束。最終市值 53459 億,2030 Q4,7nm,53459.44,22867.15,2000,2000,2013,2022
+base,smic,mid,competent,11,bankruptcy,公司破產,2022 Q4,16nm,1226.9,-670.49,2000,2000,2015,
+base,smic,mid,competent,12,bankruptcy,公司破產,2020 Q3,40nm,0.0,-170.65,2000,2000,,
+base,smic,mid,competent,13,bankruptcy,公司破產,2022 Q2,16nm,848.64,-791.12,2000,2000,2015,
+base,smic,mid,competent,14,bankruptcy,公司破產,2022 Q2,16nm,998.1,-259.28,2000,2000,2016,
+base,smic,mid,competent,15,bankruptcy,公司破產,2017 Q2,28nm,1520.56,-345.96,2000,2000,2016,
+base,smic,mid,competent,16,bankruptcy,破產清算：帳面淨值連續 4 季為負（最終淨值 -515.1 億）。,2018 Q3,28nm,0.0,-812.61,2000,2000,2017,
+base,smic,mid,competent,17,term,任期結束。最終市值 68754 億,2030 Q4,7nm,68754.3,20944.96,2000,2000,2014,2022
+base,smic,mid,competent,18,bankruptcy,公司破產,2022 Q4,16nm,690.75,-648.18,2000,2000,2015,
+base,smic,mid,competent,19,term,任期結束。最終市值 20520 億,2030 Q4,7nm,20520.02,20520.02,2000,2000,2012,2019
+base,smic,mid,competent,20,bankruptcy,公司破產,2018 Q3,28nm,1273.13,-224.78,2000,2000,2018,
+base,smic,mid,competent,21,term,任期結束。最終市值 20670 億,2030 Q4,7nm,20670.44,20670.44,2000,2000,2012,2020
+base,smic,mid,competent,22,bankruptcy,公司破產,2019 Q2,40nm,343.69,-388.72,2000,2000,,
+base,smic,mid,competent,23,bankruptcy,公司破產,2018 Q2,28nm,969.42,-160.44,2000,2000,2017,
+base,smic,mid,competent,24,bankruptcy,公司破產,2022 Q4,16nm,1492.7,-536.81,2000,2000,2013,
+base,smic,mid,competent,25,bankruptcy,公司破產,2020 Q2,16nm,1749.98,-483.99,2000,2000,2014,
+base,smic,mid,competent,26,term,任期結束。最終市值 20462 億,2030 Q4,7nm,20462.47,12001.52,2000,2000,2013,2023
+base,smic,mid,competent,27,term,任期結束。最終市值 36151 億,2030 Q4,7nm,36150.6,17615.96,2000,2000,2013,2021
+base,smic,mid,competent,28,bankruptcy,公司破產,2018 Q1,40nm,878.71,-120.07,2000,2000,,
+base,smic,mid,competent,29,bankruptcy,公司破產,2025 Q3,16nm,680.61,-849.29,2000,2000,2013,
+base,smic,mid,competent,30,bankruptcy,公司破產,2018 Q1,40nm,496.12,-366.84,2000,2000,,
+base,smic,mid,competent,31,term,任期結束。最終市值 43174 億,2030 Q4,7nm,43173.66,14845.65,2000,2000,2014,2023
+base,smic,mid,competent,32,term,任期結束。最終市值 1801 億,2030 Q4,7nm,1800.63,0.0,2000,2000,2014,2024
+base,smic,mid,competent,33,bankruptcy,公司破產,2019 Q2,40nm,142.04,-772.95,2000,2000,,
+base,smic,mid,competent,34,term,任期結束。最終市值 84070 億,2030 Q4,7nm,84069.72,46874.46,2000,2000,2012,2019
+base,smic,mid,competent,35,term,任期結束。最終市值 61722 億,2030 Q4,7nm,61722.12,28068.93,2000,2000,2013,2022
+base,smic,mid,competent,36,bankruptcy,公司破產,2018 Q3,28nm,864.41,-263.65,2000,2000,2016,
+base,smic,mid,competent,37,bankruptcy,公司破產,2025 Q1,10nm,974.02,-639.96,2000,2000,2014,
+base,smic,mid,competent,38,bankruptcy,公司破產,2023 Q1,16nm,754.73,-466.45,2000,2000,2016,
+base,smic,mid,competent,39,bankruptcy,公司破產,2018 Q2,40nm,995.79,-176.04,2000,2000,,
+base,smic,mid,competent,40,bankruptcy,公司破產,2020 Q3,16nm,1804.79,-448.9,2000,2000,2014,
+base,smic,mid,competent,41,term,任期結束。最終市值 65652 億,2030 Q4,7nm,65652.45,32991.83,2000,2000,2012,2020
+base,smic,mid,competent,42,bankruptcy,公司破產,2018 Q3,28nm,1131.83,-351.93,2000,2000,2017,
+base,smic,mid,competent,43,term,任期結束。最終市值 75486 億,2030 Q4,7nm,75486.42,26058.86,2000,2000,2013,2021
+base,smic,mid,competent,44,bankruptcy,公司破產,2022 Q4,16nm,414.67,-463.18,2000,2000,2015,
+base,smic,mid,competent,45,bankruptcy,公司破產,2020 Q1,16nm,886.63,-164.8,2000,2000,2014,
+base,smic,mid,competent,46,bankruptcy,公司破產,2024 Q1,16nm,1478.81,-301.5,2000,2000,2014,
+base,smic,mid,competent,47,bankruptcy,公司破產,2022 Q1,40nm,0.0,-122.17,2000,2000,,
+base,smic,mid,competent,48,bankruptcy,公司破產,2021 Q3,16nm,1547.37,-362.49,2000,2000,2015,
+base,smic,mid,competent,49,bankruptcy,公司破產,2018 Q3,40nm,0.0,-172.7,2000,2000,,
+base,smic,mid,competent,50,bankruptcy,公司破產,2026 Q2,16nm,1568.82,-464.85,2000,2000,2015,
+base,smic,mid,competent,51,bankruptcy,公司破產,2018 Q4,40nm,96.76,-388.83,2000,2000,,
+base,smic,mid,competent,52,bankruptcy,公司破產,2019 Q1,28nm,795.84,-276.13,2000,2000,2017,
+base,smic,mid,competent,53,bankruptcy,公司破產,2018 Q4,28nm,1082.11,-244.67,2000,2000,2018,
+base,smic,mid,competent,54,bankruptcy,公司破產,2025 Q4,16nm,0.0,-236.83,2000,2000,2015,
+base,smic,mid,competent,55,term,任期結束。最終市值 24839 億,2030 Q4,7nm,24839.4,24584.4,2000,2000,2012,2019
+base,smic,mid,competent,56,term,任期結束。最終市值 49194 億,2030 Q4,7nm,49194.16,14536.36,2000,2000,2013,2023
+base,smic,mid,competent,57,bankruptcy,公司破產,2025 Q1,10nm,1988.71,-603.47,2000,2000,2015,
+base,smic,mid,competent,58,bankruptcy,公司破產,2023 Q1,16nm,0.0,-653.3,2000,2000,2015,
+base,smic,mid,competent,59,term,任期結束。最終市值 69106 億,2030 Q4,7nm,69105.62,31268.61,2000,2000,2012,2021
+base,smic,mid,competent,60,term,任期結束。最終市值 71147 億,2030 Q4,7nm,71146.8,28763.87,2000,2000,2013,2020
+base,smic,mid,competent,61,bankruptcy,公司破產,2020 Q3,16nm,1350.06,-583.54,2000,2000,2014,
+base,smic,mid,competent,62,term,任期結束。最終市值 40775 億,2030 Q4,7nm,40774.88,15884.82,2000,2000,2014,2023
+base,smic,mid,competent,63,bankruptcy,公司破產,2019 Q3,40nm,0.0,-502.08,2000,2000,,
+base,smic,mid,competent,64,bankruptcy,公司破產,2026 Q1,10nm,0.0,-1307.77,2000,2000,2013,
+base,smic,mid,competent,65,bankruptcy,公司破產,2023 Q1,28nm,0.0,-270.29,2000,2000,2016,
+base,smic,mid,competent,66,term,任期結束。最終市值 27104 億,2030 Q4,7nm,27104.35,26976.85,2000,2000,2012,2019
+base,smic,mid,competent,67,bankruptcy,破產清算：帳面淨值連續 4 季為負（最終淨值 -195.5 億）。,2020 Q2,28nm,0.0,325.2,2000,2000,2016,
+base,smic,mid,competent,68,bankruptcy,公司破產,2020 Q4,16nm,1589.56,-431.22,2000,2000,2014,
+base,smic,mid,competent,69,bankruptcy,公司破產,2019 Q3,28nm,290.88,-434.99,2000,2000,2015,
+base,smic,mid,competent,70,term,任期結束。最終市值 4371 億,2030 Q4,7nm,4371.36,1948.86,2000,2000,2013,2026
+base,smic,mid,competent,71,bankruptcy,破產清算：帳面淨值連續 4 季為負（最終淨值 -734.2 億）。,2025 Q4,10nm,0.0,0.0,2000,2000,2015,
+base,smic,mid,competent,72,bankruptcy,公司破產,2024 Q3,10nm,1511.3,-1050.7,2000,2000,2013,
+base,smic,mid,competent,73,bankruptcy,公司破產,2024 Q4,10nm,2196.74,-794.51,2000,2000,2013,
+base,smic,mid,competent,74,bankruptcy,公司破產,2023 Q4,28nm,6.8,-633.82,2000,2000,2016,
+base,smic,mid,competent,75,bankruptcy,公司破產,2018 Q3,28nm,1082.08,-234.1,2000,2000,2014,
+base,smic,mid,competent,76,bankruptcy,公司破產,2026 Q2,16nm,312.64,-318.07,2000,2000,2015,
+base,smic,mid,competent,77,delisting,股票下市：股價 0.00 元或市值 0.0 億連續 4 季低於門檻。,2024 Q3,16nm,0.0,-56.2,2000,2000,2013,
+base,smic,mid,competent,78,bankruptcy,公司破產,2022 Q1,16nm,1267.06,-694.07,2000,2000,2014,
+base,smic,mid,competent,79,bankruptcy,公司破產,2021 Q3,16nm,1372.64,-255.4,2000,2000,2013,
+base,smic,mid,competent,80,term,任期結束。最終市值 34291 億,2030 Q4,7nm,34290.79,11521.5,2000,2000,2013,2023
+base,smic,mid,competent,81,bankruptcy,公司破產,2025 Q3,16nm,1982.13,-176.16,2000,2000,2015,
+base,smic,mid,competent,82,bankruptcy,公司破產,2025 Q3,10nm,1945.8,-1089.71,2000,2000,2013,
+base,smic,mid,competent,83,bankruptcy,公司破產,2020 Q3,28nm,618.87,-265.56,2000,2000,2016,
+base,smic,mid,competent,84,term,任期結束。最終市值 38880 億,2030 Q4,7nm,38879.53,35212.14,2000,2000,2012,2020
+base,smic,mid,competent,85,bankruptcy,公司破產,2022 Q3,28nm,314.48,-695.95,2000,2000,2017,
+base,smic,mid,competent,86,bankruptcy,公司破產,2018 Q2,40nm,444.64,-307.7,2000,2000,,
+base,smic,mid,competent,87,bankruptcy,公司破產,2026 Q4,10nm,0.0,-1482.06,2000,2000,2014,
+base,smic,mid,competent,88,term,任期結束。最終市值 7537 億,2030 Q4,7nm,7537.08,2941.08,2000,2000,2014,2025
+base,smic,mid,competent,89,bankruptcy,公司破產,2023 Q2,28nm,0.0,-495.83,2000,2000,2014,
+base,smic,mid,competent,90,bankruptcy,破產清算：帳面淨值連續 4 季為負（最終淨值 -742.9 億）。,2024 Q2,10nm,0.0,272.69,2000,2000,2014,
+base,smic,mid,competent,91,bankruptcy,公司破產,2024 Q1,28nm,0.0,-945.2,2000,2000,2016,
+base,smic,mid,competent,92,bankruptcy,公司破產,2019 Q1,40nm,529.28,-367.45,2000,2000,,
+base,smic,mid,competent,93,bankruptcy,公司破產,2022 Q4,28nm,324.27,-827.74,2000,2000,2016,
+base,smic,mid,competent,94,bankruptcy,公司破產,2017 Q3,28nm,1589.52,-327.1,2000,2000,2016,
+base,smic,mid,competent,95,term,任期結束。最終市值 23684 億,2030 Q4,7nm,23684.42,23429.42,2000,2000,2012,2019
+base,smic,mid,competent,96,term,任期結束。最終市值 23702 億,2030 Q4,7nm,23701.69,3182.39,2000,2000,2013,2025
+base,smic,mid,competent,97,term,任期結束。最終市值 35543 億,2030 Q4,7nm,35542.64,16644.52,2000,2000,2013,2023
+base,smic,mid,competent,98,bankruptcy,公司破產,2019 Q4,40nm,0.0,-250.4,2000,2000,,
+base,smic,mid,competent,99,bankruptcy,公司破產,2018 Q1,28nm,1122.48,-205.33,2000,2000,2017,
+base,smic,mid,competent,100,bankruptcy,公司破產,2025 Q2,10nm,757.1,-1073.19,2000,2000,2014,
+base,smic,mid,competent,101,term,任期結束。最終市值 59546 億,2030 Q4,7nm,59545.51,30446.87,2000,2000,2013,2020
+base,smic,mid,competent,102,bankruptcy,公司破產,2023 Q1,28nm,0.0,-701.1,2000,2000,2016,
+base,smic,mid,competent,103,term,任期結束。最終市值 44579 億,2030 Q4,7nm,44579.35,15613.95,2000,2000,2013,2022
+base,smic,mid,competent,104,bankruptcy,公司破產,2021 Q2,28nm,480.63,-243.62,2000,2000,2014,
+base,smic,mid,competent,105,bankruptcy,公司破產,2022 Q4,28nm,0.0,-256.75,2000,2000,2014,
+base,smic,mid,competent,106,term,任期結束。最終市值 52793 億,2030 Q4,7nm,52792.98,18601.68,2000,2000,2013,2022
+base,smic,mid,competent,107,bankruptcy,公司破產,2023 Q3,28nm,0.0,-1104.39,2000,2000,2016,
+base,smic,mid,competent,108,bankruptcy,公司破產,2022 Q4,16nm,846.36,-410.41,2000,2000,2014,
+base,smic,mid,competent,109,bankruptcy,公司破產,2026 Q3,16nm,104.22,-961.96,2000,2000,2014,
+base,smic,mid,competent,110,bankruptcy,公司破產,2020 Q2,28nm,788.47,-272.37,2000,2000,2016,
+base,smic,mid,competent,111,term,任期結束。最終市值 33685 億,2030 Q4,7nm,33685.41,30281.3,2000,2000,2012,2019
+base,smic,mid,competent,112,bankruptcy,公司破產,2026 Q4,16nm,695.95,-792.99,2000,2000,2015,
+base,smic,mid,competent,113,term,任期結束。最終市值 57896 億,2030 Q4,7nm,57896.47,14118.59,2000,2000,2014,2024
+base,smic,mid,competent,114,term,任期結束。最終市值 74739 億,2030 Q4,7nm,74739.38,20149.89,2000,2000,2014,2022
+base,smic,mid,competent,115,bankruptcy,公司破產,2018 Q1,28nm,900.11,-414.89,2000,2000,2016,
+base,smic,mid,competent,116,bankruptcy,公司破產,2026 Q1,10nm,0.0,-324.67,2000,2000,2014,
+base,smic,mid,competent,117,bankruptcy,公司破產,2021 Q1,16nm,1474.62,-705.16,2000,2000,2015,
+base,smic,mid,competent,118,term,任期結束。最終市值 11945 億,2030 Q4,7nm,11944.75,6623.05,2000,2000,2015,2024
+base,smic,mid,competent,119,bankruptcy,公司破產,2022 Q3,28nm,202.49,-140.94,2000,2000,2017,
+base,smic,mid,competent,120,bankruptcy,公司破產,2020 Q4,16nm,1344.81,-202.6,2000,2000,2015,
+base,smic,mid,competent,121,bankruptcy,公司破產,2025 Q1,10nm,1958.24,-1013.24,2000,2000,2013,
+base,smic,mid,competent,122,term,任期結束。最終市值 20150 億,2030 Q4,7nm,20150.43,13963.99,2000,2000,2012,2023
+base,smic,mid,competent,123,bankruptcy,公司破產,2019 Q4,40nm,0.0,-193.96,2000,2000,,
+base,smic,mid,competent,124,bankruptcy,公司破產,2018 Q2,28nm,1607.93,-283.94,2000,2000,2017,
+base,smic,mid,competent,125,bankruptcy,公司破產,2024 Q3,16nm,1192.12,-159.36,2000,2000,2015,
+base,smic,mid,competent,126,bankruptcy,公司破產,2019 Q1,40nm,192.81,-337.38,2000,2000,,
+base,smic,mid,competent,127,bankruptcy,公司破產,2024 Q3,28nm,0.0,-292.91,2000,2000,2015,
+base,smic,mid,competent,128,term,任期結束。最終市值 48865 億,2030 Q4,7nm,48865.33,39621.51,2000,2000,2012,2019
+base,smic,mid,competent,129,term,任期結束。最終市值 38864 億,2030 Q4,7nm,38863.53,21771.99,2000,2000,2013,2021
+base,smic,mid,competent,130,term,任期結束。最終市值 54071 億,2030 Q4,7nm,54070.99,20707.37,2000,2000,2013,2022
+base,smic,mid,competent,131,term,任期結束。最終市值 36706 億,2030 Q4,7nm,36706.21,19652.26,2000,2000,2013,2022
+base,smic,mid,competent,132,bankruptcy,公司破產,2017 Q4,28nm,1720.25,-360.72,2000,2000,2016,
+base,smic,mid,competent,133,bankruptcy,公司破產,2018 Q2,28nm,1180.93,-227.23,2000,2000,2017,
+base,smic,mid,competent,134,term,任期結束。最終市值 34797 億,2030 Q4,7nm,34797.16,26235.12,2000,2000,2013,2021
+base,smic,mid,competent,135,term,任期結束。最終市值 37476 億,2030 Q4,7nm,37476.16,37476.16,2000,2000,2012,2018
+base,smic,mid,competent,136,bankruptcy,公司破產,2022 Q4,16nm,777.85,-427.86,2000,2000,2016,
+base,smic,mid,competent,137,term,任期結束。最終市值 43321 億,2030 Q4,7nm,43321.25,24780.74,2000,2000,2013,2021
+base,smic,mid,competent,138,bankruptcy,公司破產,2021 Q2,16nm,668.46,-335.46,2000,2000,2015,
+base,smic,mid,competent,139,term,任期結束。最終市值 24565 億,2030 Q4,7nm,24565.48,23672.98,2000,2000,2014,2021
+base,smic,mid,competent,140,bankruptcy,公司破產,2018 Q4,28nm,625.49,-138.0,2000,2000,2018,
+base,smic,mid,competent,141,term,任期結束。最終市值 17589 億,2030 Q4,7nm,17588.73,17588.73,2000,2000,2012,2020
+base,smic,mid,competent,142,term,任期結束。最終市值 10939 億,2030 Q4,7nm,10939.25,10556.75,2000,2000,2014,2021
+base,smic,mid,competent,143,bankruptcy,公司破產,2020 Q3,28nm,146.17,-591.23,2000,2000,2015,
+base,smic,mid,competent,144,bankruptcy,公司破產,2023 Q3,16nm,669.0,-321.67,2000,2000,2014,
+base,smic,mid,competent,145,bankruptcy,公司破產,2025 Q3,16nm,0.0,-367.35,2000,2000,2014,
+base,smic,mid,competent,146,bankruptcy,公司破產,2024 Q1,28nm,0.0,-465.33,2000,2000,2016,
+base,smic,mid,competent,147,bankruptcy,公司破產,2017 Q3,28nm,1200.13,-210.19,2000,2000,2017,
+base,smic,mid,competent,148,bankruptcy,公司破產,2022 Q4,28nm,0.0,-605.0,2000,2000,2016,
+base,smic,mid,competent,149,bankruptcy,公司破產,2019 Q3,40nm,116.24,-286.12,2000,2000,,
+base,smic,mid,competent,150,bankruptcy,公司破產,2018 Q2,28nm,403.34,-274.34,2000,2000,2018,
+base,smic,mid,competent,151,bankruptcy,公司破產,2018 Q1,28nm,1082.35,-146.5,2000,2000,2017,
+base,smic,mid,competent,152,term,任期結束。最終市值 55052 億,2030 Q4,7nm,55052.11,32702.63,2000,2000,2012,2021
+base,smic,mid,competent,153,term,任期結束。最終市值 42052 億,2030 Q4,7nm,42051.81,16007.42,2000,2000,2013,2022
+base,smic,mid,competent,154,term,任期結束。最終市值 60667 億,2030 Q4,7nm,60667.23,17698.93,2000,2000,2014,2022
+base,smic,mid,competent,155,term,任期結束。最終市值 25066 億,2030 Q4,7nm,25065.56,15868.22,2000,2000,2013,2022
+base,smic,mid,competent,156,bankruptcy,公司破產,2023 Q1,28nm,0.0,-906.68,2000,2000,2016,
+base,smic,mid,competent,157,bankruptcy,公司破產,2023 Q3,28nm,0.0,-294.95,2000,2000,2017,
+base,smic,mid,competent,158,bankruptcy,破產清算：帳面淨值連續 4 季為負（最終淨值 -395.9 億）。,2020 Q4,28nm,0.0,300.64,2000,2000,2016,
+base,smic,mid,competent,159,term,任期結束。最終市值 70449 億,2030 Q4,7nm,70449.37,17044.68,2000,2000,2013,2023
+base,smic,mid,competent,160,bankruptcy,公司破產,2019 Q1,40nm,400.02,-287.28,2000,2000,,
+base,smic,mid,competent,161,term,任期結束。最終市值 10648 億,2030 Q4,7nm,10648.22,8692.79,2000,2000,2013,2023
+base,smic,mid,competent,162,term,任期結束。最終市值 50003 億,2030 Q4,7nm,50002.99,27496.59,2000,2000,2013,2020
+base,smic,mid,competent,163,bankruptcy,公司破產,2026 Q2,10nm,2319.03,-333.05,2000,2000,2014,
+base,smic,mid,competent,164,bankruptcy,公司破產,2020 Q3,28nm,0.0,-329.74,2000,2000,2020,
+base,smic,mid,competent,165,bankruptcy,公司破產,2030 Q4,10nm,997.93,-773.66,2000,2000,2015,
+base,smic,mid,competent,166,bankruptcy,公司破產,2019 Q2,28nm,603.05,-211.18,2000,2000,2014,
+base,smic,mid,competent,167,bankruptcy,公司破產,2026 Q1,10nm,869.08,-1325.97,2000,2000,2015,
+base,smic,mid,competent,168,term,任期結束。最終市值 35257 億,2030 Q4,7nm,35257.05,11484.28,2000,2000,2014,2023
+base,smic,mid,competent,169,bankruptcy,公司破產,2019 Q3,16nm,1730.51,-703.48,2000,2000,2014,
+base,smic,mid,competent,170,bankruptcy,公司破產,2018 Q2,28nm,577.52,-153.56,2000,2000,2017,
+base,smic,mid,competent,171,bankruptcy,公司破產,2025 Q1,10nm,1791.22,-638.22,2000,2000,2015,
+base,smic,mid,competent,172,bankruptcy,公司破產,2018 Q2,40nm,0.0,-328.5,2000,2000,,
+base,smic,mid,competent,173,term,任期結束。最終市值 54368 億,2030 Q4,7nm,54367.55,31884.61,2000,2000,2013,2021
+base,smic,mid,competent,174,bankruptcy,公司破產,2018 Q3,28nm,837.5,-242.11,2000,2000,2017,
+base,smic,mid,competent,175,term,任期結束。最終市值 78370 億,2030 Q4,7nm,78370.0,18294.41,2000,2000,2014,2023
+base,smic,mid,competent,176,bankruptcy,公司破產,2023 Q3,28nm,0.0,-292.83,2000,2000,2014,
+base,smic,mid,competent,177,term,任期結束。最終市值 23088 億,2030 Q4,7nm,23087.66,10287.1,2000,2000,2013,2024
+base,smic,mid,competent,178,bankruptcy,公司破產,2022 Q2,16nm,1132.31,-421.27,2000,2000,2015,
+base,smic,mid,competent,179,bankruptcy,公司破產,2016 Q3,40nm,1202.43,-194.19,2000,2000,,
+base,smic,mid,competent,180,bankruptcy,公司破產,2022 Q2,16nm,920.93,-944.26,2000,2000,2015,
+base,smic,mid,competent,181,term,任期結束。最終市值 29794 億,2030 Q4,7nm,29793.92,29793.92,2000,2000,2012,2019
+base,smic,mid,competent,182,term,任期結束。最終市值 29736 億,2030 Q4,7nm,29736.42,24201.89,2000,2000,2012,2020
+base,smic,mid,competent,183,term,任期結束。最終市值 26868 億,2030 Q4,7nm,26868.2,14674.23,2000,2000,2013,2022
+base,smic,mid,competent,184,bankruptcy,公司破產,2020 Q3,40nm,0.0,-238.62,2000,2000,,
+base,smic,mid,competent,185,bankruptcy,公司破產,2023 Q3,16nm,0.0,-818.89,2000,2000,2016,
+base,smic,mid,competent,186,term,任期結束。最終市值 38435 億,2030 Q4,7nm,38435.38,13033.74,2000,2000,2013,2022
+base,smic,mid,competent,187,bankruptcy,公司破產,2023 Q4,16nm,1251.47,-575.73,2000,2000,2015,
+base,smic,mid,competent,188,term,任期結束。最終市值 33887 億,2030 Q4,7nm,33886.84,14063.56,2000,2000,2014,2023
+base,smic,mid,competent,189,term,任期結束。最終市值 80469 億,2030 Q4,7nm,80469.19,21170.03,2000,2000,2014,2022
+base,smic,mid,competent,190,bankruptcy,公司破產,2023 Q1,28nm,0.0,-459.65,2000,2000,2015,
+base,smic,mid,competent,191,bankruptcy,公司破產,2025 Q1,10nm,961.8,-372.68,2000,2000,2014,
+base,smic,mid,competent,192,term,任期結束。最終市值 23478 億,2030 Q4,7nm,23477.53,14051.76,2000,2000,2014,2022
+base,smic,mid,competent,193,term,任期結束。最終市值 53593 億,2030 Q4,7nm,53592.87,23135.53,2000,2000,2013,2022
+base,smic,mid,competent,194,bankruptcy,公司破產,2025 Q4,16nm,881.48,-541.9,2000,2000,2014,
+base,smic,mid,competent,195,bankruptcy,公司破產,2018 Q1,28nm,1554.14,-364.27,2000,2000,2017,
+base,smic,mid,competent,196,bankruptcy,公司破產,2025 Q4,10nm,1914.0,-974.43,2000,2000,2013,
+base,smic,mid,competent,197,bankruptcy,公司破產,2026 Q1,16nm,483.75,-1135.45,2000,2000,2014,
+base,smic,mid,competent,198,delisting,股票下市：股價 0.00 元或市值 0.0 億連續 4 季低於門檻。,2019 Q4,28nm,0.0,-35.25,2000,2000,2018,
+base,smic,mid,competent,199,term,任期結束。最終市值 11919 億,2030 Q4,7nm,11919.05,11536.55,2000,2000,2014,2021
+base,smic,mid,competent,200,term,任期結束。最終市值 17387 億,2030 Q4,7nm,17387.28,17387.28,2000,2000,2013,2020
+base,smic,mid,spam,1,bankruptcy,公司破產,2001 Q3,0.18um,658.25,-92.94,,2000,,
+base,smic,mid,spam,2,bankruptcy,公司破產,2001 Q3,0.18um,627.79,-138.19,,2000,,
+base,smic,mid,spam,3,bankruptcy,公司破產,2001 Q3,0.18um,797.71,-149.02,,2000,,
+base,smic,mid,spam,4,bankruptcy,公司破產,2001 Q3,0.18um,492.79,-148.7,,2000,,
+base,smic,mid,spam,5,bankruptcy,公司破產,2001 Q3,0.18um,519.78,-99.74,,2000,,
+base,smic,mid,spam,6,bankruptcy,公司破產,2001 Q1,0.18um,969.81,-83.79,,2000,,
+base,smic,mid,spam,7,bankruptcy,公司破產,2001 Q3,0.18um,634.47,-147.06,,2000,,
+base,smic,mid,spam,8,bankruptcy,公司破產,2002 Q1,0.18um,602.14,-62.37,,2000,,
+base,smic,mid,spam,9,bankruptcy,公司破產,2001 Q2,0.18um,673.45,-133.11,,2000,,
+base,smic,mid,spam,10,bankruptcy,公司破產,2001 Q3,0.18um,599.35,-165.57,,2000,,
+base,smic,mid,spam,11,bankruptcy,公司破產,2001 Q2,0.18um,875.19,-144.95,,2000,,
+base,smic,mid,spam,12,bankruptcy,公司破產,2001 Q2,0.18um,856.7,-159.3,,2000,,
+base,smic,mid,spam,13,bankruptcy,公司破產,2001 Q2,0.18um,900.31,-111.97,,2000,,
+base,smic,mid,spam,14,bankruptcy,公司破產,2002 Q1,0.18um,467.47,-84.36,,2000,,
+base,smic,mid,spam,15,bankruptcy,公司破產,2000 Q4,0.18um,920.93,-79.59,,2000,,
+base,smic,mid,spam,16,bankruptcy,公司破產,2001 Q1,0.18um,664.63,-92.88,,2000,,
+base,smic,mid,spam,17,bankruptcy,公司破產,2002 Q1,0.18um,540.21,-181.09,,2000,,
+base,smic,mid,spam,18,bankruptcy,公司破產,2001 Q4,0.18um,596.81,-120.96,,2000,,
+base,smic,mid,spam,19,bankruptcy,公司破產,2001 Q2,0.18um,680.34,-129.75,,2000,,
+base,smic,mid,spam,20,bankruptcy,公司破產,2001 Q1,0.18um,880.41,-168.51,,2000,,
+base,smic,mid,spam,21,bankruptcy,公司破產,2001 Q3,0.18um,822.72,-128.4,,2000,,
+base,smic,mid,spam,22,bankruptcy,公司破產,2001 Q4,0.18um,566.67,-96.49,,2000,,
+base,smic,mid,spam,23,bankruptcy,公司破產,2001 Q2,0.18um,543.7,-132.2,,2000,,
+base,smic,mid,spam,24,bankruptcy,公司破產,2001 Q2,0.18um,888.05,-54.41,,2000,,
+base,smic,mid,spam,25,bankruptcy,公司破產,2001 Q2,0.18um,867.46,-139.9,,2000,,
+base,smic,mid,spam,26,bankruptcy,公司破產,2001 Q3,0.18um,586.89,-189.6,,2000,,
+base,smic,mid,spam,27,bankruptcy,公司破產,2001 Q2,0.18um,833.64,-182.45,,2000,,
+base,smic,mid,spam,28,bankruptcy,公司破產,2001 Q2,0.18um,708.98,-94.49,,2000,,
+base,smic,mid,spam,29,bankruptcy,公司破產,2001 Q3,0.18um,471.52,-160.61,,2000,,
+base,smic,mid,spam,30,bankruptcy,公司破產,2001 Q3,0.18um,832.5,-110.51,,2000,,
+base,smic,mid,spam,31,bankruptcy,公司破產,2001 Q2,0.18um,913.45,-98.57,,2000,,
+base,smic,mid,spam,32,bankruptcy,公司破產,2001 Q3,0.18um,589.55,-212.02,,2000,,
+base,smic,mid,spam,33,bankruptcy,公司破產,2001 Q2,0.18um,777.82,-154.28,,2000,,
+base,smic,mid,spam,34,bankruptcy,公司破產,2001 Q3,0.18um,655.37,-97.71,,2000,,
+base,smic,mid,spam,35,bankruptcy,公司破產,2001 Q4,0.18um,545.45,-102.66,,2000,,
+base,smic,mid,spam,36,bankruptcy,公司破產,2001 Q2,0.18um,896.25,-109.77,,2000,,
+base,smic,mid,spam,37,bankruptcy,公司破產,2001 Q1,0.18um,921.4,-134.08,,2000,,
+base,smic,mid,spam,38,bankruptcy,公司破產,2001 Q2,0.18um,959.68,-56.79,,2000,,
+base,smic,mid,spam,39,bankruptcy,公司破產,2000 Q4,0.18um,692.89,-104.4,,2000,,
+base,smic,mid,spam,40,bankruptcy,公司破產,2002 Q1,0.18um,556.5,-118.99,,2000,,
+base,smic,mid,spam,41,bankruptcy,公司破產,2001 Q3,0.18um,774.15,-169.79,,2000,,
+base,smic,mid,spam,42,bankruptcy,公司破產,2001 Q2,0.18um,878.74,-125.91,,2000,,
+base,smic,mid,spam,43,bankruptcy,公司破產,2001 Q1,0.18um,927.26,-123.71,,2000,,
+base,smic,mid,spam,44,bankruptcy,公司破產,2001 Q2,0.18um,746.21,-62.62,,2000,,
+base,smic,mid,spam,45,bankruptcy,公司破產,2001 Q2,0.18um,867.81,-129.7,,2000,,
+base,smic,mid,spam,46,bankruptcy,公司破產,2001 Q4,0.18um,574.92,-174.01,,2000,,
+base,smic,mid,spam,47,bankruptcy,公司破產,2001 Q2,0.18um,804.02,-120.6,,2000,,
+base,smic,mid,spam,48,bankruptcy,公司破產,2001 Q1,0.18um,721.82,-119.39,,2000,,
+base,smic,mid,spam,49,bankruptcy,公司破產,2001 Q3,0.18um,580.17,-130.6,,2000,,
+base,smic,mid,spam,50,bankruptcy,公司破產,2001 Q2,0.18um,865.78,-144.48,,2000,,
+base,smic,mid,spam,51,bankruptcy,公司破產,2001 Q4,0.18um,601.11,-104.89,,2000,,
+base,smic,mid,spam,52,bankruptcy,公司破產,2001 Q2,0.18um,930.98,-77.56,,2000,,
+base,smic,mid,spam,53,bankruptcy,公司破產,2001 Q4,0.18um,569.14,-163.15,,2000,,
+base,smic,mid,spam,54,bankruptcy,公司破產,2001 Q1,0.18um,765.88,-98.18,,2000,,
+base,smic,mid,spam,55,bankruptcy,公司破產,2001 Q1,0.18um,837.07,-125.61,,2000,,
+base,smic,mid,spam,56,bankruptcy,公司破產,2000 Q4,0.18um,889.54,-116.92,,2000,,
+base,smic,mid,spam,57,bankruptcy,公司破產,2001 Q2,0.18um,890.8,-125.85,,2000,,
+base,smic,mid,spam,58,bankruptcy,公司破產,2001 Q4,0.18um,584.0,-110.45,,2000,,
+base,smic,mid,spam,59,bankruptcy,公司破產,2001 Q4,0.18um,591.71,-136.11,,2000,,
+base,smic,mid,spam,60,bankruptcy,公司破產,2001 Q1,0.18um,834.15,-130.77,,2000,,
+base,smic,mid,spam,61,bankruptcy,公司破產,2001 Q2,0.18um,854.83,-149.12,,2000,,
+base,smic,mid,spam,62,bankruptcy,公司破產,2002 Q1,0.18um,471.47,-64.91,,2000,,
+base,smic,mid,spam,63,bankruptcy,公司破產,2001 Q3,0.18um,512.1,-108.43,,2000,,
+base,smic,mid,spam,64,bankruptcy,公司破產,2001 Q3,0.18um,659.1,-119.23,,2000,,
+base,smic,mid,spam,65,bankruptcy,公司破產,2000 Q4,0.18um,690.05,-108.58,,2000,,
+base,smic,mid,spam,66,bankruptcy,公司破產,2001 Q3,0.18um,606.17,-160.93,,2000,,
+base,smic,mid,spam,67,bankruptcy,公司破產,2001 Q2,0.18um,710.76,-93.37,,2000,,
+base,smic,mid,spam,68,bankruptcy,公司破產,2001 Q3,0.18um,472.17,-168.53,,2000,,
+base,smic,mid,spam,69,bankruptcy,公司破產,2000 Q4,0.18um,905.49,-98.04,,2000,,
+base,smic,mid,spam,70,bankruptcy,公司破產,2001 Q2,0.18um,683.31,-110.99,,2000,,
+base,smic,mid,spam,71,bankruptcy,公司破產,2001 Q3,0.18um,655.4,-96.54,,2000,,
+base,smic,mid,spam,72,bankruptcy,公司破產,2001 Q3,0.18um,628.58,-151.55,,2000,,
+base,smic,mid,spam,73,bankruptcy,公司破產,2001 Q2,0.18um,921.34,-92.14,,2000,,
+base,smic,mid,spam,74,bankruptcy,公司破產,2001 Q2,0.18um,697.3,-99.97,,2000,,
+base,smic,mid,spam,75,bankruptcy,公司破產,2000 Q4,0.18um,910.43,-91.42,,2000,,
+base,smic,mid,spam,76,bankruptcy,公司破產,2000 Q4,0.18um,910.55,-92.59,,2000,,
+base,smic,mid,spam,77,bankruptcy,公司破產,2001 Q3,0.18um,741.41,-207.46,,2000,,
+base,smic,mid,spam,78,bankruptcy,公司破產,2001 Q3,0.18um,429.79,-238.57,,2000,,
+base,smic,mid,spam,79,bankruptcy,公司破產,2000 Q4,0.18um,910.38,-94.5,,2000,,
+base,smic,mid,spam,80,bankruptcy,公司破產,2001 Q1,0.18um,814.44,-143.46,,2000,,
+base,smic,mid,spam,81,bankruptcy,公司破產,2001 Q1,0.18um,923.64,-131.3,,2000,,
+base,smic,mid,spam,82,bankruptcy,公司破產,2001 Q4,0.18um,491.93,-99.72,,2000,,
+base,smic,mid,spam,83,bankruptcy,公司破產,2001 Q1,0.18um,930.45,-122.11,,2000,,
+base,smic,mid,spam,84,bankruptcy,公司破產,2001 Q2,0.18um,878.43,-133.1,,2000,,
+base,smic,mid,spam,85,bankruptcy,公司破產,2001 Q1,0.18um,942.72,-114.06,,2000,,
+base,smic,mid,spam,86,bankruptcy,公司破產,2001 Q3,0.18um,569.17,-197.73,,2000,,
+base,smic,mid,spam,87,bankruptcy,公司破產,2001 Q3,0.18um,483.28,-152.56,,2000,,
+base,smic,mid,spam,88,bankruptcy,公司破產,2000 Q4,0.18um,950.44,-51.65,,2000,,
+base,smic,mid,spam,89,bankruptcy,公司破產,2001 Q1,0.18um,949.86,-103.96,,2000,,
+base,smic,mid,spam,90,bankruptcy,公司破產,2001 Q2,0.18um,660.08,-89.45,,2000,,
+base,smic,mid,spam,91,bankruptcy,公司破產,2001 Q2,0.18um,947.88,-80.2,,2000,,
+base,smic,mid,spam,92,bankruptcy,公司破產,2001 Q2,0.18um,508.93,-191.11,,2000,,
+base,smic,mid,spam,93,bankruptcy,公司破產,2001 Q2,0.18um,875.75,-134.08,,2000,,
+base,smic,mid,spam,94,bankruptcy,公司破產,2000 Q4,0.18um,926.01,-75.29,,2000,,
+base,smic,mid,spam,95,bankruptcy,公司破產,2001 Q1,0.18um,929.15,-132.78,,2000,,
+base,smic,mid,spam,96,bankruptcy,公司破產,2001 Q1,0.18um,772.9,-75.46,,2000,,
+base,smic,mid,spam,97,bankruptcy,公司破產,2001 Q4,0.18um,642.84,-89.8,,2000,,
+base,smic,mid,spam,98,bankruptcy,公司破產,2001 Q2,0.18um,897.33,-132.54,,2000,,
+base,smic,mid,spam,99,bankruptcy,公司破產,2001 Q3,0.18um,632.01,-152.17,,2000,,
+base,smic,mid,spam,100,bankruptcy,公司破產,2001 Q3,0.18um,670.46,-98.38,,2000,,
+base,smic,mid,spam,101,bankruptcy,公司破產,2000 Q4,0.18um,903.53,-100.46,,2000,,
+base,smic,mid,spam,102,bankruptcy,公司破產,2001 Q3,0.18um,735.61,-204.38,,2000,,
+base,smic,mid,spam,103,bankruptcy,公司破產,2001 Q3,0.18um,779.73,-166.56,,2000,,
+base,smic,mid,spam,104,bankruptcy,公司破產,2001 Q1,0.18um,747.06,-114.97,,2000,,
+base,smic,mid,spam,105,bankruptcy,公司破產,2001 Q3,0.18um,613.73,-185.17,,2000,,
+base,smic,mid,spam,106,bankruptcy,公司破產,2001 Q2,0.18um,884.46,-124.58,,2000,,
+base,smic,mid,spam,107,bankruptcy,公司破產,2001 Q1,0.18um,719.29,-67.78,,2000,,
+base,smic,mid,spam,108,bankruptcy,公司破產,2001 Q4,0.18um,766.15,-118.71,,2000,,
+base,smic,mid,spam,109,bankruptcy,公司破產,2001 Q2,0.18um,690.03,-148.14,,2000,,
+base,smic,mid,spam,110,bankruptcy,公司破產,2001 Q2,0.18um,597.4,-162.53,,2000,,
+base,smic,mid,spam,111,bankruptcy,公司破產,2002 Q2,0.18um,391.46,-152.82,,2000,,
+base,smic,mid,spam,112,bankruptcy,公司破產,2000 Q4,0.18um,909.65,-95.55,,2000,,
+base,smic,mid,spam,113,bankruptcy,公司破產,2001 Q4,0.18um,421.77,-189.92,,2000,,
+base,smic,mid,spam,114,bankruptcy,公司破產,2001 Q1,0.18um,763.0,-99.14,,2000,,
+base,smic,mid,spam,115,bankruptcy,公司破產,2001 Q1,0.18um,946.19,-104.04,,2000,,
+base,smic,mid,spam,116,bankruptcy,公司破產,2001 Q3,0.18um,575.31,-189.42,,2000,,
+base,smic,mid,spam,117,bankruptcy,公司破產,2001 Q1,0.18um,932.86,-121.91,,2000,,
+base,smic,mid,spam,118,bankruptcy,公司破產,2001 Q2,0.18um,833.85,-178.52,,2000,,
+base,smic,mid,spam,119,bankruptcy,公司破產,2001 Q2,0.18um,878.68,-136.52,,2000,,
+base,smic,mid,spam,120,bankruptcy,公司破產,2001 Q2,0.18um,756.85,-57.79,,2000,,
+base,smic,mid,spam,121,bankruptcy,公司破產,2001 Q1,0.18um,918.68,-133.13,,2000,,
+base,smic,mid,spam,122,bankruptcy,公司破產,2001 Q2,0.18um,961.67,-43.67,,2000,,
+base,smic,mid,spam,123,bankruptcy,公司破產,2001 Q3,0.18um,792.55,-149.73,,2000,,
+base,smic,mid,spam,124,bankruptcy,公司破產,2001 Q2,0.18um,668.22,-173.81,,2000,,
+base,smic,mid,spam,125,bankruptcy,公司破產,2000 Q4,0.18um,902.17,-98.06,,2000,,
+base,smic,mid,spam,126,bankruptcy,公司破產,2001 Q2,0.18um,933.83,-101.57,,2000,,
+base,smic,mid,spam,127,bankruptcy,公司破產,2001 Q3,0.18um,565.46,-164.02,,2000,,
+base,smic,mid,spam,128,bankruptcy,公司破產,2001 Q2,0.18um,937.82,-102.29,,2000,,
+base,smic,mid,spam,129,bankruptcy,公司破產,2001 Q2,0.18um,701.54,-94.91,,2000,,
+base,smic,mid,spam,130,bankruptcy,公司破產,2001 Q4,0.18um,555.82,-181.84,,2000,,
+base,smic,mid,spam,131,bankruptcy,公司破產,2001 Q2,0.18um,646.7,-176.99,,2000,,
+base,smic,mid,spam,132,bankruptcy,公司破產,2001 Q2,0.18um,863.8,-145.04,,2000,,
+base,smic,mid,spam,133,bankruptcy,公司破產,2000 Q4,0.18um,722.08,-51.4,,2000,,
+base,smic,mid,spam,134,bankruptcy,公司破產,2001 Q2,0.18um,665.23,-134.91,,2000,,
+base,smic,mid,spam,135,bankruptcy,公司破產,2001 Q2,0.18um,674.25,-138.77,,2000,,
+base,smic,mid,spam,136,bankruptcy,公司破產,2000 Q4,0.18um,902.13,-104.91,,2000,,
+base,smic,mid,spam,137,bankruptcy,公司破產,2000 Q3,0.18um,715.56,-86.25,,2000,,
+base,smic,mid,spam,138,bankruptcy,公司破產,2001 Q1,0.18um,932.77,-122.22,,2000,,
+base,smic,mid,spam,139,bankruptcy,公司破產,2001 Q3,0.18um,442.38,-137.37,,2000,,
+base,smic,mid,spam,140,bankruptcy,公司破產,2001 Q4,0.18um,587.67,-141.72,,2000,,
+base,smic,mid,spam,141,bankruptcy,公司破產,2001 Q3,0.18um,759.17,-178.6,,2000,,
+base,smic,mid,spam,142,bankruptcy,公司破產,2001 Q1,0.18um,938.17,-109.0,,2000,,
+base,smic,mid,spam,143,bankruptcy,公司破產,2000 Q4,0.18um,911.53,-86.2,,2000,,
+base,smic,mid,spam,144,bankruptcy,公司破產,2000 Q4,0.18um,827.79,-84.26,,2000,,
+base,smic,mid,spam,145,bankruptcy,公司破產,2001 Q1,0.18um,749.85,-115.47,,2000,,
+base,smic,mid,spam,146,bankruptcy,公司破產,2001 Q3,0.18um,610.84,-116.2,,2000,,
+base,smic,mid,spam,147,bankruptcy,公司破產,2001 Q3,0.18um,576.95,-199.32,,2000,,
+base,smic,mid,spam,148,bankruptcy,公司破產,2001 Q2,0.18um,716.14,-124.55,,2000,,
+base,smic,mid,spam,149,bankruptcy,公司破產,2001 Q2,0.18um,899.83,-131.1,,2000,,
+base,smic,mid,spam,150,bankruptcy,公司破產,2000 Q4,0.18um,749.22,-53.48,,2000,,
+base,smic,mid,spam,151,bankruptcy,公司破產,2000 Q4,0.18um,708.63,-78.49,,2000,,
+base,smic,mid,spam,152,bankruptcy,公司破產,2001 Q3,0.18um,692.98,-71.43,,2000,,
+base,smic,mid,spam,153,bankruptcy,公司破產,2001 Q2,0.18um,575.65,-95.06,,2000,,
+base,smic,mid,spam,154,bankruptcy,公司破產,2001 Q4,0.18um,528.79,-233.48,,2000,,
+base,smic,mid,spam,155,bankruptcy,公司破產,2001 Q3,0.18um,633.43,-142.6,,2000,,
+base,smic,mid,spam,156,bankruptcy,公司破產,2000 Q4,0.18um,883.33,-124.05,,2000,,
+base,smic,mid,spam,157,bankruptcy,公司破產,2001 Q3,0.18um,838.58,-108.73,,2000,,
+base,smic,mid,spam,158,bankruptcy,公司破產,2001 Q1,0.18um,757.36,-90.92,,2000,,
+base,smic,mid,spam,159,bankruptcy,公司破產,2001 Q2,0.18um,850.33,-148.83,,2000,,
+base,smic,mid,spam,160,bankruptcy,公司破產,2001 Q1,0.18um,752.69,-102.16,,2000,,
+base,smic,mid,spam,161,bankruptcy,公司破產,2001 Q4,0.18um,481.69,-100.4,,2000,,
+base,smic,mid,spam,162,bankruptcy,公司破產,2001 Q3,0.18um,457.48,-139.81,,2000,,
+base,smic,mid,spam,163,bankruptcy,公司破產,2000 Q4,0.18um,671.41,-138.44,,2000,,
+base,smic,mid,spam,164,bankruptcy,公司破產,2001 Q2,0.18um,874.15,-131.86,,2000,,
+base,smic,mid,spam,165,bankruptcy,公司破產,2001 Q2,0.18um,743.7,-75.28,,2000,,
+base,smic,mid,spam,166,bankruptcy,公司破產,2001 Q2,0.18um,863.59,-167.45,,2000,,
+base,smic,mid,spam,167,bankruptcy,公司破產,2001 Q3,0.18um,690.91,-81.48,,2000,,
+base,smic,mid,spam,168,bankruptcy,公司破產,2001 Q2,0.18um,913.81,-103.45,,2000,,
+base,smic,mid,spam,169,bankruptcy,公司破產,2001 Q2,0.18um,712.15,-132.94,,2000,,
+base,smic,mid,spam,170,bankruptcy,公司破產,2001 Q4,0.18um,575.89,-152.35,,2000,,
+base,smic,mid,spam,171,bankruptcy,公司破產,2001 Q2,0.18um,873.76,-140.68,,2000,,
+base,smic,mid,spam,172,bankruptcy,公司破產,2000 Q4,0.18um,754.54,-46.66,,2000,,
+base,smic,mid,spam,173,bankruptcy,公司破產,2001 Q3,0.18um,617.33,-141.71,,2000,,
+base,smic,mid,spam,174,bankruptcy,公司破產,2001 Q1,0.18um,744.43,-89.64,,2000,,
+base,smic,mid,spam,175,bankruptcy,公司破產,2001 Q2,0.18um,556.84,-115.62,,2000,,
+base,smic,mid,spam,176,bankruptcy,公司破產,2001 Q2,0.18um,545.95,-125.03,,2000,,
+base,smic,mid,spam,177,bankruptcy,公司破產,2001 Q3,0.18um,634.13,-121.88,,2000,,
+base,smic,mid,spam,178,bankruptcy,公司破產,2001 Q4,0.18um,517.72,-221.55,,2000,,
+base,smic,mid,spam,179,bankruptcy,公司破產,2001 Q3,0.18um,635.0,-75.12,,2000,,
+base,smic,mid,spam,180,bankruptcy,公司破產,2001 Q2,0.18um,536.55,-138.65,,2000,,
+base,smic,mid,spam,181,bankruptcy,公司破產,2001 Q2,0.18um,884.62,-118.88,,2000,,
+base,smic,mid,spam,182,bankruptcy,公司破產,2001 Q2,0.18um,632.09,-189.52,,2000,,
+base,smic,mid,spam,183,bankruptcy,公司破產,2001 Q4,0.18um,411.88,-224.73,,2000,,
+base,smic,mid,spam,184,bankruptcy,公司破產,2001 Q3,0.18um,770.89,-164.79,,2000,,
+base,smic,mid,spam,185,bankruptcy,公司破產,2001 Q2,0.18um,898.92,-107.08,,2000,,
+base,smic,mid,spam,186,bankruptcy,公司破產,2001 Q1,0.18um,834.12,-143.43,,2000,,
+base,smic,mid,spam,187,bankruptcy,公司破產,2001 Q3,0.18um,632.66,-158.05,,2000,,
+base,smic,mid,spam,188,bankruptcy,公司破產,2001 Q3,0.18um,833.61,-103.58,,2000,,
+base,smic,mid,spam,189,bankruptcy,公司破產,2001 Q1,0.18um,946.57,-108.89,,2000,,
+base,smic,mid,spam,190,bankruptcy,公司破產,2001 Q2,0.18um,902.75,-111.16,,2000,,
+base,smic,mid,spam,191,bankruptcy,公司破產,2001 Q1,0.18um,832.49,-130.02,,2000,,
+base,smic,mid,spam,192,bankruptcy,公司破產,2001 Q3,0.18um,593.15,-171.74,,2000,,
+base,smic,mid,spam,193,bankruptcy,公司破產,2001 Q3,0.18um,607.99,-98.03,,2000,,
+base,smic,mid,spam,194,bankruptcy,公司破產,2001 Q2,0.18um,714.71,-104.55,,2000,,
+base,smic,mid,spam,195,bankruptcy,公司破產,2000 Q4,0.18um,886.2,-116.59,,2000,,
+base,smic,mid,spam,196,bankruptcy,公司破產,2001 Q3,0.18um,621.12,-137.45,,2000,,
+base,smic,mid,spam,197,bankruptcy,公司破產,2001 Q1,0.18um,934.6,-121.71,,2000,,
+base,smic,mid,spam,198,bankruptcy,公司破產,2000 Q4,0.18um,917.63,-85.72,,2000,,
+base,smic,mid,spam,199,bankruptcy,公司破產,2001 Q2,0.18um,638.23,-175.77,,2000,,
+base,smic,mid,spam,200,bankruptcy,公司破產,2001 Q2,0.18um,704.31,-119.33,,2000,,
+base,smic,big,competent,1,bankruptcy,公司破產,2024 Q2,10nm,873.5,-793.33,2000,2000,2014,
+base,smic,big,competent,2,bankruptcy,公司破產,2018 Q4,28nm,872.66,-654.94,2000,2000,2017,
+base,smic,big,competent,3,bankruptcy,公司破產,2018 Q3,40nm,289.7,-500.05,2000,2000,,
+base,smic,big,competent,4,bankruptcy,公司破產,2014 Q4,40nm,1095.31,-162.33,2000,2000,,
+base,smic,big,competent,5,term,任期結束。最終市值 13854 億,2030 Q4,7nm,13853.5,9849.75,2000,2000,2014,2021
+base,smic,big,competent,6,bankruptcy,破產清算：帳面淨值連續 4 季為負（最終淨值 -380.8 億）。,2020 Q3,28nm,0.0,40.16,2000,2000,2016,
+base,smic,big,competent,7,bankruptcy,公司破產,2018 Q2,40nm,70.29,-306.15,2000,2000,,
+base,smic,big,competent,8,term,任期結束。最終市值 8439 億,2030 Q4,7nm,8439.06,7929.06,2000,2000,2014,2023
+base,smic,big,competent,9,bankruptcy,公司破產,2023 Q2,16nm,1757.07,-250.47,2000,2000,2016,
+base,smic,big,competent,10,bankruptcy,公司破產,2026 Q3,10nm,1347.32,-697.61,2000,2000,2014,
+base,smic,big,competent,11,term,任期結束。最終市值 16593 億,2030 Q4,7nm,16593.47,8387.64,2000,2000,2014,2022
+base,smic,big,competent,12,bankruptcy,公司破產,2015 Q4,40nm,1042.78,-292.16,2000,2000,,
+base,smic,big,competent,13,term,任期結束。最終市值 41271 億,2030 Q4,7nm,41270.97,11071.38,2000,2000,2014,2025
+base,smic,big,competent,14,term,任期結束。最終市值 13875 億,2030 Q4,7nm,13875.0,13747.5,2000,2000,2014,2021
+base,smic,big,competent,15,bankruptcy,公司破產,2018 Q2,40nm,19.58,-156.32,2000,2000,,
+base,smic,big,competent,16,bankruptcy,破產清算：帳面淨值連續 4 季為負（最終淨值 -248.0 億）。,2020 Q4,28nm,0.0,137.36,2000,2000,2016,
+base,smic,big,competent,17,term,任期結束。最終市值 57189 億,2030 Q4,7nm,57189.27,6985.46,2000,2000,2014,2026
+base,smic,big,competent,18,term,任期結束。最終市值 13361 億,2030 Q4,7nm,13360.73,2218.19,2000,2000,2015,2027
+base,smic,big,competent,19,term,任期結束。最終市值 1297 億,2030 Q4,7nm,1296.62,0.0,2000,2000,2013,2024
+base,smic,big,competent,20,bankruptcy,公司破產,2019 Q4,28nm,911.51,-146.88,2000,2000,2017,
+base,smic,big,competent,21,term,任期結束。最終市值 40442 億,2030 Q4,7nm,40441.56,20680.92,2000,2000,2013,2021
+base,smic,big,competent,22,bankruptcy,公司破產,2024 Q3,10nm,1560.27,-938.57,2000,2000,2014,
+base,smic,big,competent,23,bankruptcy,公司破產,2018 Q4,40nm,862.17,-95.34,2000,2000,,
+base,smic,big,competent,24,bankruptcy,公司破產,2018 Q3,40nm,590.83,-454.02,2000,2000,,
+base,smic,big,competent,25,bankruptcy,公司破產,2018 Q2,28nm,1409.5,-364.17,2000,2000,2017,
+base,smic,big,competent,26,bankruptcy,公司破產,2023 Q1,16nm,1532.23,-550.77,2000,2000,2016,
+base,smic,big,competent,27,bankruptcy,公司破產,2025 Q4,10nm,1915.2,-500.24,2000,2000,2014,
+base,smic,big,competent,28,term,任期結束。最終市值 14025 億,2030 Q4,7nm,14024.86,13387.36,2000,2000,2013,2020
+base,smic,big,competent,29,bankruptcy,公司破產,2017 Q1,28nm,979.19,-324.31,2000,2000,2016,
+base,smic,big,competent,30,bankruptcy,公司破產,2015 Q1,40nm,359.08,-218.74,2000,2000,,
+base,smic,big,competent,31,bankruptcy,公司破產,2022 Q4,16nm,1111.8,-969.11,2000,2000,2015,
+base,smic,big,competent,32,bankruptcy,公司破產,2022 Q2,16nm,1560.05,-561.65,2000,2000,2016,
+base,smic,big,competent,33,term,任期結束。最終市值 4818 億,2030 Q4,7nm,4818.38,4308.38,2000,2000,2014,2021
+base,smic,big,competent,34,bankruptcy,公司破產,2026 Q2,16nm,177.85,-390.2,2000,2000,2016,
+base,smic,big,competent,35,term,任期結束。最終市值 615 億,2030 Q4,10nm,614.72,0.0,2000,2000,2014,
+base,smic,big,competent,36,bankruptcy,公司破產,2024 Q1,28nm,0.0,-514.71,2000,2000,2015,
+base,smic,big,competent,37,term,任期結束。最終市值 8889 億,2030 Q4,7nm,8889.16,7869.16,2000,2000,2014,2023
+base,smic,big,competent,38,bankruptcy,公司破產,2022 Q3,16nm,1802.35,-485.59,2000,2000,2016,
+base,smic,big,competent,39,bankruptcy,公司破產,2019 Q1,28nm,950.98,-590.99,2000,2000,2017,
+base,smic,big,competent,40,bankruptcy,公司破產,2024 Q2,10nm,1022.75,-525.09,2000,2000,2014,
+base,smic,big,competent,41,bankruptcy,公司破產,2018 Q4,28nm,1080.79,-167.21,2000,2000,2018,
+base,smic,big,competent,42,bankruptcy,公司破產,2018 Q4,28nm,1075.04,-464.28,2000,2000,2018,
+base,smic,big,competent,43,bankruptcy,公司破產,2022 Q4,16nm,1647.8,-816.4,2000,2000,2015,
+base,smic,big,competent,44,bankruptcy,公司破產,2023 Q1,16nm,1228.42,-285.68,2000,2000,2015,
+base,smic,big,competent,45,term,任期結束。最終市值 42238 億,2030 Q4,7nm,42237.52,22545.99,2000,2000,2013,2021
+base,smic,big,competent,46,term,任期結束。最終市值 14786 億,2030 Q4,7nm,14786.28,10860.45,2000,2000,2013,2021
+base,smic,big,competent,47,bankruptcy,公司破產,2023 Q4,10nm,2644.33,-531.3,2000,2000,2016,
+base,smic,big,competent,48,bankruptcy,公司破產,2021 Q1,16nm,939.51,-497.16,2000,2000,2015,
+base,smic,big,competent,49,bankruptcy,公司破產,2017 Q1,40nm,0.0,-243.36,2000,2000,,
+base,smic,big,competent,50,bankruptcy,公司破產,2025 Q3,16nm,861.33,-374.29,2000,2000,2013,
+base,smic,big,competent,51,bankruptcy,公司破產,2019 Q2,40nm,0.0,-278.54,2000,2000,,
+base,smic,big,competent,52,bankruptcy,公司破產,2015 Q4,40nm,1033.41,-267.74,2000,2000,,
+base,smic,big,competent,53,term,任期結束。最終市值 30404 億,2030 Q4,7nm,30403.86,13731.43,2000,2000,2014,2023
+base,smic,big,competent,54,bankruptcy,破產清算：帳面淨值連續 4 季為負（最終淨值 -563.9 億）。,2027 Q2,7nm,0.0,2.48,2000,2000,2015,2027
+base,smic,big,competent,55,bankruptcy,公司破產,2022 Q2,16nm,741.43,-697.28,2000,2000,2014,
+base,smic,big,competent,56,bankruptcy,公司破產,2018 Q4,40nm,0.0,-259.97,2000,2000,,
+base,smic,big,competent,57,delisting,股票下市：股價 0.00 元或市值 0.0 億連續 4 季低於門檻。,2022 Q4,16nm,0.0,0.0,2000,2000,2016,
+base,smic,big,competent,58,term,任期結束。最終市值 36980 億,2030 Q4,7nm,36979.77,12947.26,2000,2000,2013,2024
+base,smic,big,competent,59,term,任期結束。最終市值 72929 億,2030 Q4,7nm,72928.51,22981.44,2000,2000,2012,2023
+base,smic,big,competent,60,bankruptcy,公司破產,2025 Q3,7nm,1806.82,-1056.86,2000,2000,2014,2024
+base,smic,big,competent,61,bankruptcy,公司破產,2020 Q4,16nm,1105.01,-453.06,2000,2000,2014,
+base,smic,big,competent,62,term,任期結束。最終市值 21694 億,2030 Q4,7nm,21694.23,6917.91,2000,2000,2013,2024
+base,smic,big,competent,63,term,任期結束。最終市值 5680 億,2030 Q4,7nm,5680.28,4915.28,2000,2000,2014,2022
+base,smic,big,competent,64,bankruptcy,公司破產,2023 Q3,16nm,837.71,-230.27,2000,2000,2016,
+base,smic,big,competent,65,bankruptcy,公司破產,2021 Q4,28nm,531.61,-646.46,2000,2000,2016,
+base,smic,big,competent,66,bankruptcy,公司破產,2026 Q2,10nm,1082.45,-937.99,2000,2000,2015,
+base,smic,big,competent,67,term,任期結束。最終市值 57346 億,2030 Q4,7nm,57346.15,8112.18,2000,2000,2014,2025
+base,smic,big,competent,68,bankruptcy,公司破產,2021 Q1,28nm,166.72,-406.69,2000,2000,2014,
+base,smic,big,competent,69,bankruptcy,公司破產,2018 Q3,40nm,236.47,-229.46,2000,2000,,
+base,smic,big,competent,70,term,任期結束。最終市值 22965 億,2030 Q4,7nm,22964.85,22199.85,2000,2000,2013,2019
+base,smic,big,competent,71,bankruptcy,公司破產,2022 Q2,16nm,711.94,-729.67,2000,2000,2015,
+base,smic,big,competent,72,bankruptcy,公司破產,2019 Q3,16nm,1966.92,-738.96,2000,2000,2014,
+base,smic,big,competent,73,bankruptcy,公司破產,2022 Q2,16nm,1351.48,-142.41,2000,2000,2014,
+base,smic,big,competent,74,term,任期結束。最終市值 14143 億,2030 Q4,7nm,14143.47,13378.47,2000,2000,2014,2022
+base,smic,big,competent,75,term,任期結束。最終市值 65329 億,2030 Q4,7nm,65329.22,18387.3,2000,2000,2013,2023
+base,smic,big,competent,76,bankruptcy,公司破產,2019 Q4,40nm,262.87,-323.84,2000,2000,,
+base,smic,big,competent,77,term,任期結束。最終市值 48880 億,2030 Q4,7nm,48879.76,17220.17,2000,2000,2013,2022
+base,smic,big,competent,78,bankruptcy,公司破產,2017 Q2,28nm,703.59,-235.39,2000,2000,2015,
+base,smic,big,competent,79,bankruptcy,公司破產,2017 Q3,40nm,278.0,-283.44,2000,2000,,
+base,smic,big,competent,80,term,任期結束。最終市值 35546 億,2030 Q4,7nm,35545.59,13733.79,2000,2000,2014,2023
+base,smic,big,competent,81,bankruptcy,公司破產,2024 Q1,28nm,141.68,-150.46,2000,2000,2015,
+base,smic,big,competent,82,term,任期結束。最終市值 9322 億,2030 Q4,7nm,9322.0,1828.36,2000,2000,2013,2024
+base,smic,big,competent,83,bankruptcy,公司破產,2019 Q3,28nm,1643.22,-238.2,2000,2000,2016,
+base,smic,big,competent,84,delisting,股票下市：股價 0.00 元或市值 0.0 億連續 4 季低於門檻。,2021 Q1,28nm,0.0,146.08,2000,2000,2014,
+base,smic,big,competent,85,bankruptcy,公司破產,2018 Q2,40nm,566.08,-157.08,2000,2000,,
+base,smic,big,competent,86,bankruptcy,公司破產,2025 Q2,10nm,1449.19,-619.05,2000,2000,2013,
+base,smic,big,competent,87,bankruptcy,公司破產,2015 Q1,65nm,0.0,-134.3,2000,2000,,
+base,smic,big,competent,88,bankruptcy,公司破產,2015 Q3,65nm,0.0,-148.8,2000,2000,,
+base,smic,big,competent,89,bankruptcy,公司破產,2026 Q4,10nm,1616.75,-264.41,2000,2000,2014,
+base,smic,big,competent,90,term,任期結束。最終市值 52088 億,2030 Q4,7nm,52087.87,18033.27,2000,2000,2012,2024
+base,smic,big,competent,91,term,任期結束。最終市值 68293 億,2030 Q4,7nm,68292.75,31113.01,2000,2000,2012,2021
+base,smic,big,competent,92,bankruptcy,公司破產,2022 Q3,28nm,550.43,-161.6,2000,2000,2017,
+base,smic,big,competent,93,bankruptcy,公司破產,2022 Q3,16nm,1037.99,-882.36,2000,2000,2015,
+base,smic,big,competent,94,bankruptcy,公司破產,2022 Q4,28nm,0.0,-1361.28,2000,2000,2015,
+base,smic,big,competent,95,bankruptcy,公司破產,2016 Q2,40nm,1368.58,-251.36,2000,2000,,
+base,smic,big,competent,96,bankruptcy,公司破產,2018 Q1,40nm,369.04,-579.7,2000,2000,,
+base,smic,big,competent,97,bankruptcy,公司破產,2021 Q2,28nm,1225.1,-279.12,2000,2000,2015,
+base,smic,big,competent,98,bankruptcy,公司破產,2020 Q2,16nm,2157.0,-187.48,2000,2000,2014,
+base,smic,big,competent,99,bankruptcy,公司破產,2025 Q1,10nm,1338.99,-731.54,2000,2000,2014,
+base,smic,big,competent,100,bankruptcy,公司破產,2018 Q1,40nm,132.49,-390.56,2000,2000,,
+base,smic,big,competent,101,bankruptcy,公司破產,2023 Q4,16nm,1841.18,-440.5,2000,2000,2015,
+base,smic,big,competent,102,bankruptcy,公司破產,2023 Q2,16nm,729.73,-697.13,2000,2000,2015,
+base,smic,big,competent,103,bankruptcy,公司破產,2021 Q2,40nm,0.0,-176.05,2000,2000,,
+base,smic,big,competent,104,bankruptcy,公司破產,2021 Q3,28nm,0.0,-232.26,2000,2000,2014,
+base,smic,big,competent,105,bankruptcy,公司破產,2017 Q3,40nm,238.52,-374.11,2000,2000,,
+base,smic,big,competent,106,term,任期結束。最終市值 57889 億,2030 Q4,7nm,57889.03,21740.96,2000,2000,2014,2022
+base,smic,big,competent,107,bankruptcy,公司破產,2020 Q1,28nm,543.38,-569.1,2000,2000,2014,
+base,smic,big,competent,108,bankruptcy,公司破產,2029 Q3,7nm,1565.98,-1332.69,2000,2000,2014,2027
+base,smic,big,competent,109,bankruptcy,公司破產,2016 Q3,28nm,1070.32,-129.85,2000,2000,2016,
+base,smic,big,competent,110,bankruptcy,公司破產,2020 Q3,28nm,907.8,-265.37,2000,2000,2017,
+base,smic,big,competent,111,term,任期結束。最終市值 48215 億,2030 Q4,7nm,48214.52,32319.08,2000,2000,2013,2019
+base,smic,big,competent,112,term,任期結束。最終市值 41063 億,2030 Q4,7nm,41063.08,31015.34,2000,2000,2013,2020
+base,smic,big,competent,113,bankruptcy,公司破產,2021 Q2,16nm,1437.84,-247.9,2000,2000,2015,
+base,smic,big,competent,114,term,任期結束。最終市值 65133 億,2030 Q4,7nm,65132.52,18050.19,2000,2000,2014,2023
+base,smic,big,competent,115,bankruptcy,公司破產,2018 Q2,28nm,1257.49,-198.93,2000,2000,2017,
+base,smic,big,competent,116,bankruptcy,公司破產,2024 Q2,28nm,0.0,-299.35,2000,2000,2016,
+base,smic,big,competent,117,bankruptcy,公司破產,2018 Q4,28nm,998.23,-423.16,2000,2000,2017,
+base,smic,big,competent,118,bankruptcy,公司破產,2018 Q1,28nm,1052.33,-447.89,2000,2000,2017,
+base,smic,big,competent,119,bankruptcy,公司破產,2021 Q4,16nm,2092.66,-164.88,2000,2000,2016,
+base,smic,big,competent,120,bankruptcy,公司破產,2021 Q1,16nm,1478.58,-610.18,2000,2000,2014,
+base,smic,big,competent,121,term,任期結束。最終市值 7739 億,2030 Q4,7nm,7738.53,3812.64,2000,2000,2014,2024
+base,smic,big,competent,122,bankruptcy,公司破產,2013 Q4,40nm,1066.56,-242.29,2000,2000,,
+base,smic,big,competent,123,term,任期結束。最終市值 35758 億,2030 Q4,7nm,35757.77,24618.72,2000,2000,2013,2021
+base,smic,big,competent,124,bankruptcy,公司破產,2015 Q4,40nm,1050.06,-121.77,2000,2000,,
+base,smic,big,competent,125,bankruptcy,公司破產,2018 Q4,40nm,0.0,-184.92,2000,2000,,
+base,smic,big,competent,126,bankruptcy,公司破產,2018 Q4,28nm,882.06,-331.97,2000,2000,2017,
+base,smic,big,competent,127,bankruptcy,破產清算：帳面淨值連續 4 季為負（最終淨值 -978.0 億）。,2022 Q2,16nm,0.0,-38.14,2000,2000,2015,
+base,smic,big,competent,128,bankruptcy,公司破產,2027 Q4,7nm,0.0,-86.66,2000,2000,2015,2026
+base,smic,big,competent,129,term,任期結束。最終市值 22345 億,2030 Q4,7nm,22344.58,8952.82,2000,2000,2014,2022
+base,smic,big,competent,130,term,任期結束。最終市值 76407 億,2030 Q4,7nm,76407.44,24495.89,2000,2000,2014,2023
+base,smic,big,competent,131,term,任期結束。最終市值 79386 億,2030 Q4,7nm,79385.61,23515.78,2000,2000,2014,2022
+base,smic,big,competent,132,term,任期結束。最終市值 63773 億,2030 Q4,7nm,63773.5,7405.24,2000,2000,2015,2026
+base,smic,big,competent,133,bankruptcy,公司破產,2018 Q4,40nm,441.48,-315.34,2000,2000,,
+base,smic,big,competent,134,term,任期結束。最終市值 41996 億,2030 Q4,7nm,41996.26,23589.44,2000,2000,2013,2021
+base,smic,big,competent,135,term,任期結束。最終市值 53532 億,2030 Q4,7nm,53532.2,31647.96,2000,2000,2013,2020
+base,smic,big,competent,136,bankruptcy,公司破產,2022 Q2,16nm,549.83,-918.95,2000,2000,2014,
+base,smic,big,competent,137,bankruptcy,公司破產,2018 Q3,28nm,1448.9,-349.93,2000,2000,2016,
+base,smic,big,competent,138,bankruptcy,公司破產,2025 Q2,10nm,1736.22,-103.44,2000,2000,2015,
+base,smic,big,competent,139,term,任期結束。最終市值 49251 億,2030 Q4,7nm,49251.1,22008.08,2000,2000,2012,2022
+base,smic,big,competent,140,bankruptcy,公司破產,2018 Q4,28nm,1279.55,-332.77,2000,2000,2017,
+base,smic,big,competent,141,bankruptcy,公司破產,2018 Q2,40nm,245.4,-434.53,2000,2000,,
+base,smic,big,competent,142,bankruptcy,公司破產,2021 Q4,28nm,0.0,-248.54,2000,2000,2019,
+base,smic,big,competent,143,bankruptcy,公司破產,2017 Q3,40nm,480.33,-67.66,2000,2000,,
+base,smic,big,competent,144,delisting,股票下市：股價 0.00 元或市值 0.0 億連續 4 季低於門檻。,2025 Q1,16nm,0.0,104.33,2000,2000,2015,
+base,smic,big,competent,145,term,任期結束。最終市值 44932 億,2030 Q4,7nm,44931.95,29806.74,2000,2000,2013,2020
+base,smic,big,competent,146,bankruptcy,公司破產,2023 Q3,28nm,0.0,-710.81,2000,2000,2016,
+base,smic,big,competent,147,bankruptcy,公司破產,2025 Q4,10nm,0.0,-808.84,2000,2000,2015,
+base,smic,big,competent,148,term,任期結束。最終市值 62231 億,2030 Q4,7nm,62231.18,48397.27,2000,2000,2013,2019
+base,smic,big,competent,149,bankruptcy,公司破產,2018 Q2,28nm,1212.97,-480.25,2000,2000,2018,
+base,smic,big,competent,150,term,任期結束。最終市值 69144 億,2030 Q4,7nm,69144.34,21649.92,2000,2000,2014,2022
+base,smic,big,competent,151,bankruptcy,公司破產,2017 Q4,40nm,0.0,-411.2,2000,2000,,
+base,smic,big,competent,152,term,任期結束。最終市值 73289 億,2030 Q4,7nm,73289.31,33609.71,2000,2000,2014,2021
+base,smic,big,competent,153,term,任期結束。最終市值 6905 億,2030 Q4,7nm,6904.72,4265.34,2000,2000,2014,2025
+base,smic,big,competent,154,term,任期結束。最終市值 48567 億,2030 Q4,7nm,48567.47,5645.77,2000,2000,2015,2026
+base,smic,big,competent,155,term,任期結束。最終市值 16910 億,2030 Q4,7nm,16910.39,16655.39,2000,2000,2013,2021
+base,smic,big,competent,156,bankruptcy,公司破產,2015 Q2,40nm,815.19,-288.44,2000,2000,,
+base,smic,big,competent,157,bankruptcy,公司破產,2023 Q2,28nm,0.0,-294.62,2000,2000,2017,
+base,smic,big,competent,158,bankruptcy,公司破產,2020 Q3,16nm,1536.07,-505.75,2000,2000,2014,
+base,smic,big,competent,159,bankruptcy,公司破產,2021 Q3,16nm,1947.7,-483.39,2000,2000,2015,
+base,smic,big,competent,160,bankruptcy,公司破產,2019 Q3,40nm,59.3,-345.29,2000,2000,,
+base,smic,big,competent,161,term,任期結束。最終市值 42482 億,2030 Q4,7nm,42481.81,30597.12,2000,2000,2012,2021
+base,smic,big,competent,162,bankruptcy,公司破產,2022 Q1,16nm,1262.88,-272.65,2000,2000,2014,
+base,smic,big,competent,163,bankruptcy,公司破產,2016 Q4,65nm,86.6,-191.04,2000,2000,,
+base,smic,big,competent,164,bankruptcy,公司破產,2022 Q3,16nm,0.0,-16.86,2000,2000,2014,
+base,smic,big,competent,165,term,任期結束。最終市值 70931 億,2030 Q4,7nm,70931.29,11057.79,2000,2000,2014,2024
+base,smic,big,competent,166,bankruptcy,破產清算：帳面淨值連續 4 季為負（最終淨值 -537.9 億）。,2026 Q4,7nm,0.0,145.11,2000,2000,2015,2025
+base,smic,big,competent,167,bankruptcy,公司破產,2022 Q3,28nm,892.95,-172.48,2000,2000,2016,
+base,smic,big,competent,168,term,任期結束。最終市值 60982 億,2030 Q4,7nm,60982.29,17269.11,2000,2000,2014,2022
+base,smic,big,competent,169,bankruptcy,公司破產,2019 Q2,40nm,140.97,-185.34,2000,2000,,
+base,smic,big,competent,170,bankruptcy,公司破產,2020 Q1,16nm,1647.68,-567.36,2000,2000,2013,
+base,smic,big,competent,171,bankruptcy,公司破產,2018 Q4,28nm,1325.37,-351.14,2000,2000,2014,
+base,smic,big,competent,172,bankruptcy,公司破產,2022 Q3,16nm,841.64,-673.2,2000,2000,2015,
+base,smic,big,competent,173,bankruptcy,公司破產,2028 Q1,16nm,0.0,-389.49,2000,2000,2014,
+base,smic,big,competent,174,bankruptcy,公司破產,2017 Q1,28nm,1162.37,-372.37,2000,2000,2016,
+base,smic,big,competent,175,term,任期結束。最終市值 59273 億,2030 Q4,7nm,59272.66,14363.85,2000,2000,2014,2023
+base,smic,big,competent,176,bankruptcy,破產清算：帳面淨值連續 4 季為負（最終淨值 -289.5 億）。,2022 Q3,28nm,0.0,126.32,2000,2000,2015,
+base,smic,big,competent,177,bankruptcy,公司破產,2021 Q2,28nm,0.0,-726.23,2000,2000,2014,
+base,smic,big,competent,178,bankruptcy,公司破產,2023 Q1,16nm,1243.89,-410.82,2000,2000,2016,
+base,smic,big,competent,179,bankruptcy,公司破產,2015 Q4,40nm,430.92,-261.67,2000,2000,,
+base,smic,big,competent,180,term,任期結束。最終市值 5903 億,2030 Q4,7nm,5902.93,5137.93,2000,2000,2014,2023
+base,smic,big,competent,181,term,任期結束。最終市值 14152 億,2030 Q4,7nm,14152.24,16139.7,2000,2000,2013,2020
+base,smic,big,competent,182,bankruptcy,公司破產,2018 Q4,28nm,659.12,-143.28,2000,2000,2018,
+base,smic,big,competent,183,bankruptcy,公司破產,2025 Q4,10nm,62.41,-2047.18,2000,2000,2014,
+base,smic,big,competent,184,bankruptcy,公司破產,2018 Q3,40nm,748.34,-459.01,2000,2000,,
+base,smic,big,competent,185,bankruptcy,公司破產,2023 Q1,28nm,0.0,-1461.55,2000,2000,2016,
+base,smic,big,competent,186,bankruptcy,破產清算：帳面淨值連續 4 季為負（最終淨值 -403.9 億）。,2024 Q2,16nm,0.0,267.51,2000,2000,2014,
+base,smic,big,competent,187,term,任期結束。最終市值 94634 億,2030 Q4,7nm,94633.92,27442.75,2000,2000,2014,2021
+base,smic,big,competent,188,term,任期結束。最終市值 68207 億,2030 Q4,7nm,68206.86,14380.76,2000,2000,2014,2023
+base,smic,big,competent,189,bankruptcy,公司破產,2019 Q1,28nm,0.0,-343.77,2000,2000,2018,
+base,smic,big,competent,190,bankruptcy,公司破產,2021 Q2,28nm,311.26,-385.17,2000,2000,2014,
+base,smic,big,competent,191,bankruptcy,公司破產,2017 Q1,28nm,889.23,-113.88,2000,2000,2016,
+base,smic,big,competent,192,bankruptcy,公司破產,2017 Q4,40nm,1109.96,-154.84,2000,2000,,
+base,smic,big,competent,193,term,任期結束。最終市值 31620 億,2030 Q4,7nm,31620.29,21939.45,2000,2000,2014,2021
+base,smic,big,competent,194,term,任期結束。最終市值 29394 億,2030 Q4,7nm,29394.49,1970.78,2000,2000,2014,2027
+base,smic,big,competent,195,delisting,股票下市：股價 0.00 元或市值 0.0 億連續 4 季低於門檻。,2023 Q1,28nm,0.0,150.27,2000,2000,2018,
+base,smic,big,competent,196,term,任期結束。最終市值 21921 億,2030 Q4,7nm,21921.26,4114.16,2000,2000,2013,2025
+base,smic,big,competent,197,bankruptcy,公司破產,2017 Q2,28nm,1367.35,-423.69,2000,2000,2016,
+base,smic,big,competent,198,bankruptcy,破產清算：帳面淨值連續 4 季為負（最終淨值 -571.2 億）。,2020 Q3,28nm,0.0,-53.82,2000,2000,2019,
+base,smic,big,competent,199,bankruptcy,公司破產,2022 Q3,16nm,934.31,-835.51,2000,2000,2016,
+base,smic,big,competent,200,bankruptcy,公司破產,2023 Q2,10nm,2055.92,-606.3,2000,2000,2014,
+base,smic,big,spam,1,bankruptcy,公司破產,2001 Q3,0.18um,658.25,-92.94,,2000,,
+base,smic,big,spam,2,bankruptcy,公司破產,2001 Q3,0.18um,800.31,-135.58,,2000,,
+base,smic,big,spam,3,bankruptcy,公司破產,2001 Q3,0.18um,609.15,-152.06,,2000,,
+base,smic,big,spam,4,bankruptcy,公司破產,2001 Q3,0.18um,612.03,-178.76,,2000,,
+base,smic,big,spam,5,bankruptcy,公司破產,2001 Q3,0.18um,571.71,-145.14,,2000,,
+base,smic,big,spam,6,bankruptcy,公司破產,2001 Q1,0.18um,746.47,-83.5,,2000,,
+base,smic,big,spam,7,bankruptcy,公司破產,2001 Q4,0.18um,625.97,-101.98,,2000,,
+base,smic,big,spam,8,bankruptcy,公司破產,2001 Q2,0.18um,568.23,-85.44,,2000,,
+base,smic,big,spam,9,bankruptcy,公司破產,2001 Q2,0.18um,672.77,-133.78,,2000,,
+base,smic,big,spam,10,bankruptcy,公司破產,2001 Q3,0.18um,547.39,-168.43,,2000,,
+base,smic,big,spam,11,bankruptcy,公司破產,2001 Q2,0.18um,673.22,-144.95,,2000,,
+base,smic,big,spam,12,bankruptcy,公司破產,2001 Q2,0.18um,898.82,-119.06,,2000,,
+base,smic,big,spam,13,bankruptcy,公司破產,2001 Q2,0.18um,634.93,-88.61,,2000,,
+base,smic,big,spam,14,bankruptcy,公司破產,2002 Q2,0.18um,546.78,-114.21,,2000,,
+base,smic,big,spam,15,bankruptcy,公司破產,2000 Q4,0.18um,920.93,-79.59,,2000,,
+base,smic,big,spam,16,bankruptcy,公司破產,2001 Q1,0.18um,664.63,-92.88,,2000,,
+base,smic,big,spam,17,bankruptcy,公司破產,2002 Q1,0.18um,663.61,-110.91,,2000,,
+base,smic,big,spam,18,bankruptcy,公司破產,2001 Q4,0.18um,537.13,-120.96,,2000,,
+base,smic,big,spam,19,bankruptcy,公司破產,2001 Q2,0.18um,675.09,-135.01,,2000,,
+base,smic,big,spam,20,bankruptcy,公司破產,2001 Q1,0.18um,880.41,-168.51,,2000,,
+base,smic,big,spam,21,bankruptcy,公司破產,2001 Q3,0.18um,630.97,-130.77,,2000,,
+base,smic,big,spam,22,bankruptcy,公司破產,2001 Q3,0.18um,803.83,-145.86,,2000,,
+base,smic,big,spam,23,bankruptcy,公司破產,2001 Q2,0.18um,610.55,-164.61,,2000,,
+base,smic,big,spam,24,bankruptcy,公司破產,2001 Q3,0.18um,797.45,-151.81,,2000,,
+base,smic,big,spam,25,bankruptcy,公司破產,2001 Q2,0.18um,598.91,-141.72,,2000,,
+base,smic,big,spam,26,bankruptcy,公司破產,2001 Q3,0.18um,586.89,-189.6,,2000,,
+base,smic,big,spam,27,bankruptcy,公司破產,2001 Q2,0.18um,655.02,-167.35,,2000,,
+base,smic,big,spam,28,bankruptcy,公司破產,2001 Q1,0.18um,941.23,-109.98,,2000,,
+base,smic,big,spam,29,bankruptcy,公司破產,2001 Q3,0.18um,642.99,-125.87,,2000,,
+base,smic,big,spam,30,bankruptcy,公司破產,2001 Q3,0.18um,636.37,-118.61,,2000,,
+base,smic,big,spam,31,bankruptcy,公司破產,2001 Q2,0.18um,647.23,-93.92,,2000,,
+base,smic,big,spam,32,bankruptcy,公司破產,2001 Q3,0.18um,657.69,-221.87,,2000,,
+base,smic,big,spam,33,bankruptcy,公司破產,2001 Q2,0.18um,579.38,-168.61,,2000,,
+base,smic,big,spam,34,bankruptcy,公司破產,2001 Q3,0.18um,589.83,-97.71,,2000,,
+base,smic,big,spam,35,bankruptcy,公司破產,2001 Q4,0.18um,544.49,-103.72,,2000,,
+base,smic,big,spam,36,bankruptcy,公司破產,2001 Q2,0.18um,742.34,-55.98,,2000,,
+base,smic,big,spam,37,bankruptcy,公司破產,2001 Q2,0.18um,667.95,-145.1,,2000,,
+base,smic,big,spam,38,bankruptcy,公司破產,2001 Q2,0.18um,911.57,-104.92,,2000,,
+base,smic,big,spam,39,bankruptcy,公司破產,2000 Q4,0.18um,692.89,-104.4,,2000,,
+base,smic,big,spam,40,bankruptcy,公司破產,2001 Q4,0.18um,603.87,-129.08,,2000,,
+base,smic,big,spam,41,bankruptcy,公司破產,2001 Q3,0.18um,582.57,-188.52,,2000,,
+base,smic,big,spam,42,bankruptcy,公司破產,2001 Q2,0.18um,672.36,-129.65,,2000,,
+base,smic,big,spam,43,bankruptcy,公司破產,2001 Q1,0.18um,713.28,-123.71,,2000,,
+base,smic,big,spam,44,bankruptcy,公司破產,2001 Q2,0.18um,705.47,-89.32,,2000,,
+base,smic,big,spam,45,bankruptcy,公司破產,2001 Q3,0.18um,715.25,-231.66,,2000,,
+base,smic,big,spam,46,bankruptcy,公司破產,2001 Q4,0.18um,661.79,-231.73,,2000,,
+base,smic,big,spam,47,bankruptcy,公司破產,2001 Q2,0.18um,883.08,-131.12,,2000,,
+base,smic,big,spam,48,bankruptcy,公司破產,2001 Q1,0.18um,721.82,-119.39,,2000,,
+base,smic,big,spam,49,bankruptcy,公司破產,2001 Q3,0.18um,539.47,-166.56,,2000,,
+base,smic,big,spam,50,bankruptcy,公司破產,2001 Q2,0.18um,663.38,-147.09,,2000,,
+base,smic,big,spam,51,bankruptcy,公司破產,2001 Q4,0.18um,594.55,-113.3,,2000,,
+base,smic,big,spam,52,bankruptcy,公司破產,2001 Q2,0.18um,716.14,-77.56,,2000,,
+base,smic,big,spam,53,bankruptcy,公司破產,2001 Q3,0.18um,629.37,-153.11,,2000,,
+base,smic,big,spam,54,bankruptcy,公司破產,2001 Q1,0.18um,765.63,-98.32,,2000,,
+base,smic,big,spam,55,bankruptcy,公司破產,2001 Q1,0.18um,837.07,-125.61,,2000,,
+base,smic,big,spam,56,bankruptcy,公司破產,2000 Q4,0.18um,684.2,-116.99,,2000,,
+base,smic,big,spam,57,bankruptcy,公司破產,2001 Q2,0.18um,666.36,-140.84,,2000,,
+base,smic,big,spam,58,bankruptcy,公司破產,2001 Q3,0.18um,795.5,-150.19,,2000,,
+base,smic,big,spam,59,bankruptcy,公司破產,2001 Q4,0.18um,736.65,-167.96,,2000,,
+base,smic,big,spam,60,bankruptcy,公司破產,2001 Q1,0.18um,641.23,-131.24,,2000,,
+base,smic,big,spam,61,bankruptcy,公司破產,2001 Q2,0.18um,851.57,-153.43,,2000,,
+base,smic,big,spam,62,bankruptcy,公司破產,2001 Q2,0.18um,713.5,-83.41,,2000,,
+base,smic,big,spam,63,bankruptcy,公司破產,2001 Q3,0.18um,650.6,-126.14,,2000,,
+base,smic,big,spam,64,bankruptcy,公司破產,2001 Q3,0.18um,666.48,-98.61,,2000,,
+base,smic,big,spam,65,bankruptcy,公司破產,2000 Q4,0.18um,690.05,-108.58,,2000,,
+base,smic,big,spam,66,bankruptcy,公司破產,2001 Q3,0.18um,691.68,-181.3,,2000,,
+base,smic,big,spam,67,bankruptcy,公司破產,2001 Q2,0.18um,704.11,-103.84,,2000,,
+base,smic,big,spam,68,bankruptcy,公司破產,2001 Q3,0.18um,625.84,-148.8,,2000,,
+base,smic,big,spam,69,bankruptcy,公司破產,2000 Q4,0.18um,914.3,-90.44,,2000,,
+base,smic,big,spam,70,bankruptcy,公司破產,2001 Q2,0.18um,854.67,-152.53,,2000,,
+base,smic,big,spam,71,bankruptcy,公司破產,2001 Q3,0.18um,654.53,-96.91,,2000,,
+base,smic,big,spam,72,bankruptcy,公司破產,2001 Q2,0.18um,630.75,-95.1,,2000,,
+base,smic,big,spam,73,bankruptcy,公司破產,2001 Q3,0.18um,810.92,-133.07,,2000,,
+base,smic,big,spam,74,bankruptcy,公司破產,2001 Q2,0.18um,876.69,-145.27,,2000,,
+base,smic,big,spam,75,bankruptcy,公司破產,2000 Q4,0.18um,910.43,-91.42,,2000,,
+base,smic,big,spam,76,bankruptcy,公司破產,2000 Q4,0.18um,700.39,-92.62,,2000,,
+base,smic,big,spam,77,bankruptcy,公司破產,2001 Q3,0.18um,568.11,-210.53,,2000,,
+base,smic,big,spam,78,bankruptcy,公司破產,2001 Q3,0.18um,428.77,-238.67,,2000,,
+base,smic,big,spam,79,bankruptcy,公司破產,2000 Q4,0.18um,698.21,-96.76,,2000,,
+base,smic,big,spam,80,bankruptcy,公司破產,2001 Q1,0.18um,904.5,-143.89,,2000,,
+base,smic,big,spam,81,bankruptcy,公司破產,2001 Q1,0.18um,923.64,-131.3,,2000,,
+base,smic,big,spam,82,bankruptcy,公司破產,2001 Q4,0.18um,441.06,-170.3,,2000,,
+base,smic,big,spam,83,bankruptcy,公司破產,2001 Q1,0.18um,914.42,-129.43,,2000,,
+base,smic,big,spam,84,bankruptcy,公司破產,2001 Q2,0.18um,947.61,-82.92,,2000,,
+base,smic,big,spam,85,bankruptcy,公司破產,2001 Q1,0.18um,942.72,-114.06,,2000,,
+base,smic,big,spam,86,bankruptcy,公司破產,2001 Q3,0.18um,790.33,-158.94,,2000,,
+base,smic,big,spam,87,bankruptcy,公司破產,2001 Q3,0.18um,587.79,-175.5,,2000,,
+base,smic,big,spam,88,bankruptcy,公司破產,2000 Q4,0.18um,927.65,-70.7,,2000,,
+base,smic,big,spam,89,bankruptcy,公司破產,2001 Q1,0.18um,730.66,-103.96,,2000,,
+base,smic,big,spam,90,bankruptcy,公司破產,2001 Q2,0.18um,617.06,-123.71,,2000,,
+base,smic,big,spam,91,bankruptcy,公司破產,2001 Q2,0.18um,727.04,-82.3,,2000,,
+base,smic,big,spam,92,bankruptcy,公司破產,2001 Q2,0.18um,707.25,-153.54,,2000,,
+base,smic,big,spam,93,bankruptcy,公司破產,2001 Q2,0.18um,673.76,-131.05,,2000,,
+base,smic,big,spam,94,bankruptcy,公司破產,2000 Q4,0.18um,926.01,-75.29,,2000,,
+base,smic,big,spam,95,bankruptcy,公司破產,2001 Q1,0.18um,730.79,-104.57,,2000,,
+base,smic,big,spam,96,bankruptcy,公司破產,2001 Q1,0.18um,723.0,-110.73,,2000,,
+base,smic,big,spam,97,bankruptcy,公司破產,2001 Q3,0.18um,585.85,-102.31,,2000,,
+base,smic,big,spam,98,bankruptcy,公司破產,2001 Q2,0.18um,688.81,-133.99,,2000,,
+base,smic,big,spam,99,bankruptcy,公司破產,2001 Q3,0.18um,784.81,-161.12,,2000,,
+base,smic,big,spam,100,bankruptcy,公司破產,2001 Q3,0.18um,643.19,-109.99,,2000,,
+base,smic,big,spam,101,bankruptcy,公司破產,2000 Q4,0.18um,704.43,-84.69,,2000,,
+base,smic,big,spam,102,bankruptcy,公司破產,2001 Q3,0.18um,556.13,-210.69,,2000,,
+base,smic,big,spam,103,bankruptcy,公司破產,2001 Q4,0.18um,524.86,-203.95,,2000,,
+base,smic,big,spam,104,bankruptcy,公司破產,2001 Q1,0.18um,747.06,-114.97,,2000,,
+base,smic,big,spam,105,bankruptcy,公司破產,2001 Q2,0.18um,903.53,-103.28,,2000,,
+base,smic,big,spam,106,bankruptcy,公司破產,2001 Q2,0.18um,906.75,-107.44,,2000,,
+base,smic,big,spam,107,bankruptcy,公司破產,2001 Q2,0.18um,732.92,-104.51,,2000,,
+base,smic,big,spam,108,bankruptcy,公司破產,2001 Q4,0.18um,592.31,-115.74,,2000,,
+base,smic,big,spam,109,bankruptcy,公司破產,2001 Q2,0.18um,706.4,-125.22,,2000,,
+base,smic,big,spam,110,bankruptcy,公司破產,2001 Q2,0.18um,597.4,-162.53,,2000,,
+base,smic,big,spam,111,bankruptcy,公司破產,2002 Q2,0.18um,379.19,-177.5,,2000,,
+base,smic,big,spam,112,bankruptcy,公司破產,2000 Q4,0.18um,908.08,-96.87,,2000,,
+base,smic,big,spam,113,bankruptcy,公司破產,2001 Q4,0.18um,396.0,-172.51,,2000,,
+base,smic,big,spam,114,bankruptcy,公司破產,2001 Q1,0.18um,945.31,-105.8,,2000,,
+base,smic,big,spam,115,bankruptcy,公司破產,2001 Q1,0.18um,946.19,-104.04,,2000,,
+base,smic,big,spam,116,bankruptcy,公司破產,2001 Q3,0.18um,575.31,-189.42,,2000,,
+base,smic,big,spam,117,bankruptcy,公司破產,2001 Q1,0.18um,729.28,-110.22,,2000,,
+base,smic,big,spam,118,bankruptcy,公司破產,2001 Q1,0.18um,742.04,-88.54,,2000,,
+base,smic,big,spam,119,bankruptcy,公司破產,2001 Q2,0.18um,675.21,-137.23,,2000,,
+base,smic,big,spam,120,bankruptcy,公司破產,2001 Q3,0.18um,736.45,-129.19,,2000,,
+base,smic,big,spam,121,bankruptcy,公司破產,2001 Q1,0.18um,828.08,-121.05,,2000,,
+base,smic,big,spam,122,bankruptcy,公司破產,2001 Q3,0.18um,780.42,-173.8,,2000,,
+base,smic,big,spam,123,bankruptcy,公司破產,2001 Q3,0.18um,614.68,-149.51,,2000,,
+base,smic,big,spam,124,bankruptcy,公司破產,2001 Q2,0.18um,696.65,-127.82,,2000,,
+base,smic,big,spam,125,bankruptcy,公司破產,2000 Q4,0.18um,706.0,-86.26,,2000,,
+base,smic,big,spam,126,bankruptcy,公司破產,2001 Q2,0.18um,716.99,-102.91,,2000,,
+base,smic,big,spam,127,bankruptcy,公司破產,2001 Q2,0.18um,712.02,-83.55,,2000,,
+base,smic,big,spam,128,bankruptcy,公司破產,2001 Q2,0.18um,872.05,-139.12,,2000,,
+base,smic,big,spam,129,bankruptcy,公司破產,2001 Q3,0.18um,619.44,-144.29,,2000,,
+base,smic,big,spam,130,bankruptcy,公司破產,2001 Q3,0.18um,557.58,-210.79,,2000,,
+base,smic,big,spam,131,bankruptcy,公司破產,2001 Q2,0.18um,646.7,-176.99,,2000,,
+base,smic,big,spam,132,bankruptcy,公司破產,2001 Q2,0.18um,687.18,-107.51,,2000,,
+base,smic,big,spam,133,bankruptcy,公司破產,2000 Q4,0.18um,722.08,-51.4,,2000,,
+base,smic,big,spam,134,bankruptcy,公司破產,2001 Q2,0.18um,902.77,-116.33,,2000,,
+base,smic,big,spam,135,bankruptcy,公司破產,2001 Q2,0.18um,674.25,-138.77,,2000,,
+base,smic,big,spam,136,bankruptcy,公司破產,2000 Q4,0.18um,901.58,-105.37,,2000,,
+base,smic,big,spam,137,bankruptcy,公司破產,2000 Q3,0.18um,715.56,-86.25,,2000,,
+base,smic,big,spam,138,bankruptcy,公司破產,2001 Q1,0.18um,735.0,-104.74,,2000,,
+base,smic,big,spam,139,bankruptcy,公司破產,2001 Q3,0.18um,549.88,-144.47,,2000,,
+base,smic,big,spam,140,bankruptcy,公司破產,2001 Q3,0.18um,669.71,-109.84,,2000,,
+base,smic,big,spam,141,bankruptcy,公司破產,2001 Q3,0.18um,728.29,-212.89,,2000,,
+base,smic,big,spam,142,bankruptcy,公司破產,2001 Q2,0.18um,746.09,-183.17,,2000,,
+base,smic,big,spam,143,bankruptcy,公司破產,2000 Q4,0.18um,709.41,-77.25,,2000,,
+base,smic,big,spam,144,bankruptcy,公司破產,2000 Q4,0.18um,912.59,-89.93,,2000,,
+base,smic,big,spam,145,bankruptcy,公司破產,2000 Q4,0.18um,708.88,-75.66,,2000,,
+base,smic,big,spam,146,bankruptcy,公司破產,2001 Q3,0.18um,540.43,-182.77,,2000,,
+base,smic,big,spam,147,bankruptcy,公司破產,2001 Q3,0.18um,817.86,-134.51,,2000,,
+base,smic,big,spam,148,bankruptcy,公司破產,2001 Q2,0.18um,846.76,-169.16,,2000,,
+base,smic,big,spam,149,bankruptcy,公司破產,2001 Q2,0.18um,851.26,-163.15,,2000,,
+base,smic,big,spam,150,bankruptcy,公司破產,2000 Q4,0.18um,749.22,-53.48,,2000,,
+base,smic,big,spam,151,bankruptcy,公司破產,2000 Q4,0.18um,708.63,-78.49,,2000,,
+base,smic,big,spam,152,bankruptcy,公司破產,2001 Q3,0.18um,633.24,-119.49,,2000,,
+base,smic,big,spam,153,bankruptcy,公司破產,2001 Q2,0.18um,575.65,-95.06,,2000,,
+base,smic,big,spam,154,bankruptcy,公司破產,2001 Q3,0.18um,628.07,-117.99,,2000,,
+base,smic,big,spam,155,bankruptcy,公司破產,2001 Q3,0.18um,598.51,-160.63,,2000,,
+base,smic,big,spam,156,bankruptcy,公司破產,2000 Q4,0.18um,700.18,-94.54,,2000,,
+base,smic,big,spam,157,bankruptcy,公司破產,2001 Q3,0.18um,644.75,-109.28,,2000,,
+base,smic,big,spam,158,bankruptcy,公司破產,2001 Q1,0.18um,708.58,-125.37,,2000,,
+base,smic,big,spam,159,bankruptcy,公司破產,2001 Q2,0.18um,849.34,-148.57,,2000,,
+base,smic,big,spam,160,bankruptcy,公司破產,2001 Q1,0.18um,716.34,-125.22,,2000,,
+base,smic,big,spam,161,bankruptcy,公司破產,2001 Q4,0.18um,582.52,-134.65,,2000,,
+base,smic,big,spam,162,bankruptcy,公司破產,2001 Q3,0.18um,457.48,-139.81,,2000,,
+base,smic,big,spam,163,bankruptcy,公司破產,2000 Q4,0.18um,671.61,-138.22,,2000,,
+base,smic,big,spam,164,bankruptcy,公司破產,2001 Q2,0.18um,682.67,-121.61,,2000,,
+base,smic,big,spam,165,bankruptcy,公司破產,2001 Q2,0.18um,695.5,-109.53,,2000,,
+base,smic,big,spam,166,bankruptcy,公司破產,2001 Q2,0.18um,567.83,-198.49,,2000,,
+base,smic,big,spam,167,bankruptcy,公司破產,2001 Q4,0.18um,588.53,-162.39,,2000,,
+base,smic,big,spam,168,bankruptcy,公司破產,2001 Q2,0.18um,702.4,-103.98,,2000,,
+base,smic,big,spam,169,bankruptcy,公司破產,2001 Q2,0.18um,855.86,-163.13,,2000,,
+base,smic,big,spam,170,bankruptcy,公司破產,2001 Q4,0.18um,608.37,-97.12,,2000,,
+base,smic,big,spam,171,bankruptcy,公司破產,2001 Q2,0.18um,934.9,-107.26,,2000,,
+base,smic,big,spam,172,bankruptcy,公司破產,2000 Q4,0.18um,709.85,-78.36,,2000,,
+base,smic,big,spam,173,bankruptcy,公司破產,2001 Q3,0.18um,581.02,-222.43,,2000,,
+base,smic,big,spam,174,bankruptcy,公司破產,2001 Q1,0.18um,744.43,-89.64,,2000,,
+base,smic,big,spam,175,bankruptcy,公司破產,2001 Q2,0.18um,564.61,-104.83,,2000,,
+base,smic,big,spam,176,bankruptcy,公司破產,2001 Q2,0.18um,541.1,-133.82,,2000,,
+base,smic,big,spam,177,bankruptcy,公司破產,2001 Q4,0.18um,620.99,-84.82,,2000,,
+base,smic,big,spam,178,bankruptcy,公司破產,2001 Q4,0.18um,661.07,-156.27,,2000,,
+base,smic,big,spam,179,bankruptcy,公司破產,2001 Q3,0.18um,578.47,-129.54,,2000,,
+base,smic,big,spam,180,bankruptcy,公司破產,2001 Q2,0.18um,536.55,-138.65,,2000,,
+base,smic,big,spam,181,bankruptcy,公司破產,2001 Q3,0.18um,687.23,-259.42,,2000,,
+base,smic,big,spam,182,bankruptcy,公司破產,2001 Q2,0.18um,841.52,-171.98,,2000,,
+base,smic,big,spam,183,bankruptcy,公司破產,2001 Q4,0.18um,381.71,-201.6,,2000,,
+base,smic,big,spam,184,bankruptcy,公司破產,2001 Q4,0.18um,537.11,-125.46,,2000,,
+base,smic,big,spam,185,bankruptcy,公司破產,2001 Q2,0.18um,691.4,-107.16,,2000,,
+base,smic,big,spam,186,bankruptcy,公司破產,2001 Q1,0.18um,898.73,-151.72,,2000,,
+base,smic,big,spam,187,bankruptcy,公司破產,2001 Q3,0.18um,689.47,-180.84,,2000,,
+base,smic,big,spam,188,bankruptcy,公司破產,2001 Q4,0.18um,748.23,-155.32,,2000,,
+base,smic,big,spam,189,bankruptcy,公司破產,2001 Q1,0.18um,720.97,-116.52,,2000,,
+base,smic,big,spam,190,bankruptcy,公司破產,2001 Q2,0.18um,698.56,-107.73,,2000,,
+base,smic,big,spam,191,bankruptcy,公司破產,2001 Q2,0.18um,866.85,-153.65,,2000,,
+base,smic,big,spam,192,bankruptcy,公司破產,2001 Q3,0.18um,541.3,-162.86,,2000,,
+base,smic,big,spam,193,bankruptcy,公司破產,2001 Q4,0.18um,523.51,-151.95,,2000,,
+base,smic,big,spam,194,bankruptcy,公司破產,2001 Q2,0.18um,675.43,-131.28,,2000,,
+base,smic,big,spam,195,bankruptcy,公司破產,2000 Q4,0.18um,893.76,-110.45,,2000,,
+base,smic,big,spam,196,bankruptcy,公司破產,2001 Q3,0.18um,545.13,-149.53,,2000,,
+base,smic,big,spam,197,bankruptcy,公司破產,2001 Q1,0.18um,718.43,-122.2,,2000,,
+base,smic,big,spam,198,bankruptcy,公司破產,2000 Q4,0.18um,701.77,-90.18,,2000,,
+base,smic,big,spam,199,bankruptcy,公司破產,2001 Q2,0.18um,849.29,-152.07,,2000,,
+base,smic,big,spam,200,bankruptcy,公司破產,2001 Q2,0.18um,656.93,-154.64,,2000,,
