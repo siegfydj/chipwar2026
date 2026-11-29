@@ -1,0 +1,7 @@
+# Gate A R4 recovery — 2026-11-29
+
+Status: original approved previews recovered byte-for-byte, original ZIP/manifest not recovered. No new art or engine changes. Owner art acceptance was on R4 local candidate (T preference); old #84 head remains a different R2 candidate. This isolated archive does not constitute technical Gate A approval or authorize merge.
+
+Both HTML files were read from the authorized indexed Library text after raw materialization returned an unavailable-path error; UTF-8 with a final LF exactly matches both owner-acceptance SHA-256 values and byte lengths. GitHub blobs were fetched and compared against the originals; 61 asset IDs in both, 122 WebP payloads with valid RIFF header and equal corresponding dimensions. Embedded source JSON semantically matches authority Git blob b4472b00155434b0e8023d8b7538f210b37b2e9d. Reconstructed inventory records the observed hashes and dimensions, not original creator/prompt/provenance claims. No change to the approved default deck/UI or original bytes. Original R4 ZIP, source art and original asset manifest are not recovered. File://, native device, blind test, independent hair layers, independent technical review remain unresolved; do not merge #84 based on archive alone.
+
+See #123 owner-acceptance-r4.md and round4-reference-candidate.md for prior evidence. Full preview SHA256 bccab8035638396cbe6e310c60dbc737e6bfd9a1a0d14c9f0853a90a0111702c; Lite 2bb4aac5f818c6e715af2eb43c49f8aa55dca930146952c537b72ac34ca9ad58.
