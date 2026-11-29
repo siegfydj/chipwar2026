@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "mode": "ablation",
+  "company": "tsmc",
+  "source_sha": "4061c34d8971b44f4ae8364d308aca2e52eb2797",
+  "rows": 6700,
+  "duplicates": 0,
+  "missing": 0,
+  "unexpected": 0,
+  "file": "ablation_mid_tsmc.csv",
+  "sha256": "0a064727054c915da2be04d17a80fa00c444c81a2b8562e2ff874b63c1c8bda2"
+}

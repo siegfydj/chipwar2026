@@ -1,1104 +1,1254 @@
 {
   "schema_version": 1,
-  "purpose": "Chipwar2026 UI V3.1 Gate A original visual art assets",
-  "creator": "ChatGPT (original hand-authored SVG; retained original WebP room)",
-  "source": "No third-party art or real-person/photo/logo references. V3.1 permits original SVG characters and cards. Q80/Q60 room retained from first Gate A round; vector assets are identical at either size.",
-  "revision": "2026-11-25",
-  "source_data_sha": "b4472b00155434b0e8023d8b7538f210b37b2e9d",
-  "modular_layer_order": [
-    "torso",
-    "head",
-    "hair",
-    "expression",
-    "badge",
-    "document",
-    "pose"
+  "status": "RECONSTRUCTED_BYTE_INVENTORY_NOT_ORIGINAL_MANIFEST",
+  "recovered_date": "2026-11-29",
+  "authority_git_blob": "b4472b00155434b0e8023d8b7538f210b37b2e9d",
+  "authority_json_semantic_match": true,
+  "original_reported_zip_sha256": "d8d17d0468a8e220d385232e2c14a6c6ecd4c47bcc5f5db8fe12c5943bd70c26",
+  "original_zip_available": false,
+  "original_manifest_available": false,
+  "previews": [
+    {
+      "name": "negotiation-v3.html",
+      "size": 2262522,
+      "sha256": "bccab8035638396cbe6e310c60dbc737e6bfd9a1a0d14c9f0853a90a0111702c",
+      "blob": "c15cbd480a7e6c3aec4daf7ec497d741b07cabd5",
+      "quality": "quality_80"
+    },
+    {
+      "name": "negotiation-v3-lite.html",
+      "size": 2063142,
+      "sha256": "2bb4aac5f818c6e715af2eb43c49f8aa55dca930146952c537b72ac34ca9ad58",
+      "blob": "a68b77f8f91dfc84235ec44239305235fac70234",
+      "quality": "quality_60"
+    }
   ],
-  "preview_bytes": {
-    "quality_80": 223126,
-    "quality_60": 213434
-  },
+  "asset_count": 61,
+  "asset_variants": 122,
   "assets": [
     {
-      "id": "player_neutral",
-      "purpose": "character",
-      "role": "player",
-      "style": "light-q",
-      "state": "neutral",
-      "format": "SVG",
-      "size": {
-        "width": 480,
-        "height": 560
-      },
+      "id": "card_back",
+      "format": "WebP",
       "dimensions_px": {
-        "width": 480,
-        "height": 560
-      },
-      "bytes": {
-        "quality_80": 5080,
-        "quality_60": 5080
-      },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Lean young adult delegate, swept bob, tapered oval face, blue blazer and proposal folder"
-    },
-    {
-      "id": "part_player_torso",
-      "purpose": "modular-part",
-      "role": "player",
-      "style": "light-q",
-      "state": "neutral",
-      "format": "SVG",
-      "size": {
-        "width": 480,
-        "height": 560
-      },
-      "dimensions_px": {
-        "width": 480,
-        "height": 560
-      },
-      "bytes": {
-        "quality_80": 1294,
-        "quality_60": 1294
-      },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Aligned transparent torso layer; shared 240×280 viewBox, origin 0,0; assemble in torso / head / hair / expression / badge / document / pose order"
-    },
-    {
-      "id": "part_player_head",
-      "purpose": "modular-part",
-      "role": "player",
-      "style": "light-q",
-      "state": "neutral",
-      "format": "SVG",
-      "size": {
-        "width": 480,
-        "height": 560
-      },
-      "dimensions_px": {
-        "width": 480,
-        "height": 560
-      },
-      "bytes": {
-        "quality_80": 859,
-        "quality_60": 859
-      },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Aligned transparent head layer; shared 240×280 viewBox, origin 0,0; assemble in torso / head / hair / expression / badge / document / pose order"
-    },
-    {
-      "id": "part_player_hair",
-      "purpose": "modular-part",
-      "role": "player",
-      "style": "light-q",
-      "state": "neutral",
-      "format": "SVG",
-      "size": {
-        "width": 480,
-        "height": 560
-      },
-      "dimensions_px": {
-        "width": 480,
-        "height": 560
-      },
-      "bytes": {
-        "quality_80": 675,
-        "quality_60": 675
-      },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Aligned transparent hair layer; shared 240×280 viewBox, origin 0,0; assemble in torso / head / hair / expression / badge / document / pose order"
-    },
-    {
-      "id": "part_player_expression",
-      "purpose": "modular-part",
-      "role": "player",
-      "style": "light-q",
-      "state": "neutral",
-      "format": "SVG",
-      "size": {
-        "width": 480,
-        "height": 560
-      },
-      "dimensions_px": {
-        "width": 480,
-        "height": 560
-      },
-      "bytes": {
-        "quality_80": 1161,
-        "quality_60": 1161
-      },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Aligned transparent expression layer; shared 240×280 viewBox, origin 0,0; assemble in torso / head / hair / expression / badge / document / pose order"
-    },
-    {
-      "id": "part_player_badge",
-      "purpose": "modular-part",
-      "role": "player",
-      "style": "light-q",
-      "state": "neutral",
-      "format": "SVG",
-      "size": {
-        "width": 480,
-        "height": 560
-      },
-      "dimensions_px": {
-        "width": 480,
-        "height": 560
-      },
-      "bytes": {
-        "quality_80": 418,
-        "quality_60": 418
-      },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Aligned transparent badge layer; shared 240×280 viewBox, origin 0,0; assemble in torso / head / hair / expression / badge / document / pose order"
-    },
-    {
-      "id": "part_player_document",
-      "purpose": "modular-part",
-      "role": "player",
-      "style": "light-q",
-      "state": "neutral",
-      "format": "SVG",
-      "size": {
-        "width": 480,
-        "height": 560
-      },
-      "dimensions_px": {
-        "width": 480,
-        "height": 560
-      },
-      "bytes": {
-        "quality_80": 518,
-        "quality_60": 518
-      },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Aligned transparent document layer; shared 240×280 viewBox, origin 0,0; assemble in torso / head / hair / expression / badge / document / pose order"
-    },
-    {
-      "id": "part_player_pose",
-      "purpose": "modular-part",
-      "role": "player",
-      "style": "light-q",
-      "state": "neutral",
-      "format": "SVG",
-      "size": {
-        "width": 480,
-        "height": 560
-      },
-      "dimensions_px": {
-        "width": 480,
-        "height": 560
-      },
-      "bytes": {
-        "quality_80": 713,
-        "quality_60": 713
-      },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Aligned transparent pose layer; shared 240×280 viewBox, origin 0,0; assemble in torso / head / hair / expression / badge / document / pose order"
-    },
-    {
-      "id": "player_offer",
-      "purpose": "character",
-      "role": "player",
-      "style": "light-q",
-      "state": "offer",
-      "format": "SVG",
-      "size": {
-        "width": 480,
-        "height": 560
-      },
-      "dimensions_px": {
-        "width": 480,
-        "height": 560
-      },
-      "bytes": {
-        "quality_80": 5102,
-        "quality_60": 5102
-      },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Lean young adult delegate, swept bob, tapered oval face, blue blazer and proposal folder"
-    },
-    {
-      "id": "client_neutral",
-      "purpose": "character",
-      "role": "client",
-      "style": "light-q",
-      "state": "neutral",
-      "format": "SVG",
-      "size": {
-        "width": 480,
-        "height": 560
-      },
-      "dimensions_px": {
-        "width": 480,
-        "height": 560
-      },
-      "bytes": {
-        "quality_80": 5270,
-        "quality_60": 5270
-      },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Older broad procurement chair, silver receding hair, round face, bifocal frames and vest"
-    },
-    {
-      "id": "client_positive",
-      "purpose": "character",
-      "role": "client",
-      "style": "light-q",
-      "state": "positive",
-      "format": "SVG",
-      "size": {
-        "width": 480,
-        "height": 560
-      },
-      "dimensions_px": {
-        "width": 480,
-        "height": 560
-      },
-      "bytes": {
-        "quality_80": 5278,
-        "quality_60": 5278
-      },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Older broad procurement chair, silver receding hair, round face, bifocal frames and vest"
-    },
-    {
-      "id": "client_skeptical",
-      "purpose": "character",
-      "role": "client",
-      "style": "light-q",
-      "state": "skeptical",
-      "format": "SVG",
-      "size": {
-        "width": 480,
-        "height": 560
-      },
-      "dimensions_px": {
-        "width": 480,
-        "height": 560
-      },
-      "bytes": {
-        "quality_80": 5309,
-        "quality_60": 5309
-      },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Older broad procurement chair, silver receding hair, round face, bifocal frames and vest"
-    },
-    {
-      "id": "rival_neutral",
-      "purpose": "character",
-      "role": "rival",
-      "style": "light-q",
-      "state": "neutral",
-      "format": "SVG",
-      "size": {
-        "width": 480,
-        "height": 560
-      },
-      "dimensions_px": {
-        "width": 480,
-        "height": 560
-      },
-      "bytes": {
-        "quality_80": 4958,
-        "quality_60": 4958
-      },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Broad angular middle-aged delegate, swept dark hair, strong eyebrows and maroon suit"
-    },
-    {
-      "id": "rival_counter",
-      "purpose": "character",
-      "role": "rival",
-      "style": "light-q",
-      "state": "counter",
-      "format": "SVG",
-      "size": {
-        "width": 480,
-        "height": 560
-      },
-      "dimensions_px": {
-        "width": 480,
-        "height": 560
-      },
-      "bytes": {
-        "quality_80": 5322,
-        "quality_60": 5322
-      },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Broad angular middle-aged delegate, swept dark hair, strong eyebrows and maroon suit"
-    },
-    {
-      "id": "secretary_standby",
-      "purpose": "character",
-      "role": "secretary",
-      "style": "light-q",
-      "state": "standby",
-      "format": "SVG",
-      "size": {
-        "width": 480,
-        "height": 560
-      },
-      "dimensions_px": {
-        "width": 480,
-        "height": 560
-      },
-      "bytes": {
-        "quality_80": 4460,
-        "quality_60": 4460
-      },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Professional assistant, tied hair, rectangular frames, muted sage jacket and document"
-    },
-    {
-      "id": "secretary_report",
-      "purpose": "character",
-      "role": "secretary",
-      "style": "light-q",
-      "state": "report",
-      "format": "SVG",
-      "size": {
-        "width": 480,
-        "height": 560
-      },
-      "dimensions_px": {
-        "width": 480,
-        "height": 560
-      },
-      "bytes": {
-        "quality_80": 4623,
-        "quality_60": 4623
-      },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Professional assistant, tied hair, rectangular frames, muted sage jacket and document"
-    },
-    {
-      "id": "part_secretary_torso",
-      "purpose": "modular-part",
-      "role": "secretary",
-      "style": "light-q",
-      "state": "report",
-      "format": "SVG",
-      "size": {
-        "width": 480,
-        "height": 560
-      },
-      "dimensions_px": {
-        "width": 480,
-        "height": 560
-      },
-      "bytes": {
-        "quality_80": 1153,
-        "quality_60": 1153
-      },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Aligned transparent torso layer; shared 240×280 viewBox, origin 0,0; assemble in torso / head / hair / expression / badge / document / pose order"
-    },
-    {
-      "id": "part_secretary_head",
-      "purpose": "modular-part",
-      "role": "secretary",
-      "style": "light-q",
-      "state": "report",
-      "format": "SVG",
-      "size": {
-        "width": 480,
-        "height": 560
-      },
-      "dimensions_px": {
-        "width": 480,
-        "height": 560
-      },
-      "bytes": {
-        "quality_80": 704,
-        "quality_60": 704
-      },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Aligned transparent head layer; shared 240×280 viewBox, origin 0,0; assemble in torso / head / hair / expression / badge / document / pose order"
-    },
-    {
-      "id": "part_secretary_hair",
-      "purpose": "modular-part",
-      "role": "secretary",
-      "style": "light-q",
-      "state": "report",
-      "format": "SVG",
-      "size": {
-        "width": 480,
-        "height": 560
-      },
-      "dimensions_px": {
-        "width": 480,
-        "height": 560
-      },
-      "bytes": {
-        "quality_80": 715,
-        "quality_60": 715
-      },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Aligned transparent hair layer; shared 240×280 viewBox, origin 0,0; assemble in torso / head / hair / expression / badge / document / pose order"
-    },
-    {
-      "id": "part_secretary_expression",
-      "purpose": "modular-part",
-      "role": "secretary",
-      "style": "light-q",
-      "state": "report",
-      "format": "SVG",
-      "size": {
-        "width": 480,
-        "height": 560
-      },
-      "dimensions_px": {
-        "width": 480,
-        "height": 560
-      },
-      "bytes": {
-        "quality_80": 1015,
-        "quality_60": 1015
-      },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Aligned transparent expression layer; shared 240×280 viewBox, origin 0,0; assemble in torso / head / hair / expression / badge / document / pose order"
-    },
-    {
-      "id": "part_secretary_badge",
-      "purpose": "modular-part",
-      "role": "secretary",
-      "style": "light-q",
-      "state": "report",
-      "format": "SVG",
-      "size": {
-        "width": 480,
-        "height": 560
-      },
-      "dimensions_px": {
-        "width": 480,
-        "height": 560
-      },
-      "bytes": {
-        "quality_80": 418,
-        "quality_60": 418
-      },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Aligned transparent badge layer; shared 240×280 viewBox, origin 0,0; assemble in torso / head / hair / expression / badge / document / pose order"
-    },
-    {
-      "id": "part_secretary_document",
-      "purpose": "modular-part",
-      "role": "secretary",
-      "style": "light-q",
-      "state": "report",
-      "format": "SVG",
-      "size": {
-        "width": 480,
-        "height": 560
-      },
-      "dimensions_px": {
-        "width": 480,
-        "height": 560
-      },
-      "bytes": {
-        "quality_80": 485,
-        "quality_60": 485
-      },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Aligned transparent document layer; shared 240×280 viewBox, origin 0,0; assemble in torso / head / hair / expression / badge / document / pose order"
-    },
-    {
-      "id": "part_secretary_pose",
-      "purpose": "modular-part",
-      "role": "secretary",
-      "style": "light-q",
-      "state": "report",
-      "format": "SVG",
-      "size": {
-        "width": 480,
-        "height": 560
-      },
-      "dimensions_px": {
-        "width": 480,
-        "height": 560
-      },
-      "bytes": {
-        "quality_80": 691,
-        "quality_60": 691
-      },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Aligned transparent pose layer; shared 240×280 viewBox, origin 0,0; assemble in torso / head / hair / expression / badge / document / pose order"
-    },
-    {
-      "id": "secretary_reminder",
-      "purpose": "character",
-      "role": "secretary",
-      "style": "light-q",
-      "state": "reminder",
-      "format": "SVG",
-      "size": {
-        "width": 480,
-        "height": 560
-      },
-      "dimensions_px": {
-        "width": 480,
-        "height": 560
-      },
-      "bytes": {
-        "quality_80": 4501,
-        "quality_60": 4501
-      },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Professional assistant, tied hair, rectangular frames, muted sage jacket and document"
-    },
-    {
-      "id": "team_player_1",
-      "purpose": "supporting-character",
-      "role": "player-team",
-      "style": "light-q",
-      "state": "neutral",
-      "format": "SVG",
-      "size": {
-        "width": 480,
-        "height": 560
-      },
-      "dimensions_px": {
-        "width": 480,
-        "height": 560
-      },
-      "bytes": {
-        "quality_80": 2163,
-        "quality_60": 2163
-      },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Original supporting office delegate, subdued palette, no additional gameplay role"
-    },
-    {
-      "id": "team_player_2",
-      "purpose": "supporting-character",
-      "role": "player-team",
-      "style": "light-q",
-      "state": "neutral",
-      "format": "SVG",
-      "size": {
-        "width": 480,
-        "height": 560
-      },
-      "dimensions_px": {
-        "width": 480,
-        "height": 560
-      },
-      "bytes": {
-        "quality_80": 2498,
-        "quality_60": 2498
-      },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Original supporting office delegate, subdued palette, no additional gameplay role"
-    },
-    {
-      "id": "team_rival_1",
-      "purpose": "supporting-character",
-      "role": "rival-team",
-      "style": "light-q",
-      "state": "neutral",
-      "format": "SVG",
-      "size": {
-        "width": 480,
-        "height": 560
-      },
-      "dimensions_px": {
-        "width": 480,
-        "height": 560
-      },
-      "bytes": {
-        "quality_80": 2469,
-        "quality_60": 2469
-      },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Original supporting office delegate, subdued palette, no additional gameplay role"
-    },
-    {
-      "id": "team_rival_2",
-      "purpose": "supporting-character",
-      "role": "rival-team",
-      "style": "light-q",
-      "state": "neutral",
-      "format": "SVG",
-      "size": {
-        "width": 480,
-        "height": 560
-      },
-      "dimensions_px": {
-        "width": 480,
-        "height": 560
-      },
-      "bytes": {
-        "quality_80": 2185,
-        "quality_60": 2185
-      },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Original supporting office delegate, subdued palette, no additional gameplay role"
-    },
-    {
-      "id": "card_price_quote",
-      "purpose": "card",
-      "role": "price_quote",
-      "style": "engineering",
-      "state": "art",
-      "format": "SVG",
-      "size": {
-        "width": 480,
-        "height": 348
-      },
-      "dimensions_px": {
-        "width": 480,
-        "height": 348
-      },
-      "bytes": {
-        "quality_80": 1532,
-        "quality_60": 1532
-      },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Original simplified semiconductor engineering pictogram, no text or real marks"
-    },
-    {
-      "id": "card_yield_dashboard",
-      "purpose": "card",
-      "role": "yield_dashboard",
-      "style": "engineering",
-      "state": "art",
-      "format": "SVG",
-      "size": {
-        "width": 480,
-        "height": 348
-      },
-      "dimensions_px": {
-        "width": 480,
-        "height": 348
-      },
-      "bytes": {
-        "quality_80": 4924,
-        "quality_60": 4924
-      },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Original simplified semiconductor engineering pictogram, no text or real marks"
-    },
-    {
-      "id": "card_quality_containment",
-      "purpose": "card",
-      "role": "quality_containment",
-      "style": "engineering",
-      "state": "art",
-      "format": "SVG",
-      "size": {
-        "width": 480,
-        "height": 348
-      },
-      "dimensions_px": {
-        "width": 480,
-        "height": 348
-      },
-      "bytes": {
-        "quality_80": 1429,
-        "quality_60": 1429
-      },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Original simplified semiconductor engineering pictogram, no text or real marks"
-    },
-    {
-      "id": "card_dtco_workshop",
-      "purpose": "card",
-      "role": "dtco_workshop",
-      "style": "engineering",
-      "state": "art",
-      "format": "SVG",
-      "size": {
-        "width": 480,
-        "height": 348
-      },
-      "dimensions_px": {
-        "width": 480,
-        "height": 348
-      },
-      "bytes": {
-        "quality_80": 1626,
-        "quality_60": 1626
-      },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Original simplified semiconductor engineering pictogram, no text or real marks"
-    },
-    {
-      "id": "card_priority_slots",
-      "purpose": "card",
-      "role": "priority_slots",
-      "style": "engineering",
-      "state": "art",
-      "format": "SVG",
-      "size": {
-        "width": 480,
-        "height": 348
-      },
-      "dimensions_px": {
-        "width": 480,
-        "height": 348
-      },
-      "bytes": {
-        "quality_80": 1805,
-        "quality_60": 1805
-      },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Original simplified semiconductor engineering pictogram, no text or real marks"
+        "width": 560,
+        "height": 300
+      },
+      "quality_80": {
+        "bytes": 12808,
+        "sha256": "23b1e1105eccdcbe31092e1ac438ddb33d1f37f1acb30690d40dd7ba1213de16",
+        "width": 560,
+        "height": 300
+      },
+      "quality_60": {
+        "bytes": 10614,
+        "sha256": "113ff84502e8e1102c9f13b7119f0bd0fd893176bee1a42834244490b44af75f",
+        "width": 560,
+        "height": 300
+      }
     },
     {
       "id": "card_business_continuity",
-      "purpose": "card",
-      "role": "business_continuity",
-      "style": "engineering",
-      "state": "art",
-      "format": "SVG",
-      "size": {
-        "width": 480,
-        "height": 348
-      },
+      "format": "WebP",
       "dimensions_px": {
-        "width": 480,
-        "height": 348
+        "width": 560,
+        "height": 300
       },
-      "bytes": {
-        "quality_80": 2007,
-        "quality_60": 2007
+      "quality_80": {
+        "bytes": 18874,
+        "sha256": "2ea093ff073af1c41548a26aeef553689b1d7465d51500d9bb5270ead5259abd",
+        "width": 560,
+        "height": 300
       },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Original simplified semiconductor engineering pictogram, no text or real marks"
+      "quality_60": {
+        "bytes": 17172,
+        "sha256": "a22f3215c69dfbadbfd214cc58d6897279b0996b8ef39970890546787c3bcb1a",
+        "width": 560,
+        "height": 300
+      }
     },
     {
-      "id": "card_early_pdk",
-      "purpose": "card",
-      "role": "early_pdk",
-      "style": "engineering",
-      "state": "art",
-      "format": "SVG",
-      "size": {
-        "width": 480,
-        "height": 348
-      },
+      "id": "card_dtco_workshop",
+      "format": "WebP",
       "dimensions_px": {
-        "width": 480,
-        "height": 348
+        "width": 560,
+        "height": 300
       },
-      "bytes": {
-        "quality_80": 1442,
-        "quality_60": 1442
+      "quality_80": {
+        "bytes": 21150,
+        "sha256": "394563873698ba6923f1a5b898ecadf1ff4f1f74384870202e1ce13498efa452",
+        "width": 560,
+        "height": 300
       },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Original simplified semiconductor engineering pictogram, no text or real marks"
+      "quality_60": {
+        "bytes": 17818,
+        "sha256": "8bd7848f2df8df5702ac25313b2601529a7d420bf2f2596ee51d1e7e56ccd81d",
+        "width": 560,
+        "height": 300
+      }
     },
     {
       "id": "card_dual_site_supply",
-      "purpose": "card",
-      "role": "dual_site_supply",
-      "style": "engineering",
-      "state": "art",
-      "format": "SVG",
-      "size": {
-        "width": 480,
-        "height": 348
-      },
+      "format": "WebP",
       "dimensions_px": {
-        "width": 480,
-        "height": 348
+        "width": 560,
+        "height": 300
       },
-      "bytes": {
-        "quality_80": 2662,
-        "quality_60": 2662
+      "quality_80": {
+        "bytes": 17682,
+        "sha256": "6aa86727051c35e2d3fc1d4efd8bd8c6f49153bbcfb5e04616a46bf3c16b5ae8",
+        "width": 560,
+        "height": 300
       },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Original simplified semiconductor engineering pictogram, no text or real marks"
+      "quality_60": {
+        "bytes": 15492,
+        "sha256": "f3e54c5b345e1c9ef0baa329f3011fd9c0dc09ed4e87fd32310026358cb5b145",
+        "width": 560,
+        "height": 300
+      }
     },
     {
-      "id": "card_rival_yield_record",
-      "purpose": "card",
-      "role": "rival_yield_record",
-      "style": "engineering",
-      "state": "art",
-      "format": "SVG",
-      "size": {
-        "width": 480,
-        "height": 348
-      },
+      "id": "card_early_pdk",
+      "format": "WebP",
       "dimensions_px": {
-        "width": 480,
-        "height": 348
+        "width": 560,
+        "height": 300
       },
-      "bytes": {
-        "quality_80": 1879,
-        "quality_60": 1879
+      "quality_80": {
+        "bytes": 11870,
+        "sha256": "cff9f5d7ee29868180ae1bcf92a9c878b5e4229164ef907882dbbdc0a432310c",
+        "width": 560,
+        "height": 300
       },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Original simplified semiconductor engineering pictogram, no text or real marks"
+      "quality_60": {
+        "bytes": 10056,
+        "sha256": "943b7b0cdcaa13b147722ddf08d97181b8653c9a3e89e5bbf9c53327a1ca94b5",
+        "width": 560,
+        "height": 300
+      }
+    },
+    {
+      "id": "card_price_quote",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 560,
+        "height": 300
+      },
+      "quality_80": {
+        "bytes": 19506,
+        "sha256": "a7aa0d5a1a81b38d8a23786febe8f56e797911fd5552c10f2a163d98b53a4308",
+        "width": 560,
+        "height": 300
+      },
+      "quality_60": {
+        "bytes": 16952,
+        "sha256": "00772d6ac8a7fbf1fcf1f6ee18c7cc39de001f381c84dc77afa6633e911a35ee",
+        "width": 560,
+        "height": 300
+      }
+    },
+    {
+      "id": "card_priority_slots",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 560,
+        "height": 300
+      },
+      "quality_80": {
+        "bytes": 13610,
+        "sha256": "8c2cc0aed6675504b8ed7ba7bd72907278ba383921e28e5219bfa01458c32df1",
+        "width": 560,
+        "height": 300
+      },
+      "quality_60": {
+        "bytes": 11792,
+        "sha256": "014a0bba6904669a885de2582363137df49082cb3d76a48fa197eaee75248f19",
+        "width": 560,
+        "height": 300
+      }
+    },
+    {
+      "id": "card_quality_containment",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 560,
+        "height": 300
+      },
+      "quality_80": {
+        "bytes": 11300,
+        "sha256": "75a534dfba7134feb968b1e66c996fc7a9c9a39c7d57b70ebdd995c70852f17d",
+        "width": 560,
+        "height": 300
+      },
+      "quality_60": {
+        "bytes": 9866,
+        "sha256": "7530ec4f6ffe70e88a57901a60b6227831bd9f5f17c921b7bb65d2a3f9f79c9c",
+        "width": 560,
+        "height": 300
+      }
     },
     {
       "id": "card_rival_trusted_supply",
-      "purpose": "card",
-      "role": "rival_trusted_supply",
-      "style": "engineering",
-      "state": "art",
-      "format": "SVG",
-      "size": {
-        "width": 480,
-        "height": 348
-      },
+      "format": "WebP",
       "dimensions_px": {
-        "width": 480,
-        "height": 348
+        "width": 560,
+        "height": 300
       },
-      "bytes": {
-        "quality_80": 2767,
-        "quality_60": 2767
+      "quality_80": {
+        "bytes": 11460,
+        "sha256": "7ac8f2f1ccda7d3dcd574da8a1afe22b8ffa5f1d35b05b71958676fe2ac15657",
+        "width": 560,
+        "height": 300
       },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Original simplified semiconductor engineering pictogram, no text or real marks"
+      "quality_60": {
+        "bytes": 9826,
+        "sha256": "5c7a44b8b6ed6b9edfb8f65c56c0dc23c58bce3e9f137149cfe5dda4fdd2881a",
+        "width": 560,
+        "height": 300
+      }
     },
     {
-      "id": "card_back",
-      "purpose": "card",
-      "role": "back",
-      "style": "engineering",
-      "state": "art",
-      "format": "SVG",
-      "size": {
+      "id": "card_rival_yield_record",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 560,
+        "height": 300
+      },
+      "quality_80": {
+        "bytes": 16428,
+        "sha256": "73add0087143bedfe8fc49e6243bf6fea41da62e9bb3ea0cc2abd6eab69750db",
+        "width": 560,
+        "height": 300
+      },
+      "quality_60": {
+        "bytes": 15060,
+        "sha256": "0228b68048c13ec3dc025ea8460cfa976177be0d1cd4385352f88a4a2a694357",
+        "width": 560,
+        "height": 300
+      }
+    },
+    {
+      "id": "card_yield_dashboard",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 560,
+        "height": 300
+      },
+      "quality_80": {
+        "bytes": 13300,
+        "sha256": "9691fd66681166cdff62ab65e6b6ac32ce848db7e609e086d88818f10eb51389",
+        "width": 560,
+        "height": 300
+      },
+      "quality_60": {
+        "bytes": 11786,
+        "sha256": "1d1b1f42487b5a893e34fd0801a3db07fd2775eed4269f9c00d96a3589d8a1e3",
+        "width": 560,
+        "height": 300
+      }
+    },
+    {
+      "id": "client_neutral",
+      "format": "WebP",
+      "dimensions_px": {
         "width": 480,
-        "height": 348
+        "height": 560
       },
+      "quality_80": {
+        "bytes": 33168,
+        "sha256": "24de101d36850bb11a44387d072e5bcdce660bebf1d13639d27101d64f4a400e",
+        "width": 480,
+        "height": 560
+      },
+      "quality_60": {
+        "bytes": 26562,
+        "sha256": "dca6e24e1d01323ce2fba6441a843fb451181a38772f4baa8381ceb7f15b2f8d",
+        "width": 480,
+        "height": 560
+      }
+    },
+    {
+      "id": "client_positive",
+      "format": "WebP",
       "dimensions_px": {
         "width": 480,
-        "height": 348
+        "height": 560
       },
-      "bytes": {
-        "quality_80": 1065,
-        "quality_60": 1065
+      "quality_80": {
+        "bytes": 36246,
+        "sha256": "40ee0df21eaaa172ad9688b9c5764855aa98274e34b14600bb39152904bf4405",
+        "width": 480,
+        "height": 560
       },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Original simplified semiconductor engineering pictogram, no text or real marks"
+      "quality_60": {
+        "bytes": 29324,
+        "sha256": "1bba191640f189b575f8a532140bf325acdd93fa11261f077e8d9a5ad013f9de",
+        "width": 480,
+        "height": 560
+      }
     },
     {
-      "id": "flower_price",
-      "purpose": "H-floral-mark",
-      "role": "price",
-      "style": "H",
-      "state": "art",
-      "format": "SVG",
-      "size": {
-        "width": 36,
-        "height": 36
-      },
+      "id": "client_skeptical",
+      "format": "WebP",
       "dimensions_px": {
-        "width": 36,
-        "height": 36
+        "width": 480,
+        "height": 560
       },
-      "bytes": {
-        "quality_80": 790,
-        "quality_60": 790
+      "quality_80": {
+        "bytes": 31602,
+        "sha256": "4fa36b921b68895a272f4fab52e753a78a12924a7105006c48aeb9f76c9da9f6",
+        "width": 480,
+        "height": 560
       },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Original floral mark for 梅"
-    },
-    {
-      "id": "flower_tech",
-      "purpose": "H-floral-mark",
-      "role": "tech",
-      "style": "H",
-      "state": "art",
-      "format": "SVG",
-      "size": {
-        "width": 36,
-        "height": 36
-      },
-      "dimensions_px": {
-        "width": 36,
-        "height": 36
-      },
-      "bytes": {
-        "quality_80": 407,
-        "quality_60": 407
-      },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Original floral mark for 菖蒲"
-    },
-    {
-      "id": "flower_yield",
-      "purpose": "H-floral-mark",
-      "role": "yield",
-      "style": "H",
-      "state": "art",
-      "format": "SVG",
-      "size": {
-        "width": 36,
-        "height": 36
-      },
-      "dimensions_px": {
-        "width": 36,
-        "height": 36
-      },
-      "bytes": {
-        "quality_80": 337,
-        "quality_60": 337
-      },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Original floral mark for 芒＋月"
+      "quality_60": {
+        "bytes": 25318,
+        "sha256": "5b32f975a07b1b82adecdefbb3aeebdbd37e24941ce49b9cbcfd4d64a267f813",
+        "width": 480,
+        "height": 560
+      }
     },
     {
       "id": "flower_capacity",
-      "purpose": "H-floral-mark",
-      "role": "capacity",
-      "style": "H",
-      "state": "art",
-      "format": "SVG",
-      "size": {
-        "width": 36,
-        "height": 36
-      },
+      "format": "WebP",
       "dimensions_px": {
-        "width": 36,
-        "height": 36
+        "width": 72,
+        "height": 72
       },
-      "bytes": {
-        "quality_80": 501,
-        "quality_60": 501
+      "quality_80": {
+        "bytes": 1400,
+        "sha256": "be9aa7c66d992cd1b9e7157b0f99322bd25be13d131756945aa6c1b98b1e7790",
+        "width": 72,
+        "height": 72
       },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Original floral mark for 松"
-    },
-    {
-      "id": "flower_trust",
-      "purpose": "H-floral-mark",
-      "role": "trust",
-      "style": "H",
-      "state": "art",
-      "format": "SVG",
-      "size": {
-        "width": 36,
-        "height": 36
-      },
-      "dimensions_px": {
-        "width": 36,
-        "height": 36
-      },
-      "bytes": {
-        "quality_80": 980,
-        "quality_60": 980
-      },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Original floral mark for 藤"
+      "quality_60": {
+        "bytes": 1202,
+        "sha256": "f9c168fb321a8d2f033d5410e4b762bd2e51d6f454bdadbaf2c89d2e0854d6da",
+        "width": 72,
+        "height": 72
+      }
     },
     {
       "id": "flower_ecosystem",
-      "purpose": "H-floral-mark",
-      "role": "ecosystem",
-      "style": "H",
-      "state": "art",
-      "format": "SVG",
-      "size": {
-        "width": 36,
-        "height": 36
-      },
+      "format": "WebP",
       "dimensions_px": {
-        "width": 36,
-        "height": 36
+        "width": 72,
+        "height": 72
       },
-      "bytes": {
-        "quality_80": 932,
-        "quality_60": 932
+      "quality_80": {
+        "bytes": 2314,
+        "sha256": "f18ba1417dc352db56ace68100c717e68f7223c47eb751d7855dc70bf48e0fb4",
+        "width": 72,
+        "height": 72
       },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Original floral mark for 牡丹＋蝶"
+      "quality_60": {
+        "bytes": 2172,
+        "sha256": "2177283ab9fc488ad1aaa23b14fcf78107bc69251432420dcd7cc498dcbdbd4e",
+        "width": 72,
+        "height": 72
+      }
     },
     {
       "id": "flower_geo",
-      "purpose": "H-floral-mark",
-      "role": "geo",
-      "style": "H",
-      "state": "art",
-      "format": "SVG",
-      "size": {
-        "width": 36,
-        "height": 36
-      },
+      "format": "WebP",
       "dimensions_px": {
-        "width": 36,
-        "height": 36
+        "width": 72,
+        "height": 72
       },
-      "bytes": {
-        "quality_80": 398,
-        "quality_60": 398
+      "quality_80": {
+        "bytes": 2650,
+        "sha256": "50a9f3a219546608e0666542718650fd0865ffda97be294447b069f56c987534",
+        "width": 72,
+        "height": 72
       },
-      "creation": "Original hand-authored SVG paths, embedded as data URI; SVG is identical in both quality variants (not raster compressed)",
-      "generation_date": "2026-11-25",
-      "prompt_summary": "Original floral mark for 柳＋雨"
+      "quality_60": {
+        "bytes": 2364,
+        "sha256": "d3d716d5d368baf0ce583478a7cbaa150c4216c455e5aacab4be09fe3739aaec",
+        "width": 72,
+        "height": 72
+      }
+    },
+    {
+      "id": "flower_price",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 72,
+        "height": 72
+      },
+      "quality_80": {
+        "bytes": 1198,
+        "sha256": "790e5b39c0c261bdb07af42c5d1939fc159b93cd38281295e136d6e7e0240361",
+        "width": 72,
+        "height": 72
+      },
+      "quality_60": {
+        "bytes": 994,
+        "sha256": "3acfd2c83e7318171161f5e6d0d43f5605ed1db4cafb5388506fcb730b99d087",
+        "width": 72,
+        "height": 72
+      }
+    },
+    {
+      "id": "flower_tech",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 72,
+        "height": 72
+      },
+      "quality_80": {
+        "bytes": 1394,
+        "sha256": "d9cb11b9e5d0c53ea540c7fad165e73addf9ad9d9121d1a4bdd319803c9cdfee",
+        "width": 72,
+        "height": 72
+      },
+      "quality_60": {
+        "bytes": 1198,
+        "sha256": "628da445971e18ead2f5d5e47286ef86e1ab9360adf64681d43b98cb2abc5962",
+        "width": 72,
+        "height": 72
+      }
+    },
+    {
+      "id": "flower_trust",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 72,
+        "height": 72
+      },
+      "quality_80": {
+        "bytes": 1562,
+        "sha256": "0b262e50c22c24a31394de7ef2955ee9ac3228b5509b77ca31cc096261ffd36c",
+        "width": 72,
+        "height": 72
+      },
+      "quality_60": {
+        "bytes": 2080,
+        "sha256": "ae7b9d582730109b387e61fba930bac5fe9af2e0986156b0c8cdf66ffe8e0e54",
+        "width": 72,
+        "height": 72
+      }
+    },
+    {
+      "id": "flower_yield",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 72,
+        "height": 72
+      },
+      "quality_80": {
+        "bytes": 1984,
+        "sha256": "7dd14d3c0cc2792ab26b506906373ea5c212db54eb45ad21742ed8858da4402b",
+        "width": 72,
+        "height": 72
+      },
+      "quality_60": {
+        "bytes": 1714,
+        "sha256": "30730f3b6b5da627307313307fe3de0e55c55c59f5092b93786f536057eb61e1",
+        "width": 72,
+        "height": 72
+      }
+    },
+    {
+      "id": "player_neutral",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "quality_80": {
+        "bytes": 34546,
+        "sha256": "46c72d69084e14c8c7df0f7fb20e48e2aa53d9b943251fa3deac4e97d7ae2672",
+        "width": 480,
+        "height": 560
+      },
+      "quality_60": {
+        "bytes": 31506,
+        "sha256": "50a39afcba664f72c43f30bb5ba0d6ab5c5f9d007dfa6a3d446700c21b071cf8",
+        "width": 480,
+        "height": 560
+      }
+    },
+    {
+      "id": "player_offer",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "quality_80": {
+        "bytes": 39022,
+        "sha256": "dc5c73ea3e47666e57dc376af633fc84f7eeab9125aeacbc67a15171bb4cf72d",
+        "width": 480,
+        "height": 560
+      },
+      "quality_60": {
+        "bytes": 35490,
+        "sha256": "bdb546ecbeced9683b69e5db89555d1266fb58573ddd05f81f81510de53a8452",
+        "width": 480,
+        "height": 560
+      }
+    },
+    {
+      "id": "rig_player_badge",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "quality_80": {
+        "bytes": 28608,
+        "sha256": "91fc85ccb3c4f396d8fc51a1b941ef218bb782417f16253152b2ef5c90eb7e12",
+        "width": 480,
+        "height": 560
+      },
+      "quality_60": {
+        "bytes": 28328,
+        "sha256": "bee97753a790d5e1b9f87182c7802f8868eddb9c0957d3d5e249fdfde5f7fabb",
+        "width": 480,
+        "height": 560
+      }
+    },
+    {
+      "id": "rig_player_document",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "quality_80": {
+        "bytes": 28512,
+        "sha256": "15e97a82a70b24f9e869a5b4549f55a95e807ceace5f1feb8f2215cff1131322",
+        "width": 480,
+        "height": 560
+      },
+      "quality_60": {
+        "bytes": 27866,
+        "sha256": "9e2b6ae40bd8ca5b49452ddf480ef2e9078b240d814de4dad206b4b2a6a08b56",
+        "width": 480,
+        "height": 560
+      }
+    },
+    {
+      "id": "rig_player_head_neutral",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "quality_80": {
+        "bytes": 49462,
+        "sha256": "ae01754c272b63c3a07a10c30de73b7a8b02c3aedc1605ec0381e6b72937f6ac",
+        "width": 480,
+        "height": 560
+      },
+      "quality_60": {
+        "bytes": 45666,
+        "sha256": "38e55c612ced9d2a34cd0d3793b54fb2e8b686c0b8f143fc9d59fcbe8aeb6a9e",
+        "width": 480,
+        "height": 560
+      }
+    },
+    {
+      "id": "rig_player_head_talk",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "quality_80": {
+        "bytes": 57362,
+        "sha256": "7668c8110d8ba993c6136a013fa14c9b682045921270fe419c2c8ee7cd7ee5b1",
+        "width": 480,
+        "height": 560
+      },
+      "quality_60": {
+        "bytes": 52174,
+        "sha256": "07e4f57a3ba83e552f02b52ac6db12d5d2788a83b1d985532f025bd562e0800e",
+        "width": 480,
+        "height": 560
+      }
+    },
+    {
+      "id": "rig_player_left_fore",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "quality_80": {
+        "bytes": 27208,
+        "sha256": "28fa2c215ca44db698027c8d89ce86876cec9de0f8543f5d451bd834d2b39096",
+        "width": 480,
+        "height": 560
+      },
+      "quality_60": {
+        "bytes": 27122,
+        "sha256": "ebdcd1cb839de2d587031f66f6c7d340eff5c7f8332b7bb3650e45679c8a11ad",
+        "width": 480,
+        "height": 560
+      }
+    },
+    {
+      "id": "rig_player_left_open",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "quality_80": {
+        "bytes": 26838,
+        "sha256": "c72867236a83ede1aaac598c4cfb83785f026b095f84f057d9fdc32001317939",
+        "width": 480,
+        "height": 560
+      },
+      "quality_60": {
+        "bytes": 26668,
+        "sha256": "7201340a364659520fdbd2eaac98ee638e1379aae3ecf63977fcae5772264b35",
+        "width": 480,
+        "height": 560
+      }
+    },
+    {
+      "id": "rig_player_left_upper",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "quality_80": {
+        "bytes": 27224,
+        "sha256": "4719848f9e9e27320019f5e8e56902320c5657c8c2c5b6d3c1d7b9de3b08ce5d",
+        "width": 480,
+        "height": 560
+      },
+      "quality_60": {
+        "bytes": 27054,
+        "sha256": "cdc64eb1ea61bc6199898ddac43cd67d72564039e2f97bcf8e1e349606dc8d61",
+        "width": 480,
+        "height": 560
+      }
+    },
+    {
+      "id": "rig_player_legs",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "quality_80": {
+        "bytes": 29570,
+        "sha256": "2ce62d603c0805a7f030747bfe92cb4f5cbf5077e3d64ffa3ecbbf79471a94a8",
+        "width": 480,
+        "height": 560
+      },
+      "quality_60": {
+        "bytes": 28950,
+        "sha256": "30fd06c8c12e35290b52f7ac91072c111891b330fb38283c57bc6e6f301fd390",
+        "width": 480,
+        "height": 560
+      }
+    },
+    {
+      "id": "rig_player_pose_neutral",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "quality_80": {
+        "bytes": 34654,
+        "sha256": "889d8d98e768de1d2ad5120bafa3e0e5c727e8a66086e4665785348667ba6627",
+        "width": 480,
+        "height": 560
+      },
+      "quality_60": {
+        "bytes": 31288,
+        "sha256": "817b13e1a92745e4df9e7058ba92f39a34d3a24e95e6797171b091a7b3b46e10",
+        "width": 480,
+        "height": 560
+      }
+    },
+    {
+      "id": "rig_player_pose_offer",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "quality_80": {
+        "bytes": 39484,
+        "sha256": "419cba7f23a861028723b797d1f406f054d6cae22b310daac65d2f0d160e3cb7",
+        "width": 480,
+        "height": 560
+      },
+      "quality_60": {
+        "bytes": 34762,
+        "sha256": "fafa90dc65286882a3b1bc48b8d7b570d659d2de24a3702d18ccc50b93591a9c",
+        "width": 480,
+        "height": 560
+      }
+    },
+    {
+      "id": "rig_player_right_fore",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "quality_80": {
+        "bytes": 27176,
+        "sha256": "a062d7853ddf51585a561d14da199a94764b5d58812c3c258065f6a0f35017c5",
+        "width": 480,
+        "height": 560
+      },
+      "quality_60": {
+        "bytes": 26980,
+        "sha256": "d3f2a78635229db71003c8c8299554c6f8d9990cf9218a897abe3598b794e316",
+        "width": 480,
+        "height": 560
+      }
+    },
+    {
+      "id": "rig_player_right_upper",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "quality_80": {
+        "bytes": 27244,
+        "sha256": "e92e57a289dc2650b56cc7215d183e60d5050d724f3972d6a985c6de15e546d9",
+        "width": 480,
+        "height": 560
+      },
+      "quality_60": {
+        "bytes": 27046,
+        "sha256": "e59069001e3b5f70e6d2d352bf3985a07fe6af3a9c38f9348b7515ea36f74aec",
+        "width": 480,
+        "height": 560
+      }
+    },
+    {
+      "id": "rig_player_torso",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "quality_80": {
+        "bytes": 27554,
+        "sha256": "9c57aa2f43e50d9bae1ef812b6e809d1e6c04d456d616610efcecfc72ccb8a8b",
+        "width": 480,
+        "height": 560
+      },
+      "quality_60": {
+        "bytes": 26844,
+        "sha256": "40e39a6fc5bddeaaf92ebc1da4450cbacbb8f3293b98565508f0ed2b906c9ed0",
+        "width": 480,
+        "height": 560
+      }
+    },
+    {
+      "id": "rig_secretary_badge",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "quality_80": {
+        "bytes": 28618,
+        "sha256": "91b57fadd19e9e4c20a6c69a59423defe01b40f67e209a457efa933376f330a8",
+        "width": 480,
+        "height": 560
+      },
+      "quality_60": {
+        "bytes": 28394,
+        "sha256": "0a5fd91c349d206b5948b77239c80daea3f37de475c698f6415fe833a30c97ce",
+        "width": 480,
+        "height": 560
+      }
+    },
+    {
+      "id": "rig_secretary_document",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "quality_80": {
+        "bytes": 28604,
+        "sha256": "868cf3cee5cbd101ae13b5adb2ed2624ad2a07a5e35a3c793a26e4635b39024d",
+        "width": 480,
+        "height": 560
+      },
+      "quality_60": {
+        "bytes": 27896,
+        "sha256": "ba02a13c0dad9d538d150cfb20914251c6f7e16eb98bae589861039184eb84f5",
+        "width": 480,
+        "height": 560
+      }
+    },
+    {
+      "id": "rig_secretary_head_neutral",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "quality_80": {
+        "bytes": 50430,
+        "sha256": "60c88b789d825a3152bedbf3d35530ac98fe2f2bad49c53a0e36853012d679cd",
+        "width": 480,
+        "height": 560
+      },
+      "quality_60": {
+        "bytes": 46374,
+        "sha256": "350ea295d8089c06a90b19473f4fe759818132bc3a9a1718597c48e93fcf3a2e",
+        "width": 480,
+        "height": 560
+      }
+    },
+    {
+      "id": "rig_secretary_head_talk",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "quality_80": {
+        "bytes": 50546,
+        "sha256": "1fa31d85d90ac7ab8d76d2682dd4de461d91bd19576eac3f1f53b96466de6f37",
+        "width": 480,
+        "height": 560
+      },
+      "quality_60": {
+        "bytes": 46522,
+        "sha256": "1ae145bca814f0c5a44fb8be52aa741a0110cafff9781caf07176f2ddbe180b5",
+        "width": 480,
+        "height": 560
+      }
+    },
+    {
+      "id": "rig_secretary_left_fore",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "quality_80": {
+        "bytes": 27200,
+        "sha256": "8df2c7125b15f4ffeac1e86044ce1fe47dc2d605aedb285f07762b4d064ef47b",
+        "width": 480,
+        "height": 560
+      },
+      "quality_60": {
+        "bytes": 27052,
+        "sha256": "8733de0643fba7c4e2b2cba0c116e7d30d9f3e8194c77cdbd662bacf3ecd7de6",
+        "width": 480,
+        "height": 560
+      }
+    },
+    {
+      "id": "rig_secretary_left_upper",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "quality_80": {
+        "bytes": 27598,
+        "sha256": "b949bfd26ceea542194b6d1ab7e26b14f420fcf0e39190622645f7eed0d055d0",
+        "width": 480,
+        "height": 560
+      },
+      "quality_60": {
+        "bytes": 27466,
+        "sha256": "48b0bfcd427ccb2382a6e6c28eca25d93ed6a00f5bd068259df32802b153b88a",
+        "width": 480,
+        "height": 560
+      }
+    },
+    {
+      "id": "rig_secretary_legs",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "quality_80": {
+        "bytes": 29644,
+        "sha256": "f0e85178f2ecccdcd0516d035caa3d60cdf8448433ff1877341e35e4b4a55781",
+        "width": 480,
+        "height": 560
+      },
+      "quality_60": {
+        "bytes": 28974,
+        "sha256": "2f86337f5d9553b5984e3f077c3e883eb477fd5fe58b85e4f4f4baa02fea8931",
+        "width": 480,
+        "height": 560
+      }
+    },
+    {
+      "id": "rig_secretary_pose_reminder",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "quality_80": {
+        "bytes": 45338,
+        "sha256": "bd5b3fb99da5c2e5e7241306df7dfae5e34d98c8c688221efb8a19cec5b93b3b",
+        "width": 480,
+        "height": 560
+      },
+      "quality_60": {
+        "bytes": 40524,
+        "sha256": "044cf184d6f720e1039ff48d4665ec1164ec4d4e9311fc1c77c3fb83f8e11bbc",
+        "width": 480,
+        "height": 560
+      }
+    },
+    {
+      "id": "rig_secretary_pose_report",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "quality_80": {
+        "bytes": 39716,
+        "sha256": "fd7c0b0a28b7a101f022a7f9487fcd117db918fa76deab15ddf93eda94918933",
+        "width": 480,
+        "height": 560
+      },
+      "quality_60": {
+        "bytes": 35928,
+        "sha256": "3db736673b2078f04a35d1d697beb51c437c73aa7befb945b566c282a84045bb",
+        "width": 480,
+        "height": 560
+      }
+    },
+    {
+      "id": "rig_secretary_pose_standby",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "quality_80": {
+        "bytes": 42010,
+        "sha256": "403e22cb968351925d8bcf7089d86a5df091d120c8858303da4bd7a2774257a0",
+        "width": 480,
+        "height": 560
+      },
+      "quality_60": {
+        "bytes": 37236,
+        "sha256": "a8b583e8a5f4c18919935fd0199d67409e39e4d9f9f0c133c571666d2348fd3a",
+        "width": 480,
+        "height": 560
+      }
+    },
+    {
+      "id": "rig_secretary_right_fore",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "quality_80": {
+        "bytes": 27194,
+        "sha256": "2421d3808bc8feefa40a9f96fbbdd4eed68370468efaf288b92e74ad6089af33",
+        "width": 480,
+        "height": 560
+      },
+      "quality_60": {
+        "bytes": 27032,
+        "sha256": "4e481ae90fbf5e20d4dd30a4dd4f22905d4e4293524db4c06e41174e5d4d7e9a",
+        "width": 480,
+        "height": 560
+      }
+    },
+    {
+      "id": "rig_secretary_right_open",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "quality_80": {
+        "bytes": 26868,
+        "sha256": "4e0ed7c5f41b08cfd288b78fa585ed89d19ab433abb32ae10bd6a80d7a8e0f3a",
+        "width": 480,
+        "height": 560
+      },
+      "quality_60": {
+        "bytes": 26644,
+        "sha256": "bd77c8b57a12f2ba2a462484a16761a626d0aee8da2563e0094c9746eec0613e",
+        "width": 480,
+        "height": 560
+      }
+    },
+    {
+      "id": "rig_secretary_right_upper",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "quality_80": {
+        "bytes": 27598,
+        "sha256": "b9ad07e158b3774354088d5d68ed35f1df44316f25f231aca26d4a638d72721e",
+        "width": 480,
+        "height": 560
+      },
+      "quality_60": {
+        "bytes": 27390,
+        "sha256": "141fa90572cab1aa9a5562a84681ba54bca17007b5ebd757a46272b045e69c91",
+        "width": 480,
+        "height": 560
+      }
+    },
+    {
+      "id": "rig_secretary_torso",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "quality_80": {
+        "bytes": 29382,
+        "sha256": "bbe80ba00889f231b242dbc3fd20a6d4ccf6b65b61fd52eaccc5bfcc2962d32a",
+        "width": 480,
+        "height": 560
+      },
+      "quality_60": {
+        "bytes": 29398,
+        "sha256": "ce6b60bb01ee2d2c1bf97b91286c47c7a940e0d6250c6f31765e38a65f1f7f1c",
+        "width": 480,
+        "height": 560
+      }
+    },
+    {
+      "id": "rival_counter",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "quality_80": {
+        "bytes": 38164,
+        "sha256": "7cfdf817077a6796d6a8aea11ba8086be199ac6978a7efb636aeb2cefd202657",
+        "width": 480,
+        "height": 560
+      },
+      "quality_60": {
+        "bytes": 30996,
+        "sha256": "cecd08f1f25859626a9c57d89eeab4df8000d84365d59c576752782fb1450d88",
+        "width": 480,
+        "height": 560
+      }
+    },
+    {
+      "id": "rival_neutral",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "quality_80": {
+        "bytes": 33958,
+        "sha256": "4970ff74ca97944c13484045f45569bec855c11212653f46bffd1f2bee3a9252",
+        "width": 480,
+        "height": 560
+      },
+      "quality_60": {
+        "bytes": 27520,
+        "sha256": "aad7a65f7245289b62dcd52af7e6c139af6146334ca75d33d579a1cc1bd6f686",
+        "width": 480,
+        "height": 560
+      }
     },
     {
       "id": "room",
-      "purpose": "background",
-      "role": "room",
-      "style": "industrial",
-      "state": "scene",
       "format": "WebP",
-      "size": {
-        "width": 1600,
-        "height": 700
-      },
       "dimensions_px": {
         "width": 1600,
         "height": 700
       },
-      "bytes": {
-        "quality_80": 25154,
-        "quality_60": 17886
+      "quality_80": {
+        "bytes": 35220,
+        "sha256": "28dc356f801f8306c6bae0a90fc8a9f2a6ff3d35d028fe43e5ff71c17f61f06a",
+        "width": 1600,
+        "height": 700
       },
-      "creation": "original hand-authored SVG vector illustrated and rasterized with CairoSVG; transparent WebP for characters",
-      "generation_date": "2026-11-19",
-      "prompt_summary": "Original fictional corporate semiconductor negotiators; no references to living people, existing characters or original BeOS art; custom technical wafer diagrams."
+      "quality_60": {
+        "bytes": 27906,
+        "sha256": "2d8ba4f6822880579cdd289c84edc96302f5a13af55a6c27cbb5861eabe5e780",
+        "width": 1600,
+        "height": 700
+      }
+    },
+    {
+      "id": "secretary_reminder",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "quality_80": {
+        "bytes": 44912,
+        "sha256": "e99198db6760717f286b51a5a1e7e589d4ae7a226ec1c0536d0b6a208280892c",
+        "width": 480,
+        "height": 560
+      },
+      "quality_60": {
+        "bytes": 41122,
+        "sha256": "e46eb171449cb4848b94d71f09884a04763cf76eba2e5a42c60e70e9fea6412a",
+        "width": 480,
+        "height": 560
+      }
+    },
+    {
+      "id": "secretary_report",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "quality_80": {
+        "bytes": 39412,
+        "sha256": "0007892c0c916350a21a171a108b2ed386dcb275c5b072f751604dd76a84ad23",
+        "width": 480,
+        "height": 560
+      },
+      "quality_60": {
+        "bytes": 35976,
+        "sha256": "05f968fef54f1fe888d131cc7add3de011d33b28d1a521b415ff56d875b1759d",
+        "width": 480,
+        "height": 560
+      }
+    },
+    {
+      "id": "secretary_standby",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "quality_80": {
+        "bytes": 41484,
+        "sha256": "2d55c43989e938bcc3970f56fd0dbce05fdbe1692b84cfd7661c3bb0aa05e8d8",
+        "width": 480,
+        "height": 560
+      },
+      "quality_60": {
+        "bytes": 37758,
+        "sha256": "342061e665e66cee136abc40b4bcbef31006a8dc6a234d243ba40b43356447ca",
+        "width": 480,
+        "height": 560
+      }
+    },
+    {
+      "id": "table",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 800,
+        "height": 206
+      },
+      "quality_80": {
+        "bytes": 15006,
+        "sha256": "937766c5416d0c0fec2f99d9f7bae5a8c8f726a9754782ae40e5d06f3669cfc8",
+        "width": 800,
+        "height": 206
+      },
+      "quality_60": {
+        "bytes": 13430,
+        "sha256": "e7ad38f01ac26284c8e0366a718f8c120b75dd62236b142f0b733ffbe70bfa75",
+        "width": 800,
+        "height": 206
+      }
+    },
+    {
+      "id": "team_player_1",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "quality_80": {
+        "bytes": 31494,
+        "sha256": "b4aeea6d6beb5f1bc8e8cbc58b8be3a54557626bd9e2116fc9b14a3dbe9607f5",
+        "width": 480,
+        "height": 560
+      },
+      "quality_60": {
+        "bytes": 26004,
+        "sha256": "7832cf34c218c0bd803a9e417a043f75d081ff1376d500ad79533b5d7c4510db",
+        "width": 480,
+        "height": 560
+      }
+    },
+    {
+      "id": "team_player_2",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "quality_80": {
+        "bytes": 33314,
+        "sha256": "8a926d4985d2d0c1eb35a09ec040a290e3e2f80064e74763680b7f61bc8493e0",
+        "width": 480,
+        "height": 560
+      },
+      "quality_60": {
+        "bytes": 26752,
+        "sha256": "630b74fbd9375fa33533764b0820f441a8413491a3191ef4bf8413ea048a93da",
+        "width": 480,
+        "height": 560
+      }
+    },
+    {
+      "id": "team_rival_1",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "quality_80": {
+        "bytes": 31676,
+        "sha256": "1052aa759c102b5ef8e3b9d870d17532ac163fd80dde7fef9af23b65b2b0efde",
+        "width": 480,
+        "height": 560
+      },
+      "quality_60": {
+        "bytes": 25864,
+        "sha256": "7bbaa76e438977787818c7cb3e0bf9d9d47e9719f440603312d6b559a54a7d6b",
+        "width": 480,
+        "height": 560
+      }
+    },
+    {
+      "id": "team_rival_2",
+      "format": "WebP",
+      "dimensions_px": {
+        "width": 480,
+        "height": 560
+      },
+      "quality_80": {
+        "bytes": 28104,
+        "sha256": "0b3f1c48b21b531de7f2789e9e2a1a1025406c57ae0ec38b81a8cea38647e1db",
+        "width": 480,
+        "height": 560
+      },
+      "quality_60": {
+        "bytes": 22668,
+        "sha256": "7b3775737480fd914fdc49bf8c0f700e2c3d5095893f20a796a67793c5c1f33c",
+        "width": 480,
+        "height": 560
+      }
     }
+  ],
+  "limitations": [
+    "Inventory generated from original inline WebP bytes; source prompts, layered source files, original provenance manifest and original ZIP unavailable. Not a substitute for original art provenance.",
+    "No new browser, native-device, blind test or independent technical review; preserve Draft #84."
   ]
 }
