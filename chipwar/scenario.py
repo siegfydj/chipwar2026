@@ -565,7 +565,8 @@ def _check_rival_axis(axis: object, time_quarters: Optional[int] = None) -> None
 def check_rival_axis_against(axis: dict, rivals: List[dict], start_year: int, base_year: int, end_year: int) -> None:
     """The checks that need the competitors data (save load, after the shape check): every id is a known rival; an
     ``enter`` shift only for a rival that enters after the company starts, an ``exit`` shift only for one that leaves
-    inside the game (the only ones the draw ever moves); and the moved rival still enters before it leaves."""
+    inside the game (the only ones the draw ever moves). The resulting dates must remain in the draw's
+    game window, and the moved rival still enters before it leaves."""
     rows = {r["id"]: r for r in rivals}
     unknown = sorted({rid for key in ("offset", "enter", "exit") for rid in axis.get(key, {})} - set(rows))
     if unknown:
@@ -580,7 +581,13 @@ def check_rival_axis_against(axis: dict, rivals: List[dict], start_year: int, ba
             raise ValueError(f"world.axes.rivals.enter.{rid}: this rival is already in the market at the start")
         if rid in leave and not (x0 is not None and t_start + 1 < x0 <= t_end + 1):
             raise ValueError(f"world.axes.rivals.exit.{rid}: this rival does not leave inside the game")
-        if x0 is not None and e0 + enter.get(rid, 0) >= x0 + leave.get(rid, 0):
+        e1 = e0 + enter.get(rid, 0)
+        x1 = None if x0 is None else x0 + leave.get(rid, 0)
+        if rid in enter and not (t_start < e1 <= t_end):
+            raise ValueError(f"world.axes.rivals.enter.{rid}: moved entry is outside the game window")
+        if rid in leave and not (x1 is not None and t_start < x1 <= t_end + 1):
+            raise ValueError(f"world.axes.rivals.exit.{rid}: moved exit is outside the game window")
+        if x1 is not None and e1 >= x1:
             raise ValueError(f"world.axes.rivals.{rid}: it would leave before it enters")
 
 

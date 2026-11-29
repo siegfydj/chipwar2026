@@ -391,6 +391,37 @@ def test_a_rival_that_would_leave_before_it_enters_is_rejected():
         scenario.check_rival_axis_against({"enter": {"brief": 3}, "exit": {"brief": -1}}, [row], BASE, BASE, END)
 
 
+@pytest.mark.parametrize("company,key,rival,shift", [
+    ("tsmc", "enter", "chartered", -8),  # would arrive in the opening quarter, rather than after it
+    ("globalfoundries", "exit", "chartered", -4),  # would leave in the opening quarter
+])
+def test_rival_moved_outside_window_is_rejected_on_load(company, key, rival, shift):
+    d = to_dict(SemiconductorEngine(seed=3, company=company, offset="big"))
+    rivals = d["world"]["axes"]["rivals"]
+    bad = {**rivals, key: {**rivals[key], rival: shift}}
+    with pytest.raises(ActionError) as exc:
+        from_dict(_saved(bad, d))
+    assert exc.value.code == "save_invalid"
+    assert "outside the game window" in exc.value.params["reason"]
+
+
+@pytest.mark.parametrize("axis,row,start", [
+    ({"enter": {"r": 4}}, {"id": "r", "enter_year": END}, BASE),
+    ({"exit": {"r": 1}}, {"id": "r", "enter_year": BASE, "exit_year": END}, BASE),
+])
+def test_rival_moved_past_final_quarter_is_rejected(axis, row, start):
+    with pytest.raises(ValueError, match="outside the game window"):
+        scenario.check_rival_axis_against(axis, [row], start, BASE, END)
+
+
+def test_rival_window_boundary_quarters_are_accepted():
+    row = {"id": "r", "enter_year": BASE + 2, "exit_year": END}
+    scenario.check_rival_axis_against({"enter": {"r": -7}}, [row], BASE, BASE, END)
+    scenario.check_rival_axis_against({"exit": {"r": 0}}, [row], BASE, BASE, END)
+    late = {"id": "late", "enter_year": END}
+    scenario.check_rival_axis_against({"enter": {"late": 3}}, [late], BASE, BASE, END)
+
+
 @pytest.mark.parametrize("level", ["small", "mid", "big"])
 def test_every_drawn_rivals_axis_passes_the_load_checks(level):
     """The checks only reject what the draw can never produce: every company, level and seed loads."""

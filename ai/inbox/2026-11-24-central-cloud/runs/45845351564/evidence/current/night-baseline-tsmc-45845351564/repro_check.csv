@@ -1,0 +1,11 @@
+variant,company,offset,policy,seed,outcome,end,year,node,mcap,cash,first_profit,0.18um,28nm,7nm
+base,tsmc,mid,competent,1,term,任期結束。最終市值 558260 億,2030 Q4,2nm,558259.59,73267.07,1989,2000,2013,2019
+base,tsmc,mid,competent,2,bankruptcy,公司破產,2007 Q1,0.25um,147.71,-115.28,1989,,,
+base,tsmc,mid,competent,3,bankruptcy,破產清算：帳面淨值連續 4 季為負（最終淨值 -1305.7 億）。,2023 Q2,7nm,0.0,-166.95,1988,2000,2016,2022
+base,tsmc,mid,competent,4,bankruptcy,公司破產,2008 Q2,0.18um,331.22,-81.77,1989,2008,,
+base,tsmc,mid,competent,5,term,任期結束。最終市值 433576 億,2030 Q4,2nm,433576.05,44666.36,1989,2001,2014,2020
+base,tsmc,mid,spam,1,bankruptcy,公司破產,1988 Q3,2um,115.21,-19.43,,,,
+base,tsmc,mid,spam,2,bankruptcy,公司破產,1988 Q3,2um,115.44,-19.31,,,,
+base,tsmc,mid,spam,3,bankruptcy,公司破產,1988 Q2,2um,118.18,-17.01,,,,
+base,tsmc,mid,spam,4,bankruptcy,公司破產,1988 Q3,2um,114.98,-19.64,,,,
+base,tsmc,mid,spam,5,bankruptcy,公司破產,1988 Q3,2um,113.71,-20.79,,,,
