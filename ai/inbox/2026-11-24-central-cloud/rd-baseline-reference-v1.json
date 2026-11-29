@@ -1,0 +1,27 @@
+{
+  "source_sha": "4061c34d8971b44f4ae8364d308aca2e52eb2797",
+  "checkpoint_zip_sha256": "e8f8d4c902e897800dd9757c0388e06c8f054d7c159c9e3a3078b3d4da14cd40",
+  "complete_rd_zip_sha256": "820a178438c0e4e55bf8177182c7b9e92df75dd625ed4f4986c82e884899e51c",
+  "merged_csv_sha256": {
+    "competent.csv": "aa6c44c3fe838ad6a6f9a708928e0c42b4fcd4605255172940d0f18b67310c7d",
+    "spam.csv": "59fc53e5b17af7308dbf2b1fb5a34d3840ffb258066399631b09572dbf0ae952"
+  },
+  "canonicalization": "Remove variant; sort by (company, offset, policy, integer seed); UTF-8 JSON sort_keys=True, separators=(',', ':'), ensure_ascii=True. Retain CSV string values. SHA-256. Digests independently computed from original checkpoint and seven downloaded continuation CSVs after complete-grid and checksum verification; direct full-field baseline comparison succeeded.",
+  "original_0_35_rows": 1280,
+  "continuation_0_35_rows": 1120,
+  "matched_rows": 2400,
+  "mismatch_rows": 0,
+  "original_0_35_sha256": "b440985facccbc9984a0a3893d28c8f0732caaad23d9901f086434d1e6b309c2",
+  "continuation_0_35_sha256": "7aa18c74b3cdce8c28548eeaee52452ff9d0ab4698b5330d4817e9846525cb0c",
+  "all_0_35_sha256": "2babc77f352a234a7b923bec968e6b0dc7151e62f559eb79d4260deb786191e5",
+  "baseline_git_blobs": {
+    "matrix_tsmc.csv": "d180b4f3e08698107025f6a2f1dbbb4a69c238c2",
+    "matrix_umc.csv": "221f92275b754eae0a42282b7b6961643f51e6a8",
+    "matrix_chartered.csv": "e17ddeb9ec885259e99cf894c010555f20eb479a",
+    "matrix_samsung.csv": "27c4fc49498224e736a34e2a4c2a3726062c2f12",
+    "matrix_globalfoundries.csv": "27836e5b52a9764f62b31f2da96cffeec3a44ae5",
+    "matrix_smic.csv": "5a98c9b81276ef1871e3b4c4201d799a99c5daba",
+    "matrix_intel_foundry.csv": "6212a2d1123b676686e72c7712c87f8883f050ec",
+    "matrix_startup.csv": "1a6f8122e82a9fc017bb81dc45824ef1249601d3"
+  }
+}

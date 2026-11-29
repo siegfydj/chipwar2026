@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "mode": "baseline",
+  "company": "samsung",
+  "source_sha": "4061c34d8971b44f4ae8364d308aca2e52eb2797",
+  "rows": 1600,
+  "duplicates": 0,
+  "missing": 0,
+  "unexpected": 0,
+  "file": "matrix_samsung.csv",
+  "sha256": "2030d22194ac77fedaaf4219cb13663ee631253f6c17ee15ce09486bf1e50c26"
+}

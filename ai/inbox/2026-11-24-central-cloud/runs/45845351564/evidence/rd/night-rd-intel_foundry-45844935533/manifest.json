@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "mode": "rd",
+  "company": "intel_foundry",
+  "source_sha": "4061c34d8971b44f4ae8364d308aca2e52eb2797",
+  "rows": 1120,
+  "duplicates": 0,
+  "missing": 0,
+  "unexpected": 0,
+  "file": "competent_intel_foundry_21_100.csv",
+  "sha256": "84c19bbfedf2a7c8c21c92998693282f4349eab8e3b97d33c3e2765060045117"
+}
