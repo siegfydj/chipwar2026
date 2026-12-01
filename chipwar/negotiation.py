@@ -23,6 +23,7 @@ rival card   criterion c or rival_<c> -> mods_rival[c]  += v   (the rival streng
 from __future__ import annotations
 
 from typing import TYPE_CHECKING, Dict, List, Optional, Tuple
+import copy
 
 from . import competitors as comp
 from . import traits as tr
@@ -199,12 +200,14 @@ def start_meeting(eng: "SemiconductorEngine"):
     if all(m["done"] for m in members):
         finish_meeting(eng)
         return
+    from . import gigo
     deck = sorted(cid for cid, card in cards(eng).items() if card["side"] == "player"
-                  and _static_ok(eng, card))
+                  and _static_ok(eng, card) and gigo.in_deck(card))
     eng.rng.shuffle(deck)
     meeting["deck"] = deck
     from . import card_rules as cr
     meeting["global"] = cr.draw_global(eng)        # None (and no rng use) unless card_rules is enabled
+    gigo.start(eng, meeting, "annual")              # C5: rival GIGO count and inherited curses (no rng)
     meeting["current"] = next(i for i, m in enumerate(members) if not m["done"])
     _refill(eng)
     _open_member(eng, members[meeting["current"]])
@@ -224,7 +227,9 @@ def _peek_rival_first(eng: "SemiconductorEngine", member: dict) -> Optional[dict
     """The card the rival would play first next (read-only twin of rival_play's greedy choice)."""
     from . import card_rules as cr
     rid = member["rival_id"]
+    from . import gigo
     left = _by_difficulty(eng, "rival_ap_per_round") + cr.rival_ap_bonus(eng, eng.pending_meeting.get("global"))
+    left = max(0, left + gigo.rival_ap_delta(member, eng.pending_meeting["round"]))
     pool = cards(eng)
     deck = sorted(cid for cid, c in pool.items() if c["side"] == "rival" and rid in (c.get("rivals") or []))
     cand = [pool[cid] for cid in deck if cid not in member["rival_used"] and pool[cid]["ap"] <= left]
@@ -234,7 +239,8 @@ def _peek_rival_first(eng: "SemiconductorEngine", member: dict) -> Optional[dict
 
 def _refill(eng: "SemiconductorEngine"):
     mt = eng.pending_meeting
-    while len(mt["hand"]) < cfg(eng)["hand_size"] and mt["deck"]:
+    from . import gigo
+    while gigo.hand_count(mt) < cfg(eng)["hand_size"] and mt["deck"]:
         mt["hand"].append(mt["deck"].pop(0))
 
 
@@ -318,6 +324,8 @@ def play_card(eng: "SemiconductorEngine", card_id: str) -> dict:
     card = cards(eng).get(card_id)
     from .action_checks import require_action
     require_action(eng, "card_core", card_id=card_id)
+    from . import gigo
+    gigo.snapshot(eng, member, mt["round"])                 # C5: round-start scores, for a later void
     cost = card.get("cost") or {}
     eng.player.cash -= cost.get("cash", 0) or 0
     member["margin_pct"] += cost.get("margin_pct", 0) or 0
@@ -337,6 +345,8 @@ def play_card(eng: "SemiconductorEngine", card_id: str) -> dict:
         mt["ap"] = max(0, mt["ap"] - int(cr.cfg(eng)["trap_rival_ap_penalty"]))
     if card.get("special_kind"):
         cr.apply_special(eng, member, card, mt["round"])
+        if card["special_kind"] in gigo.KINDS:
+            gigo.player_special(eng, mt, member, card, mt["round"], cfg(eng)["rounds"], "annual")
     return member
 
 
@@ -346,7 +356,9 @@ def rival_play(eng: "SemiconductorEngine", member: dict) -> List[str]:
     deck = sorted(cid for cid, c in cards(eng).items() if c["side"] == "rival" and rid in (c.get("rivals") or []))
     from . import card_rules as cr
     gid = eng.pending_meeting.get("global")
+    from . import gigo
     left = _by_difficulty(eng, "rival_ap_per_round") + cr.rival_ap_bonus(eng, gid)
+    left = max(0, left + gigo.rival_ap_delta(member, eng.pending_meeting["round"]))
     played = []
     while True:
         cand = [cards(eng)[cid] for cid in deck if cid not in member["rival_used"] and cards(eng)[cid]["ap"] <= left]
@@ -368,20 +380,29 @@ def rival_play(eng: "SemiconductorEngine", member: dict) -> List[str]:
     return played
 
 
+def _probe(eng: "SemiconductorEngine", member: dict, card: dict) -> float:
+    """Support after this card (read-only; ignores a hidden trap, which staff cannot see)."""
+    m = copy.deepcopy(member)
+    _apply_effects(eng, m, card, "player")
+    return m["support"]
+
+
 def auto_play(eng: "SemiconductorEngine", member: Optional[dict] = None) -> List[str]:
     """Play the current round for the player with the rival's greedy rule, skipping cards whose cash
     cost exceeds 20% of current cash (simulation bot / "delegate to staff")."""
     _require_meeting(eng)
     member = member or current_member(eng)
     mt = eng.pending_meeting
-    played = []
+    from . import gigo
+    played = gigo.auto_discard(eng, mt, lambda cid: play_card(eng, cid))   # C5: drop curses first
     while True:
         cand = []
         for cid in mt["hand"]:
             card = cards(eng)[cid]
             if (card.get("cost") or {}).get("cash", 0) > AUTO_CASH_SHARE * max(0.0, eng.player.cash):
                 continue
-            if card_playable(eng, card, member)[0] and card_value(eng, member, card) > 0:
+            if card_playable(eng, card, member)[0] and card_value(eng, member, card) > 0 \
+                    and (not gigo.enabled(eng) or gigo.staff_ok(eng, mt, member, mt["round"], _probe(eng, member, card))):
                 cand.append(card)
         if not cand:
             return played
@@ -397,22 +418,26 @@ def end_round(eng: "SemiconductorEngine") -> Optional[dict]:
     c = cfg(eng)
     mt = eng.pending_meeting
     member = current_member(eng)
-    rival_play(eng, member)
+    from . import gigo
+    if not gigo.before_rival(eng, mt, member, mt["round"]):   # C5: a GIGO ends the round without the rival
+        rival_play(eng, member)
     from . import card_rules as cr
     cr.end_round_cleanup(member)                    # exempt lasts for this round only
     member["blocked"] = [b for b in member.get("blocked", []) if b["round"] > mt["round"]]
     if mt["round"] < c["rounds"]:
         cr.rival_exempt_after_round(eng, member, member["plays"], cards(eng), mt["round"])   # blocks next round
         mt["round"] += 1
-        mt["ap"] = c["ap_per_round"]
+        mt["ap"] = gigo.round_ap(eng, c["ap_per_round"], mt)
         if cr.enabled(eng) and member.get("rival_id") is not None:
             cr.telegraph_stance(eng, member, _peek_rival_first(eng, member))
+        if gigo.skip_round(member, mt["round"]):        # level 2/3 GIGO swallows this round too
+            return end_round(eng)
         return None
     member["done"] = True
     nxt = next((i for i, m in enumerate(mt["members"]) if not m["done"]), None)
     if nxt is None:
         return finish_meeting(eng)
-    mt["current"], mt["round"], mt["ap"] = nxt, 1, c["ap_per_round"]
+    mt["current"], mt["round"], mt["ap"] = nxt, 1, gigo.round_ap(eng, c["ap_per_round"], mt)
     _refill(eng)
     _open_member(eng, mt["members"][nxt])
     return None

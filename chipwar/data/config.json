@@ -249,6 +249,33 @@
       "items_per_match": 1,
       "seconds": 15,
       "max_per_round": 1
+    },
+    "gigo": {
+      "_comment": "T21 C5 GIGO (docs/design/GIGO_CARD.md). Needs card_rules.enabled too. Off until balance passes.",
+      "enabled": false,
+      "player_max_per_meeting": 1,
+      "lv2_trust_loss": 1,
+      "lv3_trust_loss": 2,
+      "curses": {
+        "lv2": 1,
+        "lv3": 2,
+        "tired_ceo": 1,
+        "max_per_meeting": 2,
+        "tired_ceo_stamina": 30,
+        "ap_penalty": 1
+      },
+      "rival": {
+        "easy": 0,
+        "normal": 1,
+        "hard": 2,
+        "rival_trigger": 16,
+        "rival_lv2_trigger": 20
+      },
+      "lock": {
+        "max_per_meeting": 1,
+        "backfire_rival_ap": 1
+      },
+      "ui_timer_cut_seconds": 10
     }
   },
   "executives": {

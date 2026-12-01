@@ -1,0 +1,86 @@
+{
+  "difficulty": "normal",
+  "runs": 200,
+  "tsmc": {
+    "off": {
+      "runs": 200,
+      "failure_rate": 0.075,
+      "28nm": 2011.0,
+      "7nm": 2018.0,
+      "mean_support": 24.26,
+      "rival_gigo_per_meeting": 0.0
+    },
+    "on": {
+      "runs": 200,
+      "failure_rate": 0.07,
+      "28nm": 2011.0,
+      "7nm": 2018.0,
+      "mean_support": 23.47,
+      "rival_gigo_per_meeting": 0.0
+    },
+    "failure_delta_pp": -0.5,
+    "support_delta": -0.79
+  },
+  "umc": {
+    "off": {
+      "runs": 200,
+      "failure_rate": 0.28,
+      "28nm": 2012,
+      "7nm": 2018,
+      "mean_support": 57.32,
+      "rival_gigo_per_meeting": 0.0
+    },
+    "on": {
+      "runs": 200,
+      "failure_rate": 0.295,
+      "28nm": 2012.0,
+      "7nm": 2019.0,
+      "mean_support": 56.44,
+      "rival_gigo_per_meeting": 0.0
+    },
+    "failure_delta_pp": 1.5,
+    "support_delta": -0.88
+  },
+  "chartered": {
+    "off": {
+      "runs": 200,
+      "failure_rate": 0.52,
+      "28nm": 2013.0,
+      "7nm": 2019.0,
+      "mean_support": 56.45,
+      "rival_gigo_per_meeting": 0.0
+    },
+    "on": {
+      "runs": 200,
+      "failure_rate": 0.505,
+      "28nm": 2013.0,
+      "7nm": 2019.0,
+      "mean_support": 54.5,
+      "rival_gigo_per_meeting": 0.0
+    },
+    "failure_delta_pp": -1.5,
+    "support_delta": -1.95
+  },
+  "samsung": {
+    "off": {
+      "runs": 200,
+      "failure_rate": 0.095,
+      "28nm": 2012.0,
+      "7nm": 2021,
+      "mean_support": 48.49,
+      "rival_gigo_per_meeting": 0.0
+    },
+    "on": {
+      "runs": 200,
+      "failure_rate": 0.135,
+      "28nm": 2012.0,
+      "7nm": 2021,
+      "mean_support": 46.99,
+      "rival_gigo_per_meeting": 0.0
+    },
+    "failure_delta_pp": 4.0,
+    "support_delta": -1.5
+  },
+  "spam_bot_on": 1.0,
+  "verdict": "PASS"
+}
