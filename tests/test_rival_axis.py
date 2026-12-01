@@ -356,8 +356,8 @@ def test_the_gf_events_follow_the_7nm_shift_and_gf_shift_and_stay_inside_the_lev
     assert n >= 100 and exact / n > 0.7           # the rest were pushed by a clash or by the order with 7nm_race
 
 
-def _saved(rivals):
-    d = to_dict(SemiconductorEngine(seed=3, offset="mid"))
+def _saved(rivals, d=None):
+    d = d or to_dict(SemiconductorEngine(seed=3, offset="mid"))
     return {**d, "world": {**d["world"], "axes": {**d["world"]["axes"], "rivals": rivals}}}
 
 
@@ -367,11 +367,69 @@ def _saved(rivals):
     {"offset": {"umc": 201}},               # beyond any game span
     {"offset": {"no_such_rival": 1}},       # unknown id
     {"frozen": False},
+    {"enter": {"umc": 200}},                # within the absolute cap, far beyond the save's level (mid: 4)
+    {"offset": {"umc": 5}},                 # beyond the level
+    {"exit": {"umc": 1}},                   # umc never leaves: the draw never moves its exit
 ])
 def test_an_out_of_range_or_unknown_rivals_axis_is_rejected_on_load(bad):
     good = to_dict(SemiconductorEngine(seed=3, offset="mid"))["world"]["axes"]["rivals"]
     with pytest.raises(ActionError):
         from_dict(_saved({**good, **bad}))
+
+
+def test_an_entry_shift_for_a_rival_already_in_the_market_is_rejected_on_load():
+    d = to_dict(SemiconductorEngine(seed=3, company="samsung", offset="mid"))      # starts 2005: umc is already there
+    rivals = d["world"]["axes"]["rivals"]
+    with pytest.raises(ActionError):
+        from_dict(_saved({**rivals, "enter": {**rivals["enter"], "umc": 1}}, d))
+
+
+def test_a_rival_that_would_leave_before_it_enters_is_rejected():
+    row = {"id": "brief", "enter_year": 2020, "exit_year": 2020, "timeline": {}}
+    scenario.check_rival_axis_against({"enter": {"brief": 2}, "exit": {"brief": -1}}, [row], BASE, BASE, END)
+    with pytest.raises(ValueError):
+        scenario.check_rival_axis_against({"enter": {"brief": 3}, "exit": {"brief": -1}}, [row], BASE, BASE, END)
+
+
+@pytest.mark.parametrize("company,key,rival,shift", [
+    ("tsmc", "enter", "chartered", -8),  # would arrive in the opening quarter, rather than after it
+    ("globalfoundries", "exit", "chartered", -4),  # would leave in the opening quarter
+])
+def test_rival_moved_outside_window_is_rejected_on_load(company, key, rival, shift):
+    d = to_dict(SemiconductorEngine(seed=3, company=company, offset="big"))
+    rivals = d["world"]["axes"]["rivals"]
+    bad = {**rivals, key: {**rivals[key], rival: shift}}
+    with pytest.raises(ActionError) as exc:
+        from_dict(_saved(bad, d))
+    assert exc.value.code == "save_invalid"
+    assert "outside the game window" in exc.value.params["reason"]
+
+
+@pytest.mark.parametrize("axis,row,start", [
+    ({"enter": {"r": 4}}, {"id": "r", "enter_year": END}, BASE),
+    ({"exit": {"r": 1}}, {"id": "r", "enter_year": BASE, "exit_year": END}, BASE),
+])
+def test_rival_moved_past_final_quarter_is_rejected(axis, row, start):
+    with pytest.raises(ValueError, match="outside the game window"):
+        scenario.check_rival_axis_against(axis, [row], start, BASE, END)
+
+
+def test_rival_window_boundary_quarters_are_accepted():
+    row = {"id": "r", "enter_year": BASE + 2, "exit_year": END}
+    scenario.check_rival_axis_against({"enter": {"r": -7}}, [row], BASE, BASE, END)
+    scenario.check_rival_axis_against({"exit": {"r": 0}}, [row], BASE, BASE, END)
+    late = {"id": "late", "enter_year": END}
+    scenario.check_rival_axis_against({"enter": {"late": 3}}, [late], BASE, BASE, END)
+
+
+@pytest.mark.parametrize("level", ["small", "mid", "big"])
+def test_every_drawn_rivals_axis_passes_the_load_checks(level):
+    """The checks only reject what the draw can never produce: every company, level and seed loads."""
+    for c in COMPANIES:
+        for seed in range(40):
+            g = SemiconductorEngine(seed=seed, company=c["id"], offset=level)
+            h = from_dict(to_dict(g))
+            assert h.world.axes["rivals"] == g.world.axes["rivals"]
 
 
 def test_a_save_made_before_the_rivals_axis_keeps_its_rivals_unmoved():
