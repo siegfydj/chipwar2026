@@ -232,7 +232,7 @@
   },
   "card_rules": {
     "_comment": "T21 C1 (docs/design/CARD_COUNTERS.md). Off by default. Stance wheel DATA>TRUST>TERMS>DATA: a card that beats the opponent's most recent card is multiplied by win_mult, one that loses by lose_mult. Applies to the T4 annual meeting and the T19 financing negotiation.",
-    "enabled": false,
+    "enabled": true,
     "win_mult": 1.5,
     "lose_mult": 0.5,
     "max_exempt_per_meeting": 2,
@@ -252,7 +252,7 @@
     },
     "gigo": {
       "_comment": "T21 C5 GIGO (docs/design/GIGO_CARD.md). Needs card_rules.enabled too. Off until balance passes.",
-      "enabled": false,
+      "enabled": true,
       "player_max_per_meeting": 1,
       "lv2_trust_loss": 1,
       "lv3_trust_loss": 2,

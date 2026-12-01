@@ -23,7 +23,9 @@ spec.loader.exec_module(sim)
 
 # ------------------------------------------------------------------ helpers
 def quiet(seed=0, company="tsmc", **kw):
+    """Classic meeting rules: card_rules (and GIGO) off, so these tests pin the base engine."""
     g = SemiconductorEngine(seed=seed, company=company, **kw)
+    g.cfg["card_rules"] = dict(g.cfg["card_rules"], enabled=False)
     g.event_defs = []
     g.pending_event = None
     return g

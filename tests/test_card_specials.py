@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from chipwar import SemiconductorEngine, card_rules as cr, finance, finance_negotiation as fn, negotiation as nego, save
+from chipwar import SemiconductorEngine, card_rules as cr, finance, finance_negotiation as fn, gigo, negotiation as nego, save
 from chipwar.finance_negotiation_lint import lint_finance_negotiation
 from tests.test_negotiation import meeting_game
 from tools.simulate import bot_turn
@@ -48,7 +48,7 @@ def test_specials_and_globals_exist_only_when_enabled_and_rng_untouched_when_off
     cr.draw_global(g)
     assert g.rng.getstate() == state                       # disabled draw never consumes randomness
     g.cfg["card_rules"] = dict(g.cfg["card_rules"], enabled=True)
-    assert len(cr.specials(g)) == 6
+    assert len(cr.specials(g)) == 6 + len(gigo.cards(g))
     assert cr.draw_global(g) in cr._specials_data(g)["globals"]
 
 

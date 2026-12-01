@@ -1,0 +1,119 @@
+{
+ "difficulty": "normal",
+ "runs": 200,
+ "note": "all rules off (card_rules.enabled=false, old default) vs card_rules+gigo on (from normal_200_a/b 'on'); same seeds 1..200, competent bot",
+ "companies": {
+  "tsmc": {
+   "all_off": {
+    "runs": 200,
+    "failure_rate": 0.085,
+    "28nm": 2011,
+    "7nm": 2018
+   },
+   "all_on": {
+    "failure_rate": 0.07,
+    "28nm": 2011.0,
+    "7nm": 2018.0
+   },
+   "failure_delta_pp": -1.5
+  },
+  "umc": {
+   "all_off": {
+    "runs": 200,
+    "failure_rate": 0.315,
+    "28nm": 2012.0,
+    "7nm": 2019
+   },
+   "all_on": {
+    "failure_rate": 0.295,
+    "28nm": 2012.0,
+    "7nm": 2019.0
+   },
+   "failure_delta_pp": -2.0
+  },
+  "chartered": {
+   "all_off": {
+    "runs": 200,
+    "failure_rate": 0.535,
+    "28nm": 2013.0,
+    "7nm": 2019.0
+   },
+   "all_on": {
+    "failure_rate": 0.505,
+    "28nm": 2013.0,
+    "7nm": 2019.0
+   },
+   "failure_delta_pp": -3.0
+  },
+  "samsung": {
+   "all_off": {
+    "runs": 200,
+    "failure_rate": 0.14,
+    "28nm": 2012.0,
+    "7nm": 2022
+   },
+   "all_on": {
+    "failure_rate": 0.135,
+    "28nm": 2012.0,
+    "7nm": 2021
+   },
+   "failure_delta_pp": -0.5
+  },
+  "globalfoundries": {
+   "all_off": {
+    "runs": 200,
+    "failure_rate": 0.235,
+    "28nm": 2011.0,
+    "7nm": 2018
+   },
+   "all_on": {
+    "failure_rate": 0.21,
+    "28nm": 2011.0,
+    "7nm": 2018.0
+   },
+   "failure_delta_pp": -2.5
+  },
+  "smic": {
+   "all_off": {
+    "runs": 200,
+    "failure_rate": 0.365,
+    "28nm": 2013.0,
+    "7nm": 2021
+   },
+   "all_on": {
+    "failure_rate": 0.265,
+    "28nm": 2013.0,
+    "7nm": 2021
+   },
+   "failure_delta_pp": -10.0
+  },
+  "intel_foundry": {
+   "all_off": {
+    "runs": 200,
+    "failure_rate": 0.0,
+    "28nm": null,
+    "7nm": null
+   },
+   "all_on": {
+    "failure_rate": 0.0,
+    "28nm": null,
+    "7nm": null
+   },
+   "failure_delta_pp": 0.0
+  },
+  "startup": {
+   "all_off": {
+    "runs": 200,
+    "failure_rate": 0.755,
+    "28nm": 2014,
+    "7nm": 2020.0
+   },
+   "all_on": {
+    "failure_rate": 0.8,
+    "28nm": 2014.5,
+    "7nm": 2020.0
+   },
+   "failure_delta_pp": 4.5
+  }
+ }
+}

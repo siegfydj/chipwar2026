@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from chipwar import SemiconductorEngine, card_rules as cr, finance_negotiation as fn, negotiation as nego, save
+from chipwar import SemiconductorEngine, card_rules as cr, finance_negotiation as fn, gigo, negotiation as nego, save
 from tools.simulate import bot_turn
 
 
@@ -21,9 +21,11 @@ def test_wheel_is_a_proper_cycle():
 
 def test_all_cards_have_a_stance_in_both_decks():
     g = SemiconductorEngine(seed=1)
-    assert all(c["stance"] in cr.STANCES for c in nego.cards(g).values())
-    for c in fn.cards(g).values():
-        assert c["stance"] in cr.STANCES
+    for c in list(nego.cards(g).values()) + list(fn.cards(g).values()):
+        # GIGO-family specials (gigo / lock / curse) are stance-less by design (GIGO_CARD.md §1)
+        assert c["stance"] in cr.STANCES or c.get("special_kind") in gigo.KINDS
+        if c.get("special_kind") in gigo.KINDS:
+            assert c["stance"] is None
 
 
 def _meeting_engine(enabled):

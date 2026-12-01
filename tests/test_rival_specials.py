@@ -28,7 +28,7 @@ def reopen(g):
 
 def test_levels_by_difficulty_and_disabled_is_zero():
     g = meet("easy")
-    assert [cr.rival_level(SemiconductorEngine(seed=1, difficulty=d)) for d in ("easy", "normal", "hard")] == [0, 0, 0]  # config off
+    assert [cr.rival_level(SemiconductorEngine(seed=1, difficulty=d)) for d in ("easy", "normal", "hard")] == [0, 1, 2]  # config on by default (2026-12-01)
     for d, want in (("easy", 0), ("normal", 1), ("hard", 2)):
         g.difficulty = d
         assert cr.rival_level(g) == want

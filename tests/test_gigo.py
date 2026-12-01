@@ -67,6 +67,7 @@ def test_full_games_identical_when_gigo_off():
     a, b = tn.quiet(5), tn.quiet(5)
     for g in (a, b):
         g.cfg["card_rules"] = dict(g.cfg["card_rules"], enabled=True)
+    a.cfg["card_rules"]["gigo"] = dict(a.cfg["card_rules"]["gigo"], enabled=False)
     b.cfg["card_rules"].pop("gigo")
     for g in (a, b):
         for _ in range(24):
