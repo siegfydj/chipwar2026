@@ -2166,10 +2166,27 @@ function specialLabel(kind, stance, level) {
 }
 
 // T21 C5: Garbage In, Garbage Out — log tags, burst animation, rambling lines, timer cut
-const GIGO_LINES = [["我們先對齊一下對齊的方式。", "Let's first align on how we align."], ["這個我們會後再拉個會。", "Let's take this offline in another meeting."],
-  ["我補充一點……", "Just to add one more thing…"], ["這頁投影片我再念一次。", "Let me read this slide once more."], ["有沒有人可以分享一下螢幕？", "Can someone share their screen?"],
-  ["我們要有一個抓手。", "We need a lever here."], ["這個議題很重要，下次再談。", "This is important; let's discuss it next time."], ["大家聽得到嗎？", "Can everyone hear me?"],
-  ["先不要討論細節，回到大方向。", "Let's not get into details; back to the big picture."], ["我們來 brainstorm 一下。", "Let's brainstorm for a bit."]];
+const GIGO_LINES = [   // G1 copy (ai/inbox/2026-11-27-gigo-card-copy)
+  ["我們先對齊一下對齊的方式。", "Let's align on how we're going to align."],
+  ["這個問題需要再定義一下問題。", "We need to redefine the problem of defining the problem."],
+  ["先不要急著形成初步結論。", "Let's not rush into a preliminary conclusion."],
+  ["這不是問題，是問題的前置問題。", "This isn't the issue; it's the issue before the issue."],
+  ["我同意，但先保留不同意。", "I agree, subject to reserving my disagreement."],
+  ["我們需要一份摘要的摘要。", "We need a summary of the summary."],
+  ["這部分請先列入未來的待辦。", "Let's put that on the future to-do list."],
+  ["今天先確認下次確認的時間。", "Today let's confirm when we'll confirm it next."],
+  ["這頁不用看，但我還是說一下。", "You don't need this slide, but let me explain it."],
+  ["有共識就好，內容可以再議。", "Agreement is enough; the details can wait."],
+  ["先把這個決策放回決策流程。", "Let's put this decision back into the decision process."],
+  ["細節很多，我先講個大概。", "There are many details, so I'll start with a broad overview."],
+  ["我們用更高的層次往下看。", "Let's look down from a higher level."],
+  ["方向不變，方向的定義再改。", "The direction stays; we'll redefine the direction."],
+  ["先不討論如何討論這件事。", "Let's defer discussing how to discuss this."],
+  ["這題很重要，所以另外開會。", "This is important, so it deserves another meeting."],
+  ["我沒有新意見，但想再說一次。", "I have nothing new, but I'd like to say it again."],
+  ["數字先不看，先談數字的意義。", "Ignore the numbers; let's discuss what numbers mean."],
+  ["下一步是確認下一步。", "The next step is to confirm the next step."],
+  ["時間到了，我們先延長時間。", "We're out of time, so let's extend the time."]];
 const GIGO_SEEN = {};
 function gigoLogTag(p) {
   if (p.gigo) return ` · 🗑 GIGO Lv${p.gigo}${p.fizzled ? " · ✍ " + T("被簽核擋下，對手下回合少 1 點", "stopped by signed minutes; rival −1 AP next round") : " · " + T("作廢本回合", "round voided")}`;
