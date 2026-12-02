@@ -10,6 +10,7 @@ from typing import Optional
 from . import competitors as comp
 from . import order_battle as ob
 from . import loan_quiz as lq
+from . import rd_team as rdt
 from . import events as ev
 from . import market as mkt
 from . import negotiation as nego
@@ -220,6 +221,7 @@ def state(game=None) -> dict:
         "player_share_on_best": _r(best_shares.get("player", 1.0), 3),
         "order_battle": {"enabled": ob.enabled(g), "open": ob.open_count(g)},
         "loan_quiz": lq.enabled(g),
+        "rd_team": rdt.view(g),
         "battle": {"won": g.battle["won"], "lost": g.battle["lost"],
                    "lost_total": sum(g.battle["lost"].values())},
         "difficulty": g.difficulty,
@@ -479,6 +481,15 @@ def quiz_submit(answers) -> str:
     if isinstance(answers, str):
         answers = json.loads(answers)
     return _wrap(lambda: lq.submit(G, [str(a) for a in answers]), action="loan")
+
+
+def rd_hire(cid) -> str:
+    """R&D team (rd_team.py): hire one of this quarter's candidates."""
+    return _wrap(lambda: rdt.hire(G, str(cid)), action="research")
+
+
+def rd_dismiss(index) -> str:
+    return _wrap(lambda: rdt.dismiss(G, int(index)), action="research")
 
 
 def battle_start(index) -> str:

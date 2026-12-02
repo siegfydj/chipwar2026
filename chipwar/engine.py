@@ -12,6 +12,7 @@ from typing import Dict, List, Optional
 
 from . import competitors as comp
 from . import order_battle as ob
+from . import rd_team as rdt
 from . import executives as ex
 from . import fx_engine as fxe
 from . import scenario
@@ -223,6 +224,7 @@ class SemiconductorEngine:
         base *= tr.rd_cost_mult(self, tyear)
         base *= ex.tech_cost_mult(self, tid)        # T10 cost-cutter domain manager (1.0 when disabled)
         base *= getattr(self.player, "rd_cost_mult", 1.0)   # event R&D effects (1.0 unless event_rd_effects on)
+        base *= rdt.tech_cost_mult(self, tid)        # R&D team specialists (1.0 unless rd_team on)
         # R-030: the early/late curve is measured against the tech's historical year, and the offset's own
         # shift is priced symmetrically (history_offset.rd_shift_cost_per_year per year, + when moved later,
         # - when moved earlier), so a moved node still costs more to reach early but the offset no longer
@@ -743,6 +745,7 @@ class SemiconductorEngine:
         comp.update(self)
         ex.quarter_start(self)
         tr.quarter_start(self)
+        rdt.refresh_pool(self)
         self._generate_offers()
         e = ev.roll_event(self)
         if e:

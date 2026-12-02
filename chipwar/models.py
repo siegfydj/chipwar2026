@@ -101,6 +101,8 @@ class Company:
     tech_price: float = 1.0       # price multiplier on the leading node
     fab_cost_mult: float = 1.0
     rd_cost_mult: float = 1.0     # event effect company.rd_cost_mult (config event_rd_effects)
+    rd_team: List[dict] = field(default_factory=list)        # hired R&D engineers (rd_team.py)
+    recruit_pool: List[dict] = field(default_factory=list)   # this quarter's 3 candidates (rd_team.py)
     traits: List[dict] = field(default_factory=list)   # company handicaps/perks (traits.py)
     capacity_mult: float = 1.0
     listed: bool = False

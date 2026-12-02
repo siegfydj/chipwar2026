@@ -210,6 +210,14 @@ td.n, th.n { text-align: right }
 .battle-tag { grid-column: 1; font-size: 11px; color: var(--warn); font-weight: 700 }
 .battle-all { margin-bottom: 8px; font-size: 12px }
 .b-hand { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 6px }
+.rd-team { margin-top: 14px; border-top: 1px solid var(--line, #ddd); padding-top: 10px }
+.rd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 6px 0 }
+.rd-cand { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px; border-radius: 12px; text-align: center }
+.rd-cand .chibi { width: 96px; height: 115px }
+.rd-cand.r-SSR .chibi { filter: drop-shadow(0 0 6px rgba(227,168,27,.6)) }
+.rd-cand-info button { margin-top: 4px }
+.rd-rar { font: 700 11px var(--f-data); padding: 1px 5px; border-radius: 6px; background: #c6cdd6; color: #222 }
+.r-SR .rd-rar { background: #8a7cf0; color: #fff } .r-SSR .rd-rar { background: #e3a81b; color: #fff }
 .b-card { display: flex; flex-direction: column; gap: 2px; padding: 8px; text-align: left; min-height: 64px }
 .b-card span { font: 600 12px var(--f-data); color: var(--muted) }
 .b-card.need { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent) }
@@ -973,7 +981,7 @@ body[data-motion="off"] .tut-hole, body[data-motion="reduced"] .tut-hole { trans
 <script src="https://cdn.jsdelivr.net/npm/pyodide@0.26.4/pyodide.js"></script>
 <script>
 "use strict";
-const FILES = ["__init__.py","action_checks.py","action_error_lint.py","data/action_errors.json","card_data_lint.py","competitors.py","engine.py","events.py","finance.py","i18n.py","market.py","models.py","negotiation.py","order_battle.py","loan_quiz.py","data/loan_quiz.json","save.py","scenario.py","techtree.py","traits.py","webapi.py","t5_data_lint.py","tech_hardware_lint.py","tech_capability.py","tech_capability_lint.py","tech_licensing.py","data/tech_capability.json","data/tech_hardware.json","data/cards.json","data/clients.json","data/committee.json","data/companies.json","data/competitors.json","data/directory.json","data/config.json","data/difficulty.json","data/event_links.json","data/events_en.json","data/events.json","data/fab_history.json","data/litho.json","data/market_history.json","data/market.json","data/order_battles.json","data/suppliers.json","data/tech_nodes.json","data/tech_tree.json","card_rules.py","finance_negotiation.py","finance_negotiation_lint.py","data/finance_cards.json","data/card_specials.json","finance_collateral.py","executives.py","executives_lint.py","data/executives.json","fx.py","fx_engine.py"];
+const FILES = ["__init__.py","action_checks.py","action_error_lint.py","data/action_errors.json","card_data_lint.py","competitors.py","engine.py","events.py","finance.py","i18n.py","market.py","models.py","negotiation.py","order_battle.py","loan_quiz.py","data/loan_quiz.json","rd_team.py","save.py","scenario.py","techtree.py","traits.py","webapi.py","t5_data_lint.py","tech_hardware_lint.py","tech_capability.py","tech_capability_lint.py","tech_licensing.py","data/tech_capability.json","data/tech_hardware.json","data/cards.json","data/clients.json","data/committee.json","data/companies.json","data/competitors.json","data/directory.json","data/config.json","data/difficulty.json","data/event_links.json","data/events_en.json","data/events.json","data/fab_history.json","data/litho.json","data/market_history.json","data/market.json","data/order_battles.json","data/suppliers.json","data/tech_nodes.json","data/tech_tree.json","card_rules.py","finance_negotiation.py","finance_negotiation_lint.py","data/finance_cards.json","data/card_specials.json","finance_collateral.py","executives.py","executives_lint.py","data/executives.json","fx.py","fx_engine.py"];
 const AUTOSAVE = "chipwar.autosave.v1";
 let api = null, S = null, busy = false;
 let DIRECTORY = [], DIRECTORY_FILTER = "all";
@@ -1889,7 +1897,7 @@ function render() {
   $("btn-acceptall").disabled = !S.offers.some(o => o.fits);
   $("offers").innerHTML = ordersPanel();
 
-  $("rd").innerHTML = rdPanel(c);
+  $("rd").innerHTML = rdPanel(c) + rdTeamPanel();
 
   $("build").innerHTML = buildPanel(c);
 
@@ -2729,6 +2737,124 @@ function showBattle(v) {
     <div class="row">${done ? `<button class="primary" data-close>${T("回到訂單", "Back to orders")}</button>` : `<button data-battle-auto="${v.index}">${T("剩下交給 AI", "Let the AI finish")}</button><button data-close>${T("稍後再打", "Later")}</button>`}</div></div>`);
 }
 
+/* R&D team (rd_team.py, owner 2026-12-02). Original chibi portraits assembled from parts, seeded by the
+   candidate's "look" so the same engineer always looks the same: hair back/front, face, eyes, brows,
+   mouth, blush, glasses, outfit by specialty (cleanroom suit, lab coat, goggles, polo + badge, hard hat
+   + vest) and one accessory. Pure SVG, no image files. */
+const CHIBI = (() => {
+  const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const SKIN = ["#ffe3cf", "#f9d4b8", "#f1c09b", "#e0a47c", "#c8865e"];
+  const HAIR = ["#1f1a1a", "#2b211c", "#3b2a20", "#5a3a22", "#8a5a2b", "#c9a063", "#6b2f3a", "#2f3f6b", "#8c8c96", "#d8d2c6"];
+  const EYE = ["#2a1d17", "#3a2a1e", "#264653", "#3d2c5e", "#4a3326"];
+  const SHIRT = ["#5b7fbf", "#4f9d8a", "#c0605d", "#d49a3a", "#7d6bb3", "#3f4a5a", "#6a9c4f"];
+  const SUIT = ["#ffffff", "#e6f0ff", "#ffe8ef", "#eef6e6"];
+  const HAT = ["#f2c230", "#ffffff", "#3d7bd9", "#e2632e"];
+  const BACK = {
+    short: '<circle cx="50" cy="44" r="32"/>',
+    bob: '<path d="M18,46 Q18,11 50,11 Q82,11 82,46 L84,72 Q72,77 66,66 L34,66 Q28,77 16,72 Z"/>',
+    long: '<path d="M18,46 Q18,11 50,11 Q82,11 82,46 L87,102 Q50,110 13,102 Z"/>',
+    pony: '<circle cx="50" cy="44" r="32"/><ellipse cx="85" cy="54" rx="9" ry="20" transform="rotate(-12 85 54)"/>',
+    buns: '<circle cx="50" cy="44" r="32"/><circle cx="23" cy="20" r="11"/><circle cx="77" cy="20" r="11"/>',
+  };
+  const FRONT = {
+    fringe: "M20,44 Q20,14 50,14 Q80,14 80,44 Q72,32 64,36 Q58,28 50,34 Q42,28 36,36 Q28,32 20,44 Z",
+    swept: "M20,46 Q18,12 52,13 Q82,14 80,42 Q66,24 34,40 Q26,42 20,46 Z",
+    spiky: "M20,44 L22,24 L30,28 L34,14 L42,24 L50,10 L58,24 L66,14 L70,28 L78,24 L80,44 Q66,30 50,32 Q34,30 20,44 Z",
+    part: "M20,46 Q20,14 50,14 Q80,14 80,46 Q76,28 52,22 L50,31 L48,22 Q24,28 20,46 Z",
+    crop: "M21,40 Q22,15 50,15 Q78,15 79,40 Q64,26 50,27 Q36,26 21,40 Z",
+  };
+  const pick = (r, a) => a[Math.floor(r() * a.length)];
+  function eyes(r, col) {
+    const s = pick(r, ["big", "big", "dot", "smile", "sharp"]);
+    return [39, 61].map(x => {
+      if (s === "big") return `<ellipse cx="${x}" cy="54" rx="4.4" ry="5.8" fill="${col}"/><circle cx="${x + 1.5}" cy="51.8" r="1.6" fill="#fff"/><circle cx="${x - 1.4}" cy="56.6" r="0.8" fill="#fff" opacity=".8"/>`;
+      if (s === "dot") return `<circle cx="${x}" cy="54" r="2.6" fill="${col}"/>`;
+      if (s === "smile") return `<path d="M${x - 4},55 Q${x},49.5 ${x + 4},55" stroke="${col}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
+      return `<path d="M${x - 4.5},54 Q${x},49 ${x + 4.5},53 Q${x},59 ${x - 4.5},54 Z" fill="${col}"/><circle cx="${x + 1.2}" cy="52.6" r="1.1" fill="#fff"/>`;
+    }).join("");
+  }
+  function brows(r, col) {
+    const tilt = pick(r, [0, 1.5, -1.5]);
+    return `<path d="M34,${45 + tilt} L43,${45 - tilt}" stroke="${col}" stroke-width="1.6" stroke-linecap="round"/><path d="M57,${45 - tilt} L66,${45 + tilt}" stroke="${col}" stroke-width="1.6" stroke-linecap="round"/>`;
+  }
+  function mouth(r) {
+    return ({
+      smile: '<path d="M45.5,64.5 Q50,69 54.5,64.5" stroke="#8a4a3a" stroke-width="1.6" fill="none" stroke-linecap="round"/>',
+      grin: '<path d="M45,64 Q50,72 55,64 Z" fill="#a0463c"/><path d="M47,67.6 Q50,69.4 53,67.6" stroke="#ff9c9c" stroke-width="1.4" fill="none"/>',
+      flat: '<path d="M47,66 L53,66" stroke="#8a4a3a" stroke-width="1.6" stroke-linecap="round"/>',
+      cat: '<path d="M45,64.5 Q47.5,67.5 50,64.5 Q52.5,67.5 55,64.5" stroke="#8a4a3a" stroke-width="1.5" fill="none" stroke-linecap="round"/>',
+      o: '<ellipse cx="50" cy="66" rx="2.2" ry="2.6" fill="#a0463c"/>',
+    })[pick(r, ["smile", "smile", "grin", "flat", "cat", "o"])];
+  }
+  const TORSO = "M30,120 L32,89 Q34,79 50,79 Q66,79 68,89 L70,120 Z";
+  function outfit(spec, r) {
+    const shirt = pick(r, SHIRT);
+    const arms = c => `<ellipse cx="29" cy="100" rx="5.5" ry="11" fill="${c}"/><ellipse cx="71" cy="100" rx="5.5" ry="11" fill="${c}"/>`;
+    if (spec === "litho") {          // cleanroom bunny suit: hood replaces hair
+      const c = pick(r, SUIT);
+      return { body: `${arms(c)}<path d="${TORSO}" fill="${c}" stroke="#c9d3e0" stroke-width=".8"/><path d="M50,82 L50,120" stroke="#c9d3e0" stroke-width="1"/>`,
+        hoodBack: `<circle cx="50" cy="47" r="35" fill="${c}" stroke="#c9d3e0" stroke-width=".8"/>`,
+        hoodFront: `<path d="M19,47 Q19,15 50,15 Q81,15 81,47 Q68,33 50,33 Q32,33 19,47 Z" fill="${c}" stroke="#c9d3e0" stroke-width=".8"/>`,
+        mask: r() < 0.5 ? `<rect x="36" y="60" width="28" height="12" rx="6" fill="#ffffff" stroke="#c9d3e0" stroke-width=".8"/>` : "" };
+    }
+    if (spec === "node" || spec === "process") {   // lab coat over a coloured shirt
+      const goggles = spec === "process" ? `<path d="M19,31 Q50,22 81,31" stroke="#3b3b3b" stroke-width="3" fill="none"/><rect x="30" y="23" width="17" height="11" rx="5" fill="#9fd6ff" stroke="#3b3b3b" stroke-width="1.6"/><rect x="53" y="23" width="17" height="11" rx="5" fill="#9fd6ff" stroke="#3b3b3b" stroke-width="1.6"/>` : "";
+      return { body: `${arms("#fff")}<path d="${TORSO}" fill="${shirt}"/><path d="M30,120 L32,89 Q34,79 44,79 L50,101 L56,79 Q66,79 68,89 L70,120 L57,120 L50,101 L43,120 Z" fill="#fff" stroke="#d6dbe2" stroke-width=".8"/><rect x="58" y="96" width="7" height="8" rx="1" fill="none" stroke="#d6dbe2" stroke-width=".8"/><rect x="60" y="91" width="1.6" height="8" fill="#3d6fd1"/>`,
+        top: goggles };
+    }
+    if (spec === "packaging") {      // polo shirt, lanyard and ID badge
+      return { body: `${arms(shirt)}<path d="${TORSO}" fill="${shirt}"/><path d="M42,80 L50,88 L58,80 L56,86 L50,92 L44,86 Z" fill="#fff" opacity=".85"/><path d="M44,82 L50,104 L56,82" stroke="#2f6dd6" stroke-width="1.4" fill="none"/><rect x="45" y="103" width="10" height="12" rx="1.5" fill="#fff" stroke="#9aa3ad" stroke-width=".8"/><rect x="47" y="105" width="6" height="4" fill="#9fc1ff"/>` };
+    }
+    const hat = pick(r, HAT);        // fab operations: hard hat and hi-vis vest
+    return { body: `${arms(shirt)}<path d="${TORSO}" fill="${shirt}"/><path d="M33,120 L34,90 Q36,81 44,80 L50,96 L56,80 Q64,81 66,90 L67,120 Z" fill="#ff8a1f"/><rect x="34" y="104" width="33" height="3.4" fill="#e9f2f2"/><rect x="34" y="111" width="33" height="3.4" fill="#e9f2f2"/>`,
+      top: `<path d="M17,35 Q17,5 50,5 Q83,5 83,35 Z" fill="${hat}" stroke="rgba(0,0,0,.2)" stroke-width=".8"/><rect x="12" y="32" width="76" height="6" rx="3" fill="${hat}" stroke="rgba(0,0,0,.2)" stroke-width=".8"/><rect x="47" y="7" width="6" height="25" rx="3" fill="rgba(255,255,255,.35)"/>`, noFront: true };
+  }
+  function accessory(r, hairCol, hooded) {
+    const a = pick(r, ["none", "none", "headset", "clip", "earring", "wafer", "mug", "pen"]);
+    if (a === "headset" && !hooded) return `<path d="M17,50 Q17,9 50,9 Q83,9 83,50" stroke="#333" stroke-width="2.6" fill="none"/><rect x="13" y="44" width="8" height="13" rx="3" fill="#333"/><path d="M17,56 Q20,70 38,69" stroke="#333" stroke-width="1.6" fill="none"/><circle cx="39" cy="69" r="1.8" fill="#333"/>`;
+    if (a === "clip" && !hooded) return `<path d="M66,22 l2.4,4.8 5.2,.8 -3.8,3.6 .9,5.2 -4.7,-2.5 -4.7,2.5 .9,-5.2 -3.8,-3.6 5.2,-.8 Z" fill="#ffd34d" stroke="#d1a21f" stroke-width=".6"/>`;
+    if (a === "earring" && !hooded) return `<circle cx="21" cy="58" r="1.8" fill="#ffd34d"/><circle cx="79" cy="58" r="1.8" fill="#ffd34d"/>`;
+    if (a === "wafer") return `<g transform="translate(74 104)"><circle r="11" fill="#b8c4d6" stroke="#7d8aa0"/><path d="M-11,0 H11 M0,-11 V11 M-8,-7 H8 M-8,7 H8 M-7,-8 V8 M7,-8 V8" stroke="#8592a8" stroke-width=".5"/><circle r="11" fill="url(#chibi-shine)" opacity=".6"/></g>`;
+    if (a === "mug") return `<g transform="translate(73 102)"><rect x="-6" y="-7" width="12" height="14" rx="2" fill="#fff" stroke="#9aa3ad"/><path d="M6,-3 Q11,-3 11,1 Q11,5 6,5" stroke="#9aa3ad" stroke-width="1.6" fill="none"/><path d="M-2,-10 Q0,-13 -2,-16 M2,-10 Q4,-13 2,-16" stroke="#c0c6ce" stroke-width=".9" fill="none"/></g>`;
+    if (a === "pen" && !hooded) return `<rect x="77" y="34" width="2.4" height="17" rx="1" fill="#d23c3c" transform="rotate(20 78 42)"/>`;
+    return "";
+  }
+  const FRAME = { R: ["#e9edf2", "#c6cdd6"], SR: ["#e4e9ff", "#8a7cf0"], SSR: ["#fff3cf", "#e3a81b"] };
+  function svg(look, spec, rarity) {
+    const r = rng(Number(look) || 1);
+    const skin = pick(r, SKIN), hairCol = pick(r, HAIR), eyeCol = pick(r, EYE);
+    const back = pick(r, Object.keys(BACK)), front = pick(r, Object.keys(FRONT));
+    const fit = outfit(spec, r), hooded = !!fit.hoodBack;
+    const [bg, edge] = FRAME[rarity] || FRAME.R;
+    const blush = r() < 0.7 ? '<ellipse cx="32.5" cy="62" rx="4.5" ry="2.6" fill="#ff8f9a" opacity=".45"/><ellipse cx="67.5" cy="62" rx="4.5" ry="2.6" fill="#ff8f9a" opacity=".45"/>' : "";
+    const glasses = r() < 0.25 ? '<g fill="none" stroke="#3a3a46" stroke-width="1.4"><circle cx="39" cy="54" r="7"/><circle cx="61" cy="54" r="7"/><path d="M46,53 Q50,51 54,53"/></g>' : "";
+    const face = eyes(r, eyeCol) + brows(r, hairCol) + (fit.mask ? fit.mask : mouth(r)) + (fit.mask ? "" : blush) + glasses;
+    const sparkle = rarity === "SSR" ? '<g fill="#fff6c4" stroke="#e3a81b" stroke-width=".5"><path d="M12,14 l1.6,4 4,1.6 -4,1.6 -1.6,4 -1.6,-4 -4,-1.6 4,-1.6 Z"/><path d="M88,88 l1.2,3 3,1.2 -3,1.2 -1.2,3 -1.2,-3 -3,-1.2 3,-1.2 Z"/></g>' : "";
+    return `<svg class="chibi" viewBox="0 0 100 120" role="img" aria-hidden="true"><defs><radialGradient id="chibi-shine" cx=".3" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+      <rect x="1" y="1" width="98" height="118" rx="12" fill="${bg}" stroke="${edge}" stroke-width="${rarity === "SSR" ? 2.4 : 1.4}"/>
+      ${hooded ? fit.hoodBack : `<g fill="${hairCol}">${BACK[back]}</g>`}
+      ${fit.body}<rect x="45" y="72" width="10" height="9" fill="${skin}"/>
+      ${hooded ? "" : `<circle cx="21" cy="51" r="5" fill="${skin}"/><circle cx="79" cy="51" r="5" fill="${skin}"/>`}
+      <ellipse cx="50" cy="48" rx="29" ry="27.5" fill="${skin}"/>${face}
+      ${hooded ? fit.hoodFront : fit.noFront ? "" : `<path d="${FRONT[front]}" fill="${hairCol}"/><path d="M34,20 Q44,15 54,17" stroke="rgba(255,255,255,.28)" stroke-width="2.4" fill="none" stroke-linecap="round"/>`}
+      ${fit.top || ""}${accessory(r, hairCol, hooded || !!fit.noFront)}${sparkle}</svg>`;
+  }
+  return { svg };
+})();
+
+function rdTeamPanel() {
+  const D = S.rd_team; if (!D || !D.enabled) return "";
+  const kinds = { litho: T("微影", "litho"), node: T("製程節點", "nodes"), process: T("製程技術", "process"), packaging: T("封裝", "packaging"), fab: T("晶圓與里程碑", "wafer & milestones") };
+  const card = (m, i, hire) => `<div class="rd-cand r-${esc(m.rarity)}">${CHIBI.svg(m.look, m.spec, m.rarity)}
+      <div class="rd-cand-info"><span class="rd-rar">${esc(m.rarity)}</span> <b>${esc(m.name)}</b><br><small>${esc(m.spec_label)} · ${T("研發費", "R&D cost")} −${fmt(m.pct * 100, 0)}%</small>
+      ${hire ? `<button class="primary" data-rd-hire="${esc(m.id)}"${m.cost > S.company.cash || D.team.length >= D.max ? " disabled" : ""}>${T("延攬", "Hire")} ${fmt(m.cost, 1)} ${T("億", "")}</button>` : `<button class="link" data-rd-dismiss="${i}">${T("請離", "Let go")}</button>`}</div></div>`;
+  const cuts = Object.entries(D.cuts).filter(([, v]) => v > 0).map(([k, v]) => `${kinds[k]} −${fmt(v * 100, 0)}%`).join(T("、", ", "));
+  return `<section class="rd-team"><h3>${T("研發團隊", "R&D Team")} <small class="muted">${D.team.length}/${D.max}${cuts ? " · " + cuts : ""}</small></h3>
+    ${D.team.length ? `<div class="rd-grid">${D.team.map((m, i) => card(m, i, false)).join("")}</div>` : `<p class="muted small">${T("還沒有成員。每季會來三位工程師，挑一位延攬，同專長的研發費會降低（上限", "No members yet. Three engineers apply every quarter; hire one to cut R&D cost on their specialty (cap")} ${fmt(D.cap * 100, 0)}%）。</p>`}
+    <h4>${T("本季應徵者", "This quarter's applicants")}</h4>
+    ${D.pool.length ? `<div class="rd-grid">${D.pool.map(m => card(m, 0, true)).join("")}</div>` : `<p class="muted small">${T("本季已招募，下一季會有新的應徵者。", "Hired this quarter; new applicants arrive next quarter.")}</p>`}</section>`;
+}
+
 /* Bank briefing quiz (loan_quiz.py): rock-paper-scissors counters; the question is the hint. */
 function showQuiz(q) {
   openModal("quiz", `<h2><span><span class="eyebrow">${T("銀行簡報", "Bank Briefing")} · ${fmt(q.amount, 0)} ${T("億", "NT$100M")}</span>${T("說服銀行經理", "Win over the banker")}</span></h2><div class="body">
@@ -3043,6 +3169,8 @@ document.addEventListener("click", async ev => {
   else if (t.dataset.battleCard !== undefined) { const r = act("battle_play", Number(t.dataset.battleIndex), t.dataset.battleCard); if (r && r.ok) { showBattle(r.result); SFX.play(r.result.rounds.length && r.result.rounds[r.result.rounds.length - 1].win > 0 ? "good" : "bad"); } }
   else if (t.dataset.battleAuto !== undefined) { const r = act("battle_auto", Number(t.dataset.battleAuto)); if (r && r.ok) { closeModal(); toast(BATTLE_RESULT(r.result.result) || T("訂單被對手拿走", "The rival took the order"), r.result.result === "big_loss"); } }
   else if (t.dataset.battleAutoAll !== undefined) { const r = act("battle_auto_all"); if (r && r.ok) toast(T(`AI 代打 ${r.result} 張訂單。`, `AI resolved ${r.result} offers.`)); }
+  else if (t.dataset.rdHire !== undefined) { const r = run("research", "rd_hire", t.dataset.rdHire); if (r && r.ok) { SFX.play("unlock"); toast(T(`${r.result.name_zh} 加入研發團隊！`, `${r.result.name_en} joined the R&D team!`)); } }
+  else if (t.dataset.rdDismiss !== undefined) { const r = run("research", "rd_dismiss", Number(t.dataset.rdDismiss)); if (r && r.ok) toast(T("成員已離開。", "Member left.")); }
   else if (t.dataset.tipsOff !== undefined) { try { localStorage.setItem(TIP_KEY, "1"); } catch (err) {} render(); return; }
   else if (t.id === "btn-build") { const r = run("build", "build_fab", t.dataset.node || S.build.node); if (r && r.ok) toast(T("新廠動工。", "Fab construction started.")); }
   else if (t.dataset.overtime !== undefined) useOvertime();

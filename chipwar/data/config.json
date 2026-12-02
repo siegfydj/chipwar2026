@@ -434,6 +434,18 @@
     "rival_edge_win": 0.5,
     "rival_edge_lose": 1.5
   },
+  "rd_team": {
+    "_doc": "Owner 2026-12-02: R&D team recruiting (rd_team.py). Each quarter 3 random fictional engineers; hire 1 (cash, booked as R&D). Specialists cut R&D cost of matching tech kinds; combined cut capped. Off until balance passes.",
+    "enabled": false,
+    "pool_size": 3,
+    "max_team": 5,
+    "cap": 0.30,
+    "rarity_weights": [70, 25, 5],
+    "pct": {"R": 0.03, "SR": 0.06, "SSR": 0.10},
+    "cost_base": 5.0,
+    "cost_growth_per_year": 0.12,
+    "cost_mult": {"R": 1.0, "SR": 2.0, "SSR": 4.0}
+  },
   "loan_quiz": {
     "_doc": "Owner playtest 2026-12-02: bank briefing quiz with rock-paper-scissors counters (loan_quiz.py). Off until balance passes; when on it replaces the loan button's finance_negotiation path in the web UI.",
     "enabled": false,

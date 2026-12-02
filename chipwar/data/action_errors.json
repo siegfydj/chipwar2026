@@ -710,5 +710,29 @@
     "label_en": "All questions answered",
     "hint_zh": "每題選一個回答方式。",
     "hint_en": "Pick one answer style per question."
+  },
+  "recruit_missing": {
+    "zh": "找不到這位候選人（本季已招募或名單已更新）",
+    "en": "That candidate is no longer available.",
+    "label_zh": "候選人在名單上",
+    "label_en": "Candidate available",
+    "hint_zh": "每季會有新的三位候選人。",
+    "hint_en": "Three new candidates arrive every quarter."
+  },
+  "recruit_team_full": {
+    "zh": "研發團隊已滿（最多 {max} 人）",
+    "en": "The R&D team is full (max {max}).",
+    "label_zh": "團隊未滿",
+    "label_en": "Team has room",
+    "hint_zh": "先請一位成員離開。",
+    "hint_en": "Let a member go first."
+  },
+  "recruit_cash": {
+    "zh": "簽約金 {cost} 億，現金只有 {cash} 億",
+    "en": "Signing fee {cost} exceeds cash {cash}.",
+    "label_zh": "現金足夠",
+    "label_en": "Enough cash",
+    "hint_zh": "先借款或等下一季營收。",
+    "hint_en": "Borrow or wait for next quarter's revenue."
   }
 }
