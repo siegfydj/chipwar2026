@@ -499,6 +499,7 @@ textarea { width: 100%; min-height: 120px; font: 11px var(--f-data); background:
 
 /* T2 Company Directory */
 .directory-panel { margin-top: 14px; }
+.be-launch[hidden] { display: none !important; }
 .directory-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
 .directory-toolbar .grow { flex:1 1 auto; }
 .directory-filter[aria-pressed="true"] { border-color:var(--accent); background:var(--accent); color:var(--accent-ink); font-weight:700; }
@@ -834,7 +835,7 @@ body[data-motion="off"] .tut-hole, body[data-motion="reduced"] .tut-hole { trans
     <button type="button" class="be-launch" data-be-target="orders" aria-pressed="false"><span class="be-launch-icon" aria-hidden="true">▦</span><span data-be-nav-label="orders">訂單</span></button>
     <button type="button" class="be-launch" data-be-target="rd" aria-pressed="false"><span class="be-launch-icon" aria-hidden="true">⚙</span><span data-be-nav-label="rd">研發</span></button>
     <button type="button" class="be-launch" data-be-target="finance" aria-pressed="false"><span class="be-launch-icon" aria-hidden="true">▥</span><span data-be-nav-label="finance">財務</span></button>
-    <button type="button" class="be-launch" data-be-target="directory" aria-pressed="false"><span class="be-launch-icon" aria-hidden="true">◎</span><span data-be-nav-label="directory">企業</span></button>
+    <button type="button" class="be-launch" data-be-target="directory" aria-pressed="false" hidden><span class="be-launch-icon" aria-hidden="true">◎</span><span data-be-nav-label="directory">企業</span></button>
     <button type="button" class="be-launch" data-be-target="reports" aria-pressed="false"><span class="be-launch-icon" aria-hidden="true">▤</span><span data-be-nav-label="reports">報告</span></button>
   </nav>
   <div class="be-main">
@@ -1604,7 +1605,8 @@ function beSwitchView(target, updateUrl = true) {
   $("be-view-banner").hidden = !all && view === "dashboard";
   $("be-module-grid").hidden = !all && (view === "dashboard" || view === "directory");
   const directory = document.querySelector(".be-main > .directory-panel");
-  if (directory) directory.hidden = !all && view !== "directory";
+  // playtest 2026-12-02 (owner choice): 企業情報 left the sidebar and sits under 經營報告
+  if (directory) directory.hidden = !all && view !== "directory" && view !== "reports";
   document.querySelectorAll(".be-grid .win[data-be-view]").forEach(el => {
     el.hidden = !all && el.dataset.beView !== view;
   });
