@@ -670,5 +670,45 @@
     "label_en": "Poachable executive",
     "hint_zh": "創辦人不會離開自己的公司。",
     "hint_en": "Founders do not leave their own company."
+  },
+  "battle_open": {
+    "zh": "這張訂單要先打接單戰（或交給 AI 代打）",
+    "en": "Fight the order battle first (or let the AI resolve it).",
+    "label_zh": "接單戰已結束",
+    "label_en": "Order battle resolved",
+    "hint_zh": "按「開戰」或「AI 代打」。",
+    "hint_en": "Press Battle or AI resolve."
+  },
+  "battle_not_open": {
+    "zh": "這張訂單沒有進行中的接單戰",
+    "en": "This offer has no open order battle.",
+    "label_zh": "接單戰進行中",
+    "label_en": "Order battle open",
+    "hint_zh": "重新整理訂單清單。",
+    "hint_en": "Refresh the offer list."
+  },
+  "battle_card_missing": {
+    "zh": "手上沒有這張牌：{card}",
+    "en": "Card not in hand: {card}",
+    "label_zh": "手上有這張牌",
+    "label_en": "Card in hand",
+    "hint_zh": "從手牌中選一張。",
+    "hint_en": "Pick a card from your hand."
+  },
+  "quiz_missing": {
+    "zh": "沒有進行中的銀行簡報",
+    "en": "No bank briefing in progress.",
+    "label_zh": "銀行簡報進行中",
+    "label_en": "Bank briefing open",
+    "hint_zh": "重新按「親自簡報」。",
+    "hint_en": "Start the briefing again."
+  },
+  "quiz_answers": {
+    "zh": "每一題都要選一個回答",
+    "en": "Answer every question.",
+    "label_zh": "每題都已作答",
+    "label_en": "All questions answered",
+    "hint_zh": "每題選一個回答方式。",
+    "hint_en": "Pick one answer style per question."
   }
 }

@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Dict, List, Optional
 
 from . import competitors as comp
+from . import order_battle as ob
 from . import executives as ex
 from . import fx_engine as fxe
 from . import scenario
@@ -380,7 +381,10 @@ class SemiconductorEngine:
         self._require_no_event()
         from .action_checks import require_action
         require_action(self, "offer_core", index=index)
+        if self.offers[index].battle and self.offers[index].battle.get("status") == "open":
+            raise ActionError("battle_open")
         c = self.offers.pop(index)
+        c.battle = None
         self.player.contracts.append(c)
         self.log(f"簽下 {c.client_name} {c.tech_node} 訂單：每季 {c.wafers_per_quarter:.1f}K 片 × "
                  f"{c.price_per_wafer:.1f} 萬，{c.quarters_left} 季")
@@ -827,6 +831,10 @@ class SemiconductorEngine:
                     winner = comp.pick_winner(self, node)
                     key = winner.name if winner else "其他業者"
                     lost[key] = lost.get(key, 0) + 1
+                    if ob.enabled(self) and winner is not None:     # owner 2026-12-02: fight for it instead
+                        self.offers.append(Contract(cl["name"], node, round(vol, 1), round(price, 2),
+                                                    self.rng.randint(4, 8),
+                                                    battle=ob.new_battle(self, cl, node, False, winner.name)))
                     continue
                 keep = tr.client_keep_prob(self, cl["name"])
                 if keep < 1.0 and self.rng.random() > keep:      # no RNG draw unless a trait applies
@@ -834,7 +842,8 @@ class SemiconductorEngine:
                     continue
                 won += 1
                 self.offers.append(Contract(cl["name"], node, round(vol, 1), round(price, 2),
-                                            self.rng.randint(4, 8)))
+                                            self.rng.randint(4, 8),
+                                            battle=ob.new_battle(self, cl, node, True) if ob.enabled(self) else None))
         if self.allocations:
             won += self._reserve_offers(committed)
         self.battle = {"won": won, "lost": lost}

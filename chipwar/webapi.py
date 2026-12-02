@@ -8,6 +8,8 @@ import math
 from typing import Optional
 
 from . import competitors as comp
+from . import order_battle as ob
+from . import loan_quiz as lq
 from . import events as ev
 from . import market as mkt
 from . import negotiation as nego
@@ -216,6 +218,8 @@ def state(game=None) -> dict:
                     "share_on_best": _r(best_shares.get(r.name, 0.0), 3)}
                    for r in g.rivals if r.node],
         "player_share_on_best": _r(best_shares.get("player", 1.0), 3),
+        "order_battle": {"enabled": ob.enabled(g), "open": ob.open_count(g)},
+        "loan_quiz": lq.enabled(g),
         "battle": {"won": g.battle["won"], "lost": g.battle["lost"],
                    "lost_total": sum(g.battle["lost"].values())},
         "difficulty": g.difficulty,
@@ -225,7 +229,10 @@ def state(game=None) -> dict:
                     "price": o.price_per_wafer, "quarters": o.quarters_left,
                     "fits": not risks[i]["risky"], "risk": risks[i],
                     "relation": _r(g.relation(o.client_name), 0),
-                    "has_fab": o.tech_node in fab_nodes}
+                    "has_fab": o.tech_node in fab_nodes,
+                    "battle": ({"status": o.battle["status"], "rival": o.battle["rival"], "needs": o.battle["needs"],
+                                "result": o.battle.get("result"), "played": len(o.battle["rounds"])}
+                               if o.battle else None)}
                    for i, o in enumerate(g.offers)],
         "techs": techs,
         "research": {"suggested": sug, "next_node": g.next_research_node(),
@@ -463,6 +470,34 @@ def get_state() -> str:
     return _wrap(lambda: None)
 
 
+def quiz_start(amount) -> str:
+    """Bank briefing quiz (loan_quiz.py)."""
+    return _wrap(lambda: lq.start(G, float(amount)), action="loan")
+
+
+def quiz_submit(answers) -> str:
+    if isinstance(answers, str):
+        answers = json.loads(answers)
+    return _wrap(lambda: lq.submit(G, [str(a) for a in answers]), action="loan")
+
+
+def battle_start(index) -> str:
+    """Order card battle (order_battle.py): deal the hands; result = battle view."""
+    return _wrap(lambda: ob.start(G, int(index)), action="battle")
+
+
+def battle_play(index, card) -> str:
+    return _wrap(lambda: ob.play_card(G, int(index), str(card)), action="battle")
+
+
+def battle_auto(index) -> str:
+    return _wrap(lambda: ob.auto(G, int(index)), action="battle")
+
+
+def battle_auto_all() -> str:
+    return _wrap(lambda: ob.auto_all(G), action="battle")
+
+
 def accept(index) -> str:
     return _wrap(G.accept_offer, int(index), action="accept")
 
@@ -491,7 +526,7 @@ def accept_all() -> str:
         if not action_checks.safe_offer_count(G):
             raise ActionError("accept_all_empty")
         while True:
-            safe = [i for i in range(len(G.offers)) if not G.offer_risk(i)["risky"]]
+            safe = [i for i in range(len(G.offers)) if action_checks.acceptable(G, i)]
             if not safe:
                 return taken
             G.accept_offer(max(safe, key=lambda i: G.offers[i].price_per_wafer))

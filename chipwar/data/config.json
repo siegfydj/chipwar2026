@@ -418,5 +418,28 @@
   "event_rd_effects": {
     "_doc": "Playtest 2026-12-02: event choices may carry company.rd_cost_mult (R&D cost multiplier, usually with a duration). Off until balance passes; when off those effects are skipped and hidden.",
     "enabled": false
+  },
+  "order_battle": {
+    "_doc": "Owner playtest 2026-12-02: every contested offer is a 3-round card duel (order_battle.py). Off until balance passes. AI resolve = the hidden roll (small win or big loss), so skipping keeps today's odds.",
+    "enabled": false,
+    "rounds": 3,
+    "hand_size": 5,
+    "price_card_cut": 0.05,
+    "big_win_price": 0.10,
+    "big_win_quarters": 2,
+    "big_win_relation": 5,
+    "small_loss_price": 0.05,
+    "small_loss_quarters": 2,
+    "big_loss_relation": 3,
+    "rival_edge_win": 0.5,
+    "rival_edge_lose": 1.5
+  },
+  "loan_quiz": {
+    "_doc": "Owner playtest 2026-12-02: bank briefing quiz with rock-paper-scissors counters (loan_quiz.py). Off until balance passes; when on it replaces the loan button's finance_negotiation path in the web UI.",
+    "enabled": false,
+    "rounds": 3,
+    "rate_per_point": 0.005,
+    "min_adj": -0.015,
+    "max_adj": 0.005
   }
 }

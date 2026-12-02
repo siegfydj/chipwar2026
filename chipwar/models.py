@@ -63,6 +63,7 @@ class Contract:
     price_per_wafer: float      # 萬, fixed at signing
     quarters_left: int
     shortfalls: int = 0         # quarters this contract was short-delivered
+    battle: Optional[dict] = None   # order_battle.py: open/done card duel on a contested offer (None = none)
 
 
 @dataclass

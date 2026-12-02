@@ -205,6 +205,16 @@ td.n, th.n { text-align: right }
 .meter > i { display: block; height: 100%; background: var(--accent) }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px }
 .row .grow { flex: 1 1 auto }
+.quiz-q { border: 1px solid var(--line); border-radius: 4px; padding: 6px 10px; display: grid; gap: 4px; margin: 0 }
+.quiz-q legend { font-weight: 700; padding: 0 4px }
+.battle-tag { grid-column: 1; font-size: 11px; color: var(--warn); font-weight: 700 }
+.battle-all { margin-bottom: 8px; font-size: 12px }
+.b-hand { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 6px }
+.b-card { display: flex; flex-direction: column; gap: 2px; padding: 8px; text-align: left; min-height: 64px }
+.b-card span { font: 600 12px var(--f-data); color: var(--muted) }
+.b-card.need { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent) }
+.b-round { font-size: 12px; font-family: var(--f-data) }
+.b-result { font-size: 15px }
 .order-cap { border: 1px solid var(--line); border-radius: 4px; padding: 6px 8px; margin-bottom: 8px; display: grid; gap: 3px; font-size: 12px }
 .order-cap-head { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .04em }
 .oc-row { display: grid; grid-template-columns: 4.6em minmax(40px, 1fr) auto auto; gap: 6px; align-items: center }
@@ -963,7 +973,7 @@ body[data-motion="off"] .tut-hole, body[data-motion="reduced"] .tut-hole { trans
 <script src="https://cdn.jsdelivr.net/npm/pyodide@0.26.4/pyodide.js"></script>
 <script>
 "use strict";
-const FILES = ["__init__.py","action_checks.py","action_error_lint.py","data/action_errors.json","card_data_lint.py","competitors.py","engine.py","events.py","finance.py","i18n.py","market.py","models.py","negotiation.py","save.py","scenario.py","techtree.py","traits.py","webapi.py","t5_data_lint.py","tech_hardware_lint.py","tech_capability.py","tech_capability_lint.py","tech_licensing.py","data/tech_capability.json","data/tech_hardware.json","data/cards.json","data/clients.json","data/committee.json","data/companies.json","data/competitors.json","data/directory.json","data/config.json","data/difficulty.json","data/event_links.json","data/events_en.json","data/events.json","data/fab_history.json","data/litho.json","data/market_history.json","data/market.json","data/order_battles.json","data/suppliers.json","data/tech_nodes.json","data/tech_tree.json","card_rules.py","finance_negotiation.py","finance_negotiation_lint.py","data/finance_cards.json","data/card_specials.json","finance_collateral.py","executives.py","executives_lint.py","data/executives.json","fx.py","fx_engine.py"];
+const FILES = ["__init__.py","action_checks.py","action_error_lint.py","data/action_errors.json","card_data_lint.py","competitors.py","engine.py","events.py","finance.py","i18n.py","market.py","models.py","negotiation.py","order_battle.py","loan_quiz.py","data/loan_quiz.json","save.py","scenario.py","techtree.py","traits.py","webapi.py","t5_data_lint.py","tech_hardware_lint.py","tech_capability.py","tech_capability_lint.py","tech_licensing.py","data/tech_capability.json","data/tech_hardware.json","data/cards.json","data/clients.json","data/committee.json","data/companies.json","data/competitors.json","data/directory.json","data/config.json","data/difficulty.json","data/event_links.json","data/events_en.json","data/events.json","data/fab_history.json","data/litho.json","data/market_history.json","data/market.json","data/order_battles.json","data/suppliers.json","data/tech_nodes.json","data/tech_tree.json","card_rules.py","finance_negotiation.py","finance_negotiation_lint.py","data/finance_cards.json","data/card_specials.json","finance_collateral.py","executives.py","executives_lint.py","data/executives.json","fx.py","fx_engine.py"];
 const AUTOSAVE = "chipwar.autosave.v1";
 let api = null, S = null, busy = false;
 let DIRECTORY = [], DIRECTORY_FILTER = "all";
@@ -1897,7 +1907,7 @@ function render() {
     <div class="row"><label for="fin-amt">${T("金額", "Amount")}</label>${helpBtn("amount")}<input type="number" id="fin-amt" min="1" step="10" value="50"> ${T("億", "NT$100M")}
       ${f.negotiation && f.negotiation.enabled
         ? `<button id="btn-loan" title="${T("委任財務團隊：市場標準條件，手續費", "Delegate to the finance team: market terms, fee")} ${f.negotiation.delegate_fee_pct}%">${T("委任借款（市場條件）", "Delegate Loan (market terms)")}</button><button id="btn-fin-negotiate" class="primary" ${f.negotiation.tried_this_quarter || f.negotiation.cooldown_quarters ? "disabled" : ""}>${T("親自談判", "Negotiate in person")}</button>`
-        : `<button id="btn-loan">${T("銀行借款", "Bank Loan")}</button>`}<button id="btn-bond" ${c.listed ? "" : "disabled"}>${f.negotiation && f.negotiation.enabled && f.negotiation.kinds.bond.enabled ? T("委任發行公司債", "Delegate Bond Issue") : T("發行公司債", "Issue Bonds")}</button>${negButton(f, "bond", c.listed)}</div>
+        : `<button id="btn-loan">${T("銀行借款", "Bank Loan")}</button>${S.loan_quiz ? `<button id="btn-quiz" class="primary" title="${T("回答銀行經理的三個問題，答得好利率降低", "Answer the banker's three questions; good answers lower the rate")}">${T("親自簡報借款", "Brief the bank in person")}</button>` : ""}`}<button id="btn-bond" ${c.listed ? "" : "disabled"}>${f.negotiation && f.negotiation.enabled && f.negotiation.kinds.bond.enabled ? T("委任發行公司債", "Delegate Bond Issue") : T("發行公司債", "Issue Bonds")}</button>${negButton(f, "bond", c.listed)}</div>
     ${f.negotiation && f.negotiation.enabled && (f.negotiation.tried_this_quarter || f.negotiation.cooldown_quarters) ? `<p class="muted small">${f.negotiation.cooldown_quarters ? T(`銀行暫不受理，還需 ${f.negotiation.cooldown_quarters} 季。可改用「委任」？冷卻期間也不受理。`, `The bank is not taking applications for ${f.negotiation.cooldown_quarters} more quarter(s).`) : T("本季已談判過；仍可委任借款。", "Already negotiated this quarter; you can still delegate.")}</p>` : ""}
     <div class="row"><label for="fin-pct">${T("釋股", "Equity offered")}</label>${helpBtn("pct")}<input type="number" id="fin-pct" min="1" max="${Math.round((c.listed ? f.secondary_max : f.ipo_max) * 100)}" step="1" value="${c.listed ? 10 : 20}"> %
       <button id="btn-offer">${f.negotiation && f.negotiation.enabled && f.negotiation.kinds[c.listed ? "secondary" : "ipo"].enabled ? T("委任承銷", "Delegate") + " " + offerLabel : offerLabel}</button>${negButton(f, c.listed ? "secondary" : "ipo", true)}</div>
@@ -2612,7 +2622,10 @@ function offerRow(o) {
   return `
     <div class="offer ${o.fits ? "" : "nofit"}" data-client="${esc(o.client)}">
       <div class="who">${esc(o.client)} <span class="pill">${esc(o.node)}</span> <span class="muted" title="${T("客戶關係（0–100）", "Customer relationship (0–100)")}">♥${fmt(o.relation, 0)}</span></div>
-      <div class="offer-actions"><button data-accept="${o.index}">${o.fits ? T("接單", "Accept") : "⚠ " + T("接單", "Accept")}</button><button class="decline" data-decline="${o.index}">${T("婉拒", "Decline")}</button></div>
+      <div class="offer-actions">${o.battle && o.battle.status === "open"
+        ? `<button class="primary" data-battle="${o.index}">⚔ ${T("開戰", "Battle")}</button><button data-battle-auto="${o.index}">${T("AI 代打", "AI resolve")}</button>`
+        : `<button data-accept="${o.index}">${o.fits ? T("接單", "Accept") : "⚠ " + T("接單", "Accept")}</button>`}<button class="decline" data-decline="${o.index}">${T("婉拒", "Decline")}</button></div>
+      ${o.battle ? `<div class="battle-tag">${o.battle.status === "open" ? `⚔ ${T("對手", "Rival")} ${esc(o.battle.rival)} · ${T("客戶在意", "Client wants")} ${o.battle.needs.map(n => esc(BATTLE_LABEL(n))).join("、")}` : `${esc(BATTLE_RESULT(o.battle.result))}`}</div>` : ""}
       <div class="terms">${T("每季", "Quarterly")} ${fmt(o.wafers)}K ${T("片", "wafers")} × ${fmt(o.price, 2)} ${T("萬", "NT$10K")} × ${o.quarters} ${T("季", "quarters")} ≈ ${fmt(o.wafers * o.price * 0.1)} ${T("億/季", "NT$100M/quarter")}</div>
       ${o.fits ? "" : `<div class="risk">⚠ ${T("產能不足", "Insufficient capacity")}: ${o.risk.quarters_short} ${T("季短交，違約金約", "quarters of short delivery; estimated penalty")} ${fmt(o.risk.expected_penalty)} ${T("億", "NT$100M")}${o.risk.cancel_risk ? T("，客戶可能取消合約", "; customer may cancel the contract") : ""}</div>`}
     </div>`;
@@ -2654,7 +2667,8 @@ function ordersPanel() {
       <span class="contract-rel"><i class="contract-meter"><i data-contract-rel="${esc(c.client)}" style="transform:scaleX(${Math.max(0, Math.min(1, c.relation / 100))})"></i></i><b data-contract-rel-label="${esc(c.client)}">${fmt(c.relation, 0)}</b></span>
     </div>`).join("") : `<small class="muted">${T("尚無有效合約", "No active contracts yet")}</small>`}
   </details>`;
-  return advisorTip("orders") + orderCapacity() + battle() + offersHtml + nofabHtml + contractHtml;
+  const ob = S.order_battle && S.order_battle.open ? `<div class="row battle-all"><span class="grow">${T("有", "")} ${S.order_battle.open} ${T("張訂單要搶：開戰，或交給 AI 依現在的勝率決定。", "contested offers: battle them, or let the AI resolve at today's odds.")}</span><button data-battle-auto-all>${T("全部 AI 代打", "AI resolve all")}</button></div>` : "";
+  return advisorTip("orders") + orderCapacity() + battle() + ob + offersHtml + nofabHtml + contractHtml;
 }
 
 let buildNode = null;
@@ -2696,6 +2710,37 @@ function advisorTip(where) {
   }
   if (!tip) return "";
   return `<div class="advisor-tip" role="note"><b>${T("顧問提示", "Advisor")}</b> ${esc(tip)} <button type="button" class="link" data-tips-off>${T("不再顯示", "Hide tips")}</button></div>`;
+}
+
+/* Order card battle (order_battle.py, owner 2026-12-02). Engine decides everything; this only shows it. */
+function BATTLE_LABEL(k) { return ({ price: T("報價", "Price"), tech: T("技術", "Technology"), yield: T("良率", "Yield"), capacity: T("產能", "Capacity"), trust: T("信任", "Trust"), ecosystem: T("生態系", "Ecosystem") })[k] || k; }
+function BATTLE_RESULT(r) { return ({ big_win: T("⚔ 大勝：加價、延長合約", "⚔ Big win: higher price, longer contract"), small_win: T("⚔ 小勝：原條件", "⚔ Win: base terms"), small_loss: T("⚔ 小敗：只分到一半", "⚔ Narrow loss: half the volume") })[r] || ""; }
+function showBattle(v) {
+  if (!v) return;
+  const score = v.rounds.reduce((a, r) => [a[0] + (r.win > 0), a[1] + (r.win < 0)], [0, 0]);
+  const rounds = v.rounds.map((r, i) => `<div class="b-round ${r.win > 0 ? "good" : r.win < 0 ? "bad" : "muted"}">${T("第", "R")}${i + 1}${T("回合", "")}：${esc(BATTLE_LABEL(r.card))} ${r.card === "price" ? "★" : fmt(r.value, 1)} vs ${esc(BATTLE_LABEL(r.rival_card))} ${r.rival_card === "price" ? "★" : fmt(r.rival_value, 1)} → ${r.win > 0 ? T("贏", "won") : r.win < 0 ? T("輸", "lost") : T("平手", "tie")}</div>`).join("");
+  const done = v.status !== "open";
+  const resultText = done ? ({ big_win: T("大勝！價格 +10%、合約延長 2 季", "Big win! Price +10%, contract +2 quarters"), small_win: T("小勝：拿下訂單（原條件）", "Win: the order is yours on base terms"), small_loss: T("小敗：只分到一半數量", "Narrow loss: you get half the volume"), big_loss: T("大敗：訂單被對手拿走", "Big loss: the rival takes the order") })[v.result] : "";
+  const hand = done ? "" : `<div class="b-hand">${v.hand.map(c => `<button class="b-card ${c.need ? "need" : ""}" data-battle-card="${esc(c.card)}" data-battle-index="${v.index}"><b>${esc(c.label)}</b><span>${c.card === "price" ? T("必勝，價格 −5%", "Always wins, price −5%") : fmt(c.value, 1) + (c.need ? " ×2" : "")}</span></button>`).join("")}</div>`;
+  openModal("battle", `<h2><span><span class="eyebrow">${T("接單戰", "Order Battle")} · ${esc(v.node)}</span>${esc(v.client)} vs ${esc(v.rival)}</span></h2><div class="body">
+    <p>${T("客戶在意", "The client cares about")}：<b>${v.needs.map(n => esc(BATTLE_LABEL(n))).join("、")}</b>（${T("點數加倍", "counts double")}）。${T("每回合出一張牌，點數高的贏；三回合定勝負。", "Play one card per round; the higher value wins; best of three.")}</p>
+    <p class="num">${T("每季", "Quarterly")} ${fmt(v.wafers)}K × ${fmt(v.price, 2)} ${T("萬", "NT$10K")} × ${v.quarters} ${T("季", "qtrs")} · ${T("比分", "Score")} ${score[0]} : ${score[1]}</p>
+    ${rounds}${done ? `<p class="b-result ${/win/.test(v.result) ? "good" : "bad"}"><b>${resultText}</b></p>` : hand}
+    <div class="row">${done ? `<button class="primary" data-close>${T("回到訂單", "Back to orders")}</button>` : `<button data-battle-auto="${v.index}">${T("剩下交給 AI", "Let the AI finish")}</button><button data-close>${T("稍後再打", "Later")}</button>`}</div></div>`);
+}
+
+/* Bank briefing quiz (loan_quiz.py): rock-paper-scissors counters; the question is the hint. */
+function showQuiz(q) {
+  openModal("quiz", `<h2><span><span class="eyebrow">${T("銀行簡報", "Bank Briefing")} · ${fmt(q.amount, 0)} ${T("億", "NT$100M")}</span>${T("說服銀行經理", "Win over the banker")}</span></h2><div class="body">
+    <p class="muted">${T("看問題猜經理是哪種人：精算型吃數據、創投型吃藍圖、人情型吃交情。答對一題利率降 0.5 個百分點，答錯升 0.5。目前利率", "Read each question to guess the banker: actuaries want numbers, growth managers want a roadmap, old-school managers want the relationship. Each right answer cuts the rate by 0.5 pt, each wrong one adds 0.5. Current rate")} ${pct(q.base_rate, 2)}</p>
+    ${q.questions.map((text, i) => `<fieldset class="quiz-q"><legend>${i + 1}. ${esc(text)}</legend>${q.styles.map(st => `<label><input type="radio" name="quiz-${i}" value="${esc(st.id)}"> ${esc(st.label)}</label>`).join("")}</fieldset>`).join("")}
+    <div class="row"><button class="primary" data-quiz-submit="${q.questions.length}">${T("送出並借款", "Submit and borrow")}</button><button data-close>${T("取消", "Cancel")}</button></div></div>`);
+}
+function showQuizResult(r) {
+  const marks = r.marks.map((m, i) => `<li class="${m > 0 ? "good" : m < 0 ? "bad" : "muted"}">${esc(r.personas[i])}：${m > 0 ? T("說中了", "nailed it") : m < 0 ? T("踩到地雷", "missed badly") : T("普通", "so-so")}</li>`).join("");
+  openModal("quiz", `<h2>${T("簡報結果", "Briefing Result")}</h2><div class="body"><ul>${marks}</ul>
+    <p><b>${T("借款利率", "Loan rate")} ${pct(r.rate, 2)}</b>（${r.rate_adj <= 0 ? T("降", "down") : T("升", "up")} ${fmt(Math.abs(r.rate_adj) * 100, 2)} ${T("個百分點", "pt")}）</p>
+    <div class="row"><button class="primary" data-close>${T("好", "OK")}</button></div></div>`);
 }
 
 function showOverbook(i) {
@@ -2994,11 +3039,21 @@ document.addEventListener("click", async ev => {
   else if (t.dataset.license !== undefined) { const r = run("license", "license_tech", t.dataset.license); if (r && r.ok) { SFX.play("coin"); SFX.play("unlock"); closeModal(); toast(T(`技術授權完成：${r.result.tech_id}`, `Technology licensed: ${r.result.tech_id}`)); } }
   else if (t.id === "btn-tree") showTree();
   else if (t.dataset.co !== undefined) { NEW_CO = t.dataset.co; document.querySelectorAll(".co").forEach(b => { b.classList.toggle("sel", b.dataset.co === NEW_CO); b.setAttribute("aria-checked", b.dataset.co === NEW_CO); }); }
+  else if (t.dataset.battle !== undefined) { const r = act("battle_start", Number(t.dataset.battle)); if (r && r.ok) showBattle(r.result); }
+  else if (t.dataset.battleCard !== undefined) { const r = act("battle_play", Number(t.dataset.battleIndex), t.dataset.battleCard); if (r && r.ok) { showBattle(r.result); SFX.play(r.result.rounds.length && r.result.rounds[r.result.rounds.length - 1].win > 0 ? "good" : "bad"); } }
+  else if (t.dataset.battleAuto !== undefined) { const r = act("battle_auto", Number(t.dataset.battleAuto)); if (r && r.ok) { closeModal(); toast(BATTLE_RESULT(r.result.result) || T("訂單被對手拿走", "The rival took the order"), r.result.result === "big_loss"); } }
+  else if (t.dataset.battleAutoAll !== undefined) { const r = act("battle_auto_all"); if (r && r.ok) toast(T(`AI 代打 ${r.result} 張訂單。`, `AI resolved ${r.result} offers.`)); }
   else if (t.dataset.tipsOff !== undefined) { try { localStorage.setItem(TIP_KEY, "1"); } catch (err) {} render(); return; }
   else if (t.id === "btn-build") { const r = run("build", "build_fab", t.dataset.node || S.build.node); if (r && r.ok) toast(T("新廠動工。", "Fab construction started.")); }
   else if (t.dataset.overtime !== undefined) useOvertime();
   else if (t.dataset.help !== undefined) showHelp(t.dataset.help);
   else if (t.dataset.repay !== undefined) { const ln = S.finance.loans[Number(t.dataset.repay)]; const r = run("loan", "repay_loan", Number(t.dataset.repay), ln ? ln.principal : 0); if (r && r.ok) toast(T(`已提前還款 ${fmt(r.result.repaid, 1)} 億（手續費 ${fmt(r.result.fee, 2)}）。`, `Repaid ${fmt(r.result.repaid, 1)} early (fee ${fmt(r.result.fee, 2)}).`)); }
+  else if (t.id === "btn-quiz") { const r = act("quiz_start", num("fin-amt")); if (r && r.ok) showQuiz(r.result); }
+  else if (t.dataset.quizSubmit !== undefined) {
+    const n = Number(t.dataset.quizSubmit), ans = [];
+    for (let i = 0; i < n; i++) { const el = document.querySelector(`input[name="quiz-${i}"]:checked`); if (!el) { toast(T("每一題都要選一個回答。", "Answer every question."), true); return; } ans.push(el.value); }
+    const r = act("quiz_submit", JSON.stringify(ans)); if (r && r.ok) showQuizResult(r.result);
+  }
   else if (t.id === "btn-loan") { const r = run("loan", "loan", num("fin-amt")); if (r && r.ok) toast(T("已借款。", "Loan received.")); }
   else if (t.id === "btn-bond") { const r = run("bond", "bond", num("fin-amt")); if (r && r.ok) toast(T("公司債發行完成。", "Bonds issued.")); }
   else if (t.id === "btn-offer") { const r = run("offering", "offering", num("fin-pct")); if (r && r.ok) toast(T(`募得 ${fmt(r.result)} 億。`, `Raised ${fmt(r.result)} hundred million.`)); }
