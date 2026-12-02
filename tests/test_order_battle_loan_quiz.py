@@ -36,7 +36,15 @@ def _battle_game(seed=4):
         _play(g, 1)
         if any(o.battle for o in g.offers):
             return g
-    raise AssertionError("no contested offer in 60 quarters")
+    raise AssertionError("no offer in 60 quarters")
+
+
+def test_every_offer_has_a_battle_from_the_first_quarter():
+    g = SemiconductorEngine(seed=1)
+    g.cfg["order_battle"]["enabled"] = True
+    g.offers = []
+    g._generate_offers()
+    assert g.offers and all(o.battle for o in g.offers)
 
 
 def test_open_battle_blocks_accept_and_auto_follows_the_roll():

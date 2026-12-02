@@ -2,8 +2,8 @@
 
 Off unless config "order_battle".enabled. When on, _generate_offers() no longer drops the offers
 rivals would have won: every offer on a node a rival also covers carries ``Contract.battle`` and
-must be fought (play_card x3) or auto-resolved before it can be accepted. Sole-supplier offers have
-no battle.
+must be fought (play_card x3) or auto-resolved before it can be accepted. With no rival on the node the
+opponent is the client's in-house fab (still the hidden roll's outcome on auto).
 
 Auto-resolve keeps today's odds exactly: the hidden roll _generate_offers() already makes becomes
 ``battle["auto"]`` ("win" -> small win on the base terms, "lose" -> big loss, the rival takes it),
@@ -48,11 +48,12 @@ def enabled(eng: "SemiconductorEngine") -> bool:
 # ------------------------------------------------------------------ creation (called by _generate_offers)
 def new_battle(eng: "SemiconductorEngine", client: dict, node: str, player_won_roll: bool,
                rival_name: Optional[str] = None) -> Optional[dict]:
-    """Battle record for an offer on `node`, or None when no rival covers the node."""
+    """Battle record for an offer on `node`. Every offer is fought (owner 2026-12-02): with no rival
+    foundry on the node the opponent is the client's own in-house fab, an easy duel."""
     rivals = comp.covering(eng, node)
     if not rivals:
-        return None
-    if rival_name is None:
+        rival_name = "客戶自有工廠" if eng.lang != "en" else "In-house fab"
+    elif rival_name is None:
         r = comp.pick_winner(eng, node)
         rival_name = r.name if r else rivals[0].name
     tier_needs = (("tech", "capacity"), ("tech", "yield"), ("tech", "ecosystem")) if client.get("tier") == "leading" \
