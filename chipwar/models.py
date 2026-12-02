@@ -99,6 +99,7 @@ class Company:
     tech_yield: float = 0.0       # base-yield bonus for new fabs (tech effects + company bonus)
     tech_price: float = 1.0       # price multiplier on the leading node
     fab_cost_mult: float = 1.0
+    rd_cost_mult: float = 1.0     # event effect company.rd_cost_mult (config event_rd_effects)
     traits: List[dict] = field(default_factory=list)   # company handicaps/perks (traits.py)
     capacity_mult: float = 1.0
     listed: bool = False

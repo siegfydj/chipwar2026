@@ -221,6 +221,7 @@ class SemiconductorEngine:
         tyear = self.techs.techs[tid]["year"]          # R-030: the moved year (owner 2026-11-24), so a later node costs more to reach early
         base *= tr.rd_cost_mult(self, tyear)
         base *= ex.tech_cost_mult(self, tid)        # T10 cost-cutter domain manager (1.0 when disabled)
+        base *= getattr(self.player, "rd_cost_mult", 1.0)   # event R&D effects (1.0 unless event_rd_effects on)
         # R-030: the early/late curve is measured against the tech's historical year, and the offset's own
         # shift is priced symmetrically (history_offset.rd_shift_cost_per_year per year, + when moved later,
         # - when moved earlier), so a moved node still costs more to reach early but the offset no longer

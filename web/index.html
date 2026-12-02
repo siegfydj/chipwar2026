@@ -205,6 +205,25 @@ td.n, th.n { text-align: right }
 .meter > i { display: block; height: 100%; background: var(--accent) }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px }
 .row .grow { flex: 1 1 auto }
+.order-cap { border: 1px solid var(--line); border-radius: 4px; padding: 6px 8px; margin-bottom: 8px; display: grid; gap: 3px; font-size: 12px }
+.order-cap-head { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .04em }
+.oc-row { display: grid; grid-template-columns: 4.6em minmax(40px, 1fr) auto auto; gap: 6px; align-items: center }
+.oc-row .nd { font-weight: 700 }
+.oc-bar { display: block; height: 8px; background: var(--chip); border-radius: 2px; overflow: hidden }
+.oc-bar i { display: block; height: 100%; background: var(--accent) }
+details.fold { margin-top: 8px }
+details.fold > summary { cursor: pointer; list-style: none }
+details.fold > summary::-webkit-details-marker { display: none }
+details.fold[open] > summary .muted { visibility: hidden }
+details.nofab { border: 1px dashed var(--line); border-radius: 4px; padding: 6px 8px }
+details.nofab > summary { font-size: 12px; font-weight: 700; color: var(--muted) }
+.advisor-tip { border-left: 3px solid var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--panel)); padding: 6px 8px; margin: 0 0 8px; font-size: 12px; line-height: 1.5 }
+button.link { background: none; border: 0; padding: 0 2px; color: var(--muted); text-decoration: underline; font-size: 11px; cursor: pointer }
+.fx-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px }
+.fx-chip { font-size: 11px; padding: 1px 6px; border-radius: 10px; border: 1px solid currentColor; font-weight: 600 }
+.fx-chip.good { color: var(--good) } .fx-chip.bad { color: var(--bad) }
+.event-base { font-size: 12px }
+.event-base .fx-chips { display: inline-flex }
 .offer { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; padding: 6px 0; border-bottom: 1px dashed var(--line) }
 .offer:last-child { border-bottom: 0 }
 .offer .who { font-weight: 700; grid-column: 1 }
@@ -1856,29 +1875,11 @@ function render() {
   $("rivals").innerHTML = race();
 
   $("btn-acceptall").disabled = !S.offers.some(o => o.fits);
-  const activeContracts = S.contracts || [];
-  const contractHtml = `<div class="contract-list" id="contracts-active">
-    <div class="contract-list-head"><span>${T("已簽訂合約", "Active Contracts")}</span><span>${activeContracts.length}</span></div>
-    ${activeContracts.length ? activeContracts.map(c => `<div class="active-contract" data-contract="${esc(c.client)}">
-      <span class="contract-main">${esc(c.client)} <span class="pill">${esc(c.node)}</span></span>
-      <span class="contract-terms">${fmt(c.wafers, 1)}K × ${fmt(c.price, 1)} ${T("萬/片", "NT$10K/wafer")} · ${c.quarters_left} ${T("季", "qtr")}${c.shortfalls ? " · ⚠ " + c.shortfalls : ""}</span>
-      <span class="contract-rel"><i class="contract-meter"><i data-contract-rel="${esc(c.client)}" style="transform:scaleX(${Math.max(0, Math.min(1, c.relation / 100))})"></i></i><b data-contract-rel-label="${esc(c.client)}">${fmt(c.relation, 0)}</b></span>
-    </div>`).join("") : `<small class="muted">${T("尚無有效合約", "No active contracts yet")}</small>`}
-  </div>`;
-  $("offers").innerHTML = contractHtml + battle() + (S.offers.length ? S.offers.map(o => `
-    <div class="offer ${o.fits ? "" : "nofit"}" data-client="${esc(o.client)}">
-      <div class="who">${esc(o.client)} <span class="pill">${esc(o.node)}</span> <span class="muted" title="${T("客戶關係（0–100）", "Customer relationship (0–100)")}">♥${fmt(o.relation, 0)}</span></div>
-      <div class="offer-actions"><button data-accept="${o.index}">${o.fits ? T("接單", "Accept") : "⚠ " + T("接單", "Accept")}</button><button class="decline" data-decline="${o.index}">${T("婉拒", "Decline")}</button></div>
-      <div class="terms">${T("每季", "Quarterly")} ${fmt(o.wafers)}K ${T("片", "wafers")} × ${fmt(o.price, 2)} ${T("萬", "NT$10K")} × ${o.quarters} ${T("季", "quarters")} ≈ ${fmt(o.wafers * o.price * 0.1)} ${T("億/季", "NT$100M/quarter")}</div>
-      ${o.fits ? "" : `<div class="risk">⚠ ${T("產能不足", "Insufficient capacity")}: ${o.risk.quarters_short} ${T("季短交，違約金約", "quarters of short delivery; estimated penalty")} ${fmt(o.risk.expected_penalty)} ${T("億", "NT$100M")}${o.risk.cancel_risk ? T("，客戶可能取消合約", "; customer may cancel the contract") : ""}</div>`}
-    </div>`).join("") : `<p class="muted">${T("本季沒有新訂單：市場需求已被你的合約與對手瓜分。等舊合約到期、研發新製程或提高信任度。", "No new offers this quarter. Market demand is allocated to existing contracts and competitors. Wait for contracts to expire, advance your process technology, or improve customer trust.")}</p>`);
+  $("offers").innerHTML = ordersPanel();
 
   $("rd").innerHTML = rdPanel(c);
 
-  const b = S.build;
-  $("build").innerHTML = `<div class="row"><span class="grow">${T("新建", "Build a new")} <b>${esc(b.node)}</b> ${T("晶圓廠", "wafer fab")}: ${b.capacity}K ${T("片/月", "wafers/month")}, ${b.quarters} ${T("季完工", "quarters to complete")}</span></div>
-    <div class="row"><span class="num">${T("建造成本", "Construction cost")} ${fmt(b.cost, 0)} ${T("億", "NT$100M")}</span><button id="btn-build" ${b.cost > c.cash ? "disabled" : ""}>${T("動工", "Start Construction")}</button>
-    ${b.cost > c.cash ? `<span class="muted">${T("現金不足", "Insufficient cash")}</span>` : ""}</div>`;
+  $("build").innerHTML = buildPanel(c);
 
   const f = S.finance;
   const offerLabel = c.listed ? `${T("現金增資", "Secondary Offering")} (≤${pct(f.secondary_max)})` : `IPO (≤${pct(f.ipo_max)})`;
@@ -2094,7 +2095,7 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden) TURN.pausedAt = Date.now();
   else if (TURN.pausedAt) { TURN.deadline += Date.now() - TURN.pausedAt; TURN.pausedAt = 0; }
 });
-document.addEventListener("change", e => { const t = e.target; if (t && t.dataset && t.dataset.turnPref !== undefined) setTurnPref(t.value); });
+document.addEventListener("change", e => { const t = e.target; if (t && t.dataset && t.dataset.turnPref !== undefined) setTurnPref(t.value); if (t && t.id === "build-node") { buildNode = t.value; $("build").innerHTML = buildPanel(S.company); } });
 
 // T21: stance badge (icon + text, never colour alone) and wheel hint for a card
 const STANCE = { DATA: ["📊", "數據", "Data"], TRUST: ["🤝", "關係", "Trust"], TERMS: ["📝", "條件", "Terms"] };
@@ -2317,10 +2318,13 @@ function showEvent(e) {
   const icon = ({ market: "📈", geopolitics: "🌐", disaster: "⚠", technology: "⚙", customer: "🤝" })[e.category] || "📈";
   const choices = Array.isArray(e.choices) ? e.choices : [];
   const actions = choices.length
-    ? choices.map((c, i) => `<button data-choice="${i}" ${c.enabled ? "" : "disabled"}>${esc(c.label)}</button>`).join("")
+    ? choices.map((c, i) => `<button data-choice="${i}" ${c.enabled ? "" : "disabled"}>${esc(c.label)}${effectChips(c.effects)}</button>`).join("")
     : `<button class="primary" data-choice="-1">${T("確認事件並繼續", "Acknowledge and continue")}</button>`;
   openModal("event", `<h2><span class="event-icon">${icon}</span><span><span class="eyebrow">${esc(S.date)} · ${T("事件", "Event")}</span>${esc(e.title)}</span></h2>
-    <div class="body"><p>${esc(e.text || "")}</p><div class="choices">${actions}</div></div>`);
+    <div class="body"><p>${esc(e.text || "")}</p>${(e.effects || []).length ? `<p class="muted event-base">${T("無論怎麼選", "Whatever you choose")}：${effectChips(e.effects)}</p>` : ""}<div class="choices">${actions}</div></div>`);
+}
+function effectChips(list) {
+  return (list || []).length ? `<span class="fx-chips">${list.map(x => `<span class="fx-chip ${x.good ? "good" : "bad"}">${esc(x.text)}</span>`).join("")}</span>` : "";
 }
 
 function endStateSummary() {
@@ -2600,6 +2604,98 @@ function showNew() {
     <div class="row"><button data-close>${T("取消", "Cancel")}</button></div></div>`);
 }
 
+/* Playtest 2026-12-02: offers first, capacity beside them, active contracts folded away,
+   offers on a node without any fab folded into their own group (accepting them is a sure shortfall). */
+function offerRow(o) {
+  return `
+    <div class="offer ${o.fits ? "" : "nofit"}" data-client="${esc(o.client)}">
+      <div class="who">${esc(o.client)} <span class="pill">${esc(o.node)}</span> <span class="muted" title="${T("客戶關係（0–100）", "Customer relationship (0–100)")}">♥${fmt(o.relation, 0)}</span></div>
+      <div class="offer-actions"><button data-accept="${o.index}">${o.fits ? T("接單", "Accept") : "⚠ " + T("接單", "Accept")}</button><button class="decline" data-decline="${o.index}">${T("婉拒", "Decline")}</button></div>
+      <div class="terms">${T("每季", "Quarterly")} ${fmt(o.wafers)}K ${T("片", "wafers")} × ${fmt(o.price, 2)} ${T("萬", "NT$10K")} × ${o.quarters} ${T("季", "quarters")} ≈ ${fmt(o.wafers * o.price * 0.1)} ${T("億/季", "NT$100M/quarter")}</div>
+      ${o.fits ? "" : `<div class="risk">⚠ ${T("產能不足", "Insufficient capacity")}: ${o.risk.quarters_short} ${T("季短交，違約金約", "quarters of short delivery; estimated penalty")} ${fmt(o.risk.expected_penalty)} ${T("億", "NT$100M")}${o.risk.cancel_risk ? T("，客戶可能取消合約", "; customer may cancel the contract") : ""}</div>`}
+    </div>`;
+}
+
+function orderCapacity() {
+  const pending = {};
+  (S.fabs || []).forEach(f => { if (!f.operational) pending[f.node] = (pending[f.node] || 0) + 1; });
+  const rows = (S.nodes || []).filter(n => n.capacity > 0 || n.committed > 0 || pending[n.node]);
+  if (!rows.length) return "";
+  return `<div class="order-cap" id="order-cap"><div class="order-cap-head">${T("各製程產能（每季）", "Capacity by process (per quarter)")}</div>
+    ${rows.map(n => {
+      const free = n.capacity - n.committed, cap = Math.max(n.capacity, n.committed, 1e-9);
+      const cls = free < -0.05 ? "bad" : free > n.capacity * 0.25 ? "good" : "";
+      return `<div class="oc-row"><span class="nd">${esc(n.node)}</span>
+        <i class="oc-bar"><i style="width:${Math.min(1, n.committed / cap) * 100}%"></i></i>
+        <span class="num">${fmt(n.committed, 1)} / ${fmt(n.capacity, 1)}K</span>
+        <span class="num ${cls}">${free >= 0 ? T("可接", "free") + " " + fmt(free, 1) + "K" : T("超接", "over") + " " + fmt(-free, 1) + "K"}${pending[n.node] ? " · " + T("建廠中", "building") + " " + pending[n.node] : ""}</span></div>`;
+    }).join("")}</div>`;
+}
+
+function ordersPanel() {
+  const offers = S.offers || [];
+  const ready = offers.filter(o => o.has_fab !== false), nofab = offers.filter(o => o.has_fab === false);
+  const nofabNodes = [...new Set(nofab.map(o => o.node))];
+  const offersHtml = ready.length ? ready.map(offerRow).join("")
+    : `<p class="muted">${offers.length ? T("本季沒有你現有工廠能做的新訂單。", "No new offers on nodes you have fabs for this quarter.") : T("本季沒有新訂單：市場需求已被你的合約與對手瓜分。等舊合約到期、研發新製程或提高信任度。", "No new offers this quarter. Market demand is allocated to existing contracts and competitors. Wait for contracts to expire, advance your process technology, or improve customer trust.")}</p>`;
+  const nofabHtml = nofab.length ? `<details class="fold nofab" id="offers-nofab" ${FOLD_OPEN.has("offers-nofab") ? "open" : ""}><summary>${T("沒有工廠的製程訂單", "Offers for nodes you have no fab for")} (${nofab.length}) · ${esc(nofabNodes.join("、"))}</summary>
+    <p class="muted">${T("接了一定短交。想做這些製程，可到「建廠」選擇", "Accepting means a certain shortfall. To serve them, open Fab Construction and choose")} ${esc(nofabNodes.join("、"))}${T("。", ".")}</p>
+    ${nofab.map(offerRow).join("")}</details>` : "";
+  const ac = S.contracts || [];
+  const perQ = ac.reduce((a, c) => a + c.wafers, 0);
+  const short = ac.filter(c => c.shortfalls).length;
+  const contractHtml = `<details class="fold contract-list" id="contracts-active" ${short || FOLD_OPEN.has("contracts-active") ? "open" : ""}>
+    <summary class="contract-list-head"><span>${T("已簽訂合約", "Active Contracts")} ${ac.length} · ${T("每季", "per quarter")} ${fmt(perQ, 1)}K ${T("片", "wafers")}${short ? ` · <span class="bad">⚠ ${short} ${T("筆短交", "short")}</span>` : ""}</span><span class="muted">${T("展開", "Show")}</span></summary>
+    ${ac.length ? ac.map(c => `<div class="active-contract" data-contract="${esc(c.client)}">
+      <span class="contract-main">${esc(c.client)} <span class="pill">${esc(c.node)}</span></span>
+      <span class="contract-terms">${fmt(c.wafers, 1)}K × ${fmt(c.price, 1)} ${T("萬/片", "NT$10K/wafer")} · ${c.quarters_left} ${T("季", "qtr")}${c.shortfalls ? " · ⚠ " + c.shortfalls : ""}</span>
+      <span class="contract-rel"><i class="contract-meter"><i data-contract-rel="${esc(c.client)}" style="transform:scaleX(${Math.max(0, Math.min(1, c.relation / 100))})"></i></i><b data-contract-rel-label="${esc(c.client)}">${fmt(c.relation, 0)}</b></span>
+    </div>`).join("") : `<small class="muted">${T("尚無有效合約", "No active contracts yet")}</small>`}
+  </details>`;
+  return advisorTip("orders") + orderCapacity() + battle() + offersHtml + nofabHtml + contractHtml;
+}
+
+let buildNode = null;
+const FOLD_OPEN = new Set();
+document.addEventListener("toggle", e => { const d = e.target; if (d && d.classList && d.classList.contains("fold") && d.id) { if (d.open) FOLD_OPEN.add(d.id); else FOLD_OPEN.delete(d.id); } }, true);
+function buildPanel(c) {
+  const b = S.build, opts = b.options && b.options.length ? b.options : [{ node: b.node, cost: b.cost, quarters: b.quarters, capacity: b.capacity, best: true }];
+  if (!opts.some(o => o.node === buildNode)) buildNode = b.node;
+  const o = opts.find(x => x.node === buildNode) || opts[0];
+  const cash = c.cash;
+  const sel = opts.length > 1 ? `<label class="grow">${T("製程", "Process")} <select id="build-node">${opts.map(x => `<option value="${esc(x.node)}" ${x.node === o.node ? "selected" : ""}>${esc(x.node)}${x.best ? " ★" : ""}${x.has_fab ? "" : " · " + T("尚無工廠", "no fab yet")}</option>`).join("")}</select></label>` : "";
+  return `${advisorTip("build")}${sel ? `<div class="row">${sel}</div>` : ""}
+    <div class="row"><span class="grow">${T("新建", "Build a new")} <b>${esc(o.node)}</b> ${T("晶圓廠", "wafer fab")}: ${o.capacity}K ${T("片/月", "wafers/month")}, ${o.quarters} ${T("季完工", "quarters to complete")}${o.demand !== undefined ? ` · ${T("你可分到的需求", "addressable demand")} ${fmt(o.demand, 1)}K/${T("季", "qtr")}` : ""}</span></div>
+    <div class="row"><span class="num">${T("建造成本", "Construction cost")} ${fmt(o.cost, 0)} ${T("億", "NT$100M")}</span><button id="btn-build" data-node="${esc(o.node)}" ${o.cost > cash ? "disabled" : ""}>${T("動工", "Start Construction")}</button>
+    ${o.cost > cash ? `<span class="muted">${T("現金不足：可到財務中心向銀行借款", "Insufficient cash: borrow from the bank in Finance")}</span>` : ""}</div>`;
+}
+
+/* Early-game advisor tips (playtest: players did not realise they must borrow and may book
+   capacity that is still under construction). Shown in the first years only, dismissable. */
+const TIP_KEY = "chipwar.tips.off.v1";
+function tipsOff() { try { return localStorage.getItem(TIP_KEY) === "1"; } catch (e) { return false; } }
+function advisorTip(where) {
+  if (!S || tipsOff() || S.year > S.start_year + 6) return "";
+  const c = S.company, f = S.finance || {}, b = S.build || {};
+  const building = (S.fabs || []).filter(x => !x.operational);
+  const idle = (S.nodes || []).reduce((a, n) => a + Math.max(0, n.capacity - n.committed), 0);
+  const totalCap = (S.nodes || []).reduce((a, n) => a + n.capacity, 0);
+  let tip = "";
+  if (where === "orders" && building.length && (S.offers || []).some(o => !o.fits && o.has_fab !== false)) {
+    const q = Math.min(...building.map(x => x.quarters_left));
+    tip = T(`建廠中的產能也算數：${building[0].name}（${building[0].node}）約 ${q} 季後完工。標 ⚠ 的單只會在完工前短交幾季，違約金若比營收小，大膽超接是常見打法。`,
+            `Capacity under construction counts: ${building[0].name} (${building[0].node}) finishes in about ${q} quarters. Orders marked ⚠ only fall short until then; if the penalty is small next to the revenue, booking ahead is a common play.`);
+  } else if (where === "orders" && totalCap > 0 && idle > totalCap * 0.3 && (S.offers || []).some(o => o.has_fab !== false)) {
+    tip = T("工廠有三成以上產能閒著，閒置也要付固定成本。先把能做的訂單接滿。", "Over 30% of your capacity is idle and still costs money. Fill it with the orders you can make.");
+  }
+  if (!tip && b.cost > c.cash && (f.bank_available || 0) > 0 && !building.length) {
+    tip = T(`蓋下一座廠要 ${fmt(b.cost, 0)} 億，現金只有 ${fmt(c.cash, 0)} 億。到「財務中心」向銀行借款（可借 ${fmt(f.bank_available, 0)} 億），晶圓廠是靠借錢蓋起來的。`,
+            `The next fab costs ${fmt(b.cost, 0)} but you have ${fmt(c.cash, 0)}. Borrow from the bank in Finance (up to ${fmt(f.bank_available, 0)} available): fabs are built on credit.`);
+  }
+  if (!tip) return "";
+  return `<div class="advisor-tip" role="note"><b>${T("顧問提示", "Advisor")}</b> ${esc(tip)} <button type="button" class="link" data-tips-off>${T("不再顯示", "Hide tips")}</button></div>`;
+}
+
 function showOverbook(i) {
   const o = S.offers.find(x => x.index === i);
   openModal("overbook", `<h2><span class="eyebrow">${T("產能警告", "Capacity Warning")}</span>${T("確定接下這張單？", "Accept this contract?")}</h2><div class="body">
@@ -2635,8 +2731,8 @@ const TUTORIAL = (() => {
         "Accept Orders"
       ],
       "text": [
-        "審慎評估每筆訂單！若接單後產能不足，將面臨鉅額違約金，更會重創客戶信任度。",
-        "Evaluate orders carefully! Insufficient capacity leads to penalties and severely damages client trust."
+        "審慎評估每筆訂單！產能不足會有違約金並傷害信任。不過建廠中的產能也算：向銀行借錢提早建廠、先把單接下來，是擴張的關鍵。",
+        "Evaluate orders carefully! Shortfalls cost penalties and trust. But capacity under construction counts: borrow to build early and book orders ahead; that is how you grow."
       ]
     },
     {
@@ -2896,7 +2992,8 @@ document.addEventListener("click", async ev => {
   else if (t.dataset.license !== undefined) { const r = run("license", "license_tech", t.dataset.license); if (r && r.ok) { SFX.play("coin"); SFX.play("unlock"); closeModal(); toast(T(`技術授權完成：${r.result.tech_id}`, `Technology licensed: ${r.result.tech_id}`)); } }
   else if (t.id === "btn-tree") showTree();
   else if (t.dataset.co !== undefined) { NEW_CO = t.dataset.co; document.querySelectorAll(".co").forEach(b => { b.classList.toggle("sel", b.dataset.co === NEW_CO); b.setAttribute("aria-checked", b.dataset.co === NEW_CO); }); }
-  else if (t.id === "btn-build") { const r = run("build", "build_fab"); if (r && r.ok) toast(T("新廠動工。", "Fab construction started.")); }
+  else if (t.dataset.tipsOff !== undefined) { try { localStorage.setItem(TIP_KEY, "1"); } catch (err) {} render(); return; }
+  else if (t.id === "btn-build") { const r = run("build", "build_fab", t.dataset.node || S.build.node); if (r && r.ok) toast(T("新廠動工。", "Fab construction started.")); }
   else if (t.dataset.overtime !== undefined) useOvertime();
   else if (t.dataset.help !== undefined) showHelp(t.dataset.help);
   else if (t.dataset.repay !== undefined) { const ln = S.finance.loans[Number(t.dataset.repay)]; const r = run("loan", "repay_loan", Number(t.dataset.repay), ln ? ln.principal : 0); if (r && r.ok) toast(T(`已提前還款 ${fmt(r.result.repaid, 1)} 億（手續費 ${fmt(r.result.fee, 2)}）。`, `Repaid ${fmt(r.result.repaid, 1)} early (fee ${fmt(r.result.fee, 2)}).`)); }
