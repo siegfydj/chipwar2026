@@ -210,6 +210,16 @@ td.n, th.n { text-align: right }
 .battle-tag { grid-column: 1; font-size: 11px; color: var(--warn); font-weight: 700 }
 .battle-all { margin-bottom: 8px; font-size: 12px }
 .b-hand { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 6px }
+.rd-mat { margin-top: 14px; border-top: 1px solid var(--line, #ddd); padding-top: 10px }
+.rd-mat-row { display: grid; grid-template-columns: auto auto 1fr; gap: 4px 10px; align-items: center; margin: 6px 0 }
+.rd-mat-row small { grid-column: 1 / -1 }
+.tune-wrap { display: flex; gap: 14px; align-items: center; flex-wrap: wrap }
+.tune-wafer { width: 130px; height: 130px; flex: none }
+.tune-wafer circle { fill: #c9d2de; stroke: #8792a3 }
+.tune-wafer .die { fill: #e7ecf2 } .tune-wafer .die-ok { fill: #6fbf73 } .tune-wafer .die-bad { fill: #d9645b }
+.tune-knobs { flex: 1; min-width: 200px }
+.tune-knob { display: grid; grid-template-columns: 5.5em 1fr 1.6em 5em; gap: 6px; align-items: center; margin: 6px 0 }
+.tune-tries { font-size: 13px; padding-left: 1.4em }
 .rd-team { margin-top: 14px; border-top: 1px solid var(--line, #ddd); padding-top: 10px }
 .rd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 6px 0 }
 .rd-cand { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px; border-radius: 12px; text-align: center }
@@ -981,7 +991,7 @@ body[data-motion="off"] .tut-hole, body[data-motion="reduced"] .tut-hole { trans
 <script src="https://cdn.jsdelivr.net/npm/pyodide@0.26.4/pyodide.js"></script>
 <script>
 "use strict";
-const FILES = ["__init__.py","action_checks.py","action_error_lint.py","data/action_errors.json","card_data_lint.py","competitors.py","engine.py","events.py","finance.py","i18n.py","market.py","models.py","negotiation.py","order_battle.py","loan_quiz.py","data/loan_quiz.json","rd_team.py","save.py","scenario.py","techtree.py","traits.py","webapi.py","t5_data_lint.py","tech_hardware_lint.py","tech_capability.py","tech_capability_lint.py","tech_licensing.py","data/tech_capability.json","data/tech_hardware.json","data/cards.json","data/clients.json","data/committee.json","data/companies.json","data/competitors.json","data/directory.json","data/config.json","data/difficulty.json","data/event_links.json","data/events_en.json","data/events.json","data/fab_history.json","data/litho.json","data/market_history.json","data/market.json","data/order_battles.json","data/suppliers.json","data/tech_nodes.json","data/tech_tree.json","card_rules.py","finance_negotiation.py","finance_negotiation_lint.py","data/finance_cards.json","data/card_specials.json","finance_collateral.py","executives.py","executives_lint.py","data/executives.json","fx.py","fx_engine.py"];
+const FILES = ["__init__.py","action_checks.py","action_error_lint.py","data/action_errors.json","card_data_lint.py","competitors.py","engine.py","events.py","finance.py","i18n.py","market.py","models.py","negotiation.py","order_battle.py","loan_quiz.py","data/loan_quiz.json","rd_team.py","rd_materials.py","save.py","scenario.py","techtree.py","traits.py","webapi.py","t5_data_lint.py","tech_hardware_lint.py","tech_capability.py","tech_capability_lint.py","tech_licensing.py","data/tech_capability.json","data/tech_hardware.json","data/cards.json","data/clients.json","data/committee.json","data/companies.json","data/competitors.json","data/directory.json","data/config.json","data/difficulty.json","data/event_links.json","data/events_en.json","data/events.json","data/fab_history.json","data/litho.json","data/market_history.json","data/market.json","data/order_battles.json","data/suppliers.json","data/tech_nodes.json","data/tech_tree.json","card_rules.py","finance_negotiation.py","finance_negotiation_lint.py","data/finance_cards.json","data/card_specials.json","finance_collateral.py","executives.py","executives_lint.py","data/executives.json","fx.py","fx_engine.py"];
 const AUTOSAVE = "chipwar.autosave.v1";
 let api = null, S = null, busy = false;
 let DIRECTORY = [], DIRECTORY_FILTER = "all";
@@ -1897,7 +1907,7 @@ function render() {
   $("btn-acceptall").disabled = !S.offers.some(o => o.fits);
   $("offers").innerHTML = ordersPanel();
 
-  $("rd").innerHTML = rdPanel(c) + rdTeamPanel();
+  $("rd").innerHTML = rdPanel(c) + rdMaterialsPanel() + rdTeamPanel();
 
   $("build").innerHTML = buildPanel(c);
 
@@ -2855,6 +2865,38 @@ function rdTeamPanel() {
     ${D.pool.length ? `<div class="rd-grid">${D.pool.map(m => card(m, 0, true)).join("")}</div>` : `<p class="muted small">${T("本季已招募，下一季會有新的應徵者。", "Hired this quarter; new applicants arrive next quarter.")}</p>`}</section>`;
 }
 
+/* R&D materials (rd_materials.py): 製程數據, 客戶共同開發 and the 調機 minigame. */
+let TUNE_VALS = null;
+function rdMaterialsPanel() {
+  const M = S.rd_materials; if (!M || !M.enabled) return "";
+  const t = M.tuning;
+  const tune = t && t.status === "open" ? `<div class="advisor-tip tune-call"><b>${T("新製程待調機", "Tuning needed")}</b> ${esc(t.node)} ${T("剛完成，調好機台可以拿到製程數據，讓下一個節點更便宜。", "is done. Tune the tools to earn process data for a cheaper next node.")} <button class="primary" data-tune-open>${T("開始調機", "Start tuning")}</button></div>` : "";
+  const bar = (v, max) => `<span class="mbar small"><i style="transform:scaleX(${Math.max(0, Math.min(1, v / max))})"></i></span>`;
+  return `<section class="rd-mat"><h3>${T("研發素材", "R&D Materials")}</h3>${tune}
+    <div class="rd-mat-row"><b>${T("製程數據", "Process data")}</b> ${fmt(M.data, 1)} / ${fmt(M.max_data, 0)} ${bar(M.data, M.max_data)}<small class="muted">${T("下一個製程節點研發費", "Next node R&D cost")} −${fmt(M.node_cut * 100, 0)}%${T("（量產與調機累積）", " (from production and tuning)")}</small></div>
+    <div class="rd-mat-row"><b>${T("客戶共同開發", "Co-development")}</b> ${M.codev} / ${M.max_codev} ${bar(M.codev, M.max_codev)}<small class="muted">${T("投資下一個節點時研發進度", "Next node progress")} +${fmt(M.codev * M.codev_progress * 100, 0)}%${T("（接單戰對領先客戶大勝）", " (big wins vs leading-edge clients)")}</small></div></section>`;
+}
+function showTune() {
+  const M = S.rd_materials, t = M && M.tuning; if (!t) return;
+  const names = [T("曝光", "Exposure"), T("蝕刻時間", "Etch time"), T("溫度", "Temperature")];
+  if (!TUNE_VALS || TUNE_VALS.length !== 3 || TUNE_VALS.some(v => v >= t.steps)) TUNE_VALS = [0, 0, 0].map(() => Math.floor(t.steps / 2));
+  const last = t.tries[t.tries.length - 1];
+  const hint = h => h === 0 ? `<span class="good">${T("剛好", "right")}</span>` : h > 0 ? `<span class="bad">${T("太高", "too high")} ▼</span>` : `<span class="bad">${T("太低", "too low")} ▲</span>`;
+  const yieldOf = tr => 96 - tr.hints.filter(h => h).length * 22 - tr.hints.reduce((a, h) => a + (h ? 3 : 0), 0);
+  const done = t.status !== "open";
+  const knobs = names.map((n, k) => `<label class="tune-knob"><span>${n}</span><input type="range" min="1" max="${t.steps}" value="${TUNE_VALS[k] + 1}" data-tune-knob="${k}"${done ? " disabled" : ""}><b data-tune-val="${k}">${TUNE_VALS[k] + 1}</b>${last ? hint(last.hints[k]) : ""}</label>`).join("");
+  const wafer = last ? last.hints.filter(h => h).length : 3;
+  const tries = t.tries.map((tr, i) => `<li>${T("第", "Run ")}${i + 1}${T("次", "")}：${tr.values.map(v => v + 1).join(" / ")} → ${tr.hints.map(hint).join(" ")}</li>`).join("");
+  const result = done ? `<p class="b-result ${t.reward > 0 ? "good" : "bad"}"><b>${t.reward > 0 ? T(`調機成功！製程數據 +${t.reward}`, `Tuned! Process data +${t.reward}`) : T("試跑用完了，這次沒有拿到數據。", "Out of runs; no data this time.")}</b></p>` : "";
+  openModal("tune", `<h2><span><span class="eyebrow">${T("調機", "Tool Tuning")} · ${esc(t.node)}</span>${T("把三個旋鈕調到剛好", "Dial in all three knobs")}</span></h2><div class="body">
+    <p class="muted">${T(`每次試跑會告訴你每個旋鈕太高、太低或剛好。${t.max_tries} 次內調好：1～2 次成功拿 4 份製程數據，3～4 次拿 2 份。`, `Each run says whether every knob is too high, too low or right. Solve it within ${t.max_tries} runs: 1-2 runs earn 4 process data, 3-4 runs earn 2.`)}</p>
+    <div class="tune-wrap"><svg class="tune-wafer s${wafer}" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/>${Array.from({ length: 36 }, (_, i) => { const x = 14 + (i % 6) * 12, y = 14 + Math.floor(i / 6) * 12; const bad = last && ((i * 7 + t.tries.length * 3) % 4) < wafer; return `<rect x="${x}" y="${y}" width="10" height="10" rx="1.5" class="${last ? (bad ? "die-bad" : "die-ok") : "die"}"/>`; }).join("")}</svg>
+    <div class="tune-knobs">${knobs}${last ? `<p class="num">${T("試跑良率", "Test yield")} ${yieldOf(last)}%</p>` : ""}</div></div>
+    <ol class="tune-tries">${tries}</ol>${result}
+    <div class="row">${done ? `<button class="primary" data-close>${T("好", "OK")}</button>` : `<button class="primary" data-tune-run>${T("試跑", "Test run")}（${T("剩", "")} ${t.max_tries - t.tries.length} ${T("次", "left")}）</button><button data-tune-auto>${T("交給 AI", "Let the AI do it")}</button><button data-close>${T("稍後", "Later")}</button>`}</div></div>`);
+}
+document.addEventListener("input", ev => { const el = ev.target.closest("[data-tune-knob]"); if (!el) return; const k = Number(el.dataset.tuneKnob); TUNE_VALS[k] = Number(el.value) - 1; const b = document.querySelector(`[data-tune-val="${k}"]`); if (b) b.textContent = el.value; });
+
 /* Bank briefing quiz (loan_quiz.py): rock-paper-scissors counters; the question is the hint. */
 function showQuiz(q) {
   openModal("quiz", `<h2><span><span class="eyebrow">${T("銀行簡報", "Bank Briefing")} · ${fmt(q.amount, 0)} ${T("億", "NT$100M")}</span>${T("說服銀行經理", "Win over the banker")}</span></h2><div class="body">
@@ -3169,6 +3211,9 @@ document.addEventListener("click", async ev => {
   else if (t.dataset.battleCard !== undefined) { const r = act("battle_play", Number(t.dataset.battleIndex), t.dataset.battleCard); if (r && r.ok) { showBattle(r.result); SFX.play(r.result.rounds.length && r.result.rounds[r.result.rounds.length - 1].win > 0 ? "good" : "bad"); } }
   else if (t.dataset.battleAuto !== undefined) { const r = act("battle_auto", Number(t.dataset.battleAuto)); if (r && r.ok) { closeModal(); toast(BATTLE_RESULT(r.result.result) || T("訂單被對手拿走", "The rival took the order"), r.result.result === "big_loss"); } }
   else if (t.dataset.battleAutoAll !== undefined) { const r = act("battle_auto_all"); if (r && r.ok) toast(T(`AI 代打 ${r.result} 張訂單。`, `AI resolved ${r.result} offers.`)); }
+  else if (t.dataset.tuneOpen !== undefined) { TUNE_VALS = null; showTune(); }
+  else if (t.dataset.tuneRun !== undefined) { const r = act("tune_try", JSON.stringify(TUNE_VALS)); if (r && r.ok) { showTune(); const tt = r.result.tuning; SFX.play(tt.status === "done" ? (tt.reward > 0 ? "unlock" : "bad") : "click"); } }
+  else if (t.dataset.tuneAuto !== undefined) { const r = act("tune_auto"); if (r && r.ok) { closeModal(); toast(T(`AI 調機：製程數據 +${r.result.tuning.reward}`, `AI tuning: process data +${r.result.tuning.reward}`)); } }
   else if (t.dataset.rdHire !== undefined) { const r = run("research", "rd_hire", t.dataset.rdHire); if (r && r.ok) { SFX.play("unlock"); toast(T(`${r.result.name_zh} 加入研發團隊！`, `${r.result.name_en} joined the R&D team!`)); } }
   else if (t.dataset.rdDismiss !== undefined) { const r = run("research", "rd_dismiss", Number(t.dataset.rdDismiss)); if (r && r.ok) toast(T("成員已離開。", "Member left.")); }
   else if (t.dataset.tipsOff !== undefined) { try { localStorage.setItem(TIP_KEY, "1"); } catch (err) {} render(); return; }

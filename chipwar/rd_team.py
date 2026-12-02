@@ -46,7 +46,7 @@ def _candidate(eng: "SemiconductorEngine", i: int) -> dict:
     s, g1, g2 = rng.choice(SURNAMES), rng.choice(GIVEN), rng.choice(GIVEN)
     pct = c.get("pct", {"R": 0.03, "SR": 0.06, "SSR": 0.10})[rarity]
     years = max(0, eng.year - eng.cfg["start_year"])
-    cost = c.get("cost_base", 5.0) * (1 + c.get("cost_growth_per_year", 0.12) * years) \
+    cost = c.get("cost_base", 2.0) * (1 + c.get("cost_growth_per_year", 0.12) * years) \
         * c.get("cost_mult", {"R": 1.0, "SR": 2.0, "SSR": 4.0})[rarity]
     return {"id": f"rd{eng.t}_{i}", "name_zh": s[0] + g1[0] + g2[0], "name_en": f"{g1[1]}-{g2[1].lower()} {s[1]}",
             "spec": spec, "rarity": rarity, "pct": pct, "cost": round(cost, 1), "look": rng.randrange(1, 2 ** 31)}

@@ -60,7 +60,8 @@ def new_battle(eng: "SemiconductorEngine", client: dict, node: str, player_won_r
         else (("price", "capacity"), ("price", "trust"), ("yield", "trust"))
     needs = list(eng.rng.choice(tier_needs))
     return {"rival": rival_name, "auto": "win" if player_won_roll else "lose", "needs": needs,
-            "status": "open", "rounds": [], "hand": None, "rival_hand": None, "result": None}
+            "status": "open", "rounds": [], "hand": None, "rival_hand": None, "result": None,
+            "tier": client.get("tier")}
 
 
 # ------------------------------------------------------------------ strengths
@@ -209,6 +210,9 @@ def _apply(eng: "SemiconductorEngine", index: int, o: "Contract", result: str, a
         o.price_per_wafer = round(o.price_per_wafer * (1 + c.get("big_win_price", 0.10)), 2)
         o.quarters_left += int(c.get("big_win_quarters", 2))
         rel[name] = min(100.0, eng.relation(name) + c.get("big_win_relation", 5))
+        if b.get("tier") == "leading" and not auto:
+            from . import rd_materials as rm
+            rm.add_codev(eng, name)
     elif result == "small_loss":
         o.wafers_per_quarter = round(o.wafers_per_quarter * 0.5, 1)
         o.price_per_wafer = round(o.price_per_wafer * (1 - c.get("small_loss_price", 0.05)), 2)

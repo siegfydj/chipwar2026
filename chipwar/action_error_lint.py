@@ -8,7 +8,7 @@ from string import Formatter
 
 REQUIRED = ("zh", "en", "hint_zh", "hint_en", "label_zh", "label_en")
 SOURCES = ("engine.py", "finance.py", "negotiation.py", "webapi.py", "cli.py", "executives.py", "fx_engine.py",
-           "order_battle.py", "loan_quiz.py", "rd_team.py")
+           "order_battle.py", "loan_quiz.py", "rd_team.py", "rd_materials.py")
 PLACEHOLDERS = set(Formatter().parse("x"))
 
 

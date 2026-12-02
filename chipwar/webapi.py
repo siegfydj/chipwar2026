@@ -11,6 +11,7 @@ from . import competitors as comp
 from . import order_battle as ob
 from . import loan_quiz as lq
 from . import rd_team as rdt
+from . import rd_materials as rm
 from . import events as ev
 from . import market as mkt
 from . import negotiation as nego
@@ -222,6 +223,7 @@ def state(game=None) -> dict:
         "order_battle": {"enabled": ob.enabled(g), "open": ob.open_count(g)},
         "loan_quiz": lq.enabled(g),
         "rd_team": rdt.view(g),
+        "rd_materials": rm.view(g),
         "battle": {"won": g.battle["won"], "lost": g.battle["lost"],
                    "lost_total": sum(g.battle["lost"].values())},
         "difficulty": g.difficulty,
@@ -486,6 +488,17 @@ def quiz_submit(answers) -> str:
 def rd_hire(cid) -> str:
     """R&D team (rd_team.py): hire one of this quarter's candidates."""
     return _wrap(lambda: rdt.hire(G, str(cid)), action="research")
+
+
+def tune_try(values) -> str:
+    """調機 minigame (rd_materials.py): one test run with three knob positions (0-based)."""
+    if isinstance(values, str):
+        values = json.loads(values)
+    return _wrap(lambda: rm.tune(G, [int(v) for v in values]), action="research")
+
+
+def tune_auto() -> str:
+    return _wrap(lambda: rm.auto(G), action="research")
 
 
 def rd_dismiss(index) -> str:

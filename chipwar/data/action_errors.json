@@ -734,5 +734,21 @@
     "label_en": "Enough cash",
     "hint_zh": "先借款或等下一季營收。",
     "hint_en": "Borrow or wait for next quarter's revenue."
+  },
+  "tuning_not_open": {
+    "zh": "現在沒有要調機的製程",
+    "en": "There is no tuning session open.",
+    "label_zh": "有待調機的製程",
+    "label_en": "Tuning session open",
+    "hint_zh": "每完成一個新製程節點會開一場調機。",
+    "hint_en": "Each new process node opens a tuning session."
+  },
+  "tuning_bad_values": {
+    "zh": "每個旋鈕要在 1～{steps} 格之間",
+    "en": "Each knob must be between 1 and {steps}.",
+    "label_zh": "旋鈕值有效",
+    "label_en": "Valid knob values",
+    "hint_zh": "三個旋鈕都要設定。",
+    "hint_en": "Set all three knobs."
   }
 }

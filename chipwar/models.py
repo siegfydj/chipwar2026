@@ -103,6 +103,9 @@ class Company:
     rd_cost_mult: float = 1.0     # event effect company.rd_cost_mult (config event_rd_effects)
     rd_team: List[dict] = field(default_factory=list)        # hired R&D engineers (rd_team.py)
     recruit_pool: List[dict] = field(default_factory=list)   # this quarter's 3 candidates (rd_team.py)
+    process_data: float = 0.0     # 製程數據 (rd_materials.py)
+    codev: int = 0                # 客戶共同開發 tokens (rd_materials.py)
+    tuning: Optional[dict] = None # open/finished 調機 minigame (rd_materials.py)
     traits: List[dict] = field(default_factory=list)   # company handicaps/perks (traits.py)
     capacity_mult: float = 1.0
     listed: bool = False

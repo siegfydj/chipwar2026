@@ -442,9 +442,25 @@
     "cap": 0.30,
     "rarity_weights": [70, 25, 5],
     "pct": {"R": 0.03, "SR": 0.06, "SSR": 0.10},
-    "cost_base": 5.0,
+    "cost_base": 2.0,
     "cost_growth_per_year": 0.12,
     "cost_mult": {"R": 1.0, "SR": 2.0, "SSR": 4.0}
+  },
+  "rd_materials": {
+    "_doc": "Owner 2026-12-02 (design doc 研發素材, approved as bonus-only): 製程數據 from production and the 調機 minigame cuts the next node's R&D cost; 客戶共同開發 from order-battle big wins vs leading clients adds progress to the next node. Off until balance passes.",
+    "enabled": false,
+    "pct_per_data": 0.05,
+    "max_data": 4,
+    "data_per_quarter": 0.2,
+    "codev_progress": 0.10,
+    "max_codev": 2,
+    "steps": 5,
+    "steps_late": 7,
+    "late_node_index": 10,
+    "max_tries": 4,
+    "reward_fast": 4,
+    "reward_slow": 2,
+    "reward_auto": 1.5
   },
   "loan_quiz": {
     "_doc": "Owner playtest 2026-12-02: bank briefing quiz with rock-paper-scissors counters (loan_quiz.py). Off until balance passes; when on it replaces the loan button's finance_negotiation path in the web UI.",
