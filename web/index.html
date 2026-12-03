@@ -209,7 +209,7 @@ td.n, th.n { text-align: right }
 .quiz-q legend { font-weight: 700; padding: 0 4px }
 .battle-tag { grid-column: 1; font-size: 11px; color: var(--warn); font-weight: 700 }
 .battle-all { margin-bottom: 8px; font-size: 12px }
-.b-hand { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 6px }
+.b-hand { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; margin: 8px 0 }
 .rd-mat { margin-top: 14px; border-top: 1px solid var(--line, #ddd); padding-top: 10px }
 .rd-mat-row { display: grid; grid-template-columns: auto auto 1fr; gap: 4px 10px; align-items: center; margin: 6px 0 }
 .rd-mat-row small { grid-column: 1 / -1 }
@@ -230,9 +230,24 @@ td.n, th.n { text-align: right }
 .rd-cand-info button { margin-top: 4px }
 .rd-rar { font: 700 11px var(--f-data); padding: 1px 5px; border-radius: 6px; background: #c6cdd6; color: #222 }
 .r-SR .rd-rar { background: #8a7cf0; color: #fff } .r-SSR .rd-rar { background: #e3a81b; color: #fff }
-.b-card { display: flex; flex-direction: column; gap: 2px; padding: 8px; text-align: left; min-height: 64px }
-.b-card span { font: 600 12px var(--f-data); color: var(--muted) }
-.b-card.need { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent) }
+.ocard { --c: #888; position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 0; border: 2px solid var(--c); border-radius: 10px; overflow: hidden; background: #fffdf7; color: #222; text-align: left; min-height: 0; box-shadow: 0 2px 6px rgba(0,0,0,.18); transition: transform .15s }
+button.ocard:hover:not(:disabled) { transform: translateY(-4px) rotate(-1deg); box-shadow: 0 6px 14px rgba(0,0,0,.25) }
+.ocard .oc-head { background: var(--c); color: #fff; font: 700 13px var(--f-ui, inherit); padding: 4px 8px; display: flex; justify-content: space-between; align-items: center }
+.ocard .oc-art { display: block; width: 100%; height: auto; background: linear-gradient(180deg, color-mix(in srgb, var(--c) 18%, #fff), #fff) }
+.ocard .oc-foot { display: flex; justify-content: space-between; align-items: baseline; padding: 3px 8px 6px; font: 700 18px var(--f-data) }
+.ocard .oc-foot small { font: 600 11px var(--f-data); color: #555 }
+.ocard.need { box-shadow: 0 0 0 2px #ffd34d, 0 2px 8px rgba(0,0,0,.25) }
+.ocard .oc-need { position: absolute; top: 26px; right: -22px; transform: rotate(35deg); background: #ffd34d; color: #5a4300; font: 700 10px var(--f-data); padding: 1px 24px }
+.ocard.small { width: 86px; flex: none } .ocard.small .oc-head { font-size: 11px; padding: 2px 6px } .ocard.small .oc-foot { font-size: 14px; padding: 2px 6px 4px }
+.ocard.back { background: repeating-linear-gradient(45deg, #2b3a55 0 6px, #34476a 6px 12px); border-color: #1d2840; min-height: 110px; align-items: center; justify-content: center; color: #cdd7ea; font: 700 22px var(--f-data) }
+.ocard.flip { animation: ocflip .45s ease-out }
+@keyframes ocflip { from { transform: rotateY(90deg) } to { transform: rotateY(0) } }
+.ocard.lost { filter: grayscale(.7) opacity(.75) }
+.b-duel { display: flex; align-items: center; gap: 10px; margin: 6px 0; flex-wrap: wrap }
+.b-duel .vs { font: 700 13px var(--f-data); min-width: 54px; text-align: center }
+.b-duel .vs.good { color: var(--good) } .b-duel .vs.bad { color: var(--bad) }
+.b-rival-backs { display: flex; gap: 4px; align-items: center }
+.b-rival-backs .ocard.back { width: 34px; min-height: 48px; font-size: 12px }
 .b-round { font-size: 12px; font-family: var(--f-data) }
 .b-result { font-size: 15px }
 .order-cap { border: 1px solid var(--line); border-radius: 4px; padding: 6px 8px; margin-bottom: 8px; display: grid; gap: 3px; font-size: 12px }
@@ -2735,17 +2750,37 @@ function advisorTip(where) {
 /* Order card battle (order_battle.py, owner 2026-12-02). Engine decides everything; this only shows it. */
 function BATTLE_LABEL(k) { return ({ price: T("報價", "Price"), tech: T("技術", "Technology"), yield: T("良率", "Yield"), capacity: T("產能", "Capacity"), trust: T("信任", "Trust"), ecosystem: T("生態系", "Ecosystem") })[k] || k; }
 function BATTLE_RESULT(r) { return ({ big_win: T("⚔ 大勝：加價、延長合約", "⚔ Big win: higher price, longer contract"), small_win: T("⚔ 小勝：原條件", "⚔ Win: base terms"), small_loss: T("⚔ 小敗：只分到一半", "⚔ Narrow loss: half the volume") })[r] || ""; }
+/* Order-battle card faces: original illustrations drawn in SVG, one per criterion. */
+const OCARD_COLOR = { price: "#c8961a", tech: "#3d6fd1", yield: "#2f9a57", capacity: "#8a5cc7", trust: "#d0603f", ecosystem: "#1f9aa6" };
+const OCARD_ART = {
+  price: '<g><path d="M18,20 L48,20 L62,34 L48,48 L18,48 Z" fill="#ffe08a" stroke="#a8790f" stroke-width="2"/><circle cx="24" cy="34" r="3" fill="#fff" stroke="#a8790f"/><text x="40" y="40" font-size="16" font-weight="700" text-anchor="middle" fill="#7a5600">−5%</text></g><g fill="#f4c542" stroke="#a8790f" stroke-width="1.5"><ellipse cx="80" cy="50" rx="12" ry="4"/><ellipse cx="80" cy="44" rx="12" ry="4"/><ellipse cx="80" cy="38" rx="12" ry="4"/><ellipse cx="80" cy="32" rx="12" ry="4"/></g><path d="M74,31 L86,31" stroke="#a8790f"/>',
+  tech: '<g stroke="#2c4f99" stroke-width="2">' + [24, 32, 40].map(y => `<path d="M24,${y} H16 M76,${y} H84"/>`).join("") + [40, 50, 60].map(x => `<path d="M${x},14 V7 M${x},58 V51"/>`).join("") + '</g><rect x="28" y="14" width="44" height="36" rx="4" fill="#34445e" stroke="#2c4f99" stroke-width="2"/><rect x="36" y="20" width="28" height="24" rx="2" fill="#8fb4ff"/><path d="M36,28 H64 M36,36 H64 M45,20 V44 M55,20 V44" stroke="#4d74c9" stroke-width="1"/><path d="M58,22 l2,4 4,1 -4,1 -2,4 -2,-4 -4,-1 4,-1 Z" fill="#fff"/>',
+  yield: '<circle cx="50" cy="32" r="26" fill="#cfd8e3" stroke="#7d8aa0" stroke-width="2"/>' + Array.from({ length: 16 }, (_, i) => { const x = 32 + (i % 4) * 9.5, y = 14 + Math.floor(i / 4) * 9.5; return `<rect x="${x}" y="${y}" width="8" height="8" rx="1" fill="${i === 6 ? "#d9645b" : "#5cbf72"}"/>`; }).join("") + '<path d="M80,10 l2.5,5 5,1 -5,1 -2.5,5 -2.5,-5 -5,-1 5,-1 Z" fill="#ffd34d"/><text x="84" y="56" font-size="11" font-weight="700" text-anchor="middle" fill="#2f7a46">%</text>',
+  capacity: '<path d="M12,56 V30 L28,22 V30 L44,22 V30 L60,22 V56 Z" fill="#b9a6e0" stroke="#5e3f9e" stroke-width="2"/><rect x="64" y="14" width="10" height="42" fill="#9b86d1" stroke="#5e3f9e" stroke-width="2"/><rect x="78" y="22" width="10" height="34" fill="#9b86d1" stroke="#5e3f9e" stroke-width="2"/><path d="M66,10 q3,-5 8,-3 M80,18 q3,-5 8,-3" stroke="#bbb" stroke-width="2" fill="none"/>' + [18, 30, 42, 54].map(x => `<rect x="${x - 4}" y="38" width="8" height="8" fill="#ffe8a3"/>`).join("") + '<rect x="6" y="56" width="88" height="3" fill="#5e3f9e"/>',
+  trust: '<path d="M50,6 L74,14 V30 Q74,48 50,58 Q26,48 26,30 V14 Z" fill="#ffd2c2" stroke="#a8432a" stroke-width="2"/><path d="M38,31 L47,40 L63,22" stroke="#a8432a" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M12,46 l6,-6 6,6 -6,6 Z M88,18 l4,-4 4,4 -4,4 Z" fill="#f3a27f"/>',
+  ecosystem: '<g stroke="#157a83" stroke-width="2">' + [[20, 14], [80, 14], [16, 50], [84, 50], [50, 58]].map(([x, y]) => `<path d="M50,32 L${x},${y}"/>`).join("") + '<path d="M20,14 L80,14 M16,50 L50,58 L84,50" stroke-dasharray="3 3"/></g>' + [[20, 14], [80, 14], [16, 50], [84, 50], [50, 58]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="6" fill="${["#7fd3da", "#ffd34d", "#9fc1ff", "#f3a27f", "#b9a6e0"][i]}" stroke="#157a83" stroke-width="2"/>`).join("") + '<circle cx="50" cy="32" r="11" fill="#1f9aa6" stroke="#0f5b62" stroke-width="2"/><circle cx="50" cy="32" r="4" fill="#fff"/>',
+};
+function ocardInner(k, value, need, small) {
+  const v = k === "price" ? "★" : fmt(value, 1);
+  return `<span class="oc-head"><span>${esc(BATTLE_LABEL(k))}</span>${k === "price" ? `<small>${T("必勝", "always wins")}</small>` : ""}</span>
+    <svg class="oc-art" viewBox="0 0 100 64" aria-hidden="true">${OCARD_ART[k] || ""}</svg>
+    <span class="oc-foot"><span>${v}</span>${!small && need && k !== "price" ? `<small>×2</small>` : ""}${!small && k === "price" ? `<small>${T("價格 −5%", "price −5%")}</small>` : ""}</span>${need && !small ? `<span class="oc-need">${T("客戶在意", "NEED")}</span>` : ""}`;
+}
+function ocard(k, value, need, cls = "", attrs = "") {
+  return `<div class="ocard small ${cls}" style="--c:${OCARD_COLOR[k] || "#888"}" ${attrs}>${ocardInner(k, value, need, true)}</div>`;
+}
 function showBattle(v) {
   if (!v) return;
   const score = v.rounds.reduce((a, r) => [a[0] + (r.win > 0), a[1] + (r.win < 0)], [0, 0]);
-  const rounds = v.rounds.map((r, i) => `<div class="b-round ${r.win > 0 ? "good" : r.win < 0 ? "bad" : "muted"}">${T("第", "R")}${i + 1}${T("回合", "")}：${esc(BATTLE_LABEL(r.card))} ${r.card === "price" ? "★" : fmt(r.value, 1)} vs ${esc(BATTLE_LABEL(r.rival_card))} ${r.rival_card === "price" ? "★" : fmt(r.rival_value, 1)} → ${r.win > 0 ? T("贏", "won") : r.win < 0 ? T("輸", "lost") : T("平手", "tie")}</div>`).join("");
   const done = v.status !== "open";
+  const rounds = v.rounds.map((r, i) => `<div class="b-duel"><span class="muted small">${T("第", "R")}${i + 1}${T("回合", "")}</span>${ocard(r.card, r.value, false, r.win < 0 ? "lost" : "")}<span class="vs ${r.win > 0 ? "good" : r.win < 0 ? "bad" : "muted"}">${r.win > 0 ? T("贏", "WIN") : r.win < 0 ? T("輸", "LOSE") : T("平手", "TIE")}</span>${ocard(r.rival_card, r.rival_value, false, (r.win > 0 ? "lost " : "") + (i === v.rounds.length - 1 ? "flip" : ""))}</div>`).join("");
+  const backs = !done && v.rival_cards_left ? `<div class="b-rival-backs"><span class="muted small">${esc(v.rival)} ${T("剩下", "has")}</span>${Array.from({ length: v.rival_cards_left }, () => '<div class="ocard back">?</div>').join("")}</div>` : "";
   const resultText = done ? ({ big_win: T("大勝！價格 +10%、合約延長 2 季", "Big win! Price +10%, contract +2 quarters"), small_win: T("小勝：拿下訂單（原條件）", "Win: the order is yours on base terms"), small_loss: T("小敗：只分到一半數量", "Narrow loss: you get half the volume"), big_loss: T("大敗：訂單被對手拿走", "Big loss: the rival takes the order") })[v.result] : "";
-  const hand = done ? "" : `<div class="b-hand">${v.hand.map(c => `<button class="b-card ${c.need ? "need" : ""}" data-battle-card="${esc(c.card)}" data-battle-index="${v.index}"><b>${esc(c.label)}</b><span>${c.card === "price" ? T("必勝，價格 −5%", "Always wins, price −5%") : fmt(c.value, 1) + (c.need ? " ×2" : "")}</span></button>`).join("")}</div>`;
+  const hand = done ? "" : `<div class="b-hand">${v.hand.map(c => `<button class="ocard ${c.need ? "need" : ""}" style="--c:${OCARD_COLOR[c.card] || "#888"}" data-battle-card="${esc(c.card)}" data-battle-index="${v.index}">${ocardInner(c.card, c.value, c.need, false)}</button>`).join("")}</div>`;
   openModal("battle", `<h2><span><span class="eyebrow">${T("接單戰", "Order Battle")} · ${esc(v.node)}</span>${esc(v.client)} vs ${esc(v.rival)}</span></h2><div class="body">
     <p>${T("客戶在意", "The client cares about")}：<b>${v.needs.map(n => esc(BATTLE_LABEL(n))).join("、")}</b>（${T("點數加倍", "counts double")}）。${T("每回合出一張牌，點數高的贏；三回合定勝負。", "Play one card per round; the higher value wins; best of three.")}</p>
     <p class="num">${T("每季", "Quarterly")} ${fmt(v.wafers)}K × ${fmt(v.price, 2)} ${T("萬", "NT$10K")} × ${v.quarters} ${T("季", "qtrs")} · ${T("比分", "Score")} ${score[0]} : ${score[1]}</p>
-    ${rounds}${done ? `<p class="b-result ${/win/.test(v.result) ? "good" : "bad"}"><b>${resultText}</b></p>` : hand}
+    ${rounds}${backs}${done ? `<p class="b-result ${/win/.test(v.result) ? "good" : "bad"}"><b>${resultText}</b></p>` : hand}
     <div class="row">${done ? `<button class="primary" data-close>${T("回到訂單", "Back to orders")}</button>` : `<button data-battle-auto="${v.index}">${T("剩下交給 AI", "Let the AI finish")}</button><button data-close>${T("稍後再打", "Later")}</button>`}</div></div>`);
 }
 
