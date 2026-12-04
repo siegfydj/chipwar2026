@@ -11,6 +11,9 @@ from pathlib import Path
 from typing import Dict, List, Optional
 
 from . import competitors as comp
+from . import order_battle as ob
+from . import rd_team as rdt
+from . import rd_materials as rm
 from . import executives as ex
 from . import fx_engine as fxe
 from . import scenario
@@ -221,6 +224,9 @@ class SemiconductorEngine:
         tyear = self.techs.techs[tid]["year"]          # R-030: the moved year (owner 2026-11-24), so a later node costs more to reach early
         base *= tr.rd_cost_mult(self, tyear)
         base *= ex.tech_cost_mult(self, tid)        # T10 cost-cutter domain manager (1.0 when disabled)
+        base *= getattr(self.player, "rd_cost_mult", 1.0)   # event R&D effects (1.0 unless event_rd_effects on)
+        base *= rdt.tech_cost_mult(self, tid)        # R&D team specialists (1.0 unless rd_team on)
+        base *= rm.tech_cost_mult(self, tid)         # 製程數據 on node techs (1.0 unless rd_materials on)
         # R-030: the early/late curve is measured against the tech's historical year, and the offset's own
         # shift is priced symmetrically (history_offset.rd_shift_cost_per_year per year, + when moved later,
         # - when moved earlier), so a moved node still costs more to reach early but the offset no longer
@@ -295,6 +301,9 @@ class SemiconductorEngine:
         from .action_checks import require_action
         require_action(self, "research_core", amount=amount, target=target)
         prog = self.player.rd_progress
+        bonus = rm.codev_bonus(self, target)          # 客戶共同開發 (0 unless rd_materials on)
+        if bonus:
+            prog[target] = min(self.tech_cost(target), prog.get(target, 0.0) + bonus)
         speed = self.player.bonus("rd_speed") * ex.rd_mult(self)      # T10 CTO/CEO (1.0 when disabled)
         need = max(0.0, self.tech_cost(target) - prog.get(target, 0.0)) / speed
         amount = min(amount, need + 1e-9)
@@ -319,6 +328,7 @@ class SemiconductorEngine:
                     co.unlocked_nodes.append(tid)
                     co.unlocked_nodes.sort(key=self.node_order.index)
                     self.log(f"研發突破！{tid} 製程開發完成，可以建廠量產")
+                    rm.on_node_done(self, tid)
                 else:
                     self.log(f"研發完成：{t.get('name_en', t['name_zh']) if self.lang == 'en' else t['name_zh']}")
                 done = True
@@ -379,7 +389,10 @@ class SemiconductorEngine:
         self._require_no_event()
         from .action_checks import require_action
         require_action(self, "offer_core", index=index)
+        if self.offers[index].battle and self.offers[index].battle.get("status") == "open":
+            raise ActionError("battle_open")
         c = self.offers.pop(index)
+        c.battle = None
         self.player.contracts.append(c)
         self.log(f"簽下 {c.client_name} {c.tech_node} 訂單：每季 {c.wafers_per_quarter:.1f}K 片 × "
                  f"{c.price_per_wafer:.1f} 萬，{c.quarters_left} 季")
@@ -514,6 +527,7 @@ class SemiconductorEngine:
         revenue += spot
         co.trust = min(100.0, max(0.0, co.trust))
         utilization = 1 - sum(avail.values()) / total_cap if total_cap else 0.0
+        rm.quarter_end(self, utilization)
 
         # 3. costs
         opex = sum(self.tech_tree[f.node].fab_cost * cfg["opex_rate"]
@@ -734,10 +748,12 @@ class SemiconductorEngine:
             self._distress = 0
 
     def _begin_quarter(self):
+        rm.quarter_start(self)
         self._check_unlock()
         comp.update(self)
         ex.quarter_start(self)
         tr.quarter_start(self)
+        rdt.refresh_pool(self)
         self._generate_offers()
         e = ev.roll_event(self)
         if e:
@@ -826,6 +842,10 @@ class SemiconductorEngine:
                     winner = comp.pick_winner(self, node)
                     key = winner.name if winner else "其他業者"
                     lost[key] = lost.get(key, 0) + 1
+                    if ob.enabled(self) and winner is not None:     # owner 2026-12-02: fight for it instead
+                        self.offers.append(Contract(cl["name"], node, round(vol, 1), round(price, 2),
+                                                    self.rng.randint(4, 8),
+                                                    battle=ob.new_battle(self, cl, node, False, winner.name)))
                     continue
                 keep = tr.client_keep_prob(self, cl["name"])
                 if keep < 1.0 and self.rng.random() > keep:      # no RNG draw unless a trait applies
@@ -833,7 +853,8 @@ class SemiconductorEngine:
                     continue
                 won += 1
                 self.offers.append(Contract(cl["name"], node, round(vol, 1), round(price, 2),
-                                            self.rng.randint(4, 8)))
+                                            self.rng.randint(4, 8),
+                                            battle=ob.new_battle(self, cl, node, True) if ob.enabled(self) else None))
         if self.allocations:
             won += self._reserve_offers(committed)
         self.battle = {"won": won, "lost": lost}

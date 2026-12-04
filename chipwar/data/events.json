@@ -340,6 +340,12 @@
       "path": "company.yield_all",
       "op": "add",
       "value": 0.04
+     },
+     {
+      "path": "company.rd_cost_mult",
+      "op": "mul",
+      "value": 0.9,
+      "duration": 4
      }
     ],
     "result": "藉由政策紅利大幅提升研發動能，技術與稅務雙贏。",
@@ -483,6 +489,12 @@
       "path": "company.yield_all",
       "op": "add",
       "value": 0.08
+     },
+     {
+      "path": "company.rd_cost_mult",
+      "op": "mul",
+      "value": 0.9,
+      "duration": 8
      }
     ],
     "result": "快速掌握次微米關鍵技術，大幅縮短研發時程。"
@@ -1189,6 +1201,12 @@
       "path": "company.yield_all",
       "op": "add",
       "value": 0.08
+     },
+     {
+      "path": "company.rd_cost_mult",
+      "op": "mul",
+      "value": 0.9,
+      "duration": 8
      }
     ],
     "result": "良率順利爬坡，贏得國際一線通訊晶片大廠青睞。"
@@ -1481,6 +1499,12 @@
       "path": "company.yield_all",
       "op": "add",
       "value": 0.05
+     },
+     {
+      "path": "company.rd_cost_mult",
+      "op": "mul",
+      "value": 0.9,
+      "duration": 8
      }
     ],
     "result": "留住核心研發人才，在景氣復甦時拔頭籌。"
@@ -1530,6 +1554,12 @@
       "path": "company.trust",
       "op": "add",
       "value": 8
+     },
+     {
+      "path": "company.rd_cost_mult",
+      "op": "mul",
+      "value": 0.9,
+      "duration": 8
      }
     ],
     "result": "成功克服銅製程障礙，效能大增並領先同業。"
@@ -1652,6 +1682,12 @@
       "path": "company.trust",
       "op": "add",
       "value": 10
+     },
+     {
+      "path": "company.rd_cost_mult",
+      "op": "mul",
+      "value": 0.88,
+      "duration": 8
      }
     ],
     "result": "打破業界乾式微影迷思，成功將微影技術推進至65/40奈米世代。"
@@ -1663,6 +1699,12 @@
       "path": "company.yield_all",
       "op": "add",
       "value": -0.07
+     },
+     {
+      "path": "company.rd_cost_mult",
+      "op": "mul",
+      "value": 1.05,
+      "duration": 8
      }
     ],
     "result": "技術路線誤判，研發進度大幅落後。"
@@ -1764,6 +1806,12 @@
       "path": "company.trust",
       "op": "add",
       "value": 8
+     },
+     {
+      "path": "company.rd_cost_mult",
+      "op": "mul",
+      "value": 0.9,
+      "duration": 8
      }
     ],
     "result": "良率超越同業，吸引智慧型手機早期晶片商下單。"
@@ -1831,6 +1879,12 @@
       "path": "company.yield_all",
       "op": "add",
       "value": 0.05
+     },
+     {
+      "path": "company.rd_cost_mult",
+      "op": "mul",
+      "value": 0.9,
+      "duration": 8
      }
     ],
     "result": "展現強大財務底氣，在危機過後迎來智慧型手機狂潮。"
@@ -1897,6 +1951,12 @@
       "path": "company.yield_all",
       "op": "add",
       "value": 0.08
+     },
+     {
+      "path": "company.rd_cost_mult",
+      "op": "mul",
+      "value": 0.9,
+      "duration": 8
      }
     ],
     "result": "精準押注行動裝置晶片，帶領公司進入黃金十年成長期。"
@@ -2193,6 +2253,12 @@
       "path": "company.yield_all",
       "op": "add",
       "value": 0.05
+     },
+     {
+      "path": "company.rd_cost_mult",
+      "op": "mul",
+      "value": 0.88,
+      "duration": 12
      }
     ],
     "result": "掌握EUV早期開發主導權，為未來先進製程奠定基石。"
@@ -2253,6 +2319,12 @@
       "path": "company.trust",
       "op": "add",
       "value": 12
+     },
+     {
+      "path": "company.rd_cost_mult",
+      "op": "mul",
+      "value": 0.9,
+      "duration": 8
      }
     ],
     "result": "成功實現FinFET量產，甩開競爭對手的糾纏。"
@@ -2442,6 +2514,12 @@
       "path": "company.trust",
       "op": "add",
       "value": 20
+     },
+     {
+      "path": "company.rd_cost_mult",
+      "op": "mul",
+      "value": 0.9,
+      "duration": 8
      }
     ],
     "result": "7奈米大獲成功，全面海放競爭對手，奠定絕對領先地位。"
@@ -2796,6 +2874,12 @@
       "path": "company.trust",
       "op": "add",
       "value": 15
+     },
+     {
+      "path": "company.rd_cost_mult",
+      "op": "mul",
+      "value": 0.85,
+      "duration": 12
      }
     ],
     "result": "獨步全球量產EUV，成為全球高科技巨頭唯一的先進製程倚靠。"
@@ -2807,6 +2891,12 @@
       "path": "company.yield_all",
       "op": "add",
       "value": -0.08
+     },
+     {
+      "path": "company.rd_cost_mult",
+      "op": "mul",
+      "value": 1.1,
+      "duration": 8
      }
     ],
     "result": "光罩層數過多導致成本高昂，良率陷入瓶頸。"
@@ -3393,6 +3483,12 @@
       "path": "company.trust",
       "op": "add",
       "value": 18
+     },
+     {
+      "path": "company.rd_cost_mult",
+      "op": "mul",
+      "value": 0.9,
+      "duration": 8
      }
     ],
     "result": "2nm良率完美達標，穩坐全球先進製程絕對龍頭。"
@@ -3458,6 +3554,12 @@
       "path": "company.trust",
       "op": "add",
       "value": 15
+     },
+     {
+      "path": "company.rd_cost_mult",
+      "op": "mul",
+      "value": 0.88,
+      "duration": 12
      }
     ],
     "result": "率先掌握High-NA微影技術，成功解鎖1nm以下製程。"
@@ -3518,6 +3620,12 @@
       "path": "company.trust",
       "op": "add",
       "value": 12
+     },
+     {
+      "path": "company.rd_cost_mult",
+      "op": "mul",
+      "value": 0.9,
+      "duration": 8
      }
     ],
     "result": "晶片效能與功耗顯著優化，贏得行動處理器客戶盛讚。"
