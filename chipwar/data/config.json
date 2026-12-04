@@ -469,5 +469,9 @@
     "rate_per_point": 0.005,
     "min_adj": -0.015,
     "max_adj": 0.005
+  },
+  "intel_trophies": {
+    "_doc": "PR-019 (owner 2026-12-04): PlayStation Trophy-style cross-run unlock for Company Directory historical intelligence. Off by default; read-only projection with zero gameplay or balance effect.",
+    "enabled": false
   }
 }

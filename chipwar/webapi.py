@@ -12,6 +12,7 @@ from . import order_battle as ob
 from . import loan_quiz as lq
 from . import rd_team as rdt
 from . import rd_materials as rm
+from . import intel_trophies as it
 from . import events as ev
 from . import market as mkt
 from . import negotiation as nego
@@ -224,6 +225,7 @@ def state(game=None) -> dict:
         "loan_quiz": lq.enabled(g),
         "rd_team": rdt.view(g),
         "rd_materials": rm.view(g),
+        "intel_trophies": it.view(g),
         "battle": {"won": g.battle["won"], "lost": g.battle["lost"],
                    "lost_total": sum(g.battle["lost"].values())},
         "difficulty": g.difficulty,

@@ -470,6 +470,12 @@ def main(argv=None):
         print("ERROR", "[FX history]", error)
     print(f"FX history: {len(fx_errors)} errors, {len(fx_warnings)} warnings")
     errors += fx_errors
+    from .intel_trophies_lint import lint_intel_trophies
+    intel_errors = lint_intel_trophies(data)
+    for error in intel_errors:
+        print("ERROR", "[PR-019 intel trophies]", error)
+    print(f"PR-019 intel trophies: {len(intel_errors)} errors")
+    errors += intel_errors
     return 1 if errors else 0
 
 

@@ -576,11 +576,33 @@ button.meeting-card:focus-visible { outline:2px solid var(--accent); outline-off
 .directory-timeline li::before { content:""; position:absolute; left:-19px; top:6px; width:7px; height:7px; border-radius:50%; background:var(--accent); border:1px solid var(--panel); }
 .directory-timeline time { display:inline-block; margin-right:6px; font:600 11px var(--f-data); color:var(--muted); }
 .directory-empty { padding:12px; color:var(--muted); text-align:center; }
+.trophy-summary { margin:10px 0 12px; padding:10px 12px; border:1px solid var(--line); border-radius:6px; background:color-mix(in srgb, var(--panel) 90%, var(--accent)); display:grid; gap:7px; }
+.trophy-summary-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; font-size:13px; }
+.trophy-summary-tiers { display:flex; flex-wrap:wrap; align-items:center; gap:6px; font:600 11px var(--f-data); }
+.trophy-bar { height:8px; border-radius:99px; background:var(--chip); overflow:hidden; }
+.trophy-bar i { display:block; height:100%; background:linear-gradient(90deg, #b87333, #c0c8d4, #e6b422); transition:width .25s ease; }
+.trophy-pill { display:inline-flex; align-items:center; gap:3px; padding:2px 7px; border-radius:99px; font:700 11px/1.2 var(--f-data); border:1px solid var(--line); background:var(--panel); color:var(--ink); white-space:nowrap; }
+.trophy-pill.platinum { background:linear-gradient(135deg, #2d4c7a, #4d80b8); color:#fff; border-color:#7cb2e8; }
+.trophy-pill.gold { background:color-mix(in srgb, #e6b422 24%, var(--panel)); border-color:#c99610; }
+.trophy-pill.silver { background:color-mix(in srgb, #9aa8b8 24%, var(--panel)); border-color:#7e8e9f; }
+.trophy-pill.bronze { background:color-mix(in srgb, #b87333 22%, var(--panel)); border-color:#9a5d22; }
+.trophy-pill.locked { color:var(--muted); background:var(--chip); }
+.directory-card.is-platinum { border:2px solid #4d80b8; box-shadow:0 0 0 2px color-mix(in srgb, #7cb2e8 28%, transparent); }
+.directory-card.has-new { box-shadow:0 0 0 2px var(--accent); }
+.trophy-new { display:inline-block; margin-left:4px; padding:1px 5px; border-radius:99px; background:var(--accent); color:var(--accent-ink); font:700 10px/1.2 var(--f-data); }
+.trophy-locked { color:var(--muted); }
+.trophy-hint { display:inline-block; margin-left:6px; font-size:11px; color:var(--muted); }
+.trophy-note { margin-top:8px; padding:6px 8px; border-radius:4px; border-left:3px solid var(--line); background:color-mix(in srgb, var(--bg) 72%, var(--panel)); font-size:12px; line-height:1.45; }
+.trophy-note.unlocked { border-left-color:#c99610; }
+.directory-timeline li.is-locked::before { background:var(--line); }
+.trophy-reset { font-size:11px; padding:3px 8px; }
 @media (max-width:720px) {
   .directory-panel .body { padding:9px; }
   .directory-grid { grid-template-columns:minmax(0,1fr); }
   .directory-card { padding:9px; }
+  .trophy-summary { padding:8px 9px; }
 }
+@media (prefers-reduced-motion:reduce) { .trophy-bar i { transition:none; } }
 
 
 .cap-overview{border:1px solid var(--line);border-radius:4px;padding:10px;margin:0 0 12px;background:var(--panel)}
@@ -1005,6 +1027,7 @@ body[data-motion="off"] .tut-hole, body[data-motion="reduced"] .tut-hole { trans
         <span class="grow"></span>
         <small class="muted" id="directory-help">依角色篩選；展開各公司的合作／製程歷史。</small>
       </div>
+      <div class="trophy-summary" id="trophy-summary" hidden></div>
       <div class="directory-grid" id="directory-list" aria-live="polite"></div>
     </div>
   </section>
@@ -1023,10 +1046,11 @@ body[data-motion="off"] .tut-hole, body[data-motion="reduced"] .tut-hole { trans
 <script src="https://cdn.jsdelivr.net/npm/pyodide@0.26.4/pyodide.js"></script>
 <script>
 "use strict";
-const FILES = ["__init__.py","action_checks.py","action_error_lint.py","data/action_errors.json","card_data_lint.py","competitors.py","engine.py","events.py","finance.py","i18n.py","market.py","models.py","negotiation.py","order_battle.py","loan_quiz.py","data/loan_quiz.json","rd_team.py","rd_materials.py","save.py","scenario.py","techtree.py","traits.py","webapi.py","t5_data_lint.py","tech_hardware_lint.py","tech_capability.py","tech_capability_lint.py","tech_licensing.py","data/tech_capability.json","data/tech_hardware.json","data/cards.json","data/clients.json","data/committee.json","data/companies.json","data/competitors.json","data/directory.json","data/config.json","data/difficulty.json","data/event_links.json","data/events_en.json","data/events.json","data/fab_history.json","data/litho.json","data/market_history.json","data/market.json","data/order_battles.json","data/suppliers.json","data/tech_nodes.json","data/tech_tree.json","card_rules.py","finance_negotiation.py","finance_negotiation_lint.py","data/finance_cards.json","data/card_specials.json","finance_collateral.py","executives.py","executives_lint.py","data/executives.json","fx.py","fx_engine.py"];
+const FILES = ["__init__.py","action_checks.py","action_error_lint.py","data/action_errors.json","card_data_lint.py","competitors.py","engine.py","events.py","finance.py","i18n.py","market.py","models.py","negotiation.py","order_battle.py","loan_quiz.py","data/loan_quiz.json","rd_team.py","rd_materials.py","intel_trophies.py","intel_trophies_lint.py","data/intel_unlocks.json","save.py","scenario.py","techtree.py","traits.py","webapi.py","t5_data_lint.py","tech_hardware_lint.py","tech_capability.py","tech_capability_lint.py","tech_licensing.py","data/tech_capability.json","data/tech_hardware.json","data/cards.json","data/clients.json","data/committee.json","data/companies.json","data/competitors.json","data/directory.json","data/config.json","data/difficulty.json","data/event_links.json","data/events_en.json","data/events.json","data/fab_history.json","data/litho.json","data/market_history.json","data/market.json","data/order_battles.json","data/suppliers.json","data/tech_nodes.json","data/tech_tree.json","card_rules.py","finance_negotiation.py","finance_negotiation_lint.py","data/finance_cards.json","data/card_specials.json","finance_collateral.py","executives.py","executives_lint.py","data/executives.json","fx.py","fx_engine.py"];
 const AUTOSAVE = "chipwar.autosave.v1";
 let api = null, S = null, busy = false;
 let DIRECTORY = [], DIRECTORY_FILTER = "all";
+let INTEL_UNLOCKS = {};
 let TECH_HARDWARE = null;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -1211,6 +1235,8 @@ const SFX = (() => {
     card: () => seq([587, 740, 880], 0.065, { type: "triangle", vol: 0.04 }),
     gameover: () => seq([523, 440, 349, 262, 196], 0.2, { type: "triangle", vol: 0.08 }),
     victory: () => seq([523, 659, 784, 1047], 0.1, { type: "triangle", vol: 0.06 }),
+    trophy: () => { seq([659, 880], 0.08, { type: "triangle", vol: 0.07 }); tone(1319, 0.28, { type: "triangle", vol: 0.07, at: 0.16 }); },
+    trophyGold: () => seq([587, 784, 988, 1319], 0.075, { type: "triangle", vol: 0.075 }),
   };
   function cancelScheduled() { scheduled.forEach(clearTimeout); scheduled.clear(); }
   return {
@@ -1760,6 +1786,7 @@ async function boot() {
     }
     DIRECTORY = JSON.parse(files["data/directory.json"]);
     TECH_HARDWARE = JSON.parse(files["data/tech_hardware.json"]);
+    INTEL_UNLOCKS = (files["data/intel_unlocks.json"] ? JSON.parse(files["data/intel_unlocks.json"]).companies : {}) || {};
     py.FS.mkdirTree("/home/pyodide/chipwar/data");
     for (const [p, text] of Object.entries(files)) py.FS.writeFile("/home/pyodide/chipwar/" + p, text);
     // PR-010: monthly FX history is not inlined; fetch it before the engine starts (spec §3.4).
@@ -1825,23 +1852,167 @@ function autosave() {
 }
 
 
+/* PR-019: PlayStation Trophy-style cross-run unlock for Company Directory historical intel. */
+const INTEL_TROPHY = (() => {
+  const KEY = "chipwar.intel_trophies.v1";
+  const ICON = { bronze: "🥉", silver: "🥈", gold: "🥇", platinum: "🏆" };
+  let mem = null;
+  let initialized = false;
+  let recentNew = new Set();
+
+  function load() {
+    if (mem) return mem;
+    const s = new Set();
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) parsed.forEach(x => { if (typeof x === "string") s.add(x); });
+      }
+    } catch (e) { /* storage unavailable or corrupt: fall back to in-memory set */ }
+    mem = s;
+    return mem;
+  }
+  function save(set) {
+    try { localStorage.setItem(KEY, JSON.stringify(Array.from(set).sort())); } catch (e) { /* ignore */ }
+  }
+  function companyIds(company, rules) {
+    const cid = company.id, spec = (rules && rules[cid]) || {};
+    const ids = [{ id: `${cid}:profile`, rule: spec.profile }, { id: `${cid}:notes`, rule: spec.notes }];
+    const ms = (company.as_customer && company.as_customer.milestones) || [];
+    ms.forEach((_, i) => ids.push({ id: `${cid}:m${i}`, rule: (spec.milestones || [])[i] }));
+    const rh = (company.as_rival && company.as_rival.best_node_history) || [];
+    rh.forEach((_, i) => ids.push({ id: `${cid}:r${i}`, rule: (spec.rival_nodes || [])[i] }));
+    return ids;
+  }
+  function companyProgress(company, unlocked, rules) {
+    const items = companyIds(company, rules);
+    let done = 0, highest = null;
+    const rank = { bronze: 1, silver: 2, gold: 3 };
+    for (const it of items) {
+      if (unlocked.has(it.id)) {
+        done += 1;
+        const t = it.rule && it.rule.tier;
+        if (t && (!highest || rank[t] > rank[highest])) highest = t;
+      }
+    }
+    const total = items.length, platinum = total > 0 && done === total;
+    return { done, total, platinum, highest: platinum ? "platinum" : highest };
+  }
+  function sync(runUnlocked, directory, rules) {
+    const set = load();
+    const prevPlats = new Set();
+    for (const c of directory) {
+      if (companyProgress(c, set, rules).platinum) prevPlats.add(c.id);
+    }
+    const added = [];
+    for (const tid of (runUnlocked || [])) {
+      if (!set.has(tid)) { set.add(tid); added.push(tid); }
+    }
+    if (added.length) save(set);
+    const newPlats = [];
+    for (const c of directory) {
+      if (!prevPlats.has(c.id) && companyProgress(c, set, rules).platinum) newPlats.push(c);
+    }
+    const shouldNotify = initialized && added.length > 0;
+    initialized = true;
+    if (shouldNotify) {
+      recentNew = new Set(added);
+      const coById = Object.fromEntries(directory.map(c => [c.id, c]));
+      const touched = [...new Set(added.map(id => id.split(":")[0]))]
+        .map(cid => coById[cid] ? (S && S.lang === "en" ? coById[cid].name_en : coById[cid].name_zh) : cid);
+      let topGold = newPlats.length > 0;
+      if (!topGold) {
+        for (const tid of added) {
+          const [cid, part] = tid.split(":");
+          const spec = (rules && rules[cid]) || {};
+          const r = part === "profile" ? spec.profile : part === "notes" ? spec.notes
+            : part.startsWith("m") ? (spec.milestones || [])[Number(part.slice(1))]
+            : (spec.rival_nodes || [])[Number(part.slice(1))];
+          if (r && r.tier === "gold") { topGold = true; break; }
+        }
+      }
+      const names = touched.slice(0, 3).join(S && S.lang === "en" ? ", " : "、") + (touched.length > 3 ? (S && S.lang === "en" ? "…" : "等") : "");
+      const title = newPlats.length
+        ? T("🏆 白金情報達成！", "🏆 Platinum Intel Unlocked!")
+        : T("🏆 解鎖企業情報獎盃", "🏆 Company Intel Trophy Unlocked");
+      const detail = T(`新解鎖 ${added.length} 項情報（${names}）`, `Unlocked ${added.length} intel item(s): ${names}`);
+      if (typeof FX !== "undefined" && FX && FX.banner) FX.banner(title, detail, "good");
+      if (typeof SFX !== "undefined" && SFX && SFX.play) SFX.play(topGold ? "trophyGold" : "trophy", 100);
+    }
+    return { set, added, newPlats };
+  }
+  function reset() {
+    mem = new Set();
+    recentNew = new Set();
+    try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ }
+  }
+  return {
+    KEY, ICON, load, sync, reset, companyIds, companyProgress,
+    isNew: id => recentNew.has(id),
+    clearNew: () => { recentNew = new Set(); },
+  };
+})();
+
 function renderDirectory() {
   const list = $("directory-list");
+  const summary = $("trophy-summary");
   if (!list) return;
+  const trophyOn = !!(S && S.intel_trophies && S.intel_trophies.enabled);
   const labels = {
     all: T("全部", "All"),
     customer: T("客戶", "Customers"),
     rival: T("競爭對手", "Rivals")
   };
-  $("directory-title").textContent = T("企業名錄", "Company Directory");
-  $("directory-help").textContent = T("依角色篩選；顯示公司定位、活躍年份與里程碑／製程歷史。",
-    "Filter by role; review each company's segment, active years, and milestone/node history.");
+  $("directory-title").textContent = trophyOn ? T("企業情報獎盃", "Company Intel Trophies") : T("企業名錄", "Company Directory");
+  $("directory-help").textContent = trophyOn
+    ? T("依角色篩選；經營公司與觸發關聯歷史事件可永久解鎖各公司檔案與里程碑（跨局累計）。",
+        "Filter by role; operate your company and trigger historical events to permanently unlock intel across runs.")
+    : T("依角色篩選；顯示公司定位、活躍年份與里程碑／製程歷史。",
+        "Filter by role; review each company's segment, active years, and milestone/node history.");
   $("directory-filter-all").textContent = labels.all;
   $("directory-filter-customer").textContent = labels.customer;
   $("directory-filter-rival").textContent = labels.rival;
   document.querySelectorAll("[data-directory-filter]").forEach(button => {
     button.setAttribute("aria-pressed", String(button.dataset.directoryFilter === DIRECTORY_FILTER));
   });
+
+  let unlocked = null;
+  if (trophyOn) {
+    unlocked = INTEL_TROPHY.sync(S.intel_trophies.unlocked, DIRECTORY, INTEL_UNLOCKS).set;
+    if (summary) {
+      let totalAll = 0, doneAll = 0, platCount = 0;
+      const tierDone = { bronze: 0, silver: 0, gold: 0 };
+      for (const co of DIRECTORY) {
+        const items = INTEL_TROPHY.companyIds(co, INTEL_UNLOCKS);
+        let coDone = 0;
+        for (const it of items) {
+          totalAll += 1;
+          if (unlocked.has(it.id)) {
+            doneAll += 1; coDone += 1;
+            const t = it.rule && it.rule.tier;
+            if (t && tierDone[t] !== undefined) tierDone[t] += 1;
+          }
+        }
+        if (items.length && coDone === items.length) platCount += 1;
+      }
+      const pctDone = totalAll ? Math.round(doneAll * 100 / totalAll) : 0;
+      summary.hidden = false;
+      summary.innerHTML =
+        `<div class="trophy-summary-top"><b>🏆 ${T("跨局情報收藏進度", "Cross-Run Intel Collection")}：${doneAll} / ${totalAll} (${pctDone}%)</b>` +
+        `<button type="button" class="trophy-reset" data-trophy-reset>${T("重置獎盃", "Reset Trophies")}</button></div>` +
+        `<div class="trophy-bar" role="progressbar" aria-valuenow="${pctDone}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pctDone}%"></i></div>` +
+        `<div class="trophy-summary-tiers">` +
+        `<span class="trophy-pill platinum">🏆 ${T("白金公司", "Platinum")} ${platCount}/${DIRECTORY.length}</span>` +
+        `<span class="trophy-pill gold">🥇 ${T("金", "Gold")} ${tierDone.gold}</span>` +
+        `<span class="trophy-pill silver">🥈 ${T("銀", "Silver")} ${tierDone.silver}</span>` +
+        `<span class="trophy-pill bronze">🥉 ${T("銅", "Bronze")} ${tierDone.bronze}</span>` +
+        `</div>`;
+    }
+  } else if (summary) {
+    summary.hidden = true;
+    summary.innerHTML = "";
+  }
 
   const companies = DIRECTORY.filter(company =>
     DIRECTORY_FILTER === "all" || (company.roles || []).includes(DIRECTORY_FILTER)
@@ -1853,50 +2024,136 @@ function renderDirectory() {
   }
 
   const unknown = value => value === "待查" ? T("待查", "Unknown") : value;
+  const hintOf = rule => rule ? (S && S.lang === "en" ? rule.hint_en : rule.hint_zh) || "" : "";
+  const iconOf = rule => (rule && INTEL_TROPHY.ICON[rule.tier]) || "🥉";
+
   list.innerHTML = companies.map(company => {
     const name = S.lang === "en" ? company.name_en : company.name_zh;
     const roles = (company.roles || []).map(role =>
       '<span class="directory-role">' + (role === "customer" ? T("客戶", "Customer") : T("競爭對手", "Rival")) + '</span>'
     ).join("");
-    const facts = [
-      '<span><b>' + T("領域", "Segment") + ':</b> ' + esc(company.segment || "—") + '</span>',
-      '<span><b>' + T("國家／地區", "Country / region") + ':</b> ' + esc(company.country || "—") + '</span>',
-      '<span><b>' + T("活躍年份", "Active years") + ':</b> ' + esc((company.active || []).join("–")) + '</span>'
-    ];
+
+    if (!trophyOn) {
+      const facts = [
+        '<span><b>' + T("領域", "Segment") + ':</b> ' + esc(company.segment || "—") + '</span>',
+        '<span><b>' + T("國家／地區", "Country / region") + ':</b> ' + esc(company.country || "—") + '</span>',
+        '<span><b>' + T("活躍年份", "Active years") + ':</b> ' + esc((company.active || []).join("–")) + '</span>'
+      ];
+      const timeline = [];
+      if (company.as_customer) {
+        const c = company.as_customer;
+        const since = c.since == null ? "—" : unknown(c.since);
+        facts.push('<span><b>' + T("合作起始", "Customer since") + ':</b> ' + esc(String(since)) +
+          (c.tier ? ' · ' + esc(c.tier) : '') + (c.size ? ' · ' + esc(c.size) : '') +
+          (c.best_node ? ' · ' + T("代表節點", "Best node") + ' ' + esc(unknown(c.best_node)) : '') + '</span>');
+        (c.milestones || []).forEach(item => timeline.push({
+          year: item.year, label: item.text_zh || "", type: "milestone"
+        }));
+      }
+      if (company.as_rival) {
+        const r = company.as_rival;
+        facts.push('<span><b>' + T("代工起始", "Foundry since") + ':</b> ' +
+          esc(String(r.foundry_since == null ? "—" : unknown(r.foundry_since))) + '</span>');
+        (r.best_node_history || []).forEach(item => {
+          if (Array.isArray(item) && item.length === 2) timeline.push({
+            year: item[0], label: T("達成", "Reached") + " " + item[1], type: "node"
+          });
+        });
+      }
+      timeline.sort((a, b) => (a.year || 0) - (b.year || 0) || a.type.localeCompare(b.type));
+      const timelineHtml = timeline.length
+        ? '<ol class="directory-timeline">' + timeline.map(item =>
+            '<li><time>' + esc(String(item.year)) + '</time><span>' + esc(item.label) + '</span></li>'
+          ).join("") + '</ol>'
+        : '<p class="muted small">' + T("尚無已知節點紀錄。", "No recorded node milestones.") + '</p>';
+      return '<article class="directory-card">' +
+        '<div class="directory-card-head"><h3>' + esc(name || company.name_zh || company.id) + '</h3><span class="pill">' +
+        esc(company.id) + '</span></div>' +
+        '<div class="directory-meta">' + roles + '</div>' +
+        '<div class="directory-facts">' + facts.join("") + '</div>' +
+        timelineHtml + '</article>';
+    }
+
+    // PR-019 Trophy mode: keep company name + role visible, mask locked historical intel as ??? with inline unlock conditions.
+    const cid = company.id;
+    const spec = INTEL_UNLOCKS[cid] || {};
+    const prog = INTEL_TROPHY.companyProgress(company, unlocked, INTEL_UNLOCKS);
+    const profId = `${cid}:profile`, notesId = `${cid}:notes`;
+    const profOpen = unlocked.has(profId), notesOpen = unlocked.has(notesId);
+    const hasNew = INTEL_TROPHY.companyIds(company, INTEL_UNLOCKS).some(it => INTEL_TROPHY.isNew(it.id));
+
+    const badgeCls = prog.platinum ? "platinum" : (prog.highest || "locked");
+    const badgeTxt = prog.platinum
+      ? `🏆 ${T("白金", "Platinum")} ${prog.done}/${prog.total}`
+      : prog.done > 0
+      ? `${INTEL_TROPHY.ICON[prog.highest] || "🥉"} ${prog.done}/${prog.total}`
+      : `🔒 0/${prog.total}`;
+
+    const facts = [];
+    if (profOpen) {
+      const newTag = INTEL_TROPHY.isNew(profId) ? '<span class="trophy-new">NEW</span>' : "";
+      facts.push('<span>' + iconOf(spec.profile) + ' <b>' + T("領域", "Segment") + ':</b> ' + esc(company.segment || "—") +
+        ' · <b>' + T("國家／地區", "Country") + ':</b> ' + esc(company.country || "—") + newTag + '</span>');
+      facts.push('<span><b>' + T("活躍年份", "Active years") + ':</b> ' + esc((company.active || []).join("–")) + '</span>');
+      if (company.as_customer) {
+        const c = company.as_customer;
+        const since = c.since == null ? "—" : unknown(c.since);
+        facts.push('<span><b>' + T("合作起始", "Customer since") + ':</b> ' + esc(String(since)) +
+          (c.tier ? ' · ' + esc(c.tier) : '') + (c.size ? ' · ' + esc(c.size) : '') +
+          (c.best_node ? ' · ' + T("代表節點", "Best node") + ' ' + esc(unknown(c.best_node)) : '') + '</span>');
+      }
+      if (company.as_rival) {
+        const r = company.as_rival;
+        facts.push('<span><b>' + T("代工起始", "Foundry since") + ':</b> ' +
+          esc(String(r.foundry_since == null ? "—" : unknown(r.foundry_since))) + '</span>');
+      }
+    } else {
+      facts.push('<span class="trophy-locked">🔒 <b>' + T("基本檔案", "Company Profile") + ':</b> ???' +
+        '<span class="trophy-hint">（' + T("解鎖", "Unlock") + '：' + esc(hintOf(spec.profile)) + '）</span></span>');
+    }
+
     const timeline = [];
     if (company.as_customer) {
-      const c = company.as_customer;
-      const since = c.since == null ? "—" : unknown(c.since);
-      facts.push('<span><b>' + T("合作起始", "Customer since") + ':</b> ' + esc(String(since)) +
-        (c.tier ? ' · ' + esc(c.tier) : '') + (c.size ? ' · ' + esc(c.size) : '') +
-        (c.best_node ? ' · ' + T("代表節點", "Best node") + ' ' + esc(unknown(c.best_node)) : '') + '</span>');
-      (c.milestones || []).forEach(item => timeline.push({
-        year: item.year, label: item.text_zh || "", type: "milestone"
-      }));
-    }
-    if (company.as_rival) {
-      const r = company.as_rival;
-      facts.push('<span><b>' + T("代工起始", "Foundry since") + ':</b> ' +
-        esc(String(r.foundry_since == null ? "—" : unknown(r.foundry_since))) + '</span>');
-      (r.best_node_history || []).forEach(item => {
-        if (Array.isArray(item) && item.length === 2) timeline.push({
-          year: item[0], label: T("達成", "Reached") + " " + item[1], type: "node"
-        });
+      (company.as_customer.milestones || []).forEach((item, idx) => {
+        const tid = `${cid}:m${idx}`, rule = (spec.milestones || [])[idx];
+        timeline.push({ sortYear: item.year || 0, type: "milestone", tid, rule, open: unlocked.has(tid), year: item.year, label: item.text_zh || "" });
       });
     }
-    timeline.sort((a, b) => (a.year || 0) - (b.year || 0) || a.type.localeCompare(b.type));
+    if (company.as_rival) {
+      (company.as_rival.best_node_history || []).forEach((item, idx) => {
+        if (Array.isArray(item) && item.length === 2) {
+          const tid = `${cid}:r${idx}`, rule = (spec.rival_nodes || [])[idx];
+          timeline.push({ sortYear: item[0] || 0, type: "node", tid, rule, open: unlocked.has(tid), year: item[0], label: T("達成", "Reached") + " " + item[1] });
+        }
+      });
+    }
+    timeline.sort((a, b) => a.sortYear - b.sortYear || a.type.localeCompare(b.type));
+
     const timelineHtml = timeline.length
-      ? '<ol class="directory-timeline">' + timeline.map(item =>
-          '<li><time>' + esc(String(item.year)) + '</time><span>' +
-          (item.type === "node" ? esc(item.label) : esc(item.label)) + '</span></li>'
-        ).join("") + '</ol>'
+      ? '<ol class="directory-timeline">' + timeline.map(item => {
+          if (item.open) {
+            const nt = INTEL_TROPHY.isNew(item.tid) ? '<span class="trophy-new">NEW</span>' : "";
+            return '<li><time>' + iconOf(item.rule) + ' ' + esc(String(item.year)) + '</time><span>' + esc(item.label) + nt + '</span></li>';
+          }
+          return '<li class="is-locked"><time>🔒 ????</time><span class="trophy-locked">？？？？？</span>' +
+            '<span class="trophy-hint">（' + T("解鎖", "Unlock") + '：' + esc(hintOf(item.rule)) + '）</span></li>';
+        }).join("") + '</ol>'
       : '<p class="muted small">' + T("尚無已知節點紀錄。", "No recorded node milestones.") + '</p>';
-    return '<article class="directory-card">' +
-      '<div class="directory-card-head"><h3>' + esc(name || company.name_zh || company.id) + '</h3><span class="pill">' +
-      esc(company.id) + '</span></div>' +
+
+    const rawNotes = [company.relationship_notes_zh, company.as_rival && company.as_rival.notes_zh].filter(Boolean).join(" ");
+    const notesHtml = notesOpen
+      ? '<div class="trophy-note unlocked">' + iconOf(spec.notes) + ' <b>' + T("歷史評註", "Historical Notes") + ':</b> ' +
+        esc(rawNotes || "—") + (INTEL_TROPHY.isNew(notesId) ? '<span class="trophy-new">NEW</span>' : "") + '</div>'
+      : '<div class="trophy-note trophy-locked">🔒 <b>' + T("歷史評註", "Historical Notes") + ':</b> ？？？？？' +
+        '<span class="trophy-hint">（' + T("解鎖", "Unlock") + '：' + esc(hintOf(spec.notes)) + '）</span></div>';
+
+    const cardCls = ["directory-card", prog.platinum ? "is-platinum" : "", hasNew ? "has-new" : ""].filter(Boolean).join(" ");
+    return '<article class="' + cardCls + '" data-company-id="' + esc(cid) + '">' +
+      '<div class="directory-card-head"><h3>' + esc(name || company.name_zh || cid) + '</h3>' +
+      '<span class="trophy-pill ' + badgeCls + '">' + badgeTxt + '</span></div>' +
       '<div class="directory-meta">' + roles + '</div>' +
       '<div class="directory-facts">' + facts.join("") + '</div>' +
-      timelineHtml + '</article>';
+      timelineHtml + notesHtml + '</article>';
   }).join("");
 }
 
@@ -3294,6 +3551,15 @@ document.addEventListener("click", async ev => {
     DIRECTORY_FILTER = t.dataset.directoryFilter;
     renderDirectory();
     SFX.play("click");
+    return;
+  }
+  if (t.dataset.trophyReset !== undefined) {
+    if (confirm(T("確定要清除跨局累計的企業情報獎盃紀錄嗎？", "Reset cross-run Company Intel Trophy progress?"))) {
+      INTEL_TROPHY.reset();
+      renderDirectory();
+      toast(T("已重置跨局企業情報獎盃紀錄。", "Cross-run intel trophies reset."));
+      SFX.play("click");
+    }
     return;
   }
   if (t.id === "btn-resume-event") {
