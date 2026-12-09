@@ -831,6 +831,7 @@ body[data-motion="off"] .tut-hole, body[data-motion="reduced"] .tut-hole { trans
       <button class="primary" id="btn-next">下一季 ▶</button>
       <button id="btn-mute" aria-label="音效開關">🔊</button>
       <button id="btn-motion" aria-label="動畫設定" title="動畫：開">動畫：開</button>
+      <button id="btn-duel" aria-label="接單卡牌戰開關" title="接單卡牌戰：關">卡牌戰：關</button>
       <button id="btn-lang" aria-label="切換事件語言">EN</button>
       <button type="button" id="btn-tutorial" aria-label="新手教學">教學</button>
       <button id="btn-save">存檔</button>
@@ -943,7 +944,7 @@ body[data-motion="off"] .tut-hole, body[data-motion="reduced"] .tut-hole { trans
 <script src="https://cdn.jsdelivr.net/npm/pyodide@0.26.4/pyodide.js"></script>
 <script>
 "use strict";
-const FILES = ["__init__.py","action_checks.py","action_error_lint.py","data/action_errors.json","card_data_lint.py","competitors.py","engine.py","events.py","finance.py","i18n.py","market.py","models.py","negotiation.py","save.py","scenario.py","techtree.py","traits.py","webapi.py","t5_data_lint.py","tech_hardware_lint.py","tech_capability.py","tech_capability_lint.py","tech_licensing.py","data/tech_capability.json","data/tech_hardware.json","data/cards.json","data/clients.json","data/committee.json","data/companies.json","data/competitors.json","data/directory.json","data/config.json","data/difficulty.json","data/event_links.json","data/events_en.json","data/events.json","data/fab_history.json","data/litho.json","data/market_history.json","data/market.json","data/order_battles.json","data/suppliers.json","data/tech_nodes.json","data/tech_tree.json","card_rules.py","finance_negotiation.py","finance_negotiation_lint.py","data/finance_cards.json","data/card_specials.json","finance_collateral.py","executives.py","executives_lint.py","data/executives.json","fx.py","fx_engine.py"];
+const FILES = ["__init__.py","action_checks.py","action_error_lint.py","data/action_errors.json","card_data_lint.py","competitors.py","engine.py","events.py","finance.py","i18n.py","market.py","models.py","negotiation.py","order_duel.py","save.py","scenario.py","techtree.py","traits.py","webapi.py","t5_data_lint.py","tech_hardware_lint.py","tech_capability.py","tech_capability_lint.py","tech_licensing.py","data/tech_capability.json","data/tech_hardware.json","data/cards.json","data/clients.json","data/committee.json","data/companies.json","data/competitors.json","data/directory.json","data/config.json","data/difficulty.json","data/event_links.json","data/events_en.json","data/events.json","data/fab_history.json","data/litho.json","data/market_history.json","data/market.json","data/order_battles.json","data/suppliers.json","data/tech_nodes.json","data/tech_tree.json","card_rules.py","finance_negotiation.py","finance_negotiation_lint.py","data/finance_cards.json","data/card_specials.json","finance_collateral.py","executives.py","executives_lint.py","data/executives.json","fx.py","fx_engine.py"];
 const AUTOSAVE = "chipwar.autosave.v1";
 let api = null, S = null, busy = false;
 let DIRECTORY = [], DIRECTORY_FILTER = "all";
@@ -1865,7 +1866,8 @@ function render() {
       <span class="contract-rel"><i class="contract-meter"><i data-contract-rel="${esc(c.client)}" style="transform:scaleX(${Math.max(0, Math.min(1, c.relation / 100))})"></i></i><b data-contract-rel-label="${esc(c.client)}">${fmt(c.relation, 0)}</b></span>
     </div>`).join("") : `<small class="muted">${T("尚無有效合約", "No active contracts yet")}</small>`}
   </div>`;
-  $("offers").innerHTML = contractHtml + battle() + (S.offers.length ? S.offers.map(o => `
+  { const bd = $("btn-duel"); if (bd) { const on = !!(S.duel && S.duel.enabled); bd.textContent = on ? T("卡牌戰：開", "Duel: On") : T("卡牌戰：關", "Duel: Off"); bd.setAttribute("aria-pressed", on); } }
+  $("offers").innerHTML = contractHtml + battle() + duelListHtml() + (S.offers.length ? S.offers.map(o => `
     <div class="offer ${o.fits ? "" : "nofit"}" data-client="${esc(o.client)}">
       <div class="who">${esc(o.client)} <span class="pill">${esc(o.node)}</span> <span class="muted" title="${T("客戶關係（0–100）", "Customer relationship (0–100)")}">♥${fmt(o.relation, 0)}</span></div>
       <div class="offer-actions"><button data-accept="${o.index}">${o.fits ? T("接單", "Accept") : "⚠ " + T("接單", "Accept")}</button><button class="decline" data-decline="${o.index}">${T("婉拒", "Decline")}</button></div>
@@ -2600,6 +2602,34 @@ function showNew() {
     <div class="row"><button data-close>${T("取消", "Cancel")}</button></div></div>`);
 }
 
+const DUEL_NAME = { price: ["價格", "Price"], tech: ["技術", "Tech"], yield: ["良率", "Yield"], capacity: ["產能", "Capacity"], trust: ["信任", "Trust"], ecosystem: ["生態系", "Ecosystem"] };
+const duelName = k => T(...(DUEL_NAME[k] || [k, k]));
+function duelListHtml() {
+  const d = S.duel;
+  if (!d || !d.enabled) return "";
+  const open = d.contested.filter(c => !(c.duel && c.duel.done));
+  if (!open.length) return "";
+  return `<div class="contract-list" id="duel-list"><div class="contract-list-head"><span>${T("對手競爭中的訂單", "Contested orders")}</span><span>${open.length}</span>
+    <button data-duel-auto-all>${T("全部 AI 代打", "AI plays all")}</button></div>` + open.map(c => `<div class="offer" data-client="${esc(c.client)}">
+    <div class="who">${esc(c.client)} <span class="pill">${esc(c.node)}</span> <span class="muted">vs ${esc(c.rival)}</span></div>
+    <div class="terms">${T("在意", "Cares about")}：${c.criteria.map(duelName).join("、")} · ${T("每季", "Quarterly")} ${fmt(c.vol)}K × ${fmt(c.price, 2)} ${T("萬", "NT$10K")} · ${T("勝率約", "win chance ≈")} ${fmt(c.p * 100, 0)}%</div>
+    <div class="offer-actions"><button data-duel-open="${c.index}">${T("打牌", "Play cards")}</button><button class="decline" data-duel-auto="${c.index}">${T("AI 代打", "AI plays")}</button></div></div>`).join("") + `</div>`;
+}
+function showDuel(i) {
+  const c = ((S.duel || {}).contested || []).find(x => x.index === i);
+  if (!c) { closeModal(); return; }
+  const d = c.duel, k = 3;
+  const rows = d ? d.round_results.map((r, n) => `<div class="row"><span>${T("第", "Round ")}${n + 1}${T("回合", "")}</span><span>${duelName(r.card)} ${fmt(r.value, 1)} vs ${duelName(r.rival_card)} ${fmt(r.rival_value, 1)}</span><b class="${r.win ? "good" : "bad"}">${r.win ? T("贏", "Win") : T("輸", "Lose")}</b></div>`).join("") : "";
+  const hand = d && !d.done ? d.hand.filter(x => !d.played.includes(x)).map(x => {
+    const dbl = c.criteria.includes(x), v = d.hand_vals[x];
+    return `<button data-duel-card="${x}" data-duel-index="${i}">${duelName(x)} ${fmt(v, 1)}${dbl ? " ×2" : ""}${x === "price" ? " · " + T("必勝，單價 -5%", "auto-win, price -5%") : ""}</button>`;
+  }).join(" ") : "";
+  const res = d && d.done ? `<p><b>${T("結果", "Result")} ${esc(d.result.score)}</b>${d.result.lost ? " — " + T("訂單被對手拿走", "order lost to the rival") : " — " + T("已加入本季訂單，請到訂單列表接單", "added to this quarter's offers")}</p><div class="row"><button data-close>${T("關閉", "Close")}</button></div>` : "";
+  openModal("duel", `<h2><span class="eyebrow">${T("接單卡牌戰", "Order duel")}</span>${esc(c.client)} ${esc(c.node)} vs ${esc(c.rival)}</h2><div class="body">
+    <p>${T("客戶在意", "Client cares about")}：<b>${c.criteria.map(duelName).join("、")}</b>（${T("出這些牌點數加倍", "cards on these count double")}）</p>
+    ${rows}${d && !d.done ? `<p>${T("依序出 3 張牌（第", "Play 3 cards in turn (round ")}${d.played.length + 1}/${k}${T("回合）", ")")}</p><div class="row">${hand}</div>` : ""}${res}
+    ${d && d.done ? "" : `<div class="row"><button class="decline" data-duel-auto="${i}">${T("改由 AI 代打", "Let the AI play")}</button><button data-close>${T("稍後再打", "Later")}</button></div>`}</div>`);
+}
 function showOverbook(i) {
   const o = S.offers.find(x => x.index === i);
   openModal("overbook", `<h2><span class="eyebrow">${T("產能警告", "Capacity Warning")}</span>${T("確定接下這張單？", "Accept this contract?")}</h2><div class="body">
@@ -2878,7 +2908,7 @@ document.addEventListener("click", async ev => {
   if (t.id === "btn-motion") { FX.beginBatch(); const mode = FX.cycleMode(); document.body.dataset.motion = FX.effectiveMode; FX.refreshControl(); toast(mode === "on" ? T("動畫已開啟", "Animations on") : mode === "reduced" ? T("動畫已簡化", "Reduced animations") : T("動畫已關閉；音效仍獨立運作", "Animations off; sound remains independent")); SFX.play("click"); return; }
   if (t.id === "btn-mute") { SFX.toggle(); $("btn-mute").textContent = SFX.muted ? "🔇" : "🔊"; SFX.play("click"); return; }
   const isAction = ["btn-next", "btn-acceptall", "btn-rd", "btn-build", "btn-loan", "btn-bond", "btn-offer"].includes(t.id)
-    || t.dataset.accept !== undefined || t.dataset.acceptConfirm !== undefined || t.dataset.decline !== undefined || t.dataset.choice !== undefined || t.dataset.meetingCard !== undefined || t.dataset.meetingEnd !== undefined || t.dataset.meetingDelegate !== undefined
+    || t.id === "btn-duel" || t.dataset.duelOpen !== undefined || t.dataset.duelCard !== undefined || t.dataset.duelAuto !== undefined || t.dataset.duelAutoAll !== undefined || t.dataset.accept !== undefined || t.dataset.acceptConfirm !== undefined || t.dataset.decline !== undefined || t.dataset.choice !== undefined || t.dataset.meetingCard !== undefined || t.dataset.meetingEnd !== undefined || t.dataset.meetingDelegate !== undefined
     || t.id === "btn-fin-negotiate" || t.dataset.finNeg !== undefined || t.dataset.finCard !== undefined || t.dataset.finEnd !== undefined || t.dataset.finAuto !== undefined || t.dataset.finDelegate !== undefined;
   if (!isAction) SFX.play("click");
   if (t.id === "btn-next") { const r = run("next", "next_quarter"); if (r && r.ok) toast(T(`${S.date} 開始。`, `${S.date} started.`)); }
@@ -2889,6 +2919,10 @@ document.addEventListener("click", async ev => {
     else { const r = run("accept", "accept", i); if (r && r.ok) toast(T("已接單。", "Contract accepted.")); }
   }
   else if (t.dataset.acceptConfirm !== undefined) { closeModal(); const r = run("accept", "accept", Number(t.dataset.acceptConfirm)); if (r && r.ok) toast(T("已接單（有短交風險）。", "Contract accepted with short-delivery risk."), true); }
+  else if (t.dataset.duelOpen !== undefined) { const i = Number(t.dataset.duelOpen); const r = act("duel_start", i); if (r && r.ok) showDuel(i); }
+  else if (t.dataset.duelCard !== undefined) { const i = Number(t.dataset.duelIndex); const r = act("duel_play", i, t.dataset.duelCard); if (r && r.ok) showDuel(i); }
+  else if (t.dataset.duelAuto !== undefined) { const r = act("duel_auto", Number(t.dataset.duelAuto)); if (r && r.ok) { closeModal(); toast(T("AI 已代打。", "The AI played it.")); } }
+  else if (t.dataset.duelAutoAll !== undefined) { const r = act("duel_auto_all"); if (r && r.ok) toast(T(`AI 代打 ${r.result} 張訂單。`, `The AI played ${r.result} orders.`)); }
   else if (t.dataset.decline !== undefined) { const r = run("decline", "decline_offer", Number(t.dataset.decline)); if (r && r.ok) toast(T("已婉拒訂單。", "Offer declined.")); }
   else if (t.id === "btn-rd") { const r = run("research", "research", num("rd-amt"), RD_TARGET); if (r && r.ok) toast(r.result ? T("研發完成！", "Research completed!") : T("已投入研發。", "R&D investment added.")); }
   else if (t.dataset.target !== undefined) { RD_TARGET = t.dataset.target; render(); }
@@ -2913,6 +2947,7 @@ document.addEventListener("click", async ev => {
   else if (t.dataset.meetingEnd !== undefined) { const r = run("meeting-end", "end_round"); if (r && r.ok) toast(r.result ? T("年度會議完成，配額已生效。","Meeting complete; allocations are active.") : T("對手已回應，進入下一回合。","Rival responded; next round begins.")); }
   else if (t.dataset.meetingDelegate !== undefined) { const r = run("meeting-delegate", "auto_meeting"); if (r && r.ok) toast(T("幕僚已完成年度談判。","Staff completed the annual negotiation.")); }
   else if (t.dataset.choice !== undefined) { closeModal(); run("resolve", "resolve", Number(t.dataset.choice)); }
+  else if (t.id === "btn-duel") { const on = !(S.duel && S.duel.enabled); const r = act("set_order_duel", on); if (r && r.ok) toast(on ? T("接單卡牌戰已開啟（下一季起生效）", "Order duel on (from next quarter)") : T("接單卡牌戰已關閉", "Order duel off")); }
   else if (t.id === "btn-lang") { act("set_lang", S.lang === "zh" ? "en" : "zh"); }
   else if (t.id === "btn-save") showSave();
   else if (t.id === "btn-load") showLoad();

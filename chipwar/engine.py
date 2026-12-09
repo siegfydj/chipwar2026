@@ -19,6 +19,7 @@ from . import traits as tr
 from . import i18n
 from . import market as mkt
 from . import negotiation as nego
+from . import order_duel as od
 from . import finance
 from . import techtree as tt
 from .finance import ActionError
@@ -103,6 +104,7 @@ class SemiconductorEngine:
         self.fin_cooldown_until: int = -1             # no new negotiation before this quarter index (after a refusal)
         self.fin_kind_state: Dict[str, dict] = {}     # T19 F2: per-kind {"attempt_t", "closed_until"} for ipo/bond/secondary
         self.offers: List[Contract] = []
+        self.contested: List[dict] = []               # R-033: orders awaiting a card duel (order_duel.py), JSON state
         self.history: List[dict] = []
         self.messages: List[str] = []
         self.game_over: Optional[str] = None
@@ -792,6 +794,8 @@ class SemiconductorEngine:
         m = self.market_cfg
         co = self.player
         self.offers = []
+        self.contested = []
+        duel_on = od.enabled(self)
         committed = self.committed_by_node()
         lost: Dict[str, int] = {}
         won = 0
@@ -822,6 +826,11 @@ class SemiconductorEngine:
                     win = alloc["share"]
                 else:
                     win = comp.share(self, node, leading=leading)
+                if duel_on and comp.covering(self, node):       # R-033: the player plays this one out
+                    winner = comp.pick_winner(self, node)
+                    self.contested.append(od.make_contested(self, cl, node, vol, price, self.rng.randint(4, 8),
+                                                            win, winner.name if winner else None))
+                    continue
                 if self.rng.random() > win:
                     winner = comp.pick_winner(self, node)
                     key = winner.name if winner else "其他業者"
@@ -837,6 +846,8 @@ class SemiconductorEngine:
         if self.allocations:
             won += self._reserve_offers(committed)
         self.battle = {"won": won, "lost": lost}
+        if self.contested:
+            self.log(f"{len(self.contested)} 張訂單有對手競爭，可打卡牌戰（或按 AI 代打）")
         if lost:
             self.log(f"訂單爭奪：拿下 {won} 張，被搶 {sum(lost.values())} 張（"
                      + "、".join(f"{k} {v}" for k, v in lost.items()) + "）")
