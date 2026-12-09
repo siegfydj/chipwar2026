@@ -417,5 +417,7 @@
   },
   "order_duel": {"enabled": false, "hand_size": 5, "rounds": 3, "double_mult": 2.0, "price_card_discount": 0.05, "noise": 0.35,
     "outcomes": {"3-0": {"price_mult": 1.10, "quarters": 2, "relation": 5}, "2-1": {"price_mult": 1.0, "quarters": 0, "relation": 0},
-      "1-2": {"price_mult": 0.95, "quarters": -2, "relation": 0, "volume_mult": 0.5}, "0-3": {"price_mult": 1.0, "quarters": 0, "relation": -3, "lost": true}}}
+      "1-2": {"price_mult": 0.95, "quarters": -2, "relation": 0, "volume_mult": 0.5}, "0-3": {"price_mult": 1.0, "quarters": 0, "relation": -3, "lost": true}}},
+  "bank_briefing": {"enabled": false, "questions": 3, "options": 3, "time_limit": 15,
+    "rate_adj": {"0": 0.005, "1": 0.0, "2": -0.0075, "3": -0.015}}
 }

@@ -56,6 +56,8 @@ def to_dict(eng: SemiconductorEngine) -> dict:
         "fin_kind_state": copy.deepcopy(eng.fin_kind_state),
         "offers": [asdict(o) for o in eng.offers],
         "contested": copy.deepcopy(eng.contested),
+        "briefing": copy.deepcopy(eng.briefing),
+        "bank_briefing_enabled": bool(eng.cfg.get("bank_briefing", {}).get("enabled", False)),
         "order_duel_enabled": bool(eng.cfg.get("order_duel", {}).get("enabled", False)),
         "history": eng.history,
         "messages": eng.messages,
@@ -128,6 +130,8 @@ def from_dict(d: dict) -> SemiconductorEngine:
         raise ValueError(f"saved pending event '{pid}' no longer exists")
     eng.offers = [Contract(**o) for o in d["offers"]]
     eng.cfg["order_duel"] = dict(eng.cfg.get("order_duel", {}), enabled=bool(d.get("order_duel_enabled", False)))
+    eng.cfg["bank_briefing"] = dict(eng.cfg.get("bank_briefing", {}), enabled=bool(d.get("bank_briefing_enabled", False)))
+    eng.briefing = copy.deepcopy(d.get("briefing"))
     eng.contested = copy.deepcopy(d.get("contested") or [])    # R-033: optional key, older saves lack it
     # v1/v2 saves predate card negotiation: no meeting in progress, no allocations
     eng.pending_meeting = copy.deepcopy(d.get("pending_meeting"))

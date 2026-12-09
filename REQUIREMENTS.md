@@ -656,6 +656,26 @@
 - 原因: 擁有者 2026-12-09 確認設計稿；Claude 自行評估為已有明確設計與回覆，不需五人小組
 - 變更紀錄: 2026-12-09 Claude 登記並實作第一版；已用本機瀏覽器（CPython 代替 Pyodide）試玩一場，無 console 錯誤；未跑機器人平衡量測，狀態 review
 
+### R-034｜借款小遊戲：銀行簡報（可選，預設關閉）
+- 狀態: review
+- 優先級: P2
+- 描述: 向銀行借款時可選「親自簡報」：3 題問答（題目取自玩家公司的真實數字，每題 15 秒），答對越多利率越低（最多 -1.5 個百分點，0 題 +0.5）；一鍵借款（標準利率）等於「AI 代打」。只取代銀行借款的談判，公司債與 IPO 維持融資談判卡牌（擁有者 2026-12-09 確認）。預設關閉，標題列「簡報」按鈕開關。規格：docs/design/BANK_BRIEFING.md。
+- 驗收:
+  - [x] 預設關閉；關閉時一鍵借款與原本完全相同 ｜ 證據: 自動測試｜tests/test_bank_briefing.py::test_default_off、test_standard_one_click_loan_unchanged_and_abandon_books_nothing
+  - [x] 答對題數對應利率調整，超時算答錯，利率不低於下限 ｜ 證據: 自動測試｜tests/test_bank_briefing.py::test_rate_by_correct_count、test_perfect_score_cuts_rate_by_cap_and_books_loan、test_timeout_counts_as_wrong
+  - [x] 題目的正確答案確實是玩家畫面上的數字；亂猜期望值不低於一鍵借款 ｜ 證據: 自動測試｜tests/test_bank_briefing.py::test_every_question_is_answerable_from_state、test_random_guessing_is_not_worse_than_standard_on_average
+  - [x] 額度限制不變、存讀檔（含答到一半）一致、下一季清除 ｜ 證據: 自動測試｜tests/test_bank_briefing.py::test_loan_limits_still_apply、test_save_roundtrip_midquiz_and_cleared_on_new_quarter
+  - [ ] 手機 390px 與桌機都能用點擊完成 ｜ 證據: 無
+- 驗證方式: 自動測試、瀏覽器試玩、擁有者人工試玩
+- 驗證者: 無
+- 驗證日期: 無
+- Issue: 無
+- PR: 無
+- 階段編號: 無
+- 評估報告: 無
+- 原因: 擁有者 2026-12-09 確認設計稿；Claude 自行評估已有明確設計，不需五人小組
+- 變更紀錄: 2026-12-09 Claude 登記並實作第一版；基底為 PR #134 分支（R-033），須待其合併；狀態 review
+
 <!-- 格式範本，複製後修改，編號依序 R-001、R-002，不重用：
 
 ### R-001｜（一句話標題）
