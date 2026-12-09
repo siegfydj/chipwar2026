@@ -12,6 +12,7 @@ from . import events as ev
 from . import market as mkt
 from . import negotiation as nego
 from . import order_duel as od
+from . import bank_briefing as bb
 from . import finance
 from . import i18n
 from . import save
@@ -158,6 +159,7 @@ def state(game=None) -> dict:
                     "fits": not risks[i]["risky"], "risk": risks[i],
                     "relation": _r(g.relation(o.client_name), 0)}
                    for i, o in enumerate(g.offers)],
+        "briefing": {"enabled": bb.enabled(g), "time_limit": bb.cfg(g)["time_limit"], "active": _briefing_view(g)},
         "duel": {"enabled": od.enabled(g), "pending": od.pending(g),
                  "contested": [dict(c, index=i) for i, c in enumerate(g.contested)]},
         "techs": techs,
@@ -392,6 +394,40 @@ def get_state() -> str:
 
 def accept(index) -> str:
     return _wrap(G.accept_offer, int(index), action="accept")
+
+
+def _briefing_view(g):
+    """The quiz as the page sees it: the right answers stay on the server until a question is answered."""
+    b = g.briefing
+    if not b:
+        return None
+    n = len(b["answers"])
+    return {"amount": b["amount"], "done": b["done"], "result": b["result"], "answers": b["answers"],
+            "total": len(b["questions"]),
+            "question": None if b["done"] else {"index": n, "text": b["questions"][n]["text"],
+                                                 "options": b["questions"][n]["options"]}}
+
+
+def set_bank_briefing(on) -> str:
+    """Settings switch for the bank briefing (R-034). Off by default; the choice is kept in the save."""
+    def run():
+        G.cfg["bank_briefing"] = dict(G.cfg.get("bank_briefing", {}), enabled=bool(on))
+        if not on:
+            G.briefing = None
+        return bool(on)
+    return _wrap(run, action="set_bank_briefing")
+
+
+def briefing_start(amount) -> str:
+    return _wrap(lambda: bb.start(G, float(amount)) and None, action="briefing_start")
+
+
+def briefing_answer(choice) -> str:
+    return _wrap(lambda: bb.answer(G, int(choice)) and None, action="briefing_answer")
+
+
+def briefing_abandon() -> str:
+    return _wrap(lambda: bb.abandon(G), action="briefing_abandon")
 
 
 def set_order_duel(on) -> str:

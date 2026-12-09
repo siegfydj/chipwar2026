@@ -104,6 +104,7 @@ class SemiconductorEngine:
         self.fin_cooldown_until: int = -1             # no new negotiation before this quarter index (after a refusal)
         self.fin_kind_state: Dict[str, dict] = {}     # T19 F2: per-kind {"attempt_t", "closed_until"} for ipo/bond/secondary
         self.offers: List[Contract] = []
+        self.briefing: Optional[dict] = None          # R-034: bank briefing quiz in progress (bank_briefing.py), JSON state
         self.contested: List[dict] = []               # R-033: orders awaiting a card duel (order_duel.py), JSON state
         self.history: List[dict] = []
         self.messages: List[str] = []
@@ -795,6 +796,7 @@ class SemiconductorEngine:
         co = self.player
         self.offers = []
         self.contested = []
+        self.briefing = None                          # an unfinished briefing never survives the quarter
         duel_on = od.enabled(self)
         committed = self.committed_by_node()
         lost: Dict[str, int] = {}
