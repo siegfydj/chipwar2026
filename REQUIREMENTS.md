@@ -707,3 +707,7 @@
 - 2026-11-27｜PR #127｜[Claude] R-030 偏移「中」失敗率修正：研發加價改用史實年份、開局兩年事件不偏移｜需求: R-030｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無
 - 2026-11-27｜PR #125｜[ChatGPT A] research: rival foundry fab inventory｜需求: 無｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無
 - 2026-11-29｜PR #129｜[Claude] ai: V1 夜間批次 48,400 局驗收入 main，並規劃 V2 平衡驗證｜需求: R-030｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無
+- 2026-11-29｜PR #123｜[Docs] Archive Gate A owner R2–R4 acceptance records only｜需求: 無｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無
+- 2026-12-01｜PR #122｜[Claude] R-030 對手軸讀檔驗證（F2 後續）＋事實查核歸檔＋真實晶圓廠盤點交接單｜需求: R-030｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無
+- 2026-12-01｜PR #131｜[Claude] ai: TASKS 真實晶圓廠盤點改為待審查｜需求: 無｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無
+- 2026-12-01｜PR #114｜[Claude] docs: PR-018 失敗回歸機制（破產併吞與一次重來）——五人小組評估（待擁有者裁示）｜需求: R-021｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無

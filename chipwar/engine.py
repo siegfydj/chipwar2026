@@ -68,7 +68,7 @@ class SemiconductorEngine:
         # the rivals axis, so it is drawn before the events
         comp_data = load_json("competitors.json")
         self.comp_cfg: dict = comp_data["settings"]
-        self._rival_axis_ids = {r["id"] for r in comp_data["rivals"]}      # the axis names every rival, the player's own too
+        self._rival_rows = comp_data["rivals"]      # the axis names every rival, the player's own too
         self.rivals: List[comp.Rival] = [r for r in comp.load_rivals(comp_data) if r.id != company]
         self._rival0: Dict[str, dict] = {r.id: {"enter_year": r.enter_year, "exit_year": r.exit_year,
                                                 "timeline": dict(r.timeline)} for r in self.rivals}
@@ -175,9 +175,8 @@ class SemiconductorEngine:
     def set_world(self, world: "scenario.WorldSpec") -> None:
         """Adopt a saved world (save.from_dict): node and tech years, rivals and the events follow its moved dates."""
         axis = world.axes.get("rivals") or {}
-        unknown = sorted({rid for key in ("offset", "enter", "exit") for rid in axis.get(key, {})} - self._rival_axis_ids)
-        if unknown:
-            raise ValueError(f"world.axes.rivals names unknown rivals: {unknown}")
+        scenario.check_rival_axis_against(axis, self._rival_rows, self._start_year, self.cfg["start_year"],
+                                          self.cfg["end_year"])
         self.world = world
         scenario.apply_node_years(world, self.tech_tree, self._node_year0, self.techs.techs, self._tech_year0)
         scenario.apply_rival_years(world, self.rivals, self._rival0, self._start_year, self.cfg["start_year"],
