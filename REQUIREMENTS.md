@@ -711,3 +711,4 @@
 - 2026-12-01｜PR #122｜[Claude] R-030 對手軸讀檔驗證（F2 後續）＋事實查核歸檔＋真實晶圓廠盤點交接單｜需求: R-030｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無
 - 2026-12-01｜PR #131｜[Claude] ai: TASKS 真實晶圓廠盤點改為待審查｜需求: 無｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無
 - 2026-12-01｜PR #114｜[Claude] docs: PR-018 失敗回歸機制（破產併吞與一次重來）——五人小組評估（待擁有者裁示）｜需求: R-021｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無
+- 2026-12-10｜PR #137｜Gate A negotiation stage art (T deck default), lands #84｜需求: 無｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無
