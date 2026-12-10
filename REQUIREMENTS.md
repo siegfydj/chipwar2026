@@ -712,3 +712,4 @@
 - 2026-12-01｜PR #131｜[Claude] ai: TASKS 真實晶圓廠盤點改為待審查｜需求: 無｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無
 - 2026-12-01｜PR #114｜[Claude] docs: PR-018 失敗回歸機制（破產併吞與一次重來）——五人小組評估（待擁有者裁示）｜需求: R-021｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無
 - 2026-12-10｜PR #137｜Gate A negotiation stage art (T deck default), lands #84｜需求: 無｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無
+- 2026-12-10｜PR #84｜[ART DRAFT] Negotiation Stage V3 — BeOS theater, 2 portrait styles, H/T cards (G｜需求: 無｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無
