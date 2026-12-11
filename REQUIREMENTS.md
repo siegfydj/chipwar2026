@@ -7,7 +7,7 @@
 
 - 專案: chipwar2026
 - 級別: A 程式類
-- 最後更新: 2026-11-24
+- 最後更新: 2026-12-03
 - 目前狀態: R-001～R-026、R-028 程式已實作（#74、#75、#77、#82 已合併），均為 review，待驗證者簽核後才能改 done；R-027 進行中；R-029（beta 前處理真實公司與人名、確認法律風險）進行中，目前在法務確認，資料修正排在最後；R-030（史實偏移模式，從 R-022 拆出；步驟 1 管線、步驟 2 事件時間軸、步驟 3a 節點軸、3b 對手軸已實作、進行中）與 R-031（全架空，從 R-030 拆出）已登記為 todo，五人小組評估見 PR-016、PR-017；PR-016 已全部裁示（事件先後清單已確認）、PR-017 已回覆虛構公司規則、其餘待擁有者裁示。驗證者：擁有者（清單見 docs/handoff/OWNER_VERIFICATION_CHECKLIST.md）
 
 ## 下一步
@@ -149,11 +149,14 @@
 ### R-008｜融資談判與抵押品條款
 - 狀態: review
 - 優先級: P1
-- 描述: 融資流程應支援談判卡牌、委員評分、抵押品、財務契約、違約處置及提前還款。
+- 描述: 融資流程應支援談判卡牌、委員評分、抵押品、財務契約、違約處置及提前還款；IPO、現金增資與公司債也走同一套談判。
 - 驗收:
   - [x] 融資談判能建立委員並計算支持度 ｜ 證據: 自動測試｜d5424eb:tests/test_finance_negotiation.py::test_manual_terms_formula_caps_and_never_exceed_request、d5424eb:tests/test_finance_negotiation.py::test_same_seed_same_negotiation｜2026-11-19
   - [x] 抵押品及契約違反處置符合設定 ｜ 證據: 自動測試｜d5424eb:tests/test_finance_collateral.py::test_pledge_card_locks_best_fab_raises_credit_and_discounts_rate、d5424eb:tests/test_finance_collateral.py::test_min_cash_breach_warns_then_accelerates_and_compliance_resets｜2026-11-19
   - [x] 提前還款金額與費用可正確計算 ｜ 證據: 自動測試｜d5424eb:tests/test_finance_collateral.py::test_early_repayment_fee_partial_full_and_unlock｜2026-11-19
+  - [x] IPO、現金增資、公司債也能走談判：委任＝現行規則加費用（IPO 3%、增資 2%、公司債 0），手動依支持度調整折價或票面利率並有上下限 ｜ 證據: 自動測試｜34d12fa:tests/test_finance_equity_bond.py::test_ipo_delegate_equals_current_rules_plus_underwriting_fee、34d12fa:tests/test_finance_equity_bond.py::test_ipo_manual_discount_moves_with_support_and_is_capped、34d12fa:tests/test_finance_equity_bond.py::test_bond_negotiation_rate_limit_and_minimum｜2026-12-03
+  - [x] IPO 先決條件不變；支持度過低限制釋股比例，拒絕時窗口關閉並扣信任；增資仍受間隔限制 ｜ 證據: 自動測試｜34d12fa:tests/test_finance_equity_bond.py::test_ipo_prerequisite_still_applies_and_negotiation_lists_after_success、34d12fa:tests/test_finance_equity_bond.py::test_ipo_low_support_caps_the_fraction_and_refusal_closes_the_window_four_quarters、34d12fa:tests/test_finance_equity_bond.py::test_secondary_offering_negotiation_and_cooldown｜2026-12-03
+  - [x] 啟用時一鍵 IPO／公司債／增資等於委任，關閉時維持舊規則；預檢與實際動作一致；存檔含進行中的談判 ｜ 證據: 自動測試｜34d12fa:tests/test_finance_equity_bond.py::test_one_click_routes_to_delegate_when_enabled_and_legacy_when_not、34d12fa:tests/test_finance_equity_bond.py::test_preflight_matches_real_actions_for_every_kind、34d12fa:tests/test_finance_equity_bond.py::test_save_roundtrip_mid_equity_negotiation_and_kind_state｜2026-12-03
 - 驗證方式: 自動測試、財務案例驗算
 - 驗證者: 無
 - 驗證日期: 無
@@ -162,7 +165,7 @@
 - 階段編號: T19 F1、F1b、F2
 - 評估報告: 無
 - 原因: 已實作；已勾選項目的證據測試在 d5424eb 存在且通過（2026-11-19 Claude 執行 pytest 324 passed、lint 0 錯誤）；待非 Claude 驗證者驗收
-- 變更紀錄: 2026-11-19 Claude 審查 ChatGPT 盤點草稿（PR #80）後登記；證據改為 d5424eb 的具體測試
+- 變更紀錄: 2026-11-19 Claude 審查 ChatGPT 盤點草稿（PR #80）後登記；證據改為 d5424eb 的具體測試；2026-12-03 Claude 補登 T19 F2（IPO、現金增資、公司債談判）的驗收條件與證據（原本只涵蓋銀行借款）
 
 ### R-009｜年度訂單分配與卡牌談判
 - 狀態: review
@@ -173,15 +176,20 @@
   - [x] 卡牌資格、消耗及效果符合規則 ｜ 證據: 自動測試｜d5424eb:tests/test_negotiation.py::test_card_playable_five_blocking_conditions_with_bilingual_messages、d5424eb:tests/test_negotiation.py::test_card_effects_costs_and_deferred_costs｜2026-11-19
   - [x] 會議結束後訂單分配會影響後續邀約 ｜ 證據: 自動測試｜d5424eb:tests/test_negotiation.py::test_allocation_share_controls_offer_wins｜2026-11-19
   - [x] 關閉卡牌戰鬥時維持既有遊戲結果相容性 ｜ 證據: 自動測試｜d5424eb:tests/test_negotiation.py::test_disabled_card_battle_is_bit_identical_to_pre_t4｜2026-11-19
+  - [x] 相剋圈（數據＞關係＞條件＞數據）：剋對方最近一張牌效果 ×1.5、被剋 ×0.5，T4 年度會議與融資談判共用 ｜ 證據: 自動測試｜34d12fa:tests/test_card_rules.py::test_wheel_is_a_proper_cycle、34d12fa:tests/test_card_rules.py::test_t4_effect_scales_by_wheel_only_when_enabled、34d12fa:tests/test_card_rules.py::test_losing_card_is_halved_and_same_stance_is_neutral、34d12fa:tests/test_card_rules.py::test_financing_cards_use_the_wheel_and_view_exposes_preview｜2026-12-03
+  - [x] 豁免（擋對手某姿態一回合）、陷阱（蓋牌、觸發一次）、全域條件（每場一張）與數量上限符合規則 ｜ 證據: 自動測試｜34d12fa:tests/test_card_specials.py::test_exempt_blocks_that_stance_for_the_round_then_expires、34d12fa:tests/test_card_specials.py::test_trap_is_face_down_triggers_once_halves_and_inverts_and_costs_rival_ap、34d12fa:tests/test_card_specials.py::test_special_limits_enforced_by_shared_checks、34d12fa:tests/test_card_specials.py::test_global_condition_scales_stance_and_criterion｜2026-12-03
+  - [x] 對手依難度使用豁免（普通以上）與隱藏陷阱、預告（困難）；預告等於對手實際開局 ｜ 證據: 自動測試｜34d12fa:tests/test_rival_specials.py::test_normal_rival_exempts_the_stance_you_used_most_for_next_round_only、34d12fa:tests/test_rival_specials.py::test_hard_rival_sets_a_hidden_trap_and_telegraphs、34d12fa:tests/test_rival_specials.py::test_telegraph_matches_what_the_rival_actually_leads_with、34d12fa:tests/test_rival_specials.py::test_easy_rival_uses_no_specials｜2026-12-03
+  - [x] 關閉 card_rules 時結果與亂數逐位元不變（特殊牌不進牌庫、不抽全域條件、不新增狀態）；存檔含蓋牌與全域條件並可重現 ｜ 證據: 自動測試｜34d12fa:tests/test_card_rules.py::test_disabled_negotiation_results_identical_to_before_rules、34d12fa:tests/test_card_specials.py::test_specials_and_globals_exist_only_when_enabled_and_rng_untouched_when_off、34d12fa:tests/test_rival_specials.py::test_disabled_or_off_state_never_touches_member_fields、34d12fa:tests/test_card_specials.py::test_save_roundtrip_keeps_trap_shield_and_global｜2026-12-03
+  - [ ] 出牌時限（預設 30 秒，可選 60 秒或不限時）逾時強制委任、最後 10 秒警示、分頁背景暫停，以及加時鬧鐘（每場 1 個、每回合最多用 1 次）在兩種介面（工作站、單頁全覽）與桌機、手機寬度都能操作 ｜ 證據: 無（純介面；2026-11-25 Claude 以暫時的 Playwright 腳本在最新 main 驗過但腳本未提交，尚無可重複執行的測試；設定範圍有 tests/test_card_specials.py::test_overtime_lint_range）
 - 驗證方式: 自動測試、固定種子談判模擬
 - 驗證者: 無
 - 驗證日期: 無
 - Issue: 無
-- PR: #17, #25, #64, #65, #67
-- 階段編號: T4 P1、T4 P2、T21 C1、C2、C3
+- PR: #17, #25, #64, #65, #66, #67, #68
+- 階段編號: T4 P1、T4 P2、T21 C1、C2、C2b、C3、C4
 - 評估報告: 無
 - 原因: 已實作；已勾選項目的證據測試在 d5424eb 存在且通過（2026-11-19 Claude 執行 pytest 324 passed、lint 0 錯誤）；待非 Claude 驗證者驗收；預設關閉的 T21 卡牌規則啟用策略待確認
-- 變更紀錄: 2026-11-19 Claude 審查 ChatGPT 盤點草稿（PR #80）後登記；證據改為 d5424eb 的具體測試
+- 變更紀錄: 2026-11-19 Claude 審查 ChatGPT 盤點草稿（PR #80）後登記；證據改為 d5424eb 的具體測試；2026-12-03 Claude 補登 T21（相剋、特殊牌、對手特殊牌、倒數與加時）的驗收條件與證據，PR 清單補 #66、#68；倒數與加時的介面條件尚無可重複的自動化證據，維持未勾選
 
 ### R-010｜遊戲存檔與讀檔
 - 狀態: review
@@ -514,6 +522,7 @@
   - [ ] 支持度條左側數字依 V3.1 公式（S 乘 10 四捨五入後除以 10），右側＝100 減左側，右側標「流向競爭者」 ｜ 證據: 無
   - [ ] 會議進行中只擋「下一季」，與現行引擎行為一致 ｜ 證據: 無
   - [ ] 遊戲規則不變：T20 200 局成對比較與 main 逐位元相同 ｜ 證據: 無
+  - [ ] 重做後的畫面保留 T21 已有功能：姿態徽章與相剋提示、全域條件／豁免／陷阱／對手陷阱與預告狀態列、出牌倒數與逾時強制委任、加時鬧鐘與其鬧鐘動畫（減少動態效果時關閉），並在工作站與單頁兩種介面都可操作 ｜ 證據: 無
 - 驗證方式: 擁有者美術審查、瀏覽器自動化測試、成對比較
 - 驗證者: 無
 - 驗證日期: 無
@@ -522,7 +531,7 @@
 - 階段編號: T4 P2（UI V3）
 - 評估報告: 無（工單與審查見 PR #83 的 docs/handoff/WORKORDER_UI_V3_NEGOTIATION.md）
 - 原因: Gate A 美術由 ChatGPT 修改中（PR #84）
-- 變更紀錄: 2026-11-19 Claude 登記
+- 變更紀錄: 2026-11-19 Claude 登記；2026-12-03 Claude 補驗收條件：舊畫面已有 T21 的計時、加時、姿態與特殊牌，V3 重做不得遺失
 
 ### R-028｜雙操作介面：單頁全覽／工作站分頁（擁有者指定必做）
 - 狀態: review
