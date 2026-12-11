@@ -1,0 +1,2670 @@
+{
+  "artifact_id": 15296728762,
+  "artifact_sha256": "f7bab7c20dca0f013c30f9da100d7e1105256f48183d5fe2842edb08353e8b9d",
+  "by_company": {
+    "chartered": {
+      "core": {
+        "max": 71,
+        "mean": 28.4,
+        "median": 18.0,
+        "min": 2,
+        "per_year": 1.5177020708082833,
+        "reached": {
+          "10": 30,
+          "25": 30,
+          "5": 30
+        },
+        "total": 1704
+      },
+      "outcomes": {
+        "bankruptcy": 45,
+        "delisting": 1,
+        "term": 14
+      },
+      "plus": {
+        "max": 107,
+        "mean": 44.85,
+        "median": 32.0,
+        "min": 3,
+        "per_year": 2.396793587174349,
+        "reached": {
+          "10": 30,
+          "25": 30,
+          "5": 39
+        },
+        "total": 2691
+      },
+      "quarters": 4491,
+      "runs": 60
+    },
+    "globalfoundries": {
+      "core": {
+        "max": 45,
+        "mean": 19.366666666666667,
+        "median": 11.5,
+        "min": 0,
+        "per_year": 1.7592732778198334,
+        "reached": {
+          "10": 30,
+          "25": 27,
+          "5": 40
+        },
+        "total": 1162
+      },
+      "outcomes": {
+        "bankruptcy": 32,
+        "delisting": 1,
+        "term": 27
+      },
+      "plus": {
+        "max": 63,
+        "mean": 27.216666666666665,
+        "median": 12.5,
+        "min": 0,
+        "per_year": 2.4723694171082515,
+        "reached": {
+          "10": 30,
+          "25": 28,
+          "5": 40
+        },
+        "total": 1633
+      },
+      "quarters": 2642,
+      "runs": 60
+    },
+    "intel_foundry": {
+      "core": {
+        "max": 28,
+        "mean": 14.366666666666667,
+        "median": 15.5,
+        "min": 0,
+        "per_year": 2.445390070921986,
+        "reached": {
+          "10": 31,
+          "25": 17,
+          "5": 39
+        },
+        "total": 862
+      },
+      "outcomes": {
+        "bankruptcy": 30,
+        "term": 30
+      },
+      "plus": {
+        "max": 36,
+        "mean": 17.2,
+        "median": 18.0,
+        "min": 0,
+        "per_year": 2.927659574468085,
+        "reached": {
+          "10": 31,
+          "25": 30,
+          "5": 39
+        },
+        "total": 1032
+      },
+      "quarters": 1410,
+      "runs": 60
+    },
+    "samsung": {
+      "core": {
+        "max": 50,
+        "mean": 23.6,
+        "median": 17.5,
+        "min": 2,
+        "per_year": 1.7895734597156399,
+        "reached": {
+          "10": 30,
+          "25": 30,
+          "5": 52
+        },
+        "total": 1416
+      },
+      "outcomes": {
+        "bankruptcy": 35,
+        "term": 25
+      },
+      "plus": {
+        "max": 74,
+        "mean": 34.31666666666667,
+        "median": 25.5,
+        "min": 2,
+        "per_year": 2.602211690363349,
+        "reached": {
+          "10": 30,
+          "25": 30,
+          "5": 52
+        },
+        "total": 2059
+      },
+      "quarters": 3165,
+      "runs": 60
+    },
+    "smic": {
+      "core": {
+        "max": 47,
+        "mean": 23.233333333333334,
+        "median": 16.0,
+        "min": 2,
+        "per_year": 1.5280898876404494,
+        "reached": {
+          "10": 30,
+          "25": 29,
+          "5": 41
+        },
+        "total": 1394
+      },
+      "outcomes": {
+        "bankruptcy": 38,
+        "term": 22
+      },
+      "plus": {
+        "max": 79,
+        "mean": 35.583333333333336,
+        "median": 24.0,
+        "min": 2,
+        "per_year": 2.340367223896958,
+        "reached": {
+          "10": 30,
+          "25": 30,
+          "5": 42
+        },
+        "total": 2135
+      },
+      "quarters": 3649,
+      "runs": 60
+    },
+    "startup": {
+      "core": {
+        "max": 71,
+        "mean": 27.883333333333333,
+        "median": 14.5,
+        "min": 2,
+        "per_year": 1.5226393629124004,
+        "reached": {
+          "10": 30,
+          "25": 30,
+          "5": 30
+        },
+        "total": 1673
+      },
+      "outcomes": {
+        "bankruptcy": 45,
+        "delisting": 1,
+        "term": 14
+      },
+      "plus": {
+        "max": 105,
+        "mean": 43.666666666666664,
+        "median": 23.0,
+        "min": 3,
+        "per_year": 2.38452787258248,
+        "reached": {
+          "10": 30,
+          "25": 30,
+          "5": 40
+        },
+        "total": 2620
+      },
+      "quarters": 4395,
+      "runs": 60
+    },
+    "tsmc": {
+      "core": {
+        "max": 71,
+        "mean": 30.05,
+        "median": 12.0,
+        "min": 3,
+        "per_year": 1.6008879023307436,
+        "reached": {
+          "10": 30,
+          "25": 27,
+          "5": 30
+        },
+        "total": 1803
+      },
+      "outcomes": {
+        "bankruptcy": 39,
+        "delisting": 1,
+        "term": 20
+      },
+      "plus": {
+        "max": 105,
+        "mean": 44.68333333333333,
+        "median": 20.5,
+        "min": 5,
+        "per_year": 2.3804661487236403,
+        "reached": {
+          "10": 30,
+          "25": 30,
+          "5": 60
+        },
+        "total": 2681
+      },
+      "quarters": 4505,
+      "runs": 60
+    },
+    "umc": {
+      "core": {
+        "max": 67,
+        "mean": 30.566666666666666,
+        "median": 24.0,
+        "min": 2,
+        "per_year": 1.5254730713245996,
+        "reached": {
+          "10": 30,
+          "25": 30,
+          "5": 41
+        },
+        "total": 1834
+      },
+      "outcomes": {
+        "bankruptcy": 43,
+        "term": 17
+      },
+      "plus": {
+        "max": 96,
+        "mean": 46.93333333333333,
+        "median": 38.5,
+        "min": 2,
+        "per_year": 2.342274901226866,
+        "reached": {
+          "10": 30,
+          "25": 30,
+          "5": 44
+        },
+        "total": 2816
+      },
+      "quarters": 4809,
+      "runs": 60
+    }
+  },
+  "by_difficulty": {
+    "easy": {
+      "core": {
+        "max": 71,
+        "mean": 28.8375,
+        "median": 14.5,
+        "min": 0,
+        "per_year": 1.671890569797989,
+        "reached": {
+          "10": 80,
+          "25": 75,
+          "5": 108
+        },
+        "total": 4614
+      },
+      "outcomes": {
+        "bankruptcy": 80,
+        "term": 80
+      },
+      "plus": {
+        "max": 103,
+        "mean": 39.46875,
+        "median": 17.5,
+        "min": 0,
+        "per_year": 2.2882507473503035,
+        "reached": {
+          "10": 80,
+          "25": 80,
+          "5": 130
+        },
+        "total": 6315
+      },
+      "quarters": 11039,
+      "runs": 160
+    },
+    "hard": {
+      "core": {
+        "max": 56,
+        "mean": 19.73125,
+        "median": 10.5,
+        "min": 0,
+        "per_year": 1.6133895489970616,
+        "reached": {
+          "10": 80,
+          "25": 69,
+          "5": 98
+        },
+        "total": 3157
+      },
+      "outcomes": {
+        "bankruptcy": 130,
+        "delisting": 4,
+        "term": 26
+      },
+      "plus": {
+        "max": 96,
+        "mean": 31.75,
+        "median": 12.0,
+        "min": 0,
+        "per_year": 2.5961415612622973,
+        "reached": {
+          "10": 80,
+          "25": 78,
+          "5": 114
+        },
+        "total": 5080
+      },
+      "quarters": 7827,
+      "runs": 160
+    },
+    "normal": {
+      "core": {
+        "max": 71,
+        "mean": 25.48125,
+        "median": 17.0,
+        "min": 0,
+        "per_year": 1.5988235294117648,
+        "reached": {
+          "10": 81,
+          "25": 76,
+          "5": 97
+        },
+        "total": 4077
+      },
+      "outcomes": {
+        "bankruptcy": 97,
+        "term": 63
+      },
+      "plus": {
+        "max": 107,
+        "mean": 39.2,
+        "median": 19.5,
+        "min": 0,
+        "per_year": 2.459607843137255,
+        "reached": {
+          "10": 81,
+          "25": 80,
+          "5": 112
+        },
+        "total": 6272
+      },
+      "quarters": 10200,
+      "runs": 160
+    }
+  },
+  "by_policy": {
+    "competent": {
+      "core": {
+        "max": 71,
+        "mean": 45.63333333333333,
+        "median": 44.0,
+        "min": 15,
+        "per_year": 1.5933658252709682,
+        "reached": {
+          "10": 240,
+          "25": 220,
+          "5": 240
+        },
+        "total": 10952
+      },
+      "outcomes": {
+        "bankruptcy": 67,
+        "delisting": 4,
+        "term": 169
+      },
+      "plus": {
+        "max": 107,
+        "mean": 69.10833333333333,
+        "median": 69.0,
+        "min": 17,
+        "per_year": 2.413035571397396,
+        "reached": {
+          "10": 240,
+          "25": 238,
+          "5": 240
+        },
+        "total": 16586
+      },
+      "quarters": 27494,
+      "runs": 240
+    },
+    "spam": {
+      "core": {
+        "max": 10,
+        "mean": 3.7333333333333334,
+        "median": 4.0,
+        "min": 0,
+        "per_year": 2.2798982188295165,
+        "reached": {
+          "10": 1,
+          "25": 0,
+          "5": 63
+        },
+        "total": 896
+      },
+      "outcomes": {
+        "bankruptcy": 240
+      },
+      "plus": {
+        "max": 10,
+        "mean": 4.504166666666666,
+        "median": 4.0,
+        "min": 0,
+        "per_year": 2.7506361323155217,
+        "reached": {
+          "10": 1,
+          "25": 0,
+          "5": 116
+        },
+        "total": 1081
+      },
+      "quarters": 1572,
+      "runs": 240
+    }
+  },
+  "competent_plus_under25": [
+    {
+      "company": "globalfoundries",
+      "difficulty": "hard",
+      "outcome": "bankruptcy",
+      "quarters": 21,
+      "seed": 8,
+      "tickets": {
+        "core": 15,
+        "plus": 17
+      }
+    },
+    {
+      "company": "globalfoundries",
+      "difficulty": "hard",
+      "outcome": "bankruptcy",
+      "quarters": 21,
+      "seed": 9,
+      "tickets": {
+        "core": 15,
+        "plus": 19
+      }
+    }
+  ],
+  "overall": {
+    "core": {
+      "max": 71,
+      "mean": 24.683333333333334,
+      "median": 12.5,
+      "min": 0,
+      "per_year": 1.6304961122961537,
+      "reached": {
+        "10": 241,
+        "25": 220,
+        "5": 303
+      },
+      "total": 11848
+    },
+    "outcomes": {
+      "bankruptcy": 307,
+      "delisting": 4,
+      "term": 169
+    },
+    "plus": {
+      "max": 107,
+      "mean": 36.80625,
+      "median": 13.5,
+      "min": 0,
+      "per_year": 2.431294295740728,
+      "reached": {
+        "10": 241,
+        "25": 238,
+        "5": 356
+      },
+      "total": 17667
+    },
+    "quarters": 29066,
+    "runs": 480
+  },
+  "resume": [
+    {
+      "company": "tsmc",
+      "draws": 13,
+      "equal_engine": true,
+      "equal_ledger": true,
+      "grants": 13,
+      "quarters": 16,
+      "tickets": 0
+    },
+    {
+      "company": "umc",
+      "draws": 14,
+      "equal_engine": true,
+      "equal_ledger": true,
+      "grants": 16,
+      "quarters": 16,
+      "tickets": 2
+    },
+    {
+      "company": "chartered",
+      "draws": 14,
+      "equal_engine": true,
+      "equal_ledger": true,
+      "grants": 14,
+      "quarters": 16,
+      "tickets": 0
+    },
+    {
+      "company": "samsung",
+      "draws": 13,
+      "equal_engine": true,
+      "equal_ledger": true,
+      "grants": 21,
+      "quarters": 16,
+      "tickets": 8
+    },
+    {
+      "company": "globalfoundries",
+      "draws": 13,
+      "equal_engine": true,
+      "equal_ledger": true,
+      "grants": 20,
+      "quarters": 16,
+      "tickets": 7
+    },
+    {
+      "company": "smic",
+      "draws": 13,
+      "equal_engine": true,
+      "equal_ledger": true,
+      "grants": 15,
+      "quarters": 16,
+      "tickets": 2
+    },
+    {
+      "company": "intel_foundry",
+      "draws": 13,
+      "equal_engine": true,
+      "equal_ledger": true,
+      "grants": 19,
+      "quarters": 16,
+      "tickets": 6
+    },
+    {
+      "company": "startup",
+      "draws": 14,
+      "equal_engine": true,
+      "equal_ledger": true,
+      "grants": 14,
+      "quarters": 16,
+      "tickets": 0
+    }
+  ],
+  "run_id": 46228948564,
+  "source_blobs": {
+    "chipwar/data/companies.json": "d00702845f32e88a845d7cff7146e0df6e01e55a",
+    "chipwar/data/config.json": "10aab789ace59c8fe2882ecfe2385793ece34bcb",
+    "chipwar/data/events.json": "1b7ac230c089281184316c28d2e26a7f183e6557",
+    "chipwar/data/tech_nodes.json": "fa41da16fe7c6fcb6a0a4201bd7e0d3299521466",
+    "chipwar/data/tech_tree.json": "71a373411433d1a4016d408033d422c3e093e91c",
+    "chipwar/engine.py": "c81f21ad85db90b57e8dfc07f03ad8715c88e69c",
+    "chipwar/events.py": "b759a6021e4d646d1bb4486ac9cf94321ee7aadc",
+    "chipwar/models.py": "df9e6305438b6644db71fe02cdce32fc9c2d41f5",
+    "chipwar/save.py": "c9393c3b46d5688b5ee4041d8409146e4046e654",
+    "tools/simulate.py": "b676ce940dd77b85d31612af53674bdfac7e1717"
+  },
+  "status_counts": {
+    "match": 480
+  },
+  "strata": [
+    {
+      "company": "tsmc",
+      "core": {
+        "max": 71,
+        "mean": 69.4,
+        "median": 69.0,
+        "min": 68,
+        "per_year": 1.5772727272727274,
+        "quarters": 1760,
+        "reached": {
+          "10": 10,
+          "25": 10,
+          "5": 10
+        },
+        "total": 694
+      },
+      "difficulty": "easy",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "term": 10
+      },
+      "plus": {
+        "max": 100,
+        "mean": 96.7,
+        "median": 96.5,
+        "min": 94,
+        "per_year": 2.1977272727272728,
+        "quarters": 1760,
+        "reached": {
+          "10": 10,
+          "25": 10,
+          "5": 10
+        },
+        "total": 967
+      },
+      "policy": "competent"
+    },
+    {
+      "company": "tsmc",
+      "core": {
+        "max": 71,
+        "mean": 69.7,
+        "median": 69.5,
+        "min": 68,
+        "per_year": 1.584090909090909,
+        "quarters": 1760,
+        "reached": {
+          "10": 10,
+          "25": 10,
+          "5": 10
+        },
+        "total": 697
+      },
+      "difficulty": "normal",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "term": 10
+      },
+      "plus": {
+        "max": 105,
+        "mean": 101.2,
+        "median": 101.0,
+        "min": 96,
+        "per_year": 2.3,
+        "quarters": 1760,
+        "reached": {
+          "10": 10,
+          "25": 10,
+          "5": 10
+        },
+        "total": 1012
+      },
+      "policy": "competent"
+    },
+    {
+      "company": "tsmc",
+      "core": {
+        "max": 43,
+        "mean": 30.4,
+        "median": 28.5,
+        "min": 20,
+        "per_year": 1.558974358974359,
+        "quarters": 780,
+        "reached": {
+          "10": 10,
+          "25": 7,
+          "5": 10
+        },
+        "total": 304
+      },
+      "difficulty": "hard",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "bankruptcy": 9,
+        "delisting": 1
+      },
+      "plus": {
+        "max": 79,
+        "mean": 53.4,
+        "median": 49.0,
+        "min": 35,
+        "per_year": 2.7384615384615385,
+        "quarters": 780,
+        "reached": {
+          "10": 10,
+          "25": 10,
+          "5": 10
+        },
+        "total": 534
+      },
+      "policy": "competent"
+    },
+    {
+      "company": "tsmc",
+      "core": {
+        "max": 4,
+        "mean": 3.7,
+        "median": 4.0,
+        "min": 3,
+        "per_year": 2.1142857142857143,
+        "quarters": 70,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 0
+        },
+        "total": 37
+      },
+      "difficulty": "easy",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "bankruptcy": 10
+      },
+      "plus": {
+        "max": 6,
+        "mean": 5.7,
+        "median": 6.0,
+        "min": 5,
+        "per_year": 3.257142857142857,
+        "quarters": 70,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 10
+        },
+        "total": 57
+      },
+      "policy": "spam"
+    },
+    {
+      "company": "tsmc",
+      "core": {
+        "max": 4,
+        "mean": 3.7,
+        "median": 4.0,
+        "min": 3,
+        "per_year": 2.1142857142857143,
+        "quarters": 70,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 0
+        },
+        "total": 37
+      },
+      "difficulty": "normal",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "bankruptcy": 10
+      },
+      "plus": {
+        "max": 6,
+        "mean": 5.7,
+        "median": 6.0,
+        "min": 5,
+        "per_year": 3.257142857142857,
+        "quarters": 70,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 10
+        },
+        "total": 57
+      },
+      "policy": "spam"
+    },
+    {
+      "company": "tsmc",
+      "core": {
+        "max": 4,
+        "mean": 3.4,
+        "median": 3.0,
+        "min": 3,
+        "per_year": 2.0923076923076924,
+        "quarters": 65,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 0
+        },
+        "total": 34
+      },
+      "difficulty": "hard",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "bankruptcy": 10
+      },
+      "plus": {
+        "max": 6,
+        "mean": 5.4,
+        "median": 5.0,
+        "min": 5,
+        "per_year": 3.3230769230769233,
+        "quarters": 65,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 10
+        },
+        "total": 54
+      },
+      "policy": "spam"
+    },
+    {
+      "company": "umc",
+      "core": {
+        "max": 67,
+        "mean": 65.4,
+        "median": 65.5,
+        "min": 64,
+        "per_year": 1.5951219512195123,
+        "quarters": 1640,
+        "reached": {
+          "10": 10,
+          "25": 10,
+          "5": 10
+        },
+        "total": 654
+      },
+      "difficulty": "easy",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "term": 10
+      },
+      "plus": {
+        "max": 94,
+        "mean": 91.7,
+        "median": 92.0,
+        "min": 90,
+        "per_year": 2.2365853658536587,
+        "quarters": 1640,
+        "reached": {
+          "10": 10,
+          "25": 10,
+          "5": 10
+        },
+        "total": 917
+      },
+      "policy": "competent"
+    },
+    {
+      "company": "umc",
+      "core": {
+        "max": 65,
+        "mean": 56.6,
+        "median": 55.0,
+        "min": 52,
+        "per_year": 1.40272614622057,
+        "quarters": 1614,
+        "reached": {
+          "10": 10,
+          "25": 10,
+          "5": 10
+        },
+        "total": 566
+      },
+      "difficulty": "normal",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "bankruptcy": 3,
+        "term": 7
+      },
+      "plus": {
+        "max": 96,
+        "mean": 92.9,
+        "median": 93.5,
+        "min": 89,
+        "per_year": 2.302354399008674,
+        "quarters": 1614,
+        "reached": {
+          "10": 10,
+          "25": 10,
+          "5": 10
+        },
+        "total": 929
+      },
+      "policy": "competent"
+    },
+    {
+      "company": "umc",
+      "core": {
+        "max": 56,
+        "mean": 49.6,
+        "median": 49.0,
+        "min": 42,
+        "per_year": 1.427338129496403,
+        "quarters": 1390,
+        "reached": {
+          "10": 10,
+          "25": 10,
+          "5": 10
+        },
+        "total": 496
+      },
+      "difficulty": "hard",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "bankruptcy": 10
+      },
+      "plus": {
+        "max": 96,
+        "mean": 83.8,
+        "median": 82.5,
+        "min": 70,
+        "per_year": 2.4115107913669065,
+        "quarters": 1390,
+        "reached": {
+          "10": 10,
+          "25": 10,
+          "5": 10
+        },
+        "total": 838
+      },
+      "policy": "competent"
+    },
+    {
+      "company": "umc",
+      "core": {
+        "max": 6,
+        "mean": 3.7,
+        "median": 3.0,
+        "min": 2,
+        "per_year": 2.8461538461538463,
+        "quarters": 52,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 3
+        },
+        "total": 37
+      },
+      "difficulty": "easy",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "bankruptcy": 10
+      },
+      "plus": {
+        "max": 7,
+        "mean": 3.8,
+        "median": 3.0,
+        "min": 2,
+        "per_year": 2.923076923076923,
+        "quarters": 52,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 3
+        },
+        "total": 38
+      },
+      "policy": "spam"
+    },
+    {
+      "company": "umc",
+      "core": {
+        "max": 5,
+        "mean": 3.8,
+        "median": 4.0,
+        "min": 2,
+        "per_year": 2.7636363636363637,
+        "quarters": 55,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 3
+        },
+        "total": 38
+      },
+      "difficulty": "normal",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "bankruptcy": 10
+      },
+      "plus": {
+        "max": 6,
+        "mean": 4.3,
+        "median": 4.0,
+        "min": 2,
+        "per_year": 3.1272727272727274,
+        "quarters": 55,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 4
+        },
+        "total": 43
+      },
+      "policy": "spam"
+    },
+    {
+      "company": "umc",
+      "core": {
+        "max": 6,
+        "mean": 4.3,
+        "median": 4.5,
+        "min": 3,
+        "per_year": 2.9655172413793105,
+        "quarters": 58,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 5
+        },
+        "total": 43
+      },
+      "difficulty": "hard",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "bankruptcy": 10
+      },
+      "plus": {
+        "max": 7,
+        "mean": 5.1,
+        "median": 5.5,
+        "min": 3,
+        "per_year": 3.5172413793103448,
+        "quarters": 58,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 7
+        },
+        "total": 51
+      },
+      "policy": "spam"
+    },
+    {
+      "company": "chartered",
+      "core": {
+        "max": 70,
+        "mean": 68.4,
+        "median": 68.5,
+        "min": 66,
+        "per_year": 1.5545454545454545,
+        "quarters": 1760,
+        "reached": {
+          "10": 10,
+          "25": 10,
+          "5": 10
+        },
+        "total": 684
+      },
+      "difficulty": "easy",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "term": 10
+      },
+      "plus": {
+        "max": 100,
+        "mean": 97.4,
+        "median": 97.5,
+        "min": 94,
+        "per_year": 2.213636363636364,
+        "quarters": 1760,
+        "reached": {
+          "10": 10,
+          "25": 10,
+          "5": 10
+        },
+        "total": 974
+      },
+      "policy": "competent"
+    },
+    {
+      "company": "chartered",
+      "core": {
+        "max": 71,
+        "mean": 53.6,
+        "median": 52.5,
+        "min": 36,
+        "per_year": 1.5205673758865248,
+        "quarters": 1410,
+        "reached": {
+          "10": 10,
+          "25": 10,
+          "5": 10
+        },
+        "total": 536
+      },
+      "difficulty": "normal",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "bankruptcy": 6,
+        "term": 4
+      },
+      "plus": {
+        "max": 107,
+        "mean": 87.4,
+        "median": 88.5,
+        "min": 66,
+        "per_year": 2.479432624113475,
+        "quarters": 1410,
+        "reached": {
+          "10": 10,
+          "25": 10,
+          "5": 10
+        },
+        "total": 874
+      },
+      "policy": "competent"
+    },
+    {
+      "company": "chartered",
+      "core": {
+        "max": 48,
+        "mean": 41.3,
+        "median": 41.5,
+        "min": 33,
+        "per_year": 1.4478527607361964,
+        "quarters": 1141,
+        "reached": {
+          "10": 10,
+          "25": 10,
+          "5": 10
+        },
+        "total": 413
+      },
+      "difficulty": "hard",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "bankruptcy": 9,
+        "delisting": 1
+      },
+      "plus": {
+        "max": 80,
+        "mean": 72.2,
+        "median": 73.5,
+        "min": 59,
+        "per_year": 2.5311130587204205,
+        "quarters": 1141,
+        "reached": {
+          "10": 10,
+          "25": 10,
+          "5": 10
+        },
+        "total": 722
+      },
+      "policy": "competent"
+    },
+    {
+      "company": "chartered",
+      "core": {
+        "max": 3,
+        "mean": 2.6,
+        "median": 3.0,
+        "min": 2,
+        "per_year": 1.4857142857142858,
+        "quarters": 70,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 0
+        },
+        "total": 26
+      },
+      "difficulty": "easy",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "bankruptcy": 10
+      },
+      "plus": {
+        "max": 5,
+        "mean": 4.6,
+        "median": 5.0,
+        "min": 4,
+        "per_year": 2.6285714285714286,
+        "quarters": 70,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 6
+        },
+        "total": 46
+      },
+      "policy": "spam"
+    },
+    {
+      "company": "chartered",
+      "core": {
+        "max": 3,
+        "mean": 2.3,
+        "median": 2.0,
+        "min": 2,
+        "per_year": 1.5333333333333334,
+        "quarters": 60,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 0
+        },
+        "total": 23
+      },
+      "difficulty": "normal",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "bankruptcy": 10
+      },
+      "plus": {
+        "max": 5,
+        "mean": 4.3,
+        "median": 4.0,
+        "min": 4,
+        "per_year": 2.8666666666666667,
+        "quarters": 60,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 3
+        },
+        "total": 43
+      },
+      "policy": "spam"
+    },
+    {
+      "company": "chartered",
+      "core": {
+        "max": 3,
+        "mean": 2.2,
+        "median": 2.0,
+        "min": 2,
+        "per_year": 1.76,
+        "quarters": 50,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 0
+        },
+        "total": 22
+      },
+      "difficulty": "hard",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "bankruptcy": 10
+      },
+      "plus": {
+        "max": 4,
+        "mean": 3.2,
+        "median": 3.0,
+        "min": 3,
+        "per_year": 2.56,
+        "quarters": 50,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 0
+        },
+        "total": 32
+      },
+      "policy": "spam"
+    },
+    {
+      "company": "samsung",
+      "core": {
+        "max": 50,
+        "mean": 47,
+        "median": 47.0,
+        "min": 45,
+        "per_year": 1.8076923076923077,
+        "quarters": 1040,
+        "reached": {
+          "10": 10,
+          "25": 10,
+          "5": 10
+        },
+        "total": 470
+      },
+      "difficulty": "easy",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "term": 10
+      },
+      "plus": {
+        "max": 67,
+        "mean": 63.4,
+        "median": 63.0,
+        "min": 60,
+        "per_year": 2.4384615384615387,
+        "quarters": 1040,
+        "reached": {
+          "10": 10,
+          "25": 10,
+          "5": 10
+        },
+        "total": 634
+      },
+      "policy": "competent"
+    },
+    {
+      "company": "samsung",
+      "core": {
+        "max": 46,
+        "mean": 41.8,
+        "median": 44.0,
+        "min": 27,
+        "per_year": 1.6837865055387713,
+        "quarters": 993,
+        "reached": {
+          "10": 10,
+          "25": 10,
+          "5": 10
+        },
+        "total": 418
+      },
+      "difficulty": "normal",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "bankruptcy": 1,
+        "term": 9
+      },
+      "plus": {
+        "max": 74,
+        "mean": 65.8,
+        "median": 68.0,
+        "min": 43,
+        "per_year": 2.6505538771399797,
+        "quarters": 993,
+        "reached": {
+          "10": 10,
+          "25": 10,
+          "5": 10
+        },
+        "total": 658
+      },
+      "policy": "competent"
+    },
+    {
+      "company": "samsung",
+      "core": {
+        "max": 44,
+        "mean": 36.6,
+        "median": 39.0,
+        "min": 27,
+        "per_year": 1.6141124586549063,
+        "quarters": 907,
+        "reached": {
+          "10": 10,
+          "25": 10,
+          "5": 10
+        },
+        "total": 366
+      },
+      "difficulty": "hard",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "bankruptcy": 4,
+        "term": 6
+      },
+      "plus": {
+        "max": 70,
+        "mean": 59.7,
+        "median": 65.0,
+        "min": 42,
+        "per_year": 2.6328555678059535,
+        "quarters": 907,
+        "reached": {
+          "10": 10,
+          "25": 10,
+          "5": 10
+        },
+        "total": 597
+      },
+      "policy": "competent"
+    },
+    {
+      "company": "samsung",
+      "core": {
+        "max": 8,
+        "mean": 5.7,
+        "median": 6.0,
+        "min": 4,
+        "per_year": 3.0,
+        "quarters": 76,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 8
+        },
+        "total": 57
+      },
+      "difficulty": "easy",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "bankruptcy": 10
+      },
+      "plus": {
+        "max": 8,
+        "mean": 5.7,
+        "median": 6.0,
+        "min": 4,
+        "per_year": 3.0,
+        "quarters": 76,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 8
+        },
+        "total": 57
+      },
+      "policy": "spam"
+    },
+    {
+      "company": "samsung",
+      "core": {
+        "max": 8,
+        "mean": 5.7,
+        "median": 6.0,
+        "min": 2,
+        "per_year": 3.0,
+        "quarters": 76,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 8
+        },
+        "total": 57
+      },
+      "difficulty": "normal",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "bankruptcy": 10
+      },
+      "plus": {
+        "max": 9,
+        "mean": 6.2,
+        "median": 6.0,
+        "min": 2,
+        "per_year": 3.263157894736842,
+        "quarters": 76,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 8
+        },
+        "total": 62
+      },
+      "policy": "spam"
+    },
+    {
+      "company": "samsung",
+      "core": {
+        "max": 6,
+        "mean": 4.8,
+        "median": 5.0,
+        "min": 3,
+        "per_year": 2.6301369863013697,
+        "quarters": 73,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 6
+        },
+        "total": 48
+      },
+      "difficulty": "hard",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "bankruptcy": 10
+      },
+      "plus": {
+        "max": 7,
+        "mean": 5.1,
+        "median": 5.0,
+        "min": 4,
+        "per_year": 2.7945205479452055,
+        "quarters": 73,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 6
+        },
+        "total": 51
+      },
+      "policy": "spam"
+    },
+    {
+      "company": "globalfoundries",
+      "core": {
+        "max": 45,
+        "mean": 39.1,
+        "median": 39.0,
+        "min": 33,
+        "per_year": 1.7772727272727273,
+        "quarters": 880,
+        "reached": {
+          "10": 10,
+          "25": 10,
+          "5": 10
+        },
+        "total": 391
+      },
+      "difficulty": "easy",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "term": 10
+      },
+      "plus": {
+        "max": 55,
+        "mean": 51.1,
+        "median": 51.5,
+        "min": 45,
+        "per_year": 2.3227272727272728,
+        "quarters": 880,
+        "reached": {
+          "10": 10,
+          "25": 10,
+          "5": 10
+        },
+        "total": 511
+      },
+      "policy": "competent"
+    },
+    {
+      "company": "globalfoundries",
+      "core": {
+        "max": 42,
+        "mean": 35.8,
+        "median": 35.0,
+        "min": 34,
+        "per_year": 1.6272727272727272,
+        "quarters": 880,
+        "reached": {
+          "10": 10,
+          "25": 10,
+          "5": 10
+        },
+        "total": 358
+      },
+      "difficulty": "normal",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "term": 10
+      },
+      "plus": {
+        "max": 63,
+        "mean": 54.8,
+        "median": 54.5,
+        "min": 49,
+        "per_year": 2.4909090909090907,
+        "quarters": 880,
+        "reached": {
+          "10": 10,
+          "25": 10,
+          "5": 10
+        },
+        "total": 548
+      },
+      "policy": "competent"
+    },
+    {
+      "company": "globalfoundries",
+      "core": {
+        "max": 36,
+        "mean": 29.3,
+        "median": 34.0,
+        "min": 15,
+        "per_year": 1.6887608069164266,
+        "quarters": 694,
+        "reached": {
+          "10": 10,
+          "25": 7,
+          "5": 10
+        },
+        "total": 293
+      },
+      "difficulty": "hard",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "bankruptcy": 2,
+        "delisting": 1,
+        "term": 7
+      },
+      "plus": {
+        "max": 58,
+        "mean": 45.4,
+        "median": 55.0,
+        "min": 17,
+        "per_year": 2.61671469740634,
+        "quarters": 694,
+        "reached": {
+          "10": 10,
+          "25": 8,
+          "5": 10
+        },
+        "total": 454
+      },
+      "policy": "competent"
+    },
+    {
+      "company": "globalfoundries",
+      "core": {
+        "max": 7,
+        "mean": 5.2,
+        "median": 5.5,
+        "min": 4,
+        "per_year": 2.9714285714285715,
+        "quarters": 70,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 6
+        },
+        "total": 52
+      },
+      "difficulty": "easy",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "bankruptcy": 10
+      },
+      "plus": {
+        "max": 7,
+        "mean": 5.2,
+        "median": 5.5,
+        "min": 4,
+        "per_year": 2.9714285714285715,
+        "quarters": 70,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 6
+        },
+        "total": 52
+      },
+      "policy": "spam"
+    },
+    {
+      "company": "globalfoundries",
+      "core": {
+        "max": 8,
+        "mean": 3.7,
+        "median": 3.5,
+        "min": 1,
+        "per_year": 2.4262295081967213,
+        "quarters": 61,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 2
+        },
+        "total": 37
+      },
+      "difficulty": "normal",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "bankruptcy": 10
+      },
+      "plus": {
+        "max": 8,
+        "mean": 3.7,
+        "median": 3.5,
+        "min": 1,
+        "per_year": 2.4262295081967213,
+        "quarters": 61,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 2
+        },
+        "total": 37
+      },
+      "policy": "spam"
+    },
+    {
+      "company": "globalfoundries",
+      "core": {
+        "max": 6,
+        "mean": 3.1,
+        "median": 3.5,
+        "min": 0,
+        "per_year": 2.175438596491228,
+        "quarters": 57,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 2
+        },
+        "total": 31
+      },
+      "difficulty": "hard",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "bankruptcy": 10
+      },
+      "plus": {
+        "max": 6,
+        "mean": 3.1,
+        "median": 3.5,
+        "min": 0,
+        "per_year": 2.175438596491228,
+        "quarters": 57,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 2
+        },
+        "total": 31
+      },
+      "policy": "spam"
+    },
+    {
+      "company": "smic",
+      "core": {
+        "max": 47,
+        "mean": 44.9,
+        "median": 45.0,
+        "min": 44,
+        "per_year": 1.4483870967741936,
+        "quarters": 1240,
+        "reached": {
+          "10": 10,
+          "25": 10,
+          "5": 10
+        },
+        "total": 449
+      },
+      "difficulty": "easy",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "term": 10
+      },
+      "plus": {
+        "max": 69,
+        "mean": 65.4,
+        "median": 65.0,
+        "min": 63,
+        "per_year": 2.109677419354839,
+        "quarters": 1240,
+        "reached": {
+          "10": 10,
+          "25": 10,
+          "5": 10
+        },
+        "total": 654
+      },
+      "policy": "competent"
+    },
+    {
+      "company": "smic",
+      "core": {
+        "max": 47,
+        "mean": 44.3,
+        "median": 45.0,
+        "min": 36,
+        "per_year": 1.4524590163934425,
+        "quarters": 1220,
+        "reached": {
+          "10": 10,
+          "25": 10,
+          "5": 10
+        },
+        "total": 443
+      },
+      "difficulty": "normal",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "bankruptcy": 1,
+        "term": 9
+      },
+      "plus": {
+        "max": 79,
+        "mean": 72.9,
+        "median": 73.0,
+        "min": 67,
+        "per_year": 2.3901639344262295,
+        "quarters": 1220,
+        "reached": {
+          "10": 10,
+          "25": 10,
+          "5": 10
+        },
+        "total": 729
+      },
+      "policy": "competent"
+    },
+    {
+      "company": "smic",
+      "core": {
+        "max": 47,
+        "mean": 37.2,
+        "median": 37.0,
+        "min": 24,
+        "per_year": 1.5230296827021494,
+        "quarters": 977,
+        "reached": {
+          "10": 10,
+          "25": 9,
+          "5": 10
+        },
+        "total": 372
+      },
+      "difficulty": "hard",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "bankruptcy": 7,
+        "term": 3
+      },
+      "plus": {
+        "max": 77,
+        "mean": 61.9,
+        "median": 62.0,
+        "min": 39,
+        "per_year": 2.534288638689867,
+        "quarters": 977,
+        "reached": {
+          "10": 10,
+          "25": 10,
+          "5": 10
+        },
+        "total": 619
+      },
+      "policy": "competent"
+    },
+    {
+      "company": "smic",
+      "core": {
+        "max": 8,
+        "mean": 4.9,
+        "median": 5.0,
+        "min": 3,
+        "per_year": 2.5128205128205128,
+        "quarters": 78,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 6
+        },
+        "total": 49
+      },
+      "difficulty": "easy",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "bankruptcy": 10
+      },
+      "plus": {
+        "max": 9,
+        "mean": 5.1,
+        "median": 5.0,
+        "min": 3,
+        "per_year": 2.6153846153846154,
+        "quarters": 78,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 6
+        },
+        "total": 51
+      },
+      "policy": "spam"
+    },
+    {
+      "company": "smic",
+      "core": {
+        "max": 7,
+        "mean": 4.2,
+        "median": 4.0,
+        "min": 2,
+        "per_year": 2.4,
+        "quarters": 70,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 3
+        },
+        "total": 42
+      },
+      "difficulty": "normal",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "bankruptcy": 10
+      },
+      "plus": {
+        "max": 7,
+        "mean": 4.3,
+        "median": 4.0,
+        "min": 2,
+        "per_year": 2.4571428571428573,
+        "quarters": 70,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 4
+        },
+        "total": 43
+      },
+      "policy": "spam"
+    },
+    {
+      "company": "smic",
+      "core": {
+        "max": 6,
+        "mean": 3.9,
+        "median": 4.0,
+        "min": 2,
+        "per_year": 2.4375,
+        "quarters": 64,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 2
+        },
+        "total": 39
+      },
+      "difficulty": "hard",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "bankruptcy": 10
+      },
+      "plus": {
+        "max": 6,
+        "mean": 3.9,
+        "median": 4.0,
+        "min": 2,
+        "per_year": 2.4375,
+        "quarters": 64,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 2
+        },
+        "total": 39
+      },
+      "policy": "spam"
+    },
+    {
+      "company": "intel_foundry",
+      "core": {
+        "max": 27,
+        "mean": 24.6,
+        "median": 24.5,
+        "min": 21,
+        "per_year": 2.46,
+        "quarters": 400,
+        "reached": {
+          "10": 10,
+          "25": 5,
+          "5": 10
+        },
+        "total": 246
+      },
+      "difficulty": "easy",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "term": 10
+      },
+      "plus": {
+        "max": 31,
+        "mean": 28.8,
+        "median": 29.0,
+        "min": 26,
+        "per_year": 2.88,
+        "quarters": 400,
+        "reached": {
+          "10": 10,
+          "25": 10,
+          "5": 10
+        },
+        "total": 288
+      },
+      "policy": "competent"
+    },
+    {
+      "company": "intel_foundry",
+      "core": {
+        "max": 26,
+        "mean": 24.8,
+        "median": 25.0,
+        "min": 24,
+        "per_year": 2.48,
+        "quarters": 400,
+        "reached": {
+          "10": 10,
+          "25": 6,
+          "5": 10
+        },
+        "total": 248
+      },
+      "difficulty": "normal",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "term": 10
+      },
+      "plus": {
+        "max": 33,
+        "mean": 31.3,
+        "median": 31.5,
+        "min": 29,
+        "per_year": 3.13,
+        "quarters": 400,
+        "reached": {
+          "10": 10,
+          "25": 10,
+          "5": 10
+        },
+        "total": 313
+      },
+      "policy": "competent"
+    },
+    {
+      "company": "intel_foundry",
+      "core": {
+        "max": 28,
+        "mean": 25.3,
+        "median": 25.0,
+        "min": 24,
+        "per_year": 2.53,
+        "quarters": 400,
+        "reached": {
+          "10": 10,
+          "25": 6,
+          "5": 10
+        },
+        "total": 253
+      },
+      "difficulty": "hard",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "term": 10
+      },
+      "plus": {
+        "max": 36,
+        "mean": 31.6,
+        "median": 31.0,
+        "min": 29,
+        "per_year": 3.16,
+        "quarters": 400,
+        "reached": {
+          "10": 10,
+          "25": 10,
+          "5": 10
+        },
+        "total": 316
+      },
+      "policy": "competent"
+    },
+    {
+      "company": "intel_foundry",
+      "core": {
+        "max": 8,
+        "mean": 4.9,
+        "median": 5.0,
+        "min": 0,
+        "per_year": 2.6486486486486487,
+        "quarters": 74,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 5
+        },
+        "total": 49
+      },
+      "difficulty": "easy",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "bankruptcy": 10
+      },
+      "plus": {
+        "max": 8,
+        "mean": 4.9,
+        "median": 5.0,
+        "min": 0,
+        "per_year": 2.6486486486486487,
+        "quarters": 74,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 5
+        },
+        "total": 49
+      },
+      "policy": "spam"
+    },
+    {
+      "company": "intel_foundry",
+      "core": {
+        "max": 10,
+        "mean": 3.1,
+        "median": 3.0,
+        "min": 0,
+        "per_year": 1.878787878787879,
+        "quarters": 66,
+        "reached": {
+          "10": 1,
+          "25": 0,
+          "5": 1
+        },
+        "total": 31
+      },
+      "difficulty": "normal",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "bankruptcy": 10
+      },
+      "plus": {
+        "max": 10,
+        "mean": 3.1,
+        "median": 3.0,
+        "min": 0,
+        "per_year": 1.878787878787879,
+        "quarters": 66,
+        "reached": {
+          "10": 1,
+          "25": 0,
+          "5": 1
+        },
+        "total": 31
+      },
+      "policy": "spam"
+    },
+    {
+      "company": "intel_foundry",
+      "core": {
+        "max": 6,
+        "mean": 3.5,
+        "median": 4.0,
+        "min": 0,
+        "per_year": 2.0,
+        "quarters": 70,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 3
+        },
+        "total": 35
+      },
+      "difficulty": "hard",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "bankruptcy": 10
+      },
+      "plus": {
+        "max": 6,
+        "mean": 3.5,
+        "median": 4.0,
+        "min": 0,
+        "per_year": 2.0,
+        "quarters": 70,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 3
+        },
+        "total": 35
+      },
+      "policy": "spam"
+    },
+    {
+      "company": "startup",
+      "core": {
+        "max": 71,
+        "mean": 69.3,
+        "median": 69.5,
+        "min": 68,
+        "per_year": 1.575,
+        "quarters": 1760,
+        "reached": {
+          "10": 10,
+          "25": 10,
+          "5": 10
+        },
+        "total": 693
+      },
+      "difficulty": "easy",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "term": 10
+      },
+      "plus": {
+        "max": 103,
+        "mean": 97.4,
+        "median": 96.5,
+        "min": 95,
+        "per_year": 2.213636363636364,
+        "quarters": 1760,
+        "reached": {
+          "10": 10,
+          "25": 10,
+          "5": 10
+        },
+        "total": 974
+      },
+      "policy": "competent"
+    },
+    {
+      "company": "startup",
+      "core": {
+        "max": 69,
+        "mean": 52.4,
+        "median": 50.5,
+        "min": 30,
+        "per_year": 1.4812720848056538,
+        "quarters": 1415,
+        "reached": {
+          "10": 10,
+          "25": 10,
+          "5": 10
+        },
+        "total": 524
+      },
+      "difficulty": "normal",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "bankruptcy": 6,
+        "term": 4
+      },
+      "plus": {
+        "max": 105,
+        "mean": 86.1,
+        "median": 89.0,
+        "min": 54,
+        "per_year": 2.4339222614840987,
+        "quarters": 1415,
+        "reached": {
+          "10": 10,
+          "25": 10,
+          "5": 10
+        },
+        "total": 861
+      },
+      "policy": "competent"
+    },
+    {
+      "company": "startup",
+      "core": {
+        "max": 46,
+        "mean": 38.4,
+        "median": 38.5,
+        "min": 26,
+        "per_year": 1.4869312681510165,
+        "quarters": 1033,
+        "reached": {
+          "10": 10,
+          "25": 10,
+          "5": 10
+        },
+        "total": 384
+      },
+      "difficulty": "hard",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "bankruptcy": 9,
+        "delisting": 1
+      },
+      "plus": {
+        "max": 84,
+        "mean": 66.3,
+        "median": 67.5,
+        "min": 41,
+        "per_year": 2.567279767666989,
+        "quarters": 1033,
+        "reached": {
+          "10": 10,
+          "25": 10,
+          "5": 10
+        },
+        "total": 663
+      },
+      "policy": "competent"
+    },
+    {
+      "company": "startup",
+      "core": {
+        "max": 3,
+        "mean": 2.6,
+        "median": 3.0,
+        "min": 2,
+        "per_year": 1.5072463768115942,
+        "quarters": 69,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 0
+        },
+        "total": 26
+      },
+      "difficulty": "easy",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "bankruptcy": 10
+      },
+      "plus": {
+        "max": 5,
+        "mean": 4.6,
+        "median": 5.0,
+        "min": 4,
+        "per_year": 2.6666666666666665,
+        "quarters": 69,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 6
+        },
+        "total": 46
+      },
+      "policy": "spam"
+    },
+    {
+      "company": "startup",
+      "core": {
+        "max": 3,
+        "mean": 2.2,
+        "median": 2.0,
+        "min": 2,
+        "per_year": 1.76,
+        "quarters": 50,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 0
+        },
+        "total": 22
+      },
+      "difficulty": "normal",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "bankruptcy": 10
+      },
+      "plus": {
+        "max": 4,
+        "mean": 3.2,
+        "median": 3.0,
+        "min": 3,
+        "per_year": 2.56,
+        "quarters": 50,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 0
+        },
+        "total": 32
+      },
+      "policy": "spam"
+    },
+    {
+      "company": "startup",
+      "core": {
+        "max": 3,
+        "mean": 2.4,
+        "median": 2.0,
+        "min": 2,
+        "per_year": 1.411764705882353,
+        "quarters": 68,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 0
+        },
+        "total": 24
+      },
+      "difficulty": "hard",
+      "errors": {
+        "match": 10
+      },
+      "expected": 10,
+      "matches": 10,
+      "observed": 10,
+      "outcomes": {
+        "bankruptcy": 10
+      },
+      "plus": {
+        "max": 5,
+        "mean": 4.4,
+        "median": 4.0,
+        "min": 4,
+        "per_year": 2.588235294117647,
+        "quarters": 68,
+        "reached": {
+          "10": 0,
+          "25": 0,
+          "5": 4
+        },
+        "total": 44
+      },
+      "policy": "spam"
+    }
+  ],
+  "t20_pairs": 200,
+  "term": {
+    "core": {
+      "max": 71,
+      "mean": 48.56804733727811,
+      "median": 45,
+      "min": 21,
+      "per_year": 1.630188679245283,
+      "reached": {
+        "10": 169,
+        "25": 156,
+        "5": 169
+      },
+      "total": 8208
+    },
+    "outcomes": {
+      "term": 169
+    },
+    "plus": {
+      "max": 107,
+      "mean": 70.30177514792899,
+      "median": 68,
+      "min": 26,
+      "per_year": 2.359682224428997,
+      "reached": {
+        "10": 169,
+        "25": 169,
+        "5": 169
+      },
+      "total": 11881
+    },
+    "quarters": 20140,
+    "runs": 169
+  }
+}
