@@ -344,8 +344,8 @@
      {
       "path": "company.rd_cost_mult",
       "op": "mul",
-      "value": 0.9,
-      "duration": 4
+      "value": 0.85,
+      "duration": 6
      }
     ],
     "result": "藉由政策紅利大幅提升研發動能，技術與稅務雙贏。",
@@ -493,7 +493,7 @@
      {
       "path": "company.rd_cost_mult",
       "op": "mul",
-      "value": 0.9,
+      "value": 0.8,
       "duration": 8
      }
     ],
@@ -719,6 +719,12 @@
       "path": "company.trust",
       "op": "add",
       "value": 5
+     },
+     {
+      "path": "company.rd_cost_mult",
+      "op": "mul",
+      "value": 0.9,
+      "duration": 4
      }
     ],
     "result": "成功留住核心研發團隊，技術機密滴水不漏。",
@@ -768,6 +774,12 @@
       "path": "company.yield_all",
       "op": "add",
       "value": 0.03
+     },
+     {
+      "path": "company.rd_cost_mult",
+      "op": "mul",
+      "value": 0.9,
+      "duration": 4
      }
     ],
     "result": "留住核心大將，成功帶領團隊突破下一代技術瓶頸。",
@@ -1205,7 +1217,7 @@
      {
       "path": "company.rd_cost_mult",
       "op": "mul",
-      "value": 0.9,
+      "value": 0.85,
       "duration": 8
      }
     ],
@@ -1338,6 +1350,12 @@
       "path": "company.trust",
       "op": "add",
       "value": 8
+     },
+     {
+      "path": "company.rd_cost_mult",
+      "op": "mul",
+      "value": 0.9,
+      "duration": 8
      }
     ],
     "result": "迅速和解並取得關鍵專利授權，掃除國際市場拓展障礙。",
@@ -1503,7 +1521,7 @@
      {
       "path": "company.rd_cost_mult",
       "op": "mul",
-      "value": 0.9,
+      "value": 0.85,
       "duration": 8
      }
     ],
@@ -1558,8 +1576,8 @@
      {
       "path": "company.rd_cost_mult",
       "op": "mul",
-      "value": 0.9,
-      "duration": 8
+      "value": 0.85,
+      "duration": 12
      }
     ],
     "result": "成功克服銅製程障礙，效能大增並領先同業。"
@@ -1703,7 +1721,7 @@
      {
       "path": "company.rd_cost_mult",
       "op": "mul",
-      "value": 1.05,
+      "value": 1.1,
       "duration": 8
      }
     ],
@@ -1810,7 +1828,7 @@
      {
       "path": "company.rd_cost_mult",
       "op": "mul",
-      "value": 0.9,
+      "value": 0.85,
       "duration": 8
      }
     ],
@@ -1883,8 +1901,8 @@
      {
       "path": "company.rd_cost_mult",
       "op": "mul",
-      "value": 0.9,
-      "duration": 8
+      "value": 0.85,
+      "duration": 12
      }
     ],
     "result": "展現強大財務底氣，在危機過後迎來智慧型手機狂潮。"
@@ -1955,7 +1973,7 @@
      {
       "path": "company.rd_cost_mult",
       "op": "mul",
-      "value": 0.9,
+      "value": 0.85,
       "duration": 8
      }
     ],
@@ -2017,6 +2035,12 @@
       "path": "company.trust",
       "op": "add",
       "value": 8
+     },
+     {
+      "path": "company.rd_cost_mult",
+      "op": "mul",
+      "value": 0.9,
+      "duration": 8
      }
     ],
     "result": "成功克服40nm初期良率難關，贏得客戶高度信任。"
@@ -2139,6 +2163,12 @@
       "path": "company.trust",
       "op": "add",
       "value": 15
+     },
+     {
+      "path": "company.rd_cost_mult",
+      "op": "mul",
+      "value": 0.88,
+      "duration": 8
      }
     ],
     "result": "押對技術主流，28nm成為無敵代工神話，營收與市佔暴衝。"
@@ -2323,8 +2353,8 @@
      {
       "path": "company.rd_cost_mult",
       "op": "mul",
-      "value": 0.9,
-      "duration": 8
+      "value": 0.85,
+      "duration": 12
      }
     ],
     "result": "成功實現FinFET量產，甩開競爭對手的糾纏。"
@@ -2518,7 +2548,7 @@
      {
       "path": "company.rd_cost_mult",
       "op": "mul",
-      "value": 0.9,
+      "value": 0.85,
       "duration": 8
      }
     ],
@@ -3487,7 +3517,7 @@
      {
       "path": "company.rd_cost_mult",
       "op": "mul",
-      "value": 0.9,
+      "value": 0.85,
       "duration": 8
      }
     ],
@@ -3624,7 +3654,7 @@
      {
       "path": "company.rd_cost_mult",
       "op": "mul",
-      "value": 0.9,
+      "value": 0.85,
       "duration": 8
      }
     ],
@@ -3887,6 +3917,12 @@
       "path": "company.trust",
       "op": "add",
       "value": 15
+     },
+     {
+      "path": "company.rd_cost_mult",
+      "op": "mul",
+      "value": 0.85,
+      "duration": 12
      }
     ],
     "result": "成功搶佔矽光子光通訊制高點，引領次世代AI資料中心傳輸。"
