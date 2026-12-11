@@ -635,6 +635,27 @@
 - 原因: 擁有者 2026-11-24 看完抽卡手遊經營模擬調查後，指示寫入待辦清單、後期研究，商業化再說
 - 變更紀錄: 2026-11-24 Claude 登記；內容來自擁有者指示與 Claude 初步調查；狀態 todo 不代表已開工
 
+### R-033｜接單卡牌戰（可選小遊戲，預設關閉）
+- 狀態: review
+- 優先級: P2
+- 描述: 有對手的製程上，訂單改成和一家對手的三回合比牌（客戶亮 2 個在意條件、玩家 5 選 3 出牌、價格牌必勝但價格 -5%），勝負決定價格、合約長度與客戶關係；「AI 代打」用原搶單機率，期望值與不玩相同；預設關閉，設定可開。擁有者 2026-12-09 確認獎懲表、被搶的單可搶回、照設計稿另做一套（與既有談判系統並存）。規格：docs/design/ORDER_DUEL.md。借款小遊戲、研發小遊戲為後續 PR。
+- 驗收:
+  - [x] 預設關閉時，同 seed 產生的訂單與不含本功能時完全相同 ｜ 證據: 自動測試｜tests/test_order_duel.py::test_off_draws_identical_offers
+  - [x] 開啟後有對手的製程出現「對手競爭中的訂單」，並可完成三回合、依勝負表套用結果 ｜ 證據: 自動測試｜tests/test_order_duel.py::test_enabled_creates_contested_orders_when_rivals_exist、test_play_full_duel_and_apply_outcome、test_big_win_pays_more、test_price_card_wins_round_and_cuts_price
+  - [x] 隨機出牌的勝率約等於原搶單機率，依客戶條件選牌勝率較高 ｜ 證據: 自動測試｜tests/test_order_duel.py::test_random_play_win_rate_tracks_p、test_matching_client_criteria_beats_random
+  - [x] AI 代打與原擲骰期望值相同、存讀檔（含打到一半）一致 ｜ 證據: 自動測試｜tests/test_order_duel.py::test_auto_matches_old_roll_and_auto_all、test_save_roundtrip_midduel
+  - [ ] 手機 390px 與桌機都能用點擊完成，不需拖曳 ｜ 證據: 無
+  - [ ] 機器人 200 局以上：開啟與關閉的存活率與營收無顯著差異 ｜ 證據: 無
+- 驗證方式: 自動測試、瀏覽器試玩、固定種子模擬、擁有者人工試玩
+- 驗證者: 無
+- 驗證日期: 無
+- Issue: 無
+- PR: 無
+- 階段編號: 無
+- 評估報告: 無
+- 原因: 擁有者 2026-12-09 確認設計稿；Claude 自行評估為已有明確設計與回覆，不需五人小組
+- 變更紀錄: 2026-12-09 Claude 登記並實作第一版；已用本機瀏覽器（CPython 代替 Pyodide）試玩一場，無 console 錯誤；未跑機器人平衡量測，狀態 review
+
 <!-- 格式範本，複製後修改，編號依序 R-001、R-002，不重用：
 
 ### R-001｜（一句話標題）

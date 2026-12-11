@@ -11,6 +11,7 @@ from . import competitors as comp
 from . import events as ev
 from . import market as mkt
 from . import negotiation as nego
+from . import order_duel as od
 from . import finance
 from . import i18n
 from . import save
@@ -157,6 +158,8 @@ def state(game=None) -> dict:
                     "fits": not risks[i]["risky"], "risk": risks[i],
                     "relation": _r(g.relation(o.client_name), 0)}
                    for i, o in enumerate(g.offers)],
+        "duel": {"enabled": od.enabled(g), "pending": od.pending(g),
+                 "contested": [dict(c, index=i) for i, c in enumerate(g.contested)]},
         "techs": techs,
         "research": {"suggested": sug, "next_node": g.next_research_node(),
                      "targets": [t for t in techs if t.get("status") == "available"]},
@@ -389,6 +392,34 @@ def get_state() -> str:
 
 def accept(index) -> str:
     return _wrap(G.accept_offer, int(index), action="accept")
+
+
+def set_order_duel(on) -> str:
+    """Settings switch for the order duel (R-033). Off by default; the choice is kept in the save."""
+    def run():
+        G.cfg["order_duel"] = dict(G.cfg.get("order_duel", {}), enabled=bool(on))
+        if not on:
+            G.contested = []
+        return bool(on)
+    return _wrap(run, action="set_order_duel")
+
+
+def duel_start(index) -> str:
+    """R-033: deal the cards for contested order `index`."""
+    return _wrap(lambda: od.start(G, int(index)), action="duel_start")
+
+
+def duel_play(index, card) -> str:
+    return _wrap(lambda: od.play(G, int(index), str(card)), action="duel_play")
+
+
+def duel_auto(index) -> str:
+    """AI plays this order for you (the old hidden roll; same expected result)."""
+    return _wrap(lambda: od.auto(G, int(index)), action="duel_auto")
+
+
+def duel_auto_all() -> str:
+    return _wrap(lambda: od.auto_all(G), action="duel_auto_all")
 
 
 def decline_offer(index) -> str:
