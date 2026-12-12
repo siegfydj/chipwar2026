@@ -1,0 +1,31 @@
+{
+  "_doc": "Bank briefing quiz (loan_quiz.py, owner 2026-12-02): rock-paper-scissors type counters. Each banker persona is beaten by one answer style, ties one and is lost by one. The question text is the hint.",
+  "styles": {
+    "data": {"zh": "拿出財報數據", "en": "Show the numbers"},
+    "vision": {"zh": "描繪技術藍圖", "en": "Pitch the roadmap"},
+    "relation": {"zh": "打交情、談長期合作", "en": "Lean on the relationship"}
+  },
+  "personas": {
+    "actuary": {"zh": "精算型經理", "en": "Actuarial manager", "beats_by": "data", "loses_to_style": "vision",
+      "questions": [
+        {"zh": "你們上季的現金流到底是正是負？", "en": "Was last quarter's cash flow positive or negative?"},
+        {"zh": "負債比多少？我需要看到具體數字。", "en": "What is your leverage? I need hard numbers."},
+        {"zh": "這筆錢分幾季還？每季還款佔營收幾成？", "en": "Over how many quarters, and what share of revenue goes to repayment?"},
+        {"zh": "工廠利用率掉下來的話，你們撐得住嗎？", "en": "If utilisation drops, can you still pay?"}
+      ]},
+    "visionary": {"zh": "創投型經理", "en": "Growth-minded manager", "beats_by": "vision", "loses_to_style": "relation",
+      "questions": [
+        {"zh": "五年後你們的製程會在哪裡？", "en": "Where will your process be in five years?"},
+        {"zh": "這座新廠能讓你們領先對手多久？", "en": "How long will this fab keep you ahead of rivals?"},
+        {"zh": "下一個殺手級應用是什麼？你們準備好了嗎？", "en": "What is the next killer application, and are you ready?"},
+        {"zh": "為什麼客戶會選你們而不是對手？", "en": "Why will customers pick you over the competition?"}
+      ]},
+    "patron": {"zh": "老派人情型經理", "en": "Old-school relationship manager", "beats_by": "relation", "loses_to_style": "data",
+      "questions": [
+        {"zh": "我們合作這麼久了，這次有什麼需要幫忙的？", "en": "We have worked together for years. How can I help this time?"},
+        {"zh": "你們董事長最近好嗎？上次的餐敘很愉快。", "en": "How is your chairman? Our last dinner was lovely."},
+        {"zh": "聽說你們跟幾家大客戶關係很好？", "en": "I hear you are close to several big customers?"},
+        {"zh": "這筆貸款，你們會一直跟我們往來吧？", "en": "You will keep banking with us after this, right?"}
+      ]}
+  }
+}

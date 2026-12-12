@@ -23,6 +23,7 @@ from chipwar import events as ev  # noqa: E402
 from chipwar import finance  # noqa: E402
 from chipwar import executives as ex  # noqa: E402
 from chipwar import fx_engine as fxe  # noqa: E402
+from chipwar import order_battle as ob  # noqa: E402
 
 
 def _resolve_event(g: SemiconductorEngine):
@@ -52,6 +53,7 @@ def spam_turn(g: SemiconductorEngine):
     co = g.player
     _resolve_event(g)
     _meeting(g)
+    ob.auto_all(g)             # order battles: AI resolve (no-op when disabled)
     ex.auto_manage(g)          # T10 executives (no-op when disabled)
     for i in reversed(range(len(g.offers))):
         g.accept_offer(i)
@@ -96,6 +98,7 @@ def bot_turn(g: SemiconductorEngine):
     co = g.player
     _resolve_event(g)
     _meeting(g)
+    ob.auto_all(g)             # order battles: AI resolve (no-op when disabled)
     ex.auto_manage(g)          # T10 executives (no-op when disabled)
     if g.fx is not None:       # PR-010: adaptive treasury, keeps USD only for a fab it means to build
         building = any(not f.operational for f in co.fabs)

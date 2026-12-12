@@ -20,7 +20,7 @@ _COMPANY_IDS = {c["id"] for c in json.loads((_DATA / "companies.json").read_text
 _CLIENT_NAMES = {c["name"] for c in json.loads((_DATA / "clients.json").read_text(encoding="utf-8"))}
 RIVAL_PATHS = {f"rival.{r['id']}.{a}" for r in _COMP["rivals"] for a in RIVAL_WRITABLE}
 
-WRITABLE = {"company.cash", "company.trust", "company.yield_all",
+WRITABLE = {"company.cash", "company.trust", "company.yield_all", "company.rd_cost_mult",
             "market.base_rate", "market.demand_mult", "market.price_mult", "market.sentiment"} | RIVAL_PATHS
 CONDITION_ONLY = READ_ONLY
 MULTIPLIERS = {"market.demand_mult", "market.price_mult", "market.sentiment"}
@@ -470,6 +470,12 @@ def main(argv=None):
         print("ERROR", "[FX history]", error)
     print(f"FX history: {len(fx_errors)} errors, {len(fx_warnings)} warnings")
     errors += fx_errors
+    from .intel_trophies_lint import lint_intel_trophies
+    intel_errors = lint_intel_trophies(data)
+    for error in intel_errors:
+        print("ERROR", "[PR-019 intel trophies]", error)
+    print(f"PR-019 intel trophies: {len(intel_errors)} errors")
+    errors += intel_errors
     return 1 if errors else 0
 
 

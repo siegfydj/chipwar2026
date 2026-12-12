@@ -67,10 +67,10 @@ def bond_capacity(eng: "SemiconductorEngine") -> float:
     return max(0.0, book_equity(eng) * f["bond_ratio"] - used)
 
 
-def take_bank_loan(eng: "SemiconductorEngine", amount: float) -> Loan:
+def take_bank_loan(eng: "SemiconductorEngine", amount: float, rate_adj: float = 0.0) -> Loan:
     from .action_checks import require_action
     require_action(eng, "loan_core", amount=amount)
-    loan = Loan("bank", amount, loan_rate(eng, "bank"), eng.cfg["finance"]["bank_term"])
+    loan = Loan("bank", amount, max(0.005, loan_rate(eng, "bank") + rate_adj), eng.cfg["finance"]["bank_term"])
     eng.player.loans.append(loan)
     eng.player.cash += amount
     eng.log(f"向銀行借款 {amount:.1f} 億，年利率 {loan.rate:.2%}，{loan.quarters_left} 季攤還")

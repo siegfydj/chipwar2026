@@ -1,0 +1,2834 @@
+{
+  "_comment": "PR-019 (owner 2026-12-04): PlayStation Trophy-style unlock rules for Company Directory historical intelligence. All conditions are event/node/interaction-driven (no hardcoded years) for R-030 historical offset compatibility.",
+  "companies": {
+    "xilinx": {
+      "profile": {
+        "tier": "bronze",
+        "hint_zh": "收到 Xilinx 訂單，或觸發「台積電創立」／研發 1.5um",
+        "hint_en": "See a Xilinx offer, trigger TSMC Founded, or research 1.5um",
+        "any_of": [
+          {
+            "type": "client_seen",
+            "name": "Xilinx"
+          },
+          {
+            "type": "event",
+            "id": "tsmc_founded"
+          },
+          {
+            "type": "node",
+            "id": "1.5um"
+          }
+        ]
+      },
+      "notes": {
+        "tier": "gold",
+        "hint_zh": "與 Xilinx 簽約，或觸發「7奈米製程殊死戰」",
+        "hint_en": "Sign a contract with Xilinx, or trigger 7nm Race",
+        "any_of": [
+          {
+            "type": "client_contract",
+            "name": "Xilinx"
+          },
+          {
+            "type": "event",
+            "id": "7nm_race"
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "tier": "silver",
+          "hint_zh": "與 Xilinx 簽約，或觸發「台積電創立」／研發 1.5um",
+          "hint_en": "Sign with Xilinx, trigger TSMC Founded, or research 1.5um",
+          "any_of": [
+            {
+              "type": "client_contract",
+              "name": "Xilinx"
+            },
+            {
+              "type": "event",
+              "id": "tsmc_founded"
+            },
+            {
+              "type": "node",
+              "id": "1.5um"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "觸發「銅製程與低介電」或研發 0.13um",
+          "hint_en": "Trigger Copper & Low-k or research 0.13um",
+          "any_of": [
+            {
+              "type": "event",
+              "id": "copper_lowk"
+            },
+            {
+              "type": "node",
+              "id": "0.13um"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "觸發「28奈米閘極之爭」或研發 28nm",
+          "hint_en": "Trigger 28nm Gate Battle or research 28nm",
+          "any_of": [
+            {
+              "type": "event",
+              "id": "28nm_battle"
+            },
+            {
+              "type": "node",
+              "id": "28nm"
+            }
+          ]
+        },
+        {
+          "tier": "gold",
+          "hint_zh": "觸發「7奈米製程殊死戰」或研發 7nm",
+          "hint_en": "Trigger 7nm Race or research 7nm",
+          "any_of": [
+            {
+              "type": "event",
+              "id": "7nm_race"
+            },
+            {
+              "type": "node",
+              "id": "7nm"
+            }
+          ]
+        }
+      ],
+      "rival_nodes": []
+    },
+    "altera": {
+      "profile": {
+        "tier": "bronze",
+        "hint_zh": "收到 Altera 訂單，或觸發「英特爾稽核」／研發 1.5um",
+        "hint_en": "See an Altera offer, trigger Intel Audit, or research 1.5um",
+        "any_of": [
+          {
+            "type": "client_seen",
+            "name": "Altera"
+          },
+          {
+            "type": "event",
+            "id": "intel_audit"
+          },
+          {
+            "type": "node",
+            "id": "1.5um"
+          }
+        ]
+      },
+      "notes": {
+        "tier": "gold",
+        "hint_zh": "與 Altera 簽約，或觸發「FinFET電晶體過渡」",
+        "hint_en": "Sign a contract with Altera, or trigger FinFET Transition",
+        "any_of": [
+          {
+            "type": "client_contract",
+            "name": "Altera"
+          },
+          {
+            "type": "event",
+            "id": "finfet_transition"
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "tier": "silver",
+          "hint_zh": "與 Altera 簽約，或觸發「英特爾稽核」／研發 1.5um",
+          "hint_en": "Sign with Altera, trigger Intel Audit, or research 1.5um",
+          "any_of": [
+            {
+              "type": "client_contract",
+              "name": "Altera"
+            },
+            {
+              "type": "event",
+              "id": "intel_audit"
+            },
+            {
+              "type": "node",
+              "id": "1.5um"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "觸發「28奈米閘極之爭」或研發 28nm",
+          "hint_en": "Trigger 28nm Gate Battle or research 28nm",
+          "any_of": [
+            {
+              "type": "event",
+              "id": "28nm_battle"
+            },
+            {
+              "type": "node",
+              "id": "28nm"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "觸發「FinFET電晶體過渡」或研發 16nm",
+          "hint_en": "Trigger FinFET Transition or research 16nm",
+          "any_of": [
+            {
+              "type": "event",
+              "id": "finfet_transition"
+            },
+            {
+              "type": "node",
+              "id": "16nm"
+            }
+          ]
+        }
+      ],
+      "rival_nodes": []
+    },
+    "nvidia": {
+      "profile": {
+        "tier": "bronze",
+        "hint_zh": "收到 NVIDIA 訂單，或觸發「晶圓代工價格戰」／研發 0.25um",
+        "hint_en": "See an NVIDIA offer, trigger 1998 Price War, or research 0.25um",
+        "any_of": [
+          {
+            "type": "client_seen",
+            "name": "NVIDIA"
+          },
+          {
+            "type": "event",
+            "id": "foundry_price_war_1998"
+          },
+          {
+            "type": "node",
+            "id": "0.25um"
+          }
+        ]
+      },
+      "notes": {
+        "tier": "gold",
+        "hint_zh": "與 NVIDIA 簽約，或觸發「AI與CoWoS狂潮爆發」",
+        "hint_en": "Sign a contract with NVIDIA, or trigger AI & CoWoS Boom",
+        "any_of": [
+          {
+            "type": "client_contract",
+            "name": "NVIDIA"
+          },
+          {
+            "type": "event",
+            "id": "ai_cowos_boom"
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "tier": "silver",
+          "hint_zh": "與 NVIDIA 簽約，或觸發「晶圓代工價格戰」／研發 0.25um",
+          "hint_en": "Sign with NVIDIA, trigger 1998 Price War, or research 0.25um",
+          "any_of": [
+            {
+              "type": "client_contract",
+              "name": "NVIDIA"
+            },
+            {
+              "type": "event",
+              "id": "foundry_price_war_1998"
+            },
+            {
+              "type": "node",
+              "id": "0.25um"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "觸發「40奈米良率陣痛」或研發 40nm",
+          "hint_en": "Trigger 40nm Yield Ramp or research 40nm",
+          "any_of": [
+            {
+              "type": "event",
+              "id": "40nm_ramp"
+            },
+            {
+              "type": "node",
+              "id": "40nm"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "觸發「EUV量產元年突破」或研發 7nm",
+          "hint_en": "Trigger EUV Mass Production or research 7nm",
+          "any_of": [
+            {
+              "type": "event",
+              "id": "euv_mass_production"
+            },
+            {
+              "type": "node",
+              "id": "7nm"
+            }
+          ]
+        },
+        {
+          "tier": "gold",
+          "hint_zh": "觸發「AI與CoWoS狂潮爆發」或研發 5nm",
+          "hint_en": "Trigger AI & CoWoS Boom or research 5nm",
+          "any_of": [
+            {
+              "type": "event",
+              "id": "ai_cowos_boom"
+            },
+            {
+              "type": "node",
+              "id": "5nm"
+            }
+          ]
+        }
+      ],
+      "rival_nodes": []
+    },
+    "qualcomm": {
+      "profile": {
+        "tier": "bronze",
+        "hint_zh": "收到 Qualcomm 訂單，或觸發「同業轉型競爭」／研發 0.35um",
+        "hint_en": "See a Qualcomm offer, trigger UMC Foundry Pivot, or research 0.35um",
+        "any_of": [
+          {
+            "type": "client_seen",
+            "name": "Qualcomm"
+          },
+          {
+            "type": "event",
+            "id": "umc_foundry_pivot"
+          },
+          {
+            "type": "node",
+            "id": "0.35um"
+          }
+        ]
+      },
+      "notes": {
+        "tier": "gold",
+        "hint_zh": "與 Qualcomm 簽約，或觸發「EUV量產元年突破」",
+        "hint_en": "Sign a contract with Qualcomm, or trigger EUV Mass Production",
+        "any_of": [
+          {
+            "type": "client_contract",
+            "name": "Qualcomm"
+          },
+          {
+            "type": "event",
+            "id": "euv_mass_production"
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "tier": "silver",
+          "hint_zh": "與 Qualcomm 簽約，或觸發「竹科三廠擴建」／研發 0.35um",
+          "hint_en": "Sign with Qualcomm, trigger Fab 3 Expansion, or research 0.35um",
+          "any_of": [
+            {
+              "type": "client_contract",
+              "name": "Qualcomm"
+            },
+            {
+              "type": "event",
+              "id": "capacity_expansion"
+            },
+            {
+              "type": "node",
+              "id": "0.35um"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "觸發「28奈米閘極之爭」或研發 28nm",
+          "hint_en": "Trigger 28nm Gate Battle or research 28nm",
+          "any_of": [
+            {
+              "type": "event",
+              "id": "28nm_battle"
+            },
+            {
+              "type": "node",
+              "id": "28nm"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "觸發「EUV量產元年突破」或研發 5nm",
+          "hint_en": "Trigger EUV Mass Production or research 5nm",
+          "any_of": [
+            {
+              "type": "event",
+              "id": "euv_mass_production"
+            },
+            {
+              "type": "node",
+              "id": "5nm"
+            }
+          ]
+        },
+        {
+          "tier": "gold",
+          "hint_zh": "觸發「2奈米GAA量產衝刺」或研發 3nm",
+          "hint_en": "Trigger 2nm GAA Ramp or research 3nm",
+          "any_of": [
+            {
+              "type": "event",
+              "id": "2nm_mass_production"
+            },
+            {
+              "type": "node",
+              "id": "3nm"
+            }
+          ]
+        }
+      ],
+      "rival_nodes": []
+    },
+    "broadcom": {
+      "profile": {
+        "tier": "bronze",
+        "hint_zh": "收到 Broadcom 訂單，或觸發「台股資金狂潮」／研發 0.5um",
+        "hint_en": "See a Broadcom offer, trigger 1994 TAIEX Boom, or research 0.5um",
+        "any_of": [
+          {
+            "type": "client_seen",
+            "name": "Broadcom"
+          },
+          {
+            "type": "event",
+            "id": "taiex_boom_1994"
+          },
+          {
+            "type": "node",
+            "id": "0.5um"
+          }
+        ]
+      },
+      "notes": {
+        "tier": "gold",
+        "hint_zh": "與 Broadcom 簽約，或觸發「美方關稅與232條款」",
+        "hint_en": "Sign a contract with Broadcom, or trigger 2025 US Tariffs",
+        "any_of": [
+          {
+            "type": "client_contract",
+            "name": "Broadcom"
+          },
+          {
+            "type": "event",
+            "id": "us_tariffs_2025"
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "tier": "silver",
+          "hint_zh": "與 Broadcom 簽約，或觸發「竹科三廠擴建」／研發 0.5um",
+          "hint_en": "Sign with Broadcom, trigger Fab 3 Expansion, or research 0.5um",
+          "any_of": [
+            {
+              "type": "client_contract",
+              "name": "Broadcom"
+            },
+            {
+              "type": "event",
+              "id": "capacity_expansion"
+            },
+            {
+              "type": "node",
+              "id": "0.5um"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "觸發「28奈米閘極之爭」或研發 28nm",
+          "hint_en": "Trigger 28nm Gate Battle or research 28nm",
+          "any_of": [
+            {
+              "type": "event",
+              "id": "28nm_battle"
+            },
+            {
+              "type": "node",
+              "id": "28nm"
+            }
+          ]
+        },
+        {
+          "tier": "gold",
+          "hint_zh": "觸發「美方關稅與232條款」或研發 3nm",
+          "hint_en": "Trigger 2025 US Tariffs or research 3nm",
+          "any_of": [
+            {
+              "type": "event",
+              "id": "us_tariffs_2025"
+            },
+            {
+              "type": "node",
+              "id": "3nm"
+            }
+          ]
+        }
+      ],
+      "rival_nodes": []
+    },
+    "ati": {
+      "profile": {
+        "tier": "bronze",
+        "hint_zh": "收到 ATI 訂單，或觸發「銅製程與低介電」／研發 0.18um",
+        "hint_en": "See an ATI offer, trigger Copper & Low-k, or research 0.18um",
+        "any_of": [
+          {
+            "type": "client_seen",
+            "name": "ATI"
+          },
+          {
+            "type": "event",
+            "id": "copper_lowk"
+          },
+          {
+            "type": "node",
+            "id": "0.18um"
+          }
+        ]
+      },
+      "notes": {
+        "tier": "gold",
+        "hint_zh": "與 ATI 簽約，或觸發「65奈米量產競爭」／「主要客戶倒閉」",
+        "hint_en": "Sign with ATI, or trigger 65nm Competition / Customer Bankruptcy",
+        "any_of": [
+          {
+            "type": "client_contract",
+            "name": "ATI"
+          },
+          {
+            "type": "event",
+            "id": "65nm_competition"
+          },
+          {
+            "type": "event",
+            "id": "rand_customer_bankruptcy"
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "tier": "silver",
+          "hint_zh": "與 ATI 簽約，或觸發「銅製程與低介電」／研發 0.13um",
+          "hint_en": "Sign with ATI, trigger Copper & Low-k, or research 0.13um",
+          "any_of": [
+            {
+              "type": "client_contract",
+              "name": "ATI"
+            },
+            {
+              "type": "event",
+              "id": "copper_lowk"
+            },
+            {
+              "type": "node",
+              "id": "0.13um"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "觸發「浸潤式微影技術」或研發 90nm",
+          "hint_en": "Trigger Immersion Lithography or research 90nm",
+          "any_of": [
+            {
+              "type": "event",
+              "id": "immersion_litho"
+            },
+            {
+              "type": "node",
+              "id": "90nm"
+            }
+          ]
+        }
+      ],
+      "rival_nodes": []
+    },
+    "cirrus_logic": {
+      "profile": {
+        "tier": "bronze",
+        "hint_zh": "觸發「二廠完工量產」或「DRAM市況慘跌」，或研發 1.5um",
+        "hint_en": "Trigger Fab 2 Production, DRAM Slump, or research 1.5um",
+        "any_of": [
+          {
+            "type": "event",
+            "id": "first_fab_prod"
+          },
+          {
+            "type": "event",
+            "id": "dram_slump"
+          },
+          {
+            "type": "node",
+            "id": "1.5um"
+          }
+        ]
+      },
+      "notes": {
+        "tier": "gold",
+        "hint_zh": "觸發「28奈米閘極之爭」或研發 28nm",
+        "hint_en": "Trigger 28nm Gate Battle or research 28nm",
+        "any_of": [
+          {
+            "type": "event",
+            "id": "28nm_battle"
+          },
+          {
+            "type": "node",
+            "id": "28nm"
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "tier": "silver",
+          "hint_zh": "觸發「二廠完工量產」或研發 1.5um",
+          "hint_en": "Trigger Fab 2 Production or research 1.5um",
+          "any_of": [
+            {
+              "type": "event",
+              "id": "first_fab_prod"
+            },
+            {
+              "type": "node",
+              "id": "1.5um"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "觸發「DRAM市況慘跌」或「台股資金狂潮」，或研發 0.5um",
+          "hint_en": "Trigger DRAM Slump, 1994 TAIEX Boom, or research 0.5um",
+          "any_of": [
+            {
+              "type": "event",
+              "id": "dram_slump"
+            },
+            {
+              "type": "event",
+              "id": "taiex_boom_1994"
+            },
+            {
+              "type": "node",
+              "id": "0.5um"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "觸發「28奈米閘極之爭」或研發 28nm",
+          "hint_en": "Trigger 28nm Gate Battle or research 28nm",
+          "any_of": [
+            {
+              "type": "event",
+              "id": "28nm_battle"
+            },
+            {
+              "type": "node",
+              "id": "28nm"
+            }
+          ]
+        }
+      ],
+      "rival_nodes": []
+    },
+    "mediatek": {
+      "profile": {
+        "tier": "bronze",
+        "hint_zh": "收到 MediaTek 訂單，或觸發「亞洲金融風暴」／研發 0.25um",
+        "hint_en": "See a MediaTek offer, trigger Asian Financial Crisis, or research 0.25um",
+        "any_of": [
+          {
+            "type": "client_seen",
+            "name": "MediaTek"
+          },
+          {
+            "type": "event",
+            "id": "asian_financial_crisis"
+          },
+          {
+            "type": "node",
+            "id": "0.25um"
+          }
+        ]
+      },
+      "notes": {
+        "tier": "gold",
+        "hint_zh": "與 MediaTek 簽約，或觸發「28奈米閘極之爭」",
+        "hint_en": "Sign a contract with MediaTek, or trigger 28nm Gate Battle",
+        "any_of": [
+          {
+            "type": "client_contract",
+            "name": "MediaTek"
+          },
+          {
+            "type": "event",
+            "id": "28nm_battle"
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "tier": "silver",
+          "hint_zh": "與 MediaTek 簽約，或觸發「0.25微米量產」／研發 0.25um",
+          "hint_en": "Sign with MediaTek, trigger 0.25um Volume, or research 0.25um",
+          "any_of": [
+            {
+              "type": "client_contract",
+              "name": "MediaTek"
+            },
+            {
+              "type": "event",
+              "id": "0.25um_node"
+            },
+            {
+              "type": "node",
+              "id": "0.25um"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "觸發「SARS疫情危機」或研發 0.13um",
+          "hint_en": "Trigger SARS Outbreak or research 0.13um",
+          "any_of": [
+            {
+              "type": "event",
+              "id": "sars_outbreak"
+            },
+            {
+              "type": "node",
+              "id": "0.13um"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "觸發「28奈米閘極之爭」或研發 28nm",
+          "hint_en": "Trigger 28nm Gate Battle or research 28nm",
+          "any_of": [
+            {
+              "type": "event",
+              "id": "28nm_battle"
+            },
+            {
+              "type": "node",
+              "id": "28nm"
+            }
+          ]
+        },
+        {
+          "tier": "gold",
+          "hint_zh": "觸發「2奈米GAA量產衝刺」或研發 3nm",
+          "hint_en": "Trigger 2nm GAA Ramp or research 3nm",
+          "any_of": [
+            {
+              "type": "event",
+              "id": "2nm_mass_production"
+            },
+            {
+              "type": "node",
+              "id": "3nm"
+            }
+          ]
+        }
+      ],
+      "rival_nodes": []
+    },
+    "amd": {
+      "profile": {
+        "tier": "bronze",
+        "hint_zh": "收到 AMD 訂單，或觸發「40奈米良率陣痛」／研發 40nm",
+        "hint_en": "See an AMD offer, trigger 40nm Yield Ramp, or research 40nm",
+        "any_of": [
+          {
+            "type": "client_seen",
+            "name": "AMD"
+          },
+          {
+            "type": "event",
+            "id": "40nm_ramp"
+          },
+          {
+            "type": "node",
+            "id": "40nm"
+          }
+        ]
+      },
+      "notes": {
+        "tier": "gold",
+        "hint_zh": "與 AMD 簽約，或觸發「競爭對手退出7奈米」",
+        "hint_en": "Sign a contract with AMD, or trigger Rival Exits 7nm",
+        "any_of": [
+          {
+            "type": "client_contract",
+            "name": "AMD"
+          },
+          {
+            "type": "event",
+            "id": "gf_drop_7nm"
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "tier": "silver",
+          "hint_zh": "觸發「40奈米良率陣痛」或「全球金融海嘯」，或研發 40nm",
+          "hint_en": "Trigger 40nm Ramp, Global Financial Crisis, or research 40nm",
+          "any_of": [
+            {
+              "type": "event",
+              "id": "40nm_ramp"
+            },
+            {
+              "type": "event",
+              "id": "global_financial_crisis"
+            },
+            {
+              "type": "node",
+              "id": "40nm"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "與 AMD 簽約，或觸發「競爭對手退出7奈米」／研發 7nm",
+          "hint_en": "Sign with AMD, trigger Rival Exits 7nm, or research 7nm",
+          "any_of": [
+            {
+              "type": "client_contract",
+              "name": "AMD"
+            },
+            {
+              "type": "event",
+              "id": "gf_drop_7nm"
+            },
+            {
+              "type": "node",
+              "id": "7nm"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "觸發「AI與CoWoS狂潮爆發」或研發 5nm",
+          "hint_en": "Trigger AI & CoWoS Boom or research 5nm",
+          "any_of": [
+            {
+              "type": "event",
+              "id": "ai_cowos_boom"
+            },
+            {
+              "type": "node",
+              "id": "5nm"
+            }
+          ]
+        },
+        {
+          "tier": "gold",
+          "hint_zh": "觸發「美方關稅與232條款」或研發 3nm",
+          "hint_en": "Trigger 2025 US Tariffs or research 3nm",
+          "any_of": [
+            {
+              "type": "event",
+              "id": "us_tariffs_2025"
+            },
+            {
+              "type": "node",
+              "id": "3nm"
+            }
+          ]
+        }
+      ],
+      "rival_nodes": []
+    },
+    "apple": {
+      "profile": {
+        "tier": "bronze",
+        "hint_zh": "收到 Apple 訂單，或觸發「獨家拿下巨頭訂單」／研發 16nm",
+        "hint_en": "See an Apple offer, trigger Apple A8 Order, or research 16nm",
+        "any_of": [
+          {
+            "type": "client_seen",
+            "name": "Apple"
+          },
+          {
+            "type": "event",
+            "id": "apple_a8_order"
+          },
+          {
+            "type": "node",
+            "id": "16nm"
+          }
+        ]
+      },
+      "notes": {
+        "tier": "gold",
+        "hint_zh": "與 Apple 簽約，或觸發「InFO先進封裝突破」",
+        "hint_en": "Sign a contract with Apple, or trigger InFO Packaging",
+        "any_of": [
+          {
+            "type": "client_contract",
+            "name": "Apple"
+          },
+          {
+            "type": "event",
+            "id": "info_packaging"
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "tier": "gold",
+          "hint_zh": "與 Apple 簽約，或觸發「獨家拿下巨頭訂單」",
+          "hint_en": "Sign with Apple, or trigger Apple A8 Order",
+          "any_of": [
+            {
+              "type": "client_contract",
+              "name": "Apple"
+            },
+            {
+              "type": "event",
+              "id": "apple_a8_order"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "觸發「FinFET電晶體過渡」或研發 16nm",
+          "hint_en": "Trigger FinFET Transition or research 16nm",
+          "any_of": [
+            {
+              "type": "event",
+              "id": "finfet_transition"
+            },
+            {
+              "type": "node",
+              "id": "16nm"
+            }
+          ]
+        },
+        {
+          "tier": "gold",
+          "hint_zh": "觸發「InFO先進封裝突破」或研發 10nm",
+          "hint_en": "Trigger InFO Packaging or research 10nm",
+          "any_of": [
+            {
+              "type": "event",
+              "id": "info_packaging"
+            },
+            {
+              "type": "node",
+              "id": "10nm"
+            }
+          ]
+        },
+        {
+          "tier": "gold",
+          "hint_zh": "觸發「2奈米GAA量產衝刺」或研發 3nm",
+          "hint_en": "Trigger 2nm GAA Ramp or research 3nm",
+          "any_of": [
+            {
+              "type": "event",
+              "id": "2nm_mass_production"
+            },
+            {
+              "type": "node",
+              "id": "3nm"
+            }
+          ]
+        }
+      ],
+      "rival_nodes": []
+    },
+    "marvell": {
+      "profile": {
+        "tier": "bronze",
+        "hint_zh": "收到 Marvell 訂單，或觸發「0.25微米量產」／研發 0.25um",
+        "hint_en": "See a Marvell offer, trigger 0.25um Volume, or research 0.25um",
+        "any_of": [
+          {
+            "type": "client_seen",
+            "name": "Marvell"
+          },
+          {
+            "type": "event",
+            "id": "0.25um_node"
+          },
+          {
+            "type": "node",
+            "id": "0.25um"
+          }
+        ]
+      },
+      "notes": {
+        "tier": "gold",
+        "hint_zh": "與 Marvell 簽約，或觸發「花蓮強震產線考驗」／研發 3nm",
+        "hint_en": "Sign with Marvell, trigger 2024 Quake, or research 3nm",
+        "any_of": [
+          {
+            "type": "client_contract",
+            "name": "Marvell"
+          },
+          {
+            "type": "event",
+            "id": "taiwan_quake_2024"
+          },
+          {
+            "type": "node",
+            "id": "3nm"
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "tier": "silver",
+          "hint_zh": "與 Marvell 簽約，或觸發「竹科三廠擴建」／研發 0.25um",
+          "hint_en": "Sign with Marvell, trigger Fab 3 Expansion, or research 0.25um",
+          "any_of": [
+            {
+              "type": "client_contract",
+              "name": "Marvell"
+            },
+            {
+              "type": "event",
+              "id": "capacity_expansion"
+            },
+            {
+              "type": "node",
+              "id": "0.25um"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "觸發「28奈米閘極之爭」或研發 28nm",
+          "hint_en": "Trigger 28nm Gate Battle or research 28nm",
+          "any_of": [
+            {
+              "type": "event",
+              "id": "28nm_battle"
+            },
+            {
+              "type": "node",
+              "id": "28nm"
+            }
+          ]
+        },
+        {
+          "tier": "gold",
+          "hint_zh": "觸發「花蓮強震產線考驗」或研發 3nm",
+          "hint_en": "Trigger 2024 Quake or research 3nm",
+          "any_of": [
+            {
+              "type": "event",
+              "id": "taiwan_quake_2024"
+            },
+            {
+              "type": "node",
+              "id": "3nm"
+            }
+          ]
+        }
+      ],
+      "rival_nodes": []
+    },
+    "realtek": {
+      "profile": {
+        "tier": "bronze",
+        "hint_zh": "觸發「台積電創立」或「英特爾稽核」，或研發 1.5um",
+        "hint_en": "Trigger TSMC Founded, Intel Audit, or research 1.5um",
+        "any_of": [
+          {
+            "type": "event",
+            "id": "tsmc_founded"
+          },
+          {
+            "type": "event",
+            "id": "intel_audit"
+          },
+          {
+            "type": "node",
+            "id": "1.5um"
+          }
+        ]
+      },
+      "notes": {
+        "tier": "gold",
+        "hint_zh": "觸發「921大地震衝擊」或「網路泡沫高峰」，或研發 0.18um",
+        "hint_en": "Trigger 921 Earthquake, Dot-com Boom, or research 0.18um",
+        "any_of": [
+          {
+            "type": "event",
+            "id": "921_earthquake"
+          },
+          {
+            "type": "event",
+            "id": "dotcom_boom_2000"
+          },
+          {
+            "type": "node",
+            "id": "0.18um"
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "tier": "silver",
+          "hint_zh": "觸發「台積電創立」或「二廠完工量產」，或研發 1.5um",
+          "hint_en": "Trigger TSMC Founded, Fab 2 Production, or research 1.5um",
+          "any_of": [
+            {
+              "type": "event",
+              "id": "tsmc_founded"
+            },
+            {
+              "type": "event",
+              "id": "first_fab_prod"
+            },
+            {
+              "type": "node",
+              "id": "1.5um"
+            }
+          ]
+        }
+      ],
+      "rival_nodes": []
+    },
+    "google": {
+      "profile": {
+        "tier": "bronze",
+        "hint_zh": "收到 Google 訂單，或觸發「FinFET電晶體過渡」／研發 16nm",
+        "hint_en": "See a Google offer, trigger FinFET Transition, or research 16nm",
+        "any_of": [
+          {
+            "type": "client_seen",
+            "name": "Google"
+          },
+          {
+            "type": "event",
+            "id": "finfet_transition"
+          },
+          {
+            "type": "node",
+            "id": "16nm"
+          }
+        ]
+      },
+      "notes": {
+        "tier": "gold",
+        "hint_zh": "與 Google 簽約，或觸發「AI與CoWoS狂潮爆發」",
+        "hint_en": "Sign a contract with Google, or trigger AI & CoWoS Boom",
+        "any_of": [
+          {
+            "type": "client_contract",
+            "name": "Google"
+          },
+          {
+            "type": "event",
+            "id": "ai_cowos_boom"
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "tier": "silver",
+          "hint_zh": "與 Google 簽約，或觸發「赴美亞利桑那建廠」／研發 16nm",
+          "hint_en": "Sign with Google, trigger Arizona Fab Plan, or research 16nm",
+          "any_of": [
+            {
+              "type": "client_contract",
+              "name": "Google"
+            },
+            {
+              "type": "event",
+              "id": "arizona_fab_plan"
+            },
+            {
+              "type": "node",
+              "id": "16nm"
+            }
+          ]
+        },
+        {
+          "tier": "gold",
+          "hint_zh": "觸發「美方關稅與232條款」或「AI與CoWoS狂潮爆發」，或研發 3nm",
+          "hint_en": "Trigger 2025 US Tariffs, AI & CoWoS Boom, or research 3nm",
+          "any_of": [
+            {
+              "type": "event",
+              "id": "us_tariffs_2025"
+            },
+            {
+              "type": "event",
+              "id": "ai_cowos_boom"
+            },
+            {
+              "type": "node",
+              "id": "3nm"
+            }
+          ]
+        }
+      ],
+      "rival_nodes": []
+    },
+    "amazon": {
+      "profile": {
+        "tier": "bronze",
+        "hint_zh": "收到 Amazon AWS 訂單，或觸發「競爭對手退出7奈米」／研發 7nm",
+        "hint_en": "See an Amazon AWS offer, trigger Rival Exits 7nm, or research 7nm",
+        "any_of": [
+          {
+            "type": "client_seen",
+            "name": "Amazon AWS"
+          },
+          {
+            "type": "event",
+            "id": "gf_drop_7nm"
+          },
+          {
+            "type": "node",
+            "id": "7nm"
+          }
+        ]
+      },
+      "notes": {
+        "tier": "gold",
+        "hint_zh": "與 Amazon AWS 簽約，或觸發「AI與CoWoS狂潮爆發」",
+        "hint_en": "Sign a contract with Amazon AWS, or trigger AI & CoWoS Boom",
+        "any_of": [
+          {
+            "type": "client_contract",
+            "name": "Amazon AWS"
+          },
+          {
+            "type": "event",
+            "id": "ai_cowos_boom"
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "tier": "silver",
+          "hint_zh": "與 Amazon AWS 簽約，或觸發「赴美亞利桑那建廠」／研發 7nm",
+          "hint_en": "Sign with Amazon AWS, trigger Arizona Fab Plan, or research 7nm",
+          "any_of": [
+            {
+              "type": "client_contract",
+              "name": "Amazon AWS"
+            },
+            {
+              "type": "event",
+              "id": "arizona_fab_plan"
+            },
+            {
+              "type": "node",
+              "id": "7nm"
+            }
+          ]
+        },
+        {
+          "tier": "gold",
+          "hint_zh": "觸發「美方關稅與232條款」或「AI與CoWoS狂潮爆發」，或研發 3nm",
+          "hint_en": "Trigger 2025 US Tariffs, AI & CoWoS Boom, or research 3nm",
+          "any_of": [
+            {
+              "type": "event",
+              "id": "us_tariffs_2025"
+            },
+            {
+              "type": "event",
+              "id": "ai_cowos_boom"
+            },
+            {
+              "type": "node",
+              "id": "3nm"
+            }
+          ]
+        }
+      ],
+      "rival_nodes": []
+    },
+    "bitmain": {
+      "profile": {
+        "tier": "bronze",
+        "hint_zh": "收到加密貨幣 ASIC 訂單，或觸發「虛擬貨幣礦難衝擊」／研發 16nm",
+        "hint_en": "See a Crypto ASIC offer, trigger Crypto Mining Bust, or research 16nm",
+        "any_of": [
+          {
+            "type": "client_seen",
+            "name": "Crypto ASIC makers"
+          },
+          {
+            "type": "event",
+            "id": "cryptomining_bust"
+          },
+          {
+            "type": "node",
+            "id": "16nm"
+          }
+        ]
+      },
+      "notes": {
+        "tier": "gold",
+        "hint_zh": "與加密貨幣 ASIC 客戶簽約，或觸發「虛擬貨幣礦難衝擊」",
+        "hint_en": "Sign a Crypto ASIC contract, or trigger Crypto Mining Bust",
+        "any_of": [
+          {
+            "type": "client_contract",
+            "name": "Crypto ASIC makers"
+          },
+          {
+            "type": "event",
+            "id": "cryptomining_bust"
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "tier": "silver",
+          "hint_zh": "與加密貨幣 ASIC 客戶簽約，或研發 16nm",
+          "hint_en": "Sign a Crypto ASIC contract, or research 16nm",
+          "any_of": [
+            {
+              "type": "client_contract",
+              "name": "Crypto ASIC makers"
+            },
+            {
+              "type": "node",
+              "id": "16nm"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "觸發「7奈米製程殊死戰」或「虛擬貨幣礦難衝擊」",
+          "hint_en": "Trigger 7nm Race or Crypto Mining Bust",
+          "any_of": [
+            {
+              "type": "event",
+              "id": "7nm_race"
+            },
+            {
+              "type": "event",
+              "id": "cryptomining_bust"
+            }
+          ]
+        },
+        {
+          "tier": "gold",
+          "hint_zh": "觸發「供應鏈庫存大修正」或研發 5nm",
+          "hint_en": "Trigger Inventory Correction or research 5nm",
+          "any_of": [
+            {
+              "type": "event",
+              "id": "inventory_correction"
+            },
+            {
+              "type": "node",
+              "id": "5nm"
+            }
+          ]
+        }
+      ],
+      "rival_nodes": []
+    },
+    "umc": {
+      "profile": {
+        "tier": "bronze",
+        "hint_zh": "聯電進入代工競爭、扮演聯電，或觸發「同業轉型競爭」",
+        "hint_en": "Meet UMC as a rival, play as UMC, or trigger UMC Foundry Pivot",
+        "any_of": [
+          {
+            "type": "rival_active",
+            "id": "umc"
+          },
+          {
+            "type": "company_is",
+            "id": "umc"
+          },
+          {
+            "type": "event",
+            "id": "umc_foundry_pivot"
+          }
+        ]
+      },
+      "notes": {
+        "tier": "gold",
+        "hint_zh": "觸發「同業五合一重組」或「先進製程投資檢討」",
+        "hint_en": "Trigger UMC 5-in-1 Merger or UMC Sub-12nm Decision",
+        "any_of": [
+          {
+            "type": "event",
+            "id": "umc_five_in_one"
+          },
+          {
+            "type": "event",
+            "id": "umc_sub12_decision"
+          }
+        ]
+      },
+      "milestones": [],
+      "rival_nodes": [
+        {
+          "tier": "silver",
+          "hint_zh": "與聯電於 2um 交鋒、扮演聯電，或觸發「同業轉型競爭」",
+          "hint_en": "Meet UMC at 2um, play as UMC, or trigger UMC Foundry Pivot",
+          "any_of": [
+            {
+              "type": "rival_node",
+              "id": "umc",
+              "node": "2um"
+            },
+            {
+              "type": "company_is",
+              "id": "umc"
+            },
+            {
+              "type": "event",
+              "id": "umc_foundry_pivot"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "與對手於 0.8um 節點交鋒、研發 0.8um，或觸發「技術移轉抉擇」",
+          "hint_en": "Meet rival at 0.8um, research 0.8um, or trigger tech_transfer",
+          "any_of": [
+            {
+              "type": "rival_node",
+              "id": "umc",
+              "node": "0.8um"
+            },
+            {
+              "type": "node",
+              "id": "0.8um"
+            },
+            {
+              "type": "event",
+              "id": "tech_transfer"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "與對手於 0.35um 節點交鋒、研發 0.35um，或觸發「同業轉型競爭」",
+          "hint_en": "Meet rival at 0.35um, research 0.35um, or trigger umc_foundry_pivot",
+          "any_of": [
+            {
+              "type": "rival_node",
+              "id": "umc",
+              "node": "0.35um"
+            },
+            {
+              "type": "node",
+              "id": "0.35um"
+            },
+            {
+              "type": "event",
+              "id": "umc_foundry_pivot"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "與對手於 0.13um 節點交鋒、研發 0.13um，或觸發「銅製程與低介電」",
+          "hint_en": "Meet rival at 0.13um, research 0.13um, or trigger copper_lowk",
+          "any_of": [
+            {
+              "type": "rival_node",
+              "id": "umc",
+              "node": "0.13um"
+            },
+            {
+              "type": "node",
+              "id": "0.13um"
+            },
+            {
+              "type": "event",
+              "id": "copper_lowk"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "與對手於 65nm 節點交鋒、研發 65nm，或觸發「65奈米量產競爭」",
+          "hint_en": "Meet rival at 65nm, research 65nm, or trigger 65nm_competition",
+          "any_of": [
+            {
+              "type": "rival_node",
+              "id": "umc",
+              "node": "65nm"
+            },
+            {
+              "type": "node",
+              "id": "65nm"
+            },
+            {
+              "type": "event",
+              "id": "65nm_competition"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "與對手於 16nm 節點交鋒、研發 16nm，或觸發「FinFET電晶體過渡」",
+          "hint_en": "Meet rival at 16nm, research 16nm, or trigger finfet_transition",
+          "any_of": [
+            {
+              "type": "rival_node",
+              "id": "umc",
+              "node": "16nm"
+            },
+            {
+              "type": "node",
+              "id": "16nm"
+            },
+            {
+              "type": "event",
+              "id": "finfet_transition"
+            }
+          ]
+        }
+      ]
+    },
+    "chartered": {
+      "profile": {
+        "tier": "bronze",
+        "hint_zh": "特許進入市場、扮演特許，或觸發「晶圓代工價格戰」",
+        "hint_en": "Meet Chartered as a rival, play as Chartered, or trigger 1998 Price War",
+        "any_of": [
+          {
+            "type": "rival_active",
+            "id": "chartered"
+          },
+          {
+            "type": "company_is",
+            "id": "chartered"
+          },
+          {
+            "type": "event",
+            "id": "foundry_price_war_1998"
+          }
+        ]
+      },
+      "notes": {
+        "tier": "gold",
+        "hint_zh": "觸發「全球金融海嘯」或「40奈米良率陣痛」",
+        "hint_en": "Trigger Global Financial Crisis or 40nm Ramp",
+        "any_of": [
+          {
+            "type": "event",
+            "id": "global_financial_crisis"
+          },
+          {
+            "type": "event",
+            "id": "40nm_ramp"
+          }
+        ]
+      },
+      "milestones": [],
+      "rival_nodes": [
+        {
+          "tier": "silver",
+          "hint_zh": "與特許於 2um 交鋒、扮演特許，或觸發「晶圓代工價格戰」",
+          "hint_en": "Meet Chartered at 2um, play as Chartered, or trigger 1998 Price War",
+          "any_of": [
+            {
+              "type": "rival_node",
+              "id": "chartered",
+              "node": "2um"
+            },
+            {
+              "type": "company_is",
+              "id": "chartered"
+            },
+            {
+              "type": "event",
+              "id": "foundry_price_war_1998"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "與對手於 1um 節點交鋒、研發 1um，或觸發「技術移轉抉擇」",
+          "hint_en": "Meet rival at 1um, research 1um, or trigger tech_transfer",
+          "any_of": [
+            {
+              "type": "rival_node",
+              "id": "chartered",
+              "node": "1um"
+            },
+            {
+              "type": "node",
+              "id": "1um"
+            },
+            {
+              "type": "event",
+              "id": "tech_transfer"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "與對手於 0.5um 節點交鋒、研發 0.5um，或觸發「竹科三廠擴建」",
+          "hint_en": "Meet rival at 0.5um, research 0.5um, or trigger capacity_expansion",
+          "any_of": [
+            {
+              "type": "rival_node",
+              "id": "chartered",
+              "node": "0.5um"
+            },
+            {
+              "type": "node",
+              "id": "0.5um"
+            },
+            {
+              "type": "event",
+              "id": "capacity_expansion"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "與對手於 0.25um 節點交鋒、研發 0.25um，或觸發「0.25微米量產」",
+          "hint_en": "Meet rival at 0.25um, research 0.25um, or trigger 0.25um_node",
+          "any_of": [
+            {
+              "type": "rival_node",
+              "id": "chartered",
+              "node": "0.25um"
+            },
+            {
+              "type": "node",
+              "id": "0.25um"
+            },
+            {
+              "type": "event",
+              "id": "0.25um_node"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "與對手於 0.13um 節點交鋒、研發 0.13um，或觸發「銅製程與低介電」",
+          "hint_en": "Meet rival at 0.13um, research 0.13um, or trigger copper_lowk",
+          "any_of": [
+            {
+              "type": "rival_node",
+              "id": "chartered",
+              "node": "0.13um"
+            },
+            {
+              "type": "node",
+              "id": "0.13um"
+            },
+            {
+              "type": "event",
+              "id": "copper_lowk"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "與對手於 65nm 節點交鋒、研發 65nm，或觸發「65奈米量產競爭」",
+          "hint_en": "Meet rival at 65nm, research 65nm, or trigger 65nm_competition",
+          "any_of": [
+            {
+              "type": "rival_node",
+              "id": "chartered",
+              "node": "65nm"
+            },
+            {
+              "type": "node",
+              "id": "65nm"
+            },
+            {
+              "type": "event",
+              "id": "65nm_competition"
+            }
+          ]
+        }
+      ]
+    },
+    "samsung": {
+      "profile": {
+        "tier": "bronze",
+        "hint_zh": "三星進入代工市場、扮演三星，或觸發「65奈米量產競爭」",
+        "hint_en": "Meet Samsung Foundry, play as Samsung, or trigger 65nm Competition",
+        "any_of": [
+          {
+            "type": "rival_active",
+            "id": "samsung"
+          },
+          {
+            "type": "company_is",
+            "id": "samsung"
+          },
+          {
+            "type": "event",
+            "id": "65nm_competition"
+          }
+        ]
+      },
+      "notes": {
+        "tier": "gold",
+        "hint_zh": "觸發「獨家拿下巨頭訂單」或「2奈米GAA量產衝刺」",
+        "hint_en": "Trigger Apple A8 Order or 2nm GAA Ramp",
+        "any_of": [
+          {
+            "type": "event",
+            "id": "apple_a8_order"
+          },
+          {
+            "type": "event",
+            "id": "2nm_mass_production"
+          }
+        ]
+      },
+      "milestones": [],
+      "rival_nodes": [
+        {
+          "tier": "silver",
+          "hint_zh": "與對手於 0.18um 節點交鋒、研發 0.18um，或觸發「網路泡沫高峰」",
+          "hint_en": "Meet rival at 0.18um, research 0.18um, or trigger dotcom_boom_2000",
+          "any_of": [
+            {
+              "type": "rival_node",
+              "id": "samsung",
+              "node": "0.18um"
+            },
+            {
+              "type": "node",
+              "id": "0.18um"
+            },
+            {
+              "type": "event",
+              "id": "dotcom_boom_2000"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "與對手於 90nm 節點交鋒、研發 90nm，或觸發「浸潤式微影技術」",
+          "hint_en": "Meet rival at 90nm, research 90nm, or trigger immersion_litho",
+          "any_of": [
+            {
+              "type": "rival_node",
+              "id": "samsung",
+              "node": "90nm"
+            },
+            {
+              "type": "node",
+              "id": "90nm"
+            },
+            {
+              "type": "event",
+              "id": "immersion_litho"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "與對手於 40nm 節點交鋒、研發 40nm，或觸發「40奈米良率陣痛」",
+          "hint_en": "Meet rival at 40nm, research 40nm, or trigger 40nm_ramp",
+          "any_of": [
+            {
+              "type": "rival_node",
+              "id": "samsung",
+              "node": "40nm"
+            },
+            {
+              "type": "node",
+              "id": "40nm"
+            },
+            {
+              "type": "event",
+              "id": "40nm_ramp"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "與對手於 10nm 節點交鋒、研發 10nm，或觸發「7奈米製程殊死戰」",
+          "hint_en": "Meet rival at 10nm, research 10nm, or trigger 7nm_race",
+          "any_of": [
+            {
+              "type": "rival_node",
+              "id": "samsung",
+              "node": "10nm"
+            },
+            {
+              "type": "node",
+              "id": "10nm"
+            },
+            {
+              "type": "event",
+              "id": "7nm_race"
+            }
+          ]
+        },
+        {
+          "tier": "gold",
+          "hint_zh": "與對手於 5nm 節點交鋒、研發 5nm，或觸發「EUV量產元年突破」",
+          "hint_en": "Meet rival at 5nm, research 5nm, or trigger euv_mass_production",
+          "any_of": [
+            {
+              "type": "rival_node",
+              "id": "samsung",
+              "node": "5nm"
+            },
+            {
+              "type": "node",
+              "id": "5nm"
+            },
+            {
+              "type": "event",
+              "id": "euv_mass_production"
+            }
+          ]
+        },
+        {
+          "tier": "gold",
+          "hint_zh": "與對手於 2nm 節點交鋒、研發 2nm，或觸發「2奈米GAA量產衝刺」",
+          "hint_en": "Meet rival at 2nm, research 2nm, or trigger 2nm_mass_production",
+          "any_of": [
+            {
+              "type": "rival_node",
+              "id": "samsung",
+              "node": "2nm"
+            },
+            {
+              "type": "node",
+              "id": "2nm"
+            },
+            {
+              "type": "event",
+              "id": "2nm_mass_production"
+            }
+          ]
+        }
+      ]
+    },
+    "globalfoundries": {
+      "profile": {
+        "tier": "bronze",
+        "hint_zh": "格芯進入市場、扮演格芯，或觸發「40奈米良率陣痛」",
+        "hint_en": "Meet GlobalFoundries, play as GlobalFoundries, or trigger 40nm Ramp",
+        "any_of": [
+          {
+            "type": "rival_active",
+            "id": "globalfoundries"
+          },
+          {
+            "type": "company_is",
+            "id": "globalfoundries"
+          },
+          {
+            "type": "event",
+            "id": "40nm_ramp"
+          }
+        ]
+      },
+      "notes": {
+        "tier": "gold",
+        "hint_zh": "觸發「競爭對手退出7奈米」或「7奈米去留抉擇」",
+        "hint_en": "Trigger Rival Exits 7nm or GF 7nm Decision",
+        "any_of": [
+          {
+            "type": "event",
+            "id": "gf_drop_7nm"
+          },
+          {
+            "type": "event",
+            "id": "gf_7nm_decision"
+          }
+        ]
+      },
+      "milestones": [],
+      "rival_nodes": [
+        {
+          "tier": "silver",
+          "hint_zh": "與對手於 65nm 節點交鋒、研發 65nm，或觸發「65奈米量產競爭」",
+          "hint_en": "Meet rival at 65nm, research 65nm, or trigger 65nm_competition",
+          "any_of": [
+            {
+              "type": "rival_node",
+              "id": "globalfoundries",
+              "node": "65nm"
+            },
+            {
+              "type": "node",
+              "id": "65nm"
+            },
+            {
+              "type": "event",
+              "id": "65nm_competition"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "與對手於 40nm 節點交鋒、研發 40nm，或觸發「40奈米良率陣痛」",
+          "hint_en": "Meet rival at 40nm, research 40nm, or trigger 40nm_ramp",
+          "any_of": [
+            {
+              "type": "rival_node",
+              "id": "globalfoundries",
+              "node": "40nm"
+            },
+            {
+              "type": "node",
+              "id": "40nm"
+            },
+            {
+              "type": "event",
+              "id": "40nm_ramp"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "與對手於 28nm 節點交鋒、研發 28nm，或觸發「28奈米閘極之爭」",
+          "hint_en": "Meet rival at 28nm, research 28nm, or trigger 28nm_battle",
+          "any_of": [
+            {
+              "type": "rival_node",
+              "id": "globalfoundries",
+              "node": "28nm"
+            },
+            {
+              "type": "node",
+              "id": "28nm"
+            },
+            {
+              "type": "event",
+              "id": "28nm_battle"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "與對手於 16nm 節點交鋒、研發 16nm，或觸發「FinFET電晶體過渡」",
+          "hint_en": "Meet rival at 16nm, research 16nm, or trigger finfet_transition",
+          "any_of": [
+            {
+              "type": "rival_node",
+              "id": "globalfoundries",
+              "node": "16nm"
+            },
+            {
+              "type": "node",
+              "id": "16nm"
+            },
+            {
+              "type": "event",
+              "id": "finfet_transition"
+            }
+          ]
+        }
+      ]
+    },
+    "smic": {
+      "profile": {
+        "tier": "bronze",
+        "hint_zh": "中芯進入市場、扮演中芯，或觸發「網路泡沫破裂」",
+        "hint_en": "Meet SMIC as a rival, play as SMIC, or trigger Dot-com Bust",
+        "any_of": [
+          {
+            "type": "rival_active",
+            "id": "smic"
+          },
+          {
+            "type": "company_is",
+            "id": "smic"
+          },
+          {
+            "type": "event",
+            "id": "dotcom_bust"
+          }
+        ]
+      },
+      "notes": {
+        "tier": "gold",
+        "hint_zh": "觸發「地緣政治出口管制」或「成熟製程價格戰衝擊」",
+        "hint_en": "Trigger Export Controls or Mature Node Price War",
+        "any_of": [
+          {
+            "type": "event",
+            "id": "huawei_export_ban"
+          },
+          {
+            "type": "event",
+            "id": "spec_china_mature_war"
+          }
+        ]
+      },
+      "milestones": [],
+      "rival_nodes": [
+        {
+          "tier": "silver",
+          "hint_zh": "與對手於 0.35um 節點交鋒、研發 0.35um，或觸發「同業轉型競爭」",
+          "hint_en": "Meet rival at 0.35um, research 0.35um, or trigger umc_foundry_pivot",
+          "any_of": [
+            {
+              "type": "rival_node",
+              "id": "smic",
+              "node": "0.35um"
+            },
+            {
+              "type": "node",
+              "id": "0.35um"
+            },
+            {
+              "type": "event",
+              "id": "umc_foundry_pivot"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "與對手於 0.18um 節點交鋒、研發 0.18um，或觸發「網路泡沫高峰」",
+          "hint_en": "Meet rival at 0.18um, research 0.18um, or trigger dotcom_boom_2000",
+          "any_of": [
+            {
+              "type": "rival_node",
+              "id": "smic",
+              "node": "0.18um"
+            },
+            {
+              "type": "node",
+              "id": "0.18um"
+            },
+            {
+              "type": "event",
+              "id": "dotcom_boom_2000"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "與對手於 90nm 節點交鋒、研發 90nm，或觸發「浸潤式微影技術」",
+          "hint_en": "Meet rival at 90nm, research 90nm, or trigger immersion_litho",
+          "any_of": [
+            {
+              "type": "rival_node",
+              "id": "smic",
+              "node": "90nm"
+            },
+            {
+              "type": "node",
+              "id": "90nm"
+            },
+            {
+              "type": "event",
+              "id": "immersion_litho"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "與對手於 65nm 節點交鋒、研發 65nm，或觸發「65奈米量產競爭」",
+          "hint_en": "Meet rival at 65nm, research 65nm, or trigger 65nm_competition",
+          "any_of": [
+            {
+              "type": "rival_node",
+              "id": "smic",
+              "node": "65nm"
+            },
+            {
+              "type": "node",
+              "id": "65nm"
+            },
+            {
+              "type": "event",
+              "id": "65nm_competition"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "與對手於 28nm 節點交鋒、研發 28nm，或觸發「28奈米閘極之爭」",
+          "hint_en": "Meet rival at 28nm, research 28nm, or trigger 28nm_battle",
+          "any_of": [
+            {
+              "type": "rival_node",
+              "id": "smic",
+              "node": "28nm"
+            },
+            {
+              "type": "node",
+              "id": "28nm"
+            },
+            {
+              "type": "event",
+              "id": "28nm_battle"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "與對手於 7nm 節點交鋒、研發 7nm，或觸發「7奈米製程殊死戰」",
+          "hint_en": "Meet rival at 7nm, research 7nm, or trigger 7nm_race",
+          "any_of": [
+            {
+              "type": "rival_node",
+              "id": "smic",
+              "node": "7nm"
+            },
+            {
+              "type": "node",
+              "id": "7nm"
+            },
+            {
+              "type": "event",
+              "id": "7nm_race"
+            }
+          ]
+        }
+      ]
+    },
+    "intel_foundry": {
+      "profile": {
+        "tier": "bronze",
+        "hint_zh": "英特爾代工登場、收到 Intel 訂單、扮演英特爾，或觸發「英特爾稽核」",
+        "hint_en": "Meet Intel Foundry, see Intel offer, play as Intel, or trigger Intel Audit",
+        "any_of": [
+          {
+            "type": "rival_active",
+            "id": "intel_foundry"
+          },
+          {
+            "type": "client_seen",
+            "name": "Intel"
+          },
+          {
+            "type": "company_is",
+            "id": "intel_foundry"
+          },
+          {
+            "type": "event",
+            "id": "intel_audit"
+          }
+        ]
+      },
+      "notes": {
+        "tier": "gold",
+        "hint_zh": "觸發「晶片法案與全球擴廠」或「2奈米GAA量產衝刺」",
+        "hint_en": "Trigger CHIPS Act or 2nm GAA Ramp",
+        "any_of": [
+          {
+            "type": "event",
+            "id": "chips_act_subsidies"
+          },
+          {
+            "type": "event",
+            "id": "2nm_mass_production"
+          }
+        ]
+      },
+      "milestones": [
+        {
+          "tier": "gold",
+          "hint_zh": "與 Intel 簽約，或觸發「2奈米GAA量產衝刺」／研發 3nm",
+          "hint_en": "Sign with Intel, trigger 2nm GAA Ramp, or research 3nm",
+          "any_of": [
+            {
+              "type": "client_contract",
+              "name": "Intel"
+            },
+            {
+              "type": "event",
+              "id": "2nm_mass_production"
+            },
+            {
+              "type": "node",
+              "id": "3nm"
+            }
+          ]
+        }
+      ],
+      "rival_nodes": [
+        {
+          "tier": "silver",
+          "hint_zh": "與對手於 28nm 節點交鋒、研發 28nm，或觸發「28奈米閘極之爭」",
+          "hint_en": "Meet rival at 28nm, research 28nm, or trigger 28nm_battle",
+          "any_of": [
+            {
+              "type": "rival_node",
+              "id": "intel_foundry",
+              "node": "28nm"
+            },
+            {
+              "type": "node",
+              "id": "28nm"
+            },
+            {
+              "type": "event",
+              "id": "28nm_battle"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "與對手於 16nm 節點交鋒、研發 16nm，或觸發「FinFET電晶體過渡」",
+          "hint_en": "Meet rival at 16nm, research 16nm, or trigger finfet_transition",
+          "any_of": [
+            {
+              "type": "rival_node",
+              "id": "intel_foundry",
+              "node": "16nm"
+            },
+            {
+              "type": "node",
+              "id": "16nm"
+            },
+            {
+              "type": "event",
+              "id": "finfet_transition"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "與對手於 10nm 節點交鋒、研發 10nm，或觸發「7奈米製程殊死戰」",
+          "hint_en": "Meet rival at 10nm, research 10nm, or trigger 7nm_race",
+          "any_of": [
+            {
+              "type": "rival_node",
+              "id": "intel_foundry",
+              "node": "10nm"
+            },
+            {
+              "type": "node",
+              "id": "10nm"
+            },
+            {
+              "type": "event",
+              "id": "7nm_race"
+            }
+          ]
+        },
+        {
+          "tier": "gold",
+          "hint_zh": "與對手於 5nm 節點交鋒、研發 5nm，或觸發「EUV量產元年突破」",
+          "hint_en": "Meet rival at 5nm, research 5nm, or trigger euv_mass_production",
+          "any_of": [
+            {
+              "type": "rival_node",
+              "id": "intel_foundry",
+              "node": "5nm"
+            },
+            {
+              "type": "node",
+              "id": "5nm"
+            },
+            {
+              "type": "event",
+              "id": "euv_mass_production"
+            }
+          ]
+        },
+        {
+          "tier": "gold",
+          "hint_zh": "與對手於 3nm 節點交鋒、研發 3nm，或觸發「AI與CoWoS狂潮爆發」",
+          "hint_en": "Meet rival at 3nm, research 3nm, or trigger ai_cowos_boom",
+          "any_of": [
+            {
+              "type": "rival_node",
+              "id": "intel_foundry",
+              "node": "3nm"
+            },
+            {
+              "type": "node",
+              "id": "3nm"
+            },
+            {
+              "type": "event",
+              "id": "ai_cowos_boom"
+            }
+          ]
+        },
+        {
+          "tier": "gold",
+          "hint_zh": "與對手於 2nm 節點交鋒、研發 2nm，或觸發「2奈米GAA量產衝刺」",
+          "hint_en": "Meet rival at 2nm, research 2nm, or trigger 2nm_mass_production",
+          "any_of": [
+            {
+              "type": "rival_node",
+              "id": "intel_foundry",
+              "node": "2nm"
+            },
+            {
+              "type": "node",
+              "id": "2nm"
+            },
+            {
+              "type": "event",
+              "id": "2nm_mass_production"
+            }
+          ]
+        }
+      ]
+    },
+    "vanguard": {
+      "profile": {
+        "tier": "bronze",
+        "hint_zh": "觸發「浸潤式微影技術」或「DRAM市況慘跌」，或研發 0.18um",
+        "hint_en": "Trigger Immersion Lithography, DRAM Slump, or research 0.18um",
+        "any_of": [
+          {
+            "type": "event",
+            "id": "immersion_litho"
+          },
+          {
+            "type": "event",
+            "id": "dram_slump"
+          },
+          {
+            "type": "node",
+            "id": "0.18um"
+          }
+        ]
+      },
+      "notes": {
+        "tier": "gold",
+        "hint_zh": "觸發「疫情晶片荒」或「台海地緣政治緊張」，或研發 40nm",
+        "hint_en": "Trigger 2020 Chip Shortage, Taiwan Strait Tension, or research 40nm",
+        "any_of": [
+          {
+            "type": "event",
+            "id": "pandemic_shortage_2020"
+          },
+          {
+            "type": "event",
+            "id": "spec_taiwan_strait"
+          },
+          {
+            "type": "node",
+            "id": "40nm"
+          }
+        ]
+      },
+      "milestones": [],
+      "rival_nodes": [
+        {
+          "tier": "silver",
+          "hint_zh": "研發 0.18um，或觸發「網路泡沫高峰」",
+          "hint_en": "Research 0.18um or trigger dotcom_boom_2000",
+          "any_of": [
+            {
+              "type": "node",
+              "id": "0.18um"
+            },
+            {
+              "type": "event",
+              "id": "dotcom_boom_2000"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "研發 0.13um，或觸發「銅製程與低介電」",
+          "hint_en": "Research 0.13um or trigger copper_lowk",
+          "any_of": [
+            {
+              "type": "node",
+              "id": "0.13um"
+            },
+            {
+              "type": "event",
+              "id": "copper_lowk"
+            }
+          ]
+        }
+      ]
+    },
+    "psmc": {
+      "profile": {
+        "tier": "bronze",
+        "hint_zh": "觸發「台股資金狂潮」或「疫情晶片荒」，或研發 90nm",
+        "hint_en": "Trigger 1994 TAIEX Boom, 2020 Chip Shortage, or research 90nm",
+        "any_of": [
+          {
+            "type": "event",
+            "id": "taiex_boom_1994"
+          },
+          {
+            "type": "event",
+            "id": "pandemic_shortage_2020"
+          },
+          {
+            "type": "node",
+            "id": "90nm"
+          }
+        ]
+      },
+      "notes": {
+        "tier": "gold",
+        "hint_zh": "觸發「花蓮強震產線考驗」或「成熟製程價格戰衝擊」，或研發 40nm",
+        "hint_en": "Trigger 2024 Quake, Mature Node Price War, or research 40nm",
+        "any_of": [
+          {
+            "type": "event",
+            "id": "taiwan_quake_2024"
+          },
+          {
+            "type": "event",
+            "id": "spec_china_mature_war"
+          },
+          {
+            "type": "node",
+            "id": "40nm"
+          }
+        ]
+      },
+      "milestones": [],
+      "rival_nodes": [
+        {
+          "tier": "silver",
+          "hint_zh": "研發 90nm，或觸發「浸潤式微影技術」",
+          "hint_en": "Research 90nm or trigger immersion_litho",
+          "any_of": [
+            {
+              "type": "node",
+              "id": "90nm"
+            },
+            {
+              "type": "event",
+              "id": "immersion_litho"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "研發 65nm，或觸發「65奈米量產競爭」",
+          "hint_en": "Research 65nm or trigger 65nm_competition",
+          "any_of": [
+            {
+              "type": "node",
+              "id": "65nm"
+            },
+            {
+              "type": "event",
+              "id": "65nm_competition"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "研發 40nm，或觸發「40奈米良率陣痛」",
+          "hint_en": "Research 40nm or trigger 40nm_ramp",
+          "any_of": [
+            {
+              "type": "node",
+              "id": "40nm"
+            },
+            {
+              "type": "event",
+              "id": "40nm_ramp"
+            }
+          ]
+        }
+      ]
+    },
+    "tower": {
+      "profile": {
+        "tier": "bronze",
+        "hint_zh": "觸發「技術移轉抉擇」或「東日本大地震影響」，或研發 1um",
+        "hint_en": "Trigger Tech Transfer, Tohoku Quake, or research 1um",
+        "any_of": [
+          {
+            "type": "event",
+            "id": "tech_transfer"
+          },
+          {
+            "type": "event",
+            "id": "tohoku_quake"
+          },
+          {
+            "type": "node",
+            "id": "1um"
+          }
+        ]
+      },
+      "notes": {
+        "tier": "gold",
+        "hint_zh": "觸發「日歐海外合資建廠」或「跨國專利訴訟侵擾」，或研發 65nm",
+        "hint_en": "Trigger Japan/Europe JVs, Patent Lawsuit, or research 65nm",
+        "any_of": [
+          {
+            "type": "event",
+            "id": "japan_germany_fabs"
+          },
+          {
+            "type": "event",
+            "id": "rand_patent_lawsuit"
+          },
+          {
+            "type": "node",
+            "id": "65nm"
+          }
+        ]
+      },
+      "milestones": [],
+      "rival_nodes": [
+        {
+          "tier": "silver",
+          "hint_zh": "研發 1um，或觸發「技術移轉抉擇」",
+          "hint_en": "Research 1um or trigger tech_transfer",
+          "any_of": [
+            {
+              "type": "node",
+              "id": "1um"
+            },
+            {
+              "type": "event",
+              "id": "tech_transfer"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "研發 0.18um，或觸發「網路泡沫高峰」",
+          "hint_en": "Research 0.18um or trigger dotcom_boom_2000",
+          "any_of": [
+            {
+              "type": "node",
+              "id": "0.18um"
+            },
+            {
+              "type": "event",
+              "id": "dotcom_boom_2000"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "研發 65nm，或觸發「65奈米量產競爭」",
+          "hint_en": "Research 65nm or trigger 65nm_competition",
+          "any_of": [
+            {
+              "type": "node",
+              "id": "65nm"
+            },
+            {
+              "type": "event",
+              "id": "65nm_competition"
+            }
+          ]
+        }
+      ]
+    },
+    "hua_hong": {
+      "profile": {
+        "tier": "bronze",
+        "hint_zh": "觸發「0.25微米量產」或「地緣政治出口管制」，或研發 0.5um",
+        "hint_en": "Trigger 0.25um Volume, Export Controls, or research 0.5um",
+        "any_of": [
+          {
+            "type": "event",
+            "id": "0.25um_node"
+          },
+          {
+            "type": "event",
+            "id": "huawei_export_ban"
+          },
+          {
+            "type": "node",
+            "id": "0.5um"
+          }
+        ]
+      },
+      "notes": {
+        "tier": "gold",
+        "hint_zh": "觸發「地緣政治出口管制」或「成熟製程價格戰衝擊」，或研發 28nm",
+        "hint_en": "Trigger Export Controls, Mature Node Price War, or research 28nm",
+        "any_of": [
+          {
+            "type": "event",
+            "id": "huawei_export_ban"
+          },
+          {
+            "type": "event",
+            "id": "spec_china_mature_war"
+          },
+          {
+            "type": "node",
+            "id": "28nm"
+          }
+        ]
+      },
+      "milestones": [],
+      "rival_nodes": [
+        {
+          "tier": "silver",
+          "hint_zh": "研發 0.5um，或觸發「竹科三廠擴建」",
+          "hint_en": "Research 0.5um or trigger capacity_expansion",
+          "any_of": [
+            {
+              "type": "node",
+              "id": "0.5um"
+            },
+            {
+              "type": "event",
+              "id": "capacity_expansion"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "研發 0.13um，或觸發「銅製程與低介電」",
+          "hint_en": "Research 0.13um or trigger copper_lowk",
+          "any_of": [
+            {
+              "type": "node",
+              "id": "0.13um"
+            },
+            {
+              "type": "event",
+              "id": "copper_lowk"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "研發 90nm，或觸發「浸潤式微影技術」",
+          "hint_en": "Research 90nm or trigger immersion_litho",
+          "any_of": [
+            {
+              "type": "node",
+              "id": "90nm"
+            },
+            {
+              "type": "event",
+              "id": "immersion_litho"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "研發 28nm，或觸發「28奈米閘極之爭」",
+          "hint_en": "Research 28nm or trigger 28nm_battle",
+          "any_of": [
+            {
+              "type": "node",
+              "id": "28nm"
+            },
+            {
+              "type": "event",
+              "id": "28nm_battle"
+            }
+          ]
+        }
+      ]
+    },
+    "rapidus": {
+      "profile": {
+        "tier": "bronze",
+        "hint_zh": "觸發「晶片法案與全球擴廠」或「日歐海外合資建廠」，或研發 3nm",
+        "hint_en": "Trigger CHIPS Act, Japan/Europe JVs, or research 3nm",
+        "any_of": [
+          {
+            "type": "event",
+            "id": "chips_act_subsidies"
+          },
+          {
+            "type": "event",
+            "id": "japan_germany_fabs"
+          },
+          {
+            "type": "node",
+            "id": "3nm"
+          }
+        ]
+      },
+      "notes": {
+        "tier": "gold",
+        "hint_zh": "觸發「2奈米GAA量產衝刺」或「日歐海外合資建廠」，或研發 2nm",
+        "hint_en": "Trigger 2nm GAA Ramp, Japan/Europe JVs, or research 2nm",
+        "any_of": [
+          {
+            "type": "event",
+            "id": "2nm_mass_production"
+          },
+          {
+            "type": "event",
+            "id": "japan_germany_fabs"
+          },
+          {
+            "type": "node",
+            "id": "2nm"
+          }
+        ]
+      },
+      "milestones": [],
+      "rival_nodes": []
+    },
+    "nexchip": {
+      "profile": {
+        "tier": "bronze",
+        "hint_zh": "觸發「疫情晶片荒」或「成熟製程價格戰衝擊」，或研發 40nm",
+        "hint_en": "Trigger 2020 Chip Shortage, Mature Node Price War, or research 40nm",
+        "any_of": [
+          {
+            "type": "event",
+            "id": "pandemic_shortage_2020"
+          },
+          {
+            "type": "event",
+            "id": "spec_china_mature_war"
+          },
+          {
+            "type": "node",
+            "id": "40nm"
+          }
+        ]
+      },
+      "notes": {
+        "tier": "gold",
+        "hint_zh": "觸發「供應鏈庫存大修正」或「成熟製程價格戰衝擊」，或研發 28nm",
+        "hint_en": "Trigger Inventory Correction, Mature Node Price War, or research 28nm",
+        "any_of": [
+          {
+            "type": "event",
+            "id": "inventory_correction"
+          },
+          {
+            "type": "event",
+            "id": "spec_china_mature_war"
+          },
+          {
+            "type": "node",
+            "id": "28nm"
+          }
+        ]
+      },
+      "milestones": [],
+      "rival_nodes": [
+        {
+          "tier": "silver",
+          "hint_zh": "研發 0.18um，或觸發「網路泡沫高峰」",
+          "hint_en": "Research 0.18um or trigger dotcom_boom_2000",
+          "any_of": [
+            {
+              "type": "node",
+              "id": "0.18um"
+            },
+            {
+              "type": "event",
+              "id": "dotcom_boom_2000"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "研發 40nm，或觸發「40奈米良率陣痛」",
+          "hint_en": "Research 40nm or trigger 40nm_ramp",
+          "any_of": [
+            {
+              "type": "node",
+              "id": "40nm"
+            },
+            {
+              "type": "event",
+              "id": "40nm_ramp"
+            }
+          ]
+        }
+      ]
+    },
+    "db_hitek": {
+      "profile": {
+        "tier": "bronze",
+        "hint_zh": "觸發「亞洲金融風暴」或「銅製程與低介電」，或研發 0.35um",
+        "hint_en": "Trigger Asian Financial Crisis, Copper & Low-k, or research 0.35um",
+        "any_of": [
+          {
+            "type": "event",
+            "id": "asian_financial_crisis"
+          },
+          {
+            "type": "event",
+            "id": "copper_lowk"
+          },
+          {
+            "type": "node",
+            "id": "0.35um"
+          }
+        ]
+      },
+      "notes": {
+        "tier": "gold",
+        "hint_zh": "觸發「東日本大地震影響」或「台海地緣政治緊張」，或研發 90nm",
+        "hint_en": "Trigger Tohoku Quake, Taiwan Strait Tension, or research 90nm",
+        "any_of": [
+          {
+            "type": "event",
+            "id": "tohoku_quake"
+          },
+          {
+            "type": "event",
+            "id": "spec_taiwan_strait"
+          },
+          {
+            "type": "node",
+            "id": "90nm"
+          }
+        ]
+      },
+      "milestones": [],
+      "rival_nodes": [
+        {
+          "tier": "silver",
+          "hint_zh": "研發 0.35um，或觸發「同業轉型競爭」",
+          "hint_en": "Research 0.35um or trigger umc_foundry_pivot",
+          "any_of": [
+            {
+              "type": "node",
+              "id": "0.35um"
+            },
+            {
+              "type": "event",
+              "id": "umc_foundry_pivot"
+            }
+          ]
+        },
+        {
+          "tier": "silver",
+          "hint_zh": "研發 90nm，或觸發「浸潤式微影技術」",
+          "hint_en": "Research 90nm or trigger immersion_litho",
+          "any_of": [
+            {
+              "type": "node",
+              "id": "90nm"
+            },
+            {
+              "type": "event",
+              "id": "immersion_litho"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

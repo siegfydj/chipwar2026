@@ -8,6 +8,11 @@ import math
 from typing import Optional
 
 from . import competitors as comp
+from . import order_battle as ob
+from . import loan_quiz as lq
+from . import rd_team as rdt
+from . import rd_materials as rm
+from . import intel_trophies as it
 from . import events as ev
 from . import market as mkt
 from . import negotiation as nego
@@ -62,6 +67,72 @@ def _event_category(event_id: str) -> str:
         return "customer"
     return "market"
 
+_EFFECT_LABELS = {
+    "company.cash": ("資金", "Cash"), "company.trust": ("客戶信任", "Customer trust"),
+    "company.yield_all": ("全廠良率", "Yield (all fabs)"), "company.rd_cost_mult": ("研發成本", "R&D cost"),
+    "market.demand_mult": ("市場需求", "Market demand"), "market.price_mult": ("晶圓價格", "Wafer prices"),
+    "market.sentiment": ("股市氣氛", "Market sentiment"), "market.base_rate": ("基準利率", "Base rate"),
+}
+# effects that are good for the player when they go up (base_rate and R&D cost are good when they go down)
+_LOWER_IS_BETTER = {"company.rd_cost_mult", "market.base_rate"}
+
+
+def effect_summary(g, effects) -> list:
+    """Readable chips for event effects, e.g. 良率 +12% · 研發成本 −15%（12 季）. Playtest 2026-12-02:
+    the event dialog showed only the cash cost, so non-cash consequences were invisible."""
+    out = []
+    zh = g.lang != "en"
+    for e in effects or []:
+        if "add_trait" in e:
+            t = e["add_trait"]
+            out.append({"text": t.get("label_zh" if zh else "label_en", t.get("label_zh", t.get("type", ""))), "good": False})
+            continue
+        path, op, v = e.get("path", ""), e.get("op", "add"), float(e.get("value", 0))
+        if path == "company.rd_cost_mult" and not g.cfg.get("event_rd_effects", {}).get("enabled", False):
+            continue
+        if path.startswith("rival."):
+            rid, attr = path.split(".")[1:3]
+            r = next((x for x in g.rivals if x.id == rid), None)
+            name = r.name if r else rid
+            label = {"lag_offset": ("技術進度", "tech timing"), "strength": ("競爭力", "strength"),
+                     "price_aggr": ("殺價力道", "price aggression")}.get(attr, (attr, attr))
+            good = (v > 0) if attr == "lag_offset" else (v < 0)
+            if attr == "lag_offset":
+                txt = (f"{name} {label[0]} {'延後' if v > 0 else '提前'} {abs(v):g} 年" if zh
+                       else f"{name} {label[1]} {'delayed' if v > 0 else 'advanced'} {abs(v):g} yr")
+            else:
+                txt = f"{name} {label[0 if zh else 1]} {v:+g}"
+            out.append({"text": txt, "good": good})
+            continue
+        if path == "company.cash" and op == "add":
+            continue                       # already in the choice label (−800億)
+        lab = _EFFECT_LABELS.get(path, (path, path))[0 if zh else 1]
+        if op == "mul":
+            delta = v - 1
+            txt = f"{lab} {delta * 100:+.0f}%"
+        elif path in ("company.yield_all",):
+            delta = v
+            txt = f"{lab} {v * 100:+.0f}%"
+        elif path.startswith("market.") and path != "market.base_rate":
+            delta = v
+            txt = f"{lab} {v * 100:+.0f}%"
+        elif path == "market.base_rate":
+            delta = v
+            txt = f"{lab} {v * 100:+.2f}%"
+        else:
+            delta = v
+            txt = f"{lab} {v:+g}"
+        if op == "set":
+            txt = f"{lab} = {v:g}"
+            delta = 0
+        dur = e.get("duration")
+        if dur:
+            txt += f"（{dur} 季）" if zh else f" ({dur} qtrs)"
+        good = (delta < 0) if path in _LOWER_IS_BETTER else (delta > 0)
+        out.append({"text": txt, "good": good})
+    return out
+
+
 def state(game=None) -> dict:
     g = game if game is not None else G
     co = g.player
@@ -77,6 +148,7 @@ def state(game=None) -> dict:
     free = {n["node"]: n["capacity"] - n["committed"] for n in nodes}
     best_shares = comp.shares(g, co.best_node)
     risks = [g.offer_risk(i) for i in range(len(g.offers))]
+    fab_nodes = {f.node for f in co.fabs}            # operational or under construction
     best = co.best_node
     done = set(co.researched)
     avail = set(g.research_targets())
@@ -124,7 +196,9 @@ def state(game=None) -> dict:
         ok = ev.available_choices(g, e)
         pe = {"id": e["id"], "title": e["title"], "text": e.get("text", ""),
               "category": _event_category(e["id"]),
-              "choices": [{"label": c.get("label", ""), "enabled": ok[i]} for i, c in enumerate(choices)]}
+              "effects": effect_summary(g, e.get("effects")),
+              "choices": [{"label": c.get("label", ""), "enabled": ok[i],
+                           "effects": effect_summary(g, c.get("effects"))} for i, c in enumerate(choices)]}
     out = {
         "date": g.date, "year": g.year, "quarter": g.quarter, "lang": g.lang,
         "end_year": g.cfg["end_year"], "start_year": g.cfg["start_year"],
@@ -147,6 +221,11 @@ def state(game=None) -> dict:
                     "share_on_best": _r(best_shares.get(r.name, 0.0), 3)}
                    for r in g.rivals if r.node],
         "player_share_on_best": _r(best_shares.get("player", 1.0), 3),
+        "order_battle": {"enabled": ob.enabled(g), "open": ob.open_count(g)},
+        "loan_quiz": lq.enabled(g),
+        "rd_team": rdt.view(g),
+        "rd_materials": rm.view(g),
+        "intel_trophies": it.view(g),
         "battle": {"won": g.battle["won"], "lost": g.battle["lost"],
                    "lost_total": sum(g.battle["lost"].values())},
         "difficulty": g.difficulty,
@@ -155,14 +234,24 @@ def state(game=None) -> dict:
         "offers": [{"index": i, "client": o.client_name, "node": o.tech_node, "wafers": o.wafers_per_quarter,
                     "price": o.price_per_wafer, "quarters": o.quarters_left,
                     "fits": not risks[i]["risky"], "risk": risks[i],
-                    "relation": _r(g.relation(o.client_name), 0)}
+                    "relation": _r(g.relation(o.client_name), 0),
+                    "has_fab": o.tech_node in fab_nodes,
+                    "battle": ({"status": o.battle["status"], "rival": o.battle["rival"], "needs": o.battle["needs"],
+                                "result": o.battle.get("result"), "played": len(o.battle["rounds"])}
+                               if o.battle else None)}
                    for i, o in enumerate(g.offers)],
         "techs": techs,
         "research": {"suggested": sug, "next_node": g.next_research_node(),
                      "targets": [t for t in techs if t.get("status") == "available"]},
         "build": {"node": best, "cost": _r(g.fab_cost(best), 1),
                   "quarters": g.tech_tree[best].build_quarters,
-                  "capacity": g.tech_tree[best].fab_capacity},
+                  "capacity": g.tech_tree[best].fab_capacity,
+                  # playtest 2026-12-02: any researched node can be built, so a skipped node (e.g. 0.25um)
+                  # is not lost for good once the next node is researched
+                  "options": [{"node": n, "cost": _r(g.fab_cost(n), 1), "quarters": g.tech_tree[n].build_quarters,
+                               "capacity": g.tech_tree[n].fab_capacity, "demand": _r(mkt.addressable(g, n), 1),
+                               "has_fab": n in fab_nodes, "best": n == best}
+                              for n in reversed(co.unlocked_nodes)]},
         "finance": {
             "bank_available": _r(finance.bank_credit_available(g), 1),
             "credit_limit": _r(finance.bank_credit_available(g) + sum(
@@ -387,6 +476,54 @@ def get_state() -> str:
     return _wrap(lambda: None)
 
 
+def quiz_start(amount) -> str:
+    """Bank briefing quiz (loan_quiz.py)."""
+    return _wrap(lambda: lq.start(G, float(amount)), action="loan")
+
+
+def quiz_submit(answers) -> str:
+    if isinstance(answers, str):
+        answers = json.loads(answers)
+    return _wrap(lambda: lq.submit(G, [str(a) for a in answers]), action="loan")
+
+
+def rd_hire(cid) -> str:
+    """R&D team (rd_team.py): hire one of this quarter's candidates."""
+    return _wrap(lambda: rdt.hire(G, str(cid)), action="research")
+
+
+def tune_try(values) -> str:
+    """調機 minigame (rd_materials.py): one test run with three knob positions (0-based)."""
+    if isinstance(values, str):
+        values = json.loads(values)
+    return _wrap(lambda: rm.tune(G, [int(v) for v in values]), action="research")
+
+
+def tune_auto() -> str:
+    return _wrap(lambda: rm.auto(G), action="research")
+
+
+def rd_dismiss(index) -> str:
+    return _wrap(lambda: rdt.dismiss(G, int(index)), action="research")
+
+
+def battle_start(index) -> str:
+    """Order card battle (order_battle.py): deal the hands; result = battle view."""
+    return _wrap(lambda: ob.start(G, int(index)), action="battle")
+
+
+def battle_play(index, card) -> str:
+    return _wrap(lambda: ob.play_card(G, int(index), str(card)), action="battle")
+
+
+def battle_auto(index) -> str:
+    return _wrap(lambda: ob.auto(G, int(index)), action="battle")
+
+
+def battle_auto_all() -> str:
+    return _wrap(lambda: ob.auto_all(G), action="battle")
+
+
 def accept(index) -> str:
     return _wrap(G.accept_offer, int(index), action="accept")
 
@@ -415,7 +552,7 @@ def accept_all() -> str:
         if not action_checks.safe_offer_count(G):
             raise ActionError("accept_all_empty")
         while True:
-            safe = [i for i in range(len(G.offers)) if not G.offer_risk(i)["risky"]]
+            safe = [i for i in range(len(G.offers)) if action_checks.acceptable(G, i)]
             if not safe:
                 return taken
             G.accept_offer(max(safe, key=lambda i: G.offers[i].price_per_wafer))
@@ -428,8 +565,8 @@ def research(amount, target=None) -> str:
     return _wrap(lambda: G.research(min(float(amount), max(0.0, G.player.cash)), target or None), action="research")
 
 
-def build_fab() -> str:
-    return _wrap(lambda: G.build_fab() and None, action="build_fab")
+def build_fab(node=None) -> str:
+    return _wrap(lambda: G.build_fab(node or None) and None, action="build_fab")
 
 
 def set_fx_policy(hedge, retention) -> str:
