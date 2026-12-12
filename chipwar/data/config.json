@@ -417,8 +417,11 @@
   },
   "event_rd_effects": {
     "_doc": "Playtest 2026-12-02: event choices may carry company.rd_cost_mult (R&D cost multiplier, usually with a duration). Off until balance passes; when off those effects are skipped and hidden.",
-    "enabled": false
+    "enabled": false,
+    "min_mult": 0.75,
+    "max_mult": 1.25
   },
+  "rd_bonus_floor": 0.5,
   "order_battle": {
     "_doc": "Owner playtest 2026-12-02: every contested offer is a 3-round card duel (order_battle.py). Off until balance passes. AI resolve = the hidden roll (small win or big loss), so skipping keeps today's odds.",
     "enabled": false,

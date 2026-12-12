@@ -92,3 +92,18 @@ def test_save_roundtrip():
     g.player.codev = 2
     g2 = save.from_dict(save.to_dict(g))
     assert g2.player.tuning == g.player.tuning and g2.player.codev == 2
+
+
+def test_rd_bonuses_clamped_and_floored():
+    g = _g()
+    g.cfg["event_rd_effects"]["enabled"] = True
+    tid = _node(g)
+    g.player.rd_cost_mult = 1.0
+    base = g.tech_cost(tid)
+    g.player.process_data = 0
+    g.player.rd_cost_mult = 0.4                     # stacked events: clamped to 0.75
+    assert g.tech_cost(tid) == pytest.approx(base * 0.75)
+    g.player.process_data = 4                       # 0.75 * 0.80 = 0.60
+    assert g.tech_cost(tid) == pytest.approx(base * 0.60)
+    g.cfg["rd_bonus_floor"] = 0.65
+    assert g.tech_cost(tid) == pytest.approx(base * 0.65)
