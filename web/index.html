@@ -3089,7 +3089,7 @@ function meetingCardHtml(o) {
   const rules = o.card && o.card.rules;
   const isWin = !(o.card && o.card.special_kind) && rules && rules.relation === "win" && rules.multiplier && rules.multiplier !== 1;
   const cls = ["meeting-card", isWin ? "mc-win" : "", o.card && o.card.special_kind ? "mc-special" : ""].filter(Boolean).join(" ");
-  const badge = o.card && o.card.special_kind ? specialLabel(o.card.special_kind, o.card.stance) : stanceBadge(o.card && o.card.stance, rules);
+  const badge = o.card && o.card.special_kind ? specialLabel(o.card.special_kind, o.card.stance, o.card.gigo_level) : stanceBadge(o.card && o.card.stance, rules);
   const ribbon = isWin ? `<span class="mc-ribbon">${T("剋制", "COUNTER")} ×${rules.multiplier}</span>` : "";
   const metaHtml = (o.meta || []).filter(Boolean).map(m => `<small>${esc(m)}</small>`).join("");
   const reasonHtml = !o.playable && o.reason ? `<small class="reason">${esc(o.reason)}</small>` : "";
