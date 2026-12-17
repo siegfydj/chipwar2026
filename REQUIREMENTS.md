@@ -723,3 +723,4 @@
 - 2026-12-10｜PR #137｜Gate A negotiation stage art (T deck default), lands #84｜需求: 無｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無
 - 2026-12-10｜PR #84｜[ART DRAFT] Negotiation Stage V3 — BeOS theater, 2 portrait styles, H/T cards (G｜需求: 無｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無
 - 2026-12-17｜PR #132｜[Claude] 試玩回報改善＋接單卡牌戰＋借款簡報（新玩法預設關）｜需求: 無｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: Claude
+- 2026-12-17｜PR #133｜[Claude] docs: REQUIREMENTS 補登 T19 F2 與 T21 的驗收條件與證據（R-008、R-009、R-027）｜需求: R-008, R-009, R-027｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無，待非
