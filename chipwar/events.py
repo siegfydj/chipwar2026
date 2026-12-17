@@ -110,6 +110,8 @@ def apply_effects(eng: "SemiconductorEngine", effects: List[dict], source: str =
             from .traits import add
             add(eng, e["add_trait"])
             continue
+        if e.get("path") == "company.rd_cost_mult" and not eng.cfg.get("event_rd_effects", {}).get("enabled", False):
+            continue                    # R&D-cost event effects stay off until balance passes
         dur = e.get("duration")
         if dur:
             eng.add_modifier(e["path"], e["op"], e["value"], dur, source)
