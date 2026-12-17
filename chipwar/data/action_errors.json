@@ -670,5 +670,85 @@
     "label_en": "Poachable executive",
     "hint_zh": "創辦人不會離開自己的公司。",
     "hint_en": "Founders do not leave their own company."
+  },
+  "battle_open": {
+    "zh": "這張訂單要先打接單戰（或交給 AI 代打）",
+    "en": "Fight the order battle first (or let the AI resolve it).",
+    "label_zh": "接單戰已結束",
+    "label_en": "Order battle resolved",
+    "hint_zh": "按「開戰」或「AI 代打」。",
+    "hint_en": "Press Battle or AI resolve."
+  },
+  "battle_not_open": {
+    "zh": "這張訂單沒有進行中的接單戰",
+    "en": "This offer has no open order battle.",
+    "label_zh": "接單戰進行中",
+    "label_en": "Order battle open",
+    "hint_zh": "重新整理訂單清單。",
+    "hint_en": "Refresh the offer list."
+  },
+  "battle_card_missing": {
+    "zh": "手上沒有這張牌：{card}",
+    "en": "Card not in hand: {card}",
+    "label_zh": "手上有這張牌",
+    "label_en": "Card in hand",
+    "hint_zh": "從手牌中選一張。",
+    "hint_en": "Pick a card from your hand."
+  },
+  "quiz_missing": {
+    "zh": "沒有進行中的銀行簡報",
+    "en": "No bank briefing in progress.",
+    "label_zh": "銀行簡報進行中",
+    "label_en": "Bank briefing open",
+    "hint_zh": "重新按「親自簡報」。",
+    "hint_en": "Start the briefing again."
+  },
+  "quiz_answers": {
+    "zh": "每一題都要選一個回答",
+    "en": "Answer every question.",
+    "label_zh": "每題都已作答",
+    "label_en": "All questions answered",
+    "hint_zh": "每題選一個回答方式。",
+    "hint_en": "Pick one answer style per question."
+  },
+  "recruit_missing": {
+    "zh": "找不到這位候選人（本季已招募或名單已更新）",
+    "en": "That candidate is no longer available.",
+    "label_zh": "候選人在名單上",
+    "label_en": "Candidate available",
+    "hint_zh": "每季會有新的三位候選人。",
+    "hint_en": "Three new candidates arrive every quarter."
+  },
+  "recruit_team_full": {
+    "zh": "研發團隊已滿（最多 {max} 人）",
+    "en": "The R&D team is full (max {max}).",
+    "label_zh": "團隊未滿",
+    "label_en": "Team has room",
+    "hint_zh": "先請一位成員離開。",
+    "hint_en": "Let a member go first."
+  },
+  "recruit_cash": {
+    "zh": "簽約金 {cost} 億，現金只有 {cash} 億",
+    "en": "Signing fee {cost} exceeds cash {cash}.",
+    "label_zh": "現金足夠",
+    "label_en": "Enough cash",
+    "hint_zh": "先借款或等下一季營收。",
+    "hint_en": "Borrow or wait for next quarter's revenue."
+  },
+  "tuning_not_open": {
+    "zh": "現在沒有要調機的製程",
+    "en": "There is no tuning session open.",
+    "label_zh": "有待調機的製程",
+    "label_en": "Tuning session open",
+    "hint_zh": "每完成一個新製程節點會開一場調機。",
+    "hint_en": "Each new process node opens a tuning session."
+  },
+  "tuning_bad_values": {
+    "zh": "每個旋鈕要在 1～{steps} 格之間",
+    "en": "Each knob must be between 1 and {steps}.",
+    "label_zh": "旋鈕值有效",
+    "label_en": "Valid knob values",
+    "hint_zh": "三個旋鈕都要設定。",
+    "hint_en": "Set all three knobs."
   }
 }

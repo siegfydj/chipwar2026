@@ -250,7 +250,13 @@ def _core(g, action, args):
 
 def safe_offer_count(g) -> int:
     """Offers that can be accepted without delivery risk (shared by accept_all and its preflight)."""
-    return sum(1 for i in range(len(g.offers)) if not g.offer_risk(i)["risky"])
+    return sum(1 for i in range(len(g.offers)) if acceptable(g, i))
+
+
+def acceptable(g, i) -> bool:
+    """No delivery risk and no open order battle (order_battle.py) on offer i."""
+    b = g.offers[i].battle
+    return not (b and b.get("status") == "open") and not g.offer_risk(i)["risky"]
 
 
 def attempt_load(text, lang=None):

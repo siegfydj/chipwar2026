@@ -63,6 +63,7 @@ class Contract:
     price_per_wafer: float      # 萬, fixed at signing
     quarters_left: int
     shortfalls: int = 0         # quarters this contract was short-delivered
+    battle: Optional[dict] = None   # order_battle.py: open/done card duel on a contested offer (None = none)
 
 
 @dataclass
@@ -99,6 +100,12 @@ class Company:
     tech_yield: float = 0.0       # base-yield bonus for new fabs (tech effects + company bonus)
     tech_price: float = 1.0       # price multiplier on the leading node
     fab_cost_mult: float = 1.0
+    rd_cost_mult: float = 1.0     # event effect company.rd_cost_mult (config event_rd_effects)
+    rd_team: List[dict] = field(default_factory=list)        # hired R&D engineers (rd_team.py)
+    recruit_pool: List[dict] = field(default_factory=list)   # this quarter's 3 candidates (rd_team.py)
+    process_data: float = 0.0     # 製程數據 (rd_materials.py)
+    codev: int = 0                # 客戶共同開發 tokens (rd_materials.py)
+    tuning: Optional[dict] = None # open/finished 調機 minigame (rd_materials.py)
     traits: List[dict] = field(default_factory=list)   # company handicaps/perks (traits.py)
     capacity_mult: float = 1.0
     listed: bool = False
