@@ -91,6 +91,14 @@ async def main():
                 R["meeting_after_card"] = {"before": before["sec"], "after": after["sec"], "screen": after["screen"]}
             await tick(30); s4 = await snap(); R["meeting_after_timeout"] = s4
             await pg.screenshot(path=f"{OUT}/t21_{label}_after_timeout.png")
+            # ---- 60 s option, and the clock pauses while the tab is in the background
+            await load(MEETING); await pg.select_option('[data-turn-pref]', '60'); await tick(0.5)
+            R["limit_60"] = await snap()
+            await tick(5); h0 = await snap()
+            HIDE = "v => { Object.defineProperty(document, 'hidden', {configurable: true, get: () => v}); document.dispatchEvent(new Event('visibilitychange')); }"
+            await pg.evaluate(HIDE, True); await tick(40); await pg.evaluate(HIDE, False); await tick(0.3); h1 = await snap()
+            R["background_pause"] = {"before": h0["sec"], "after_40s_hidden": h1["sec"], "screen": h1["screen"]}
+            await pg.select_option('[data-turn-pref]', '30')
             # ---- no limit never fires
             await load(MEETING); await pg.select_option('[data-turn-pref]', 'off'); await tick(1)
             n0 = await snap(); await tick(300); n1 = await snap(); R["nolimit"] = {"before": n0, "after_300s": n1}
@@ -111,13 +119,16 @@ async def main():
                 await tick(31); f3 = await snap(); R["finance_after_timeout"] = f3
                 R["finance_company"] = {"before": cash0, "after": await pg.evaluate("({cash:S.company.cash, debt:S.company.debt})")}
             g = lambda k, f: (R.get(k) or {}).get(f)
+            # card check: only the 0.3 s that passed may be lost (a reset would jump up by up to 30)
             R["checks"] = {
                 "meeting_timer_starts_30s": g("meeting_open", "sec") == 30 and g("meeting_open", "clock") == "ok",
                 "meeting_overlay_covers_viewport": g("meeting_open", "screenInView") is True,
                 "meeting_warns_at_or_below_10s": g("meeting_after_20s", "clock") == "warn" and g("meeting_after_20s", "sec") <= 10,
                 "overtime_adds_15s_once": g("meeting_after_overtime", "sec") in (23, 24) and (g("meeting_after_overtime", "ot") or {}).get("count") == 1 and (g("meeting_after_overtime", "ot") or {}).get("disabled") is True,
                 "second_overtime_same_round_refused": (g("meeting_second_overtime_same_round", "ot") or {}).get("count") == 1 and (g("meeting_second_overtime_same_round", "sec") or 99) <= 24,
-                "playing_a_card_keeps_deadline": (R.get("meeting_after_card") is None) or R["meeting_after_card"]["before"] == R["meeting_after_card"]["after"],
+                "playing_a_card_keeps_deadline": (R.get("meeting_after_card") is None) or 0 <= R["meeting_after_card"]["before"] - R["meeting_after_card"]["after"] <= 1,
+                "limit_60_starts_60s": g("limit_60", "sec") == 60,
+                "background_tab_pauses_clock": (R.get("background_pause") or {}).get("screen") is True and 0 <= R["background_pause"]["before"] - R["background_pause"]["after_40s_hidden"] <= 1,
                 "meeting_timeout_delegates_and_closes": g("meeting_after_timeout", "screen") is False,
                 "no_limit_never_fires": g("nolimit", "after_300s") is not None and R["nolimit"]["after_300s"]["screen"] is True and R["nolimit"]["after_300s"]["clock"] == "off",
                 "finance_timer_starts_30s_two_alarms": g("finance_open", "sec") == 30 and (g("finance_open", "ot") or {}).get("count") == 2,
