@@ -180,7 +180,7 @@
   - [x] 豁免（擋對手某姿態一回合）、陷阱（蓋牌、觸發一次）、全域條件（每場一張）與數量上限符合規則 ｜ 證據: 自動測試｜34d12fa:tests/test_card_specials.py::test_exempt_blocks_that_stance_for_the_round_then_expires、34d12fa:tests/test_card_specials.py::test_trap_is_face_down_triggers_once_halves_and_inverts_and_costs_rival_ap、34d12fa:tests/test_card_specials.py::test_special_limits_enforced_by_shared_checks、34d12fa:tests/test_card_specials.py::test_global_condition_scales_stance_and_criterion｜2026-12-03
   - [x] 對手依難度使用豁免（普通以上）與隱藏陷阱、預告（困難）；預告等於對手實際開局 ｜ 證據: 自動測試｜34d12fa:tests/test_rival_specials.py::test_normal_rival_exempts_the_stance_you_used_most_for_next_round_only、34d12fa:tests/test_rival_specials.py::test_hard_rival_sets_a_hidden_trap_and_telegraphs、34d12fa:tests/test_rival_specials.py::test_telegraph_matches_what_the_rival_actually_leads_with、34d12fa:tests/test_rival_specials.py::test_easy_rival_uses_no_specials｜2026-12-03
   - [x] 關閉 card_rules 時結果與亂數逐位元不變（特殊牌不進牌庫、不抽全域條件、不新增狀態）；存檔含蓋牌與全域條件並可重現 ｜ 證據: 自動測試｜34d12fa:tests/test_card_rules.py::test_disabled_negotiation_results_identical_to_before_rules、34d12fa:tests/test_card_specials.py::test_specials_and_globals_exist_only_when_enabled_and_rng_untouched_when_off、34d12fa:tests/test_rival_specials.py::test_disabled_or_off_state_never_touches_member_fields、34d12fa:tests/test_card_specials.py::test_save_roundtrip_keeps_trap_shield_and_global｜2026-12-03
-  - [ ] 出牌時限（預設 30 秒，可選 60 秒或不限時）逾時強制委任、最後 10 秒警示、分頁背景暫停，以及加時鬧鐘（每場 1 個、每回合最多用 1 次）在兩種介面（工作站、單頁全覽）與桌機、手機寬度都能操作 ｜ 證據: 無（純介面；2026-11-25 Claude 以暫時的 Playwright 腳本在最新 main 驗過但腳本未提交，尚無可重複執行的測試；設定範圍有 tests/test_card_specials.py::test_overtime_lint_range）
+  - [ ] 出牌時限（預設 30 秒，可選 60 秒或不限時）逾時強制委任、最後 10 秒警示、分頁背景暫停，以及加時鬧鐘（每場 1 個、每回合最多用 1 次）在兩種介面（工作站、單頁全覽）與桌機、手機寬度都能操作 ｜ 證據: 部分｜瀏覽器量測｜tools/browser_checks/check_t21_negotiation_ui.py（b20dccf）：年度會議與財務談判畫面在工作站／單頁全覽 × 桌面／手機四種組合，30 秒起算、≤10 秒警示、加時 +15 秒且每回合一次、出牌不重置期限、逾時強制委任並關閉畫面（貸款入帳）、不限時不觸發、無橫向溢出；尚未涵蓋分頁背景暫停、60 秒選項、真正的 Pyodide，所以維持未勾選；設定範圍有 tests/test_card_specials.py::test_overtime_lint_range
 - 驗證方式: 自動測試、固定種子談判模擬
 - 驗證者: 無
 - 驗證日期: 無
@@ -189,7 +189,7 @@
 - 階段編號: T4 P1、T4 P2、T21 C1、C2、C2b、C3、C4
 - 評估報告: 無
 - 原因: 已實作；已勾選項目的證據測試在 d5424eb 存在且通過（2026-11-19 Claude 執行 pytest 324 passed、lint 0 錯誤）；待非 Claude 驗證者驗收；預設關閉的 T21 卡牌規則啟用策略待確認
-- 變更紀錄: 2026-11-19 Claude 審查 ChatGPT 盤點草稿（PR #80）後登記；證據改為 d5424eb 的具體測試；2026-12-03 Claude 補登 T21（相剋、特殊牌、對手特殊牌、倒數與加時）的驗收條件與證據，PR 清單補 #66、#68；倒數與加時的介面條件尚無可重複的自動化證據，維持未勾選
+- 變更紀錄: 2026-11-19 Claude 審查 ChatGPT 盤點草稿（PR #80）後登記；證據改為 d5424eb 的具體測試；2026-12-03 Claude 補登 T21（相剋、特殊牌、對手特殊牌、倒數與加時）的驗收條件與證據，PR 清單補 #66、#68；倒數與加時的介面條件尚無可重複的自動化證據，維持未勾選；2026-12-18 Claude 提交 check_t21_negotiation_ui.py（CPython 替身伺服器、Playwright 假時鐘、僅 Chromium），四種組合量測全數通過，但分頁背景暫停與 60 秒選項未涵蓋，仍維持未勾選
 
 ### R-010｜遊戲存檔與讀檔
 - 狀態: review
