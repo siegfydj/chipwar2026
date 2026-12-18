@@ -1,0 +1,4 @@
+{
+  "finance_negotiation": {"enabled": true},
+  "card_rules": {"enabled": true, "overtime": {"items_per_match": 2}}
+}

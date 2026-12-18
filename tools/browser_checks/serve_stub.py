@@ -1,11 +1,16 @@
 """Local stand-in for Pyodide: serves the built page and answers api calls with CPython chipwar.webapi.
 
-Usage: python tools/browser_checks/serve_stub.py <repo> <dist/chipwar.html> <port>
+Usage: python tools/browser_checks/serve_stub.py <repo> <dist/chipwar.html> <port> [config_override.json]
+The optional 4th argument is a JSON file deep-merged into chipwar/data/config.json (for features that are off by default).
 Limits: CPython replaces Pyodide, so this does not exercise the real Pyodide runtime or the CDN."""
 import json, sys, importlib
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 repo, html_path, port = sys.argv[1], sys.argv[2], int(sys.argv[3])
 sys.path.insert(0, repo)
+if len(sys.argv) > 4:
+    import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from config_override import install
+    install(sys.argv[4])
 webapi = importlib.import_module("chipwar.webapi")
 HTML = open(html_path, "rb").read()
 FAKE = b"""window.loadPyodide = async function(){
