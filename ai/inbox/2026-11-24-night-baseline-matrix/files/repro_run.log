@@ -1,0 +1,4 @@
+$ C:\Users\siegf\AppData\Local\Python\pythoncore-3.15-64\python.exe tools/night_matrix.py run --out ai\inbox\2026-11-24-night-baseline-matrix\files\repro_check.csv --seeds 1-5 --companies tsmc --offsets mid --policies competent,spam --workers 0
+wrote 10 rows to ai\inbox\2026-11-24-night-baseline-matrix\files\repro_check.csv in 1s with 16 workers
+
+exit_code=0 elapsed_s=1.655
