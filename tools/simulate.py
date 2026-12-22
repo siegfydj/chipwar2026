@@ -21,6 +21,7 @@ from chipwar import tech_licensing as tl
 from chipwar import ActionError, SemiconductorEngine  # noqa: E402
 from chipwar import events as ev  # noqa: E402
 from chipwar import finance  # noqa: E402
+from chipwar import rd_resources as rr  # noqa: E402
 from chipwar import executives as ex  # noqa: E402
 from chipwar import fx_engine as fxe  # noqa: E402
 from chipwar import order_battle as ob  # noqa: E402
@@ -88,6 +89,10 @@ def _research(g: SemiconductorEngine, budget: float):
         if target is None or budget <= 1e-6:
             return
         before = g.player.cash
+        if rr.enabled(g):                   # R-035: buy this quarter's quota of the materials it lacks
+            rr.supply(g, target)
+            if g.player.cash <= 1e-6:
+                return
         g.research(min(budget, g.player.cash), target)
         budget -= before - g.player.cash
         if target not in g.player.researched:

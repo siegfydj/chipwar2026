@@ -12,6 +12,7 @@ from . import order_battle as ob
 from . import loan_quiz as lq
 from . import rd_team as rdt
 from . import rd_materials as rm
+from . import rd_resources as rr
 from . import intel_trophies as it
 from . import events as ev
 from . import market as mkt
@@ -173,7 +174,7 @@ def state(game=None) -> dict:
         item = {"id": tid, "name": t.get("name_en", tid) if g.lang == "en" else t["name_zh"], "name_en": t.get("name_en", tid), "kind": t["kind"],
                  "year": math.floor(t["year"]), "requires": visible_requires, "status": status,
                  "effect": t.get("effect", {}), "desc": t.get("desc_en", t.get("desc_zh", "")) if g.lang == "en" else t.get("desc_zh", ""),
-                 "cost": _r(g.tech_cost(tid), 1) if status == "available" else None,
+                 "cost": _r(g.money_cost(tid), 1) if status == "available" else None,   # R-035: money part
                  "progress": _r(co.rd_progress.get(tid, 0.0), 1)}
         if capability is not None:
             item["capability"] = capability["techs"].get(tid, [])
@@ -225,6 +226,7 @@ def state(game=None) -> dict:
         "loan_quiz": lq.enabled(g),
         "rd_team": rdt.view(g),
         "rd_materials": rm.view(g),
+        "rd_resources": rr.view(g),
         "intel_trophies": it.view(g),
         "battle": {"won": g.battle["won"], "lost": g.battle["lost"],
                    "lost_total": sum(g.battle["lost"].values())},
@@ -505,6 +507,16 @@ def tune_auto() -> str:
 
 def rd_dismiss(index) -> str:
     return _wrap(lambda: rdt.dismiss(G, int(index)), action="research")
+
+
+def res_buy(res, units, emergency=False) -> str:
+    """R-035: buy research materials within this quarter's quota (emergency: premium price)."""
+    return _wrap(lambda: rr.buy(G, str(res), int(units), bool(emergency)), action="research")
+
+
+def res_supply(target, emergency=False) -> str:
+    """R-035: buy what the tech still lacks within quota and commit the stock to it."""
+    return _wrap(lambda: rr.supply(G, str(target), bool(emergency)), action="research")
 
 
 def battle_start(index) -> str:

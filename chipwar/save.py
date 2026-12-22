@@ -17,8 +17,8 @@ from .engine import SemiconductorEngine
 from .finance import ActionError
 from .models import Company, Contract, Fab, KeyFigure, Loan, Market, Modifier
 
-VERSION = 9          # v9: R-030 world spec (v8: PR-010 fx ledger; v7: T10 executives; v6: T18 licensed technologies; v5: capped operating-experience points)
-SUPPORTED = (1, 2, 3, 4, 5, 6, 7, 8, VERSION)
+VERSION = 10         # v10: R-035 resource stock; v9: R-030 world spec (v8: PR-010 fx ledger; v7: T10 executives; v6: T18 licensed technologies; v5: capped operating-experience points)
+SUPPORTED = (1, 2, 3, 4, 5, 6, 7, 8, 9, VERSION)
 RIVAL_STATE = ("node", "lag_offset", "strength", "price_aggr", "history")
 
 
