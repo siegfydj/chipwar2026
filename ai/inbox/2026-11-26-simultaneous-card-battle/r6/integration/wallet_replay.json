@@ -1,0 +1,150 @@
+{
+  "scope": "real CI reward ledger rows, offline wallet replay, all four mapped caps enabled for replay only; not observed campaign draws",
+  "source_artifact": 15162595490,
+  "rows": [
+    {
+      "company": "tsmc",
+      "model": "core",
+      "tickets": 68,
+      "draws": 68,
+      "unique": 25,
+      "points": 89,
+      "wallet_sha256": "d3686286013aa7ddb5af57940dd10de229c44d89fb9c6899ac2daf334453b80e"
+    },
+    {
+      "company": "tsmc",
+      "model": "plus",
+      "tickets": 102,
+      "draws": 102,
+      "unique": 26,
+      "points": 158,
+      "wallet_sha256": "99543b688ff427713856a059079a51438229566238eb62f6557d9faab5dd030c"
+    },
+    {
+      "company": "umc",
+      "model": "core",
+      "tickets": 55,
+      "draws": 55,
+      "unique": 23,
+      "points": 74,
+      "wallet_sha256": "351d1263ed34d270d9da541154818412ac96a1d325387ec4dd4b84861606105e"
+    },
+    {
+      "company": "umc",
+      "model": "plus",
+      "tickets": 94,
+      "draws": 94,
+      "unique": 25,
+      "points": 140,
+      "wallet_sha256": "33a95510230ab4cf94d1ddc9cd82456606fc01ebd3d0056929e91abb8faeb951"
+    },
+    {
+      "company": "chartered",
+      "model": "core",
+      "tickets": 55,
+      "draws": 55,
+      "unique": 23,
+      "points": 74,
+      "wallet_sha256": "cde57a04225b36bec8ff7874edcd7dd2927fc184cff9c663566a66ad885ed4c2"
+    },
+    {
+      "company": "chartered",
+      "model": "plus",
+      "tickets": 97,
+      "draws": 97,
+      "unique": 25,
+      "points": 150,
+      "wallet_sha256": "92486627b09d8d21490cc41a39092b06bae457d3f662bcfd6acb63e070a34d82"
+    },
+    {
+      "company": "samsung",
+      "model": "core",
+      "tickets": 39,
+      "draws": 39,
+      "unique": 23,
+      "points": 37,
+      "wallet_sha256": "c115f3e8856ab0e5ce959d4da91d16d3a710dd8a11b9253cff3225d4d2748cd7"
+    },
+    {
+      "company": "samsung",
+      "model": "plus",
+      "tickets": 64,
+      "draws": 64,
+      "unique": 24,
+      "points": 86,
+      "wallet_sha256": "9acfe54ee0b38f17a4fcbe6fe741308fa2a9b0385e732bb8ed4e7c7956fc9238"
+    },
+    {
+      "company": "globalfoundries",
+      "model": "core",
+      "tickets": 35,
+      "draws": 35,
+      "unique": 22,
+      "points": 32,
+      "wallet_sha256": "5586d73f53154edb1fec549e55c6177b02b44020b809062fa3b69edb92f3ffc1"
+    },
+    {
+      "company": "globalfoundries",
+      "model": "plus",
+      "tickets": 52,
+      "draws": 52,
+      "unique": 23,
+      "points": 69,
+      "wallet_sha256": "d8df4e4498e9e7e0dc93cbbb6e12470019fc323bc23e769d21c3346f1cc64e40"
+    },
+    {
+      "company": "smic",
+      "model": "core",
+      "tickets": 46,
+      "draws": 46,
+      "unique": 23,
+      "points": 59,
+      "wallet_sha256": "35a9866b9a66dd74d989c70a5c482988ead5e8b6fc469d3bd6ca7e349af678cf"
+    },
+    {
+      "company": "smic",
+      "model": "plus",
+      "tickets": 67,
+      "draws": 67,
+      "unique": 25,
+      "points": 88,
+      "wallet_sha256": "9aaa85c70a0ff61fd5d310efcec15b53bcc56504e3331bad2c68c08b6053138e"
+    },
+    {
+      "company": "intel_foundry",
+      "model": "core",
+      "tickets": 25,
+      "draws": 25,
+      "unique": 20,
+      "points": 17,
+      "wallet_sha256": "89fed4efd61b4eefa0be1bbe4c675385072b65c17fc71522e2a00dcbbf0e96d7"
+    },
+    {
+      "company": "intel_foundry",
+      "model": "plus",
+      "tickets": 31,
+      "draws": 31,
+      "unique": 21,
+      "points": 29,
+      "wallet_sha256": "538dc1d64e38f1432a4e06764b18e1e5aec1ea9019cd1453d79047bd0d60f636"
+    },
+    {
+      "company": "startup",
+      "model": "core",
+      "tickets": 38,
+      "draws": 38,
+      "unique": 23,
+      "points": 36,
+      "wallet_sha256": "6a79c045e0767ee5d1585c3549d0f43c224e5a5b1541c7c4e5c4c299d342e352"
+    },
+    {
+      "company": "startup",
+      "model": "plus",
+      "tickets": 69,
+      "draws": 69,
+      "unique": 25,
+      "points": 97,
+      "wallet_sha256": "e666885c5c04c2eeebd85b79b20710cf3f1de1e8c6bf85452f105a9a776327d9"
+    }
+  ]
+}
