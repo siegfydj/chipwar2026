@@ -735,6 +735,14 @@
     "hint_zh": "先借款或等下一季營收。",
     "hint_en": "Borrow or wait for next quarter's revenue."
   },
+  "recruit_severance_cash": {
+    "zh": "資遣費 {cost} 億，現金只有 {cash} 億",
+    "en": "Severance {cost} exceeds cash {cash}.",
+    "label_zh": "現金付得起資遣費",
+    "label_en": "Enough cash for severance",
+    "hint_zh": "先借款或等下一季營收。",
+    "hint_en": "Borrow or wait for next quarter's revenue."
+  },
   "tuning_not_open": {
     "zh": "現在沒有要調機的製程",
     "en": "There is no tuning session open.",

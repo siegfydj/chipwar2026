@@ -535,7 +535,7 @@ class SemiconductorEngine:
         # 3. costs
         opex = sum(self.tech_tree[f.node].fab_cost * cfg["opex_rate"]
                    for f in co.fabs if f.operational) * tr.mult(self, "opex_mult")
-        payroll = sum(s.salary for s in co.staff) + cfg["overhead"] + ex.payroll(self)
+        payroll = sum(s.salary for s in co.staff) + cfg["overhead"] + ex.payroll(self) + rdt.payroll(self)
         depreciation = 0.0
         for f in co.fabs:
             if f.operational and f.book_value > 0:

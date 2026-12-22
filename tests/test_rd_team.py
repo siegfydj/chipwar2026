@@ -58,3 +58,77 @@ def test_save_roundtrip():
     rdt.hire(g, g.player.recruit_pool[1]["id"])
     g2 = save.from_dict(save.to_dict(g))
     assert g2.player.rd_team == g.player.rd_team
+
+
+# ---- cost model "salary" (owner playtest 2026-12-22: hiring felt free) ----
+def _salary_on(seed=5):
+    g = _on(seed)
+    assert rdt.salary_model(g)                      # shipped default model
+    return g
+
+
+def test_flat_model_keeps_the_old_one_off_fee():
+    g = _on()
+    g.cfg["rd_team"]["cost_model"] = "flat"
+    rdt.refresh_pool(g)
+    c = g.player.recruit_pool[0]
+    assert c["cost"] == pytest.approx(2.0 * {"R": 1, "SR": 2, "SSR": 4}[c["rarity"]])
+    assert rdt.payroll(g) == 0.0 and rdt.max_team(g) == 5
+
+
+def test_signing_fee_is_signing_quarters_salaries_and_grows_with_the_era():
+    g = _salary_on()
+    c = g.player.recruit_pool[0]
+    sq = g.cfg["rd_team"]["salary"]["signing_quarters"]
+    assert c["cost"] == pytest.approx(round(sq * rdt.salary(g, c["rarity"]), 1))
+    e0, s0 = rdt.era_scale(g), rdt.salary(g, "R")
+    g.player.researched += [n for n in g.techs.node_order[:10] if n not in g.player.researched]
+    assert rdt.era_scale(g) > 5 * e0
+    assert rdt.salary(g, "R") / rdt.era_scale(g) == pytest.approx(s0 / e0)
+    assert rdt.salary(g, "SSR") == pytest.approx(3 * rdt.salary(g, "R"))
+
+
+def test_salary_is_charged_every_quarter_as_payroll():
+    g = _salary_on()
+    g.player.cash = 1e4
+    rdt.hire(g, g.player.recruit_pool[0]["id"])
+    sal = rdt.payroll(g)
+    assert sal > 0
+    g2 = save.from_dict(save.to_dict(g))
+    g2.cfg["rd_team"]["cost_model"] = "flat"          # same game without the salary
+    g.pending_event = g2.pending_event = None
+    g.step_quarter(); g2.step_quarter()
+    assert g2.player.cash - g.player.cash == pytest.approx(sal, rel=1e-6)
+
+
+def test_team_slots_follow_operational_fabs():
+    g = _salary_on()
+    fabs = sum(1 for f in g.player.fabs if f.operational)
+    assert rdt.max_team(g) == min(8, 2 + fabs // 2)
+    g.player.cash = 1e6
+    g.player.rd_team = [dict(g.player.recruit_pool[0]) for _ in range(rdt.max_team(g))]
+    with pytest.raises(ActionError) as e:
+        rdt.hire(g, g.player.recruit_pool[0]["id"])
+    assert e.value.code == "recruit_team_full"
+
+
+def test_letting_go_costs_one_salary_and_needs_the_cash():
+    g = _salary_on()
+    g.player.cash = 1e4
+    rdt.hire(g, g.player.recruit_pool[0]["id"])
+    fee = rdt.severance(g, g.player.rd_team[0])
+    assert fee == pytest.approx(rdt.salary(g, g.player.rd_team[0]["rarity"]))
+    g.player.cash = fee / 2
+    with pytest.raises(ActionError) as e:
+        rdt.dismiss(g, 0)
+    assert e.value.code == "recruit_severance_cash"
+    g.player.cash = fee + 1
+    rdt.dismiss(g, 0)
+    assert g.player.rd_team == [] and g.player.cash == pytest.approx(1.0)
+
+
+def test_view_shows_salary_payroll_and_slots():
+    g = _salary_on()
+    v = rdt.view(g)
+    assert v["cost_model"] == "salary" and v["max"] == rdt.max_team(g)
+    assert all(x["salary"] > 0 for x in v["pool"]) and v["payroll"] == 0
