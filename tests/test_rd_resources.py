@@ -55,24 +55,24 @@ def test_recipes_have_similar_unit_counts_in_every_era_and_rare_metals_start_in_
     assert "data" not in rr.recipe(g, "28nm")
 
 
-def test_money_spent_is_unchanged_when_materials_are_bought_at_base_price():
+def test_research_money_stays_tech_cost_and_recipe_units_follow_the_formula():
     g = _on()
     tid = "1.5um"
     rec = rr.recipe(g, tid)
     w = g.cfg["rd_resources"]["weights"]["node"]
-    from chipwar import rd_team as rdt
     first = g.techs.node_rd[g.techs.node_order[0]]
     era_tech = g.techs.node_rd[g.techs.anchor[tid]] / first
     s = g.techs.base_cost(tid, g.cfg)
-    for r in rr.BOUGHT:
-        if r in rec:
-            assert rec[r] == round(w[r] * s / (0.25 * era_tech))
-    assert g.money_cost(tid) == pytest.approx(g.tech_cost(tid) * (1 - w["wafer"] - w["chem"]))
+    for r in ("labor", "energy", "wafer", "chem"):
+        assert rec[r] == max(1, round(w[r] * s / (0.25 * era_tech)))
+    assert g.money_cost(tid) == g.tech_cost(tid)
 
 
 def test_money_alone_does_not_finish_a_tech():
     g = _on()
-    tid = g.suggested_target()
+    tid = "1.5um"
+    g.player.researched += [t for t in g.techs.closure(tid) if t not in g.player.researched]
+    g.player.res = {"_started": 1.0}               # empty storage
     g.player.cash = 1e5
     g.research(1e5, tid)
     assert tid not in g.player.researched
@@ -80,24 +80,24 @@ def test_money_alone_does_not_finish_a_tech():
     need = rr.missing(g, tid)
     assert need                                    # still waiting for resources
     g.player.res = {r: 99.0 for r in ("labor", "energy", "wafer", "chem", "rare")}
+    g.player.res["_started"] = 1.0
     g.research(1.0, tid)
     assert tid in g.player.researched and tid not in g.player.res_progress
 
 
-def test_buying_respects_quota_cash_and_emergency_premium():
+def test_emergency_buying_respects_quota_cash_and_premium():
     g = _on()
     g.player.cash = 1e4
-    q = rr.quota(g, "wafer")
-    p = rr.unit_price(g, "wafer")
+    q = int(rr.quota(g, "wafer") * g.cfg["rd_resources"]["emergency_quota_mult"])
+    p = rr.unit_price(g, "wafer", True)
+    assert p == pytest.approx(rr.unit_price(g, "wafer") * g.cfg["rd_resources"]["emergency_mult"])
+    have = g.player.res.get("wafer", 0.0) if g.player.res else None
     cash = g.player.cash
     rr.buy(g, "wafer", q)
-    assert g.player.cash == pytest.approx(cash - q * p) and g.player.res["wafer"] == q
+    assert g.player.cash == pytest.approx(cash - q * p)
     with pytest.raises(ActionError) as e:
         rr.buy(g, "wafer", 1)
     assert e.value.code == "res_quota"
-    cash = g.player.cash
-    rr.buy(g, "wafer", 1, emergency=True)
-    assert cash - g.player.cash == pytest.approx(p * g.cfg["rd_resources"]["emergency_mult"])
     with pytest.raises(ActionError) as e:
         rr.buy(g, "labor", 1)
     assert e.value.code == "res_not_for_sale"
@@ -108,16 +108,30 @@ def test_buying_respects_quota_cash_and_emergency_premium():
     assert e.value.code == "res_cash"
 
 
+def test_a_new_game_starts_with_two_quarters_of_stock():
+    g = _on()
+    prod = rr.production(g)
+    v = rr.view(g)
+    have = {x["id"]: x["have"] for x in v["stock"]}
+    q = g.cfg["rd_resources"]["start_stock_quarters"]
+    for r, n in prod.items():
+        assert have[r] == pytest.approx(min(rr.cap(g, r), q * n))
+
+
 def test_quarter_produces_labor_and_energy_and_resets_quota():
     g = _on()
     g.player.cash = max(g.player.cash, 100)
     g.player.rd_progress = {}                      # nothing in progress, so the stock stays in storage
     rr.buy(g, "chem", 2)
+    before = dict(g.player.res)
     prod = rr.production(g)
     g.step_quarter()
     assert g.player.res_bought == {}
-    assert g.player.res["labor"] == pytest.approx(min(prod["labor"], rr.cap(g, "labor")))
-    assert prod["energy"] == g.cfg["rd_resources"]["energy"]["base"] + sum(1 for f in g.player.fabs if f.operational)
+    for r in ("labor", "energy", "wafer", "chem"):
+        assert g.player.res[r] == pytest.approx(min(rr.cap(g, r), before[r] + prod[r]))
+    c = g.cfg["rd_resources"]["energy"]
+    assert prod["energy"] == c["base"] + c["per_fab"] * sum(1 for f in g.player.fabs if f.operational)
+    assert prod["wafer"] == rr.quota(g, "wafer")       # the supply contract delivers the quota
 
 
 def test_engineers_add_labor():
@@ -128,15 +142,16 @@ def test_engineers_add_labor():
     assert rr.production(g)["labor"] == base + g.cfg["rd_resources"]["labor"]["per_member"]["SR"]
 
 
-def test_supply_buys_what_the_tech_lacks_and_commits_it():
+def test_emergency_supply_buys_only_what_the_tech_lacks_and_commits_it():
     g = _on()
     g.player.cash = 1e4
-    tid = g.suggested_target()
+    tid = "1.5um"
+    g.player.res.update({"_started": 1.0, "wafer": 0.0, "chem": 0.0})
     bought = rr.supply(g, tid)
     rec = rr.recipe(g, tid)
     have = g.player.res_progress[tid]
     for r in ("wafer", "chem"):
-        assert have[r] == min(rec[r], rr.quota(g, r))
+        assert have[r] == min(rec[r], rr.room(g, r) + bought[r])
         assert bought[r] == have[r]
 
 

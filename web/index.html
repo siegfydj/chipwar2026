@@ -3256,19 +3256,19 @@ function rdTeamPanel() {
 /* R-035 multi-resource recipes (rd_resources.py): stock row and the selected tech's recipe. */
 function rdResourcesPanel() {
   const X = S.rd_resources; if (!X || !X.enabled) return "";
-  const stock = X.stock.map(r => `<span class="res-chip" title="${esc(r.label)}"><b>${esc(r.label)}</b> ${fmt(r.have, 0)}${r.cap != null ? `<small class="muted">/${fmt(r.cap, 0)}</small>` : ""}${r.per_quarter != null ? `<small class="muted"> +${fmt(r.per_quarter, 1)}${T("／季", "/q")}</small>` : ""}${r.bought ? `<small class="muted"> · ${T("配額", "quota")} ${r.quota_left}</small>` : ""}</span>`).join("");
+  const stock = X.stock.map(r => `<span class="res-chip" title="${esc(r.label)}"><b>${esc(r.label)}</b> ${fmt(r.have, 0)}${r.cap != null ? `<small class="muted">/${fmt(r.cap, 0)}</small>` : ""}${r.per_quarter != null ? `<small class="muted"> +${fmt(r.per_quarter, 1)}${T("／季", "/q")}</small>` : ""}</span>`).join("");
   const t = X.techs[RD_TARGET];
   let recipe = "";
   if (t) {
     const label = id => (X.stock.find(r => r.id === id) || {}).label || id;
     const parts = Object.entries(t.recipe).map(([id, n]) => { const h = t.have[id] || 0;
       return `<span class="res-chip ${h >= n ? "ok" : "short"}">${esc(label(id))} ${h}/${n}</span>`; }).join("");
-    const lacks = Object.entries(t.recipe).some(([id, n]) => (t.have[id] || 0) < n && (X.stock.find(r => r.id === id) || {}).bought);
+    const lacks = Object.entries(t.recipe).some(([id, n]) => { const r = X.stock.find(x => x.id === id) || {}; return r.bought && (t.have[id] || 0) + r.have < n; });
     recipe = `<div class="res-recipe"><b>${T("這項研發的配方", "Recipe for this tech")}</b> <small class="muted">${T("資金", "Money")} ${fmt(t.money, 1)} ${T("億", "")}</small><div class="res-row">${parts}</div>
-      ${lacks ? `<div class="row"><button data-res-supply="${esc(RD_TARGET)}">${T("補料（本季配額）", "Buy materials (quota)")}</button><button class="link" data-res-supply-em="${esc(RD_TARGET)}">${T("緊急補料（2.5 倍價）", "Emergency buy (2.5x)")}</button></div>` : ""}</div>`;
+      ${lacks ? `<div class="row"><button data-res-supply="${esc(RD_TARGET)}">${T("緊急採購缺的材料（2.5 倍價）", "Emergency-buy missing materials (2.5x)")}</button></div>` : ""}</div>`;
   }
   return `<section class="rd-res"><h3>${T("研發資源", "R&D Resources")}</h3><div class="res-row">${stock}</div>${recipe}
-    <p class="muted small">${T("研發要資金加上配方裡的資源都到齊才會完成。研發人力靠研發部與延攬的工程師，廠務能源靠運轉中的晶圓廠，材料每季有採購配額。", "A tech completes when its money and every resource in its recipe are in. Labor comes from the R&D department and engineers, utilities from running fabs, materials have a quarterly quota.")}</p></section>`;
+    <p class="muted small">${T("研發要資金加上配方裡的資源都到齊才會完成。研發人力靠研發部與延攬的工程師，廠務能源靠運轉中的晶圓廠，材料由長約每季配送；急用可以用 2.5 倍價緊急採購。", "A tech completes when its money and every resource in its recipe are in. Labor comes from the R&D department and engineers, utilities from running fabs, materials arrive by contract every quarter; emergency buys cost 2.5x.")}</p></section>`;
 }
 
 /* R&D materials (rd_materials.py): 製程數據, 客戶共同開發 and the 調機 minigame. */
@@ -3630,8 +3630,7 @@ document.addEventListener("click", async ev => {
   else if (t.dataset.tuneRun !== undefined) { const r = act("tune_try", JSON.stringify(TUNE_VALS)); if (r && r.ok) { showTune(); const tt = r.result.tuning; SFX.play(tt.status === "done" ? (tt.reward > 0 ? "unlock" : "bad") : "click"); } }
   else if (t.dataset.tuneAuto !== undefined) { const r = act("tune_auto"); if (r && r.ok) { closeModal(); toast(T(`AI 調機：製程數據 +${r.result.tuning.reward}`, `AI tuning: process data +${r.result.tuning.reward}`)); } }
   else if (t.dataset.rdHire !== undefined) { const r = run("research", "rd_hire", t.dataset.rdHire); if (r && r.ok) { SFX.play("unlock"); toast(T(`${r.result.name_zh} 加入研發團隊！`, `${r.result.name_en} joined the R&D team!`)); } }
-  else if (t.dataset.resSupply !== undefined) { const r = run("research", "res_supply", t.dataset.resSupply, false); if (r && r.ok) toast(T("已補料。", "Materials bought.")); }
-  else if (t.dataset.resSupplyEm !== undefined) { const r = run("research", "res_supply", t.dataset.resSupplyEm, true); if (r && r.ok) toast(T("已緊急補料。", "Emergency materials bought.")); }
+  else if (t.dataset.resSupply !== undefined) { const r = run("research", "res_supply", t.dataset.resSupply); if (r && r.ok) toast(T("已緊急採購。", "Emergency materials bought.")); }
   else if (t.dataset.rdDismiss !== undefined) { const r = run("research", "rd_dismiss", Number(t.dataset.rdDismiss)); if (r && r.ok) toast(T("成員已離開。", "Member left.")); }
   else if (t.dataset.tipsOff !== undefined) { try { localStorage.setItem(TIP_KEY, "1"); } catch (err) {} render(); return; }
   else if (t.id === "btn-build") { const r = run("build", "build_fab", t.dataset.node || S.build.node); if (r && r.ok) toast(T("新廠動工。", "Fab construction started.")); }

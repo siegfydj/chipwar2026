@@ -760,12 +760,12 @@
     "hint_en": "Labor comes from engineers, utilities from fabs, data from production and tuning."
   },
   "res_quota": {
-    "zh": "{res}本季還能買 {left} 單位",
-    "en": "Only {left} units of {res} left this quarter.",
-    "label_zh": "在本季配額內",
-    "label_en": "Within this quarter's quota",
-    "hint_zh": "下一季配額會重置；急用可以緊急採購（價格較高）。",
-    "hint_en": "The quota resets next quarter; emergency buys cost more."
+    "zh": "{res}本季還能緊急採購 {left} 單位",
+    "en": "Only {left} units of {res} left for emergency buys this quarter.",
+    "label_zh": "在本季緊急採購額度內",
+    "label_en": "Within this quarter's emergency limit",
+    "hint_zh": "長約每季會配送材料，下一季緊急採購額度也會重置。",
+    "hint_en": "Contracts deliver materials every quarter, and the emergency limit resets next quarter."
   },
   "res_cash": {
     "zh": "採購要 {cost} 億，現金只有 {cash} 億",

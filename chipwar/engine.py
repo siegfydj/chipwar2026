@@ -318,10 +318,8 @@ class SemiconductorEngine:
         return self._check_unlock()
 
     def money_cost(self, tid: str) -> float:
-        """Research money a tech needs: tech_cost, or its money share under R-035 recipes."""
-        if not rr.enabled(self):
-            return self.tech_cost(tid)
-        return self.tech_cost(tid) * rr.money_share(self, tid)
+        """Research money a tech needs. R-035 recipes keep it at tech_cost (resources are gates on top)."""
+        return self.tech_cost(tid)
 
     def _check_unlock(self) -> bool:
         co, done = self.player, False

@@ -3,11 +3,13 @@ of resources, not just money"). Off unless config "rd_resources".enabled; when o
 the engine is bit-identical to before.
 
 Resources (player.res holds the stock, player.res_progress[tid] what is already committed to a tech):
-  labor   研發人力        produced every quarter: base + R&D team members (rd_team.py), capped stock
-  energy  廠務能源        produced every quarter: base + per operational fab (power and ultrapure water)
-  wafer   矽晶圓          bought, quarterly quota at the base unit price, emergency buys at a premium
-  chem    化學品與特殊氣體  bought, as wafer
-  rare    稀有金屬        bought, as wafer; only techs from rare_from_year on need it
+  labor   研發人力        every quarter: base + R&D team members (rd_team.py)
+  energy  廠務能源        every quarter: base + per operational fab (power and ultrapure water)
+  wafer   矽晶圓          every quarter: the supply contract delivers `quota` units
+  chem    化學品與特殊氣體  as wafer
+  rare    稀有金屬        as wafer, from rare_from_year on (only techs from that year need it)
+Every stock is capped (stock_quarters x quarterly inflow). Bought materials can also be bought at once at
+emergency_mult x the base unit price (unit_value x current era scale), at most emergency quota a quarter.
 製程數據 (rd_materials.py process data) is NOT an ingredient: the owner approved it on 2026-12-02 as a
 bonus that is never required, so it keeps cutting the next node's money cost.
 
@@ -15,10 +17,9 @@ Recipe of a tech (static, from base_cost so it does not move with the early/late
   units[r] = round(weight[kind][r] x S / (unit_value[r] x E))   S = techtree base cost (億),
                                                                 E = anchor node R&D / first node R&D
   so a recipe has about the same unit counts in every era (like a fixed pack recipe).
-Money: research money needed = tech_cost x (1 - weights of the bought materials it uses). Buying those
-materials at the base unit price (unit_value x current era scale) costs the rest, so money spent is the
-same as before (value-neutral); labor and energy are gates that money cannot buy.
-A tech completes when its money target is reached AND every resource in its recipe is committed.
+Money: research money stays tech_cost (balance run 2026-12-22: paying materials out of the research money
+stalled the money and put the bots years behind). Resources are gates on top: a tech completes when its
+money is in AND every resource of its recipe is committed. Only emergency buys cost extra money.
 Stock flows into techs in progress automatically (research() and every quarter start).
 """
 from __future__ import annotations
@@ -69,12 +70,8 @@ def recipe(eng: "SemiconductorEngine", tid: str) -> Dict[str, int]:
 
 
 def money_share(eng: "SemiconductorEngine", tid: str) -> float:
-    """Part of tech_cost paid as research money; the bought materials it uses cover the rest."""
-    if not enabled(eng):
-        return 1.0
-    weights = (cfg(eng).get("weights") or {}).get(eng.techs.techs[tid]["kind"], {})
-    rec = recipe(eng, tid)
-    return 1.0 - sum(weights.get(r, 0.0) for r in BOUGHT if r in rec)
+    """Research money stays the full tech_cost (kept for the view and older callers)."""
+    return 1.0
 
 
 def missing(eng: "SemiconductorEngine", tid: str) -> Dict[str, int]:
@@ -87,6 +84,16 @@ def ready(eng: "SemiconductorEngine", tid: str) -> bool:
 
 
 # ------------------------------------------------------------------ stock and flows
+def _ensure(eng):
+    """A new game (or the switch turned on mid-game) starts with start_stock_quarters of every inflow."""
+    co = eng.player
+    if "_started" not in co.res:
+        q = cfg(eng).get("start_stock_quarters", 2)
+        for r, n in production(eng).items():
+            co.res[r] = round(min(cap(eng, r), co.res.get(r, 0.0) + q * n), 2)
+        co.res["_started"] = 1.0
+
+
 def _stock(eng, r: str) -> float:
     return eng.player.res.get(r, 0.0)
 
@@ -99,6 +106,7 @@ def commit(eng: "SemiconductorEngine", tid: str) -> Dict[str, int]:
     """Move whole units of stock into the tech's outstanding needs. Returns what moved."""
     if not enabled(eng) or tid in eng.player.researched:
         return {}
+    _ensure(eng)
     moved: Dict[str, int] = {}
     have = eng.player.res_progress.setdefault(tid, {})
     for r, n in missing(eng, tid).items():
@@ -128,21 +136,22 @@ def production(eng: "SemiconductorEngine") -> Dict[str, float]:
         labor += sum(per.get(m["rarity"], 0) for m in co.rd_team)
     en = c.get("energy", {})
     fabs = sum(1 for f in co.fabs if f.operational)
-    return {"labor": labor, "energy": en.get("base", 1.0) + en.get("per_fab", 1.0) * fabs}
+    out = {"labor": labor, "energy": en.get("base", 1.0) + en.get("per_fab", 1.0) * fabs}
+    for r in BOUGHT:                       # supply contracts deliver the quarterly quota
+        out[r] = float(quota(eng, r))
+    return out
 
 
 def cap(eng: "SemiconductorEngine", r: str) -> float:
-    c = cfg(eng)
-    if r in BOUGHT:
-        return c.get("stock_quarters", {}).get(r, 6) * quota(eng, r)
-    return c.get("stock_quarters", {}).get(r, 8) * production(eng)[r]
+    return cfg(eng).get("stock_quarters", {}).get(r, 6) * production(eng)[r]
 
 
 def quarter_end(eng: "SemiconductorEngine"):
-    """Labor and utilities for the quarter, capped stock; quotas reset for the next quarter."""
+    """Labor, utilities and contract deliveries for the quarter, capped stock; emergency quota resets."""
     if not enabled(eng):
         return
     co = eng.player
+    _ensure(eng)
     for r, n in production(eng).items():
         co.res[r] = round(min(cap(eng, r), co.res.get(r, 0.0) + n), 2)
     co.res_bought = {}
@@ -161,24 +170,25 @@ def unit_price(eng: "SemiconductorEngine", r: str, emergency: bool = False) -> f
     return p * (cfg(eng).get("emergency_mult", 2.5) if emergency else 1.0)
 
 
-def room(eng: "SemiconductorEngine", r: str, emergency: bool = False) -> int:
-    """Units still buyable this quarter (normal quota, or the emergency quota on top of it)."""
-    used = eng.player.res_bought.get(("e_" if emergency else "") + r, 0)
-    q = quota(eng, r) * (cfg(eng).get("emergency_quota_mult", 1.0) if emergency else 1.0)
-    return max(0, int(q) - used)
+def room(eng: "SemiconductorEngine", r: str, emergency: bool = True) -> int:
+    """Units still buyable at emergency price this quarter."""
+    used = eng.player.res_bought.get("e_" + r, 0)
+    return max(0, int(quota(eng, r) * cfg(eng).get("emergency_quota_mult", 1.0)) - used)
 
 
-def buy(eng: "SemiconductorEngine", r: str, n: int, emergency: bool = False) -> dict:
+def buy(eng: "SemiconductorEngine", r: str, n: int, emergency: bool = True) -> dict:
+    """Emergency purchase (the regular quota arrives by contract every quarter)."""
     eng._require_no_event()
     if not enabled(eng):
         raise ActionError("res_disabled")
     if r not in BOUGHT:
         raise ActionError("res_not_for_sale", {"res": LABELS.get(r, (r, r))[0]})
     n = int(n)
-    left = room(eng, r, emergency)
+    _ensure(eng)
+    left = room(eng, r)
     if n <= 0 or n > left:
         raise ActionError("res_quota", {"res": LABELS[r][0], "left": left})
-    cost = n * unit_price(eng, r, emergency)
+    cost = n * unit_price(eng, r, True)
     co = eng.player
     if cost > co.cash + 1e-9:
         raise ActionError("res_cash", {"cost": f"{cost:.1f}", "cash": f"{co.cash:.1f}"})
@@ -186,32 +196,29 @@ def buy(eng: "SemiconductorEngine", r: str, n: int, emergency: bool = False) -> 
         raise ActionError("res_full", {"res": LABELS[r][0], "cap": f"{cap(eng, r):g}"})
     co.cash -= cost
     eng._q_rd += cost                          # materials are R&D spending in the quarterly P&L
-    key = ("e_" if emergency else "") + r
+    key = "e_" + r
     co.res_bought[key] = co.res_bought.get(key, 0) + n
     co.res[r] = round(co.res.get(r, 0.0) + n, 2)
-    eng.log(f"研發材料：{'緊急' if emergency else ''}採購{LABELS[r][0]} {n} 單位，{cost:.1f} 億")
+    eng.log(f"研發材料：緊急採購{LABELS[r][0]} {n} 單位，{cost:.1f} 億")
     return {"res": r, "units": n, "cost": cost}
 
 
-def supply(eng: "SemiconductorEngine", tid: str, emergency: bool = False) -> Dict[str, int]:
-    """Buy (within this quarter's quota, normal first then emergency if asked) what the tech still lacks
-    beyond the stock, then commit. The 補料 button and the bots use it."""
+def supply(eng: "SemiconductorEngine", tid: str, max_spend: float = None) -> Dict[str, int]:
+    """Emergency-buy (within the emergency quota and max_spend 億) the materials the tech still lacks beyond
+    the stock, then commit. The 緊急補料 button uses it."""
     if not enabled(eng):
         return {}
     bought: Dict[str, int] = {}
+    budget = eng.player.cash if max_spend is None else min(max_spend, eng.player.cash)
     for r, n in missing(eng, tid).items():
         if r not in BOUGHT:
             continue
         need = n - int(_stock(eng, r) + 1e-9)
-        for em in ((False, True) if emergency else (False,)):
-            if need <= 0:
-                break
-            k = min(need, room(eng, r, em), int(max(0.0, cap(eng, r) - eng.player.res.get(r, 0.0))))
-            k = min(k, int(eng.player.cash // max(1e-9, unit_price(eng, r, em))))
-            if k > 0:
-                buy(eng, r, k, em)
-                bought[r] = bought.get(r, 0) + k
-                need -= k
+        k = min(need, room(eng, r), int(max(0.0, cap(eng, r) - eng.player.res.get(r, 0.0))))
+        k = min(k, int((budget + 1e-9) // max(1e-9, unit_price(eng, r, True))))
+        if k > 0:
+            budget -= buy(eng, r, k)["cost"]
+            bought[r] = k
     commit(eng, tid)
     return bought
 
@@ -222,23 +229,21 @@ def view(eng: "SemiconductorEngine") -> dict:
     if not enabled(eng):
         return {"enabled": False}
     co = eng.player
+    _ensure(eng)
     prod = production(eng)
     stock = []
     for r in RESOURCES:
         stock.append({"id": r, "label": LABELS[r][0 if zh else 1], "have": round(_stock(eng, r), 2),
                       "cap": round(cap(eng, r), 1),
                       "per_quarter": prod.get(r), "bought": r in BOUGHT,
-                      "quota_left": room(eng, r) if r in BOUGHT else None,
-                      "emergency_left": room(eng, r, True) if r in BOUGHT else None,
-                      "price": round(unit_price(eng, r), 2) if r in BOUGHT else None,
+                      "emergency_left": room(eng, r) if r in BOUGHT else None,
                       "emergency_price": round(unit_price(eng, r, True), 2) if r in BOUGHT else None})
     techs = {}
     for tid in eng.research_targets():
         rec = recipe(eng, tid)
         have = co.res_progress.get(tid, {})
         techs[tid] = {"recipe": rec, "have": {r: have.get(r, 0) for r in rec},
-                      "money": round(eng.tech_cost(tid) * money_share(eng, tid), 1),
-                      "money_share": round(money_share(eng, tid), 3)}
+                      "money": round(eng.tech_cost(tid), 1)}
     return {"enabled": True, "stock": stock, "techs": techs}
 
 
@@ -267,7 +272,7 @@ def lint(config: dict, techs: list) -> list:
     used = {r for w in weights.values() for r, v in w.items() if v > 0 and r != "money"}
     sources = {"labor": (c.get("labor") or {}).get("base", 0) > 0,
                "energy": (c.get("energy") or {}).get("base", 0) > 0}
-    sources.update({r: (c.get("quota") or {}).get(r, 0) > 0 for r in BOUGHT})
+    sources.update({r: (c.get("quota") or {}).get(r, 0) > 0 for r in BOUGHT})   # contract deliveries
     for r in sorted(used):
         if not sources.get(r):
             errors.append(f"rd_resources: '{r}' is used by a recipe but has no source (base production or quota)")

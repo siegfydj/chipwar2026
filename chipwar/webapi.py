@@ -509,14 +509,14 @@ def rd_dismiss(index) -> str:
     return _wrap(lambda: rdt.dismiss(G, int(index)), action="research")
 
 
-def res_buy(res, units, emergency=False) -> str:
-    """R-035: buy research materials within this quarter's quota (emergency: premium price)."""
-    return _wrap(lambda: rr.buy(G, str(res), int(units), bool(emergency)), action="research")
+def res_buy(res, units) -> str:
+    """R-035: emergency-buy research materials (the regular quota arrives by contract)."""
+    return _wrap(lambda: rr.buy(G, str(res), int(units)), action="research")
 
 
-def res_supply(target, emergency=False) -> str:
-    """R-035: buy what the tech still lacks within quota and commit the stock to it."""
-    return _wrap(lambda: rr.supply(G, str(target), bool(emergency)), action="research")
+def res_supply(target) -> str:
+    """R-035: emergency-buy what the tech still lacks and commit the stock to it."""
+    return _wrap(lambda: rr.supply(G, str(target)), action="research")
 
 
 def battle_start(index) -> str:
