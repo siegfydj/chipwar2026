@@ -93,7 +93,7 @@ def _candidate(eng: "SemiconductorEngine", i: int) -> dict:
     rarity = rng.choices(RARITIES, c.get("rarity_weights", [70, 25, 5]))[0]
     spec = rng.choice(list(SPECIALTIES))
     s, g1, g2 = rng.choice(SURNAMES), rng.choice(GIVEN), rng.choice(GIVEN)
-    pct = c.get("pct", {"R": 0.03, "SR": 0.06, "SSR": 0.10})[rarity]
+    pct = c.get("pct", {"R": 0.02, "SR": 0.04, "SSR": 0.06})[rarity]
     if salary_model(eng):
         cost = (c.get("salary") or {}).get("signing_quarters", 4) * salary(eng, rarity)
     else:
@@ -156,7 +156,7 @@ def tech_cost_mult(eng: "SemiconductorEngine", tid: str) -> float:
     for x in team:
         if kind in SPECIALTIES[x["spec"]]["kinds"]:
             m *= 1 - x["pct"]
-    return max(1 - cfg(eng).get("cap", 0.30), m)
+    return max(1 - cfg(eng).get("cap", 0.15), m)
 
 
 def view(eng: "SemiconductorEngine") -> dict:
@@ -170,7 +170,7 @@ def view(eng: "SemiconductorEngine") -> dict:
     return {"enabled": enabled(eng), "team": [show(x) for x in co.rd_team],
             "pool": [show(x) for x in co.recruit_pool], "max": max_team(eng),
             "cost_model": cfg(eng).get("cost_model", "flat"), "payroll": round(payroll(eng), 2),
-            "cap": cfg(eng).get("cap", 0.30),
+            "cap": cfg(eng).get("cap", 0.15),
             "cuts": {k: round(1 - min(1.0, _kind_mult(eng, v["kinds"][0])), 3) for k, v in SPECIALTIES.items()}}
 
 
@@ -179,4 +179,4 @@ def _kind_mult(eng: "SemiconductorEngine", kind: str) -> float:
     for x in eng.player.rd_team:
         if kind in SPECIALTIES[x["spec"]]["kinds"]:
             m *= 1 - x["pct"]
-    return max(1 - cfg(eng).get("cap", 0.30), m)
+    return max(1 - cfg(eng).get("cap", 0.15), m)
