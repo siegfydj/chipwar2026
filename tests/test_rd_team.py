@@ -45,7 +45,7 @@ def test_cap_and_team_full():
     g = _on()
     g.player.rd_team = [dict(g.player.recruit_pool[0], spec="litho", pct=0.10) for _ in range(5)]
     tid = next(t for t, v in g.techs.techs.items() if v["kind"] == "litho")
-    assert rdt.tech_cost_mult(g, tid) == pytest.approx(0.70)
+    assert rdt.tech_cost_mult(g, tid) == pytest.approx(1 - g.cfg["rd_team"]["cap"])
     g.player.cash = 1e6
     with pytest.raises(ActionError) as e:
         rdt.hire(g, g.player.recruit_pool[0]["id"])
