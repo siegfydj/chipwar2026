@@ -413,7 +413,12 @@
     "rival_extra_quarters": {"small": 1, "mid": 2, "big": 4},
     "rival_min_presence_quarters": 4,
     "rd_shift_cost_per_year": 0.0,
-    "opening_quarters": 8
+    "opening_quarters": 8,
+    "_economy_doc": "R-030 step 4b economy axis (Claude initial values, to be balanced; HISTORY_MODE_FX 4.1a). FX: every historical monthly series gets an independent monthly noise in log space, x(m+1) = (1 - fx_noise_theta) x(m) + fx_noise_coef[level] * sigma(ccy) * N(0,1), sigma = the series' own historical monthly sigma, |x| capped at log(1 + value_pct); market: wafer demand and wafer prices each get a quarterly smooth noise, x(t+1) = (1 - market_noise_theta) x(t) + market_noise_sigma_frac * value_pct * N(0,1), capped at +-value_pct. Both start at 0 in the company's first month / quarter (the opening is unchanged); off at offset none.",
+    "fx_noise_coef": {"small": 0.5, "mid": 1.0, "big": 2.0},
+    "fx_noise_theta": 0.1,
+    "market_noise_theta": 0.25,
+    "market_noise_sigma_frac": 0.35
   },
   "event_rd_effects": {
     "_doc": "Playtest 2026-12-02: event choices may carry company.rd_cost_mult (R&D cost multiplier, usually with a duration). Off until balance passes; when off those effects are skipped and hidden.",
