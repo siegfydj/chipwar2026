@@ -442,12 +442,16 @@
     "enabled": false,
     "pool_size": 3,
     "max_team": 5,
-    "cap": 0.30,
+    "cap": 0.15,
     "rarity_weights": [70, 25, 5],
-    "pct": {"R": 0.03, "SR": 0.06, "SSR": 0.10},
+    "pct": {"R": 0.02, "SR": 0.04, "SSR": 0.06},
     "cost_base": 2.0,
     "cost_growth_per_year": 0.12,
-    "cost_mult": {"R": 1.0, "SR": 2.0, "SSR": 4.0}
+    "cost_mult": {"R": 1.0, "SR": 2.0, "SSR": 4.0},
+    "cost_model": "salary",
+    "_cost_model_doc": "Owner playtest 2026-12-22: hiring felt free (one-off fee, no salary, ~200x payback). salary = signing fee + quarterly salary scaled by the era (rd_team.py docstring); flat = the 2026-12-02 one-off fee above. Owner 2026-12-23 (acceptance = 200 seeds combined, every company within +-10pp of off, TSMC 5-15%): pct 2/4/6%, cap 15%, salary base 0.0725, signing 6 quarters. Report: ai/inbox/2026-12-22-rd-team-salary-balance/report.md.",
+    "salary": {"base": 0.0725, "rarity": {"R": 1.0, "SR": 1.8, "SSR": 3.0}, "signing_quarters": 6, "severance_quarters": 1},
+    "slots": {"base": 2, "per_fabs": 2, "max": 8}
   },
   "rd_materials": {
     "_doc": "Owner 2026-12-02 (design doc 研發素材, approved as bonus-only): 製程數據 from production and the 調機 minigame cuts the next node's R&D cost; 客戶共同開發 from order-battle big wins vs leading clients adds progress to the next node. Off until balance passes.",

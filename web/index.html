@@ -3238,10 +3238,11 @@ function rdTeamPanel() {
   const kinds = { litho: T("微影", "litho"), node: T("製程節點", "nodes"), process: T("製程技術", "process"), packaging: T("封裝", "packaging"), fab: T("晶圓與里程碑", "wafer & milestones") };
   const card = (m, i, hire) => `<div class="rd-cand r-${esc(m.rarity)}">${CHIBI.svg(m.look, m.spec, m.rarity)}
       <div class="rd-cand-info"><span class="rd-rar">${esc(m.rarity)}</span> <b>${esc(m.name)}</b><br><small>${esc(m.spec_label)} · ${T("研發費", "R&D cost")} −${fmt(m.pct * 100, 0)}%</small>
-      ${hire ? `<button class="primary" data-rd-hire="${esc(m.id)}"${m.cost > S.company.cash || D.team.length >= D.max ? " disabled" : ""}>${T("延攬", "Hire")} ${fmt(m.cost, 1)} ${T("億", "")}</button>` : `<button class="link" data-rd-dismiss="${i}">${T("請離", "Let go")}</button>`}</div></div>`;
+      ${m.salary > 0 ? `<br><small class="muted">${T("季薪", "Salary")} ${fmt(m.salary, 2)} ${T("億／季", "/qtr")}</small>` : ""}
+      ${hire ? `<button class="primary" data-rd-hire="${esc(m.id)}"${m.cost > S.company.cash || D.team.length >= D.max ? " disabled" : ""}>${T("延攬", "Hire")} ${fmt(m.cost, 1)} ${T("億", "")}</button>` : `<button class="link" data-rd-dismiss="${i}">${T("請離", "Let go")}${m.severance > 0 ? ` (${T("資遣", "severance")} ${fmt(m.severance, 1)}${T(" 億", "")})` : ""}</button>`}</div></div>`;
   const cuts = Object.entries(D.cuts).filter(([, v]) => v > 0).map(([k, v]) => `${kinds[k]} −${fmt(v * 100, 0)}%`).join(T("、", ", "));
-  return `<section class="rd-team"><h3>${T("研發團隊", "R&D Team")} <small class="muted">${D.team.length}/${D.max}${cuts ? " · " + cuts : ""}</small></h3>
-    ${D.team.length ? `<div class="rd-grid">${D.team.map((m, i) => card(m, i, false)).join("")}</div>` : `<p class="muted small">${T("還沒有成員。每季會來三位工程師，挑一位延攬，同專長的研發費會降低（上限", "No members yet. Three engineers apply every quarter; hire one to cut R&D cost on their specialty (cap")} ${fmt(D.cap * 100, 0)}%）。</p>`}
+  return `<section class="rd-team"><h3>${T("研發團隊", "R&D Team")} <small class="muted">${D.team.length}/${D.max}${cuts ? " · " + cuts : ""}${D.payroll > 0 ? " · " + T("季薪合計", "salaries") + " " + fmt(D.payroll, 1) + T(" 億", "") : ""}</small></h3>
+    ${D.team.length ? `<div class="rd-grid">${D.team.map((m, i) => card(m, i, false)).join("")}</div>` : `<p class="muted small">${T("還沒有成員。每季會來三位工程師，挑一位延攬，同專長的研發費會降低（上限", "No members yet. Three engineers apply every quarter; hire one to cut R&D cost on their specialty (cap")} ${fmt(D.cap * 100, 0)}%）。${D.cost_model === "salary" ? T("延攬要付簽約金，之後每季付薪水；團隊名額隨運轉中的晶圓廠增加。", " Hiring costs a signing fee and a salary every quarter; more running fabs give more team slots.") : ""}</p>`}
     <h4>${T("本季應徵者", "This quarter's applicants")}</h4>
     ${D.pool.length ? `<div class="rd-grid">${D.pool.map(m => card(m, 0, true)).join("")}</div>` : `<p class="muted small">${T("本季已招募，下一季會有新的應徵者。", "Hired this quarter; new applicants arrive next quarter.")}</p>`}</section>`;
 }

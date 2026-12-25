@@ -5,6 +5,16 @@ Off unless config "rd_team".enabled. Each quarter three random fictional enginee
 Each member has a specialty that cuts the R&D cost of techs of matching kinds by their pct; the
 combined cut is capped (config cap). Bonus only: research works without a team.
 Portraits are drawn client-side from member["look"] (a seed), so every candidate looks different.
+
+Cost model (config "cost_model"; owner playtest 2026-12-22: hiring felt free):
+  flat   : the 2026-12-02 one-off fee cost_base x (1 + cost_growth_per_year x years) x cost_mult[rarity],
+           no salary, team size max_team.
+  salary : every member draws a quarterly salary  salary.base x E x salary.rarity[rarity]  (charged with
+           payroll each quarter, recomputed with the current E so late-game hires are not cheap); hiring
+           costs a signing fee of salary.signing_quarters salaries; letting go costs severance_quarters
+           salaries; team size = slots.base + operational fabs // slots.per_fabs, at most slots.max.
+           E (era scale) = R&D cost of the player's next process node / R&D cost of the first node
+           (1.0 in 1987), so people cost grows with the size of the research they make cheaper.
 """
 from __future__ import annotations
 
@@ -39,15 +49,57 @@ def enabled(eng: "SemiconductorEngine") -> bool:
     return bool(cfg(eng).get("enabled", False))
 
 
+def salary_model(eng: "SemiconductorEngine") -> bool:
+    return cfg(eng).get("cost_model", "flat") == "salary"
+
+
+def era_scale(eng: "SemiconductorEngine") -> float:
+    """R&D cost of the next node the player has not researched, over the first node's (1987 = 1.0)."""
+    order, rd = eng.techs.node_order, eng.techs.node_rd
+    done = set(eng.player.researched)
+    nxt = next((n for n in order if n not in done), order[-1])
+    return rd[nxt] / rd[order[0]]
+
+
+def salary(eng: "SemiconductorEngine", rarity: str) -> float:
+    """Quarterly salary of one member of this rarity right now (億); 0 under the flat model."""
+    if not salary_model(eng):
+        return 0.0
+    s = cfg(eng).get("salary") or {}
+    return s.get("base", 0.4) * era_scale(eng) * (s.get("rarity") or {"R": 1.0, "SR": 1.8, "SSR": 3.0})[rarity]
+
+
+def max_team(eng: "SemiconductorEngine") -> int:
+    if not salary_model(eng):
+        return int(cfg(eng).get("max_team", 5))
+    sl = cfg(eng).get("slots") or {}
+    fabs = sum(1 for f in eng.player.fabs if f.operational)
+    return min(int(sl.get("max", 8)), int(sl.get("base", 2)) + fabs // max(1, int(sl.get("per_fabs", 2))))
+
+
+def payroll(eng: "SemiconductorEngine") -> float:
+    """Quarterly R&D team salaries (0 when off or under the flat model), added to company payroll."""
+    if not enabled(eng) or not salary_model(eng):
+        return 0.0
+    return sum(salary(eng, m["rarity"]) for m in getattr(eng.player, "rd_team", []))
+
+
+def severance(eng: "SemiconductorEngine", m: dict) -> float:
+    return (cfg(eng).get("salary") or {}).get("severance_quarters", 1) * salary(eng, m["rarity"])
+
+
 def _candidate(eng: "SemiconductorEngine", i: int) -> dict:
     c, rng = cfg(eng), eng.rng
     rarity = rng.choices(RARITIES, c.get("rarity_weights", [70, 25, 5]))[0]
     spec = rng.choice(list(SPECIALTIES))
     s, g1, g2 = rng.choice(SURNAMES), rng.choice(GIVEN), rng.choice(GIVEN)
-    pct = c.get("pct", {"R": 0.03, "SR": 0.06, "SSR": 0.10})[rarity]
-    years = max(0, eng.year - eng.cfg["start_year"])
-    cost = c.get("cost_base", 2.0) * (1 + c.get("cost_growth_per_year", 0.12) * years) \
-        * c.get("cost_mult", {"R": 1.0, "SR": 2.0, "SSR": 4.0})[rarity]
+    pct = c.get("pct", {"R": 0.02, "SR": 0.04, "SSR": 0.06})[rarity]
+    if salary_model(eng):
+        cost = (c.get("salary") or {}).get("signing_quarters", 4) * salary(eng, rarity)
+    else:
+        years = max(0, eng.year - eng.cfg["start_year"])
+        cost = c.get("cost_base", 2.0) * (1 + c.get("cost_growth_per_year", 0.12) * years) \
+            * c.get("cost_mult", {"R": 1.0, "SR": 2.0, "SSR": 4.0})[rarity]
     return {"id": f"rd{eng.t}_{i}", "name_zh": s[0] + g1[0] + g2[0], "name_en": f"{g1[1]}-{g2[1].lower()} {s[1]}",
             "spec": spec, "rarity": rarity, "pct": pct, "cost": round(cost, 1), "look": rng.randrange(1, 2 ** 31)}
 
@@ -64,8 +116,9 @@ def hire(eng: "SemiconductorEngine", cid: str) -> dict:
     cand = next((x for x in co.recruit_pool if x["id"] == cid), None)
     if cand is None:
         raise ActionError("recruit_missing")
-    if len(co.rd_team) >= int(cfg(eng).get("max_team", 5)):
-        raise ActionError("recruit_team_full", {"max": int(cfg(eng).get("max_team", 5))})
+    cap = max_team(eng)
+    if len(co.rd_team) >= cap:
+        raise ActionError("recruit_team_full", {"max": cap})
     if cand["cost"] > co.cash + 1e-9:
         raise ActionError("recruit_cash", {"cost": f"{cand['cost']:.1f}", "cash": f"{co.cash:.1f}"})
     co.cash -= cand["cost"]
@@ -81,8 +134,16 @@ def dismiss(eng: "SemiconductorEngine", index: int) -> dict:
     co = eng.player
     if not 0 <= index < len(co.rd_team):
         raise ActionError("recruit_missing")
+    fee = severance(eng, co.rd_team[index])
+    if fee > co.cash + 1e-9:
+        raise ActionError("recruit_severance_cash", {"cost": f"{fee:.1f}", "cash": f"{co.cash:.1f}"})
     m = co.rd_team.pop(index)
-    eng.log(f"研發團隊：{m['name_zh']} 離開")
+    if fee:
+        co.cash -= fee
+        eng._q_rd += fee
+        eng.log(f"研發團隊：{m['name_zh']} 離開，資遣費 {fee:.1f} 億")
+    else:
+        eng.log(f"研發團隊：{m['name_zh']} 離開")
     return m
 
 
@@ -95,7 +156,7 @@ def tech_cost_mult(eng: "SemiconductorEngine", tid: str) -> float:
     for x in team:
         if kind in SPECIALTIES[x["spec"]]["kinds"]:
             m *= 1 - x["pct"]
-    return max(1 - cfg(eng).get("cap", 0.30), m)
+    return max(1 - cfg(eng).get("cap", 0.15), m)
 
 
 def view(eng: "SemiconductorEngine") -> dict:
@@ -103,11 +164,13 @@ def view(eng: "SemiconductorEngine") -> dict:
 
     def show(x):
         return {**x, "name": x["name_zh"] if zh else x["name_en"],
-                "spec_label": SPECIALTIES[x["spec"]]["zh" if zh else "en"]}
+                "spec_label": SPECIALTIES[x["spec"]]["zh" if zh else "en"],
+                "salary": round(salary(eng, x["rarity"]), 2), "severance": round(severance(eng, x), 2)}
     co = eng.player
     return {"enabled": enabled(eng), "team": [show(x) for x in co.rd_team],
-            "pool": [show(x) for x in co.recruit_pool], "max": int(cfg(eng).get("max_team", 5)),
-            "cap": cfg(eng).get("cap", 0.30),
+            "pool": [show(x) for x in co.recruit_pool], "max": max_team(eng),
+            "cost_model": cfg(eng).get("cost_model", "flat"), "payroll": round(payroll(eng), 2),
+            "cap": cfg(eng).get("cap", 0.15),
             "cuts": {k: round(1 - min(1.0, _kind_mult(eng, v["kinds"][0])), 3) for k, v in SPECIALTIES.items()}}
 
 
@@ -116,4 +179,4 @@ def _kind_mult(eng: "SemiconductorEngine", kind: str) -> float:
     for x in eng.player.rd_team:
         if kind in SPECIALTIES[x["spec"]]["kinds"]:
             m *= 1 - x["pct"]
-    return max(1 - cfg(eng).get("cap", 0.30), m)
+    return max(1 - cfg(eng).get("cap", 0.15), m)
