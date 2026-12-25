@@ -106,6 +106,9 @@ class Company:
     process_data: float = 0.0     # 製程數據 (rd_materials.py)
     codev: int = 0                # 客戶共同開發 tokens (rd_materials.py)
     tuning: Optional[dict] = None # open/finished 調機 minigame (rd_materials.py)
+    res: Dict[str, float] = field(default_factory=dict)            # R-035 resource stock (rd_resources.py)
+    res_progress: Dict[str, Dict[str, int]] = field(default_factory=dict)   # tech id -> committed units
+    res_bought: Dict[str, int] = field(default_factory=dict)       # units bought this quarter ("e_" = emergency)
     traits: List[dict] = field(default_factory=list)   # company handicaps/perks (traits.py)
     capacity_mult: float = 1.0
     listed: bool = False

@@ -743,6 +743,46 @@
     "hint_zh": "先借款或等下一季營收。",
     "hint_en": "Borrow or wait for next quarter's revenue."
   },
+  "res_disabled": {
+    "zh": "研發資源系統沒有開啟",
+    "en": "R&D resources are not enabled.",
+    "label_zh": "資源系統已開啟",
+    "label_en": "Resources enabled",
+    "hint_zh": "這個動作只在資源系統開啟時可用。",
+    "hint_en": "Only available when R&D resources are on."
+  },
+  "res_not_for_sale": {
+    "zh": "{res}不能用買的",
+    "en": "{res} cannot be bought.",
+    "label_zh": "可以採購的材料",
+    "label_en": "A buyable material",
+    "hint_zh": "研發人力靠延攬工程師，廠務能源靠晶圓廠，製程數據靠量產與調機。",
+    "hint_en": "Labor comes from engineers, utilities from fabs, data from production and tuning."
+  },
+  "res_quota": {
+    "zh": "{res}本季還能緊急採購 {left} 單位",
+    "en": "Only {left} units of {res} left for emergency buys this quarter.",
+    "label_zh": "在本季緊急採購額度內",
+    "label_en": "Within this quarter's emergency limit",
+    "hint_zh": "長約每季會配送材料，下一季緊急採購額度也會重置。",
+    "hint_en": "Contracts deliver materials every quarter, and the emergency limit resets next quarter."
+  },
+  "res_cash": {
+    "zh": "採購要 {cost} 億，現金只有 {cash} 億",
+    "en": "The purchase costs {cost}, cash is {cash}.",
+    "label_zh": "現金足夠",
+    "label_en": "Enough cash",
+    "hint_zh": "先借款或等下一季營收。",
+    "hint_en": "Borrow or wait for next quarter's revenue."
+  },
+  "res_full": {
+    "zh": "{res}倉庫已滿（上限 {cap}）",
+    "en": "{res} storage is full (max {cap}).",
+    "label_zh": "倉庫有空間",
+    "label_en": "Storage has room",
+    "hint_zh": "先把材料投入研發。",
+    "hint_en": "Put the stock into research first."
+  },
   "tuning_not_open": {
     "zh": "現在沒有要調機的製程",
     "en": "There is no tuning session open.",

@@ -409,6 +409,13 @@ def main(argv=None):
         print("ERROR", "[T5 data]", e)
     print(f"T5 data: {len(t5_errors)} errors")
     errors += t5_errors
+    from .rd_resources import lint as lint_rd_resources
+    res_errors = lint_rd_resources(json.loads((data / "config.json").read_text(encoding="utf-8")),
+                                   json.loads((data / "tech_tree.json").read_text(encoding="utf-8")))
+    for e in res_errors:
+        print("ERROR", e)
+    print(f"R-035 rd_resources: {len(res_errors)} errors")
+    errors += res_errors
     end_state_errors = lint_end_states(json.loads((data / "config.json").read_text(encoding="utf-8")))
     for e in end_state_errors:
         print("ERROR", "[T7 end states]", e)

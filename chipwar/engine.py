@@ -14,6 +14,7 @@ from . import competitors as comp
 from . import order_battle as ob
 from . import rd_team as rdt
 from . import rd_materials as rm
+from . import rd_resources as rr
 from . import executives as ex
 from . import fx_engine as fxe
 from . import scenario
@@ -306,23 +307,30 @@ class SemiconductorEngine:
         prog = self.player.rd_progress
         bonus = rm.codev_bonus(self, target)          # 客戶共同開發 (0 unless rd_materials on)
         if bonus:
-            prog[target] = min(self.tech_cost(target), prog.get(target, 0.0) + bonus)
+            prog[target] = min(self.money_cost(target), prog.get(target, 0.0) + bonus)
         speed = self.player.bonus("rd_speed") * ex.rd_mult(self)      # T10 CTO/CEO (1.0 when disabled)
-        need = max(0.0, self.tech_cost(target) - prog.get(target, 0.0)) / speed
+        need = max(0.0, self.money_cost(target) - prog.get(target, 0.0)) / speed
         amount = min(amount, need + 1e-9)
         self.player.cash -= amount
         self._q_rd += amount
         prog[target] = prog.get(target, 0.0) + amount * speed
+        rr.commit(self, target)                       # R-035 recipe resources (no-op when off)
         return self._check_unlock()
+
+    def money_cost(self, tid: str) -> float:
+        """Research money a tech needs. R-035 recipes keep it at tech_cost (resources are gates on top)."""
+        return self.tech_cost(tid)
 
     def _check_unlock(self) -> bool:
         co, done = self.player, False
         for tid in list(co.rd_progress):
             if tid in co.researched or tid not in self.techs.techs:
                 continue
-            if co.rd_progress[tid] >= self.tech_cost(tid) - 1e-6 and tid in self.research_targets():
+            if co.rd_progress[tid] >= self.money_cost(tid) - 1e-6 and tid in self.research_targets() \
+                    and rr.ready(self, tid):
                 co.researched.append(tid)
                 co.rd_progress.pop(tid)
+                co.res_progress.pop(tid, None)
                 tt.apply_effect(self, tid)
                 if self.execs is not None:          # T10 domain managers amplify earned capability points
                     ex.add_capability_points(self, self._capability_grant(tid))
@@ -531,6 +539,7 @@ class SemiconductorEngine:
         co.trust = min(100.0, max(0.0, co.trust))
         utilization = 1 - sum(avail.values()) / total_cap if total_cap else 0.0
         rm.quarter_end(self, utilization)
+        rr.quarter_end(self)
 
         # 3. costs
         opex = sum(self.tech_tree[f.node].fab_cost * cfg["opex_rate"]
@@ -752,6 +761,7 @@ class SemiconductorEngine:
 
     def _begin_quarter(self):
         rm.quarter_start(self)
+        rr.commit_all(self)
         self._check_unlock()
         comp.update(self)
         ex.quarter_start(self)

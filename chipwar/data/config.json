@@ -453,6 +453,27 @@
     "salary": {"base": 0.0725, "rarity": {"R": 1.0, "SR": 1.8, "SSR": 3.0}, "signing_quarters": 6, "severance_quarters": 1},
     "slots": {"base": 2, "per_fabs": 2, "max": 8}
   },
+  "rd_resources": {
+    "_doc": "R-035 (owner playtest 2026-12-22): tech recipes need a combination of resources (rd_resources.py docstring). weights per tech kind sum to 1 with money; research money stays tech_cost; labor, utilities and contract-delivered materials are gates on top, emergency buys cost 2.5x. Values tuned 2026-12-22 (owner: only this block): labor 3.5->5, utilities per fab 1->0.5, quotas 4/4/2->3/3/2, start stock 2 quarters. Process data (rd_materials) stays a bonus-only discount (owner 2026-12-02), not an ingredient. First-draft values; off until the balance acceptance passes.",
+    "enabled": false,
+    "weights": {
+      "node": {"money": 0.60, "labor": 0.15, "energy": 0.05, "wafer": 0.08, "chem": 0.07, "rare": 0.05},
+      "process": {"money": 0.45, "labor": 0.20, "energy": 0.05, "wafer": 0.05, "chem": 0.15, "rare": 0.10},
+      "litho": {"money": 0.55, "labor": 0.15, "energy": 0.10, "chem": 0.15, "rare": 0.05},
+      "packaging": {"money": 0.45, "labor": 0.20, "energy": 0.05, "wafer": 0.15, "chem": 0.05, "rare": 0.10},
+      "wafer": {"money": 0.50, "labor": 0.15, "energy": 0.15, "wafer": 0.20},
+      "milestone": {"money": 0.50, "labor": 0.30, "energy": 0.10, "wafer": 0.05, "chem": 0.05}
+    },
+    "unit_value": {"labor": 0.25, "energy": 0.25, "wafer": 0.25, "chem": 0.25, "rare": 0.25},
+    "rare_from_year": 2001,
+    "labor": {"base": 5.0, "per_member": {"R": 2, "SR": 4, "SSR": 6}},
+    "energy": {"base": 1.0, "per_fab": 0.5},
+    "quota": {"wafer": 3, "chem": 3, "rare": 2},
+    "emergency_mult": 2.5,
+    "emergency_quota_mult": 1.0,
+    "stock_quarters": {"labor": 8, "energy": 4, "wafer": 6, "chem": 6, "rare": 6},
+    "start_stock_quarters": 2
+  },
   "rd_materials": {
     "_doc": "Owner 2026-12-02 (design doc 研發素材, approved as bonus-only): 製程數據 from production and the 調機 minigame cuts the next node's R&D cost; 客戶共同開發 from order-battle big wins vs leading clients adds progress to the next node. Off until balance passes.",
     "enabled": false,
