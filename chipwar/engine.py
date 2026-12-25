@@ -91,6 +91,8 @@ class SemiconductorEngine:
         self.world = scenario.with_directory(self.world, self._directory0, cdef["start_year"], self.cfg["end_year"],
                                              scenario.directory_pins(self.rivals, self._rival0, self._directory0))
         self.directory: List[dict] = scenario.apply_directory(self._directory0, self.world)
+        # executives' tenures and abilities (executives.definitions reads the roster through the world)
+        self.world = scenario.with_people(self.world, load_json("executives.json")["executives"])
         raw_events = load_json("events.json")
         # titles/texts keep their {date} tokens here; event_defs is the version with this game's dates filled in
         self._event_base: List[dict] = i18n.localize(raw_events, i18n.load(lang))
@@ -194,6 +196,7 @@ class SemiconductorEngine:
                 r.timeline = {n: d.year for n, d in self.tech_tree.items()}
         self.event_defs = scenario.apply_events(self._event_base, world, self.lang, self.cfg["start_year"])
         self.directory = scenario.apply_directory(self._directory0, world)
+        self._exec_defs = None                  # the roster is rebuilt from this world's people axis
 
     @property
     def date(self) -> str:

@@ -9,8 +9,8 @@ Step 1 was plumbing only (``axes`` empty). Step 2 fills the ``events`` axis: whe
 "none" every dated event is moved in time (see ``make_event_axis``), and the date phrases in event
 texts follow the moved date (``apply_events``). Step 3a adds the ``nodes`` axis (process-node and tech years,
 ``make_node_axis``), which the node-bound events follow; step 3b the ``rivals`` axis; step 3c the ``directory`` axis
-(the dates in the company directory, ``make_directory_axis``). The people and economy axes are filled in by later
-R-030 steps. At offset "none" the spec is the unshifted historical data, so a
+(the dates in the company directory, ``make_directory_axis``); step 4 the ``people`` axis (executives' tenures and
+abilities, ``make_people_axis``). The economy axis is filled in by a later R-030 step. At offset "none" the spec is the unshifted historical data, so a
 game is bit-identical to one played without this module. Everything here draws from its own RNG,
 never from ``eng.rng`` (see HISTORY_MODE_FX.md section 4.3 and PR-016).
 """
@@ -81,6 +81,8 @@ class WorldSpec:
             _check_rival_axis(axes["rivals"], tq)
         if "directory" in axes:
             _check_directory_axis(axes["directory"])
+        if "people" in axes:
+            _check_people_axis(axes["people"])
         return cls(mode=mode, offset=offset, seed=seed, time_quarters=tq, value_pct=float(vp),
                    axes=copy.deepcopy(axes))
 
@@ -810,4 +812,120 @@ def apply_directory(directory: List[dict], world: WorldSpec) -> List[dict]:
                 rv["notes_zh"] = t(rv["notes_zh"])
             rv["best_node_history"] = [[y(i[0])] + list(i[1:]) if isinstance(i, list) and i else i
                                        for i in rv.get("best_node_history") or []]
+    return out
+
+
+# ---------------------------------------------------------------------------------------------------
+# People axis (R-030 step 4): executives' tenure years and abilities follow the offset
+#
+#   axes["people"] = {"tenure":  {executive id: years},                 # one move of the whole tenure
+#                     "ability": {executive id: {attribute: points}}}   # only non-zero values are stored
+#
+# The roster is data/executives.json (fictional executives and the historical founders and start teams; the bankers
+# of the loan quiz and the finance negotiation are fictional types without years or abilities, so nothing moves there).
+# Rules (HISTORY_MODE_FX 4.1a: "人物在職年份" moves like the other dated items, "人物能力" swings by value_pct):
+#   * tenure: one draw per person from ``world:<seed>:people:<id>:tenure``: a quarter in the year q0 in 0..3 and a
+#     shift s in [-time_quarters, +time_quarters]; the tenure moves by floor((q0 + s) / 4) years. A tenure that has
+#     already begun when the player's company starts keeps its start (the opening roster never changes) and only its
+#     end moves; a moved start stays after the start year; an end at or after the game's end stays; a tenure never
+#     ends before it begins. The years written in the bios and ``historical.years_at_company`` move with it.
+#   * abilities (stamina, operations, research, business): each one is multiplied by 1 + u * value_pct, u uniform in
+#     [-1, 1] from ``world:<seed>:people:<id>:<attribute>``, rounded and kept in 0..100. Loyalty and salary are
+#     personality and contract terms, not abilities, and do not move.
+# ---------------------------------------------------------------------------------------------------
+
+PEOPLE_ABILITIES = ("stamina", "operations", "research", "business")
+_PEOPLE_SHIFT_CAP = 50          # years
+
+
+def make_people_axis(world: WorldSpec, rows: List[dict]) -> dict:
+    T, V = world.time_quarters, world.value_pct
+    if T <= 0 and V <= 0:
+        return {}
+    tenure: Dict[str, int] = {}
+    ability: Dict[str, Dict[str, int]] = {}
+    for r in sorted(rows, key=lambda r: r["id"]):
+        pid = r["id"]
+        if T > 0:
+            rng = random.Random(f"world:{world.seed}:people:{pid}:tenure")
+            q0, s = rng.randrange(4), rng.randint(-T, T)
+            d = (q0 + s) // 4
+            if d:
+                tenure[pid] = d
+        if V > 0:
+            moved = {}
+            for a in PEOPLE_ABILITIES:
+                v = r.get(a)
+                if not isinstance(v, (int, float)) or isinstance(v, bool):
+                    continue
+                u = random.Random(f"world:{world.seed}:people:{pid}:{a}").uniform(-1.0, 1.0)
+                delta = int(round(max(0.0, min(100.0, v * (1.0 + u * V))))) - int(v)
+                if delta:
+                    moved[a] = delta
+            if moved:
+                ability[pid] = moved
+    return {"tenure": tenure, "ability": ability}
+
+
+def with_people(world: WorldSpec, rows: List[dict]) -> WorldSpec:
+    if world.time_quarters <= 0 and world.value_pct <= 0:
+        return world
+    axes = dict(world.axes)
+    axes["people"] = make_people_axis(world, rows)
+    return dataclasses.replace(world, axes=axes)
+
+
+def _check_people_axis(axis: object) -> None:
+    if not isinstance(axis, dict) or set(axis) - {"tenure", "ability"}:
+        raise ValueError("world.axes.people must be an object with tenure and ability")
+    tenure, ability = axis.get("tenure", {}), axis.get("ability", {})
+    if not isinstance(tenure, dict) or not isinstance(ability, dict):
+        raise ValueError("world.axes.people.tenure and .ability must be objects")
+    for pid, d in tenure.items():
+        if not isinstance(pid, str) or type(d) is not int or d == 0 or abs(d) > _PEOPLE_SHIFT_CAP:
+            raise ValueError(f"world.axes.people.tenure.{pid}: bad move {d!r}")
+    for pid, moved in ability.items():
+        if not isinstance(pid, str) or not isinstance(moved, dict):
+            raise ValueError("world.axes.people.ability must map ids to objects")
+        for a, d in moved.items():
+            if a not in PEOPLE_ABILITIES or type(d) is not int or d == 0 or abs(d) > 100:
+                raise ValueError(f"world.axes.people.ability.{pid}.{a}: bad value {d!r}")
+
+
+def moved_tenure(available: List[int], d: int, start_year: int, end_year: int) -> List[int]:
+    a0, a1 = available
+    n0 = a0 if a0 <= start_year else max(start_year + 1, min(end_year, a0 + d))
+    n1 = a1 if (a1 <= start_year or a1 >= end_year) else max(start_year + 1, min(end_year, a1 + d))
+    return [n0, max(n0, n1)]
+
+
+def apply_people(rows: List[dict], world: WorldSpec, start_year: int, end_year: int) -> List[dict]:
+    """The roster with this game's tenures, abilities and bio years. Without a people axis the rows are returned
+    unchanged (offset "none" and saves made before step 4)."""
+    axis = world.axes.get("people") or {}
+    tenure, ability = axis.get("tenure", {}), axis.get("ability", {})
+    if not tenure and not ability:
+        return rows
+    out = []
+    for r in rows:
+        pid = r["id"]
+        d, moved = tenure.get(pid, 0), ability.get(pid, {})
+        if not d and not moved:
+            out.append(r)
+            continue
+        r = copy.deepcopy(r)
+        for a, delta in moved.items():
+            if a in r:
+                r[a] = max(0, min(100, r[a] + delta))
+        if d:
+            r["available"] = moved_tenure(r["available"], d, start_year, end_year)
+            year = lambda y: y if y <= start_year else max(start_year + 1, min(end_year, y + d))
+            for k in ("bio_zh", "bio_en"):
+                if isinstance(r.get(k), str):
+                    r[k] = _YEAR_RE.sub(lambda m: str(year(int(m.group(1)))), r[k])
+            hist = r.get("historical")
+            if isinstance(hist, dict) and isinstance(hist.get("years_at_company"), list) \
+                    and len(hist["years_at_company"]) == 2:
+                hist["years_at_company"] = moved_tenure(hist["years_at_company"], d, start_year, end_year)
+        out.append(r)
     return out
