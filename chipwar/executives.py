@@ -50,6 +50,12 @@ def definitions(eng) -> Dict[str, dict]:
             # 架空登場: historical people are no longer tied to their real company and start post;
             # they join the open talent market in their years like any free executive.
             rows = [dict(r, home="any", start_position=None) if r.get("historical") else r for r in rows]
+        # R-030 step 4: tenures and abilities follow the world's offset (unchanged at offset "none")
+        world = getattr(eng, "world", None)
+        if world is not None:
+            from . import scenario
+            rows = scenario.apply_people(rows, world, getattr(eng, "_start_year", eng.cfg["start_year"]),
+                                         eng.cfg["end_year"])
         cache = {r["id"]: r for r in rows}
         eng._exec_defs = cache
     return cache
