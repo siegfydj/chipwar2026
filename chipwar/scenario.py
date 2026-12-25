@@ -8,8 +8,9 @@ of the game.
 Step 1 was plumbing only (``axes`` empty). Step 2 fills the ``events`` axis: when the offset is not
 "none" every dated event is moved in time (see ``make_event_axis``), and the date phrases in event
 texts follow the moved date (``apply_events``). Step 3a adds the ``nodes`` axis (process-node and tech years,
-``make_node_axis``), which the node-bound events follow. The rival, people and economy axes are filled in by
-later R-030 steps. At offset "none" the spec is the unshifted historical data, so a
+``make_node_axis``), which the node-bound events follow; step 3b the ``rivals`` axis; step 3c the ``directory`` axis
+(the dates in the company directory, ``make_directory_axis``). The people and economy axes are filled in by later
+R-030 steps. At offset "none" the spec is the unshifted historical data, so a
 game is bit-identical to one played without this module. Everything here draws from its own RNG,
 never from ``eng.rng`` (see HISTORY_MODE_FX.md section 4.3 and PR-016).
 """
@@ -19,6 +20,7 @@ import copy
 import dataclasses
 import json
 import random
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
@@ -77,6 +79,8 @@ class WorldSpec:
             _check_node_axis(axes["nodes"])
         if "rivals" in axes:
             _check_rival_axis(axes["rivals"], tq)
+        if "directory" in axes:
+            _check_directory_axis(axes["directory"])
         return cls(mode=mode, offset=offset, seed=seed, time_quarters=tq, value_pct=float(vp),
                    axes=copy.deepcopy(axes))
 
@@ -629,3 +633,181 @@ def apply_rival_years(world: WorldSpec, rivals: list, rival0: Dict[str, dict], s
             prev = tau
             timeline[name] = year if tau == tau0 else moved_year(year, tau - tau0)
         r.timeline = timeline
+
+
+# ---------------------------------------------------------------------------------------------------
+# Directory axis (R-030 step 3c): the dates in the company directory (data/directory.json) follow the offset
+#
+#   axes["directory"] = {company id: {"YYYY": years}}      # only non-zero moves are stored
+#
+# The directory has years only (no quarters). Every distinct year of one directory company is one dated item:
+# its active years, customer-since and foundry-since years, milestone years, best-node years and the years written
+# in its texts all share that year's move, so "1995 年轉型純晶圓代工" and "代工起始 1995" stay the same year.
+# Rules (HISTORY_MODE_FX 4.1a, owner 2026-11-24: directory milestones follow the offset and the rivals and nodes):
+#   * one draw per (company, year) from its own RNG ``world:<seed>:directory:<company>:<year>``: a quarter inside
+#     the year q0 in 0..3 and a shift s in [-time_quarters, +time_quarters]; the year moves by floor((q0 + s) / 4);
+#   * a best-node year of a game rival follows that rival's moved timeline (the rivals axis), so the directory says
+#     what the game plays;
+#   * years up to the player's start year are history and do not move; a moved year stays in
+#     [start year, end year], and the years of one company keep their order (a later year never lands before an
+#     earlier one).
+# ---------------------------------------------------------------------------------------------------
+
+DIRECTORY_FILE = "directory.json"
+_YEAR_RE = re.compile(r"(?<![0-9])(19[5-9][0-9]|20[0-3][0-9])(?![0-9])")
+_DIRECTORY_SHIFT_CAP = 50        # years; any stored move beyond this is a corrupt save
+
+
+def load_directory() -> List[dict]:
+    return json.loads((DATA_DIR / DIRECTORY_FILE).read_text(encoding="utf-8"))
+
+
+def _directory_years(entry: dict) -> List[int]:
+    """Every year that appears in one directory entry (numbers and the years written in its texts)."""
+    years: List[int] = []
+
+    def num(v):
+        if isinstance(v, int) and not isinstance(v, bool):
+            years.append(v)
+
+    def text(v):
+        if isinstance(v, str):
+            years.extend(int(m) for m in _YEAR_RE.findall(v))
+
+    for y in entry.get("active") or []:
+        num(y)
+    text(entry.get("relationship_notes_zh"))
+    cu, rv = entry.get("as_customer") or {}, entry.get("as_rival") or {}
+    num(cu.get("since"))
+    for m in cu.get("milestones") or []:
+        num(m.get("year"))
+        text(m.get("text_zh"))
+    num(rv.get("foundry_since"))
+    text(rv.get("notes_zh"))
+    for item in rv.get("best_node_history") or []:
+        if isinstance(item, list) and item:
+            num(item[0])
+    return sorted(set(years))
+
+
+def make_directory_axis(world: WorldSpec, directory: List[dict], start_year: int, end_year: int,
+                        pins: Optional[Dict[str, Dict[int, int]]] = None) -> Dict[str, Dict[str, int]]:
+    """Draw the directory moves. ``pins`` = {company: {year: years}} fixes the move of some years (the best-node
+    years of game rivals, from the rivals axis); the others are drawn."""
+    T = world.time_quarters
+    if T <= 0:
+        return {}
+    pins = pins or {}
+    out: Dict[str, Dict[str, int]] = {}
+    for entry in directory:
+        cid = entry["id"]
+        moves: Dict[str, int] = {}
+        years = _directory_years(entry)
+        movable = [y for y in years if start_year < y <= end_year]
+        fixed = {y: max(start_year, min(end_year, y + pins[cid][y])) for y in movable if y in pins.get(cid, {})}
+        prev = None
+        for y in years:
+            if y not in movable:
+                moved = y
+            elif y in fixed:
+                moved = fixed[y]
+            else:
+                rng = random.Random(f"world:{world.seed}:directory:{cid}:{y}")
+                q0, s = rng.randrange(4), rng.randint(-T, T)
+                moved = max(start_year, min(end_year, y + (q0 + s) // 4))
+                later = [m for k, m in fixed.items() if k > y]
+                if later:                          # never pass a later year that follows a rival
+                    moved = min(moved, min(later))
+            if prev is not None and moved < prev:
+                moved = prev                       # keep the company's years in order
+            prev = moved
+            if moved != y:
+                moves[str(y)] = moved - y
+        if moves:
+            out[cid] = moves
+    return out
+
+
+def directory_pins(rivals: list, rival0: Dict[str, dict], directory: List[dict]) -> Dict[str, Dict[int, int]]:
+    """Years moves of the game rivals' best-node years: the rival's moved timeline year minus the original one."""
+    moved = {r.id: r.timeline for r in rivals if r.id in rival0}
+    pins: Dict[str, Dict[int, int]] = {}
+    for entry in directory:
+        cid = entry["id"]
+        if cid not in moved:
+            continue
+        orig = rival0[cid]["timeline"]
+        for item in (entry.get("as_rival") or {}).get("best_node_history") or []:
+            if not (isinstance(item, list) and len(item) == 2):
+                continue
+            y, node = item
+            if orig.get(node) == y and node in moved[cid]:
+                pins.setdefault(cid, {}).setdefault(y, int(moved[cid][node]) - int(orig[node]))
+    return pins
+
+
+def with_directory(world: WorldSpec, directory: List[dict], start_year: int, end_year: int,
+                   pins: Optional[Dict[str, Dict[int, int]]] = None) -> WorldSpec:
+    if world.time_quarters <= 0:
+        return world
+    axes = dict(world.axes)
+    axes["directory"] = make_directory_axis(world, directory, start_year, end_year, pins)
+    return dataclasses.replace(world, axes=axes)
+
+
+def _check_directory_axis(axis: object) -> None:
+    if not isinstance(axis, dict):
+        raise ValueError("world.axes.directory must be an object")
+    for cid, moves in axis.items():
+        if not isinstance(cid, str) or not isinstance(moves, dict):
+            raise ValueError("world.axes.directory must map company ids to objects")
+        for y, d in moves.items():
+            if not (isinstance(y, str) and _YEAR_RE.fullmatch(y)):
+                raise ValueError(f"world.axes.directory.{cid}: bad year {y!r}")
+            if type(d) is not int or d == 0 or abs(d) > _DIRECTORY_SHIFT_CAP:
+                raise ValueError(f"world.axes.directory.{cid}.{y}: bad move {d!r}")
+
+
+def apply_directory(directory: List[dict], world: WorldSpec) -> List[dict]:
+    """The directory with this game's dates: a deep copy with every moved year replaced (numbers and texts).
+    With no directory axis (offset "none") the data is returned unchanged."""
+    axis = world.axes.get("directory") or {}
+    if not axis:
+        return directory
+    out = copy.deepcopy(directory)
+    for entry in out:
+        moves = axis.get(entry["id"])
+        if not moves:
+            continue
+
+        def y(v):
+            if isinstance(v, int) and not isinstance(v, bool):
+                return v + moves.get(str(v), 0)
+            return v
+
+        def t(v):
+            if not isinstance(v, str):
+                return v
+            return _YEAR_RE.sub(lambda m: str(int(m.group(1)) + moves.get(m.group(1), 0)), v)
+
+        if isinstance(entry.get("active"), list):
+            entry["active"] = [y(v) for v in entry["active"]]
+        if "relationship_notes_zh" in entry:
+            entry["relationship_notes_zh"] = t(entry["relationship_notes_zh"])
+        cu, rv = entry.get("as_customer"), entry.get("as_rival")
+        if cu:
+            if "since" in cu:
+                cu["since"] = y(cu["since"])
+            for m in cu.get("milestones") or []:
+                if "year" in m:
+                    m["year"] = y(m["year"])
+                if "text_zh" in m:
+                    m["text_zh"] = t(m["text_zh"])
+        if rv:
+            if "foundry_since" in rv:
+                rv["foundry_since"] = y(rv["foundry_since"])
+            if "notes_zh" in rv:
+                rv["notes_zh"] = t(rv["notes_zh"])
+            rv["best_node_history"] = [[y(i[0])] + list(i[1:]) if isinstance(i, list) and i else i
+                                       for i in rv.get("best_node_history") or []]
+    return out
