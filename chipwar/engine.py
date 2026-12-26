@@ -93,6 +93,10 @@ class SemiconductorEngine:
         self.directory: List[dict] = scenario.apply_directory(self._directory0, self.world)
         # executives' tenures and abilities (executives.definitions reads the roster through the world)
         self.world = scenario.with_people(self.world, load_json("executives.json")["executives"])
+        # FX, wafer demand and price swing around history (FX noise is applied when fx_engine builds its table)
+        self.world = scenario.with_economy(self.world)
+        self._econ = scenario.market_noise(self.world, (cdef["start_year"] - self.cfg["start_year"]) * 4,
+                                           (self.cfg["end_year"] - self.cfg["start_year"]) * 4 + 3)
         raw_events = load_json("events.json")
         # titles/texts keep their {date} tokens here; event_defs is the version with this game's dates filled in
         self._event_base: List[dict] = i18n.localize(raw_events, i18n.load(lang))
@@ -197,6 +201,9 @@ class SemiconductorEngine:
         self.event_defs = scenario.apply_events(self._event_base, world, self.lang, self.cfg["start_year"])
         self.directory = scenario.apply_directory(self._directory0, world)
         self._exec_defs = None                  # the roster is rebuilt from this world's people axis
+        self._econ = scenario.market_noise(world, (self._start_year - self.cfg["start_year"]) * 4,
+                                           (self.cfg["end_year"] - self.cfg["start_year"]) * 4 + 3)
+        self._fx_table = None                   # rebuilt with this world's FX noise
 
     @property
     def date(self) -> str:
@@ -209,6 +216,13 @@ class SemiconductorEngine:
         ev._apply(self, path, op, value)
         self.modifiers.append(Modifier(path, op, value, quarters, source))
 
+    def econ_mult(self, name: str) -> float:
+        """R-030 economy axis: this quarter's demand or price multiplier (1.0 at offset "none")."""
+        series = self._econ.get(name) if getattr(self, "_econ", None) else None
+        if not series:
+            return 1.0
+        return series[min(max(self.t, 0), len(series) - 1)]
+
     def wafer_price(self, node: str) -> float:
         """Current market price (萬/wafer): launch price eroding with node age; the player's leading
         node earns the tech-tree price premium (FinFET, EUV, packaging ...)."""
@@ -216,8 +230,9 @@ class SemiconductorEngine:
         age_q = max(0, (self.year - n.year) * 4 + self.quarter - 1)
         erosion = max(self.cfg["price_floor"], (1 - self.cfg["price_erosion_per_quarter"]) ** age_q)
         prem = min(self.cfg["tech_price_cap"], self.player.tech_price) if node == self.player.best_node else 1.0
-        return (n.wafer_price * erosion * self.market.price_mult * comp.price_factor(self, node) * prem
-                * tr.mult(self, "price_mult"))
+        price = (n.wafer_price * erosion * self.market.price_mult * comp.price_factor(self, node) * prem
+                 * tr.mult(self, "price_mult"))
+        return price * self.econ_mult("price") if getattr(self, "_econ", None) else price
 
     def _base_yield(self, n: TechNode) -> float:
         return min(self.cfg["yield_cap"], n.base_yield + self.player.tech_yield)

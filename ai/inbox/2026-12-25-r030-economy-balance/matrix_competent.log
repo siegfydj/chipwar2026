@@ -1,0 +1,25 @@
+200/4800 games, 10s
+400/4800 games, 18s
+600/4800 games, 27s
+800/4800 games, 34s
+1000/4800 games, 42s
+1200/4800 games, 51s
+1400/4800 games, 57s
+1600/4800 games, 65s
+1800/4800 games, 72s
+2000/4800 games, 78s
+2200/4800 games, 84s
+2400/4800 games, 91s
+2600/4800 games, 95s
+2800/4800 games, 100s
+3000/4800 games, 105s
+3200/4800 games, 111s
+3400/4800 games, 117s
+3600/4800 games, 123s
+3800/4800 games, 126s
+4000/4800 games, 129s
+4200/4800 games, 132s
+4400/4800 games, 139s
+4600/4800 games, 145s
+4800/4800 games, 151s
+wrote 4800 rows to ai\inbox\2026-12-25-r030-economy-balance\matrix_competent.csv in 151s with 14 workers

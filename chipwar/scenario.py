@@ -10,7 +10,7 @@ Step 1 was plumbing only (``axes`` empty). Step 2 fills the ``events`` axis: whe
 texts follow the moved date (``apply_events``). Step 3a adds the ``nodes`` axis (process-node and tech years,
 ``make_node_axis``), which the node-bound events follow; step 3b the ``rivals`` axis; step 3c the ``directory`` axis
 (the dates in the company directory, ``make_directory_axis``); step 4 the ``people`` axis (executives' tenures and
-abilities, ``make_people_axis``). The economy axis is filled in by a later R-030 step. At offset "none" the spec is the unshifted historical data, so a
+abilities, ``make_people_axis``); step 4b the ``economy`` axis (FX, demand and price noise, ``make_economy_axis``). At offset "none" the spec is the unshifted historical data, so a
 game is bit-identical to one played without this module. Everything here draws from its own RNG,
 never from ``eng.rng`` (see HISTORY_MODE_FX.md section 4.3 and PR-016).
 """
@@ -83,6 +83,8 @@ class WorldSpec:
             _check_directory_axis(axes["directory"])
         if "people" in axes:
             _check_people_axis(axes["people"])
+        if "economy" in axes:
+            _check_economy_axis(axes["economy"], float(vp))
         return cls(mode=mode, offset=offset, seed=seed, time_quarters=tq, value_pct=float(vp),
                    axes=copy.deepcopy(axes))
 
@@ -929,3 +931,110 @@ def apply_people(rows: List[dict], world: WorldSpec, start_year: int, end_year: 
                 hist["years_at_company"] = moved_tenure(hist["years_at_company"], d, start_year, end_year)
         out.append(r)
     return out
+
+
+# ---------------------------------------------------------------------------------------------------
+# Economy axis (R-030 step 4b): FX, wafer demand and wafer prices swing around history
+#
+#   axes["economy"] = {"fx":     {"coef": c, "theta": th, "cap": V},        # monthly log-noise per FX series
+#                      "market": {"theta": th, "sigma": s, "cap": V}}       # quarterly demand and price noise
+#
+# Only the parameters are saved: the series are generated from them and the world seed, so a later rebalance of the
+# config cannot change a running game, and the save stays small (nine currencies x 528 months would not).
+# Rules (HISTORY_MODE_FX 4.1a, owner 2026-11-24: FX moves by an independent monthly noise whose size is the
+# currency's own historical monthly sigma times a coefficient, mean-reverting and capped at the level's value_pct):
+#   * FX: x(m+1) = (1 - theta) x(m) + coef * sigma(ccy) * N(0,1) from ``world:<seed>:economy:fx:<ccy>``, |x| at most
+#     log(1 + cap); the rate is history (or the generated future) times exp(x). x = 0 up to the company's first month.
+#     Applied only when the FX system is on (``fx.enabled``).
+#   * market: demand and price each x(t+1) = (1 - theta) x(t) + sigma * N(0,1) from
+#     ``world:<seed>:economy:<demand|price>``, |x| at most cap, multiplier 1 + x; x = 0 in the company's first quarter.
+# ---------------------------------------------------------------------------------------------------
+
+ECONOMY_SERIES = ("demand", "price")
+
+
+def make_economy_axis(world: WorldSpec) -> dict:
+    V = world.value_pct
+    if V <= 0:
+        return {}
+    t = _level_table()
+    return {"fx": {"coef": float(t["fx_noise_coef"][world.offset]), "theta": float(t["fx_noise_theta"]), "cap": V},
+            "market": {"theta": float(t["market_noise_theta"]), "sigma": round(float(t["market_noise_sigma_frac"]) * V, 6),
+                       "cap": V}}
+
+
+def with_economy(world: WorldSpec) -> WorldSpec:
+    if world.value_pct <= 0:
+        return world
+    axes = dict(world.axes)
+    axes["economy"] = make_economy_axis(world)
+    return dataclasses.replace(world, axes=axes)
+
+
+def _check_economy_axis(axis: object, value_pct: float) -> None:
+    def num(v, lo, hi, name):
+        if isinstance(v, bool) or not isinstance(v, (int, float)) or not lo <= v <= hi:
+            raise ValueError(f"world.axes.economy.{name} out of range: {v!r}")
+
+    if not isinstance(axis, dict) or set(axis) != {"fx", "market"}:
+        raise ValueError("world.axes.economy must have fx and market")
+    fx, mk = axis["fx"], axis["market"]
+    if not isinstance(fx, dict) or set(fx) != {"coef", "theta", "cap"} \
+            or not isinstance(mk, dict) or set(mk) != {"theta", "sigma", "cap"}:
+        raise ValueError("world.axes.economy has the wrong fields")
+    num(fx["coef"], 0, 10, "fx.coef")
+    num(fx["theta"], 0, 1, "fx.theta")
+    num(mk["theta"], 0, 1, "market.theta")
+    num(mk["sigma"], 0, 1, "market.sigma")
+    for k, v in (("fx.cap", fx["cap"]), ("market.cap", mk["cap"])):
+        num(v, 0, max(0.0, value_pct) + 1e-9, k)              # never larger than the level's value swing
+
+
+def market_noise(world: WorldSpec, start_t: int, end_t: int) -> Dict[str, List[float]]:
+    """{"demand": [...], "price": [...]} multipliers by quarter index 0..end_t (1.0 before start_t and at it)."""
+    mk = (world.axes.get("economy") or {}).get("market")
+    if not mk:
+        return {}
+    out: Dict[str, List[float]] = {}
+    for name in ECONOMY_SERIES:
+        rng = random.Random(f"world:{world.seed}:economy:{name}")
+        x, series = 0.0, []
+        for t in range(end_t + 1):
+            if t > start_t:
+                x = (1.0 - mk["theta"]) * x + mk["sigma"] * rng.gauss(0.0, 1.0)
+                x = max(-mk["cap"], min(mk["cap"], x))
+            series.append(1.0 + x)
+        out[name] = series
+    return out
+
+
+def apply_fx_noise(table, world: WorldSpec, start_year: int) -> None:
+    """Multiply every FX series of ``table`` (an fx.FxTable) by this world's monthly noise from the company's first
+    month on. History and the generated future are both covered, so the curve stays continuous."""
+    import math
+    fx = (world.axes.get("economy") or {}).get("fx")
+    if not fx or fx["coef"] <= 0:
+        return
+    cap = math.log(1.0 + fx["cap"])
+    first = f"{start_year:04d}-01"
+    for ccy, hist in table.hist.items():
+        months = sorted(hist)
+        logs = [math.log(hist[m][0]) for m in months]
+        diffs = [b - a for a, b in zip(logs, logs[1:])]
+        if len(diffs) < 2:
+            continue
+        mean = sum(diffs) / len(diffs)
+        sigma = math.sqrt(sum((d - mean) ** 2 for d in diffs) / (len(diffs) - 1))
+        gen = table.gen.get(ccy, {})
+        rng = random.Random(f"world:{world.seed}:economy:fx:{ccy}")
+        x = 0.0
+        for m in sorted(set(hist) | set(gen)):
+            if m <= first:
+                continue
+            x = (1.0 - fx["theta"]) * x + fx["coef"] * sigma * rng.gauss(0.0, 1.0)
+            x = max(-cap, min(cap, x))
+            k = math.exp(x)
+            for tab in (hist, gen):
+                if m in tab:
+                    a, e = tab[m]
+                    tab[m] = (a * k, e * k)
