@@ -1,6 +1,8 @@
+"""R-030 economy-noise sweep (2026-12-26): offset mid, seeds 1-300, 8 companies; patches scenario._level_table.
+Usage: python ai/inbox/2026-12-25-r030-economy-balance/econ_noise_sweep.py "0:0.25,0.05:0.25"  (sigma_frac:theta)"""
 import sys, json, itertools
 from concurrent.futures import ProcessPoolExecutor
-sys.path.insert(0, r'C:\Users\siegf\orca\workspaces\chipwar2026\seadragon')
+sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parents[3]))   # repo root
 from chipwar import scenario
 from tools.simulate import run
 ORIG = scenario._level_table
