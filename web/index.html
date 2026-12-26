@@ -80,6 +80,20 @@ input[type=number] {
 .kpi b { font-size: 16px; color: var(--bar-strong) }
 .bar .acts { display: flex; flex-wrap: wrap; gap: 8px }
 .bar button:not(.primary) { background: transparent; color: var(--title-ink); border-color: color-mix(in srgb, var(--title-ink) 45%, transparent) }
+/* R-036 goal bar / R-037 year card (default off; ?play=goals,yearcard) */
+.goalbar { background:var(--panel); color:var(--ink); display:flex; flex-wrap:wrap; gap:.4rem .8rem; align-items:center; padding:.35rem .7rem; border:1px solid var(--line, #888); border-radius:6px; margin:.3rem .6rem; font-size:.85rem; cursor:pointer }
+.goalbar .gch { font-weight:700 }
+.goalbar .gl { display:inline-flex; align-items:center; gap:.3rem }
+.goalbar .gl i { display:inline-block; width:3.2rem; height:.4rem; background:rgba(127,127,127,.25); border-radius:3px; overflow:hidden }
+.goalbar .gl i b { display:block; height:100%; background:var(--accent, #4a8) }
+.goalbar .met { color:var(--good, #2a7) } .goalbar .failed { color:var(--bad, #c33); text-decoration:line-through }
+.goalbar .medals { margin-left:auto; white-space:nowrap }
+.yearcard { background:var(--panel); color:var(--ink); margin:.3rem .6rem; padding:.5rem .8rem; border:2px solid var(--accent, #4a8); border-radius:8px; font-size:.88rem }
+.yearcard h3 { margin:0 0 .3rem; font-size:1rem } .yearcard .stars { letter-spacing:.1rem; color:#d9a400 }
+.yearcard .rec { display:inline-block; margin:.15rem .25rem 0 0; padding:0 .4rem; border-radius:4px; background:#d9a400; color:#111; font-weight:700 }
+.yearcard .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(9rem,1fr)); gap:.2rem .8rem }
+.medal-gold { color:#d9a400 } .medal-silver { color:#9aa3ad } .medal-bronze { color:#b8733a }
+.chapters table { width:100%; border-collapse:collapse } .chapters td, .chapters th { padding:.2rem .4rem; border-bottom:1px solid rgba(127,127,127,.3); vertical-align:top }
 .end-warning {
   border: 2px solid var(--bad); border-left-width: 7px;
   background: color-mix(in srgb, var(--bad) 12%, var(--panel));
@@ -941,6 +955,8 @@ body[data-motion="off"] .tut-hole, body[data-motion="reduced"] .tut-hole { trans
     </div>
   </header>
   <div class="end-warning" id="end-warning" role="alert" aria-live="assertive" hidden></div>
+  <div class="goalbar" id="goalbar" role="button" tabindex="0" aria-label="經營目標" hidden></div>
+  <section class="yearcard" id="yearcard" aria-live="polite" hidden></section>
   <p class="toast" id="toast" role="status"></p>
   <div class="event-recovery" id="event-recovery" role="alert" aria-live="assertive" hidden>
     <strong id="event-recovery-title">⚠ 有待處理事件</strong>
@@ -1046,7 +1062,7 @@ body[data-motion="off"] .tut-hole, body[data-motion="reduced"] .tut-hole { trans
 <script src="https://cdn.jsdelivr.net/npm/pyodide@0.26.4/pyodide.js"></script>
 <script>
 "use strict";
-const FILES = ["__init__.py","action_checks.py","action_error_lint.py","data/action_errors.json","card_data_lint.py","competitors.py","engine.py","events.py","finance.py","i18n.py","market.py","models.py","negotiation.py","order_battle.py","loan_quiz.py","data/loan_quiz.json","rd_team.py","rd_materials.py","intel_trophies.py","intel_trophies_lint.py","data/intel_unlocks.json","save.py","scenario.py","techtree.py","traits.py","webapi.py","t5_data_lint.py","tech_hardware_lint.py","tech_capability.py","tech_capability_lint.py","tech_licensing.py","data/tech_capability.json","data/tech_hardware.json","data/cards.json","data/clients.json","data/committee.json","data/companies.json","data/competitors.json","data/directory.json","data/config.json","data/difficulty.json","data/event_links.json","data/events_en.json","data/events.json","data/fab_history.json","data/litho.json","data/market_history.json","data/market.json","data/order_battles.json","data/suppliers.json","data/tech_nodes.json","data/tech_tree.json","card_rules.py","finance_negotiation.py","finance_negotiation_lint.py","data/finance_cards.json","data/card_specials.json","finance_collateral.py","executives.py","executives_lint.py","data/executives.json","fx.py","fx_engine.py"];
+const FILES = ["__init__.py","action_checks.py","action_error_lint.py","data/action_errors.json","card_data_lint.py","competitors.py","engine.py","events.py","finance.py","i18n.py","market.py","models.py","negotiation.py","order_battle.py","loan_quiz.py","data/loan_quiz.json","rd_team.py","rd_materials.py","intel_trophies.py","goals.py","data/goals.json","intel_trophies_lint.py","data/intel_unlocks.json","save.py","scenario.py","techtree.py","traits.py","webapi.py","t5_data_lint.py","tech_hardware_lint.py","tech_capability.py","tech_capability_lint.py","tech_licensing.py","data/tech_capability.json","data/tech_hardware.json","data/cards.json","data/clients.json","data/committee.json","data/companies.json","data/competitors.json","data/directory.json","data/config.json","data/difficulty.json","data/event_links.json","data/events_en.json","data/events.json","data/fab_history.json","data/litho.json","data/market_history.json","data/market.json","data/order_battles.json","data/suppliers.json","data/tech_nodes.json","data/tech_tree.json","card_rules.py","finance_negotiation.py","finance_negotiation_lint.py","data/finance_cards.json","data/card_specials.json","finance_collateral.py","executives.py","executives_lint.py","data/executives.json","fx.py","fx_engine.py"];
 const AUTOSAVE = "chipwar.autosave.v1";
 let api = null, S = null, busy = false;
 let DIRECTORY = [], DIRECTORY_FILTER = "all";
@@ -1600,6 +1616,8 @@ function feedback(kind, res, prev, capture) {
     else if ((S.last_report.net_income || 0) < 0) { FX.floatText("#fx-report-summary", "−" + fmt(Math.abs(S.last_report.net_income), 1) + " " + T("億淨利", "net income"), "loss"); SFX.play("bad", 130); }
   }
 
+  goalFeedback(prev, kind);
+
   if (S.game_over && !prev.game_over) {
     const completedTerm = S.year > S.end_year;
     FX.banner(completedTerm ? T("任期完成！", "Term Completed!") : T("遊戲結束", "Game Over"), S.game_over, completedTerm ? "good" : "bad");
@@ -1787,6 +1805,7 @@ async function boot() {
     DIRECTORY = JSON.parse(files["data/directory.json"]);
     TECH_HARDWARE = JSON.parse(files["data/tech_hardware.json"]);
     INTEL_UNLOCKS = (files["data/intel_unlocks.json"] ? JSON.parse(files["data/intel_unlocks.json"]).companies : {}) || {};
+    files["data/config.json"] = playtestFlags(files["data/config.json"]);
     py.FS.mkdirTree("/home/pyodide/chipwar/data");
     for (const [p, text] of Object.entries(files)) py.FS.writeFile("/home/pyodide/chipwar/" + p, text);
     // PR-010: monthly FX history is not inlined; fetch it before the engine starts (spec §3.4).
@@ -2178,6 +2197,7 @@ function render() {
   }
   $("end-warning").hidden = !ew;
   $("end-warning").textContent = ew ? ew.message : "";
+  renderGoals();
   $("kpis").innerHTML = hud(c);
   $("btn-lang").textContent = S.lang === "zh" ? "EN" : "中文";
   $("btn-mute").textContent = SFX.muted ? "🔇" : "🔊";
@@ -2669,12 +2689,114 @@ function endStateSummary() {
     + (e.rival_name ? `<p class="muted">${T("對手估計市值", "Estimated rival value")}: ${esc(e.rival_name)} · ${fmt(e.rival_market_cap, 0)} ${T("億", "NT$100M")}</p>` : "");
 }
 
+// ---- R-036 chapter goals / R-037 annual report card (read-only projections; default off) ----
+// Playtest switch: add ?play=goals,yearcard (or ?play=all) to the page URL. Only these two
+// projection flags can be turned on this way; they never change the simulation.
+function playtestFlags(cfgText) {
+  let want = [];
+  try { want = (new URLSearchParams(location.search).get("play") || "").split(",").map(x => x.trim()); } catch (e) { want = []; }
+  if (!want.length || !want[0]) return cfgText;
+  const cfg = JSON.parse(cfgText), all = want.includes("all");
+  if (all || want.includes("goals")) cfg.goals = Object.assign({}, cfg.goals, { enabled: true });
+  if (all || want.includes("yearcard")) cfg.year_report = Object.assign({}, cfg.year_report, { enabled: true });
+  return JSON.stringify(cfg);
+}
+const MEDAL_ICON = { gold: "🥇", silver: "🥈", bronze: "🥉" };
+function goalText(g) { return S.lang === "en" ? g.label_en : g.label_zh; }
+function goalMark(g) { return g.status === "met" ? "✓" : g.status === "failed" ? "✗" : "…"; }
+function goalDetail(g) {
+  const v = g.value;
+  if (g.type === "tech_lead" && v) return v.rank === 1 ? T("目前領先", "Leading now") : T(`目前第 ${v.rank}／${v.of}，${v.leader} 在 ${v.leader_node}`, `Now #${v.rank}/${v.of}; ${v.leader} at ${v.leader_node}`);
+  if (g.type === "node_by") return v ? T("目前 ", "Now ") + v : "";
+  if (g.type === "revenue_growth" || g.type === "mcap_growth") return v == null ? T("資料不足", "Not enough data") : `×${fmt(v, 2)} / ×${fmt(g.target, 2)}`;
+  if (g.type === "clean_delivery") return T(`短交 ${v} 季／上限 ${g.target}`, `${v}/${g.target} shortfall quarters`);
+  if (g.type === "profit_years") return v ? T(`${v} 年虧損`, `${v} losing year(s)`) : "";
+  return "";
+}
+function renderGoals() {
+  const bar = $("goalbar"), G = S.goals;
+  bar.hidden = !G;
+  if (G) {
+    const ch = G.chapters.find(c => c.id === G.current) || G.chapters.filter(c => c.status === "closed").slice(-1)[0];
+    const m = G.medals;
+    bar.innerHTML = ch ? `<span class="gch">${T("第", "Ch.")}${G.chapters.indexOf(ch) + 1}${T("章", "")} ${esc(S.lang === "en" ? ch.title_en : ch.title_zh)} <small class="muted">${ch.from}–${ch.to}</small></span>`
+      + ch.goals.map(g => `<span class="gl ${g.status}" title="${esc(goalDetail(g))}">${goalMark(g)} ${esc(goalText(g))}${g.status === "pending" ? `<i><b style="width:${Math.round(g.progress * 100)}%"></b></i>` : ""}</span>`).join("")
+      + `<span class="medals">🥇${m.gold} 🥈${m.silver} 🥉${m.bronze}</span>` : "";
+    bar.onclick = bar.onkeydown = (e) => { if (e.type === "click" || e.key === "Enter" || e.key === " ") showChapters(); };
+  }
+  const card = $("yearcard"), Y = S.year_report;
+  const showCard = Y && !S.game_over && YEARCARD_DISMISSED !== Y.year;
+  card.hidden = !showCard;
+  if (showCard) {
+    const rec = { revenue: T("營收新高", "Record revenue"), net_income: T("淨利新高", "Record profit"), market_cap: T("市值新高", "Record market cap"), first_tech_lead: T("首次製程第一", "First process lead") };
+    const yoy = (x) => x == null ? "—" : (x >= 0 ? "▲" : "▼") + pct(Math.abs(x));
+    card.innerHTML = `<h3>${Y.year} ${T("年度成績單", "Annual Report Card")} <span class="stars" aria-label="${Y.stars}/5">${"★".repeat(Y.stars)}${"☆".repeat(5 - Y.stars)}</span></h3>
+      <div class="grid"><div>${T("營收", "Revenue")} <b>${fmt(Y.revenue, 0)}</b> ${yoy(Y.revenue_yoy)}</div>
+      <div>${T("淨利", "Net income")} <b>${fmt(Y.net_income, 0)}</b></div>
+      <div>${T("市值", "Market cap")} <b>${fmt(Y.market_cap, 0)}</b> ${yoy(Y.market_cap_yoy)}</div>
+      <div>${T("製程排名", "Process rank")} <b>${Y.rank.rank}/${Y.rank.of}</b>${Y.rank.leader ? ` <small class="muted">${T("領先者", "leader")} ${esc(Y.rank.leader)}</small>` : ""}</div>
+      ${Y.share ? `<div>${esc(Y.share.node)} ${T("市占", "share")} <b>${pct(Y.share.player)}</b>${Y.share.top_rival ? ` <small class="muted">vs ${esc(Y.share.top_rival)}</small>` : ""}</div>` : ""}
+      <div>${T("違約金", "Penalties")} <b>${fmt(Y.penalty, 1)}</b></div></div>
+      ${Y.records.map(r => `<span class="rec">${rec[r] || r}</span>`).join("")}
+      <div class="row"><button type="button" id="btn-yearcard-close">${T("收起", "Dismiss")}</button></div>`;
+    $("btn-yearcard-close").onclick = () => { YEARCARD_DISMISSED = Y.year; renderGoals(); };
+  }
+}
+let YEARCARD_DISMISSED = null;
+function goalFeedback(prev, kind) {
+  const P = prev && prev.goals, N = S.goals;
+  if (N && P) {
+    const before = {};
+    P.chapters.forEach(c => c.goals.forEach(g => { before[g.id] = g.status; }));
+    const newlyMet = [], newlyFailed = [];
+    N.chapters.forEach(c => c.goals.forEach(g => {
+      if (g.status === "met" && before[g.id] !== "met") newlyMet.push(g);
+      if (g.status === "failed" && before[g.id] && before[g.id] !== "failed") newlyFailed.push(g);
+    }));
+    const closed = N.chapters.filter(c => c.status === "closed" && (P.chapters.find(x => x.id === c.id) || {}).status !== "closed");
+    if (closed.length) {
+      const c = closed[closed.length - 1];
+      const title = c.medal ? MEDAL_ICON[c.medal] + " " + T("章節完成", "Chapter complete") : T("章節結束：未得獎牌", "Chapter over: no medal");
+      FX.banner(title, (S.lang === "en" ? c.title_en : c.title_zh) + ` · ${c.met}/3`, c.medal ? "good" : "bad");
+      if (c.medal) FX.burst("#goalbar", c.medal === "gold" ? "confetti" : "sparks");
+      SFX.play(c.medal === "gold" ? "trophyGold" : c.medal ? "trophy" : "lose", 200);
+    } else if (newlyMet.length) {
+      FX.banner(T("目標達成！", "Goal achieved!"), newlyMet.map(goalText).join(" · "), "good");
+      FX.pulse("#goalbar", "good"); SFX.play("trophy", 200);
+    }
+    if (newlyFailed.length && !closed.length) {
+      FX.floatText("#goalbar", T("目標失敗：", "Goal failed: ") + newlyFailed.map(goalText).join(" · "), "loss");
+      FX.pulse("#goalbar", "bad"); SFX.play("lose", 220);
+    }
+  }
+  const Y = S.year_report, PY = prev && prev.year_report;
+  if (kind === "next" && Y && (!PY || PY.year !== Y.year) && !S.game_over) {
+    FX.pulse("#yearcard", Y.stars >= 3 ? "good" : "warn");
+    if (Y.records.length) { FX.burst("#yearcard", "sparks"); SFX.play("cash", 320); }
+  }
+}
+function showChapters() {
+  const G = S.goals; if (!G) return;
+  const st = { closed: "", current: T("進行中", "In progress"), future: T("未開始", "Upcoming"), unreached: T("未達", "Not reached") };
+  openModal("chapters", `<h2>${T("經營目標", "Company Goals")}</h2><div class="body chapters">
+    <p class="muted small">${T("每章三個目標：達成 1／2／3 個得銅／銀／金牌。任期結束依獎牌評等。", "Three goals per chapter: 1/2/3 met = bronze/silver/gold. Your term is graded on medals.")}</p>
+    <table><tbody>${G.chapters.map((c, i) => `<tr><th>${i + 1}. ${esc(S.lang === "en" ? c.title_en : c.title_zh)}<br><small class="muted">${c.from}–${c.to} ${st[c.status] || ""}</small></th>
+      <td>${c.medal ? `<span class="medal-${c.medal}">${MEDAL_ICON[c.medal]}</span>` : ""}<small>${esc(S.lang === "en" ? c.blurb_en : c.blurb_zh)}</small>
+      ${c.goals.map(g => `<div class="${g.status}">${goalMark(g)} ${esc(goalText(g))} <small class="muted">${esc(goalDetail(g))}</small></div>`).join("")}</td></tr>`).join("")}</tbody></table>
+    <div class="row"><button data-close>${T("關閉", "Close")}</button></div></div>`);
+}
+function goalsSummaryHtml() {
+  const G = S.goals; if (!G) return "";
+  return `<p class="num">${T("經營評等", "Grade")} <b style="font-size:1.6em">${G.grade || "—"}</b> · 🥇${G.medals.gold} 🥈${G.medals.silver} 🥉${G.medals.bronze} · ${G.points}/${G.max_points} ${T("分", "pts")}</p>`;
+}
+
 function showGameOver() {
   const c = S.company;
   openModal("over", `<h2><span class="eyebrow">${esc(S.date)}</span>${T("遊戲結束", "Game Over")}</h2>
     <div class="body"><p>${esc(S.game_over)}</p>
     <p class="num">${T("最終市值", "Final Market Cap")} ${fmt(c.market_cap, 0)} ${T("億", "NT$100M")} · ${T("最先進製程", "Leading Node")} ${esc(c.best_node)} · ${T("晶圓廠", "Fabs")} ${S.fabs.length}</p>
     ${endStateSummary()}
+    ${goalsSummaryHtml()}
     <div class="row"><button class="primary" data-new>${T("重新開始", "Restart")}</button></div></div>`);
 }
 

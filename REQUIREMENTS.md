@@ -644,6 +644,48 @@
 - 原因: 擁有者 2026-11-24 看完抽卡手遊經營模擬調查後，指示寫入待辦清單、後期研究，商業化再說
 - 變更紀錄: 2026-11-24 Claude 登記；內容來自擁有者指示與 Claude 初步調查；狀態 todo 不代表已開工
 
+### R-036｜章節目標與獎牌（預設關閉，唯讀投影）
+- 狀態: review
+- 優先級: P1
+- 描述: 擁有者 2026-12-26 轉述試玩者回饋「無聊、沒有動力經營」後指示的改善第一項（五人小組評估見 docs/design/decisions/PR-018-fun-redesign.md，研究與提案見 docs/design/FUN_REDESIGN.md）。1987–2030 分 8 章，每章 3 個目標（製程、對手、財務或營運），章節結束時達成 1／2／3 個得銅／銀／金牌，任期結束依獎牌給 S～D 評等；網頁頂部常駐本章目標與進度，達成、失敗、章節結算有橫幅與音效。只讀引擎既有的每季歷史與對手節點紀錄，不改模擬、不抽亂數、不寫存檔。章節與門檻在 `chipwar/data/goals.json`，初始值、待平衡。優先級為 Claude 草擬，待擁有者確認。
+- 驗收:
+  - [x] `config.json` 的 `goals.enabled` 預設 false；關閉時 `state()` 沒有 `goals` 欄位 ｜ 證據: tests/test_goals.py::test_default_off
+  - [x] 關閉時 T20 逐位元相同；同種子開關前後的完整存檔相同（模擬不受影響） ｜ 證據: tools/t20_compare.py 200/200（2026-12-26）；tests/test_goals.py::test_projection_does_not_change_simulation；UMC 10 局整局比對相同
+  - [x] 資料檔驗證：章節連續覆蓋 1987–2030、每章 3 個目標、型別已知、節點存在、ID 不重複 ｜ 證據: tests/test_goals.py::test_data_valid
+  - [x] 整局結束每章已結算、獎牌等於達成數、評等 S～D；中途破產的剩餘章節計入分母；讀檔後重算結果相同 ｜ 證據: tests/test_goals.py（test_full_game_grades、test_bankrupt_game_marks_unreached、test_save_load_same_view、test_mid_game_statuses）
+  - [x] 網頁可用 `?play=goals` 或 `?play=all` 打開，網址參數只能打開本項與 R-037 的旗標；桌面與手機寬度可讀 ｜ 證據: tests/test_goals.py::test_web_wiring；瀏覽器截圖（Edge，1366px、390px，PR 說明）
+  - [ ] 擁有者試玩後裁示是否採用、章節與門檻（PR-018 未決 1、2） ｜ 證據: 無
+  - [ ] 平衡：機器人評等分布與各公司門檻經擁有者確認後，才可把預設改為開 ｜ 證據: 無（初步：TSMC 普通 30 局中位數 B；聯電多為 C；新創 C～D；只會蓋廠全部 D）
+- 驗證方式: 自動測試、T20 比對、瀏覽器截圖、擁有者試玩
+- 驗證者: 無
+- 驗證日期: 無
+- Issue: 無
+- PR: 無
+- 階段編號: 無
+- 評估報告: docs/design/decisions/PR-018-fun-redesign.md
+- 原因: 試玩回饋「無聊、沒有動力」；量測顯示沒有中期目標、結局沒有比較基準（FUN_REDESIGN §2 D3）
+- 變更紀錄: 2026-12-26 Claude 登記並實作（預設關閉）
+
+### R-037｜年度成績單（預設關閉，唯讀投影）
+- 狀態: review
+- 優先級: P2
+- 描述: 同 R-036 的改善第二項。每年 Q4 結算後顯示一張可收起的卡片：營收與市值年增率、淨利、製程排名（在市場中的對手間）、主力節點市占與最大對手、違約金、新紀錄徽章（營收、淨利、市值新高、首次製程第一）與 5 星評分。只讀每季歷史與對手節點紀錄，不改模擬、不寫存檔。優先級為 Claude 草擬，待擁有者確認。
+- 驗收:
+  - [x] `config.json` 的 `year_report.enabled` 預設 false；關閉時 `state()` 沒有 `year_report` 欄位 ｜ 證據: tests/test_goals.py::test_default_off
+  - [x] 只在剛結算完 Q4 時有資料；第一年沒有年增率；紀錄種類與星數在範圍內 ｜ 證據: tests/test_goals.py::test_year_report_only_after_q4
+  - [x] 開關前後模擬相同（同 R-036 的存檔比對與 T20） ｜ 證據: tests/test_goals.py::test_projection_does_not_change_simulation
+  - [x] 網頁 `?play=yearcard` 或 `?play=all` 打開；卡片不阻擋操作、可收起；破紀錄才出聲 ｜ 證據: 瀏覽器截圖（PR 說明）
+  - [ ] 擁有者試玩確認 ｜ 證據: 無
+- 驗證方式: 自動測試、瀏覽器截圖、擁有者試玩
+- 驗證者: 無
+- 驗證日期: 無
+- Issue: 無
+- PR: 無
+- 階段編號: 無
+- 評估報告: docs/design/decisions/PR-018-fun-redesign.md
+- 原因: 試玩回饋「無聊」；量測顯示缺少可比較的成績與對手排名（FUN_REDESIGN §2 D3、D5）
+- 變更紀錄: 2026-12-26 Claude 登記並實作（預設關閉）
+
 <!-- 格式範本，複製後修改，編號依序 R-001、R-002，不重用：
 
 ### R-001｜（一句話標題）
