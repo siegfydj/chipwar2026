@@ -476,5 +476,13 @@
   "intel_trophies": {
     "_doc": "PR-019 (owner 2026-12-04): PlayStation Trophy-style cross-run unlock for Company Directory historical intelligence. Off by default; read-only projection with zero gameplay or balance effect.",
     "enabled": false
+  },
+  "goals": {
+    "_doc": "R-036 chapter goals and medals (docs/design/FUN_REDESIGN.md, chipwar/goals.py, data/goals.json). Off by default; read-only projection over the quarter history, never changes the simulation or saves. Web playtest: add ?play=goals to the page URL.",
+    "enabled": false
+  },
+  "year_report": {
+    "_doc": "R-037 annual report card (chipwar/goals.py year_report). Off by default; read-only projection shown after every Q4. Web playtest: add ?play=yearcard (or ?play=all).",
+    "enabled": false
   }
 }

@@ -1,0 +1,277 @@
+{
+ "_doc": "R-036 chapter goals (docs/design/FUN_REDESIGN.md §5.1, chipwar/goals.py). Three goals per chapter; 1/2/3 met = bronze/silver/gold. Types: node_by {node}, tech_lead (no active rival on a newer node at the chapter's last quarter), revenue_growth {pct} (last 4 quarters vs the 4 quarters before the chapter), mcap_growth {mult} (market cap at chapter end vs the quarter before), clean_delivery {max_quarters} (at most that many quarters with a shortfall penalty), profit_years (every complete year in the chapter profitable). All thresholds are initial values, pending balance (owner decision D3). Chapter titles are generic era names, no real companies or people.",
+ "grades": [
+  [
+   0.9,
+   "S"
+  ],
+  [
+   0.75,
+   "A"
+  ],
+  [
+   0.55,
+   "B"
+  ],
+  [
+   0.35,
+   "C"
+  ],
+  [
+   0.0,
+   "D"
+  ]
+ ],
+ "chapters": [
+  {
+   "id": "c1",
+   "from": 1987,
+   "to": 1991,
+   "title_zh": "創業：代工這條路走得通嗎",
+   "title_en": "Founding: Can Pure-Play Work?",
+   "blurb_zh": "沒人相信只接單不設計的晶圓廠能活。先站穩腳步。",
+   "blurb_en": "Nobody believes a fab that only builds others' designs can survive. Find your footing.",
+   "goals": [
+    {
+     "id": "c1_node",
+     "type": "node_by",
+     "node": "1um",
+     "label_zh": "量產 1µm 製程",
+     "label_en": "Mass-produce 1µm"
+    },
+    {
+     "id": "c1_clean",
+     "type": "clean_delivery",
+     "label_zh": "本章短交不超過 1 季",
+     "label_en": "At most 1 shortfall quarter this chapter",
+     "max_quarters": 1
+    },
+    {
+     "id": "c1_rev",
+     "type": "revenue_growth",
+     "pct": 2.5,
+     "label_zh": "年營收成長到 3.5 倍",
+     "label_en": "Grow annual revenue 3.5×"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "from": 1992,
+   "to": 1996,
+   "title_zh": "擴張：PC 浪潮",
+   "title_en": "Expansion: The PC Wave",
+   "blurb_zh": "個人電腦帶來大量訂單，產能與製程都要跟上。",
+   "blurb_en": "PCs bring a flood of orders. Capacity and process must keep up.",
+   "goals": [
+    {
+     "id": "c2_node",
+     "type": "node_by",
+     "node": "0.35um",
+     "label_zh": "量產 0.35µm 製程（比歷史早一年）",
+     "label_en": "Mass-produce 0.35µm (a year ahead of history)"
+    },
+    {
+     "id": "c2_lead",
+     "type": "tech_lead",
+     "label_zh": "1996 年底製程不落後任何對手",
+     "label_en": "No rival ahead on process at end of 1996"
+    },
+    {
+     "id": "c2_mcap",
+     "type": "mcap_growth",
+     "mult": 6.0,
+     "label_zh": "市值成長到 6 倍",
+     "label_en": "Grow market cap 6×"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "from": 1997,
+   "to": 2001,
+   "title_zh": "風暴：金融危機與泡沫",
+   "title_en": "Storms: Crisis and Bubble",
+   "blurb_zh": "亞洲金融風暴、地震、網路泡沫接連而來。撐過去的人才有下一章。",
+   "blurb_en": "Financial crisis, earthquake and the dot-com bust in a row. Survive to see the next chapter.",
+   "goals": [
+    {
+     "id": "c3_node",
+     "type": "node_by",
+     "node": "0.13um",
+     "label_zh": "量產 0.13µm 製程（比歷史早）",
+     "label_en": "Mass-produce 0.13µm (ahead of history)"
+    },
+    {
+     "id": "c3_profit",
+     "type": "profit_years",
+     "label_zh": "本章每一年都獲利",
+     "label_en": "Profit every year this chapter"
+    },
+    {
+     "id": "c3_clean",
+     "type": "clean_delivery",
+     "label_zh": "本章短交不超過 2 季",
+     "label_en": "At most 2 shortfall quarters this chapter",
+     "max_quarters": 2
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "from": 2002,
+   "to": 2007,
+   "title_zh": "主流：先進製程競賽",
+   "title_en": "Mainstream: The Process Race",
+   "blurb_zh": "銅製程、浸潤式微影，誰先量產誰拿下大客戶。",
+   "blurb_en": "Copper, immersion lithography: whoever ships first wins the big customers.",
+   "goals": [
+    {
+     "id": "c4_node",
+     "type": "node_by",
+     "node": "65nm",
+     "label_zh": "量產 65nm 製程",
+     "label_en": "Mass-produce 65nm"
+    },
+    {
+     "id": "c4_lead",
+     "type": "tech_lead",
+     "label_zh": "2007 年底製程不落後任何對手",
+     "label_en": "No rival ahead on process at end of 2007"
+    },
+    {
+     "id": "c4_rev",
+     "type": "revenue_growth",
+     "pct": 0.8,
+     "label_zh": "年營收成長 80%",
+     "label_en": "Grow annual revenue 80%"
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "from": 2008,
+   "to": 2012,
+   "title_zh": "海嘯：需求崩落之後",
+   "title_en": "Tsunami: After the Crash",
+   "blurb_zh": "訂單一夜消失。守住現金，還是逆勢擴產？",
+   "blurb_en": "Orders vanish overnight. Hoard cash, or build against the cycle?",
+   "goals": [
+    {
+     "id": "c5_node",
+     "type": "node_by",
+     "node": "28nm",
+     "label_zh": "量產 28nm 製程",
+     "label_en": "Mass-produce 28nm"
+    },
+    {
+     "id": "c5_profit",
+     "type": "profit_years",
+     "label_zh": "本章每一年都獲利",
+     "label_en": "Profit every year this chapter"
+    },
+    {
+     "id": "c5_mcap",
+     "type": "mcap_growth",
+     "mult": 1.6,
+     "label_zh": "市值成長 60%",
+     "label_en": "Grow market cap 60%"
+    }
+   ]
+  },
+  {
+   "id": "c6",
+   "from": 2013,
+   "to": 2019,
+   "title_zh": "鰭式電晶體：行動時代",
+   "title_en": "FinFET: The Mobile Era",
+   "blurb_zh": "手機晶片的年度大單，只給製程最先進的人。",
+   "blurb_en": "The yearly flagship phone orders go only to the leading process.",
+   "goals": [
+    {
+     "id": "c6_node",
+     "type": "node_by",
+     "node": "7nm",
+     "label_zh": "量產 7nm 製程",
+     "label_en": "Mass-produce 7nm"
+    },
+    {
+     "id": "c6_lead",
+     "type": "tech_lead",
+     "label_zh": "2019 年底製程不落後任何對手",
+     "label_en": "No rival ahead on process at end of 2019"
+    },
+    {
+     "id": "c6_rev",
+     "type": "revenue_growth",
+     "pct": 1.5,
+     "label_zh": "年營收成長到 2.5 倍",
+     "label_en": "Grow annual revenue 2.5×"
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "from": 2020,
+   "to": 2024,
+   "title_zh": "缺貨：全世界都在等晶片",
+   "title_en": "Shortage: The World Waits for Chips",
+   "blurb_zh": "每個客戶都在催貨。答應得太多，就會違約。",
+   "blurb_en": "Every customer is chasing wafers. Promise too much and you default.",
+   "goals": [
+    {
+     "id": "c7_node",
+     "type": "node_by",
+     "node": "3nm",
+     "label_zh": "量產 3nm 製程",
+     "label_en": "Mass-produce 3nm"
+    },
+    {
+     "id": "c7_clean",
+     "type": "clean_delivery",
+     "label_zh": "本章短交不超過 2 季",
+     "label_en": "At most 2 shortfall quarters this chapter",
+     "max_quarters": 2
+    },
+    {
+     "id": "c7_mcap",
+     "type": "mcap_growth",
+     "mult": 4.0,
+     "label_zh": "市值成長到 4 倍",
+     "label_en": "Grow market cap 4×"
+    }
+   ]
+  },
+  {
+   "id": "c8",
+   "from": 2025,
+   "to": 2030,
+   "title_zh": "終局：守住王座",
+   "title_en": "Endgame: Hold the Throne",
+   "blurb_zh": "最後六年。領先不是終點，市場會檢驗你能不能一直賺錢。",
+   "blurb_en": "The last six years. Leading is not the end; the market tests whether you keep earning.",
+   "goals": [
+    {
+     "id": "c8_lead",
+     "type": "tech_lead",
+     "label_zh": "2030 年底製程不落後任何對手",
+     "label_en": "No rival ahead on process at end of 2030"
+    },
+    {
+     "id": "c8_mcap",
+     "type": "mcap_growth",
+     "mult": 2.0,
+     "label_zh": "市值翻倍",
+     "label_en": "Double market cap"
+    },
+    {
+     "id": "c8_rev",
+     "type": "revenue_growth",
+     "pct": 1.0,
+     "label_zh": "年營收翻倍",
+     "label_en": "Double annual revenue"
+    }
+   ]
+  }
+ ]
+}
