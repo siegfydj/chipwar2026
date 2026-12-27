@@ -80,10 +80,6 @@ input[type=number] {
 .kpi b { font-size: 16px; color: var(--bar-strong) }
 .bar .acts { display: flex; flex-wrap: wrap; gap: 8px }
 .bar button:not(.primary) { background: transparent; color: var(--title-ink); border-color: color-mix(in srgb, var(--title-ink) 45%, transparent) }
-/* R-041 playtest presets */
-.presets { gap:.4rem; flex-wrap:wrap; align-items:center; margin-top:.6rem }
-.presets a { display:inline-block; padding:4px 10px; border:1px solid var(--line); border-radius:3px; color:var(--ink); text-decoration:none }
-.presets a.sel { background:var(--accent); color:var(--accent-ink); font-weight:700 }
 .end-warning {
   border: 2px solid var(--bad); border-left-width: 7px;
   background: color-mix(in srgb, var(--bad) 12%, var(--panel));
@@ -161,6 +157,10 @@ body[data-motion="reduced"] .gbar > i, body[data-motion="reduced"] .mbar > i,
 body[data-motion="reduced"] .contract-meter i { transition: none !important; }
 body[data-motion="reduced"] #dialog[data-kind="event"] .body { animation: none !important; }
 body[data-motion="off"] #dialog[data-kind="event"] .body { animation: none !important; }
+/* R-041 playtest presets */
+.presets { gap:.4rem; flex-wrap:wrap; align-items:center; margin-top:.6rem }
+.presets a { display:inline-block; padding:4px 10px; border:1px solid var(--line); border-radius:3px; color:var(--ink); text-decoration:none }
+.presets a.sel { background:var(--accent); color:var(--accent-ink); font-weight:700 }
 @media (prefers-reduced-motion: reduce) {
   .fx-float, .fx-particle, .fx-banner, .fx-card-result, .fx-report, .fx-meeting, .fx-pulse, #dialog[data-kind="event"] .body { animation-duration: 1ms !important; }
 }
