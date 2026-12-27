@@ -750,5 +750,13 @@
     "label_en": "Valid knob values",
     "hint_zh": "三個旋鈕都要設定。",
     "hint_en": "Set all three knobs."
+  },
+  "fast_forward_blocked": {
+    "zh": "有事件、會議或遊戲已結束，不能快轉",
+    "en": "Cannot fast-forward while an event, a meeting or game over is pending",
+    "label_zh": "沒有待處理事件或會議",
+    "label_en": "No pending event or meeting",
+    "hint_zh": "先處理事件或年度會議，再按快轉。",
+    "hint_en": "Resolve the event or the annual meeting first, then fast-forward."
   }
 }

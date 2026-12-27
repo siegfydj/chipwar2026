@@ -245,6 +245,26 @@
 - 原因: 已實作；已勾選項目的證據測試在 d5424eb 存在且通過（2026-11-19 Claude 執行 pytest 324 passed、lint 0 錯誤）；待非 Claude 驗證者驗收；瀏覽器端對端與實機驗收尚缺證據
 - 變更紀錄: 2026-11-19 Claude 審查 ChatGPT 盤點草稿（PR #80）後登記；證據改為 d5424eb 的具體測試
 
+### R-038｜快轉到下一個決定（F3）
+- 狀態: review
+- 優先級: P1
+- 描述: 試玩回饋「無聊」改善第三項（docs/design/FUN_REDESIGN.md F3；順序與規則由五人小組決定，docs/design/decisions/PR-021-fun-rulings.md）。「下一季」旁加「快轉 ⏩」：每季只接「可交貨」的訂單（同「接受所有可交付訂單」）、沿用上季研發投入與目前研發目標，然後結算；最多 4 季（一年），遇到事件、年度會議、待打的接單卡牌戰、現金不夠沿用研發、研發完成、存續警告、短交違約、虧損季、經營目標變化或遊戲結束就停，並告訴玩家停下的原因。只依玩家順序呼叫既有動作，不抽自己的亂數、不改平衡數字。
+- 驗收:
+  - [x] 快轉與「手動做同樣動作」的結果完全相同（同種子存檔比對） ｜ 證據: tests/test_fast_forward.py::test_same_game_as_playing_by_hand
+  - [x] 有事件或會議時不能快轉（錯誤代碼 `fast_forward_blocked` 已登記）；停下原因都在清單內；上限由呼叫者指定（網頁 4 季） ｜ 證據: tests/test_fast_forward.py（test_blocked_with_pending_decision、test_stops_for_decisions、test_max_quarters_clamped）
+  - [x] 現金不夠沿用研發時，在花錢前就停 ｜ 證據: tests/test_fast_forward.py::test_cash_stop_before_spending
+  - [x] 機器人量測（每次停下才做決定的機器人，tsmc／umc／samsung 各 20 局）：推進按鍵數約 −16%～−24%；失敗局合計 11／60，逐季操作為 9／60（PR 說明） ｜ 證據: PR 說明
+  - [ ] 擁有者試玩確認停下的時機合適 ｜ 證據: 無
+- 驗證方式: 自動測試、機器人量測、擁有者試玩
+- 驗證者: 無
+- 驗證日期: 無
+- Issue: 無
+- PR: 無
+- 階段編號: 無
+- 評估報告: docs/design/decisions/PR-021-fun-rulings.md
+- 原因: 43% 的季沒有事件也沒有會議（FUN_REDESIGN §2 D1）
+- 變更紀錄: 2026-12-27 Claude 登記並實作（小組決定：只接可交貨訂單、沿用上季研發）
+
 ### R-013｜中文與英文介面
 - 狀態: review
 - 優先級: P1
