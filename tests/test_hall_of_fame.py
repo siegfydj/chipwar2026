@@ -19,7 +19,7 @@ def test_storage_is_local_and_bounded():
 
 def test_record_fields_and_ranking():
     rec = _fn("hofRecord")
-    for field in ("company:", "difficulty:", "offset:", "grade:", "score:", "medals:", "market_cap:", "survived:", "loaded:", "rewards:"):
+    for field in ("company:", "difficulty:", "offset:", "grade:", "score:", "medals:", "market_cap:", "survived:", "loaded,", "rewards:"):
         assert field in rec
     better = _fn("hofBetter")
     assert "GRADE_RANK" in better and "score" in better and "market_cap" in better
