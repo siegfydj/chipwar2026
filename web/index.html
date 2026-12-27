@@ -1602,11 +1602,10 @@ function feedback(kind, res, prev, capture) {
   // Every quarter gets a compact, skippable settlement summary.
   if (kind === "next" && S.last_report) {
     FX.report(S.last_report);
+    pacingFeedback(prev, kind);     // R-042
     if ((S.last_report.net_income || 0) > 0) { FX.burst("#fx-report-summary", "coins"); SFX.play("coin", 130); }
     else if ((S.last_report.net_income || 0) < 0) { FX.floatText("#fx-report-summary", "−" + fmt(Math.abs(S.last_report.net_income), 1) + " " + T("億淨利", "net income"), "loss"); SFX.play("bad", 130); }
   }
-
-  pacingFeedback(prev, kind);
 
   if (S.game_over && !prev.game_over) {
     const completedTerm = S.year > S.end_year;
@@ -1615,28 +1614,6 @@ function feedback(kind, res, prev, capture) {
     if (completedTerm) { FX.burst("#app", "confetti"); SFX.play("victory", 120); }
     else SFX.play("gameover", 120);
   }
-}
-// R-042 sound pacing (decisions/PR-021, F10). At most one pacing cue per quarter, after the quarterly
-// report sounds; every cue also has on-screen text (survival warning banner, goal bar), so mute loses nothing.
-function pacingCue(prev, kind) {
-  if (kind !== "next" || !S || S.game_over || !prev) return null;
-  const G = S.goals, PG = prev.goals;
-  if (G && PG && G.current && G.current !== PG.current) {           // a new chapter began (R-036)
-    const i = G.chapters.findIndex(c => c.id === G.current);
-    return { sound: "chapter" + Math.max(0, i) % 8, delay: 1400 };   // after the medal fanfare of the chapter that just closed
-  }
-  const ew = S.end_state_warning;
-  if (ew) return { sound: (ew.quarters_remaining != null && ew.quarters_remaining <= 2) ? "heartbeatFast" : "heartbeat" };
-  if (G && G.current && S.quarter === 1 && prev.quarter !== 1) {      // Q1 of the chapter's last year
-    const ch = G.chapters.find(c => c.id === G.current);
-    if (ch && ch.to === S.year) return { sound: "lastYear", banner: true, chapter: ch };
-  }
-  return null;
-}
-function pacingFeedback(prev, kind) {
-  const cue = pacingCue(prev, kind); if (!cue) return;
-  SFX.play(cue.sound, cue.delay || 450);
-  if (cue.banner) FX.banner(T("本章最後一年", "Last year of the chapter"), S.lang === "en" ? cue.chapter.title_en : cue.chapter.title_zh, "warn");
 }
 function toast(msg, bad) { const t = $("toast"); t.textContent = msg || ""; t.className = "toast " + (bad ? "bad" : "good"); }
 
@@ -2716,6 +2693,28 @@ function showSave() {
     <div class="row"><button class="primary" id="btn-copy">${T("複製存檔碼", "Copy Save Code")}</button><button data-close>${T("關閉", "Close")}</button><span id="copy-msg" class="muted"></span></div></div>`);
 }
 
+// R-042 sound pacing (decisions/PR-021, F10). At most one pacing cue per quarter, after the quarterly
+// report sounds; every cue also has on-screen text (survival warning banner, goal bar), so mute loses nothing.
+function pacingCue(prev, kind) {
+  if (kind !== "next" || !S || S.game_over || !prev) return null;
+  const G = S.goals, PG = prev.goals;
+  if (G && PG && G.current && G.current !== PG.current) {           // a new chapter began (R-036)
+    const i = G.chapters.findIndex(c => c.id === G.current);
+    return { sound: "chapter" + Math.max(0, i) % 8, delay: 1400 };   // after the medal fanfare of the chapter that just closed
+  }
+  const ew = S.end_state_warning;
+  if (ew) return { sound: (ew.quarters_remaining != null && ew.quarters_remaining <= 2) ? "heartbeatFast" : "heartbeat" };
+  if (G && G.current && S.quarter === 1 && prev.quarter !== 1) {      // Q1 of the chapter's last year
+    const ch = G.chapters.find(c => c.id === G.current);
+    if (ch && ch.to === S.year) return { sound: "lastYear", banner: true, chapter: ch };
+  }
+  return null;
+}
+function pacingFeedback(prev, kind) {
+  const cue = pacingCue(prev, kind); if (!cue) return;
+  SFX.play(cue.sound, cue.delay || 450);
+  if (cue.banner) FX.banner(T("本章最後一年", "Last year of the chapter"), S.lang === "en" ? cue.chapter.title_en : cue.chapter.title_zh, "warn");
+}
 function showLoad() {
   openModal("load", `<h2>${T("讀檔", "Load Game")}</h2><div class="body">
     <p>${T("貼上存檔碼，或選擇 chipwar 存檔檔案（.json）。", "Paste a save code or choose a Chipwar save file (.json).")}</p>
