@@ -2728,6 +2728,38 @@ function capabilityOverviewHtml() {
 }
 let RD_TARGET = null;
 
+// R-039 R&D countdown: mirror of chipwar/webapi.py rd_eta (quarters until done when `amt` is invested every
+// quarter; 0 = this quarter). d = S.research.eta[tid]: next years' costs, speed, progress, earliest rival.
+function rdEta(d, amt) {
+  if (!d || !(amt > 0)) return null;
+  for (let k = 0; k < d.costs.length * 4; k++) {
+    const yi = Math.floor((S.quarter - 1 + k) / 4);
+    if (yi >= d.costs.length) return null;
+    if (d.progress + amt * d.speed * (k + 1) >= d.costs[yi] - 1e-9) return k;
+  }
+  return null;
+}
+function qLabel(k) { const q = S.quarter - 1 + k; return `${S.year + Math.floor(q / 4)} Q${q % 4 + 1}`; }
+function rdEtaText(tid, amt) {
+  const d = (S.research.eta || {})[tid]; if (!d) return "";
+  const k = rdEta(d, amt), k2 = rdEta(d, amt * 2);
+  let out = k == null ? T(`每季投入 ${fmt(amt, 0)} 億：${d.costs.length} 年內完成不了。`, `Investing ${fmt(amt, 0)} per quarter: not within ${d.costs.length} years.`)
+    : k === 0 ? T(`投入 ${fmt(amt, 0)} 億：本季完成。`, `Investing ${fmt(amt, 0)}: done this quarter.`)
+    : T(`每季投入 ${fmt(amt, 0)} 億：預計 ${qLabel(k)} 完成（${k + 1} 季）`, `Investing ${fmt(amt, 0)} per quarter: done ${qLabel(k)} (${k + 1} quarters)`)
+      + (k2 != null && k2 < k ? T(`；加倍投入可提早到 ${qLabel(k2)}`, `; double it to finish ${qLabel(k2)}`) : "") + T("。", ".");
+  const r = d.rival;
+  if (r) {
+    if (r.reached) out += " " + T(`${r.name} 已經量產這個製程。`, `${r.name} already produces this node.`);
+    else {
+      const rq = Math.round((r.year - (S.year + (S.quarter - 1) / 4)) * 4);
+      out += " " + T(`最快的對手 ${r.name} 預計約 ${qLabel(Math.max(0, rq))}`, `Fastest rival ${r.name} expected around ${qLabel(Math.max(0, rq))}`)
+        + (k != null ? (k < rq ? T(`，你會早 ${rq - k} 季。`, ` — you'd be ${rq - k} quarter(s) ahead.`) : k > rq ? T(`，你會晚 ${k - rq} 季。`, ` — you'd be ${k - rq} quarter(s) behind.`) : T("，同一季。", " — same quarter.")) : T("。", "."));
+    }
+  }
+  return esc(out);
+}
+function rdEtaUpdate() { const el = $("rd-eta"), inp = $("rd-amt"); if (el && inp) el.innerHTML = rdEtaText(RD_TARGET, Number(inp.value)); }
+
 function rdPanel(c) {
   const R = S.research, list = R.targets;
   if (!list.length) return `<p>${T("所有技術都已研發完成。", "All technologies have been researched.")}</p>`;
@@ -2740,8 +2772,9 @@ function rdPanel(c) {
         <span class="mbar" title="${fmt(x.progress)} / ${fmt(x.cost)} ${T("億", "NT$100M")}"><i data-rd-tech="${esc(x.id)}" style="transform:scaleX(${Math.max(0, Math.min(1, x.progress / x.cost))})"></i></span>
         <small class="muted">${fmt(x.cost, 0)} ${T("億", "NT$100M")} · ${T("史實", "Historical")} ${x.year}${x.year > S.year ? T("（超前，成本加成）", " (ahead of history; cost premium)") : ""}${effText(x.effect) ? " · " + effText(x.effect) : ""}</small>
       </button>`).join("")}</div>
-    <div class="row"><label for="rd-amt">${T("投入", "Invest")}</label><input type="number" id="rd-amt" min="1" step="10" value="${Math.max(1, Math.round(Math.min(c.cash, left)))}"> ${T("億", "NT$100M")}
+    <div class="row"><label for="rd-amt">${T("投入", "Invest")}</label><input type="number" id="rd-amt" min="1" step="10" value="${Math.max(1, Math.round(Math.min(c.cash, left)))}" oninput="rdEtaUpdate()"> ${T("億", "NT$100M")}
       <button id="btn-rd">${T("研發", "Research")} ${esc(t.name)}</button></div>
+    <p class="small" id="rd-eta" aria-live="polite">${rdEtaText(t.id, Math.max(1, Math.round(Math.min(c.cash, left))))}</p>
     <p class="muted small">${T("下一個製程：", "Next process node:")} ${esc(R.next_node || "—")}. ${T("製程需要先完成前置技術，打開「科技樹」查看全貌。", "Complete prerequisite technologies first. Open the Technology Tree to view all dependencies.")}</p>`;
 }
 
