@@ -373,6 +373,26 @@
 - 原因: 已實作；已勾選項目的證據測試在 d5424eb 存在且通過（2026-11-19 Claude 執行 pytest 324 passed、lint 0 錯誤）；待非 Claude 驗證者驗收；Cloudflare 正式站版本未核對
 - 變更紀錄: 2026-11-19 Claude 審查 ChatGPT 盤點草稿（PR #80）後登記；證據改為 d5424eb 的具體測試
 
+### R-041｜試玩套餐：一鍵打開已完成的小遊戲（F11）
+- 狀態: review
+- 優先級: P2
+- 描述: 試玩回饋「無聊」改善（docs/design/FUN_REDESIGN.md F11；順序見 docs/design/decisions/PR-021-fun-rulings.md）。好玩的小遊戲都預設關閉，試玩者拿到的是最陽春的版本（FUN_REDESIGN D7）。網頁網址加 `?preset=minigames` 打開接單卡牌戰、銀行簡報、研發團隊、研發素材；`?preset=full` 另加高管與事件研發效果；新遊戲畫面有「試玩套餐」切換列（標準／小遊戲／完整）。只是網址選項，不改任何預設值；這些系統的平衡尚未通過，所以畫面註明「尚未平衡」。匯率（`fx`）沒有放進套餐，因為匯率介面還沒做（R-022）。
+- 驗收:
+  - [x] 套餐只列真實存在且預設關閉的旗標；minigames 是 full 的子集 ｜ 證據: tests/test_playtest_preset.py::test_presets_name_real_flags_that_are_off_by_default
+  - [x] 網址開關只改清單內的旗標，且在引擎啟動前套用 ｜ 證據: tests/test_playtest_preset.py::test_switch_only_touches_listed_flags_before_engine_boots；瀏覽器（Edge）三種網址的旗標狀態（PR 說明）
+  - [x] 新遊戲畫面提供切換 ｜ 證據: tests/test_playtest_preset.py::test_new_game_dialog_offers_presets
+  - [x] 機器人量測（各 20 局）：失敗局 標準／小遊戲／完整 = tsmc 0／0／0、umc 6／0／0、新創 13／6／13（小遊戲套餐整體偏容易，已在畫面註明） ｜ 證據: PR 說明
+  - [ ] 擁有者試玩確認 ｜ 證據: 無
+- 驗證方式: 自動測試、瀏覽器、機器人量測、擁有者試玩
+- 驗證者: 無
+- 驗證日期: 無
+- Issue: 無
+- PR: 無
+- 階段編號: 無
+- 評估報告: docs/design/decisions/PR-021-fun-rulings.md
+- 原因: 已完成的小遊戲一般試玩者碰不到（FUN_REDESIGN §2 D7）
+- 變更紀錄: 2026-12-27 Claude 登記並實作
+
 ### R-020｜遊戲內首次遊玩教學
 - 狀態: review
 - 優先級: P2

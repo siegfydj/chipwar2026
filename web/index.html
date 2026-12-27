@@ -80,6 +80,10 @@ input[type=number] {
 .kpi b { font-size: 16px; color: var(--bar-strong) }
 .bar .acts { display: flex; flex-wrap: wrap; gap: 8px }
 .bar button:not(.primary) { background: transparent; color: var(--title-ink); border-color: color-mix(in srgb, var(--title-ink) 45%, transparent) }
+/* R-041 playtest presets */
+.presets { gap:.4rem; flex-wrap:wrap; align-items:center; margin-top:.6rem }
+.presets a { display:inline-block; padding:4px 10px; border:1px solid var(--line); border-radius:3px; color:var(--ink); text-decoration:none }
+.presets a.sel { background:var(--accent); color:var(--accent-ink); font-weight:700 }
 .end-warning {
   border: 2px solid var(--bad); border-left-width: 7px;
   background: color-mix(in srgb, var(--bad) 12%, var(--panel));
@@ -1784,6 +1788,7 @@ async function boot() {
         files[f] = await r.text();
       }
     }
+    files["data/config.json"] = presetFlags(files["data/config.json"]);    // R-041 ?preset=
     DIRECTORY = JSON.parse(files["data/directory.json"]);
     TECH_HARDWARE = JSON.parse(files["data/tech_hardware.json"]);
     INTEL_UNLOCKS = (files["data/intel_unlocks.json"] ? JSON.parse(files["data/intel_unlocks.json"]).companies : {}) || {};
@@ -2921,6 +2926,30 @@ function showTree() {
 
 const DIFFK = { easy: "Easy", normal: "Normal", hard: "Hard", very_hard: "Very Hard" };
 let NEW_CO = "tsmc";
+// ---- R-041 playtest presets (decisions/PR-021, F11): opt-in URL switch for finished minigames ----
+// Only these flags can be turned on; balance for them has not passed yet, so they stay off by default.
+const PRESETS = {
+  minigames: ["order_battle", "loan_quiz", "rd_team", "rd_materials"],
+  full: ["order_battle", "loan_quiz", "rd_team", "rd_materials", "executives", "event_rd_effects"],
+};
+function currentPreset() { try { const v = new URLSearchParams(location.search).get("preset"); return PRESETS[v] ? v : ""; } catch (e) { return ""; } }
+function presetFlags(cfgText) {
+  const name = currentPreset(); if (!name) return cfgText;
+  const cfg = JSON.parse(cfgText);
+  PRESETS[name].forEach(k => { if (cfg[k]) cfg[k] = Object.assign({}, cfg[k], { enabled: true }); });
+  return JSON.stringify(cfg);
+}
+function presetUrl(name) { const u = new URL(location.href); if (name) u.searchParams.set("preset", name); else u.searchParams.delete("preset"); return u.toString(); }
+function presetRowHtml() {
+  const cur = currentPreset();
+  const opt = (name, zh, en, tipZh, tipEn) => `<a class="btn ${cur === name ? "sel" : ""}" href="${esc(presetUrl(name))}" title="${T(tipZh, tipEn)}" aria-current="${cur === name}">${T(zh, en)}</a>`;
+  return `<div class="row presets"><b>${T("試玩套餐", "Playtest preset")}</b>
+    ${opt("", "標準", "Standard", "目前的正式規則", "Current default rules")}
+    ${opt("minigames", "小遊戲", "Minigames", "打開接單卡牌戰、銀行簡報、研發團隊、研發素材（尚未平衡，整體偏容易）", "Order duels, bank briefing, R&D team, R&D materials (not yet balanced; easier overall)")}
+    ${opt("full", "完整", "Full", "小遊戲＋高管＋事件研發效果（尚未平衡）", "Minigames + executives + event R&D effects (not yet balanced)")}
+    <small class="muted">${T("切換會重新載入頁面，接著從自動存檔繼續；要用新規則從頭玩請再按新遊戲。", "Switching reloads the page and resumes the autosave; start a new game to play the new rules from the start.")}</small></div>`;
+}
+
 function showNew() {
   const cos = JSON.parse(api.companies());
   openModal("new", `<h2>${T("新遊戲", "New Game")}</h2><div class="body"><p>${T("目前進度會被覆蓋（可先存檔）。先選公司，再選難度：", "Current progress will be overwritten (save first if needed). Choose a company, then a difficulty:")}</p>
@@ -2936,6 +2965,7 @@ function showNew() {
       <button class="primary" data-new="normal">${T("普通", "Normal")}<small>${T("建議：歷史對手與真實市場規模", "Recommended: historical rivals and realistic market size")}</small></button>
       <button data-new="hard">${T("困難", "Hard")}<small>${T("對手搶單更兇、價格戰更激烈、資金較少", "More aggressive rivals, tougher price wars, less starting cash")}</small></button>
     </div>
+    ${presetRowHtml()}
     <div class="row"><button data-close>${T("取消", "Cancel")}</button></div></div>`);
 }
 
