@@ -253,6 +253,26 @@
 - 原因: 已實作；已勾選項目的證據測試在 d5424eb 存在且通過（2026-11-19 Claude 執行 pytest 324 passed、lint 0 錯誤）；待非 Claude 驗證者驗收
 - 變更紀錄: 2026-11-19 Claude 審查 ChatGPT 盤點草稿（PR #80）後登記；證據改為 d5424eb 的具體測試；2026-11-23 擁有者決定舊版存檔視為測試資料、不要求相容：第 3 項已通過的相容測試保留，失敗訊息規格維持，之後不再為舊檔擴充
 
+### R-040｜本機名人堂（F4）
+- 狀態: review
+- 優先級: P2
+- 描述: 試玩回饋「無聊、沒有再玩一局的理由」改善（docs/design/FUN_REDESIGN.md F4；順序與規則見 docs/design/decisions/PR-021-fun-rulings.md）。每局結束（任期完成或出局）把公司、難度、偏移程度、R-036 評等與分數、獎牌、市值、結束日期、是否出局、是否曾手動讀檔、是否開啟章節獎勵存進這台瀏覽器（最多 50 筆，依評等→分數→市值排序）；結算畫面顯示「這家公司的新紀錄」或之前的最佳成績與前 10 名；新遊戲畫面每家公司顯示「最佳 X」。只存在瀏覽器，不上傳、不進存檔、不改模擬。小組決定：手動讀檔過的局照樣記錄，但標「曾讀檔」（重新整理頁面讀自動存檔不算）。依賴 R-036 的評等（#147）。
+- 驗收:
+  - [x] 只用 localStorage（鍵 `chipwar.halloffame.v1`），上限 50 筆，不發任何網路請求 ｜ 證據: tests/test_hall_of_fame.py::test_storage_is_local_and_bounded
+  - [x] 紀錄欄位齊全；排序依評等、分數、市值 ｜ 證據: tests/test_hall_of_fame.py::test_record_fields_and_ranking
+  - [x] 只在遊戲結束那一刻記錄一次；結算畫面顯示新紀錄與前 10 名；新遊戲畫面顯示各公司最佳 ｜ 證據: tests/test_hall_of_fame.py::test_recorded_once_on_game_over_and_shown；瀏覽器（Edge）連玩兩局，名人堂 1→2 筆（PR 說明截圖）
+  - [x] 手動讀檔標記、新遊戲清除 ｜ 證據: tests/test_hall_of_fame.py::test_loaded_save_marked_and_cleared_on_new_game
+  - [ ] 擁有者試玩確認 ｜ 證據: 無
+- 驗證方式: 自動測試、瀏覽器截圖、擁有者試玩
+- 驗證者: 無
+- 驗證日期: 無
+- Issue: 無
+- PR: 無
+- 階段編號: 無
+- 評估報告: docs/design/decisions/PR-021-fun-rulings.md
+- 原因: 結局沒有比較基準、沒有重玩理由（FUN_REDESIGN §2 D3）
+- 變更紀錄: 2026-12-27 Claude 登記並實作
+
 ### R-011｜CLI 文字操作介面
 - 狀態: review
 - 優先級: P2

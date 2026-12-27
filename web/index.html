@@ -2747,6 +2747,11 @@ function renderGoals() {
 }
 let YEARCARD_DISMISSED = null;
 function goalFeedback(prev, kind) {
+  if (S.game_over && prev && !prev.game_over && S.goals && S.goals.grade) {
+    HOF_LAST = hofRecord();
+    if (HOF_LAST && HOF_LAST.isBest && HOF_LAST.prevBest) SFX.play("trophyGold", 400);
+    showGameOver();                 // render() built the modal before this record existed
+  }
   const P = prev && prev.goals, N = S.goals;
   if (N && P) {
     const before = {};
@@ -2798,9 +2803,48 @@ function showChapters() {
       ${c.reward ? `<div class="small good">${esc(rewardText(c.reward).replace(/^ · /, ""))}</div>` : ""}${rewardPreview(c.reward_preview)}</td></tr>`).join("")}</tbody></table>
     <div class="row"><button data-close>${T("關閉", "Close")}</button></div></div>`);
 }
+// ---- R-040 local hall of fame (decisions/PR-021, F4): finished terms kept in this browser only ----
+const HOF_KEY = "chipwar.halloffame.v1", HOF_LOADED_KEY = "chipwar.halloffame.loaded", HOF_MAX = 50;
+const GRADE_RANK = { S: 5, A: 4, B: 3, C: 2, D: 1 };
+function hofAll() { try { const v = JSON.parse(localStorage.getItem(HOF_KEY) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+function hofBetter(a, b) {        // true when record a beats record b
+  return (GRADE_RANK[a.grade] || 0) !== (GRADE_RANK[b.grade] || 0) ? (GRADE_RANK[a.grade] || 0) > (GRADE_RANK[b.grade] || 0)
+    : (a.score || 0) !== (b.score || 0) ? (a.score || 0) > (b.score || 0) : (a.market_cap || 0) > (b.market_cap || 0);
+}
+function hofBest(company, difficulty) {
+  return hofAll().filter(r => r.company === company && (!difficulty || r.difficulty === difficulty))
+    .reduce((best, r) => (!best || hofBetter(r, best) ? r : best), null);
+}
+function hofMarkLoaded(on) { try { if (on) localStorage.setItem(HOF_LOADED_KEY, "1"); else localStorage.removeItem(HOF_LOADED_KEY); } catch (e) { /* storage unavailable */ } }
+function hofRecord() {           // called once on the game-over transition; returns {rec, best, prevBest}
+  const G = S.goals; if (!G || !G.grade) return null;
+  let loaded = false; try { loaded = localStorage.getItem(HOF_LOADED_KEY) === "1"; } catch (e) { loaded = false; }
+  const rec = { company: S.company.id, name: S.company.name, difficulty: S.difficulty, offset: (S.world && S.world.offset) || "none",
+    grade: G.grade, score: G.score, medals: G.medals, market_cap: Math.round(S.company.market_cap || 0), end: S.date,
+    survived: !S.end_state_result, loaded, rewards: !!G.rewards, at: new Date().toISOString().slice(0, 10) };
+  const prevBest = hofBest(rec.company, rec.difficulty);
+  const all = hofAll(); all.push(rec);
+  all.sort((a, b) => (hofBetter(a, b) ? -1 : hofBetter(b, a) ? 1 : 0));
+  try { localStorage.setItem(HOF_KEY, JSON.stringify(all.slice(0, HOF_MAX))); } catch (e) { /* storage unavailable */ }
+  return { rec, prevBest, isBest: !prevBest || hofBetter(rec, prevBest) };
+}
+let HOF_LAST = null;
+function hofRow(r, i) {
+  const m = r.medals || {};
+  return `<tr><td>${i + 1}</td><td><b>${esc(r.grade)}</b></td><td>${esc(r.name || r.company)}</td><td>${esc(({ easy: T("簡單", "Easy"), normal: T("普通", "Normal"), hard: T("困難", "Hard") })[r.difficulty] || r.difficulty)}</td>
+    <td>🥇${m.gold || 0} 🥈${m.silver || 0} 🥉${m.bronze || 0}</td><td class="n">${fmt(r.market_cap, 0)}</td><td><small class="muted">${esc(r.end)}${r.survived ? "" : T(" · 出局", " · out")}${r.loaded ? T(" · 曾讀檔", " · loaded save") : ""}${r.offset && r.offset !== "none" ? " · " + T("偏移", "offset ") + esc(r.offset) : ""}</small></td></tr>`;
+}
+function hofTableHtml(limit) {
+  const all = hofAll().slice(0, limit || 10); if (!all.length) return "";
+  return `<h3>${T("名人堂（這台瀏覽器）", "Hall of Fame (this browser)")}</h3><div class="scroll"><table><thead><tr><th>#</th><th>${T("評等", "Grade")}</th><th>${T("公司", "Company")}</th><th>${T("難度", "Difficulty")}</th><th>${T("獎牌", "Medals")}</th><th class="n">${T("市值", "Market cap")}</th><th></th></tr></thead><tbody>${all.map(hofRow).join("")}</tbody></table></div>`;
+}
+
 function goalsSummaryHtml() {
   const G = S.goals; if (!G) return "";
-  return `<p class="num">${T("經營評等", "Grade")} <b style="font-size:1.6em">${G.grade || "—"}</b> · 🥇${G.medals.gold} 🥈${G.medals.silver} 🥉${G.medals.bronze} · ${G.points}/${G.max_points} ${T("分", "pts")}</p>`;
+  const h = HOF_LAST;
+  const best = h ? (h.isBest ? `<p class="good"><b>${T("這家公司的新紀錄！", "New best for this company!")}</b>${h.prevBest ? T(`（之前最佳 ${h.prevBest.grade}）`, ` (previous best ${h.prevBest.grade})`) : ""}</p>`
+    : `<p class="muted small">${T(`這家公司的最佳成績：${h.prevBest.grade}（${h.prevBest.end}）`, `Best for this company: ${h.prevBest.grade} (${h.prevBest.end})`)}</p>`) : "";
+  return `<p class="num">${T("經營評等", "Grade")} <b style="font-size:1.6em">${G.grade || "—"}</b> · 🥇${G.medals.gold} 🥈${G.medals.silver} 🥉${G.medals.bronze} · ${G.points}/${G.max_points} ${T("分", "pts")}</p>${best}${hofTableHtml(10)}`;
 }
 
 function showGameOver() {
@@ -3061,7 +3105,7 @@ function showNew() {
   openModal("new", `<h2>${T("新遊戲", "New Game")}</h2><div class="body"><p>${T("目前進度會被覆蓋（可先存檔）。先選公司，再選難度：", "Current progress will be overwritten (save first if needed). Choose a company, then a difficulty:")}</p>
     <div class="cos" role="radiogroup" aria-label="${T("選擇公司", "Choose a company")}">${cos.map(x => `
       <button class="co ${x.id === NEW_CO ? "sel" : ""}" data-co="${x.id}" role="radio" aria-checked="${x.id === NEW_CO}">
-        <span class="hd"><b>${esc(S.lang === "en" ? x.name_en : x.name_zh)}</b> <span class="pill">${x.start_year}</span> <span class="pill d-${x.difficulty}">${DIFFK[x.difficulty] || x.difficulty}</span></span>
+        <span class="hd"><b>${esc(S.lang === "en" ? x.name_en : x.name_zh)}</b> <span class="pill">${x.start_year}</span> <span class="pill d-${x.difficulty}">${DIFFK[x.difficulty] || x.difficulty}</span>${(b => b ? ` <span class="pill" title="${T("這台瀏覽器的最佳成績", "Best result in this browser")}">${T("最佳", "Best")} ${esc(b.grade)}</span>` : "")(hofBest(x.id))}</span>
         <small>${esc(S.lang === "en" ? (x.desc_en || x.desc_zh) : x.desc_zh)}</small>
         <small>＋${esc(S.lang === "en" ? (x.strength_en || x.strength) : x.strength)}　－${esc(S.lang === "en" ? (x.weakness_en || x.weakness) : x.weakness)}${x.bonus && x.bonus.type !== "none" ? "　" + T("加成：", "Bonus: ") + effText(x.bonus) : ""}</small>
         ${(x.traits || []).length ? `<small class="handicap">⚠ ${x.traits.map(t => esc(S.lang === "en" ? (t.label_en || t.type) : (t.label_zh || t.type))).join(S.lang === "en" ? ", " : "、")}</small>` : ""}
@@ -3770,7 +3814,7 @@ document.addEventListener("click", async ev => {
   else if (t.id === "btn-load") showLoad();
   else if (t.id === "btn-new") showNew();
   else if (t.dataset.new !== undefined) {
-    closeModal(); const d = t.dataset.new || "normal"; act("new_game", null, S.lang, d, NEW_CO);
+    closeModal(); const d = t.dataset.new || "normal"; hofMarkLoaded(false); HOF_LAST = null; act("new_game", null, S.lang, d, NEW_CO);
     toast(T(`新遊戲開始：${S.company.name}，${S.year} 年（${{ easy: "簡單", normal: "普通", hard: "困難" }[d] || d}）。`, `New game started: ${S.company.name}, ${S.year} (${DIFFK[d] || d}).`));
   }
   else if (t.dataset.close !== undefined) { closeModal(); render(); }
@@ -3785,7 +3829,7 @@ document.addEventListener("click", async ev => {
     if (!text && file) text = await file.text();
     if (!text) { toast(T("請先貼上存檔碼或選擇檔案。", "Paste a save code or choose a file first."), true); return; }
     const r = call("load_json", text);
-    if (r.ok) { closeModal(); apply(r); toast(T("讀檔完成：", "Game loaded: ") + S.date); } else toast(r.error, true);
+    if (r.ok) { hofMarkLoaded(true); closeModal(); apply(r); toast(T("讀檔完成：", "Game loaded: ") + S.date); } else toast(r.error, true);
   }
 });
 
