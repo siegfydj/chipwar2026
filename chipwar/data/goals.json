@@ -1,5 +1,5 @@
 {
- "_doc": "R-036 chapter goals (docs/design/FUN_REDESIGN.md §5.1, chipwar/goals.py). Three goals per chapter; 1/2/3 met = bronze/silver/gold. Types: node_by {node}, tech_lead (no active rival on a newer node at the chapter's last quarter), revenue_growth {pct} (last 4 quarters vs the 4 quarters before the chapter), mcap_growth {mult} (market cap at chapter end vs the quarter before), clean_delivery {max_quarters} (at most that many quarters with a shortfall penalty), profit_years (every complete year in the chapter profitable). All thresholds are initial values, pending balance (owner decision D3). Chapter titles are generic era names, no real companies or people.",
+ "_doc": "R-036 chapter goals (docs/design/FUN_REDESIGN.md §5.1, chipwar/goals.py). Three goals per chapter; 1/2/3 met = bronze/silver/gold. Types: node_by {node}, tech_lead (no active rival on a newer node at the chapter's last quarter), revenue_growth {pct} (last 4 quarters vs the 4 quarters before the chapter), mcap_growth {mult} (market cap at chapter end vs the quarter before), clean_delivery {max_quarters} (at most that many quarters with a shortfall penalty), profit_years (every complete year in the chapter profitable). Goal text is generated from the numbers (goals._labels). company_adjust = per-company handicap: node_shift (node_by target N nodes earlier in the node list), growth_scale (revenue/mcap growth excess x s), max_rank (tech_lead satisfied at this rank), extra_shortfalls (clean_delivery allowance +k). Thresholds and handicaps set by the five-person panel, decisions/PR-021 (calibrated with the competent bot, 20 seeds per company, normal difficulty). Chapter titles are generic era names, no real companies or people.",
  "grades": [
   [
    0.9,
@@ -35,23 +35,17 @@
     {
      "id": "c1_node",
      "type": "node_by",
-     "node": "1um",
-     "label_zh": "量產 1µm 製程",
-     "label_en": "Mass-produce 1µm"
+     "node": "1um"
     },
     {
      "id": "c1_clean",
      "type": "clean_delivery",
-     "label_zh": "本章短交不超過 1 季",
-     "label_en": "At most 1 shortfall quarter this chapter",
      "max_quarters": 1
     },
     {
      "id": "c1_rev",
      "type": "revenue_growth",
-     "pct": 2.5,
-     "label_zh": "年營收成長到 3.5 倍",
-     "label_en": "Grow annual revenue 3.5×"
+     "pct": 2.5
     }
    ]
   },
@@ -67,22 +61,16 @@
     {
      "id": "c2_node",
      "type": "node_by",
-     "node": "0.35um",
-     "label_zh": "量產 0.35µm 製程（比歷史早一年）",
-     "label_en": "Mass-produce 0.35µm (a year ahead of history)"
+     "node": "0.35um"
     },
     {
      "id": "c2_lead",
-     "type": "tech_lead",
-     "label_zh": "1996 年底製程不落後任何對手",
-     "label_en": "No rival ahead on process at end of 1996"
+     "type": "tech_lead"
     },
     {
      "id": "c2_mcap",
      "type": "mcap_growth",
-     "mult": 6.0,
-     "label_zh": "市值成長到 6 倍",
-     "label_en": "Grow market cap 6×"
+     "mult": 6.0
     }
    ]
   },
@@ -98,21 +86,15 @@
     {
      "id": "c3_node",
      "type": "node_by",
-     "node": "0.13um",
-     "label_zh": "量產 0.13µm 製程（比歷史早）",
-     "label_en": "Mass-produce 0.13µm (ahead of history)"
+     "node": "0.13um"
     },
     {
      "id": "c3_profit",
-     "type": "profit_years",
-     "label_zh": "本章每一年都獲利",
-     "label_en": "Profit every year this chapter"
+     "type": "profit_years"
     },
     {
      "id": "c3_clean",
      "type": "clean_delivery",
-     "label_zh": "本章短交不超過 2 季",
-     "label_en": "At most 2 shortfall quarters this chapter",
      "max_quarters": 2
     }
    ]
@@ -129,22 +111,16 @@
     {
      "id": "c4_node",
      "type": "node_by",
-     "node": "65nm",
-     "label_zh": "量產 65nm 製程",
-     "label_en": "Mass-produce 65nm"
+     "node": "65nm"
     },
     {
      "id": "c4_lead",
-     "type": "tech_lead",
-     "label_zh": "2007 年底製程不落後任何對手",
-     "label_en": "No rival ahead on process at end of 2007"
+     "type": "tech_lead"
     },
     {
      "id": "c4_rev",
      "type": "revenue_growth",
-     "pct": 0.8,
-     "label_zh": "年營收成長 80%",
-     "label_en": "Grow annual revenue 80%"
+     "pct": 0.8
     }
    ]
   },
@@ -160,22 +136,16 @@
     {
      "id": "c5_node",
      "type": "node_by",
-     "node": "28nm",
-     "label_zh": "量產 28nm 製程",
-     "label_en": "Mass-produce 28nm"
+     "node": "28nm"
     },
     {
      "id": "c5_profit",
-     "type": "profit_years",
-     "label_zh": "本章每一年都獲利",
-     "label_en": "Profit every year this chapter"
+     "type": "profit_years"
     },
     {
      "id": "c5_mcap",
      "type": "mcap_growth",
-     "mult": 1.6,
-     "label_zh": "市值成長 60%",
-     "label_en": "Grow market cap 60%"
+     "mult": 1.6
     }
    ]
   },
@@ -191,22 +161,16 @@
     {
      "id": "c6_node",
      "type": "node_by",
-     "node": "7nm",
-     "label_zh": "量產 7nm 製程",
-     "label_en": "Mass-produce 7nm"
+     "node": "7nm"
     },
     {
      "id": "c6_lead",
-     "type": "tech_lead",
-     "label_zh": "2019 年底製程不落後任何對手",
-     "label_en": "No rival ahead on process at end of 2019"
+     "type": "tech_lead"
     },
     {
      "id": "c6_rev",
      "type": "revenue_growth",
-     "pct": 1.5,
-     "label_zh": "年營收成長到 2.5 倍",
-     "label_en": "Grow annual revenue 2.5×"
+     "pct": 1.5
     }
    ]
   },
@@ -222,23 +186,17 @@
     {
      "id": "c7_node",
      "type": "node_by",
-     "node": "3nm",
-     "label_zh": "量產 3nm 製程",
-     "label_en": "Mass-produce 3nm"
+     "node": "3nm"
     },
     {
      "id": "c7_clean",
      "type": "clean_delivery",
-     "label_zh": "本章短交不超過 2 季",
-     "label_en": "At most 2 shortfall quarters this chapter",
      "max_quarters": 2
     },
     {
      "id": "c7_mcap",
      "type": "mcap_growth",
-     "mult": 4.0,
-     "label_zh": "市值成長到 4 倍",
-     "label_en": "Grow market cap 4×"
+     "mult": 4.0
     }
    ]
   },
@@ -253,25 +211,50 @@
    "goals": [
     {
      "id": "c8_lead",
-     "type": "tech_lead",
-     "label_zh": "2030 年底製程不落後任何對手",
-     "label_en": "No rival ahead on process at end of 2030"
+     "type": "tech_lead"
     },
     {
      "id": "c8_mcap",
      "type": "mcap_growth",
-     "mult": 2.0,
-     "label_zh": "市值翻倍",
-     "label_en": "Double market cap"
+     "mult": 2.0
     },
     {
      "id": "c8_rev",
      "type": "revenue_growth",
-     "pct": 1.0,
-     "label_zh": "年營收翻倍",
-     "label_en": "Double annual revenue"
+     "pct": 1.0
     }
    ]
   }
- ]
+ ],
+ "company_adjust": {
+  "umc": {
+   "node_shift": 1,
+   "max_rank": 2
+  },
+  "chartered": {
+   "node_shift": 1,
+   "max_rank": 2
+  },
+  "startup": {
+   "node_shift": 1,
+   "max_rank": 2,
+   "extra_shortfalls": 1
+  },
+  "samsung": {
+   "node_shift": 2,
+   "max_rank": 2,
+   "growth_scale": 0.6
+  },
+  "smic": {
+   "node_shift": 3,
+   "max_rank": 3,
+   "growth_scale": 0.6
+  },
+  "globalfoundries": {
+   "node_shift": 4,
+   "max_rank": 4,
+   "growth_scale": 0.3,
+   "extra_shortfalls": 1
+  }
+ }
 }

@@ -26,8 +26,8 @@ def _play(g, until_year=None):
 
 
 def _on(g):
-    g.cfg["goals"] = {"enabled": True}
-    g.cfg["year_report"] = {"enabled": True}
+    g.cfg["goals"] = dict(g.cfg["goals"], enabled=True)
+    g.cfg["year_report"] = dict(g.cfg["year_report"], enabled=True)
     return g
 
 
@@ -36,18 +36,29 @@ def full_game():
     return _play(_on(SemiconductorEngine(seed=7)))
 
 
-def test_default_off():
+def test_defaults():
+    """Owner 2026-12-27: goal board and report card on by default (read-only); medal rewards off (PR-021)."""
     cfg = json.loads((ROOT / "chipwar/data/config.json").read_text(encoding="utf-8"))
-    assert cfg["goals"]["enabled"] is False and cfg["year_report"]["enabled"] is False
+    assert cfg["goals"]["enabled"] is True and cfg["year_report"]["enabled"] is True
+    assert cfg["goals"]["rewards"]["enabled"] is False
     g = SemiconductorEngine(seed=1)
+    assert goals.view(g) is not None and not goals.rewards_enabled(g)
+    g.cfg["goals"]["enabled"] = False
+    g.cfg["year_report"]["enabled"] = False
     assert goals.view(g) is None and goals.year_report(g) is None
     st = webapi.state(g)
     assert "goals" not in st and "year_report" not in st
 
 
+def _cfg_off(g):
+    g.cfg["goals"]["enabled"] = False
+    g.cfg["year_report"]["enabled"] = False
+    return g
+
+
 def test_projection_does_not_change_simulation():
-    """Same seed with the flags on (and the views queried every quarter) = identical save."""
-    a, b = SemiconductorEngine(seed=11), _on(SemiconductorEngine(seed=11))
+    """Same seed with the board off vs on (views queried every quarter, rewards off) = identical save."""
+    a, b = _cfg_off(SemiconductorEngine(seed=11)), _on(SemiconductorEngine(seed=11))
     for _ in range(40):
         for g in (a, b):
             sim.bot_turn(g)
@@ -55,6 +66,76 @@ def test_projection_does_not_change_simulation():
         goals.view(b), goals.year_report(b), webapi.state(b)
     da, db = save.to_dict(a), save.to_dict(b)
     assert da == db
+
+
+def _with_rewards(g):
+    _on(g)
+    g.cfg["goals"]["rewards"] = dict(g.cfg["goals"]["rewards"], enabled=True)
+    return g
+
+
+def test_rewards_paid_once_at_chapter_end():
+    a, b = SemiconductorEngine(seed=4), _with_rewards(SemiconductorEngine(seed=4))
+    while (b.year, b.quarter) != (1992, 1):
+        for g in (a, b):
+            sim.bot_turn(g)
+            g.step_quarter()
+    paid = [m for m in b.messages if "牌：獎勵現金" in m]
+    c1 = goals.view(b)["chapters"][0]
+    assert c1["status"] == "closed" and c1["medal"]          # seed 4 earns a medal in chapter 1
+    assert len(paid) == 1 and "1992 Q1" in paid[0]
+    rate = b.cfg["goals"]["rewards"]["cash_pct_of_revenue"][c1["medal"]]
+    rev = sum(h["revenue"] for h in b.history if h["date"].startswith("1991"))
+    assert c1["reward"]["cash"] == pytest.approx(round(rev * rate, 1))
+    assert not any("牌：獎勵現金" in m for m in a.messages)
+    # reload at 1992 Q1 and keep playing: the transition is past, nothing is paid again
+    g2 = _with_rewards(save.from_dict(json.loads(json.dumps(save.to_dict(b)))))
+    for _ in range(3):
+        sim.bot_turn(g2)
+        g2.step_quarter()
+    assert sum("牌：獎勵現金" in m for m in g2.messages) == 1
+
+
+def test_rewards_off_by_default_keeps_simulation():
+    """Rewards flag off (default) = same simulation as the goal board off: the engine hook is a no-op."""
+    a, b = _cfg_off(SemiconductorEngine(seed=8)), SemiconductorEngine(seed=8)
+    _play(a, until_year=1998), _play(b, until_year=1998)
+    assert save.to_dict(a) == save.to_dict(b)
+
+
+def test_gold_reward_delays_leading_rival():
+    g = _with_rewards(SemiconductorEngine(seed=1))
+    rows = [(f"{y} Q{q}", 10.0 * (y - 1986), 1.0, 0.0, 100.0 * (y - 1986), "1um" if y >= 1990 else "2um")
+            for y in range(1987, 1992) for q in range(1, 5)]
+    _fake(g, rows)
+    g.year, g.quarter = 1992, 1
+    c1 = goals.view(g)["chapters"][0]
+    assert c1["medal"] == "gold"
+    rw = c1["reward"]
+    assert rw["cash"] == pytest.approx(round(50.0 * 4 * 0.1, 1))
+    lags = {r.name: r.lag_offset for r in g.rivals}
+    cash = g.player.cash
+    out = goals.grant_chapter_reward(g)
+    assert out == rw and g.player.cash == pytest.approx(cash + rw["cash"])
+    if rw["rival"]:
+        r = next(x for x in g.rivals if x.name == rw["rival"])
+        assert r.lag_offset == pytest.approx(lags[r.name] + 0.25)
+
+
+def test_company_handicap_and_labels():
+    g = SemiconductorEngine(seed=1, company="smic")
+    adj = goals.company_adjust(g)
+    assert adj["node_shift"] == 3 and adj["max_rank"] == 3
+    c4 = goals.data()["chapters"][3]
+    node_goal = goals._adjusted(g, c4["goals"][0])
+    assert g.node_order.index(node_goal["node"]) == g.node_order.index(c4["goals"][0]["node"]) - 3
+    lead = goals._adjusted(g, c4["goals"][1])
+    zh, en = goals._labels(g, lead, c4)
+    assert lead["max_rank"] == 3 and "前 3" in zh and "top 3" in en
+    t = SemiconductorEngine(seed=1)
+    assert goals.company_adjust(t) == {}
+    zh, _ = goals._labels(t, goals._adjusted(t, c4["goals"][1]), c4)
+    assert "不落後任何對手" in zh
 
 
 def test_data_valid():
@@ -66,7 +147,9 @@ def test_data_valid():
         prev_to = ch["to"]
         assert len(ch["goals"]) == 3
         for gl in ch["goals"]:
-            assert gl["type"] in KNOWN and gl["label_zh"] and gl["label_en"]
+            assert gl["type"] in KNOWN
+            zh, en = goals._labels(SemiconductorEngine(seed=1), gl, ch)
+            assert zh and en
             if gl["type"] == "node_by":
                 assert gl["node"] in nodes
     assert prev_to == 2030
@@ -168,8 +251,10 @@ def test_bankrupt_game_marks_unreached():
 def test_web_wiring():
     html = (ROOT / "web/index.html").read_text(encoding="utf-8")
     assert '"goals.py","data/goals.json"' in html
+    known = {n["id"] for n in json.loads((ROOT / "chipwar/data/companies.json").read_text(encoding="utf-8"))}
+    assert set(goals.data()["company_adjust"]) <= known
     assert 'id="goalbar"' in html and 'id="yearcard"' in html
     # the URL switch can only enable the two projection flags
     body = html[html.index("function playtestFlags"):html.index("const MEDAL_ICON")]
     assert "cfg.goals" in body and "cfg.year_report" in body
-    assert body.count("enabled: true") == 2
+    assert body.count("enabled: true") == 3 and body.count("enabled: false") == 2

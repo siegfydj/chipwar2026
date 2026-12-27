@@ -93,7 +93,7 @@ input[type=number] {
 .yearcard .rec { display:inline-block; margin:.15rem .25rem 0 0; padding:0 .4rem; border-radius:4px; background:#d9a400; color:#111; font-weight:700 }
 .yearcard .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(9rem,1fr)); gap:.2rem .8rem }
 .medal-gold { color:#d9a400 } .medal-silver { color:#9aa3ad } .medal-bronze { color:#b8733a }
-.chapters table { width:100%; border-collapse:collapse } .chapters td, .chapters th { padding:.2rem .4rem; border-bottom:1px solid rgba(127,127,127,.3); vertical-align:top }
+.chapters table { width:100%; border-collapse:collapse; table-layout:fixed } .chapters th { width:11rem } .chapters td div { overflow-wrap:anywhere; white-space:normal !important } .chapters td, .chapters th { padding:.2rem .4rem; border-bottom:1px solid rgba(127,127,127,.3); vertical-align:top }
 .end-warning {
   border: 2px solid var(--bad); border-left-width: 7px;
   background: color-mix(in srgb, var(--bad) 12%, var(--panel));
@@ -2690,15 +2690,18 @@ function endStateSummary() {
 }
 
 // ---- R-036 chapter goals / R-037 annual report card (read-only projections; default off) ----
-// Playtest switch: add ?play=goals,yearcard (or ?play=all) to the page URL. Only these two
-// projection flags can be turned on this way; they never change the simulation.
+// R-036/R-037 are on by default (owner 2026-12-27). Playtest switch: ?play=rewards (medal rewards, which
+// change the simulation; off by default until the R-030 balance ruling, PR-021), ?play=all, ?play=off
+// (goal board and report card hidden). Only these flags can be changed this way.
 function playtestFlags(cfgText) {
   let want = [];
   try { want = (new URLSearchParams(location.search).get("play") || "").split(",").map(x => x.trim()); } catch (e) { want = []; }
   if (!want.length || !want[0]) return cfgText;
   const cfg = JSON.parse(cfgText), all = want.includes("all");
-  if (all || want.includes("goals")) cfg.goals = Object.assign({}, cfg.goals, { enabled: true });
+  if (all || want.includes("goals") || want.includes("rewards")) cfg.goals = Object.assign({}, cfg.goals, { enabled: true });
   if (all || want.includes("yearcard")) cfg.year_report = Object.assign({}, cfg.year_report, { enabled: true });
+  if (all || want.includes("rewards")) cfg.goals.rewards = Object.assign({}, cfg.goals.rewards, { enabled: true });
+  if (want.includes("off")) { cfg.goals = Object.assign({}, cfg.goals, { enabled: false }); cfg.year_report = Object.assign({}, cfg.year_report, { enabled: false }); }
   return JSON.stringify(cfg);
 }
 const MEDAL_ICON = { gold: "🥇", silver: "🥈", bronze: "🥉" };
@@ -2757,7 +2760,8 @@ function goalFeedback(prev, kind) {
     if (closed.length) {
       const c = closed[closed.length - 1];
       const title = c.medal ? MEDAL_ICON[c.medal] + " " + T("章節完成", "Chapter complete") : T("章節結束：未得獎牌", "Chapter over: no medal");
-      FX.banner(title, (S.lang === "en" ? c.title_en : c.title_zh) + ` · ${c.met}/3`, c.medal ? "good" : "bad");
+      FX.banner(title, (S.lang === "en" ? c.title_en : c.title_zh) + ` · ${c.met}/3` + rewardText(c.reward), c.medal ? "good" : "bad");
+      if (c.reward && c.reward.cash > 0) FX.floatText("#goalbar", "+" + fmt(c.reward.cash, 1) + " " + T("億獎勵", "reward"), "gain");
       if (c.medal) FX.burst("#goalbar", c.medal === "gold" ? "confetti" : "sparks");
       SFX.play(c.medal === "gold" ? "trophyGold" : c.medal ? "trophy" : "lose", 200);
     } else if (newlyMet.length) {
@@ -2775,14 +2779,23 @@ function goalFeedback(prev, kind) {
     if (Y.records.length) { FX.burst("#yearcard", "sparks"); SFX.play("cash", 320); }
   }
 }
+function rewardText(r) {
+  if (!r) return "";
+  return " · " + T("獎勵", "Reward") + " +" + fmt(r.cash, 1) + T(" 億", "") + (r.rival ? T(`，${r.rival} 延後 ${Math.round(r.rival_delay * 4)} 季`, `, ${r.rival} delayed ${Math.round(r.rival_delay * 4)}q`) : "");
+}
+function rewardPreview(p) {
+  if (!p) return "";
+  return `<div class="small muted">${T("本章獎勵（依目前年營收）", "Medal rewards at current revenue")}：🥉 +${fmt(p.bronze, 1)} · 🥈 +${fmt(p.silver, 1)} · 🥇 +${fmt(p.gold, 1)} ${T("億", "")}${p.gold_rival_delay ? T(`，金牌另讓最領先的對手延後 ${Math.round(p.gold_rival_delay * 4)} 季`, `; gold also delays the leading rival ${Math.round(p.gold_rival_delay * 4)}q`) : ""}</div>`;
+}
 function showChapters() {
   const G = S.goals; if (!G) return;
   const st = { closed: "", current: T("進行中", "In progress"), future: T("未開始", "Upcoming"), unreached: T("未達", "Not reached") };
   openModal("chapters", `<h2>${T("經營目標", "Company Goals")}</h2><div class="body chapters">
-    <p class="muted small">${T("每章三個目標：達成 1／2／3 個得銅／銀／金牌。任期結束依獎牌評等。", "Three goals per chapter: 1/2/3 met = bronze/silver/gold. Your term is graded on medals.")}</p>
+    <p class="muted small">${T("每章三個目標：達成 1／2／3 個得銅／銀／金牌。任期結束依獎牌評等。", "Three goals per chapter: 1/2/3 met = bronze/silver/gold. Your term is graded on medals.")}${G.company_adjust && Object.keys(G.company_adjust).length ? T("（這家公司的目標已依起點調整）", " (Targets adjusted for this company's starting position.)") : ""}${G.rewards ? "" : T("（章節獎勵未開啟）", " (Medal rewards off.)")}</p>
     <table><tbody>${G.chapters.map((c, i) => `<tr><th>${i + 1}. ${esc(S.lang === "en" ? c.title_en : c.title_zh)}<br><small class="muted">${c.from}–${c.to} ${st[c.status] || ""}</small></th>
       <td>${c.medal ? `<span class="medal-${c.medal}">${MEDAL_ICON[c.medal]}</span>` : ""}<small>${esc(S.lang === "en" ? c.blurb_en : c.blurb_zh)}</small>
-      ${c.goals.map(g => `<div class="${g.status}">${goalMark(g)} ${esc(goalText(g))} <small class="muted">${esc(goalDetail(g))}</small></div>`).join("")}</td></tr>`).join("")}</tbody></table>
+      ${c.goals.map(g => `<div class="${g.status}">${goalMark(g)} ${esc(goalText(g))} <small class="muted">${esc(goalDetail(g))}</small></div>`).join("")}
+      ${c.reward ? `<div class="small good">${esc(rewardText(c.reward).replace(/^ · /, ""))}</div>` : ""}${rewardPreview(c.reward_preview)}</td></tr>`).join("")}</tbody></table>
     <div class="row"><button data-close>${T("關閉", "Close")}</button></div></div>`);
 }
 function goalsSummaryHtml() {

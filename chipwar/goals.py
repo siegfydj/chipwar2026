@@ -88,8 +88,60 @@ def _chapters(eng) -> List[dict]:
     return [c for c in data()["chapters"] if c["to"] >= start]
 
 
-def _eval_goal(eng, goal: dict, hist: List[dict], lo: int, hi: int, closed: bool) -> dict:
+def company_adjust(eng) -> dict:
+    """Per-company threshold handicap (data/goals.json company_adjust; PR-021). {} = the base thresholds."""
+    return dict(data().get("company_adjust", {}).get(eng.company, {}))
+
+
+def _adjusted(eng, goal: dict) -> dict:
+    """The goal with this company's handicap applied: node_by later by node_shift nodes, growth targets'
+    excess scaled by growth_scale, tech_lead relaxed to max_rank, clean_delivery allows extra_shortfalls more."""
+    adj, g = company_adjust(eng), dict(goal)
+    if g["type"] == "node_by" and adj.get("node_shift"):
+        g["node"] = eng.node_order[max(0, _node_idx(eng, g["node"]) - int(adj["node_shift"]))]
+    elif g["type"] == "revenue_growth" and "growth_scale" in adj:
+        g["pct"] = round(g["pct"] * adj["growth_scale"], 3)
+    elif g["type"] == "mcap_growth" and "growth_scale" in adj:
+        g["mult"] = round(1 + (g["mult"] - 1) * adj["growth_scale"], 3)
+    elif g["type"] == "tech_lead":
+        g["max_rank"] = int(adj.get("max_rank", g.get("max_rank", 1)))
+    elif g["type"] == "clean_delivery":
+        g["max_quarters"] = int(g.get("max_quarters", 0)) + int(adj.get("extra_shortfalls", 0))
+    return g
+
+
+def _x(v: float) -> str:
+    return f"{v:.2f}".rstrip("0").rstrip(".")
+
+
+def _labels(eng, g: dict, ch: dict) -> Tuple[str, str]:
+    """Goal text generated from the adjusted numbers, so per-company handicaps always read correctly."""
+    t = g["type"]
+    if t == "node_by":
+        early = eng._node_year0.get(g["node"], 0) > ch["to"] if hasattr(eng, "_node_year0") else False
+        return (f"量產 {g['node']} 製程" + ("（早於歷史）" if early else ""),
+                f"Mass-produce {g['node']}" + (" (ahead of history)" if early else ""))
+    if t == "tech_lead":
+        k = g.get("max_rank", 1)
+        if k <= 1:
+            return f"{ch['to']} 年底製程不落後任何對手", f"No rival ahead on process at end of {ch['to']}"
+        return f"{ch['to']} 年底製程排名前 {k}", f"Process rank top {k} at end of {ch['to']}"
+    if t == "revenue_growth":
+        return f"年營收成長到 {_x(1 + g['pct'])} 倍", f"Grow annual revenue {_x(1 + g['pct'])}×"
+    if t == "mcap_growth":
+        return f"市值成長到 {_x(g['mult'])} 倍", f"Grow market cap {_x(g['mult'])}×"
+    if t == "clean_delivery":
+        k = g.get("max_quarters", 0)
+        return ("本章零短交", "No shortfall this chapter") if k == 0 else \
+            (f"本章短交不超過 {k} 季", f"At most {k} shortfall quarter(s) this chapter")
+    if t == "profit_years":
+        return "本章每一年都獲利", "Profit every year this chapter"
+    raise ValueError(f"unknown goal type '{t}'")
+
+
+def _eval_goal(eng, goal: dict, hist: List[dict], lo: int, hi: int, closed: bool, ch: Optional[dict] = None) -> dict:
     """lo..hi = history indices of this chapter's quarters (hi exclusive). Returns status + progress."""
+    goal = _adjusted(eng, goal)
     kind = goal["type"]
     qs = hist[lo:hi]
     status, progress, value, target = "pending", 0.0, None, None
@@ -110,10 +162,11 @@ def _eval_goal(eng, goal: dict, hist: List[dict], lo: int, hi: int, closed: bool
             r = tech_rank(eng, y, q, qs[-1].get("node"))
         else:
             r = tech_rank(eng, eng.year, eng.quarter, eng.player.best_node)
-        value, target = r["rank"], 1
-        progress = 1.0 if r["rank"] == 1 else 1.0 / r["rank"]
+        k = goal.get("max_rank", 1)
+        target = k
+        progress = 1.0 if r["rank"] <= k else k / r["rank"]
         if closed:
-            status = "met" if r["rank"] == 1 else "failed"
+            status = "met" if r["rank"] <= k else "failed"
         value = {"rank": r["rank"], "of": r["of"], "leader": r["leader"], "leader_node": r["leader_node"]}
     elif kind in ("revenue_growth", "mcap_growth"):
         if kind == "revenue_growth":
@@ -155,8 +208,63 @@ def _eval_goal(eng, goal: dict, hist: List[dict], lo: int, hi: int, closed: bool
         progress = 0.0 if losses else 1.0
     else:
         raise ValueError(f"unknown goal type '{kind}'")
-    return {"id": goal["id"], "type": kind, "label_zh": goal["label_zh"], "label_en": goal["label_en"],
+    zh, en = _labels(eng, goal, ch or {"to": 0})
+    return {"id": goal["id"], "type": kind, "label_zh": zh, "label_en": en,
             "status": status, "progress": round(progress, 3), "value": value, "target": target}
+
+
+# ---------------------------------------------------------------- chapter rewards (PR-021)
+def rewards_cfg(eng) -> dict:
+    return eng.cfg.get("goals", {}).get("rewards", {}) or {}
+
+
+def rewards_enabled(eng) -> bool:
+    return goals_enabled(eng) and bool(rewards_cfg(eng).get("enabled", False))
+
+
+def _reward(eng, medal: Optional[str], hist: List[dict], hi: int, end_year: int) -> Optional[dict]:
+    """What a medal pays: cash = share of the chapter's last 4 quarters of revenue; gold also delays the most
+    advanced rival by gold_rival_delay_years (customers commit their next design to you first)."""
+    if not medal:
+        return None
+    rc = rewards_cfg(eng)
+    rev = _trailing(hist, hi, "revenue") or (sum(h.get("revenue", 0.0) for h in hist[:hi]) if hi else 0.0)
+    out = {"cash": round(rev * rc.get("cash_pct_of_revenue", {}).get(medal, 0.0), 1), "rival": None,
+           "rival_delay": 0.0}
+    if medal == "gold" and rc.get("gold_rival_delay_years", 0) > 0:
+        strength = {r.name: r.strength for r in eng.rivals}
+        rv = rival_nodes_at(eng, end_year, 4)        # who led at the chapter's last quarter (stable on reload)
+        if rv:
+            top = max(rv, key=lambda ni: (ni[1], strength.get(ni[0], 0.0), ni[0]))
+            out["rival"], out["rival_delay"] = top[0], float(rc["gold_rival_delay_years"])
+    return out
+
+
+def grant_chapter_reward(eng) -> Optional[dict]:
+    """Engine hook, called once per quarter right after the clock advances. When the clock has just left a
+    chapter (Q1 of the year after its last year) and the game goes on, pay that chapter's medal reward.
+    Deterministic, no RNG, no saved state: the transition happens exactly once per chapter."""
+    if not rewards_enabled(eng) or eng.quarter != 1 or eng.game_over is not None:
+        return None
+    if eng.year > eng.cfg["end_year"]:
+        return None                            # the last chapter counts for the grade only
+    ch = next((c for c in _chapters(eng) if c["to"] == eng.year - 1), None)
+    if ch is None:
+        return None
+    v = view(eng)
+    row = next(c for c in v["chapters"] if c["id"] == ch["id"])
+    rw = row.get("reward")
+    if not rw:
+        eng.log(f"章節「{ch['title_zh']}」結束：未得獎牌")
+        return None
+    eng.player.cash += rw["cash"]
+    msg = f"章節「{ch['title_zh']}」{ {'gold': '金', 'silver': '銀', 'bronze': '銅'}[row['medal']] }牌：獎勵現金 {rw['cash']:.1f} 億"
+    if rw["rival"]:
+        r = next(x for x in eng.rivals if x.name == rw["rival"])
+        r.lag_offset += rw["rival_delay"]
+        msg += f"；客戶優先把新設計交給我們，{r.name} 進度延後 {int(rw['rival_delay'] * 4)} 季"
+    eng.log(msg)
+    return rw
 
 
 def view(eng) -> Optional[dict]:
@@ -166,6 +274,7 @@ def view(eng) -> Optional[dict]:
     hist = eng.history
     dates = [_yq(h["date"]) for h in hist]
     out, points, counted, current = [], 0, 0, None
+    rewards_on = rewards_enabled(eng)
     for ch in _chapters(eng):
         lo = next((i for i, (y, _) in enumerate(dates) if y >= ch["from"]), len(hist))
         hi = next((i for i, (y, _) in enumerate(dates) if y > ch["to"]), len(hist))
@@ -176,7 +285,8 @@ def view(eng) -> Optional[dict]:
             status = "unreached"
         else:
             status = "current" if eng.year >= ch["from"] else "future"
-        goals = [_eval_goal(eng, g, hist, lo, hi, closed) for g in ch["goals"]] if status in ("closed", "current") else []
+        goals = [_eval_goal(eng, g, hist, lo, hi, closed, ch) for g in ch["goals"]] \
+            if status in ("closed", "current") else []
         met = sum(1 for g in goals if g["status"] == "met")
         medal = MEDALS[met] if status == "closed" else None
         if status == "closed":
@@ -187,6 +297,14 @@ def view(eng) -> Optional[dict]:
         row = {"id": ch["id"], "from": ch["from"], "to": ch["to"], "title_zh": ch["title_zh"],
                "title_en": ch["title_en"], "blurb_zh": ch.get("blurb_zh", ""), "blurb_en": ch.get("blurb_en", ""),
                "status": status, "goals": goals, "met": met, "medal": medal}
+        if rewards_on and ch["to"] < eng.cfg["end_year"]:
+            if status == "closed":
+                row["reward"] = _reward(eng, medal, hist, hi, ch["to"])
+            elif status == "current":         # preview: what each medal would pay at today's revenue
+                rc = rewards_cfg(eng).get("cash_pct_of_revenue", {})
+                rev = _trailing(hist, len(hist), "revenue") or 0.0
+                row["reward_preview"] = {m: round(rev * rc.get(m, 0.0), 1) for m in ("bronze", "silver", "gold")}
+                row["reward_preview"]["gold_rival_delay"] = float(rewards_cfg(eng).get("gold_rival_delay_years", 0.0))
         if status == "current" and current is None:
             current = ch["id"]
         out.append(row)
@@ -195,7 +313,8 @@ def view(eng) -> Optional[dict]:
     if eng.game_over is not None and counted:
         grade = next(g for th, g in data()["grades"] if score >= th)
     return {"chapters": out, "current": current, "points": points, "max_points": 3 * counted,
-            "score": round(score, 3), "grade": grade,
+            "score": round(score, 3), "grade": grade, "rewards": rewards_on,
+            "company_adjust": company_adjust(eng),
             "medals": {m: sum(1 for c in out if c["medal"] == m) for m in ("gold", "silver", "bronze")}}
 
 
