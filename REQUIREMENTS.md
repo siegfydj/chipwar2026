@@ -317,6 +317,26 @@
 - 原因: 已實作；已勾選項目的證據測試在 d5424eb 存在且通過（2026-11-19 Claude 執行 pytest 324 passed、lint 0 錯誤）；待非 Claude 驗證者驗收；動畫、音效與計時器的瀏覽器驗收待補
 - 變更紀錄: 2026-11-19 Claude 審查 ChatGPT 盤點草稿（PR #80）後登記；證據改為 d5424eb 的具體測試
 
+### R-042｜聲音節奏：存續警告心跳、章節最後一年、章節開場樂句（F10）
+- 狀態: review
+- 優先級: P3
+- 描述: 試玩回饋「無聊、沒有緊張感」改善（docs/design/FUN_REDESIGN.md F10；順序見 docs/design/decisions/PR-021-fun-rulings.md）。只用現有 `SFX` 合成器新增三種節奏提示：存續警告期間每季一聲低沉心跳（剩 2 季以內變快）；章節最後一年的第一季一段上行樂句並顯示「本章最後一年」橫幅；新章節開始時一段依章節移調的短樂句（排在上一章獎牌音效之後）。每季最多一個節奏提示、只在按「下一季」時觸發；每個提示都有畫面文字（存續警告橫幅、目標列、橫幅），靜音不缺資訊。章節相關的兩種提示在 R-036 目標看板存在時才會出現（#147），沒有時自動略過。
+- 驗收:
+  - [x] 三種提示都用現有合成器，不新增音檔 ｜ 證據: tests/test_sound_pacing.py::test_cues_are_synthesised_with_existing_sfx
+  - [x] 每季最多一個提示，只在「下一季」觸發 ｜ 證據: tests/test_sound_pacing.py::test_one_cue_per_quarter_only_on_next
+  - [x] 使用引擎的 `quarters_remaining`；沒有 R-036 時不出錯 ｜ 證據: tests/test_sound_pacing.py::test_uses_engine_warning_field_and_guards_goal_board；瀏覽器（Edge）新創種子 1 在 1999 Q4 存續警告時播放心跳，主控台無錯誤
+  - [x] 最後一年提示有文字橫幅 ｜ 證據: tests/test_sound_pacing.py::test_last_year_cue_also_has_text
+  - [ ] 擁有者試聽確認不疲勞 ｜ 證據: 無
+- 驗證方式: 自動測試、瀏覽器、擁有者試聽
+- 驗證者: 無
+- 驗證日期: 無
+- Issue: 無
+- PR: 無
+- 階段編號: 無
+- 評估報告: docs/design/decisions/PR-021-fun-rulings.md
+- 原因: 沒有緊張／獎勵節奏（FUN_REDESIGN §2、§4 節奏 1.4 分）
+- 變更紀錄: 2026-12-27 Claude 登記並實作
+
 ### R-017｜遊戲內容資料與結構驗證
 - 狀態: review
 - 優先級: P1
