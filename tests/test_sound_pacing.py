@@ -37,4 +37,5 @@ def test_last_year_cue_also_has_text():
 
 
 def test_wired_into_quarter_feedback():
-    assert re.search(r"pacingFeedback\(prev, kind\);\s*\n\s*if \(S\.game_over && !prev\.game_over\)", HTML)
+    i = HTML.index("FX.report(S.last_report);")
+    assert "pacingFeedback(prev, kind);" in HTML[i:i + 120]
