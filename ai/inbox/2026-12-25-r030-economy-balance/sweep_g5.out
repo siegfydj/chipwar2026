@@ -1,0 +1,2 @@
+none 301-600                 tsmc=7.7(-2.0) umc=31.0(+0.0) chart=52.0(-1.0) samsu=14.7(+1.4) globa=20.7(-2.3) smic=33.3(+1.0) intel=0.0(+0.0) start=81.3(+7.3) PASS
+B mid 301-600                tsmc=12.0(+2.3) umc=22.3(-8.7) chart=49.3(-3.7) samsu=5.3(-8.0) globa=18.7(-4.3) smic=35.0(+2.7) intel=0.0(+0.0) start=68.3(-5.7) PASS

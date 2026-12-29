@@ -1,0 +1,17 @@
+200/3200 games, 14s
+400/3200 games, 23s
+600/3200 games, 33s
+800/3200 games, 43s
+1000/3200 games, 52s
+1200/3200 games, 61s
+1400/3200 games, 69s
+1600/3200 games, 77s
+1800/3200 games, 82s
+2000/3200 games, 87s
+2200/3200 games, 95s
+2400/3200 games, 103s
+2600/3200 games, 106s
+2800/3200 games, 110s
+3000/3200 games, 118s
+3200/3200 games, 125s
+wrote 3200 rows to ai\inbox\2026-12-25-r030-economy-balance\tuned_small_big_1-200.csv in 125s with 15 workers

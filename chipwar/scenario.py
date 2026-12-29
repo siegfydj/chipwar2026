@@ -203,6 +203,9 @@ def schedule_events(world: WorldSpec, events: List[dict], links: dict, company: 
     """
     node_shift = node_shift or {}
     T = world.time_quarters
+    # free (not node-bound) dated and window events move at most history_offset.event_time_quarters[level]
+    # (default and upper limit: the level's time_quarters); node-bound events still follow their nodes within T
+    TE = min(T, int((_level_table().get("event_time_quarters") or {}).get(world.offset, T)))
     t_start = (start_year - base_year) * 4
     t_end = (end_year - base_year) * 4 + 3
     bound = links.get("node_bound", {})
@@ -238,6 +241,9 @@ def schedule_events(world: WorldSpec, events: List[dict], links: dict, company: 
         succs[a].append(b)
 
     topo = _toposort(list(t0), fx_pairs)
+    for i in topo:                              # a pinned event never asks for a quarter before a pinned predecessor
+        if i in pinned:                         # (a node-bound event moved ahead of an opening event it must follow)
+            want[i] = max([want[i]] + [want[p] + 1 for p in preds[i] if p in pinned])
     placed: Dict[str, int] = {}
     occupied: set = set()
     fallbacks = 0
@@ -261,7 +267,7 @@ def schedule_events(world: WorldSpec, events: List[dict], links: dict, company: 
     for i in t0:
         if i in pinned:
             continue
-        lo, hi = max(-T, t_start - t0[i]), min(T, t_end - t0[i])
+        lo, hi = max(-TE, t_start - t0[i]), min(TE, t_end - t0[i])
         raw[i] = t0[i] + _span(_event_unit(world, i), lo, hi)
 
     waiting = [i for i in topo if i not in pinned]
@@ -275,7 +281,7 @@ def schedule_events(world: WorldSpec, events: List[dict], links: dict, company: 
         if lb <= ub:
             # the draw already respects the level's limit; a deferral stays inside it too (later first, then earlier)
             target = min(max(raw[i], lb), ub)
-            for lo, hi in ((max(lb, t0[i] - T), min(ub, t0[i] + T)), (lb, ub)):
+            for lo, hi in ((max(lb, t0[i] - TE), min(ub, t0[i] + TE)), (lb, ub)):
                 slot = (next((t for t in range(target, hi + 1) if t not in occupied), None)
                         or next((t for t in range(target - 1, lo - 1, -1) if t not in occupied), None))
                 if slot is not None:
@@ -289,7 +295,7 @@ def schedule_events(world: WorldSpec, events: List[dict], links: dict, company: 
 
     windows: Dict[str, Tuple[int, int]] = {}
     for i, (lo0, hi0) in win0.items():
-        d = _span(_event_unit(world, i), -T, T)
+        d = _span(_event_unit(world, i), -TE, TE)
         lo, hi = max(lo0 + d, t_start), min(hi0 + d, t_end)
         push = max([0] + [placed[p] + 1 - lo for p in preds[i] if p in placed])
         lo, hi = lo + push, min(hi + push, t_end)
@@ -410,7 +416,10 @@ def make_node_axis(world: WorldSpec, node_years: Dict[str, int], tech_years: Dic
     T = world.time_quarters
     if T <= 0:
         return {}
-    gap_min = _level_table().get("node_min_gap_quarters", 2) if min_gap is None else min_gap
+    table = _level_table()
+    # process nodes move at most history_offset.node_time_quarters[level] (default and upper limit: time_quarters)
+    T = min(T, int((table.get("node_time_quarters") or {}).get(world.offset, T)))
+    gap_min = table.get("node_min_gap_quarters", 2) if min_gap is None else min_gap
     t_start, t_end = (start_year - base_year) * 4, (end_year - base_year) * 4 + 3
 
     node: Dict[str, int] = {}

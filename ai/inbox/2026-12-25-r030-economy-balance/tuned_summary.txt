@@ -1,0 +1,57 @@
+== 1-300
+ policy | offset | company | games | failures | rate 
+---|---|---|---|---|---
+ competent | mid | chartered | 300 | 131 | 44% 
+ competent | mid | globalfoundries | 300 | 56 | 19% 
+ competent | mid | intel_foundry | 300 | 0 | 0% 
+ competent | mid | samsung | 300 | 13 | 4% 
+ competent | mid | smic | 300 | 92 | 31% 
+ competent | mid | startup | 300 | 215 | 72% 
+ competent | mid | tsmc | 300 | 29 | 10% 
+ competent | mid | umc | 300 | 82 | 27% 
+ competent | none | chartered | 300 | 159 | 53% 
+ competent | none | globalfoundries | 300 | 69 | 23% 
+ competent | none | intel_foundry | 300 | 0 | 0% 
+ competent | none | samsung | 300 | 40 | 13% 
+ competent | none | smic | 300 | 97 | 32% 
+ competent | none | startup | 300 | 222 | 74% 
+ competent | none | tsmc | 300 | 29 | 10% 
+ competent | none | umc | 300 | 93 | 31% 
+== 301-600
+ policy | offset | company | games | failures | rate 
+---|---|---|---|---|---
+ competent | mid | chartered | 300 | 129 | 43% 
+ competent | mid | globalfoundries | 300 | 53 | 18% 
+ competent | mid | intel_foundry | 300 | 0 | 0% 
+ competent | mid | samsung | 300 | 19 | 6% 
+ competent | mid | smic | 300 | 106 | 35% 
+ competent | mid | startup | 300 | 218 | 73% 
+ competent | mid | tsmc | 300 | 40 | 13% 
+ competent | mid | umc | 300 | 84 | 28% 
+ competent | none | chartered | 300 | 156 | 52% 
+ competent | none | globalfoundries | 300 | 62 | 21% 
+ competent | none | intel_foundry | 300 | 0 | 0% 
+ competent | none | samsung | 300 | 44 | 15% 
+ competent | none | smic | 300 | 100 | 33% 
+ competent | none | startup | 300 | 244 | 81% 
+ competent | none | tsmc | 300 | 23 | 8% 
+ competent | none | umc | 300 | 93 | 31% 
+ policy | offset | company | games | failures | rate 
+---|---|---|---|---|---
+ spam | mid | chartered | 50 | 50 | 100% 
+ spam | mid | globalfoundries | 50 | 50 | 100% 
+ spam | mid | intel_foundry | 50 | 50 | 100% 
+ spam | mid | samsung | 50 | 50 | 100% 
+ spam | mid | smic | 50 | 50 | 100% 
+ spam | mid | startup | 50 | 50 | 100% 
+ spam | mid | tsmc | 50 | 50 | 100% 
+ spam | mid | umc | 50 | 50 | 100% 
+ spam | none | chartered | 50 | 50 | 100% 
+ spam | none | globalfoundries | 50 | 50 | 100% 
+ spam | none | intel_foundry | 50 | 50 | 100% 
+ spam | none | samsung | 50 | 50 | 100% 
+ spam | none | smic | 50 | 50 | 100% 
+ spam | none | startup | 50 | 50 | 100% 
+ spam | none | tsmc | 50 | 50 | 100% 
+ spam | none | umc | 50 | 50 | 100% 
+done

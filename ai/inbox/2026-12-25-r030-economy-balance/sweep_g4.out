@@ -1,0 +1,3 @@
+A nd2 ev1 op20 sf.05         tsmc=10.0(+0.3) umc=21.3(-9.7) chart=46.3(-6.7) samsu=3.3(-10.0) globa=20.7(-2.3) smic=35.0(+2.7) intel=0.0(+0.0) start=74.7(+0.7) PASS
+B nd2 ev1 op8 sf.05          tsmc=8.7(-1.0) umc=22.3(-8.7) chart=46.3(-6.7) samsu=4.7(-8.6) globa=23.0(+0.0) smic=38.3(+6.0) intel=0.0(+0.0) start=74.3(+0.3) PASS
+E nd2 ev2 op20 sf.1          tsmc=9.7(-0.0) umc=27.3(-3.7) chart=43.7(-9.3) samsu=4.3(-9.0) globa=18.7(-4.3) smic=30.7(-1.6) intel=0.0(+0.0) start=71.7(-2.3) PASS

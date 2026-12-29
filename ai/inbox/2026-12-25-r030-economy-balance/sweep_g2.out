@@ -1,0 +1,8 @@
+ev2 rx2 op20 sf0.1           tsmc=16.3(+6.6) chart=47.0(-6.0) smic=34.3(+2.0) start=67.7(-6.3)
+ev2 rx2 op20 sf0.05          tsmc=15.7(+6.0) chart=48.7(-4.3) smic=37.3(+5.0) start=69.7(-4.3)
+ev2 rx0 op20 sf0.1           tsmc=18.7(+9.0) chart=45.3(-7.7) smic=33.3(+1.0) start=71.3(-2.7)
+ev2 rx0 op20 sf0.05          tsmc=17.7(+8.0) chart=49.0(-4.0) smic=40.0(+7.7) start=72.0(-2.0)
+ev1 rx2 op20 sf0.1           tsmc=19.7(+10.0) chart=50.0(-3.0) smic=35.7(+3.4) start=73.3(-0.7)
+ev1 rx2 op20 sf0.05          tsmc=18.0(+8.3) chart=47.7(-5.3) smic=38.7(+6.4) start=69.0(-5.0)
+ev1 rx0 op20 sf0.1           tsmc=18.3(+8.6) chart=48.7(-4.3) smic=35.0(+2.7) start=68.3(-5.7)
+ev1 rx0 op20 sf0.05          tsmc=17.0(+7.3) chart=48.0(-5.0) smic=37.7(+5.4) start=71.0(-3.0)

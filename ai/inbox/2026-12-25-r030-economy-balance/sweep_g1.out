@@ -1,0 +1,14 @@
+ev4 rx2 op8                  tsmc=20.7(+11.0) chart=39.3(-13.7) smic=46.0(+13.7) start=59.0(-15.0)
+ev4 rx2 op20                 tsmc=17.0(+7.3) chart=42.0(-11.0) smic=39.3(+7.0) start=61.3(-12.7)
+ev4 rx0 op8                  tsmc=22.7(+13.0) chart=41.7(-11.3) smic=44.0(+11.7) start=64.3(-9.7)
+ev4 rx0 op20                 tsmc=21.7(+12.0) chart=42.3(-10.7) smic=43.3(+11.0) start=64.3(-9.7)
+ev2 rx2 op8                  tsmc=21.0(+11.3) chart=46.0(-7.0) smic=44.3(+12.0) start=65.7(-8.3)
+ev2 rx2 op20                 tsmc=21.3(+11.6) chart=49.7(-3.3) smic=38.0(+5.7) start=64.0(-10.0)
+ev2 rx0 op8                  tsmc=17.3(+7.6) chart=42.3(-10.7) smic=45.0(+12.7) start=65.7(-8.3)
+ev2 rx0 op20                 tsmc=23.0(+13.3) chart=46.3(-6.7) smic=38.3(+6.0) start=69.0(-5.0)
+ev1 rx2 op8                  tsmc=22.3(+12.6) chart=47.0(-6.0) smic=41.7(+9.4) start=68.3(-5.7)
+ev1 rx2 op20                 tsmc=22.0(+12.3) chart=47.7(-5.3) smic=36.0(+3.7) start=65.3(-8.7)
+ev1 rx0 op8                  tsmc=19.7(+10.0) chart=47.7(-5.3) smic=40.0(+7.7) start=69.3(-4.7)
+ev1 rx0 op20                 tsmc=20.3(+10.6) chart=50.3(-2.7) smic=35.0(+2.7) start=69.3(-4.7)
+
+[exited with code 0]

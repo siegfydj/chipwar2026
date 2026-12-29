@@ -1,0 +1,1 @@
+[{"name": "none 301-600", "offset": "none"}, {"name": "B mid 301-600", "set": {"node_time_quarters": {"small": 1, "mid": 2, "big": 4}, "event_time_quarters": {"small": 1, "mid": 1, "big": 2}, "market_noise_sigma_frac": 0.05}}]
