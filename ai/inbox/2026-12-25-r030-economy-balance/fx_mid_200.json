@@ -1,0 +1,357 @@
+{
+  "pass_through": null,
+  "offset": "mid",
+  "tsmc": {
+    "off": {
+      "runs": 200,
+      "term": 154,
+      "bankruptcy": 42,
+      "delisting": 4,
+      "acquisition": 0,
+      "failures": 46,
+      "failure_rate": 0.23,
+      "bankruptcy_rate": 0.21,
+      "28nm": 2011,
+      "7nm": 2017,
+      "0.18um": 2000.0
+    },
+    "on": {
+      "runs": 200,
+      "term": 153,
+      "bankruptcy": 41,
+      "delisting": 6,
+      "acquisition": 0,
+      "failures": 47,
+      "failure_rate": 0.235,
+      "bankruptcy_rate": 0.205,
+      "28nm": 2011,
+      "7nm": 2017.0,
+      "0.18um": 2000.0
+    },
+    "failure_delta_pp": 0.5,
+    "note": null,
+    "fail_by_1992": {
+      "off": 0,
+      "on": 0
+    },
+    "crisis_failures": {
+      "1997-1998": {
+        "off": 2,
+        "on": 3
+      },
+      "2008-2009": {
+        "off": 4,
+        "on": 4
+      }
+    }
+  },
+  "umc": {
+    "off": {
+      "runs": 200,
+      "term": 126,
+      "bankruptcy": 74,
+      "delisting": 0,
+      "acquisition": 0,
+      "failures": 74,
+      "failure_rate": 0.37,
+      "bankruptcy_rate": 0.37,
+      "28nm": 2012,
+      "7nm": 2018,
+      "0.18um": 1999.0
+    },
+    "on": {
+      "runs": 200,
+      "term": 130,
+      "bankruptcy": 68,
+      "delisting": 2,
+      "acquisition": 0,
+      "failures": 70,
+      "failure_rate": 0.35,
+      "bankruptcy_rate": 0.34,
+      "28nm": 2012,
+      "7nm": 2018,
+      "0.18um": 1999.0
+    },
+    "failure_delta_pp": -2.0,
+    "note": null,
+    "fail_by_1992": {
+      "off": 0,
+      "on": 0
+    },
+    "crisis_failures": {
+      "1997-1998": {
+        "off": 0,
+        "on": 0
+      },
+      "2008-2009": {
+        "off": 0,
+        "on": 0
+      }
+    }
+  },
+  "chartered": {
+    "off": {
+      "runs": 200,
+      "term": 116,
+      "bankruptcy": 80,
+      "delisting": 4,
+      "acquisition": 0,
+      "failures": 84,
+      "failure_rate": 0.42,
+      "bankruptcy_rate": 0.4,
+      "28nm": 2012,
+      "7nm": 2018.0,
+      "0.18um": 2000
+    },
+    "on": {
+      "runs": 200,
+      "term": 125,
+      "bankruptcy": 71,
+      "delisting": 4,
+      "acquisition": 0,
+      "failures": 75,
+      "failure_rate": 0.375,
+      "bankruptcy_rate": 0.355,
+      "28nm": 2011,
+      "7nm": 2018,
+      "0.18um": 2000
+    },
+    "failure_delta_pp": -4.5,
+    "note": null,
+    "fail_by_1992": {
+      "off": 0,
+      "on": 0
+    },
+    "crisis_failures": {
+      "1997-1998": {
+        "off": 0,
+        "on": 0
+      },
+      "2008-2009": {
+        "off": 4,
+        "on": 3
+      }
+    }
+  },
+  "samsung": {
+    "off": {
+      "runs": 200,
+      "term": 191,
+      "bankruptcy": 8,
+      "delisting": 1,
+      "acquisition": 0,
+      "failures": 9,
+      "failure_rate": 0.045,
+      "bankruptcy_rate": 0.04,
+      "28nm": 2011.0,
+      "7nm": 2021,
+      "0.18um": null
+    },
+    "on": {
+      "runs": 200,
+      "term": 195,
+      "bankruptcy": 5,
+      "delisting": 0,
+      "acquisition": 0,
+      "failures": 5,
+      "failure_rate": 0.025,
+      "bankruptcy_rate": 0.025,
+      "28nm": 2012.0,
+      "7nm": 2021,
+      "0.18um": null
+    },
+    "failure_delta_pp": -2.0,
+    "note": null,
+    "fail_by_1992": {
+      "off": 0,
+      "on": 0
+    },
+    "crisis_failures": {
+      "1997-1998": {
+        "off": 0,
+        "on": 0
+      },
+      "2008-2009": {
+        "off": 0,
+        "on": 0
+      }
+    }
+  },
+  "globalfoundries": {
+    "off": {
+      "runs": 200,
+      "term": 161,
+      "bankruptcy": 36,
+      "delisting": 3,
+      "acquisition": 0,
+      "failures": 39,
+      "failure_rate": 0.195,
+      "bankruptcy_rate": 0.18,
+      "28nm": 2011.0,
+      "7nm": 2018,
+      "0.18um": null
+    },
+    "on": {
+      "runs": 200,
+      "term": 161,
+      "bankruptcy": 36,
+      "delisting": 3,
+      "acquisition": 0,
+      "failures": 39,
+      "failure_rate": 0.195,
+      "bankruptcy_rate": 0.18,
+      "28nm": 2011.0,
+      "7nm": 2018,
+      "0.18um": null
+    },
+    "failure_delta_pp": 0.0,
+    "note": null,
+    "fail_by_1992": {
+      "off": 0,
+      "on": 0
+    },
+    "crisis_failures": {
+      "1997-1998": {
+        "off": 0,
+        "on": 0
+      },
+      "2008-2009": {
+        "off": 0,
+        "on": 0
+      }
+    }
+  },
+  "smic": {
+    "off": {
+      "runs": 200,
+      "term": 114,
+      "bankruptcy": 85,
+      "delisting": 1,
+      "acquisition": 0,
+      "failures": 86,
+      "failure_rate": 0.43,
+      "bankruptcy_rate": 0.425,
+      "28nm": 2013,
+      "7nm": 2021,
+      "0.18um": 2000.0
+    },
+    "on": {
+      "runs": 200,
+      "term": 128,
+      "bankruptcy": 70,
+      "delisting": 2,
+      "acquisition": 0,
+      "failures": 72,
+      "failure_rate": 0.36,
+      "bankruptcy_rate": 0.35,
+      "28nm": 2013.0,
+      "7nm": 2021.0,
+      "0.18um": 2000.0
+    },
+    "failure_delta_pp": -7.0,
+    "note": null,
+    "fail_by_1992": {
+      "off": 0,
+      "on": 0
+    },
+    "crisis_failures": {
+      "1997-1998": {
+        "off": 0,
+        "on": 0
+      },
+      "2008-2009": {
+        "off": 0,
+        "on": 0
+      }
+    }
+  },
+  "intel_foundry": {
+    "off": {
+      "runs": 200,
+      "term": 200,
+      "bankruptcy": 0,
+      "delisting": 0,
+      "acquisition": 0,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "bankruptcy_rate": 0.0,
+      "28nm": null,
+      "7nm": null,
+      "0.18um": null
+    },
+    "on": {
+      "runs": 200,
+      "term": 200,
+      "bankruptcy": 0,
+      "delisting": 0,
+      "acquisition": 0,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "bankruptcy_rate": 0.0,
+      "28nm": null,
+      "7nm": null,
+      "0.18um": null
+    },
+    "failure_delta_pp": 0.0,
+    "note": null,
+    "fail_by_1992": {
+      "off": 0,
+      "on": 0
+    },
+    "crisis_failures": {
+      "1997-1998": {
+        "off": 0,
+        "on": 0
+      },
+      "2008-2009": {
+        "off": 0,
+        "on": 0
+      }
+    }
+  },
+  "startup": {
+    "off": {
+      "runs": 200,
+      "term": 80,
+      "bankruptcy": 113,
+      "delisting": 7,
+      "acquisition": 0,
+      "failures": 120,
+      "failure_rate": 0.6,
+      "bankruptcy_rate": 0.565,
+      "28nm": 2013.0,
+      "7nm": 2019,
+      "0.18um": 2001
+    },
+    "on": {
+      "runs": 200,
+      "term": 70,
+      "bankruptcy": 121,
+      "delisting": 9,
+      "acquisition": 0,
+      "failures": 130,
+      "failure_rate": 0.65,
+      "bankruptcy_rate": 0.605,
+      "28nm": 2013,
+      "7nm": 2018.0,
+      "0.18um": 2001
+    },
+    "failure_delta_pp": 5.0,
+    "note": null,
+    "fail_by_1992": {
+      "off": 0,
+      "on": 0
+    },
+    "crisis_failures": {
+      "1997-1998": {
+        "off": 0,
+        "on": 2
+      },
+      "2008-2009": {
+        "off": 11,
+        "on": 19
+      }
+    }
+  },
+  "verdict": "CHECK"
+}

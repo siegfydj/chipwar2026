@@ -94,13 +94,17 @@ def test_the_opening_event_does_not_move():
             assert smic["umc_five_in_one"] == (2000 - BASE) * 4
 
 
+EVENT_LIMIT = {lv: min(LIMIT[lv], CFG["history_offset"].get("event_time_quarters", LIMIT)[lv]) for lv in LIMIT}
+
+
 def test_draws_cover_both_directions_and_stay_inside_the_level():
-    for level, limit in LIMIT.items():
+    # free events move at most history_offset.event_time_quarters (never more than the level's time_quarters)
+    for level, limit in EVENT_LIMIT.items():
+        assert limit <= LIMIT[level]
         deltas = {_schedule(s, level, "tsmc")[0]["copper_lowk"] - ORIGINAL["copper_lowk"] for s in range(1000)}
         assert min(deltas) < 0 < max(deltas) and 0 in deltas
         assert max(abs(d) for d in deltas) <= limit
-        if level == "mid":
-            assert {-4, 4} <= deltas                                    # the extremes are reachable
+        assert {-limit, limit} <= deltas                                # the extremes are reachable
 
 
 def test_same_seed_and_level_give_the_same_dates_and_other_seeds_differ():

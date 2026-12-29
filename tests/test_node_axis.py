@@ -165,8 +165,12 @@ def test_node_bound_events_move_with_their_nodes_and_keep_every_rule(company, le
                 assert windows[b][0] > placed[a]
         want = {i: min(max(original[i] + scenario.bound_delta(b, ax["node"]), t_start), t_end)
                 for i, b in LINKS["node_bound"].items() if i in placed and original[i] != t_start}
-        if len(set(want.values())) == len(want) and not any(
-                a in want and b in want and want[a] >= want[b] for a, b in LINKS["order"]):
+        # events of the opening stretch keep their real dates; a node-bound event asking for one of those quarters
+        # is deferred by the collision rule, so such seeds are not a test of "follows its node"
+        opening = {placed[i] for i in placed if i not in LINKS["node_bound"] and original.get(i, -1) - t_start
+                   < CFG["history_offset"]["opening_quarters"] and placed[i] == original.get(i)}
+        if len(set(want.values())) == len(want) and not set(want.values()) & opening and not any(
+                a in placed and b in want and (want.get(a, placed[a]) if a in want else placed[a]) >= want[b] for a, b in LINKS["order"]):
             for i, t in want.items():
                 assert placed[i] == t, f"{i} should follow its node (seed {seed})"
                 moved_any |= t != original[i]

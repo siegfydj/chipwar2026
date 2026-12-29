@@ -72,6 +72,10 @@ def table(eng) -> fxdata.FxTable:
         s = settings(eng)
         cfg = {k: s[k] for k in ("monthly_cap", "ou_theta", "anchor_years", "sigma_years") if k in s}
         t = fxdata.FxTable(seed=eng.fx["seed"], end_year=eng.cfg["end_year"], cfg=cfg)
+        world = getattr(eng, "world", None)
+        if world is not None:               # R-030 economy axis: monthly noise around history (none at offset "none")
+            from . import scenario
+            scenario.apply_fx_noise(t, world, getattr(eng, "_start_year", eng.cfg["start_year"]))
         eng._fx_table = t
     return t
 

@@ -42,8 +42,9 @@ def node_demand(eng: "SemiconductorEngine", node: str) -> float:
     m, n = eng.market_cfg, eng.tech_tree[node]
     now = eng.year + (eng.quarter - 1) / 4
     peak = m["peak_fab_equiv"] * m["growth_per_year"] ** (n.year - eng.cfg["start_year"])
-    return (peak * fab_equiv(eng, node) * lifecycle(eng, now - n.year)
-            * eng.market.demand_mult * eng.diff["demand_mult"])
+    demand = (peak * fab_equiv(eng, node) * lifecycle(eng, now - n.year)
+              * eng.market.demand_mult * eng.diff["demand_mult"])
+    return demand * eng.econ_mult("demand") if getattr(eng, "_econ", None) else demand   # R-030 economy axis
 
 
 def addressable(eng: "SemiconductorEngine", node: str) -> float:

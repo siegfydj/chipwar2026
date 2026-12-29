@@ -5,6 +5,12 @@ Same commit, same seeds, same competent bot (fixed 50% hedge / 20% USD retention
 Failure = any non-"term" outcome (bankruptcy, delisting, acquisition); bankruptcy is also listed.
 
     python tools/fx_balance_report.py --runs 200 --jobs 4 --pass-through 0.5 --out fx_report.json
+    python tools/fx_balance_report.py --runs 200 --jobs 8 --offset mid --out fx_report_mid.json   # R-030 FX noise
+
+``--offset`` runs both sides at that R-030 offset level (every axis moves the same way on both sides; with fx on the
+rates also carry the economy axis' monthly noise), so the pair still isolates the FX system.
+Crisis windows (HISTORY_MODE_FX.md section 6 item 9): failures ending in 1987-1992, 1997-1998 and 2008-2009 are
+counted for both sides; tsmc, umc and samsung must not gain failures in them.
 """
 from __future__ import annotations
 
@@ -24,7 +30,8 @@ from tools.simulate import run  # noqa: E402
 COMPANIES = ("tsmc", "umc", "chartered", "samsung", "globalfoundries", "smic", "intel_foundry", "startup")
 
 
-def run_mode(enabled: bool, company: str, seed: int, policy: str = "competent", overrides=None) -> dict:
+def run_mode(enabled: bool, company: str, seed: int, policy: str = "competent", overrides=None,
+             offset: str = "none") -> dict:
     original = engine_module.load_json
 
     def loader(name: str):
@@ -39,7 +46,7 @@ def run_mode(enabled: bool, company: str, seed: int, policy: str = "competent", 
 
     engine_module.load_json = loader
     try:
-        return run(seed, False, policy, "normal", company)
+        return run(seed, False, policy, "normal", company, offset)
     finally:
         engine_module.load_json = original
 
@@ -68,15 +75,17 @@ def main() -> int:
     ap.add_argument("--jobs", type=int, default=1)
     ap.add_argument("--pass-through", type=float, default=None, help="override config fx.pass_through")
     ap.add_argument("--companies", default=",".join(COMPANIES))
+    ap.add_argument("--offset", default="none", choices=("none", "small", "mid", "big"),
+                    help="R-030 offset level for both sides")
     args = ap.parse_args()
     ov = {} if args.pass_through is None else {"pass_through": args.pass_through}
-    report, verdicts = {"pass_through": args.pass_through}, []
+    report, verdicts = {"pass_through": args.pass_through, "offset": args.offset}, []
     seeds = range(1, args.runs + 1)
     pool = ProcessPoolExecutor(args.jobs) if args.jobs > 1 else None
     mapper = pool.map if pool else map
     for company in args.companies.split(","):
-        off = list(mapper(_job, [(False, company, s, "competent", ov) for s in seeds], **({"chunksize": 8} if pool else {})))
-        on = list(mapper(_job, [(True, company, s, "competent", ov) for s in seeds], **({"chunksize": 8} if pool else {})))
+        off = list(mapper(_job, [(False, company, s, "competent", ov, args.offset) for s in seeds], **({"chunksize": 8} if pool else {})))
+        on = list(mapper(_job, [(True, company, s, "competent", ov, args.offset) for s in seeds], **({"chunksize": 8} if pool else {})))
         so, sn = summary(off), summary(on)
         delta = round(sn["failure_rate"] - so["failure_rate"], 3)
         report[company] = {"off": so, "on": sn, "failure_delta_pp": round(delta * 100, 1)}
@@ -89,10 +98,19 @@ def main() -> int:
         report[company]["fail_by_1992"] = {"off": early_off, "on": early}
         if company in ("tsmc", "umc"):      # TWD appreciation 1987-1992 must not add failures
             ok = ok and early <= early_off
+        windows = {"1997-1998": (1997, 1998), "2008-2009": (2008, 2009)}
+        crisis = {}
+        for name, (y0, y1) in windows.items():
+            cnt = lambda rows: sum(1 for r in rows if r["outcome"] != "term" and y0 <= int(r["year"][:4]) <= y1)
+            crisis[name] = {"off": cnt(off), "on": cnt(on)}
+            if company in ("tsmc", "umc", "samsung"):
+                ok = ok and crisis[name]["on"] <= crisis[name]["off"]
+        report[company]["crisis_failures"] = crisis
         verdicts.append(ok)
         print(f"{company:16} off: fail {so['failure_rate']:.0%} (bk {so['bankruptcy_rate']:.0%}) 28nm {so['28nm']} 7nm {so['7nm']} | "
               f"on: fail {sn['failure_rate']:.0%} (bk {sn['bankruptcy_rate']:.0%}) 28nm {sn['28nm']} 7nm {sn['7nm']} | "
               f"Δfail {delta * 100:+.0f}pp | fail≤1992 {early_off}->{early} "
+              f"97-98 {crisis['1997-1998']['off']}->{crisis['1997-1998']['on']} 08-09 {crisis['2008-2009']['off']}->{crisis['2008-2009']['on']} "
               f"{('NOTE easier' if delta < -0.10 else 'OK') if ok else 'CHECK'}")
     report["verdict"] = "PASS" if all(verdicts) else "CHECK"
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)

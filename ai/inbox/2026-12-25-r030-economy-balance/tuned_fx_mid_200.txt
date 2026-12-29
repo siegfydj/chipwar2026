@@ -1,0 +1,9 @@
+tsmc             off: fail 9% (bk 8%) 28nm 2011.0 7nm 2017.0 | on: fail 13% (bk 12%) 28nm 2011.0 7nm 2017.0 | Δfail +4pp | fail≤1992 0->0 97-98 0->0 08-09 3->2 OK
+umc              off: fail 28% (bk 28%) 28nm 2012.0 7nm 2018 | on: fail 30% (bk 30%) 28nm 2012.0 7nm 2018 | Δfail +2pp | fail≤1992 0->0 97-98 0->0 08-09 0->0 OK
+chartered        off: fail 46% (bk 44%) 28nm 2012.0 7nm 2018 | on: fail 40% (bk 38%) 28nm 2012 7nm 2018 | Δfail -6pp | fail≤1992 0->0 97-98 1->1 08-09 2->3 OK
+samsung          off: fail 4% (bk 4%) 28nm 2011.0 7nm 2020 | on: fail 6% (bk 6%) 28nm 2012.0 7nm 2021 | Δfail +2pp | fail≤1992 0->0 97-98 0->0 08-09 0->0 OK
+globalfoundries  off: fail 18% (bk 16%) 28nm 2011.0 7nm 2018 | on: fail 18% (bk 16%) 28nm 2011.0 7nm 2018 | Δfail +0pp | fail≤1992 0->0 97-98 0->0 08-09 0->0 OK
+smic             off: fail 32% (bk 32%) 28nm 2013 7nm 2021 | on: fail 22% (bk 22%) 28nm 2013 7nm 2020.5 | Δfail -10pp | fail≤1992 0->0 97-98 0->0 08-09 0->0 OK
+intel_foundry    off: fail 0% (bk 0%) 28nm None 7nm None | on: fail 0% (bk 0%) 28nm None 7nm None | Δfail +0pp | fail≤1992 0->0 97-98 0->0 08-09 0->0 OK
+startup          off: fail 70% (bk 66%) 28nm 2013 7nm 2020 | on: fail 76% (bk 70%) 28nm 2014 7nm 2019.0 | Δfail +6pp | fail≤1992 0->0 97-98 3->4 08-09 14->15 OK
+verdict: PASS
