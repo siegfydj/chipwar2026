@@ -86,12 +86,14 @@
 
 PR 見本文件的 PR 說明。
 
-- **R-036 章節目標與獎牌**：`chipwar/goals.py`、`chipwar/data/goals.json`，設定 `config.json` 的 `goals.enabled`（預設 false）。
-- **R-037 年度成績單**：同一模組的 `year_report`，設定 `year_report.enabled`（預設 false）。
-- **怎麼試玩**：網頁網址後面加 `?play=all`（或 `?play=goals`、`?play=yearcard`），例如 `http://localhost:8000/web/?play=all`、`dist/chipwar.html?play=all`。這個網址開關只能打開這兩個唯讀功能，其他開關不受影響。
-- 機器人校準（TSMC 普通 30 局）：評等中位數 B（A 4、B 18、C 5、D 3）；聯電 15 局多為 C；新創 15 局 C～D；「只會蓋廠」機器人全部早期出局拿 D。每章都留了一個機器人很少達成的挑戰目標（例如比歷史早一年量產 0.35µm），刻意衝研發可以達成但會有破產風險——這是設計要的取捨。
+- **R-036 章節目標與獎牌**：`chipwar/goals.py`、`chipwar/data/goals.json`，設定 `config.json` 的 `goals.enabled`（預設 true，看板唯讀；章節獎勵 `goals.rewards.enabled` 預設 false，等 R-030 平衡定案後另開 PR 打開）。
+- **R-037 年度成績單**：同一模組的 `year_report`，設定 `year_report.enabled`（預設 true，唯讀）。
+- **怎麼試玩**：看板與成績單預設開，直接開網頁即可看到，不必加網址參數。章節獎勵預設關，要試玩獎勵在網址後面加 `?play=rewards`（或 `?play=all`），例如 `http://localhost:8000/web/?play=rewards`、`dist/chipwar.html?play=rewards`。
+- 機器人校準：第一版（TSMC 普通 30 局）評等中位數 B；2026-12-27 裁示後已用 8 家公司 × 20 局重新校準門檻與分公司難度，存活局分數中位數 0.583–0.75，獎勵開啟時失敗局 37→32（−3.1 個百分點），現行數字以 [PR-021](decisions/PR-021-fun-rulings.md) 的量測表為準。每章都留了一個機器人很少達成的挑戰目標（例如比歷史早一年量產 0.35µm），刻意衝研發可以達成但會有破產風險——這是設計要的取捨。
 
-## 7. 需要擁有者裁示的事
+## 7. 需要擁有者裁示的事（2026-12-27 裁示後狀態）
+
+D1 已採用、看板與成績單預設開；D3 門檻與分公司難度已交小組決定（PR-021）；D2、D4、D7、D8 已排入 F3～F11 順序（§5a）；D5、D6 等 R-030 平衡定案。以下保留原始問題供追溯。
 
 - **D1** 是否採用「章節＋獎牌＋評等」作為遊戲的主要目標結構（R-036）？若採用，平衡通過後是否改成預設開？
 - **D2** 已完成的小遊戲要不要做成「試玩套餐」一鍵打開（F11）？打開會改平衡。
