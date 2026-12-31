@@ -717,6 +717,103 @@ def next_quarter() -> str:
     return _wrap(run, action="next_quarter")
 
 
+# ---------------------------------------------------------------- R-038 fast-forward (decisions/PR-021, F3)
+FF_STOPS = ("game_over", "event", "meeting", "battle", "cash", "research", "warning", "unlock", "penalty", "loss",
+            "goal", "limit")
+
+
+def _ff_goal_marks(g):
+    st = state(g).get("goals")                 # R-036 goal board when present; None otherwise
+    if not st:
+        return None
+    return tuple((gl["id"], gl["status"]) for c in st["chapters"] for gl in c["goals"])
+
+
+def ff_run(g, max_quarters: int = 8, rd_amount: float = 0.0, rd_target=None) -> dict:
+    """Play quiet quarters the way a careful player would when there is nothing to decide: accept only offers
+    that fit (the "accept all deliverable" rule), invest the same R&D amount toward the same target, advance.
+    Stops before any decision the player must make and right after anything worth looking at. It only calls
+    existing engine actions in player order and draws no randomness of its own (no balance number changes)."""
+    max_quarters = max(1, min(int(max_quarters), 20))
+    rd_amount = max(0.0, float(rd_amount or 0.0))
+    played = accepted = 0
+    rd_total, stop, last = 0.0, "limit", None
+    for _ in range(max_quarters):
+        if g.game_over is not None:
+            stop = "game_over"
+        elif g.pending_event:
+            stop = "event"
+        elif g.pending_meeting:
+            stop = "meeting"
+        elif ob.enabled(g) and ob.open_count(g):
+            stop = "battle"
+        elif rd_amount > 0 and g.player.cash < rd_amount:
+            stop = "cash"
+        else:
+            stop = None
+        if stop:
+            break
+        while True:
+            safe = [i for i in range(len(g.offers)) if action_checks.acceptable(g, i)]
+            if not safe:
+                break
+            g.accept_offer(max(safe, key=lambda i: g.offers[i].price_per_wafer))
+            accepted += 1
+        if rd_amount > 0:
+            target = rd_target if rd_target in g.research_targets() else g.suggested_target()
+            if target is None:
+                rd_amount = 0.0
+            else:
+                try:
+                    g.research(rd_amount, target)
+                    rd_total += rd_amount
+                except ActionError:
+                    stop = "research"
+                    break
+        techs0 = len(g.player.researched)
+        warn0 = bool(g.end_state_warning)
+        marks0 = _ff_goal_marks(g)
+        last = g.step_quarter()
+        played += 1
+        if g.game_over is not None:
+            stop = "game_over"
+        elif g.pending_event:
+            stop = "event"
+        elif g.pending_meeting:
+            stop = "meeting"
+        elif g.end_state_warning and not warn0:
+            stop = "warning"
+        elif len(g.player.researched) > techs0:
+            stop = "unlock"
+        elif last.get("penalty", 0.0) > 1e-6:
+            stop = "penalty"
+        elif last.get("net_income", 0.0) < 0:
+            stop = "loss"           # every losing quarter: riding through loss streaks bankrupts a passive player
+        elif marks0 is not None and _ff_goal_marks(g) != marks0:
+            stop = "goal"
+        else:
+            stop = "limit"
+            continue
+        break
+    return {"played": played, "stop": stop, "accepted": accepted, "rd": round(rd_total, 2), "report": last}
+
+
+def fast_forward(max_quarters=4, rd_amount=0, rd_target=None) -> str:
+    global LAST_REPORT, LAST_MEETING
+
+    def run():
+        global LAST_REPORT, LAST_MEETING
+        if G.pending_event or G.pending_meeting or G.game_over is not None:
+            raise ActionError("fast_forward_blocked")
+        res = ff_run(G, max_quarters, rd_amount, rd_target)
+        rep = res.pop("report")
+        if rep is not None:
+            LAST_MEETING = None
+            LAST_REPORT = {k: _r(v, 2) for k, v in rep.items()}
+        return res
+    return _wrap(run, action="fast_forward")
+
+
 def save_json() -> str:
     """Legacy raw-save-code contract used by existing browser UI."""
     return json.dumps(save.to_dict(G), ensure_ascii=False)

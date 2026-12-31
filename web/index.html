@@ -931,6 +931,7 @@ body[data-motion="off"] .tut-hole, body[data-motion="reduced"] .tut-hole { trans
         <button type="button" data-be-layout="workstation" aria-pressed="true" id="be-layout-workstation">▣ 工作站分頁</button>
       </div>
       <button class="primary" id="btn-next">下一季 ▶</button>
+      <button id="btn-ff" title="自動接可交貨訂單、沿用上季研發投入，連續結算到下一個需要你決定的時刻（最多 4 季）">快轉 ⏩</button>
       <button id="btn-mute" aria-label="音效開關">🔊</button>
       <button id="btn-motion" aria-label="動畫設定" title="動畫：開">動畫：開</button>
       <button id="btn-lang" aria-label="切換事件語言">EN</button>
@@ -1133,7 +1134,7 @@ function localizeStatic() {
   const headings = document.querySelectorAll(".grid .win > h2");
   const labels = S.lang === "en" ? ["Fabs", "Capacity by Process", "Technology Race", "Quarterly Orders", "R&D", "Fab Construction", "Finance", "Last Quarter", "Business Trends", "News"] : ["晶圓廠", "各製程產能", "製程競賽", "本季訂單", "研發", "建廠", "財務", "上季成績", "經營走勢", "訊息"];
   headings.forEach((h, i) => { if (labels[i]) h.childNodes[0].textContent = labels[i] + " "; });
-  const ids = { "btn-next": ["下一季 ▶", "Next Quarter ▶"], "btn-motion": ["動畫：開", "Motion: On"], "btn-acceptall": ["接受所有可交付訂單", "Accept All Deliverable Orders"], "btn-tree": ["科技樹", "Technology Tree"], "btn-save": ["存檔", "Save"], "btn-load": ["讀檔", "Load"], "btn-new": ["新遊戲", "New Game"], "btn-tutorial": ["教學", "Tutorial"], "btn-resume-event": ["重新開啟事件", "Reopen pending event"] };
+  const ids = { "btn-next": ["下一季 ▶", "Next Quarter ▶"], "btn-ff": ["快轉 ⏩", "Fast-forward ⏩"], "btn-motion": ["動畫：開", "Motion: On"], "btn-acceptall": ["接受所有可交付訂單", "Accept All Deliverable Orders"], "btn-tree": ["科技樹", "Technology Tree"], "btn-save": ["存檔", "Save"], "btn-load": ["讀檔", "Load"], "btn-new": ["新遊戲", "New Game"], "btn-tutorial": ["教學", "Tutorial"], "btn-resume-event": ["重新開啟事件", "Reopen pending event"] };
   Object.entries(ids).forEach(([id, pair]) => { const el = $(id); if (el) el.textContent = S.lang === "en" ? pair[1] : pair[0]; });
   const ems = document.querySelectorAll(".grid .win > h2 em");
   if (ems[1]) ems[1].textContent = T("已承諾 / 可接單", "Committed / Available");
@@ -1607,6 +1608,14 @@ function feedback(kind, res, prev, capture) {
     if (completedTerm) { FX.burst("#app", "confetti"); SFX.play("victory", 120); }
     else SFX.play("gameover", 120);
   }
+}
+// R-038: why fast-forward stopped (chipwar/webapi.py FF_STOPS)
+function ffReason(code) {
+  return ({ game_over: T("遊戲結束", "game over"), event: T("有事件要處理", "an event needs you"), meeting: T("年度訂單會議", "annual order meeting"),
+    battle: T("有訂單要打卡牌戰", "an order duel is waiting"), cash: T("現金不夠沿用上季研發", "not enough cash to repeat last quarter's R&D"),
+    research: T("研發目標無法投入", "R&D target unavailable"), warning: T("公司存續警告", "survival warning"),
+    unlock: T("研發完成", "research completed"), penalty: T("發生短交違約", "a delivery shortfall"), loss: T("本季虧損", "a losing quarter"), goal: T("經營目標有變化", "a goal changed"),
+    limit: T("已快轉滿 4 季", "4-quarter limit") })[code] || code;
 }
 function toast(msg, bad) { const t = $("toast"); t.textContent = msg || ""; t.className = "toast " + (bad ? "bad" : "good"); }
 
@@ -2183,6 +2192,9 @@ function render() {
   $("btn-mute").textContent = SFX.muted ? "🔇" : "🔊";
   FX.refreshControl();
   $("btn-next").disabled = !!S.pending_event || !!S.meeting_active || !!S.game_over;
+  $("btn-ff").disabled = $("btn-next").disabled;
+  $("btn-ff").title = T(`自動接可交貨訂單、沿用上季研發投入（${fmt((S.last_report && S.last_report.rd) || 0, 1)} 億），連續結算到下一個需要你決定的時刻（最多 4 季）`,
+    `Accept deliverable orders, repeat last quarter's R&D (${fmt((S.last_report && S.last_report.rd) || 0, 1)}), and play on until something needs you (up to 4 quarters)`);
 
   const opFabs = S.fabs.filter(f => f.operational).length;
   $("fabsum").textContent = `${opFabs} ${T("座量產", "operational")} · ${S.fabs.length - opFabs} ${T("座建廠中", "under construction")}`;
@@ -3578,11 +3590,17 @@ document.addEventListener("click", async ev => {
   const run = (kind, fn, ...args) => { const source = { offer: FX.capture(t.closest(".offer") || (kind === "next" ? $("offers") : t)), contracts: Array.from(document.querySelectorAll(".active-contract")).map(el => ({ client: el.dataset.contract, snapshot: FX.capture(el) })), offers: Array.from(document.querySelectorAll(".offer")).map(el => ({ client: el.dataset.client || "", snapshot: FX.capture(el) })) }; const r = act(fn, ...args); feedback(kind, r, prev, source); return r; };
   if (t.id === "btn-motion") { FX.beginBatch(); const mode = FX.cycleMode(); document.body.dataset.motion = FX.effectiveMode; FX.refreshControl(); toast(mode === "on" ? T("動畫已開啟", "Animations on") : mode === "reduced" ? T("動畫已簡化", "Reduced animations") : T("動畫已關閉；音效仍獨立運作", "Animations off; sound remains independent")); SFX.play("click"); return; }
   if (t.id === "btn-mute") { SFX.toggle(); $("btn-mute").textContent = SFX.muted ? "🔇" : "🔊"; SFX.play("click"); return; }
-  const isAction = ["btn-next", "btn-acceptall", "btn-rd", "btn-build", "btn-loan", "btn-bond", "btn-offer"].includes(t.id)
+  const isAction = ["btn-next", "btn-ff", "btn-acceptall", "btn-rd", "btn-build", "btn-loan", "btn-bond", "btn-offer"].includes(t.id)
     || t.dataset.accept !== undefined || t.dataset.acceptConfirm !== undefined || t.dataset.decline !== undefined || t.dataset.choice !== undefined || t.dataset.meetingCard !== undefined || t.dataset.meetingEnd !== undefined || t.dataset.meetingDelegate !== undefined
     || t.id === "btn-fin-negotiate" || t.dataset.finNeg !== undefined || t.dataset.finCard !== undefined || t.dataset.finEnd !== undefined || t.dataset.finAuto !== undefined || t.dataset.finDelegate !== undefined;
   if (!isAction) SFX.play("click");
   if (t.id === "btn-next") { const r = run("next", "next_quarter"); if (r && r.ok) toast(T(`${S.date} 開始。`, `${S.date} started.`)); }
+  else if (t.id === "btn-ff") {
+    const rd = (S.last_report && S.last_report.rd) || 0;
+    const r = run("next", "fast_forward", 4, rd, RD_TARGET);
+    if (r && r.ok) toast(T(`快轉 ${r.result.played} 季到 ${S.date}：`, `Fast-forwarded ${r.result.played} quarter(s) to ${S.date}: `) + ffReason(r.result.stop)
+      + (r.result.accepted ? T(`；接單 ${r.result.accepted} 張`, `; ${r.result.accepted} order(s) accepted`) : "") + (r.result.rd ? T(`；研發 ${fmt(r.result.rd, 1)} 億`, `; R&D ${fmt(r.result.rd, 1)}`) : ""));
+  }
   else if (t.id === "btn-acceptall") { const r = run("acceptall", "accept_all"); if (r && r.ok) toast(T(`接下 ${r.result} 張訂單。`, `Accepted ${r.result} contracts.`)); }
   else if (t.dataset.accept !== undefined) {
     const i = Number(t.dataset.accept), o = S.offers.find(x => x.index === i);
