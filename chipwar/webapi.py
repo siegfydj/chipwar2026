@@ -230,6 +230,8 @@ def state(game=None) -> dict:
                    "lost_total": sum(g.battle["lost"].values())},
         "difficulty": g.difficulty,
         "world": {"mode": g.world.mode, "offset": g.world.offset},   # R-030; locked for the whole game
+        # R-030 step 3c: the directory with this game's moved dates; null = the page's own data/directory.json
+        "directory": g.directory if g.world.axes.get("directory") else None,
         "best_index": g.node_order.index(best),
         "offers": [{"index": i, "client": o.client_name, "node": o.tech_node, "wafers": o.wafers_per_quarter,
                     "price": o.price_per_wafer, "quarters": o.quarters_left,

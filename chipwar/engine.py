@@ -86,6 +86,11 @@ class SemiconductorEngine:
                                              strength=tsr["strength"], price_aggr=tsr["price_aggr"],
                                              poach_aggr=tsr.get("poach_aggr", 1.0),
                                              timeline={n: d.year for n, d in self.tech_tree.items()}))
+        # the directory's dates follow the offset; a game rival's best-node years follow its moved timeline
+        self._directory0: List[dict] = scenario.load_directory()
+        self.world = scenario.with_directory(self.world, self._directory0, cdef["start_year"], self.cfg["end_year"],
+                                             scenario.directory_pins(self.rivals, self._rival0, self._directory0))
+        self.directory: List[dict] = scenario.apply_directory(self._directory0, self.world)
         raw_events = load_json("events.json")
         # titles/texts keep their {date} tokens here; event_defs is the version with this game's dates filled in
         self._event_base: List[dict] = i18n.localize(raw_events, i18n.load(lang))
@@ -188,6 +193,7 @@ class SemiconductorEngine:
             if r.id == "tsmc" and self.company != "tsmc":       # the tsmc rival runs on the engine's node years
                 r.timeline = {n: d.year for n, d in self.tech_tree.items()}
         self.event_defs = scenario.apply_events(self._event_base, world, self.lang, self.cfg["start_year"])
+        self.directory = scenario.apply_directory(self._directory0, world)
 
     @property
     def date(self) -> str:
