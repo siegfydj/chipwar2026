@@ -281,6 +281,25 @@
 - 原因: 已實作；已勾選項目的證據測試在 d5424eb 存在且通過（2026-11-19 Claude 執行 pytest 324 passed、lint 0 錯誤）；待非 Claude 驗證者驗收；視覺與手機操作未驗證
 - 變更紀錄: 2026-11-19 Claude 審查 ChatGPT 盤點草稿（PR #80）後登記；證據改為 d5424eb 的具體測試
 
+### R-039｜研發倒數：投入多少、何時完成、比對手早或晚（F9）
+- 狀態: review
+- 優先級: P2
+- 描述: 試玩回饋「無聊」改善（docs/design/FUN_REDESIGN.md F9；順序見 docs/design/decisions/PR-021-fun-rulings.md）。研發面板在投入金額下方即時顯示：「每季投入 X 億：預計 YYYY Qn 完成（N 季）；加倍投入可提早到…」，製程節點另顯示最快的對手預計何時到達、玩家會早或晚幾季。輸入金額一改就更新。計算只讀研發成本隨年份的變化（早於史實的加價、晚於史實的折扣）、研發速度與目前進度，不改模擬。
+- 驗收:
+  - [x] 預測的完成季與實際照同樣金額逐季投入的結果相同（多個種子、年份、金額、目標） ｜ 證據: tests/test_rd_countdown.py::test_prediction_matches_play
+  - [x] `state()` 為每個可研發目標提供倒數資料，且不改任何狀態 ｜ 證據: tests/test_rd_countdown.py::test_state_has_eta_for_every_target_and_is_read_only
+  - [x] 製程節點列出最快的對手與預計年份；網頁 `rdEta()` 與 Python `rd_eta()` 同一套算法 ｜ 證據: tests/test_rd_countdown.py（test_rival_on_node_targets、test_web_mirror_present）；瀏覽器截圖（PR 說明）
+  - [ ] 擁有者試玩確認 ｜ 證據: 無
+- 驗證方式: 自動測試、瀏覽器截圖、擁有者試玩
+- 驗證者: 無
+- 驗證日期: 無
+- Issue: 無
+- PR: 無
+- 階段編號: 無
+- 評估報告: docs/design/decisions/PR-021-fun-rulings.md
+- 原因: 研發投入要好幾季才看到結果，決定和後果距離太遠（FUN_REDESIGN §2 D6）
+- 變更紀錄: 2026-12-27 Claude 登記並實作
+
 ### R-015｜客戶與競爭者企業名錄
 - 狀態: review
 - 優先級: P2

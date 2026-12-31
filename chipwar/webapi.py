@@ -133,6 +133,58 @@ def effect_summary(g, effects) -> list:
     return out
 
 
+# ---------------------------------------------------------------- R-039 R&D countdown (decisions/PR-021, F9)
+RD_ETA_YEARS = 16
+
+
+def rd_eta_data(g, tid: str) -> dict:
+    """Read-only inputs for "invest X per quarter -> done when?": the target's cost in each of the next
+    RD_ETA_YEARS calendar years (only the early/late-vs-history factor moves with the year), the R&D speed,
+    the progress so far, and the earliest rival on that node (process nodes only)."""
+    c = g.cfg
+    tyear0 = g._tech_year0.get(tid, g.techs.techs[tid]["year"])
+
+    def f(y):
+        years = tyear0 - y
+        if years > 0:
+            return 1 + c["rd_early_penalty_per_year"] * years
+        return max(c["rd_late_floor"], 1 - c["rd_late_discount_per_year"] * -years)
+
+    base = g.tech_cost(tid) / f(g.year)
+    out = {"costs": [round(base * f(g.year + i), 3) for i in range(RD_ETA_YEARS)],
+           "speed": round(g.player.bonus("rd_speed") * exec_calc.rd_mult(g), 4),
+           "progress": round(g.player.rd_progress.get(tid, 0.0), 3), "rival": None}
+    if tid in g.tech_tree:
+        best = None
+        for r in g.rivals:
+            y = r.timeline.get(tid)
+            if y is None:
+                continue
+            t = y + r.lag_offset
+            if not r.active(max(t, g.now)):
+                continue
+            if best is None or t < best[1]:
+                best = (r.name, t)
+        if best:
+            out["rival"] = {"name": best[0], "year": round(best[1], 2), "reached": best[1] <= g.now}
+    return out
+
+
+def rd_eta(g, tid: str, per_quarter: float) -> Optional[int]:
+    """Quarters until ``tid`` completes when ``per_quarter`` is invested every quarter starting now
+    (0 = completes this quarter); None if not within RD_ETA_YEARS. Mirrored by rdEta() in web/index.html."""
+    d = rd_eta_data(g, tid)
+    if per_quarter <= 0:
+        return None
+    for k in range(RD_ETA_YEARS * 4):
+        yi = (g.quarter - 1 + k) // 4
+        if yi >= RD_ETA_YEARS:
+            return None
+        if d["progress"] + per_quarter * d["speed"] * (k + 1) >= d["costs"][yi] - 1e-9:
+            return k
+    return None
+
+
 def state(game=None) -> dict:
     g = game if game is not None else G
     co = g.player
@@ -242,7 +294,9 @@ def state(game=None) -> dict:
                    for i, o in enumerate(g.offers)],
         "techs": techs,
         "research": {"suggested": sug, "next_node": g.next_research_node(),
-                     "targets": [t for t in techs if t.get("status") == "available"]},
+                     "targets": [t for t in techs if t.get("status") == "available"],
+                     "eta": {t["id"]: rd_eta_data(g, t["id"]) for t in techs if t.get("status") == "available"},
+                     "last_rd": _r(g.history[-1]["rd"], 1) if g.history else 0.0},
         "build": {"node": best, "cost": _r(g.fab_cost(best), 1),
                   "quarters": g.tech_tree[best].build_quarters,
                   "capacity": g.tech_tree[best].fab_capacity,
