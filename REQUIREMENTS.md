@@ -109,6 +109,50 @@
 - 原因: 已實作；已勾選項目的證據測試在 d5424eb 存在且通過（2026-11-19 Claude 執行 pytest 324 passed、lint 0 錯誤）；待非 Claude 驗證者驗收
 - 變更紀錄: 2026-11-19 Claude 審查 ChatGPT 盤點草稿（PR #80）後登記；證據改為 d5424eb 的具體測試
 
+### R-036｜章節目標、獎牌與獎勵
+- 狀態: review
+- 優先級: P1
+- 描述: 擁有者 2026-12-26 轉述試玩回饋「無聊、沒有動力經營」後的改善第一項（研究與提案 docs/design/FUN_REDESIGN.md；五人小組 docs/design/decisions/PR-020-fun-redesign.md）。擁有者 2026-12-27 裁示採用、目標可以給遊戲內獎勵，門檻與分公司難度交由五人小組決定（docs/design/decisions/PR-021-fun-rulings.md）。1987–2030 分 8 章，每章 3 個目標（製程、對手、財務或營運），章節結束時達成 1／2／3 個得銅／銀／金牌，任期結束依獎牌給 S～D 評等；網頁頂部常駐本章目標與進度，達成、失敗、章節結算有橫幅與音效。目標文字依數字自動產生；後進或較弱的公司依 `company_adjust` 放寬（節點往前、成長目標縮小、排名放寬、短交額度）。獎勵：章節結束時依獎牌發現金（本章最後 4 季營收的 3%／6%／10%），金牌另讓最領先的對手延後 1 季。目標看板是唯讀投影、預設開；獎勵會改模擬，`goals.rewards.enabled` 預設關，等 R-030 平衡裁示後再開（PR-021）。門檻與獎勵為初始值、待平衡。
+- 驗收:
+  - [x] `goals.enabled` 預設 true（唯讀）、`goals.rewards.enabled` 預設 false；關閉看板時 `state()` 沒有 `goals` 欄位 ｜ 證據: tests/test_goals.py::test_defaults
+  - [x] 看板開關前後、以及獎勵關閉時，同種子完整存檔相同；T20 與 main 逐位元相同 ｜ 證據: tests/test_goals.py（test_projection_does_not_change_simulation、test_rewards_off_by_default_keeps_simulation）；tools/t20_compare.py 200/200（2026-12-27）
+  - [x] 資料檔驗證：章節連續覆蓋 1987–2030、每章 3 個目標、型別已知、節點存在、ID 不重複、`company_adjust` 只含已知公司 ｜ 證據: tests/test_goals.py（test_data_valid、test_web_wiring）
+  - [x] 整局結束每章已結算、獎牌等於達成數、評等 S～D；中途破產的剩餘章節計入分母；讀檔後重算結果相同 ｜ 證據: tests/test_goals.py（test_full_game_grades、test_bankrupt_game_marks_unreached、test_save_load_same_view、test_mid_game_statuses）
+  - [x] 獎勵在章節結束的那一季只發一次，金額符合公式，讀檔後不重發；金牌讓最領先對手延後 ｜ 證據: tests/test_goals.py（test_rewards_paid_once_at_chapter_end、test_gold_reward_delays_leading_rival）
+  - [x] 分公司難度：competent 機器人普通難度每家 20 局，存活局評等分數中位數落在 0.55～0.75（B 區間附近） ｜ 證據: PR-021 §門檻（tsmc 0.667、umc 0.583、chartered 0.75、samsung 0.6、globalfoundries 0.625、smic 0.667、intel_foundry 0.75、startup 0.708）
+  - [x] 獎勵不破壞平衡：8 家公司各 20 局，失敗局數合計 37→32（−3.1 個百分點，低於小組門檻 ±10） ｜ 證據: PR-021 §獎勵
+  - [x] 網頁 `?play=rewards`／`?play=all` 打開獎勵、`?play=off` 隱藏看板，網址參數只能改這三個旗標 ｜ 證據: tests/test_goals.py::test_web_wiring；瀏覽器截圖（PR 說明）
+  - [ ] R-030 平衡裁示後，把 `goals.rewards.enabled` 改為 true 並在同一個 PR 更新偏移「無」基準證據 ｜ 證據: 無
+- 驗證方式: 自動測試、T20 比對、機器人校準、瀏覽器截圖、擁有者試玩
+- 驗證者: 無
+- 驗證日期: 無
+- Issue: 無
+- PR: #147
+- 階段編號: 無
+- 評估報告: docs/design/decisions/PR-020-fun-redesign.md、docs/design/decisions/PR-021-fun-rulings.md
+- 原因: 試玩回饋「無聊、沒有動力」；量測顯示沒有中期目標、結局沒有比較基準（FUN_REDESIGN §2 D3）
+- 變更紀錄: 2026-12-26 Claude 登記並實作（預設關閉）；2026-12-27 擁有者裁示採用、可給獎勵、門檻交小組；小組決定看板預設開、獎勵預設關（等 R-030）、分公司難度與獎勵數值（PR-021）
+
+### R-037｜年度成績單
+- 狀態: review
+- 優先級: P2
+- 描述: 同 R-036 的改善第二項，擁有者 2026-12-27 裁示採用。每年 Q4 結算後顯示一張可收起的卡片：營收與市值年增率、淨利、製程排名（在市場中的對手間）、主力節點市占與最大對手、違約金、新紀錄徽章（營收、淨利、市值新高、首次製程第一）與 5 星評分。只讀每季歷史與對手節點紀錄，不改模擬、不寫存檔；預設開（PR-021）。
+- 驗收:
+  - [x] `config.json` 的 `year_report.enabled` 預設 true；關閉時 `state()` 沒有 `year_report` 欄位 ｜ 證據: tests/test_goals.py::test_defaults
+  - [x] 只在剛結算完 Q4 時有資料；第一年沒有年增率；紀錄種類與星數在範圍內 ｜ 證據: tests/test_goals.py::test_year_report_only_after_q4
+  - [x] 開關前後模擬相同（同 R-036 的存檔比對與 T20） ｜ 證據: tests/test_goals.py::test_projection_does_not_change_simulation
+  - [x] 卡片不阻擋操作、可收起；破紀錄才出聲 ｜ 證據: 瀏覽器截圖（PR 說明）
+  - [ ] 擁有者試玩確認 ｜ 證據: 無
+- 驗證方式: 自動測試、瀏覽器截圖、擁有者試玩
+- 驗證者: 無
+- 驗證日期: 無
+- Issue: 無
+- PR: #147
+- 階段編號: 無
+- 評估報告: docs/design/decisions/PR-020-fun-redesign.md、docs/design/decisions/PR-021-fun-rulings.md
+- 原因: 試玩回饋「無聊」；量測顯示缺少可比較的成績與對手排名（FUN_REDESIGN §2 D3、D5）
+- 變更紀錄: 2026-12-26 Claude 登記並實作（預設關閉）；2026-12-27 擁有者裁示採用，小組決定預設開（唯讀，不改基準）
+
 ### R-006｜科技樹、研發、技術能力與授權
 - 狀態: review
 - 優先級: P0
@@ -208,6 +252,26 @@
 - 評估報告: 無
 - 原因: 已實作；已勾選項目的證據測試在 d5424eb 存在且通過（2026-11-19 Claude 執行 pytest 324 passed、lint 0 錯誤）；待非 Claude 驗證者驗收
 - 變更紀錄: 2026-11-19 Claude 審查 ChatGPT 盤點草稿（PR #80）後登記；證據改為 d5424eb 的具體測試；2026-11-23 擁有者決定舊版存檔視為測試資料、不要求相容：第 3 項已通過的相容測試保留，失敗訊息規格維持，之後不再為舊檔擴充
+
+### R-040｜本機名人堂（F4）
+- 狀態: review
+- 優先級: P2
+- 描述: 試玩回饋「無聊、沒有再玩一局的理由」改善（docs/design/FUN_REDESIGN.md F4；順序與規則見 docs/design/decisions/PR-021-fun-rulings.md）。每局結束（任期完成或出局）把公司、難度、偏移程度、R-036 評等與分數、獎牌、市值、結束日期、是否出局、是否曾手動讀檔、是否開啟章節獎勵存進這台瀏覽器（最多 50 筆，依評等→分數→市值排序）；結算畫面顯示「這家公司的新紀錄」或之前的最佳成績與前 10 名；新遊戲畫面每家公司顯示「最佳 X」。只存在瀏覽器，不上傳、不進存檔、不改模擬。小組決定：手動讀檔過的局照樣記錄，但標「曾讀檔」（重新整理頁面讀自動存檔不算）。依賴 R-036 的評等（#147）。
+- 驗收:
+  - [x] 只用 localStorage（鍵 `chipwar.halloffame.v1`），上限 50 筆，不發任何網路請求 ｜ 證據: tests/test_hall_of_fame.py::test_storage_is_local_and_bounded
+  - [x] 紀錄欄位齊全；排序依評等、分數、市值 ｜ 證據: tests/test_hall_of_fame.py::test_record_fields_and_ranking
+  - [x] 只在遊戲結束那一刻記錄一次；結算畫面顯示新紀錄與前 10 名；新遊戲畫面顯示各公司最佳 ｜ 證據: tests/test_hall_of_fame.py::test_recorded_once_on_game_over_and_shown；瀏覽器（Edge）連玩兩局，名人堂 1→2 筆（PR 說明截圖）
+  - [x] 手動讀檔標記、新遊戲清除 ｜ 證據: tests/test_hall_of_fame.py::test_loaded_save_marked_and_cleared_on_new_game
+  - [ ] 擁有者試玩確認 ｜ 證據: 無
+- 驗證方式: 自動測試、瀏覽器截圖、擁有者試玩
+- 驗證者: 無
+- 驗證日期: 無
+- Issue: 無
+- PR: 無
+- 階段編號: 無
+- 評估報告: docs/design/decisions/PR-021-fun-rulings.md
+- 原因: 結局沒有比較基準、沒有重玩理由（FUN_REDESIGN §2 D3）
+- 變更紀錄: 2026-12-27 Claude 登記並實作
 
 ### R-011｜CLI 文字操作介面
 - 狀態: review

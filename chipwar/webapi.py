@@ -13,6 +13,7 @@ from . import loan_quiz as lq
 from . import rd_team as rdt
 from . import rd_materials as rm
 from . import intel_trophies as it
+from . import goals as goals_mod
 from . import events as ev
 from . import market as mkt
 from . import negotiation as nego
@@ -310,6 +311,12 @@ def state(game=None) -> dict:
         "end_state_result": g.end_state_result,
         "book_equity": _r(finance.book_equity(g), 1),
     }
+    gv = goals_mod.view(g)                  # R-036 (read-only; key absent when off)
+    if gv is not None:
+        out["goals"] = gv
+    yr = goals_mod.year_report(g)           # R-037 (read-only; key absent when off)
+    if yr is not None:
+        out["year_report"] = yr
     if exec_calc.enabled(g):
         out["executives"] = exec_calc.snapshot(g)
     if capability is not None:
