@@ -476,5 +476,18 @@
   "intel_trophies": {
     "_doc": "PR-019 (owner 2026-12-04): PlayStation Trophy-style cross-run unlock for Company Directory historical intelligence. Off by default; read-only projection with zero gameplay or balance effect.",
     "enabled": false
+  },
+  "goals": {
+    "_doc": "R-036 chapter goals and medals (docs/design/FUN_REDESIGN.md, decisions/PR-021, chipwar/goals.py, data/goals.json). The goal board is a read-only projection over the quarter history (on by default since owner 2026-12-27 adopted it; it never changes the simulation). rewards = medal payouts at chapter end (owner 2026-12-27: goals may give rewards); they change the simulation, so they stay off until the R-030 balance ruling lands (PR-021 §rewards); web playtest: ?play=rewards. cash_pct_of_revenue = share of the chapter's last 4 quarters of revenue; gold_rival_delay_years = the most advanced rival's lag_offset +. Initial values, pending balance.",
+    "enabled": true,
+    "rewards": {
+      "enabled": false,
+      "cash_pct_of_revenue": {"bronze": 0.03, "silver": 0.06, "gold": 0.1},
+      "gold_rival_delay_years": 0.25
+    }
+  },
+  "year_report": {
+    "_doc": "R-037 annual report card (chipwar/goals.py year_report). Read-only projection shown after every Q4; on by default since owner 2026-12-27 adopted it.",
+    "enabled": true
   }
 }

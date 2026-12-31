@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Dict, List, Optional
 
 from . import competitors as comp
+from . import goals
 from . import order_battle as ob
 from . import rd_team as rdt
 from . import rd_materials as rm
@@ -606,6 +607,7 @@ class SemiconductorEngine:
         if self.quarter > 4:
             self.quarter, self.year = 1, self.year + 1
 
+        goals.grant_chapter_reward(self)        # R-036 medal rewards (PR-021); no-op unless goals.rewards.enabled
         if self.game_over is None and self.year > cfg["end_year"]:
             self.game_over = i18n.message(f"任期結束。最終市值 {report['market_cap']:.0f} 億", self.lang)
         if self.game_over is None:
