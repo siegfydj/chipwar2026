@@ -726,3 +726,4 @@
 - 2026-12-17｜PR #133｜[Claude] docs: REQUIREMENTS 補登 T19 F2 與 T21 的驗收條件與證據（R-008、R-009、R-027）｜需求: R-008, R-009, R-027｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無，待非
 - 2026-12-18｜PR #135｜[Claude] ai：建廠、招募高管小遊戲設計交接單｜需求: 無｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 無
 - 2026-12-20｜PR #138｜[Claude] test: R-009 出牌計時與加時鬧鐘的可重複瀏覽器量測腳本｜需求: R-009｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 待非
+- 2026-12-31｜PR #146｜[Claude] docs: 「無聊、沒動力經營」診斷、研究、提案與小組決議（PR-020、PR-021）｜需求: R-030, R-036, R-037, R-038, R-039, R-040, R-041, R-042｜作者: siegfydj｜合併者: siegfydj｜GitHub 審查: 無｜PR 填的驗證者: 罵斯，擁有者
